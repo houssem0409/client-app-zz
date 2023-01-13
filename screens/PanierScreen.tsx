@@ -1,0 +1,342 @@
+import React, { useState } from "react";
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  StyleSheet,
+  Text,
+  TextInput,
+  Touchable,
+  TouchableOpacity,
+  View,
+  Button,
+  Image,
+  Pressable,
+} from "react-native";
+
+import ConfirmCode from "../components/ConfirmCode";
+import Checkbox from "expo-checkbox";
+import { themeColors } from "../utils/Theme/Colors";
+
+import Icon from "react-native-vector-icons/AntDesign";
+import { Dimensions } from "react-native";
+import HomeHeader from "../components/headers/HomeHeader";
+import HomeHead from "../components/headers/HomeHead";
+import NextButton from "../components/Buttons/NextButton";
+import IconExclamation from "react-native-vector-icons/AntDesign";
+import { ScrollView } from "react-native-gesture-handler";
+import PannierHeader from "../components/headers/PannierHeader";
+const windowWidth = Dimensions.get("window").width;
+const windowHeight = Dimensions.get("window").height;
+export const PanierScreen = ({ navigation }: any) => {
+  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
+  const [payement, setPayement] = useState(true);
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <PannierHeader props={pizzaPriceSize} />
+      </View>
+      <View style={styles.head}>
+        <HomeHead />
+      </View>
+      <View style={styles.orderTitle}>
+        <Text style={styles.orderSummarytext}>Panier</Text>
+        <Text style={styles.orderidText}>Order id 124410</Text>
+      </View>
+      <View style={{ height: "32%" }}>
+        <ScrollView style={{ height: "18%" }}>
+          <View style={styles.pizzaDescription}>
+            <View>
+              <View style={{ display: "flex", flexDirection: "row" }}>
+                <Text
+                  style={{
+                    fontSize: 10,
+                    fontWeight: "700",
+                    marginTop: 8,
+                    color: "#676767",
+                  }}
+                >
+                  1.
+                </Text>
+                <Text style={styles.textPizzaSize}>Pizza 28 cm</Text>
+              </View>
+              <Text style={{ fontSize: 12, fontWeight: "400", marginLeft: 10 }}>
+                Thon , Pepperoni , Scalope
+              </Text>
+            </View>
+            <Text style={styles.textPizzaPrice}>16.200</Text>
+            <View style={styles.quantityView}>
+              <Pressable style={styles.btnquantity}>
+                <Text style={styles.pizzaQuatityText}>-</Text>
+              </Pressable>
+              <Text style={styles.pizzaQuatityText}>1</Text>
+              <Pressable style={styles.btnquantity}>
+                <Text style={styles.pizzaQuatityText}>+</Text>
+              </Pressable>
+            </View>
+          </View>
+          <View style={styles.pizzaDescription}>
+            <View>
+              <View style={{ display: "flex", flexDirection: "row" }}>
+                <Text
+                  style={{
+                    fontSize: 10,
+                    fontWeight: "700",
+                    marginTop: 8,
+                    color: "#676767",
+                  }}
+                >
+                  2.
+                </Text>
+                <Text style={styles.textPizzaSize}>Pizza 28 cm</Text>
+              </View>
+              <Text style={{ fontSize: 12, fontWeight: "400", marginLeft: 10 }}>
+                Thon , Pepperoni , Scalope
+              </Text>
+            </View>
+            <Text style={styles.textPizzaPrice}>16.200</Text>
+            <View style={styles.quantityView}>
+              <Pressable style={styles.btnquantity}>
+                <Text style={styles.pizzaQuatityText}>-</Text>
+              </Pressable>
+              <Text style={styles.pizzaQuatityText}>1</Text>
+              <Pressable style={styles.btnquantity}>
+                <Text style={styles.pizzaQuatityText}>+</Text>
+              </Pressable>
+            </View>
+          </View>
+        </ScrollView>
+        <View style={styles.deliveryView}>
+          <Text style={styles.deliveryText}>Delivery </Text>
+          <Text style={styles.deliveryPriceText}>3 dt</Text>
+        </View>
+        <View
+          style={{
+            height: 0,
+            width: "90%",
+            backgroundColor: "#707070",
+            borderRadius: 0.4,
+            borderStyle: "solid",
+            borderColor: "#707070",
+            borderWidth: 0.5,
+            alignSelf: "center",
+            marginTop: 30,
+          }}
+        ></View>
+        <View style={styles.ViewTotal}>
+          <Text style={styles.TotalText}>Total</Text>
+          <Text style={styles.TotalTextNumber}>19.200</Text>
+        </View>
+      </View>
+      <View style={{ height: "24%" }}>
+        <Pressable style={styles.payerLivraisonWrapper}>
+          <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
+          <Text style={styles.textPayer}>Payer à la livraison</Text>
+        </Pressable>
+        <Pressable style={styles.payerWalletWrapper}>
+          <Checkbox value={false} color="#757575" style={styles.checkbox} />
+          <Text style={styles.textPayer}>Payer avec votre wallet</Text>
+          <Pressable style={styles.Rechargebtn}>
+            <Text style={{ fontSize: 11, fontWeight: "700", lineHeight: 13 }}>
+              Recharger
+            </Text>
+          </Pressable>
+        </Pressable>
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            marginHorizontal: 60,
+            marginTop: 5,
+          }}
+        >
+          <IconExclamation name="exclamationcircle" color={themeColors.InsufissantSoldeColor} size={14} />
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: "600",
+              color: themeColors.InsufissantSoldeColor,
+              marginLeft: 8,
+            }}
+          >
+            Solde insuffisant
+          </Text>
+        </View>
+      </View>
+      <View
+        style={{ height: "8%", justifyContent: "space-evenly", marginTop: 20 }}
+      >
+        <Pressable
+          style={styles.nextbtn}
+          onPress={() => navigation.navigate("ValidPayement")}
+        >
+          <Text style={styles.textnextbtn}>Suivant</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+};
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    height: "100%",
+    width: "100%",
+  },
+
+  header: {
+    height: "12%",
+  },
+  head: {
+    height: "10%",
+  },
+  orderTitle: {
+    height: "10%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  orderSummarytext: {
+    fontSize: 22,
+    fontWeight: "700",
+  },
+  orderidText: {
+    fontSize: 14,
+    fontWeight: "400",
+  },
+  pizzaDescription: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginTop: 20,
+  },
+  quantityView: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+    width: "25%",
+  },
+  btnquantity: {
+    height: 22,
+    width: 22,
+    backgroundColor: themeColors.primaryColor,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  textPizzaSize: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  textPizzaPrice: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  pizzaQuatityText: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  deliveryView: {
+    display: "flex",
+    flexDirection: "row",
+    width: "75%",
+    justifyContent: "space-between",
+    paddingLeft: 15,
+    paddingRight: 50,
+    paddingTop: 8,
+  },
+  deliveryText: {
+    fontSize: 16,
+    fontWeight: "400",
+    color: themeColors.validPayement,
+  },
+  deliveryPriceText: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: themeColors.validPayement,
+  },
+  ViewTotal: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 25,
+    paddingTop: 10,
+  },
+  TotalText: {
+    fontSize: 16,
+    fontWeight: "400",
+    color: themeColors.TextColor,
+  },
+  TotalTextNumber: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: themeColors.TextColor,
+  },
+  checkbox: {
+    width: 28,
+    height: 28,
+    borderRadius: 15,
+    backgroundColor: " #1CC87E",
+    marginRight: 20,
+    marginLeft: 10,
+    borderWidth: 2,
+    borderStyle: "solid",
+    borderColor: "black",
+  },
+  payerLivraisonWrapper: {
+    height: 50,
+    width: "85%",
+    backgroundColor: themeColors.secondaryColor,
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "center",
+    marginTop: "5%",
+    borderRadius: 7,
+    borderWidth: 1,
+    borderColor: "black",
+  },
+  textPayer: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  payerWalletWrapper: {
+    height: 50,
+    width: "85%",
+    backgroundColor: "#F6F6F6",
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "center",
+    marginTop: 5,
+    borderRadius: 7,
+    borderWidth: 1,
+    borderColor: "black",
+  },
+  Rechargebtn: {
+    height: 27,
+    width: 83,
+    backgroundColor: themeColors.secondaryColor,
+    borderRadius: 6,
+    borderStyle: "solid",
+    borderColor: "#707070",
+    borderWidth: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 50,
+  },
+  nextbtn: {
+    height: 40,
+    width: "84%",
+    backgroundColor: themeColors.primaryColor,
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: "black",
+  },
+  textnextbtn: {
+    fontSize: 20,
+    fontWeight: "700",
+    lineHeight: 24,
+  },
+});

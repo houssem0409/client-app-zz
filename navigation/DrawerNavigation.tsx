@@ -1,0 +1,213 @@
+import "react-native-gesture-handler";
+
+import * as React from "react";
+import { View, TouchableOpacity, Image, Text } from "react-native";
+
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+
+import RegisterScreen from "../screens/RegisterScreen";
+import { CommandesScreen } from "../screens/CommandesScreen";
+// Import Custom Sidebar
+import CustomSidebarMenu from "./CustomSidebarMenu";
+import TabNavigation from "./TabNavigation";
+import { ProfileScreen } from "../screens/ProfileScreen";
+import LoginScreen from "../screens/LoginScreen";
+import { VerficationCodeScreen } from "../screens/VerficationCodeScreen";
+import { ProfileEditScreen } from "../screens/ProfileEditScreen";
+import { WalletScreen } from "../screens/WalletScreen";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { PanierScreen } from "../screens/PanierScreen";
+import TestCamera from "../screens/TestCamera";
+import { RechargeScreen } from "../screens/RechargeScreen";
+import { PizzaDefaultScreen } from "../screens/PizzaDefaultScreen";
+import { PizzaSizeScreen } from "../screens/PizzaSizeScreen";
+import { PizzaToppingScreen } from "../screens/PizzaToppingScreen";
+import { PizzaOrderScreen } from "../screens/PizzaOrderScreen";
+import { TransferScreen } from "../screens/TransferScreen";
+import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScreen";
+import { ValidPayementScreen } from "../screens/ValidPayementScreen";
+import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
+import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
+import ChatScreen from "../screens/ChatScreen";
+import { themeColors } from "../utils/Theme/Colors";
+import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
+
+const StackInner = createStackNavigator();
+const StackInnerWallet = createStackNavigator();
+const StackInnerHome = createStackNavigator();
+
+const Drawer = createDrawerNavigator();
+const Tab = createBottomTabNavigator();
+const StackInnerPanier = createStackNavigator();
+
+const NavigationDrawerStructure = (props: any) => {
+  //Structure for the navigatin Drawer
+  const toggleDrawer = () => {
+    //Props to open/close the drawer
+    props.navigationProps.toggleDrawer();
+  };
+
+  return (
+    <View style={{ flexDirection: "row", backgroundColor: "green" }}>
+      <TouchableOpacity onPress={toggleDrawer}>
+        {/*Donute Button Image */}
+        <Image
+          source={{
+            uri: "https://raw.githubusercontent.com/AboutReact/sampleresource/master/drawerWhite.png",
+          }}
+          style={{ width: 25, height: 25, marginLeft: 5 }}
+        />
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export function Root() {
+  return (
+    <StackInner.Navigator initialRouteName="Profile">
+      <StackInner.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInner.Screen
+        name="ProfileEdit"
+        component={ProfileEditScreen}
+        options={{ headerShown: false }}
+      />
+    </StackInner.Navigator>
+  );
+}
+
+function RootWallet() {
+  return (
+    <StackInnerWallet.Navigator initialRouteName="WalletHome">
+      <StackInnerWallet.Screen
+        name="WalletHome"
+        component={WalletScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="Recharge"
+        component={RechargeScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="Transfer"
+        component={TransferScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="RechargeAccountOther"
+        component={RechargeAccountOtherScreen}
+        options={{ headerShown: false }}
+      />
+    </StackInnerWallet.Navigator>
+  );
+}
+
+export function RootPizzaCycle() {
+  return (
+    <StackInnerHome.Navigator initialRouteName="Home">
+      <StackInnerHome.Screen
+        name="Home"
+        component={PizzaDefaultScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerHome.Screen
+        name="PizzaSize"
+        component={PizzaSizeScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerHome.Screen
+        name="PizzaTopping"
+        component={PizzaToppingScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerHome.Screen
+        name="PizzaOrder"
+        component={PizzaOrderScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerHome.Screen
+        name="PizzaStore"
+        component={PizzaStoreScreen}
+        options={{ headerShown: false }}
+      />
+    </StackInnerHome.Navigator>
+  );
+}
+export function RootPanierCycle() {
+  return (
+    <StackInnerPanier.Navigator initialRouteName="PanierHome">
+      <StackInnerPanier.Screen
+        name="PanierHome"
+        component={PanierScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerPanier.Screen
+        name="ValidPayement"
+        component={ValidPayementScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerPanier.Screen
+        name="OrderAccepted"
+        component={OrderAcceptedScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerPanier.Screen
+        name="OrderTracking"
+        component={OrderTrackingScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerPanier.Screen
+        name="Chat"
+        component={ChatScreen}
+        options={{ headerShown: false }}
+      />
+    </StackInnerPanier.Navigator>
+  );
+}
+
+function DrawerNavigation() {
+  const Pannier = true;
+  const initialRouteName = "RootPanierCycle";
+  return (
+    <Drawer.Navigator
+      screenOptions={{ headerShown: false }}
+      drawerContent={(props) => <CustomSidebarMenu {...props} />}
+    >
+      <Drawer.Screen
+        name="tabnav"
+        options={{ drawerLabel: "Acceuil" }}
+        component={TabNavigation}
+      />
+      <Drawer.Screen
+        name="Commandes"
+        options={{ drawerLabel: "Commandes" }}
+        component={CommandesScreen}
+      />
+      <Drawer.Screen
+        name="Panier"
+        options={{ drawerLabel: "Panier" }}
+        component={RootPanierCycle}
+        initialParams={{ initialRouteName }}
+      />
+
+      <Drawer.Screen
+        name="Root"
+        options={{ drawerLabel: "Compte" }}
+        component={Root}
+      />
+      <Drawer.Screen
+        name="RootWallet"
+        options={{ drawerLabel: "Wallet" }}
+        component={RootWallet}
+      />
+    </Drawer.Navigator>
+  );
+}
+
+export default DrawerNavigation;
