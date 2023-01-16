@@ -1,0 +1,220 @@
+import React, { useEffect, useState } from "react";
+import {
+  SafeAreaView,
+  Text,
+  StyleSheet,
+  Button,
+  View,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+  Image,
+  Pressable,
+} from "react-native";
+import Icon from "react-native-vector-icons/AntDesign";
+import DefaultPizza from "./DefaultPizza";
+import { themeColors } from "../utils/Theme/Colors";
+
+const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {
+
+  console.log("state value ===> " , state);
+  
+  return (
+    <View
+      style={[
+        
+        styles.container,
+      ]}
+    >
+      <Pressable style={styles.closebtn} onPress={() => setModalHidden(false)}>
+        <Icon name="close" />
+      </Pressable>
+      <View style={styles.defaultpizzawrapper}>
+        <DefaultPizza />
+      </View>
+      <View style={styles.pizzaDetails}>
+        <Text style={styles.pizzaTitle}>Pizza Thon</Text>
+        <View style={styles.ViewPizzaQuantity}>
+          <Pressable style={styles.moinsBtn}>
+            <Text style={styles.moinsBtnText}>-</Text>
+          </Pressable>
+          <Text style={{ fontSize: 14, fontWeight: "700" }}>1</Text>
+          <Pressable style={styles.plusBtn}>
+            <Text style={styles.plusBtnText}>+</Text>
+          </Pressable>
+        </View>
+      </View>
+      <View style={{ marginLeft: 25, marginTop: 10 }}>
+        <Text style={styles.descriptionText}>Thon</Text>
+        <Text style={styles.descriptionText}>Double Fromage , Double Pate</Text>
+        <Text style={styles.descriptionText}>Sauce Rouge , Frites</Text>
+      </View>
+      <View style={styles.pizzaSelectSizePersonaliserView}>
+        <Pressable style={styles.smallMediumLargebtn}>
+          <Text style={styles.smlText}>S</Text>
+          <Text style={styles.smlText}>M</Text>
+          <Text style={styles.smlText}>L</Text>
+          <View
+            style={styles.sizeSelector}
+          >
+            <Text>T</Text>
+          </View>
+        </Pressable>
+        <Pressable
+          style={styles.personaliserBtn}
+          onPress={() =>{ setState((current : any) => "Topping") 
+        setPrepare(true)
+        setModalHidden(false)
+        }}
+        >
+          <Text style={styles.personaliserText}>Personaliser</Text>
+        </Pressable>
+      </View>
+      <View
+        style={styles.priceView}
+      >
+        <Text style={styles.priceText}>
+          12,4 DT
+        </Text>
+        <Pressable
+          style={styles.commanderBtn}
+        >
+          <Text style={styles.commanderText}>
+            Commander
+          </Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+};
+const styles = StyleSheet.create({
+  container: {
+    marginTop: "70%",
+    width: "98%",
+    justifyContent: "flex-start",
+    alignSelf: "center",
+    height: "75%",
+    borderRadius: 15,
+    borderStyle: "solid",
+    borderColor: themeColors.TextColor,
+    borderWidth: 2,
+    backgroundColor: "white",
+    padding: 10,
+  },
+  closebtn: {
+    height: 25,
+    width: 25,
+    backgroundColor: "yellow",
+    justifyContent: "center",
+    alignSelf: "flex-end",
+    borderRadius: 12,
+    alignItems: "center",
+  },
+  defaultpizzawrapper: { height: 100, width: "100%" },
+  pizzaDetails: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 10,
+    marginLeft: 20,
+  },
+  pizzaTitle: { fontSize: 16, fontWeight: "700" },
+  ViewPizzaQuantity: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+    width: "30%",
+  },
+  moinsBtn: {
+    height: 20,
+    width: 20,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 10,
+  },
+  plusBtn: {
+    height: 20,
+    width: 20,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 10,
+  },
+  moinsBtnText: {
+    justifyContent: "center",
+    alignSelf: "center",
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  plusBtnText: {
+    justifyContent: "center",
+    alignSelf: "center",
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  descriptionText: { fontSize: 12, fontWeight: "400" },
+  pizzaSelectSizePersonaliserView: {
+    height: 50,
+    width: "100%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 15,
+  },
+  smallMediumLargebtn: {
+    height: 34,
+    width: 117,
+    backgroundColor: "#FFF8EF",
+    marginLeft: 20,
+    borderRadius: 22,
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingLeft: 5,
+    paddingRight: 5,
+  },
+  smlText : { fontSize: 14, fontWeight: "700" },
+  sizeSelector : {
+    height: 37,
+    width: 37,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 22,
+    justifyContent: "center",
+    alignItems: "center",
+    position: "absolute",
+    borderColor: "#FBDEB9",
+    borderStyle: "solid",
+    borderWidth: 1,
+  },
+  personaliserBtn : {
+    height: 27,
+    width: 94,
+    backgroundColor: "#FFF8EF",
+    marginRight: 25,
+    borderRadius: 4,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  personaliserText : { fontSize: 11, fontWeight: "700" },
+  priceView : {
+    height: 60,
+    width: "100%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 10,
+  },
+  priceText : { fontWeight: "700", fontSize: 24, marginLeft: 25 },
+  commanderBtn : {
+    height: 48,
+    width: 202,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderStyle: "solid",
+    borderColor: "#2D2D2D",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  commanderText : { fontSize: 20, fontWeight: "700", lineHeight: 24 }
+});
+export default DefaultPizzaCommande;
