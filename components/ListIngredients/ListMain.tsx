@@ -1,40 +1,31 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  SafeAreaView,
-  Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
   ScrollView,
   Pressable,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
-import Icon from "react-native-vector-icons/AntDesign";
-import CheeseCard from "../ingredients/CheeseCard";
-import LegumeCard from "../ingredients/LegumeCard";
-import { themeColors } from "../../utils/Theme/Colors";
+
 import MainIngredientCard from "../ingredients/MainIngredientCard";
+import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
+import { getIngrediants } from "../../services/Ingrediant.service";
 
 
 const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
-  const list = [
-    { name: "Scalope", weight: "200gr", price: 7 },
-    { name: "Poulpe", weight: "200gr", price: 8 },
-    { name: "Thon", weight: "200gr", price: 4 },
-    { name: "Cordon Blue", weight: "200gr", price: 5 },
-    { name: "Chawarma", weight: "200gr", price: 4 },
-    { name: "Scalope panée", weight: "200gr", price: 2 },
-  ];
+
+  const [ingrediantList , setIngrediantList] = useState<Ingrediant[]>()
   const scrollView = useRef();
+
+    const getIgrediantList = () => {
+      getIngrediants().then((response) => {
+        setIngrediantList(response)
+      })
+    }
+
+  useEffect(() => {
+      getIgrediantList()
+  }, [])
+    
   return (
     <ScrollView
       horizontal={true}
@@ -44,13 +35,13 @@ const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
       }}
     >
       <View style={styles.container}>
-        {list.map((c, index) => (
+        {ingrediantList ? ingrediantList?.filter((ingrediant : Ingrediant) => ingrediant.type == "Viande").map((c, index) => (
           <View key={index}>
             <Pressable key={index} onPress={() => setClickedCheese(c)}>
               <MainIngredientCard key={index} props={c} clickedCheese={clickedCheese} />
             </Pressable>
           </View>
-        ))}
+        )) : <></>}
       </View>
     </ScrollView>
   );

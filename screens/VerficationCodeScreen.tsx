@@ -1,7 +1,6 @@
 import React from "react";
-import { Keyboard, KeyboardAvoidingView, StyleSheet, Text, TextInput, Touchable, TouchableOpacity, View, Button, Image } from 'react-native';
+import {  StyleSheet, Text, View, Image } from 'react-native';
 import ConfirmCode from "../components/ConfirmCode";
-import { themeColors } from "../utils/Theme/Colors";
 
 
 export const VerficationCodeScreen = ({ navigation  } : any) => {

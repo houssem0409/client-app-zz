@@ -1,22 +1,24 @@
-import React, { useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
-  Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
-  Touchable,
-  TouchableOpacity,
   View,
-  Button,
   Pressable,
+  KeyboardAvoidingView,
 } from "react-native";
-import ConfirmCode from "../components/ConfirmCode";
 import IconPencil from "react-native-vector-icons/Feather";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { TextInput } from "react-native-gesture-handler";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { Address } from "../utils/mock/PizzaClientDataList";
 
 export const ProfileScreen = ({ navigation }: any) => {
+  const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+  const [address , setAddress] = useState(userData.address[0].address)
   return (
     <View style={styles.container}>
       <Pressable
@@ -37,27 +39,38 @@ export const ProfileScreen = ({ navigation }: any) => {
           <IconPencil name="edit-3" size={22} />
         </Pressable>
       </View>
-      <View>
+      <KeyboardAwareScrollView>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>Mahdi Nabli</Text>
+          <Text style={styles.textInfo}>{userData.name} </Text>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>+216 22000000</Text>
+          <Text style={styles.textInfo}>{userData.lastName} </Text>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>j6halo@gmail.com</Text>
+          <Text style={styles.textInfo}>+216 {userData.phoneNumber}</Text>
+        </View>
+        <View style={styles.textView}>
+          <Text style={styles.textInfo}>{userData.email}</Text>
         </View>
         <View style={styles.textViewAddress}>
           <View style={styles.textViewWrapper}>
-            <Text style={styles.textInfo}>N452 Rue Cote d'Azure </Text>
-            <Text style={styles.textInfo}>Sahloul 4000</Text>
-            <Text style={styles.textInfo}>Sousse Sahloul</Text>
+           <TextInput 
+            multiline
+            numberOfLines={4}
+            textAlignVertical="top"
+            value={address}
+            onChangeText={(text: React.SetStateAction<string>) =>
+              setAddress(text)
+            }
+           />
+           
           </View>
-          <Pressable style={styles.editView}>
+          <Pressable style={styles.editView} >
             <Text style={styles.editText}>Edit</Text>
           </Pressable>
         </View>
-      </View>
+
+      </KeyboardAwareScrollView>
     </View>
   );
 };
@@ -115,6 +128,7 @@ const styles = StyleSheet.create({
     height: "100%",
     justifyContent: "center",
     padding: 10,
+    width : "60%"
   },
   editView: {
     height: 25,

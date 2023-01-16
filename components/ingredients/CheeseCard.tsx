@@ -1,38 +1,22 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
   Pressable,
   Image,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
-import Icon from "react-native-vector-icons/AntDesign";
+
 import { themeColors } from "../../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import SVGimage from "./../../assets/pizza.svg"
-const CheeseCard = ({ props, clickedCheese , setPizzaQuantity , pizzaQuantity , composition , setComposition}: any) => {
+const CheeseCard = ({ props, clickedCheese }: any) => {
   const [myQuantity , setMyQuantity] = useState(1)
   const [myCompo , setMyCompo] = useState(Object)
-  console.log("clicked cheese insiide card ===>", clickedCheese);
-   console.log("quantity =>" , pizzaQuantity);
-   console.log("the quantity and the ingrediant object ===>" , clickedCheese , myQuantity );
-   composition.push(clickedCheese , myQuantity )
-   console.log("compo ===>" , myCompo);
+ 
    
 
    useEffect(()=> {
@@ -180,7 +164,11 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     position: "absolute",
     zIndex : 2,
-    justifyContent : "flex-start"
+    justifyContent : "flex-start",
+    borderBottomColor : themeColors.primaryGray,
+    borderStyle : "solid",
+    borderBottomWidth : 4
+
   },
   wrapper: {
     height: windowHeight * 0.14,
@@ -198,7 +186,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,
-    zIndex : 2
+    zIndex : 2,
+ 
   },
 });
 export default CheeseCard;

@@ -1,0 +1,246 @@
+import { Ingrediant , Address , User , Panier , Invoice , Status , Product, IngrediantStocked} from "./PizzaClientDataList";
+
+export const listIngrediants : IngrediantStocked[]  = [
+  {
+    ingrediantId: "1415255",
+    name: "Basilic",
+    stock: 5000,
+    type: "Légume",
+    price: 2,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Carotte",
+    stock: 5000,
+    type: "Légume",
+    price: 2,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Onion",
+    stock: 5000,
+    type: "Légume",
+    price: 3,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Laitue",
+    stock: 5000,
+    type: "Légume",
+    price: 5,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Poivre",
+    stock: 5000,
+    type: "Légume",
+    price: 4,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Champinion",
+    stock: 5000,
+    type: "Légume",
+    price: 2,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Gruyère",
+    stock: 5000,
+    type: "Cheese",
+    price: 2,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Bleu d'Auvergne",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Pélardon",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Munster",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Munster",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Brie de Meaux",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+  },
+  {
+    ingrediantId: "14141455 ",
+    name: "Scalope",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+  },
+  {
+    ingrediantId: "1425263",
+    name: "Poulpe",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+  },
+  {
+    ingrediantId: "258563",
+    name: "Thon",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+  },
+  {
+    ingrediantId: "585214",
+    name: "Cordon Blue",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+  },
+  {
+    ingrediantId: "4475522",
+    name: "Chawarma",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+  },
+  {
+    ingrediantId: "477656994",
+    name: "Scalope panée",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+  },
+];
+
+export const listIngrediantsPizza : Ingrediant[]  = [
+    {
+      ingrediantId: "1415255",
+      name: "Basilic",
+      stock: 5000,
+      type: "Légume",
+      price: 2,
+      count : 2
+    },
+    {
+      ingrediantId: "1415255",
+      name: "Laitue",
+      stock: 5000,
+      type: "Légume",
+      price: 5,
+      count : 2
+
+    },
+
+    {
+      ingrediantId: "1415255",
+      name: "Champinion",
+      stock: 5000,
+      type: "Légume",
+      price: 2,      
+      count : 3
+    },
+
+    {
+      ingrediantId: "1415255",
+      name: "Munster",
+      stock: 5000,
+      type: "Cheese",
+      price: 6,
+      count : 4
+
+    },
+
+    {
+      ingrediantId: "1415255",
+      name: "Brie de Meaux",
+      stock: 5000,
+      type: "Cheese",
+      price: 6,
+      count : 3
+
+    },
+    {
+      ingrediantId: "14141455 ",
+      name: "Scalope",
+      stock: 6000,
+      type: "Viande",
+      price: 7,
+      count : 8
+
+    },
+    {
+      ingrediantId: "585214",
+      name: "Cordon Blue",
+      stock: 6000,
+      type: "Viande",
+      price: 7,
+      count : 2
+
+    },
+  ];
+  
+
+
+export const address1 : Address = {
+    addressId : "141452",
+    address : "4020 Avenue Yasser arafet Sahloul",
+    latitude : 14 , 
+    longtitude : 12,
+}
+export const address2 : Address = {
+    addressId : "141452",
+    address : "4020 Avenue Med ali hammi Khzema",
+    latitude : 14 , 
+    longtitude : 12,
+}
+export const invoice : Invoice = {
+    invoiceId : "1455522",
+    date : "01/01/2023",
+}
+
+export const product1 : Product = {
+    productId : "145222022",
+    price : 8, 
+    quantity : 2,
+    ingrediant : listIngrediantsPizza
+}
+export const product2 : Product = {
+    productId : "145222021",
+    price : 8, 
+    quantity : 2,
+    ingrediant : listIngrediantsPizza
+}
+export const panier : Panier = {
+    panierId: "14587477",
+    invoice: invoice,
+    status: Status.Placed,
+    product : [product1 , product2]
+}
+
+
+export const user : User = {
+   userId : "14125257",
+    name : "killian",
+    lastName : "Mbappé",
+    phoneNumber : 58852211,
+    email : "killian@gmail.com",
+    address : [address1 , address2],
+    panier : panier
+}

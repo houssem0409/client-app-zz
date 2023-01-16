@@ -1,12 +1,14 @@
-interface User {
+export interface User {
   userId: string;
   name: string;
   lastName: string;
   phoneNumber: number;
   email: string;
+  address : Address[],
+  panier : Panier
 }
 
-interface Address {
+export interface Address {
   addressId: string;
   address: string;
   latitude: number;
@@ -18,22 +20,33 @@ interface User_Address {
   user: User;
 }
 
-interface Panier {
+export interface Panier {
   panierId: string;
-  user: User;
+  product : Product[]
   invoice: Invoice;
   status: Status;
 }
 
-interface Product {
+export interface Product {
   productId: string;
   quantity: number;
   price: number;
+  ingrediant : Ingrediant[]
 }
-interface Ingrediant {
-  IngrediantId: string;
+export interface Ingrediant {
+  ingrediantId: string;
   name: string;
   stock: number;
+  type : string;
+  price : number;
+  count : number
+}
+export interface IngrediantStocked {
+  ingrediantId: string;
+  name: string;
+  stock: number;
+  type : string;
+  price : number;
 }
 
 interface Product_Ingrediant {
@@ -41,11 +54,11 @@ interface Product_Ingrediant {
   product: Product;
   ingrediant: Ingrediant;
 }
-interface Invoice {
+export interface Invoice {
   invoiceId: string;
   date: string;
 }
-enum Status {
+export enum Status {
   Placed = "Placed",
   Accepted = "Accepted",
   Prepared = "Prepared",

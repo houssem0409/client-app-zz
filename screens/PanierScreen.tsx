@@ -1,81 +1,169 @@
-import React, { useState } from "react";
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  StyleSheet,
-  Text,
-  TextInput,
-  Touchable,
-  TouchableOpacity,
-  View,
-  Button,
-  Image,
-  Pressable,
-} from "react-native";
+import React, { useEffect, useState } from "react";
+import { StyleSheet, Text, View, Pressable, Modal, TouchableOpacity } from "react-native";
 
-import ConfirmCode from "../components/ConfirmCode";
 import Checkbox from "expo-checkbox";
 import { themeColors } from "../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/AntDesign";
 import { Dimensions } from "react-native";
-import HomeHeader from "../components/headers/HomeHeader";
 import HomeHead from "../components/headers/HomeHead";
-import NextButton from "../components/Buttons/NextButton";
 import IconExclamation from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import PannierHeader from "../components/headers/PannierHeader";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
+import ModalEditAddress from "../components/modals/ModalEditAddress";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [payement, setPayement] = useState(true);
+  const [modelHiddenAddress , setModelHiddenAddress] = useState(false)
 
+  const { setSellingType, sellingType, userData, setUserData } =
+    React.useContext(TodoContext) as TodoContextType;
+  const [panierState, setPanierState] = useState<Panier>(userData.panier);
+  const [ProductListState, setProductListState] = useState<Product[]>(
+    panierState.product
+  );
+  const [pizzaPrice, setPizzaPrice] = useState();
+
+  function totalPrice(ProductListState: Product[]) {
+    let total: number = 0;
+    ProductListState.map((prod: Product) => {
+      let totalPizza: number = prod.price;
+      prod.ingrediant.map((ing: Ingrediant) => {
+        totalPizza =  (totalPizza + ing.price * ing.count);
+      });
+      total = total + totalPizza * prod.quantity;
+    });
+    return total;
+  }
+
+  console.log("product list ====>" , ProductListState);
+  
+  function OnepizzaPriceCaluculate(prod: Product) {
+    let total: number = prod.price;
+    prod.ingrediant.map((ing: Ingrediant) => {
+      total = total + ing.price * ing.count;
+    });
+    return total;
+  }
+
+
+  function pizzaComposition(prod: Product) {
+    const textCompo = prod.ingrediant.reduce((acc, val) => {
+      if (val) {
+        return acc + val.count + " X " + val.name + " ";
+      }
+      return acc;
+    }, "")
+    return textCompo
+   
+    
+  }
+
+  const addQuantity = (prod : Product) => {
+    console.log("adding quantity");
+    console.log("prod ===>",ProductListState);
+    
+    
+    // const p = ProductListState.map((p : Product) => {if(p.productId == prod.productId)  {  return p.quantity = p.quantity + 1 } return p.quantity } )   
+    // console.log("p ===>" , p);
+    const newArray = ProductListState.find((p) => p.productId == prod.productId )
+    const deletedArray = ProductListState.filter((p) => p.productId != prod.productId )
+    console.log('newArray',newArray);
+    console.log('deletedArray',deletedArray);
+    
+
+
+    setProductListState([...deletedArray,{...newArray, quantity: prod.quantity+1}])
+  }
+
+     
+
+  useEffect(() => {}, []);
   return (
+    <View style={{ flex : 1}}>
+
     <View style={styles.container}>
       <View style={styles.header}>
         <PannierHeader props={pizzaPriceSize} />
       </View>
       <View style={styles.head}>
-        <HomeHead />
+        <HomeHead  setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress} />
       </View>
       <View style={styles.orderTitle}>
         <Text style={styles.orderSummarytext}>Panier</Text>
-        <Text style={styles.orderidText}>Order id 124410</Text>
+        <Text style={styles.orderidText}>Order id {panierState.panierId}</Text>
       </View>
-      <View style={{ height: "32%" }}>
+      <View style={{ height: "32%", width: "100%" }}>
         <ScrollView style={{ height: "18%" }}>
-          <View style={styles.pizzaDescription}>
-            <View>
-              <View style={{ display: "flex", flexDirection: "row" }}>
-                <Text
-                  style={{
-                    fontSize: 10,
-                    fontWeight: "700",
-                    marginTop: 8,
-                    color: "#676767",
-                  }}
-                >
-                  1.
+          {ProductListState.length ? (
+            ProductListState.map((prod, index) => (
+              <View key={index} style={styles.pizzaDescription}>
+                <View style={{width : "60%"}}>
+                  <View
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      width: "70%",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 10,
+                        fontWeight: "700",
+                        marginTop: 8,
+                        color: "#676767",
+                      }}
+                    >
+                      1.
+                    </Text>
+                    <Text style={styles.textPizzaSize}>Pizza 28 cm</Text>
+                  </View>
+                  <View
+                    style={{
+                      marginLeft: 10,
+                      width: "70%",
+                      justifyContent: "center",
+                    }}
+                  >
+
+                        <Text
+                          key={index}
+                          style={{
+                            fontSize: 12,
+                            fontWeight: "400",
+                            width : "100%",
+                            alignSelf : "flex-start",
+                            marginLeft : 15
+                          }}
+                        >
+                          {pizzaComposition(prod)}
+                        </Text>
+                  
+                  </View>
+                </View>
+                <Text style={styles.textPizzaPrice}>
+                  {OnepizzaPriceCaluculate(prod)} DT
                 </Text>
-                <Text style={styles.textPizzaSize}>Pizza 28 cm</Text>
+                <View style={styles.quantityView}>
+                  <Pressable style={styles.btnquantity}>
+                    <Text style={styles.pizzaQuatityText}>-</Text>
+                  </Pressable>
+                  <Text style={styles.pizzaQuatityText}>{prod.quantity}</Text>
+                  <Pressable style={styles.btnquantity}>
+                    <Text style={styles.pizzaQuatityText} onPress={() => addQuantity(prod) }>+</Text>
+                  </Pressable>
+                </View>
               </View>
-              <Text style={{ fontSize: 12, fontWeight: "400", marginLeft: 10 }}>
-                Thon , Pepperoni , Scalope
-              </Text>
-            </View>
-            <Text style={styles.textPizzaPrice}>16.200</Text>
-            <View style={styles.quantityView}>
-              <Pressable style={styles.btnquantity}>
-                <Text style={styles.pizzaQuatityText}>-</Text>
-              </Pressable>
-              <Text style={styles.pizzaQuatityText}>1</Text>
-              <Pressable style={styles.btnquantity}>
-                <Text style={styles.pizzaQuatityText}>+</Text>
-              </Pressable>
-            </View>
-          </View>
-          <View style={styles.pizzaDescription}>
+            ))
+          ) : (
+            <></>
+          )}
+
+          {/* <View style={styles.pizzaDescription}>
             <View>
               <View style={{ display: "flex", flexDirection: "row" }}>
                 <Text
@@ -104,7 +192,7 @@ export const PanierScreen = ({ navigation }: any) => {
                 <Text style={styles.pizzaQuatityText}>+</Text>
               </Pressable>
             </View>
-          </View>
+          </View> */}
         </ScrollView>
         <View style={styles.deliveryView}>
           <Text style={styles.deliveryText}>Delivery </Text>
@@ -125,7 +213,9 @@ export const PanierScreen = ({ navigation }: any) => {
         ></View>
         <View style={styles.ViewTotal}>
           <Text style={styles.TotalText}>Total</Text>
-          <Text style={styles.TotalTextNumber}>19.200</Text>
+          <Text style={styles.TotalTextNumber}>
+            {totalPrice(ProductListState)} DT
+          </Text>
         </View>
       </View>
       <View style={{ height: "24%" }}>
@@ -150,7 +240,11 @@ export const PanierScreen = ({ navigation }: any) => {
             marginTop: 5,
           }}
         >
-          <IconExclamation name="exclamationcircle" color={themeColors.InsufissantSoldeColor} size={14} />
+          <IconExclamation
+            name="exclamationcircle"
+            color={themeColors.InsufissantSoldeColor}
+            size={14}
+          />
           <Text
             style={{
               fontSize: 12,
@@ -174,6 +268,28 @@ export const PanierScreen = ({ navigation }: any) => {
         </Pressable>
       </View>
     </View>
+    <View>
+        <Modal
+          visible={modelHiddenAddress}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <TouchableOpacity
+            testID="ModalbackgroundTouch"
+            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+          >
+             <ModalEditAddress
+              setModelHiddenAddress={setModelHiddenAddress}
+              modelHiddenAddress={modelHiddenAddress}
+             
+            />
+           
+          </TouchableOpacity>
+        </Modal>
+      </View>
+    </View>
+
   );
 };
 const styles = StyleSheet.create({
@@ -208,6 +324,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     marginTop: 20,
+    width: "100%",
   },
   quantityView: {
     display: "flex",

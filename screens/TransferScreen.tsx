@@ -1,20 +1,13 @@
 import React from "react";
 import {
-  Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
   TextInput,
-  Touchable,
-  TouchableOpacity,
   View,
-  Button,
-  Image,
   Pressable,
   Alert,
   FlatList,
 } from "react-native";
-import ConfirmCode from "../components/ConfirmCode";
 const DATA = [
   {
     id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",

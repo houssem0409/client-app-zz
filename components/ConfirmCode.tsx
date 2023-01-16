@@ -7,7 +7,6 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
-import { themeColors } from "../utils/Theme/Colors";
 
 const styles = StyleSheet.create({
   root: {flex: 1, padding: 20},

@@ -13,13 +13,10 @@ import { CommandesScreen } from "../screens/CommandesScreen";
 import CustomSidebarMenu from "./CustomSidebarMenu";
 import TabNavigation from "./TabNavigation";
 import { ProfileScreen } from "../screens/ProfileScreen";
-import LoginScreen from "../screens/LoginScreen";
-import { VerficationCodeScreen } from "../screens/VerficationCodeScreen";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 import { WalletScreen } from "../screens/WalletScreen";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { PanierScreen } from "../screens/PanierScreen";
-import TestCamera from "../screens/TestCamera";
 import { RechargeScreen } from "../screens/RechargeScreen";
 import { PizzaDefaultScreen } from "../screens/PizzaDefaultScreen";
 import { PizzaSizeScreen } from "../screens/PizzaSizeScreen";
@@ -31,8 +28,9 @@ import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
 import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
 import ChatScreen from "../screens/ChatScreen";
-import { themeColors } from "../utils/Theme/Colors";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
+import { getUser } from "../services/User.service";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
@@ -172,6 +170,21 @@ export function RootPanierCycle() {
 }
 
 function DrawerNavigation() {
+
+  const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+
+  const getUserData = () => {
+    getUser().then((response) => {
+      setUserData(response)
+    })
+  }
+
+  React.useEffect(() => {
+     getUserData()
+  }, [])
+  
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
   return (

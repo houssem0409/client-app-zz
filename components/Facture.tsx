@@ -1,18 +1,12 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
-  FlatList,
   Image,
   Pressable,
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
-import DefaultPizza from "./DefaultPizza";
 import { themeColors } from "../utils/Theme/Colors";
 
 const Facture = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {

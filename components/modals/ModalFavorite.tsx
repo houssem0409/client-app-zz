@@ -1,21 +1,13 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
   TextInput,
-  TouchableOpacity,
-  FlatList,
-  Image,
   Pressable,
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
-import DefaultPizza from "./DefaultPizza";
-import MapView from "react-native-maps";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { themeColors } from "../utils/Theme/Colors";
+import { themeColors } from "../../utils/Theme/Colors";
 
 const UselessTextInput = (props: any) => {
   return (
@@ -28,10 +20,7 @@ const UselessTextInput = (props: any) => {
 };
 const ModalFavorite = ({
   setModelHiddenAddress,
-  modelHiddenAddress,
-  state,
-  setState,
-  setPrepare,
+
 }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (

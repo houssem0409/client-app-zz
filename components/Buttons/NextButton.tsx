@@ -1,23 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
-  FlatList,
   Pressable,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
+
 import { themeColors } from "../../utils/Theme/Colors";
 
 

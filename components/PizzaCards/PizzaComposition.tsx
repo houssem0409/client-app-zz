@@ -2,17 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
-  Text,
   StyleSheet,
-  Button,
+  
   View,
-  TextInput,
-  TouchableOpacity,
-  FlatList,
+
   Image
 } from "react-native";
-import { themeColors } from "../utils/Theme/Colors";
 
 
 
@@ -23,7 +18,7 @@ const PizzaComposition  = () => {
         <View style={styles.viewImageTopping}>
           <Image
             style={{ height: "100%", width: "100%" , resizeMode: "contain"}}
-            source={require("./../assets/pizzaTopping.png")}
+            source={require("./../../assets/pizzaTopping.png")}
           />
         </View>
       </View>

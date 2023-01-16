@@ -4,13 +4,10 @@ import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import { VerficationCodeScreen } from "../screens/VerficationCodeScreen";
 import ConfirmCode from "../components/ConfirmCode";
-import ProfileForm from "../components/ProfileForm";
-import ProfileScreen from "../screens/AutorisationScreen";
+import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
-import TabNavigation from "./TabNavigation";
 import { Image, TouchableOpacity, View } from "react-native";
-import { themeColors } from "../utils/Theme/Colors";
 
 const AppNavigator = () => {
   const NavigationDrawerStructure = (props: any) => {

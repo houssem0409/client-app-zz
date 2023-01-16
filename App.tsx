@@ -2,22 +2,21 @@ import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
 import {
   NavigationContainer,
-  ThemeProvider,
-  useNavigation,
 } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import DrawerNavigation from "./navigation/DrawerNavigation";
 import * as React from "react";
-import { Button } from "react-native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
-import RegisterScreen from "./screens/RegisterScreen";
-import { HomeScreen } from "./screens/HomeScreen";
-import TodoProvider, { TodoContext } from "./utils/Theme/ThemeContext";
+import TodoProvider from "./utils/Theme/ThemeContext";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
 export default function App() {
+
+ 
+
+  React.useEffect(() => {
+
+  }, [])
   return (
     <>
       <StatusBar backgroundColor="white" />

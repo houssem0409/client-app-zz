@@ -1,17 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
-  Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
-  FlatList,
+
   Image,
 } from "react-native";
 // import SVGImg from "./../assets/pizza.svg";
-import { themeColors } from "../utils/Theme/Colors";
 
 const DefaultPizza = ({ modalhidden }: any) => {
   return (
@@ -19,7 +13,7 @@ const DefaultPizza = ({ modalhidden }: any) => {
       <View style={styles.viewImageTopping}>
       <Image
             style={{ height: "100%", width: "100%" , resizeMode: "contain"}}
-            source={require("./../assets/pizza-model.png")}
+            source={require("./../../assets/pizza-model.png")}
           />
       </View>
     </View>

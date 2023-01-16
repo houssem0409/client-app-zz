@@ -1,21 +1,15 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
 import {
-  Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
-  Touchable,
   TouchableOpacity,
   View,
-  Button,
   Image,
   Pressable,
   Modal,
 } from "react-native";
-import Icon from "react-native-vector-icons/AntDesign";
-import DefaultPizzaCommande from "../components/DefaultPizzaCommande";
+
 import Facture from "../components/Facture";
 import PannierHeader from "../components/headers/PannierHeader";
 import { themeColors } from "../utils/Theme/Colors";

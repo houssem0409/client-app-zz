@@ -1,43 +1,21 @@
 import React, { useState } from "react";
 import {
-  Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
-  Touchable,
   TouchableOpacity,
   View,
-  Button,
   Image,
   Pressable,
-  FlatList,
-  ScrollView,
-  SafeAreaView,
   Modal,
 } from "react-native";
 import Icon from "react-native-vector-icons/Entypo";
-import IconAnt from "react-native-vector-icons/AntDesign";
-
-import ConfirmCode from "../components/ConfirmCode";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
-import CheeseCard from "../components/ingredients/CheeseCard";
-import LegumeCard from "../components/ingredients/LegumeCard";
-import MainIngredientCard from "../components/ingredients/MainIngredientCard";
-import ListCheese from "../components/ListIngredients/ListCheese";
-import TabNavigation from "../navigation/TabNavigation";
 import { Dimensions } from "react-native";
-import ListLegume from "../components/ListIngredients/ListLegume";
-import PizzaComposition from "../components/PizzaComposition";
-import IngrediantsComposition from "../components/ListIngredients/IngrediantsComposition";
 import NextButton from "../components/Buttons/NextButton";
-import DefaultPizza from "../components/DefaultPizza";
-import DefaultPizzaCommande from "../components/DefaultPizzaCommande";
 import { NavigationContext } from "@react-navigation/native";
-import Facture from "../components/Facture";
-import ModalEditAddress from "../components/ModalEditAddress";
-import ModalFavorite from "../components/ModalFavorite";
+import ModalEditAddress from "../components/modals/ModalEditAddress";
+import ModalFavorite from "../components/modals/ModalFavorite";
 // import SVGImg from "./../assets/pizza.svg";
 import { themeColors } from "../utils/Theme/Colors";
 

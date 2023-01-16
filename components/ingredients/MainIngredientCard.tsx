@@ -1,24 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
   Pressable,
   Image,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
-import Icon from "react-native-vector-icons/AntDesign";
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -204,7 +191,10 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     position: "absolute",
     zIndex : 2,
-    justifyContent : "flex-start"
+    justifyContent : "flex-start",
+    borderBottomColor : themeColors.primaryColor,
+    borderStyle : "solid",
+    borderBottomWidth : 4
   },
   wrapper: {
     height: windowHeight * 0.14,

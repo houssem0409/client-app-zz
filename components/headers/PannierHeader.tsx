@@ -1,24 +1,10 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
-  Image,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
 import Icon from "react-native-vector-icons/Entypo";
-import IconCircle from "react-native-vector-icons/AntDesign";
 import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 

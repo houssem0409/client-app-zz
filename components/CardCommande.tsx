@@ -1,14 +1,9 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
-  FlatList,
-  Image,
+
 } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 

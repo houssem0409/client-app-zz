@@ -12,10 +12,10 @@ import {
   Pressable,
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
-import DefaultPizza from "./DefaultPizza";
+import DefaultPizza from "../PizzaCards/DefaultPizza";
 import MapView from "react-native-maps";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { themeColors } from "../utils/Theme/Colors";
+import { themeColors } from "../../utils/Theme/Colors";
 
 const UselessTextInput = (props: any) => {
   return (
@@ -26,7 +26,7 @@ const UselessTextInput = (props: any) => {
     />
   );
 };
-const ModalEditAddress = ({
+const ModalStore = ({
   setModelHiddenAddress,
   modelHiddenAddress,
   state,
@@ -36,16 +36,16 @@ const ModalEditAddress = ({
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (
     <View style={[styles.container]}>
+              <Pressable style={{height : 0 , width : "30%" , alignSelf : "center" , borderWidth : 1 , borderColor : "black"  }}></Pressable>
+
       <View style={{ alignSelf: "flex-end" }}>
         <Pressable onPress={() => setModelHiddenAddress(false)}>
           <Text>Fermer</Text>
         </Pressable>
+        
       </View>
       <View style={styles.modalWrapper}>
-        <Text style={styles.addressText}>Address </Text>
-        <View style={styles.mapWrapper}>
-          <MapView style={styles.map} />
-        </View>
+       
 
         <View>
           <UselessTextInput
@@ -77,11 +77,11 @@ const ModalEditAddress = ({
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "30%",
+    marginTop: "66%",
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: "90%",
+    height: "100%",
     borderRadius: 15,
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
@@ -118,4 +118,4 @@ const styles = StyleSheet.create({
   },
   btnSaveText: { fontSize: 20, fontWeight: "700" },
 });
-export default ModalEditAddress;
+export default ModalStore;

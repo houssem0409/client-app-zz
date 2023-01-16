@@ -1,45 +1,30 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  SafeAreaView,
-  Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
   ScrollView,
   Pressable,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
-import Icon from "react-native-vector-icons/AntDesign";
+
 import CheeseCard from "../ingredients/CheeseCard";
-import { themeColors } from "../../utils/Theme/Colors";
+import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
+import { getIngrediants } from "../../services/Ingrediant.service";
 
 
 const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposition }: any) => {
   const [pizzaQuantity , setPizzaQuantity] = useState(1)
-
-
-  const list = [
-    { name: "Gruyère", weight: "200gr", price: 7 },
-    { name: "Munster", weight: "200gr", price: 8  },
-    { name: "Pélardon", weight: "200gr", price: 4 },
-    { name: "Brie de Meaux", weight: "200gr", price: 5 },
-    { name: "Charolais", weight: "200gr", price: 4  },
-    { name: "Bleu d'Auvergne", weight: "200gr", price: 2 },
-  ];
+  const [ingrediantList , setIngrediantList] = useState<Ingrediant[]>()
   const scrollView = useRef();
 
-  console.log("the quantity",pizzaQuantity);
-  console.log("composition ======***********----------->" , composition);
+    const getIgrediantList = () => {
+      getIngrediants().then((response) => {
+        setIngrediantList(response)
+      })
+    }
 
+  useEffect(() => {
+      getIgrediantList()
+  }, [])
   
   return (
     <ScrollView
@@ -50,7 +35,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposi
       }}
     >
       <View style={styles.container}>
-        {list.map((c, index) => (
+        {ingrediantList?.length ? ingrediantList?.filter((ingrediant ) => ingrediant.type == "Cheese").map((c, index) => (
           <View key={index}>
             <Pressable key={index} onPress={() => { 
               setClickedCheese(c) 
@@ -58,7 +43,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposi
               <CheeseCard key={index} props={c} clickedCheese={clickedCheese} setPizzaQuantity={setPizzaQuantity}  pizzaQuantity={pizzaQuantity} composition={composition} setComposition={setComposition}/>
             </Pressable>
           </View>
-        ))}
+        )) : <></>}
       </View>
     </ScrollView>
   );

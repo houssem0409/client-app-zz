@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import {View , StyleSheet , Button , Text , TextInput , Image} from 'react-native';
-import ProfileForm from '../components/ProfileForm';
-import { themeColors } from "../utils/Theme/Colors";
+import {View , StyleSheet  , Text , Image} from 'react-native';
+import ProfileForm from '../components/Profile/ProfileForm';
 
 function RegisterScreen({navigation} : any)  {
 

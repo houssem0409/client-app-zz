@@ -1,26 +1,24 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
   TextInput,
   TouchableOpacity,
+  Pressable,
+  GestureResponderEvent,
 } from "react-native";
 import {
   Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
+
 } from "formik";
 import Icon from 'react-native-vector-icons/AntDesign';
-import { themeColors } from "../utils/Theme/Colors";
+import { themeColors } from "../../utils/Theme/Colors";
 
 
 const ProfileForm = ({ navigation }: any) => {
+  
+  
   return (
     <View style={styles.container}>
       <View style={styles.formwrapper}>
@@ -29,6 +27,7 @@ const ProfileForm = ({ navigation }: any) => {
           initialValues={{
             fullName: "",
             email: "",
+            phonenumber : ""
           }}
           onSubmit={(values) => console.log(values)}
         >
@@ -49,9 +48,11 @@ const ProfileForm = ({ navigation }: any) => {
                 value={values.email}
               />
               <TextInput
-                editable={false}
+                placeholder="9800000"
                 style={styles.textinput}
-                value="9800000"
+                onChangeText={handleChange("phonenumber")}
+                onBlur={handleBlur("phonenumber")}
+                value={values.phonenumber}
               />
               <TouchableOpacity style={styles.adressecontainer} onPress={() => navigation.navigate("DrawerNavigation")}>
                 <Text style={styles.submitadresse}>Votre Adresse</Text>
@@ -60,9 +61,9 @@ const ProfileForm = ({ navigation }: any) => {
               <View style={{height : "40%"}}>
 
               </View>
-               <TouchableOpacity style={styles.sauvegardecontainer}>
-                <Text style={styles.submitsauvgarde}>Sauvegarder</Text>
-              </TouchableOpacity>
+               <Pressable style={styles.sauvegardecontainer} onPress={() => handleSubmit()}>
+                <Text style={styles.submitsauvgarde} >Sauvegarder</Text>
+              </Pressable>
             </View>
           )}
         </Formik>

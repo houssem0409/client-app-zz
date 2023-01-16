@@ -1,7 +1,6 @@
 import { Camera, CameraType } from 'expo-camera';
 import { useState } from 'react';
-import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { themeColors } from "../utils/Theme/Colors";
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 function TestCamera() {
   const [type, setType] = useState(CameraType.back);

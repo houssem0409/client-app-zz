@@ -1,22 +1,15 @@
 import React, { useState } from "react";
 import {
-  Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
-  Touchable,
-  TouchableOpacity,
+  
   View,
-  Button,
-  Image,
+
   Pressable,
 } from "react-native";
-import ConfirmCode from "../components/ConfirmCode";
 import Icon from "react-native-vector-icons/AntDesign";
 import CardCommande from "../components/CardCommande";
 import { ScrollView } from "react-native-gesture-handler";
-import { themeColors } from "../utils/Theme/Colors";
 
 const onTheWayOrder = {
   day: "05",

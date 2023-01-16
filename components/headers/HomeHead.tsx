@@ -1,23 +1,12 @@
 import React, { useEffect, useState } from "react";
 import {
-  SafeAreaView,
   Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
   Image,
   Pressable,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
+
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconPencil from "react-native-vector-icons/Feather";
@@ -25,7 +14,7 @@ import IconBox from "react-native-vector-icons/Octicons";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGimage from "./../../assets/delivery.svg"
 const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
-  const { colors, setSellingType, sellingType } = React.useContext(
+  const {  setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
 

@@ -14,8 +14,8 @@ import IconSend from "react-native-vector-icons/Ionicons";
 
 import IconLocation from "react-native-vector-icons/Entypo";
 import { ScrollView, TextInput } from "react-native-gesture-handler";
-import ModalFavorite from "../components/ModalFavorite";
-import ModalPosition from "../components/ModalPosition";
+import ModalFavorite from "../components/modals/ModalFavorite";
+import ModalPosition from "../components/modals/ModalPosition";
 import { themeColors } from "../utils/Theme/Colors";
 
 function ChatScreen({ navigation }: any) {

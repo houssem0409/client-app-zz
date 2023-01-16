@@ -1,19 +1,12 @@
 import React from "react";
 import {
-  Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
-  Touchable,
-  TouchableOpacity,
   View,
-  Button,
   Image,
   Pressable,
   Alert,
 } from "react-native";
-import ConfirmCode from "../components/ConfirmCode";
 import { themeColors } from "../utils/Theme/Colors";
 
 import Icon from "react-native-vector-icons/AntDesign";

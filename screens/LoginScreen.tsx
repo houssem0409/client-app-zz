@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-import { themeColors } from "../utils/Theme/Colors";
+import React from "react";
 
 import { View, StyleSheet, Text, Button, TextInput, Image, Pressable } from "react-native";
 function LoginScreen({ navigation } :   any ) {
