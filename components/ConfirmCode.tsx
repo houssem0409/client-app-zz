@@ -20,9 +20,15 @@ const styles = StyleSheet.create({
     borderRadius : 5,
     borderColor: '#00000030',
     textAlign: 'center',
+    justifyContent : "center",
+    textAlignVertical : "center"
+
+    
   },
   focusCell: {
+    textAlign : "center",
     borderColor: '#000',
+    textAlignVertical : "center"
   },
 });
 

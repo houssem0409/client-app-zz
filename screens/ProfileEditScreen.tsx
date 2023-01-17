@@ -24,79 +24,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     height: "100%",
   },
-  viewProfileInfo: {
-    height: "10%",
-    width: "90%",
-    justifyContent: "space-between",
-    display: "flex",
-    flexDirection: "row",
-    padding: 10,
-    marginTop: 50,
-  },
-  textProfileInfo: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  textView : {
-    height : 48,
-    width : "80%",
-    backgroundColor : themeColors.secondaryColor,
-    margin : 5,
-    justifyContent : "center",
-    paddingLeft : 20,
-    borderRadius : 6,
-    shadowColor : "rgba(0, 0, 0, 0.160784)",
-    shadowOffset: {width: -2, height: 4},
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 20,
-
-  },
-  textViewAddress : {
-    height : 116,
-    width : "80%",
-    backgroundColor : themeColors.secondaryColor,
-    margin : 5,
-    justifyContent : "space-between",
-    display : "flex",
-    flexDirection : "row",
-    paddingLeft : 20,
-    borderRadius : 6,
-    shadowColor : "rgba(0, 0, 0, 0.160784)",
-    shadowOffset: {width: -2, height: 4},
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 20,
 
 
-    
-    
-    
-  },
-  textViewWrapper : {
-    height : "100%",
-    justifyContent : "center",
-    padding : 10,
-    
-    
-  },
-  editView : {
-    height : 25,
-    width : 48,
-    backgroundColor : themeColors.primaryColor,
-    borderRadius : 2,
-    justifyContent : "center",
-    alignItems : "center", 
-    margin : 10
 
-  },
-  textInfo : {
-    fontSize: 16,
-    fontWeight: "700",
-    margin : 2
-  },
-  editText : {
-    fontSize: 12,
-    fontWeight: "700",
-  }
+
 });

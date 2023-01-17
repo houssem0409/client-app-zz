@@ -9,8 +9,12 @@ import {
 import Icon from "react-native-vector-icons/AntDesign";
 import DefaultPizza from "./DefaultPizza";
 import { themeColors } from "../../utils/Theme/Colors";
+import AppText from "../Buttons/AppText";
+import AppButton from "../Buttons/AppButton";
 
 const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {
+  const [myQuantity , setMyQuantity] = useState(1)
+  const [pizzaSize , setPizzaSize] = useState("S")
 
   console.log("state value ===> " , state);
   
@@ -28,15 +32,41 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
         <DefaultPizza />
       </View>
       <View style={styles.pizzaDetails}>
-        <Text style={styles.pizzaTitle}>Pizza Thon</Text>
+      <AppText fontSize={16} fontWeight={700}>
+      Pizza Thon
+            </AppText>
         <View style={styles.ViewPizzaQuantity}>
-          <Pressable style={styles.moinsBtn}>
-            <Text style={styles.moinsBtnText}>-</Text>
-          </Pressable>
-          <Text style={{ fontSize: 14, fontWeight: "700" }}>1</Text>
-          <Pressable style={styles.plusBtn}>
-            <Text style={styles.plusBtnText}>+</Text>
-          </Pressable>
+        <AppButton
+              onPress={() => {
+                const newQuantity = myQuantity - 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
+              }}
+              title={"-"}
+              color={themeColors.primaryGray}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
+            <AppText fontSize={18} fontWeight={700}>
+              {myQuantity}
+            </AppText>
+            <AppButton
+              onPress={() => {
+                const newQuantity = myQuantity + 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
+              }}
+              title={"+"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
         </View>
       </View>
       <View style={{ marginLeft: 25, marginTop: 10 }}>
@@ -46,14 +76,10 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
       </View>
       <View style={styles.pizzaSelectSizePersonaliserView}>
         <Pressable style={styles.smallMediumLargebtn}>
-          <Text style={styles.smlText}>S</Text>
-          <Text style={styles.smlText}>M</Text>
-          <Text style={styles.smlText}>L</Text>
-          <View
-            style={styles.sizeSelector}
-          >
-            <Text>T</Text>
-          </View>
+          <Text style={styles.smlText} onPress={() => setPizzaSize("S")}>S</Text>
+          <Text style={styles.smlText} onPress={() => setPizzaSize("M")}>M</Text>
+          <Text style={styles.smlText} onPress={() => setPizzaSize("L")}>L</Text>
+        
         </Pressable>
         <Pressable
           style={styles.personaliserBtn}
@@ -64,6 +90,11 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
         >
           <Text style={styles.personaliserText}>Personaliser</Text>
         </Pressable>
+        <View
+            style={[pizzaSize == "S" && {marginLeft : 10} , pizzaSize == "M" &&{marginLeft : 57} , pizzaSize == "L" && {marginLeft : 100} ,styles.sizeSelector]}
+          >
+            <Text style={styles.smlText}>{pizzaSize}</Text>
+          </View>
       </View>
       <View
         style={styles.priceView}
@@ -99,7 +130,6 @@ const styles = StyleSheet.create({
   closebtn: {
     height: 25,
     width: 25,
-    backgroundColor: "yellow",
     justifyContent: "center",
     alignSelf: "flex-end",
     borderRadius: 12,
@@ -120,12 +150,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-evenly",
     width: "30%",
   },
-  moinsBtn: {
-    height: 20,
-    width: 20,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 10,
-  },
+
   plusBtn: {
     height: 20,
     width: 20,
@@ -153,10 +178,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginTop: 15,
+
   },
   smallMediumLargebtn: {
     height: 34,
-    width: 117,
+    width: "30%",
     backgroundColor: "#FFF8EF",
     marginLeft: 20,
     borderRadius: 22,
@@ -164,8 +190,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingLeft: 5,
-    paddingRight: 5,
+    paddingLeft: 10,
+    paddingRight: 10,
   },
   smlText : { fontSize: 14, fontWeight: "700" },
   sizeSelector : {
@@ -179,6 +205,9 @@ const styles = StyleSheet.create({
     borderColor: "#FBDEB9",
     borderStyle: "solid",
     borderWidth: 1,
+    
+  
+    
   },
   personaliserBtn : {
     height: 27,
@@ -210,6 +239,18 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  commanderText : { fontSize: 20, fontWeight: "700", lineHeight: 24 }
+  commanderText : { 
+    fontSize: 20,
+     fontWeight: "700", lineHeight: 24
+     },
+     moinsBtn: {
+      height: 22,
+      width: 22,
+      backgroundColor: themeColors.primaryColor,
+      borderRadius: 10,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+ 
 });
 export default DefaultPizzaCommande;

@@ -12,6 +12,7 @@ import PannierHeader from "../components/headers/PannierHeader";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
+import AppButton from "../components/Buttons/AppButton";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -69,19 +70,27 @@ export const PanierScreen = ({ navigation }: any) => {
     
     // const p = ProductListState.map((p : Product) => {if(p.productId == prod.productId)  {  return p.quantity = p.quantity + 1 } return p.quantity } )   
     // console.log("p ===>" , p);
-    const newArray = ProductListState.find((p) => p.productId == prod.productId )
-    const deletedArray = ProductListState.filter((p) => p.productId != prod.productId )
-    console.log('newArray',newArray);
-    console.log('deletedArray',deletedArray);
+    setProductListState(ProductListState , )
+   ProductListState.map((p) =>{
+      if( p.productId == prod.productId){
+        
+        p.quantity = p.quantity + 1
+      } 
+
+      })
+      console.log("************************************",ProductListState);
+      
+      
+      
     
-
-
-    setProductListState([...deletedArray,{...newArray, quantity: prod.quantity+1}])
+   setProductListState(ProductListState => ProductListState)
   }
 
      
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+
+  }, []);
   return (
     <View style={{ flex : 1}}>
 
@@ -97,7 +106,8 @@ export const PanierScreen = ({ navigation }: any) => {
         <Text style={styles.orderidText}>Order id {panierState.panierId}</Text>
       </View>
       <View style={{ height: "32%", width: "100%" }}>
-        <ScrollView style={{ height: "18%" }}>
+        <ScrollView   showsVerticalScrollIndicator={false}
+               style={{ height: "18%" }}>
           {ProductListState.length ? (
             ProductListState.map((prod, index) => (
               <View key={index} style={styles.pizzaDescription}>
@@ -227,7 +237,7 @@ export const PanierScreen = ({ navigation }: any) => {
           <Checkbox value={false} color="#757575" style={styles.checkbox} />
           <Text style={styles.textPayer}>Payer avec votre wallet</Text>
           <Pressable style={styles.Rechargebtn}>
-            <Text style={{ fontSize: 11, fontWeight: "700", lineHeight: 13 }}>
+            <Text style={{ fontSize: 11, fontWeight: "700", lineHeight: 13  }}>
               Recharger
             </Text>
           </Pressable>
@@ -260,12 +270,23 @@ export const PanierScreen = ({ navigation }: any) => {
       <View
         style={{ height: "8%", justifyContent: "space-evenly", marginTop: 20 }}
       >
-        <Pressable
+         <AppButton
+             onPress={() => navigation.navigate("ValidPayement")}
+              title={"Suivant" }
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth={700}
+              style={styles.nextbtn}
+              width="49%"
+            />
+        
+        {/* <Pressable
           style={styles.nextbtn}
           onPress={() => navigation.navigate("ValidPayement")}
         >
           <Text style={styles.textnextbtn}>Suivant</Text>
-        </Pressable>
+        </Pressable> */}
       </View>
     </View>
     <View>
@@ -438,7 +459,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: "center",
     alignItems: "center",
-    marginLeft: 50,
+    marginLeft: "10%",
+
   },
   nextbtn: {
     height: 40,

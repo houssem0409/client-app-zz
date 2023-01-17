@@ -25,7 +25,7 @@ const ModalFavorite = ({
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (
     <View style={[styles.container]}>
-      <View style={{ alignSelf: "flex-end" }}>
+      <View style={{ alignSelf: "flex-end" , marginBottom : 15 }}>
         <Pressable onPress={() => setModelHiddenAddress(false)}>
           <Text>Fermer</Text>
         </Pressable>

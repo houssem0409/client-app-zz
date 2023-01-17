@@ -18,6 +18,7 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
 // import SVGImg from "./../assets/pizza.svg";
 import { themeColors } from "../utils/Theme/Colors";
+import AppButton from "../components/Buttons/AppButton";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -116,7 +117,7 @@ export const PizzaSizeScreen = () => {
                     pizzaPriceSize.size == 20
                       ? { backgroundColor: themeColors.primaryColor, borderWidth: 1 }
                       : { backgroundColor: themeColors.unSelectedSizeColor },
-                    styles.btn20,
+                    styles.btnSize,
                   ]}
                   onPress={() => handlePizzaSize({ size: 20, price: 4 })}
                 >
@@ -128,7 +129,7 @@ export const PizzaSizeScreen = () => {
                     pizzaPriceSize.size == 30
                       ? { backgroundColor: themeColors.primaryColor, borderWidth: 1 }
                       : { backgroundColor: themeColors.unSelectedSizeColor },
-                    styles.btn20,
+                    styles.btnSize,
                   ]}
                   onPress={(e) => handlePizzaSize({ size: 30, price: 6 })}
                 >
@@ -140,7 +141,7 @@ export const PizzaSizeScreen = () => {
                     pizzaPriceSize.size == 42
                       ? { backgroundColor: themeColors.primaryColor, borderWidth: 1 }
                       : { backgroundColor: themeColors.unSelectedSizeColor },
-                    styles.btn20,
+                    styles.btnSize,
                   ]}
                   onPress={(e) => handlePizzaSize({ size: 42, price: 8 })}
                 >
@@ -150,11 +151,15 @@ export const PizzaSizeScreen = () => {
               </View>
             </View>
 
-            <NextButton
-              navigation={navigation}
-              state={state}
-              setState={setState}
+            <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
+              title={"suivant" }
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth={700}
+              style={styles.startBtn}
+              width="49%"
             />
           </>
         </TouchableOpacity>
@@ -214,10 +219,7 @@ const styles = StyleSheet.create({
   head: {
     height: "10%",
   },
-  modelPizza: {
-    height: "100%",
-    width: "100%",
-  },
+
   sizetoppingview: {
     display: "flex",
     flexDirection: "row",
@@ -260,7 +262,7 @@ const styles = StyleSheet.create({
     height: "80%",
     width: "100%",
   },
-  btn20: {
+  btnSize: {
     height: 80,
     width: 78,
     justifyContent: "space-evenly",
@@ -269,35 +271,8 @@ const styles = StyleSheet.create({
     borderColor: "#707070",
     borderStyle: "solid",
   },
-  btn30: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  btn40: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  nextbtn: {
-    height: 40,
-    width: "84%",
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: "black",
-  },
+
+
   textSize: {
     fontSize: 19,
     fontWeight: "700",
@@ -308,11 +283,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     lineHeight: 17,
   },
-  textnextbtn: {
-    fontSize: 20,
-    fontWeight: "700",
-    lineHeight: 24,
-  },
   sizeText: {
     color: "black",
     fontSize: 12,
@@ -322,171 +292,6 @@ const styles = StyleSheet.create({
   toppingText: {
     fontSize: 12,
     lineHeight: 18,
-  },
-  selectIngredient: {
-    display: "flex",
-    flexDirection: "row",
-    height: 100,
-    width: "100%",
-    justifyContent: "center",
-    alignContent: "center",
-  },
-  ingredients: {
-    height: "90%",
-    width: "100%",
-    display: "flex",
-    flexDirection: "row",
-  },
-  ingrediantSetting: {
-    height: "35%",
-    width: "100%",
-    justifyContent: "space-between",
-    alignItems: "flex-end",
-  },
-  ingrediants: {
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "80%",
-    width: "100%",
-  },
-  viewImageTopping: {
-    height: "25%",
-    width: windowHeight * 0.4,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-  },
-  ingrediantPressable: {
-    height: 40,
-    width: 100,
-    backgroundColor: themeColors.secondaryColor,
-    alignSelf: "flex-start",
-    justifyContent: "center",
-    borderRadius: 6,
-  },
-  pressablesContainer: {
-    display: "flex",
-    flexDirection: "row",
-    height: 100,
-    width: "90%",
-    justifyContent: "space-around",
-    alignItems: "center",
-    alignContent: "center",
-  },
-  pressableText: {
-    alignSelf: "center",
-    justifyContent: "center",
-  },
-  editsavebtn: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "10%",
-    width: "100%",
-    marginTop: 40,
-  },
-  btnEdit: {
-    height: 33,
-    width: 106,
-    backgroundColor: themeColors.secondaryColor,
-    borderRadius: 24,
-    borderWidth: 0.6,
-    borderColor: themeColors.secondaryColor,
-    borderStyle: "solid",
-    justifyContent: "center",
-  },
-  btnsauvgarder: {
-    height: 33,
-    width: 215,
-    backgroundColor: themeColors.secondaryColor,
-    borderRadius: 24,
-    borderWidth: 0.6,
-    borderColor: themeColors.secondaryColor,
-    borderStyle: "solid",
-    justifyContent: "center",
-  },
-  textEdit: {
-    justifyContent: "center",
-    alignSelf: "center",
-    alignItems: "center",
-  },
-  textSauvgarder: {
-    justifyContent: "center",
-    alignSelf: "center",
-    alignItems: "center",
-  },
-  addToBasket: {
-    height: "15%",
-    width: "100%",
-    justifyContent: "flex-end",
-  },
-  basketWrapper: {
-    height: "60%",
-    width: "100%",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-  },
-  number: {
-    height: 50,
-    width: 80,
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-  },
-  addToBasketBtn: {
-    height: 50,
-    width: 263,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 6,
-    borderStyle: "solid",
-    borderColor: themeColors.TextColor,
-    borderWidth: 2,
-    justifyContent: "center",
-  },
-  plusBtn: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 11,
-  },
-  moinsBtn: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 11,
-  },
-  moinsText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  plusText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  textNumber: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  addToBasketText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  defaultPizza: {
-    height: 200,
-    width: 200,
-    backgroundColor: "red",
-    justifyContent: "center",
   },
   startBtn: {
     height: 40,
@@ -499,5 +304,6 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderWidth: 2,
     borderColor: themeColors.TextColor,
+    alignItems : "center"
   },
 });

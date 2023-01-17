@@ -10,6 +10,8 @@ import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
+import AppButton from "../Buttons/AppButton";
+import AppText from "../Buttons/AppText";
 
 const MainIngredientCard = ({ props, clickedCheese }: any) => {
   console.log("clicked cheese insiide card ===>", clickedCheese);
@@ -47,7 +49,7 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
               }}
             >
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
-                {props?.weight}
+                200 gr
               </Text>
               <Text style={{ fontWeight: "700", fontSize: 14 }}>
                 {props?.price} dt
@@ -139,37 +141,37 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
               justifyContent: "space-evenly",
             }}
           >
-            <Pressable
-              style={{
-                height: 20,
-                width: 20,
-                backgroundColor: themeColors.primaryColor,
-                borderRadius: 10,
-              }}
+             <AppButton
               onPress={() => {
-                const newQuantity= myQuantity - 1
-                setMyQuantity(newQuantity)
-                 console.log("new Quantity ==>" , myQuantity );
-                 
-            }}
-            >
-              <Text style={{ alignSelf: "center", fontWeight: "700" }}>-</Text>
-            </Pressable>
-            <Text style={{ fontWeight: "700" }}>{myQuantity}</Text>
-            <Pressable
-              style={{
-                height: 20,
-                width: 20,
-                backgroundColor: themeColors.primaryColor,
-                borderRadius: 10,
+                const newQuantity = myQuantity - 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
               }}
+              title={"-"}
+              color={themeColors.primaryGray}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
+            <AppText fontSize={18} fontWeight={700}>
+              {myQuantity}
+            </AppText>
+            <AppButton
               onPress={() => {
-                setMyQuantity((myQuantity) => myQuantity + 1)
-                 
-            }}
-            >
-              <Text style={{ alignSelf: "center", fontWeight: "700" }}>+</Text>
-            </Pressable>
+                const newQuantity = myQuantity + 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
+              }}
+              title={"+"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
           </View>
         )}
       </View>
@@ -213,6 +215,14 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,
     zIndex : 2
+  },
+  moinsBtn: {
+    height: 22,
+    width: 22,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
 export default MainIngredientCard;

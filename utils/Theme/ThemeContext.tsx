@@ -1,5 +1,6 @@
 import * as React from "react";
 import { User } from "../mock/PizzaClientDataList";
+import {user} from "../mock/IngrediantFakeData"
 export interface IColors {
   primaryColor: string;
   secondaryColor: string;
@@ -19,11 +20,11 @@ export type TodoContextType = {
 };
 export const TodoContext = React.createContext<TodoContextType | null>(null);
 
-const TodoProvider: React.FC<React.ReactNode> = ({ children }) => {
+const TodoProvider: React.FC<any> = ( {children} ) => {
   const [sellingType, setSellingType] = React.useState<Selling>({
     selling: "delivery",
   });
-  const [userData , setUserData] = React.useState<User>({})
+  const [userData , setUserData] = React.useState<User>(user)
   const [colors, setColors] = React.useState<IColors[]>([
     {
       primaryColor: "1",

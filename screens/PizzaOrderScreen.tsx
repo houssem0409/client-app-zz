@@ -20,6 +20,8 @@ import DefaultPizza from "../components/PizzaCards/DefaultPizza";
 import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { themeColors } from "../utils/Theme/Colors";
+import AppButton from "../components/Buttons/AppButton";
+import AppText from "../components/Buttons/AppText";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -64,6 +66,7 @@ export const PizzaOrderScreen = () => {
   const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress , setModelHiddenAddress] = useState(false)
+  const [myQuantity , setMyQuantity] = useState(1)
 
 
   console.log("modelHien ===>", modalhidden);
@@ -176,44 +179,80 @@ export const PizzaOrderScreen = () => {
 
             <>
               <View style={styles.editsavebtn}>
-                <Pressable
-                  style={styles.btnEdit}
-                  onPress={() => navigation.navigate("PizzaTopping")}
-                >
-                  <Text style={styles.textEdit}>Modifier</Text>
-                </Pressable>
-                <Pressable
-                  style={styles.btnsauvgarder}
-                  onPress={() => setModalSaveHidden(true)}
-                >
-                  <Text style={styles.textSauvgarder}>
-                    Sauvgarder la composition
-                  </Text>
-                </Pressable>
+              <AppButton
+                     onPress={() => navigation.navigate("PizzaTopping")}
+                      title={"Modifier" }
+                      color={themeColors.primaryColor}
+                      textColor={themeColors.TextColor}
+                      fontSize={12}
+                      fontWeigth={700}
+                      style={styles.btnEdit}
+                      width="49%"
+            />
+                 <AppButton
+                     onPress={() => setModalSaveHidden(true)}
+                      title={"Sauvegarder comme favorite" }
+                      color={themeColors.primaryColor}
+                      textColor={themeColors.TextColor}
+                      fontSize={12}
+                      fontWeigth={700}
+                      style={styles.btnsauvgarder}
+                      width="49%"
+            />
+                
               </View>
               <View style={styles.addToBasket}>
                 <View style={styles.basketWrapper}>
                   <View style={styles.number}>
-                    <Pressable style={styles.plusBtn}>
-                      <Text style={styles.moinsText}>-</Text>
-                    </Pressable>
-                    <Text style={styles.textNumber}>1</Text>
-                    <Pressable style={styles.moinsBtn}>
-                      <Text style={styles.plusText}>+</Text>
-                    </Pressable>
+                  <AppButton
+              onPress={() => {
+                const newQuantity = myQuantity - 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
+              }}
+              title={"-"}
+              color={themeColors.primaryGray}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
+            <AppText fontSize={18} fontWeight={700}>
+              {myQuantity}
+            </AppText>
+            <AppButton
+              onPress={() => {
+                const newQuantity = myQuantity + 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
+              }}
+              title={"+"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
                   </View>
-                  <Pressable style={styles.addToBasketBtn} onPress={() => navigation.navigate('PizzaStore')}>
-                    <Text style={styles.addToBasketText}>
-                      Ajouter à mon panier
-                    </Text>
-                  </Pressable>
+                  <AppButton
+                     onPress={() => navigation.navigate('PizzaStore')}
+                      title={"Ajouter à mon panier" }
+                      color={themeColors.primaryColor}
+                      textColor={themeColors.TextColor}
+                      fontSize={20}
+                      fontWeigth={700}
+                      style={styles.addToBasketBtn}
+                      width="49%"
+            />
+                
                 </View>
               </View>
             </>
           </>
         </TouchableOpacity>
       </View>
-
       <View>
         <Modal
           visible={modalsavehidden}
@@ -341,22 +380,11 @@ const styles = StyleSheet.create({
   head: {
     height: "10%",
   },
-  modelPizza: {
-    height: "100%",
-    width: "100%",
-  },
   sizetoppingview: {
     display: "flex",
     flexDirection: "row",
     height: "10%",
     width: "100%",
-  },
-  viewImage: {
-    height: "35%",
-    width: windowHeight * 0.35,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
   },
   sizetopping: {
     display: "flex",
@@ -364,145 +392,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: "100%",
   },
-  iconWrapper: {
-    height: 50,
-    width: 50,
-    backgroundColor: themeColors.primaryColor,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 24,
-  },
-  sizebtnView: {
-    height: "20%",
-    width: "100%",
-    justifyContent: "space-between",
-    alignItems: "flex-end",
-  },
 
-  sizesView: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "80%",
-    width: "100%",
-  },
-  btn20: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  btn30: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  btn40: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  nextbtn: {
-    height: 40,
-    width: "84%",
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: "black",
-  },
-  textSize: {
-    fontSize: 19,
-    fontWeight: "700",
-    lineHeight: 23,
-  },
-  textcm: {
-    fontSize: 14,
-    fontWeight: "700",
-    lineHeight: 17,
-  },
-  textnextbtn: {
-    fontSize: 20,
-    fontWeight: "700",
-    lineHeight: 24,
-  },
   sizeText: {
     color: "black",
     fontSize: 12,
     lineHeight: 18,
     fontWeight: "700",
-  },
-  toppingText: {
-    fontSize: 12,
-    lineHeight: 18,
-  },
-  selectIngredient: {
-    display: "flex",
-    flexDirection: "row",
-    height: 100,
-    width: "100%",
-    justifyContent: "center",
-    alignContent: "center",
-  },
-  ingredients: {
-    height: "90%",
-    width: "100%",
-    display: "flex",
-    flexDirection: "row",
-  },
-  ingrediantSetting: {
-    height: "35%",
-    width: "100%",
-    justifyContent: "space-between",
-    alignItems: "flex-end",
-  },
-  ingrediants: {
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "80%",
-    width: "100%",
-  },
-  viewImageTopping: {
-    height: "25%",
-    width: windowHeight * 0.4,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-  },
-  ingrediantPressable: {
-    height: 40,
-    width: 100,
-    backgroundColor: themeColors.secondaryColor,
-    alignSelf: "flex-start",
-    justifyContent: "center",
-    borderRadius: 6,
-  },
-  pressablesContainer: {
-    display: "flex",
-    flexDirection: "row",
-    height: 100,
-    width: "90%",
-    justifyContent: "space-around",
-    alignItems: "center",
-    alignContent: "center",
-  },
-  pressableText: {
-    alignSelf: "center",
-    justifyContent: "center",
   },
   editsavebtn: {
     display: "flex",
@@ -522,6 +417,7 @@ const styles = StyleSheet.create({
     borderColor: themeColors.secondaryColor,
     borderStyle: "solid",
     justifyContent: "center",
+    alignItems : "center"
   },
   btnsauvgarder: {
     height: 33,
@@ -532,17 +428,9 @@ const styles = StyleSheet.create({
     borderColor: themeColors.secondaryColor,
     borderStyle: "solid",
     justifyContent: "center",
+    alignItems : "center"
   },
-  textEdit: {
-    justifyContent: "center",
-    alignSelf: "center",
-    alignItems: "center",
-  },
-  textSauvgarder: {
-    justifyContent: "center",
-    alignSelf: "center",
-    alignItems: "center",
-  },
+
   addToBasket: {
     height: "15%",
     width: "100%",
@@ -572,6 +460,7 @@ const styles = StyleSheet.create({
     borderColor: themeColors.TextColor,
     borderWidth: 2,
     justifyContent: "center",
+    alignItems : "center"
   },
   plusBtn: {
     height: 22,
@@ -579,12 +468,7 @@ const styles = StyleSheet.create({
     backgroundColor: themeColors.primaryColor,
     borderRadius: 11,
   },
-  moinsBtn: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 11,
-  },
+
   moinsText: {
     fontSize: 18,
     fontWeight: "700",
@@ -603,18 +487,6 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     alignSelf: "center",
   },
-  addToBasketText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  defaultPizza: {
-    height: 200,
-    width: 200,
-    backgroundColor: "red",
-    justifyContent: "center",
-  },
   startBtn: {
     height: 40,
     width: "70%",
@@ -626,5 +498,14 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderWidth: 2,
     borderColor: themeColors.TextColor,
+  },  
+    moinsBtn: {
+    height: 22,
+    width: 22,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
   },
+
 });

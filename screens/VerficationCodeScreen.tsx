@@ -99,15 +99,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-evenly"
 
   },
-  textinput: {
-    height: 60,
-    width: 50,
-    borderStyle: "solid",
-    borderWidth: 1,
-    borderRadius: 5,
-    borderColor: "#a1a1a1"
 
-  },
   policy: {
     height: 30,
     display: "flex",

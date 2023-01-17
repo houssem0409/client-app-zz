@@ -152,7 +152,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   soldeText : { fontSize: 14, fontWeight: "400" , lineHeight : 16.8 , color : "#100D10" },
-  soldeNumberText : { fontSize: 70, fontWeight: "700", lineHeight: 85 },
   messageText : { fontSize: 18, fontWeight: "400" },
   buttonsView : {
     height: windowHeight * 0.2,
@@ -160,17 +159,6 @@ const styles = StyleSheet.create({
     marginTop: 100,
     justifyContent: "space-around",
     
-  },
-  buttonRecharger : {
-    height: 52,
-    width: "100%",
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: "#2D2D2D",
   },
   buttonTransferer : {
     height: 52,

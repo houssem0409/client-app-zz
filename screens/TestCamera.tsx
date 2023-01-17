@@ -33,40 +33,7 @@ const styles = StyleSheet.create({
       width : "100%",
       backgroundColor : "#fff"
     },
-    header : {
-      height : "20%",
-      width : "100%",
-      display : 'flex',
-      flexDirection : "row",
-      justifyContent : "space-between"
   
-    },
-    boddy : {
-      height : "80%",
-      width : "100%",
-  
-    },
-    Logo: {
-      justifyContent: "center",
-      alignSelf: "center",
-      height: 80,
-      width: 80,
-      resizeMode: "contain",
-      marginTop : 25,
-      marginLeft : 10
-  
-    },
-    textview : {
-      display : "flex",
-      justifyContent : "flex-start",
-      alignSelf : "center",
-      marginRight : 15
-    },
-    text : {
-      fontSize : 14,
-      alignSelf : "flex-end"
-  
-    }
   
   });
   export default TestCamera;

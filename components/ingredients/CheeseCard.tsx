@@ -1,27 +1,21 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  Pressable,
-  Image,
-} from "react-native";
+import { Text, StyleSheet, View, Pressable, Image } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-import SVGimage from "./../../assets/pizza.svg"
+import SVGimage from "./../../assets/pizza.svg";
+import AppText from "../Buttons/AppText";
+import AppButton from "../Buttons/AppButton";
 const CheeseCard = ({ props, clickedCheese }: any) => {
-  const [myQuantity , setMyQuantity] = useState(1)
-  const [myCompo , setMyCompo] = useState(Object)
- 
-   
+  const [myQuantity, setMyQuantity] = useState(1);
+  const [myCompo, setMyCompo] = useState(Object);
 
-   useEffect(()=> {
-      setMyCompo(clickedCheese )
-   }, [setMyQuantity])
+  useEffect(() => {
+    setMyCompo(clickedCheese);
+  }, [setMyQuantity]);
   return (
     <View>
       <View style={styles.container}>
@@ -53,7 +47,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               }}
             >
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
-                {props?.weight}
+                200 gr
               </Text>
               <Text style={{ fontWeight: "700", fontSize: 14 }}>
                 {props?.price} dt
@@ -61,45 +55,44 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
             </View>
           </View>
         </View>
-        <View style={styles.wrapperVide}>
-      
-        </View>
+        <View style={styles.wrapperVide}></View>
         <View style={styles.circle}>
-          {props.name == "Gruyère" || props.name == "Brie de Meaux"   ?
-          
-          (
-
+          {props.name == "Gruyère" || props.name == "Brie de Meaux" ? (
             <Image
-                style={{ height: "100%", width: "100%" , resizeMode: "contain" , zIndex : 3 , alignSelf : "flex-end"}}
-                source={require("./../../assets/cheese.png")}
-              />
-          ):
-          null
-          }
-           {props.name == "Munster" || props.name == "Charolais"   ?
-          
-          (
-
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={require("./../../assets/cheese.png")}
+            />
+          ) : null}
+          {props.name == "Munster" || props.name == "Charolais" ? (
             <Image
-                style={{ height: "100%", width: "100%" , resizeMode: "contain" , zIndex : 3 , alignSelf : "flex-end"}}
-                source={require("./../../assets/cheeseCarre.png")}
-              />
-          ):
-          null
-          }
-             {props.name == "Pélardon" || props.name == "Bleu d'Auvergne"   ?
-          
-          (
-
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={require("./../../assets/cheeseCarre.png")}
+            />
+          ) : null}
+          {props.name == "Pélardon" || props.name == "Bleu d'Auvergne" ? (
             <Image
-                style={{ height: "100%", width: "100%" , resizeMode: "contain" , zIndex : 3 , alignSelf : "flex-end"}}
-                source={require("./../../assets/CheeseRapee.png")}
-              />
-          ):
-          null
-          }
-
-            
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={require("./../../assets/CheeseRapee.png")}
+            />
+          ) : null}
         </View>
         {clickedCheese?.name == props?.name && (
           <View
@@ -112,37 +105,37 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               justifyContent: "space-evenly",
             }}
           >
-            <Pressable
-              style={{
-                height: 20,
-                width: 20,
-                backgroundColor: themeColors.primaryColor,
-                borderRadius: 10,
-              }}
+            <AppButton
               onPress={() => {
-                const newQuantity= myQuantity - 1
-                setMyQuantity(newQuantity)
-                 console.log("new Quantity ==>" , myQuantity );
-                 
-            }}
-            >
-              <Text style={{ alignSelf: "center", fontWeight: "700" }}>-</Text>
-            </Pressable>
-            <Text style={{ fontWeight: "700" }}>{myQuantity}</Text>
-            <Pressable
-              style={{
-                height: 20,
-                width: 20,
-                backgroundColor: themeColors.primaryColor,
-                borderRadius: 10,
+                const newQuantity = myQuantity - 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
               }}
+              title={"-"}
+              color={themeColors.primaryGray}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
+            <AppText fontSize={18} fontWeight={700}>
+              {myQuantity}
+            </AppText>
+            <AppButton
               onPress={() => {
-                setMyQuantity((myQuantity) => myQuantity + 1)
-                 
-            }}
-            >
-              <Text style={{ alignSelf: "center", fontWeight: "700" }}>+</Text>
-            </Pressable>
+                const newQuantity = myQuantity + 1;
+                setMyQuantity(newQuantity);
+                console.log("new Quantity ==>", myQuantity);
+              }}
+              title={"+"}
+              color={themeColors.primaryGray}
+              textColor={themeColors.TextColor}
+              fontSize={18}
+              fontWeigth={700}
+              style={styles.moinsBtn}
+              width="49%"
+            />
           </View>
         )}
       </View>
@@ -156,19 +149,19 @@ const styles = StyleSheet.create({
     width: windowWidth * 0.3,
     marginLeft: 15,
     marginRight: 6,
-    zIndex : 1
+    zIndex: 1,
   },
   wrapperVide: {
     height: windowHeight * 0.02,
     width: windowWidth * 0.3,
     backgroundColor: "white",
     position: "absolute",
-    zIndex : 2,
-    justifyContent : "flex-start",
-    borderBottomColor : themeColors.primaryGray,
-    borderStyle : "solid",
-    borderBottomWidth : 4
-
+    zIndex: 2,
+    justifyContent: "flex-start",
+    borderBottomColor: themeColors.primaryGray,
+    borderStyle: "solid",
+    borderBottomWidth: 4,
+    
   },
   wrapper: {
     height: windowHeight * 0.14,
@@ -178,6 +171,7 @@ const styles = StyleSheet.create({
     borderRadius: windowHeight * 0.02,
     display: "flex",
     justifyContent: "flex-end",
+ 
   },
   circle: {
     height: windowHeight * 0.08,
@@ -186,8 +180,15 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,
-    zIndex : 2,
- 
+    zIndex: 2,
+  },
+  moinsBtn: {
+    height: 22,
+    width: 22,
+    backgroundColor: themeColors.primaryGray,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
 export default CheeseCard;

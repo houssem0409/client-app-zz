@@ -1,15 +1,9 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  
-  View,
-
-  Pressable,
-} from "react-native";
+import { StyleSheet, Text, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import CardCommande from "../components/CardCommande";
 import { ScrollView } from "react-native-gesture-handler";
+import AppText from "../components/Buttons/AppText";
 
 const onTheWayOrder = {
   day: "05",
@@ -70,28 +64,18 @@ export const CommandesScreen = ({ navigation }: any) => {
       </Pressable>
       <View style={{ height: "100%", width: "100%", marginTop: "5%" }}>
         <Text style={{ alignSelf: "center", fontSize: 22 }}>Commandes</Text>
-        <Text
-          style={{
-            fontSize: 12,
-            fontWeight: "400",
-            alignSelf: "center",
-            marginBottom: 10,
-            marginTop: 10,
-          }}
-        >
-          on the way
-        </Text>
+        <View style={styles.HistoriqueText}>
+          <AppText fontSize={12} fontWeight={400} style={styles.HistoriqueText}>
+            on the way
+          </AppText>
+        </View>
+
         <CardCommande onTheWay={true} order={onTheWayOrder} />
-        <Text
-          style={{
-            fontSize: 12,
-            fontWeight: "400",
-            alignSelf: "center",
-            marginTop: 20,
-          }}
-        >
-          Historique
-        </Text>
+        <View style={styles.HistoriqueText}>
+          <AppText fontSize={12} fontWeight={400} style={styles.HistoriqueText}>
+            Historique
+          </AppText>
+        </View>
         <ScrollView>
           {data.map((od, index) => (
             <View key={index}>
@@ -122,5 +106,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
     height: "100%",
+  },
+  HistoriqueText: {
+    fontSize: 12,
+    fontWeight: "400",
+    alignSelf: "center",
+    marginBottom: 10,
+    marginTop: 10,
   },
 });

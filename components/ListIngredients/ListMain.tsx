@@ -7,13 +7,13 @@ import {
 } from "react-native";
 
 import MainIngredientCard from "../ingredients/MainIngredientCard";
-import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
+import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataList";
 import { getIngrediants } from "../../services/Ingrediant.service";
 
 
 const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
 
-  const [ingrediantList , setIngrediantList] = useState<Ingrediant[]>()
+  const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
   const scrollView = useRef();
 
     const getIgrediantList = () => {
@@ -28,6 +28,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
     
   return (
     <ScrollView
+    showsHorizontalScrollIndicator={false}
       horizontal={true}
       style={{
         display: "flex",
@@ -35,7 +36,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
       }}
     >
       <View style={styles.container}>
-        {ingrediantList ? ingrediantList?.filter((ingrediant : Ingrediant) => ingrediant.type == "Viande").map((c, index) => (
+        {ingrediantList ? ingrediantList?.filter((ingrediant) => ingrediant.type == "Viande").map((c, index) => (
           <View key={index}>
             <Pressable key={index} onPress={() => setClickedCheese(c)}>
               <MainIngredientCard key={index} props={c} clickedCheese={clickedCheese} />

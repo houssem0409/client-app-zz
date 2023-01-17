@@ -2,6 +2,7 @@ import React from "react";
 import { View, StyleSheet, Text , Image , Pressable} from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
+import AppButton from "../components/Buttons/AppButton";
 
 function AutorisationScreen() {
   const navigation : any = React.useContext(NavigationContext);
@@ -26,9 +27,17 @@ function AutorisationScreen() {
         </View>
         <View  style={styles.autorisationview}>
           <Text>Allow ZZ to access your location</Text>
-          <Pressable style={styles.button} onPress={() => navigation.navigate("Register")}>
-            <Text style={styles.textButton}>Autorisation</Text>
-          </Pressable>
+          <AppButton
+              onPress={() => navigation.navigate("Register")}
+              title={"Autorisation" }
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth={700}
+              style={styles.button}
+              width="49%"
+            />
+         
         </View>
 
       </View>
@@ -100,7 +109,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 5,
     color: "black",
-    marginTop : 30
+    marginTop : 30,
+    alignItems : "center"
   },
 });
 

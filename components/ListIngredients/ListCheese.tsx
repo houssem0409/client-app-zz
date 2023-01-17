@@ -7,17 +7,19 @@ import {
 } from "react-native";
 
 import CheeseCard from "../ingredients/CheeseCard";
-import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
+import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataList";
 import { getIngrediants } from "../../services/Ingrediant.service";
+import IngrediantsComposition from "./IngrediantsComposition";
+import { listIngrediants } from "../../utils/mock/IngrediantFakeData";
 
 
 const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposition }: any) => {
   const [pizzaQuantity , setPizzaQuantity] = useState(1)
-  const [ingrediantList , setIngrediantList] = useState<Ingrediant[]>()
+  const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
   const scrollView = useRef();
 
     const getIgrediantList = () => {
-      getIngrediants().then((response) => {
+      getIngrediants().then((response ) => {
         setIngrediantList(response)
       })
     }
@@ -28,6 +30,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposi
   
   return (
     <ScrollView
+    showsHorizontalScrollIndicator={false}
       horizontal={true}
       style={{
         display: "flex",

@@ -14,6 +14,7 @@ import {
 } from "formik";
 import Icon from 'react-native-vector-icons/AntDesign';
 import { themeColors } from "../../utils/Theme/Colors";
+import AppButton from "../Buttons/AppButton";
 
 
 const ProfileForm = ({ navigation }: any) => {
@@ -61,9 +62,17 @@ const ProfileForm = ({ navigation }: any) => {
               <View style={{height : "40%"}}>
 
               </View>
-               <Pressable style={styles.sauvegardecontainer} onPress={() => handleSubmit()}>
-                <Text style={styles.submitsauvgarde} >Sauvegarder</Text>
-              </Pressable>
+              <AppButton
+              onPress={() => handleSubmit()}
+              title={"Sauvegarder" }
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth="700"
+              style={styles.sauvegardecontainer}
+              width="49%"
+            />
+              
             </View>
           )}
         </Formik>
@@ -132,7 +141,6 @@ const styles = StyleSheet.create({
     backgroundColor : themeColors.primaryColor
   },
   submitsauvgarde : {
-    fontSize : 20,
     fontStyle : "normal",
     lineHeight : 24,
     fontWeight : "700"

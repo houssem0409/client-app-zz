@@ -7,6 +7,7 @@ import {
 import Icon from "react-native-vector-icons/Entypo";
 import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
+import AppText from "../Buttons/AppText";
 
 
 const PannierHeader = ( props : any )  => {
@@ -20,7 +21,9 @@ const PannierHeader = ( props : any )  => {
     
       <View style={styles.card}>
       <IconMoney  name="money-check" size={20} color="black" />
-        <Text style={styles.totalText}>4.700 Dt</Text>
+      <AppText fontSize={10} fontWeight={700} style={styles.WalletTotalText}>
+          4.700 Dt
+        </AppText>
       </View>
     </View>
   );
@@ -61,6 +64,12 @@ const styles = StyleSheet.create({
     lineHeight : 16,
     fontWeight : "700",
     marginLeft : 3
-  }
+  },
+  WalletTotalText: {
+    fontSize: 10,
+    lineHeight: 16,
+    marginLeft: 25,
+    
+  },
 });
 export default PannierHeader;

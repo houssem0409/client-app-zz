@@ -22,12 +22,12 @@ import Icon from "react-native-vector-icons/AntDesign";
 import CheeseCard from "../ingredients/CheeseCard";
 import LegumeCard from "../ingredients/LegumeCard";
 import { themeColors } from "../../utils/Theme/Colors";
-import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
+import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataList";
 import { getIngrediants } from "../../services/Ingrediant.service";
 
 
 const ListLegume = ({ setClickedCheese, clickedCheese }: any) => {
-  const [ingrediantList , setIngrediantList] = useState<Ingrediant[]>()
+  const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
   const scrollView = useRef();
 
     const getIgrediantList = () => {
@@ -42,6 +42,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: any) => {
   
   return (
     <ScrollView
+    showsHorizontalScrollIndicator={false}
       horizontal={true}
       style={{
         display: "flex",
@@ -49,7 +50,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: any) => {
       }}
     >
       <View style={styles.container}>
-        {ingrediantList ? ingrediantList?.filter((ingrediant : Ingrediant) => ingrediant.type == "Légume" ).map((c, index) => (
+        {ingrediantList ? ingrediantList?.filter((ingrediant) => ingrediant.type == "Légume" ).map((c, index) => (
           <View key={index}>
             <Pressable key={index} onPress={() => setClickedCheese(c)}>
               <LegumeCard key={index} props={c} clickedCheese={clickedCheese} />

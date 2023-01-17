@@ -1,6 +1,6 @@
 
 import { API } from "../config";
-import { listIngrediants, user } from "../utils/mock/IngrediantFakeData";
+import {  user } from "../utils/mock/IngrediantFakeData";
 
 export const getUser = () => {
     return fetch(`${API}`, {

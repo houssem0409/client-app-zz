@@ -21,6 +21,7 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import { themeColors } from "../utils/Theme/Colors";
 import ListMain from "../components/ListIngredients/ListMain";
+import AppButton from "../components/Buttons/AppButton";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -60,8 +61,8 @@ export const PizzaToppingScreen = () => {
   const [clickedCheese, setClickedCheese] = useState();
   const [ingrediantType, setIngrediantType] = useState("légumes");
   const [modalhidden, setModalHidden] = useState(false);
-  const [modelHiddenAddress , setModelHiddenAddress] = useState(false)
-  const [modalFavoriteHidden , setModalFavoriteHidden] = useState(false)
+  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
+  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
 
   const [composition, setComposition] = useState([]);
   const [modalsavehidden, setModalSaveHidden] = useState(false);
@@ -129,7 +130,10 @@ export const PizzaToppingScreen = () => {
             <HomeHeader props={pizzaPriceSize} />
           </View>
           <View style={styles.head}>
-            <HomeHead  setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress} />
+            <HomeHead
+              setModelHiddenAddress={setModelHiddenAddress}
+              modelHiddenAddress={modelHiddenAddress}
+            />
           </View>
           <>
             <View style={styles.sizetoppingview}>
@@ -163,7 +167,10 @@ export const PizzaToppingScreen = () => {
                 >
                   Topping
                 </Text>
-                <Pressable style={styles.iconWrapper} onPress={() => setModalFavoriteHidden(true)}>
+                <Pressable
+                  style={styles.iconWrapper}
+                  onPress={() => setModalFavoriteHidden(true)}
+                >
                   <Icon name="star" size={30} color="white" />
                 </Pressable>
               </View>
@@ -190,14 +197,13 @@ export const PizzaToppingScreen = () => {
                       clickedCheese={clickedCheese}
                     />
                   )}
-            
-                   {ingrediantType == "viande" && (
+
+                  {ingrediantType == "viande" && (
                     <ListMain
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
                   )}
-
                 </View>
               </View>
               <View style={styles.selectIngredient}>
@@ -281,10 +287,15 @@ export const PizzaToppingScreen = () => {
               </View>
             </View>
 
-            <NextButton
-              navigation={navigation}
-              state={state}
-              setState={setState}
+            <AppButton
+              onPress={() => navigation.navigate("PizzaOrder")}
+              title={"suivant"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth={700}
+              style={styles.startBtn}
+              width="49%"
             />
           </>
         </TouchableOpacity>
@@ -300,12 +311,10 @@ export const PizzaToppingScreen = () => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-             <ModalEditAddress
+            <ModalEditAddress
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
-             
             />
-           
           </TouchableOpacity>
         </Modal>
       </View>
@@ -320,12 +329,10 @@ export const PizzaToppingScreen = () => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-             <ModalFavorite
+            <ModalFavorite
               setModelHiddenAddress={setModalFavoriteHidden}
               modelHiddenAddress={modalFavoriteHidden}
-             
             />
-           
           </TouchableOpacity>
         </Modal>
       </View>
@@ -344,10 +351,7 @@ const styles = StyleSheet.create({
   head: {
     height: "10%",
   },
-  modelPizza: {
-    height: "100%",
-    width: "100%",
-  },
+
   sizetoppingview: {
     display: "flex",
     flexDirection: "row",
@@ -374,74 +378,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 24,
-  },
-  sizebtnView: {
-    height: "20%",
-    width: "100%",
-    justifyContent: "space-between",
-    alignItems: "flex-end",
-  },
-
-  sizesView: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "80%",
-    width: "100%",
-  },
-  btn20: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  btn30: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  btn40: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    borderRadius: 6,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  nextbtn: {
-    height: 40,
-    width: "84%",
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: "black",
-  },
-  textSize: {
-    fontSize: 19,
-    fontWeight: "700",
-    lineHeight: 23,
-  },
-  textcm: {
-    fontSize: 14,
-    fontWeight: "700",
-    lineHeight: 17,
-  },
-  textnextbtn: {
-    fontSize: 20,
-    fontWeight: "700",
-    lineHeight: 24,
   },
   sizeText: {
     color: "black",
@@ -479,21 +415,7 @@ const styles = StyleSheet.create({
     height: "80%",
     width: "100%",
   },
-  viewImageTopping: {
-    height: "25%",
-    width: windowHeight * 0.4,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-  },
-  ingrediantPressable: {
-    height: 40,
-    width: 100,
-    backgroundColor: themeColors.secondaryColor,
-    alignSelf: "flex-start",
-    justifyContent: "center",
-    borderRadius: 6,
-  },
+
   pressablesContainer: {
     display: "flex",
     flexDirection: "row",
@@ -507,117 +429,6 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "center",
   },
-  editsavebtn: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "10%",
-    width: "100%",
-    marginTop: 40,
-  },
-  btnEdit: {
-    height: 33,
-    width: 106,
-    backgroundColor: themeColors.secondaryColor,
-    borderRadius: 24,
-    borderWidth: 0.6,
-    borderColor: themeColors.secondaryColor,
-    borderStyle: "solid",
-    justifyContent: "center",
-  },
-  btnsauvgarder: {
-    height: 33,
-    width: 215,
-    backgroundColor: themeColors.secondaryColor,
-    borderRadius: 24,
-    borderWidth: 0.6,
-    borderColor: themeColors.secondaryColor,
-    borderStyle: "solid",
-    justifyContent: "center",
-  },
-  textEdit: {
-    justifyContent: "center",
-    alignSelf: "center",
-    alignItems: "center",
-  },
-  textSauvgarder: {
-    justifyContent: "center",
-    alignSelf: "center",
-    alignItems: "center",
-  },
-  addToBasket: {
-    height: "15%",
-    width: "100%",
-    justifyContent: "flex-end",
-  },
-  basketWrapper: {
-    height: "60%",
-    width: "100%",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-  },
-  number: {
-    height: 50,
-    width: 80,
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-  },
-  addToBasketBtn: {
-    height: 50,
-    width: 263,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 6,
-    borderStyle: "solid",
-    borderColor: themeColors.TextColor,
-    borderWidth: 2,
-    justifyContent: "center",
-  },
-  plusBtn: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 11,
-  },
-  moinsBtn: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 11,
-  },
-  moinsText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  plusText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  textNumber: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  addToBasketText: {
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 22,
-    alignSelf: "center",
-  },
-  defaultPizza: {
-    height: 200,
-    width: 200,
-    backgroundColor: "red",
-    justifyContent: "center",
-  },
   startBtn: {
     height: 40,
     width: "70%",
@@ -629,5 +440,6 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderWidth: 2,
     borderColor: themeColors.TextColor,
+    alignItems: "center",
   },
 });

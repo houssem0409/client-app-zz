@@ -1,20 +1,15 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  Image,
-  Pressable,
-} from "react-native";
+import { Text, StyleSheet, View, Image, Pressable } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconPencil from "react-native-vector-icons/Feather";
 import IconBox from "react-native-vector-icons/Octicons";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import AppText from "../Buttons/AppText";
 // import SVGimage from "./../../assets/delivery.svg"
 const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
-  const {  setSellingType, sellingType } = React.useContext(
+  const { setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
 
@@ -30,20 +25,24 @@ const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
       <View style={styles.wrapperView}>
         <View
           style={[
-            sellingType.selling == "delivery" && { backgroundColor: themeColors.primaryColor },
+            sellingType.selling == "delivery" && {
+              backgroundColor: themeColors.primaryColor,
+            },
             styles.pizzaView,
           ]}
         >
           <Pressable onPress={() => ToggleSellingMode()}>
-          <Image
-            style={{ height: "100%", width: "100%" , resizeMode: "contain"}}
-            source={require("./../../assets/pizza-img.png")}
-          />
+            <Image
+              style={{ height: "100%", width: "100%", resizeMode: "contain" }}
+              source={require("./../../assets/pizza-img.png")}
+            />
           </Pressable>
         </View>
         <View
           style={[
-            sellingType.selling == "pickup" && { backgroundColor: themeColors.primaryViolet },
+            sellingType.selling == "pickup" && {
+              backgroundColor: themeColors.primaryViolet,
+            },
             styles.pizzaView,
           ]}
         >
@@ -55,10 +54,15 @@ const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
       <View style={styles.addressView}>
         <View style={styles.verticaleLine}></View>
         <View style={styles.textView}>
-          <Text style={styles.title}>Delivery</Text>
-          <Text style={styles.paragraphe}>
+          <AppText fontSize={10} fontWeight={700} style={styles.title}>
+            Delivery
+          </AppText>
+          <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
             N452 Rue Cote d'Azure Sahloul 4000 Sousse Sahloul
-          </Text>
+          </AppText>
+          {/* <Text style={styles.paragraphe}>
+            N452 Rue Cote d'Azure Sahloul 4000 Sousse Sahloul
+          </Text> */}
         </View>
       </View>
       <View style={styles.editView}>
@@ -117,7 +121,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     display: "flex",
     alignSelf: "flex-start",
-    padding : 3
+    padding: 3,
   },
   BoxView: {
     justifyContent: "center",
@@ -131,7 +135,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 10,
     fontWeight: "700",
-    lineHeight: 12,
+    lineHeight: 16,
     fontStyle: "normal",
     color: "black",
   },
