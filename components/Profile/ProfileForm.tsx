@@ -22,7 +22,7 @@ const ProfileForm = () => {
   return (
     <View style={styles.container}>
       <View style={styles.formwrapper}>
-        <Text style={styles.textTitle}>Votre profile</Text>
+        <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>Votre profile</AppText>
         <Formik
           initialValues={{
             fullName: "",
