@@ -14,7 +14,6 @@ import ListCheese from "../components/ListIngredients/ListCheese";
 import { Dimensions } from "react-native";
 import ListLegume from "../components/ListIngredients/ListLegume";
 import PizzaComposition from "../components/PizzaCards/PizzaComposition";
-import NextButton from "../components/Buttons/NextButton";
 import DefaultPizza from "../components/PizzaCards/DefaultPizza";
 import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";

@@ -28,6 +28,7 @@ function AutorisationScreen() {
         <View  style={styles.autorisationview}>
           <Text>Allow ZZ to access your location</Text>
           <AppButton
+              
               onPress={() => navigation.navigate("Register")}
               title={"Autorisation" }
               color={themeColors.primaryColor}

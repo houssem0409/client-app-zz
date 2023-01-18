@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "./Buttons/AppText";
 
 const Facture = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {
 
@@ -24,63 +25,63 @@ const Facture = ({ setModalHidden, modalhidden , state , setState , setPrepare }
             <Pressable onPress={() => setModalHidden(false) }><Text>Fermer</Text></Pressable>
         </View>
      <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20 , marginTop : 25}}>
-        <Text style={{fontSize : 22 , fontWeight : "700"}} >
+        <AppText fontSize={22} fontWeight={700} style={{fontSize : 22 , fontWeight : "700"}} >
            Facture n°1 
-        </Text>
+        </AppText>
         <Pressable style={{display : "flex" , flexDirection : "row" , justifyContent : "flex-end" , width : "40%"  , alignItems : "center" }}>
             <Pressable>
 
-            <Text style={{marginRight : 5}}>Télécharger</Text>
+            <AppText fontSize={12} style={{marginRight : 5}}>Télécharger</AppText>
             </Pressable>
             <Icon name="angle-double-down"/>
         </Pressable>
      </View>
      <View style={{paddingTop : 30}}>
-        <Text style={{marginLeft : 20}}>Pizza 28 cm</Text>
+        <AppText fontSize={18} fontWeight={400} style={{marginLeft : 20}}>Pizza 28 cm</AppText>
         <View style={{marginTop : 10}}>
-            <Text style={{fontSize : 14 , fontWeight : "400" , marginLeft : 20 }}>Topping :</Text>
+            <AppText fontSize={14} fontWeight={400} style={{ marginLeft : 20 }}>Topping :</AppText>
             <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <Text style={{fontSize : 18 , fontWeight : "400"}}>
+                <AppText fontSize={18} fontWeight={400} >
                 Thon
-                </Text>
-                <Text style={{fontSize : 20 , fontWeight : "400"}}>
+                </AppText>
+                <AppText fontSize={20} fontWeight={400} >
                    5700
-                </Text>
+                </AppText>
             </View>
             <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <Text style={{fontSize : 18 , fontWeight : "400"}}>
+                <AppText fontSize={18} fontWeight={400} >
                 Pepperoni
-                </Text>
-                <Text style={{fontSize : 20 , fontWeight : "400"}}>
+                </AppText>
+                <AppText fontSize={20} fontWeight={400}>
                    2500
-                </Text>
+                </AppText>
             </View>
         </View>
         <View style={{marginTop : 10}}>
-            <Text style={{fontSize : 14 , fontWeight : "400" , marginLeft : 20 }}>Extra Topping :</Text>
+            <AppText fontSize={14} fontWeight={400} style={{ marginLeft : 20 }}>Extra Topping :</AppText>
             <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <Text style={{fontSize : 18 , fontWeight : "400"}}>
-                Scalope
-                </Text>
-                <Text style={{fontSize : 20 , fontWeight : "400"}}>
+                <AppText fontSize={18} fontWeight={400}>
+                   Scalope
+                </AppText>
+                <AppText fontSize={20} fontWeight={400}>
                    8000
-                </Text>
+                </AppText>
             </View>
             <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <Text style={{fontSize : 18 , fontWeight : "400"}}>
+                <AppText fontSize={18} fontWeight={400}>
                 Livraison
-                </Text>
-                <Text style={{fontSize : 20 , fontWeight : "400"}}>
+                </AppText>
+                <AppText fontSize={20} fontWeight={400}>
                    3000
-                </Text>
+                </AppText>
             </View>
            
         </View>
      </View>
         <View style={{height : 0 , width : "90%" , borderWidth : 1 , borderColor : "#e2e2e2" , borderStyle : "solid" , alignSelf : "center" , marginTop : 20}}></View>
         <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20 , marginTop : 10}}>
-            <Text style={{fontSize : 18 , fontWeight : "700" }}>Total</Text>
-            <Text style={{fontSize : 18 , fontWeight : "700"}}>19.200</Text>
+            <AppText fontSize={18} fontWeight={700}>Total</AppText>
+            <AppText fontSize={18} fontWeight={700}>19.200</AppText>
         </View>
       <View style={{paddingTop : 20 , height : "27%"  , width : "45%" , alignSelf : "center" }}>
       <Image

@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
+import AppText from "../components/Buttons/AppText";
 import { themeColors } from "../utils/Theme/Colors";
 
 
@@ -26,8 +27,8 @@ export const ValidPayementScreen = () => {
     return (
         <View style={{height : "100%" , width : "100%" , justifyContent : "center" , alignItems : "center"}}>
         <Icon name="checkcircle" size={68} color={themeColors.validPayement}/>
-        <Text style={{fontSize : 18 , fontWeight : "700" , lineHeight : 24 }}>Payement effectué</Text>
-        <Text style={{fontSize : 18 , fontWeight : "700" , lineHeight : 24 }}>avec succès</Text>
+        <AppText fontSize={18} fontWeight={700} >Payement effectué</AppText>
+        <AppText fontSize={24} fontWeight={700} >avec succès</AppText>
 
       </View>
     )

@@ -10,6 +10,8 @@ import PannierHeader from "../components/headers/PannierHeader";
 import IconPhone from "react-native-vector-icons/Feather";
 import IconMessage from "react-native-vector-icons/MaterialCommunityIcons";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "../components/Buttons/AppText";
+import AppButton from "../components/Buttons/AppButton";
 
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
@@ -21,7 +23,7 @@ export const OrderTrackingScreen = () => {
       </View>
       <View style={styles.OrderStatusWrapper}>
         <View style={styles.OrderTrackingView}>
-          <Text style={styles.OrderTrackingText}>Order Tracking</Text>
+          <AppText fontSize={22} fontWeight={700} style={styles.OrderTrackingText}>Order Tracking</AppText>
         </View>
         <View style={styles.OrderStatusView}>
           <View style={styles.OrderStatusLine}>
@@ -30,9 +32,27 @@ export const OrderTrackingScreen = () => {
               <Text style={styles.OrderStatusActiveTimeText}>12:30</Text>
             </View>
             <View>
-              <Text style={styles.OrderStatusActiveDescription}>
+              <AppText fontSize={16} fontWeight={700} style={styles.OrderStatusActiveDescription}>
                 Order Placed
-              </Text>
+              </AppText>
+            </View>
+          </View>
+          <View style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              <View style={styles.OrderStatusInactiveCircle}></View>
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+            </View>
+            <AppText fontSize={16} fontWeight={400} >
+                Order is Accepted
+              </AppText>
+          </View>
+          <View style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              <View style={styles.OrderStatusInactiveCircle}></View>
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+            </View>
+            <View>
+              <AppText fontSize={16} fontWeight={400}>Order is being prepared</AppText>
             </View>
           </View>
           <View style={styles.OrderStatusLine}>
@@ -41,7 +61,7 @@ export const OrderTrackingScreen = () => {
               <Text style={styles.OrderStatusActiveTimeText}></Text>
             </View>
             <View>
-              <Text>Order is accepted</Text>
+              <AppText fontSize={16} fontWeight={400}>Ready to delivery</AppText>
             </View>
           </View>
           <View style={styles.OrderStatusLine}>
@@ -50,25 +70,7 @@ export const OrderTrackingScreen = () => {
               <Text style={styles.OrderStatusActiveTimeText}></Text>
             </View>
             <View>
-              <Text>Order is being prepared</Text>
-            </View>
-          </View>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusInactiveCircle}></View>
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            </View>
-            <View>
-              <Text>Ready to delivery</Text>
-            </View>
-          </View>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusInactiveCircle}></View>
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            </View>
-            <View>
-              <Text>Picked up by the delivery agent</Text>
+              <AppText fontSize={16} fontWeight={400}>Picked up by the delivery agent</AppText>
             </View>
           </View>
         </View>
@@ -95,9 +97,14 @@ export const OrderTrackingScreen = () => {
         </Pressable>
       </View>
       <View style={styles.CancelOrderWrapper}>
-        <Pressable style={styles.CancelOrderBtn}>
-          <Text style={styles.CancelOrderText}>Annuler l'ordre </Text>
-        </Pressable>
+        <AppButton
+        style={styles.CancelOrderBtn}
+        title="Annuler l'ordre"
+        fontSize={18}
+        fontWeigth={700}
+        textColor="white"
+        />
+      
       </View>
     </View>
   );
@@ -169,12 +176,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     backgroundColor: themeColors.cancelOrder,
     borderRadius: 6,
+    alignItems : "center"
   },
   CancelOrderText: {
     color: "white",
     alignSelf: "center",
     fontSize: 18,
-    fontWeight: "700",
   },
   ContactWrapper: {
     height: "25%",

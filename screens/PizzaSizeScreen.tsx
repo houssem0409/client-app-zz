@@ -12,7 +12,6 @@ import Icon from "react-native-vector-icons/Entypo";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
-import NextButton from "../components/Buttons/NextButton";
 import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
@@ -49,10 +48,10 @@ export const PizzaSizeScreen = () => {
       <View style={[styles.container]}>
         <TouchableOpacity>
           <View style={styles.header}>
-            <HomeHeader props={pizzaPriceSize} />
+            <HomeHeader testId="Header" props={pizzaPriceSize} />
           </View>
           <View style={styles.head}>
-            <HomeHead setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress}  />
+            <HomeHead testId="Head" setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress}  />
           </View>
           <>
             <View style={styles.sizetoppingview}>
@@ -271,8 +270,6 @@ const styles = StyleSheet.create({
     borderColor: "#707070",
     borderStyle: "solid",
   },
-
-
   textSize: {
     fontSize: 19,
     fontWeight: "700",

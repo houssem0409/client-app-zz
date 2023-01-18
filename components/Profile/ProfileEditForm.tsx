@@ -12,6 +12,9 @@ import {
 } from "formik";
 import Icon from 'react-native-vector-icons/AntDesign';
 import { themeColors } from "../../utils/Theme/Colors";
+import AppTextInput from "../Buttons/AppTextInput";
+import AppButton from "../Buttons/AppButton";
+import AppText from "../Buttons/AppText";
 
 
 const ProfileEditForm = ({ navigation }: any) => {
@@ -23,54 +26,73 @@ const ProfileEditForm = ({ navigation }: any) => {
           initialValues={{
             fullName: "",
             email: "",
+            phoneNumber : "",
+            address : ""
           }}
           onSubmit={(values) => console.log(values)}
         >
           {({ handleChange, handleBlur, handleSubmit, values }) => (
             <View style={styles.viewform}>
+              <AppTextInput
+                textAlignVertical="center"
+                placeholder="Nom et Prénom"
+                inputStyle={styles.textinput}
+                onChangeText={ handleChange("fullName")}
+                onBlur={() => handleBlur("fullName")}
+                value={values.fullName} 
+             
+             />
+             
               <TextInput
-              placeholder="Nom et Prénom"
-                style={styles.textinput}
-                onChangeText={handleChange("fullName")}
-                onBlur={handleBlur("fullName")}
-                value={values.fullName}
-              />
-              <TextInput
+                textAlignVertical="center"
                 editable={false}
                 style={styles.textinput}
                 placeholder="9800000"
               />
-              <TextInput
-              placeholder="Email"
-                style={styles.textinput}
-                onChangeText={handleChange("email")}
-                onBlur={handleBlur("email")}
-                value={values.email}
-              />
-                <TextInput
+               <AppTextInput
+                textAlignVertical="center"
+                placeholder="Email"
+                inputStyle={styles.textinput}
+                onChangeText={ handleChange("email")}
+                onBlur={() => handleBlur("email")}
+                value={values.email} 
+             
+             />
+            
+            <AppTextInput
                 textAlignVertical="top"
                 placeholder="Address"
-                style={styles.textinputAddress}
-                onChangeText={handleChange("email")}
-                onBlur={handleBlur("email")}
+                inputStyle={styles.textinputAddress}
+                onChangeText={handleChange("address")}
+                onBlur={() => handleBlur("address")}
+                value={values.address}
               />
-                <TextInput
+         
+                <AppTextInput
                 textAlignVertical="top"
                 placeholder="Address"
-                style={styles.textinputAddress}
-                onChangeText={handleChange("email")}
-                onBlur={handleBlur("email")}
+                inputStyle={styles.textinputAddress}
+                onChangeText={handleChange("address")}
+                onBlur={() => handleBlur("address")}
+               value={values.address}
               />
-              <TouchableOpacity style={styles.adressecontainer} onPress={() => navigation.navigate("Profile")}>
-                <Text style={styles.submitadresse}>Add address</Text>
+              <TouchableOpacity style={styles.adressecontainer} onPress={() => {}}>
+                <AppText fontSize={20} fontWeight={700} style={styles.submitadresse}>Add address</AppText>
                 <Icon name="home" size={20} color="#887700" />
               </TouchableOpacity>
               <View style={{height : "15%"}}>
 
               </View>
-               <TouchableOpacity style={styles.sauvegardecontainer}>
-                <Text style={styles.submitsauvgarde}>Save</Text>
-              </TouchableOpacity>
+              <AppButton
+                onPress={() => handleSubmit()}
+                title={"Sauvegarder"}
+                color={themeColors.primaryColor}
+                textColor={themeColors.TextColor}
+                fontSize={20}
+                fontWeigth="700"
+                style={styles.sauvegardecontainer}
+                width="49%"
+              />
             </View>
           )}
         </Formik>
@@ -128,7 +150,6 @@ const styles = StyleSheet.create({
   },
   sauvegardecontainer : {
     height : 40,
-    marginTop : 10,
     width : "75%",
     borderStyle : "solid",
     borderWidth : 2,

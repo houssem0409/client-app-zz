@@ -91,7 +91,7 @@ export const PizzaDefaultScreen = () => {
             backgroundColor: themeColors.secondaryColor,
           }}
         >
-          <DefaultPizza modalhidden={modalhidden} />
+          <DefaultPizza testId="DefaultPizza" modalhidden={modalhidden} />
         </View>
         <Text
           style={{

@@ -5,30 +5,47 @@ import {
   View,
 
 } from "react-native";
+import { ScrollView } from "react-native-gesture-handler";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "./Buttons/AppText";
 
 const CardCommande = ({onTheWay , order} : any) => {
+
+  console.log("order ===> " , order);
+  
+  function pizzaComposition(order : any) {
+    const textCompo = order.order.ingrediants.reduce((acc : any, val : any) => {
+      console.log(val);
+      
+      if (val) {
+        return acc + val + " , " ;
+      }
+      return acc;
+    }, "")
+    return textCompo
+   
+    
+  }
+
   return (
+
     <View style={[onTheWay ? {    backgroundColor: themeColors.secondaryColor,
     borderRadius : 9,
     borderWidth : 2 ,
     borderStyle : "solid",
     borderColor : themeColors.primaryColor} : {backgroundColor: "white"},styles.wrapperView]}>
       <View style={styles.dateView}>
-        <Text style={styles.highSizeText}>{order?.day}</Text>
-        <Text style={styles.highSizeText}>{order?.month}</Text>
+        <AppText fontSize={18} fontWeight={700} style={styles.highSizeText}>{order?.day}</AppText>
+        <AppText fontSize={18} fontWeight={700} style={styles.highSizeText}>{order?.month}</AppText>
       </View>
-      <View>
-        <Text style={styles.highSizeText}>{order?.order?.quantity} x Pizza {order?.order?.pizzaSize} cm</Text>
-        <Text style={styles.smallText}>{order?.order?.ingrediants?.map((ing : any , index : any) => (
-            <Text key={index}>{ing} , </Text>
-    
-        ))}</Text>
-        <Text style={styles.smallText}>N452 Rue Cote d'Azure -</Text>
-        <Text style={styles.smallText}>Sahloul 4000 -Sousse Sahloul</Text>
+      <View style={{width : 150}}>
+        <AppText fontSize={18} fontWeight={700} style={styles.highSizeText}>{order?.order?.quantity} x Pizza {order?.order?.pizzaSize} cm</AppText>
+        <AppText fontWeight={400} fontSize={12} style={styles.smallText}>{pizzaComposition(order)}</AppText>
+        <AppText fontWeight={400} fontSize={12} style={styles.smallText}>N452 Rue Cote d'Azure -</AppText>
+        <AppText fontWeight={400} fontSize={12} style={styles.smallText}>Sahloul 4000 -Sousse Sahloul</AppText>
       </View>
       <View style={styles.viewSolde}>
-        <Text style={styles.highSizeText}>{order?.total}</Text>
+        <AppText fontWeight={700} fontSize={18} style={styles.highSizeText}>{order?.total}</AppText>
       </View>
     </View>
   );

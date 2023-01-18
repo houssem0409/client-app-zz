@@ -8,18 +8,17 @@ import {
   Pressable,
   GestureResponderEvent,
 } from "react-native";
-import {
-  Formik,
-
-} from "formik";
-import Icon from 'react-native-vector-icons/AntDesign';
+import { Formik } from "formik";
+import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
+import AppTextInput from "../Buttons/AppTextInput";
+import { NavigationContext } from "@react-navigation/native";
+import AppText from "../Buttons/AppText";
 
+const ProfileForm = () => {
+  const navigation: any = React.useContext(NavigationContext);
 
-const ProfileForm = ({ navigation }: any) => {
-  
-  
   return (
     <View style={styles.container}>
       <View style={styles.formwrapper}>
@@ -28,51 +27,55 @@ const ProfileForm = ({ navigation }: any) => {
           initialValues={{
             fullName: "",
             email: "",
-            phonenumber : ""
+            phonenumber: "",
           }}
           onSubmit={(values) => console.log(values)}
         >
           {({ handleChange, handleBlur, handleSubmit, values }) => (
             <View style={styles.viewform}>
-              <TextInput
-              placeholder="Nom et Prénom"
-                style={styles.textinput}
+              <AppTextInput
+                textAlignVertical="center"
+                placeholder="Nom et Prénom"
+                inputStyle={styles.textinput}
                 onChangeText={handleChange("fullName")}
-                onBlur={handleBlur("fullName")}
+                onBlur={() => handleBlur("fullName")}
                 value={values.fullName}
               />
-              <TextInput
-              placeholder="Email"
-                style={styles.textinput}
+
+              <AppTextInput
+                textAlignVertical="center"
+                placeholder="Email"
+                inputStyle={styles.textinput}
                 onChangeText={handleChange("email")}
-                onBlur={handleBlur("email")}
+                onBlur={() => handleBlur("email")}
                 value={values.email}
               />
-              <TextInput
+              <AppTextInput
+                textAlignVertical="center"
                 placeholder="9800000"
-                style={styles.textinput}
+                inputStyle={styles.textinput}
                 onChangeText={handleChange("phonenumber")}
-                onBlur={handleBlur("phonenumber")}
+                onBlur={() => handleBlur("phonenumber")}
                 value={values.phonenumber}
               />
-              <TouchableOpacity style={styles.adressecontainer} onPress={() => navigation.navigate("DrawerNavigation")}>
-                <Text style={styles.submitadresse}>Votre Adresse</Text>
+              <TouchableOpacity
+                style={styles.adressecontainer}
+                onPress={() => navigation.navigate("DrawerNavigation")}
+              >
+              <AppText fontSize={20} fontWeight={700} style={styles.submitadresse}>Votre addresse</AppText>
                 <Icon name="home" size={20} color="#887700" />
               </TouchableOpacity>
-              <View style={{height : "40%"}}>
-
-              </View>
+              <View style={{ height: "40%" }}></View>
               <AppButton
-              onPress={() => handleSubmit()}
-              title={"Sauvegarder" }
-              color={themeColors.primaryColor}
-              textColor={themeColors.TextColor}
-              fontSize={20}
-              fontWeigth="700"
-              style={styles.sauvegardecontainer}
-              width="49%"
-            />
-              
+                onPress={() => handleSubmit()}
+                title={"Sauvegarder"}
+                color={themeColors.primaryColor}
+                textColor={themeColors.TextColor}
+                fontSize={20}
+                fontWeigth="700"
+                style={styles.sauvegardecontainer}
+                width="49%"
+              />
             </View>
           )}
         </Formik>
@@ -98,62 +101,59 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignSelf: "center",
     marginTop: 10,
-    padding : 5
+    padding: 5,
   },
   submitadresse: {
-    fontSize : 20,
-    fontWeight : '700',
-    lineHeight :24,
-    fontStyle : "normal",
-    textAlign : "center"
+    fontSize: 20,
+    fontWeight: "700",
+    lineHeight: 24,
+    fontStyle: "normal",
+    textAlign: "center",
   },
   adressecontainer: {
-    display : "flex",
-    flexDirection : "row",
-    height : 40,
-    marginTop : 10,
-    width : "75%",
-    borderStyle : "solid",
-    borderWidth : 2,
-    borderRadius : 5,
-    alignSelf : "center",
-    alignItems : "center",
+    display: "flex",
+    flexDirection: "row",
+    height: 40,
+    marginTop: 10,
+    width: "75%",
+    borderStyle: "solid",
+    borderWidth: 2,
+    borderRadius: 5,
+    alignSelf: "center",
+    alignItems: "center",
     justifyContent: "space-between",
-    padding : 5,
-    backgroundColor : themeColors.secondaryColor
-
+    padding: 5,
+    backgroundColor: themeColors.secondaryColor,
   },
-  viewform : {
-    display : "flex",
-    height: "100%", 
+  viewform: {
+    display: "flex",
+    height: "100%",
   },
-  sauvegardecontainer : {
-    height : 40,
-    marginTop : 10,
-    width : "75%",
-    borderStyle : "solid",
-    borderWidth : 2,
-    borderRadius : 5,
-    padding : 5,
-    justifyContent : "center",
-    alignSelf : "center",
-    alignItems : "center",
-    backgroundColor : themeColors.primaryColor
+  sauvegardecontainer: {
+    height: 40,
+    width: "75%",
+    borderStyle: "solid",
+    borderWidth: 2,
+    borderRadius: 5,
+    padding: 5,
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
+    backgroundColor: themeColors.primaryColor,
   },
-  submitsauvgarde : {
-    fontStyle : "normal",
-    lineHeight : 24,
-    fontWeight : "700"
-
+  submitsauvgarde: {
+    fontStyle: "normal",
+    lineHeight: 24,
+    fontWeight: "700",
   },
-  textTitle : {
-    width : "70%",
-    marginBottom : 20,
-    justifyContent : "center",
-    alignSelf : "center",
-    fontSize : 18,
-    fontWeight : "700",
-    lineHeight : 18
-  }
+  textTitle: {
+    width: "70%",
+    marginBottom: 20,
+    justifyContent: "center",
+    alignSelf: "center",
+    fontSize: 18,
+    fontWeight: "700",
+    lineHeight: 18,
+  },
 });
 export default ProfileForm;

@@ -1,3 +1,4 @@
+import { NavigationContext } from '@react-navigation/native';
 import React, {useEffect, useState} from 'react';
 import {SafeAreaView, Text, StyleSheet , Button} from 'react-native';
 
@@ -34,13 +35,15 @@ const styles = StyleSheet.create({
 
 const CELL_COUNT = 6;
 
-const ConfirmCode = ({navigation} : any) => {
+const ConfirmCode = () => {
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value,
     setValue,
   });
+  const navigation: any = React.useContext(NavigationContext);
+
 
 
  

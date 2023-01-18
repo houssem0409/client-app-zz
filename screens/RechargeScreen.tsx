@@ -14,6 +14,7 @@ import Icon from "react-native-vector-icons/AntDesign";
 import { Dimensions } from "react-native";
 import { Camera } from "expo-camera";
 import IconShare from "react-native-vector-icons/Fontisto"
+import AppButton from "../components/Buttons/AppButton";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const RechargeScreen = ({ navigation }: any) => {
@@ -111,12 +112,14 @@ export const RechargeScreen = ({ navigation }: any) => {
           style={styles.buttonsView}
         >
          
-          <Pressable
-            style={styles.buttonTransferer}
-            onPress={() => navigation.navigate('RechargeAccountOther')}
-          >
-            <Text style={styles.btnRechergerTransferer}>Autre methode de recharge</Text>
-          </Pressable>
+         <AppButton
+         title="Autre methode de recharge"
+         style={styles.buttonTransferer}
+         onPress={() => navigation.navigate('RechargeAccountOther')}
+         fontSize={20}
+         fontWeigth={700}
+  />
+         
         </View>
       </View>
     </View>
@@ -162,7 +165,7 @@ const styles = StyleSheet.create({
   },
   buttonTransferer : {
     height: 52,
-    width: "100%",
+    width: "90%",
     backgroundColor: themeColors.primaryColor,
     justifyContent: "center",
     alignItems: "center",
@@ -170,6 +173,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderStyle: "solid",
     borderColor: "#2D2D2D",
+    alignSelf : "center"
   },
   btnRechergerTransferer : { fontSize: 20, fontWeight: "700" },
   walletWrapper : { display: "flex", flexDirection: "row" , height : "10%" , width : "100%"  }

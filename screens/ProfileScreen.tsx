@@ -13,6 +13,7 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { TextInput } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { Address } from "../utils/mock/PizzaClientDataList";
+import AppText from "../components/Buttons/AppText";
 
 export const ProfileScreen = ({ navigation }: any) => {
   const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
@@ -34,23 +35,23 @@ export const ProfileScreen = ({ navigation }: any) => {
       </Pressable>
 
       <View style={styles.viewProfileInfo}>
-        <Text style={styles.textProfileInfo}>Informations de profile</Text>
+        <AppText fontSize={18} fontWeight={700} style={styles.textProfileInfo}>Informations de profile</AppText>
         <Pressable onPress={() => navigation.navigate("ProfileEdit")}>
           <IconPencil name="edit-3" size={22} />
         </Pressable>
       </View>
       <KeyboardAwareScrollView>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>{userData.name} </Text>
+          <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>{userData.name} </AppText>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>{userData.lastName} </Text>
+          <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>{userData.lastName} </AppText>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>+216 {userData.phoneNumber}</Text>
+          <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>+216 {userData.phoneNumber}</AppText>
         </View>
         <View style={styles.textView}>
-          <Text style={styles.textInfo}>{userData.email}</Text>
+          <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>{userData.email}</AppText>
         </View>
         <View style={styles.textViewAddress}>
           <View style={styles.textViewWrapper}>
@@ -61,6 +62,7 @@ export const ProfileScreen = ({ navigation }: any) => {
             value={address}
             onChangeText={(text: React.SetStateAction<string>) =>
               setAddress(text)
+              
             }
            />
            
@@ -107,6 +109,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 20,
+    
   },
   textViewAddress: {
     height: 116,
@@ -123,6 +126,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 20,
+    
   },
   textViewWrapper: {
     height: "100%",
@@ -141,7 +145,6 @@ const styles = StyleSheet.create({
   },
   textInfo: {
     fontSize: 16,
-    fontWeight: "700",
     margin: 2,
   },
   editText: {

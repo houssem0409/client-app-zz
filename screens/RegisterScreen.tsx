@@ -1,8 +1,10 @@
+import { NavigationContext } from '@react-navigation/native';
 import React, { useState } from 'react';
 import {View , StyleSheet  , Text , Image} from 'react-native';
 import ProfileForm from '../components/Profile/ProfileForm';
 
-function RegisterScreen({navigation} : any)  {
+function RegisterScreen()  {
+  const navigation: any = React.useContext(NavigationContext);
 
   return (
     <View style={styles.container}>
@@ -20,7 +22,7 @@ function RegisterScreen({navigation} : any)  {
 
       </View>
       <View style={styles.boddy}>
-        <ProfileForm navigation={navigation}/>
+        <ProfileForm />
 
       </View>
      

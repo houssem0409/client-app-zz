@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
+import AppTextInput from "../components/Buttons/AppTextInput";
 import { themeColors } from "../utils/Theme/Colors";
 function LoginScreen({ navigation }: any) {
   return (
@@ -24,14 +25,16 @@ function LoginScreen({ navigation }: any) {
         </View>
       </View>
       <View style={styles.content}>
-        <TextInput style={styles.textinput} placeholder="Téléphone" />
+        <AppTextInput 
+        textAlignVertical="center"
+        inputStyle={styles.textinput} 
+        placeholder="Téléphone" />
       </View>
       <View style={styles.footer}>
         <View style={{ alignSelf: "center" }}>
           <AppText
             fontSize={16}
-            fontWeigth={600}
-            style={styles.text}
+            fontWeigth={700}
             color={themeColors.DiscoverTextColor}
           >
             Discover as guest
@@ -52,8 +55,8 @@ function LoginScreen({ navigation }: any) {
       </View>
       <View style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }} />
       <View style={styles.policy}>
-        <Text>Terms of use</Text>
-        <Text>Privacy Policy</Text>
+        <AppText>Terms of use</AppText>
+        <AppText>Privacy Policy</AppText>
       </View>
     </View>
   );
@@ -85,7 +88,6 @@ const styles = StyleSheet.create({
     fontFamily: "serif",
     alignSelf: "flex-end",
     color: "#A1A1A1",
-    fontWeight: "600",
     lineHeight: 24,
   },
   textinput: {

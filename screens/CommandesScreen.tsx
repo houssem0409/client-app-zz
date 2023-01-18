@@ -46,10 +46,31 @@ const data = [
     },
     total: "16.200",
   },
+  {
+    day: "10",
+    month: "sept",
+    order: {
+      pizzaSize: "28",
+      quantity: 2,
+      ingrediants: ["thon", "peppreoni", "scalope"],
+    },
+    total: "16.200",
+  },
+  {
+    day: "10",
+    month: "sept",
+    order: {
+      pizzaSize: "28",
+      quantity: 2,
+      ingrediants: ["thon", "peppreoni", "scalope"],
+    },
+    total: "16.200",
+  },
 ];
 
 export const CommandesScreen = ({ navigation }: any) => {
   return (
+    
     <View style={styles.container}>
       <Pressable
         style={{
@@ -57,31 +78,32 @@ export const CommandesScreen = ({ navigation }: any) => {
           width: "100%",
           justifyContent: "flex-end",
           marginLeft: 10,
+          marginTop : 20
         }}
-        onPress={() => navigation.navigate("tabnav")}
+        onPress={() => navigation.goBack()}
       >
         <Icon name="left" size={20} color="black" />
       </Pressable>
-      <View style={{ height: "100%", width: "100%", marginTop: "5%" }}>
+      <View style={{ width: "100%", marginTop: "5%" , paddingBottom : 15 }}>
         <Text style={{ alignSelf: "center", fontSize: 22 }}>Commandes</Text>
         <View style={styles.HistoriqueText}>
-          <AppText fontSize={12} fontWeight={400} style={styles.HistoriqueText}>
+          <AppText fontSize={12} fontWeight={400} >
             on the way
           </AppText>
         </View>
 
         <CardCommande onTheWay={true} order={onTheWayOrder} />
+        
         <View style={styles.HistoriqueText}>
-          <AppText fontSize={12} fontWeight={400} style={styles.HistoriqueText}>
+          <AppText fontSize={12} fontWeight={400} >
             Historique
           </AppText>
         </View>
-        <ScrollView>
+        <ScrollView >
           {data.map((od, index) => (
             <View key={index}>
               <View
                 style={{
-                  height: 0,
                   width: "90%",
                   backgroundColor: "#707070",
                   borderRadius: 0.4,
@@ -89,7 +111,6 @@ export const CommandesScreen = ({ navigation }: any) => {
                   borderColor: "#707070",
                   borderWidth: 0.4,
                   alignSelf: "center",
-                  marginTop: 20,
                 }}
               ></View>
 
@@ -106,6 +127,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
     height: "100%",
+    paddingBottom : "60%"
   },
   HistoriqueText: {
     fontSize: 12,

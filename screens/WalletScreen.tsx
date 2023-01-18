@@ -12,6 +12,8 @@ import { themeColors } from "../utils/Theme/Colors";
 import Icon from "react-native-vector-icons/AntDesign";
 import { Dimensions } from "react-native";
 import { Camera } from "expo-camera";
+import AppText from "../components/Buttons/AppText";
+import AppButton from "../components/Buttons/AppButton";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -60,7 +62,7 @@ export const WalletScreen = ({ navigation }: any) => {
          alignSelf : "flex-end"
 
        }}>
-          <Text style={{ fontSize: 22, fontWeight: "700" }}>Wallet</Text>
+          <AppText fontSize={22} fontWeight={700} >Wallet</AppText>
         </View>
       </View>
       <View
@@ -69,13 +71,13 @@ export const WalletScreen = ({ navigation }: any) => {
         <View
           style={styles.viewSolde}
         >
-          <Text style={styles.soldeText}>Solde </Text>
+          <AppText fontSize={18} fontWeight={400} style={{lineHeight : 22}} >Solde </AppText>
           <Text style={styles.soldeNumberText}>
             741.00$
           </Text>
-          <Text style={styles.messageText}>
+          <AppText fontSize={14} fontWeight={400} style={{lineHeight : 17 , textAlign : "center"  , width : "100%"}}>
             Vous pouvez recharger ou transférer vos crédits ici
-          </Text>
+          </AppText>
           <View>
             <Image
               style={styles.Logo}
@@ -86,20 +88,23 @@ export const WalletScreen = ({ navigation }: any) => {
         <View
           style={styles.buttonsView}
         >
-          <Pressable
-            style={styles.buttonRecharger}
-            onPress={() => navigation.navigate('Recharge')}
+          <AppButton 
+          title="Recharger"
+          style={styles.buttonRecharger}
+          onPress={() => navigation.navigate('Recharge')}
+          fontSize={20}
+          fontWeigth={700}
 
-          >
-            <Text style={styles.btnRechergerTransferer} >Recharger</Text>
-          </Pressable>
-          <Pressable
-            style={styles.buttonTransferer}
-            onPress={() => navigation.navigate('Transfer')}
+          />
+        
+          <AppButton 
+          title="Transferer"
+          style={styles.buttonRecharger}
+          onPress={() => navigation.navigate('Transfer')}
+          fontSize={20}
+          fontWeigth={700}
 
-          >
-            <Text style={styles.btnRechergerTransferer}>Transferer</Text>
-          </Pressable>
+          />
         </View>
       </View>
     </View>
@@ -131,7 +136,7 @@ const styles = StyleSheet.create({
   },
   viewSolde : {
     height: windowHeight * 0.4,
-    width: windowHeight * 0.5,
+    width: windowHeight * 0.7,
     alignItems: "center",
   },
   soldeText : { fontSize: 18, fontWeight: "400" },
@@ -146,7 +151,7 @@ const styles = StyleSheet.create({
   },
   buttonRecharger : {
     height: 52,
-    width: "100%",
+    width: "90%",
     backgroundColor: themeColors.primaryColor,
     justifyContent: "center",
     alignItems: "center",
@@ -154,6 +159,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderStyle: "solid",
     borderColor: "#2D2D2D",
+    alignSelf : "center"
   },
   buttonTransferer : {
     height: 52,

@@ -45,6 +45,7 @@ const AppButton: React.FC<AppButtonProps> = ({
       {...otherProps}
     >
       <AppText
+        testId="AppText"
         numberOfLines={1}
         color={textColor ?? themeColors.TextColor}
         fontSize={fontSize}

@@ -103,7 +103,7 @@ export const PizzaOrderScreen = () => {
             backgroundColor: themeColors.secondaryColor,
           }}
         >
-          <DefaultPizza modalhidden={modalhidden} />
+          <DefaultPizza testId="DefaultPizza" modalhidden={modalhidden} />
         </View>
         <Text
           style={{
@@ -123,14 +123,14 @@ export const PizzaOrderScreen = () => {
   console.log(clickedCheese);
 
   return (
-    <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
+    <View  style={{ flex: 1 }}>
+      <View  style={[styles.container]}>
         <TouchableOpacity>
           <View style={styles.header}>
-            <HomeHeader props={pizzaPriceSize} />
+            <HomeHeader testId="Header" props={pizzaPriceSize} />
           </View>
           <View style={styles.head}>
-            <HomeHead setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress}  />
+            <HomeHead testId="Head" setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress}  />
           </View>
           <>
             <View style={styles.sizetoppingview}>
@@ -173,7 +173,7 @@ export const PizzaOrderScreen = () => {
             </View>
 
             <>
-              <IngrediantsComposition />
+              <IngrediantsComposition  />
               <PizzaComposition />
             </>
 

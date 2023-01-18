@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -56,22 +56,21 @@ import { Camera } from "expo-camera";
 import IconShare from "react-native-vector-icons/Fontisto";
 import IconScaner from "react-native-vector-icons/MaterialCommunityIcons";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "../components/Buttons/AppText";
+import AppButton from "../components/Buttons/AppButton";
+import AppTextInput from "../components/Buttons/AppTextInput";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const TransferScreen = ({ navigation }: any) => {
   const [startCamera, setStartCamera] = React.useState(false);
   let camera: Camera;
-
+  const [amount, setAmount] = useState();
   const renderItem = ({ item }: any) => {
     return <Item item={item} />;
   };
   const Item = ({ item }: any) => {
-    return (
-      <Pressable style={styles.QrNameBtn}>
-        <Text>{item.title}</Text>
-      </Pressable>
-    );
+    return <AppButton title={item.title} style={styles.QrNameBtn} />;
   };
   const __startCamera = async () => {
     const { status } = await Camera.requestCameraPermissionsAsync();
@@ -105,10 +104,10 @@ export const TransferScreen = ({ navigation }: any) => {
               alignSelf: "flex-end",
             }}
           >
-            <Text style={{ fontSize: 22, fontWeight: "700" }}>
+            <AppText fontSize={22} fontWeight={700}>
               {" "}
               Envoyer de l'argent
-            </Text>
+            </AppText>
           </View>
         </View>
         <View
@@ -119,9 +118,20 @@ export const TransferScreen = ({ navigation }: any) => {
             alignItems: "center",
           }}
         >
-          <Text style={{ fontSize: 42, fontWeight: "700", lineHeight: 50 }}>
-            32.44$
-          </Text>
+          <AppTextInput
+            textAlignVertical="center"
+            inputStyle={{
+              fontSize: 42,
+              fontWeight: "700",
+              lineHeight: 50,
+              width: 150,
+              height: 70,
+              textAlign : "center"
+            }}
+            placeholder="0.00$"
+            value={amount}
+            onChangeText={(text: any) => setAmount(text)}
+          />
         </View>
         <View
           style={{
@@ -131,9 +141,9 @@ export const TransferScreen = ({ navigation }: any) => {
             marginLeft: 15,
           }}
         >
-          <Text style={{ fontSize: 16, fontWeight: "400" }}>
+          <AppText fontSize={16} fontWeight={400}>
             Code du récepteur
-          </Text>
+          </AppText>
           <View style={styles.textInputView}>
             <TextInput placeholder="QR code text" />
             <Pressable
@@ -149,7 +159,13 @@ export const TransferScreen = ({ navigation }: any) => {
           </View>
         </View>
         <View style={styles.recentScanView}>
-          <Text style={{marginLeft : 10 , fontSize : 16, fontWeight : "400" , lineHeight : 19}}>Recent scanned</Text>
+          <AppText
+            fontSize={16}
+            fontWeight={400}
+            style={{ marginLeft: 10, lineHeight: 19 }}
+          >
+            Recent scanned
+          </AppText>
           <FlatList
             data={DATA}
             renderItem={renderItem}
@@ -159,13 +175,11 @@ export const TransferScreen = ({ navigation }: any) => {
           />
         </View>
         <Pressable
-            style={styles.buttonTransferer}
-            onPress={() => navigation.navigate('WalletHome')}
-
-          >
-            <Text style={styles.btnRechergerTransferer}>Transferer</Text>
-          </Pressable>
-        
+          style={styles.buttonTransferer}
+          onPress={() => navigation.navigate("WalletHome")}
+        >
+          <Text style={styles.btnRechergerTransferer}>Transferer</Text>
+        </Pressable>
       </View>
     </>
   );
@@ -188,7 +202,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderStyle: "solid",
     borderColor: "#2D2D2D",
-    alignSelf : "center"
+    alignSelf: "center",
   },
   btnRechergerTransferer: { fontSize: 20, fontWeight: "700" },
   walletWrapper: {
@@ -208,15 +222,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginTop: 8,
-    paddingLeft : 10,
+    paddingLeft: 10,
   },
   recentScanView: {
     height: "42%",
     width: "95%",
     alignSelf: "center",
-    marginTop : 15,
-    marginBottom : "5%",
-    paddingLeft : 5
+    marginTop: 15,
+    marginBottom: "5%",
+    paddingLeft: 5,
   },
   QrNameBtn: {
     height: 45,

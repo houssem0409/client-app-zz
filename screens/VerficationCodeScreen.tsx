@@ -1,5 +1,6 @@
 import React from "react";
 import {  StyleSheet, Text, View, Image } from 'react-native';
+import AppText from "../components/Buttons/AppText";
 import ConfirmCode from "../components/ConfirmCode";
 
 
@@ -18,11 +19,11 @@ export const VerficationCodeScreen = ({ navigation  } : any) => {
       </View>
       <View style={styles.boddy}>
         <View style={styles.viewtext}>
-          <Text style={styles.textenter}>Entrer le code de vérification</Text>
+          <AppText fontSize={16} fontWeight={400}>Entrer le code de vérification</AppText>
         </View>
         <View style={styles.viewinput}>
        
-          <ConfirmCode navigation={navigation}/>
+          <ConfirmCode />
 
 
         </View>
@@ -31,8 +32,8 @@ export const VerficationCodeScreen = ({ navigation  } : any) => {
         <View style={styles.viewpolicy}>
           <View style={{ borderBottomColor: '#A2A2A2', borderBottomWidth: 2, }} />
           <View style={styles.policy}>
-            <Text>Terms of use</Text>
-            <Text>Privacy Policy</Text>
+            <AppText>Terms of use</AppText>
+            <AppText>Privacy Policy</AppText>
           </View>
 
         </View>

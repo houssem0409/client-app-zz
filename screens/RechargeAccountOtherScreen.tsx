@@ -11,6 +11,7 @@ import Icon from "react-native-vector-icons/AntDesign";
 import { Dimensions } from "react-native";
 import IconNext from "react-native-vector-icons/MaterialIcons";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "../components/Buttons/AppText";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -39,9 +40,9 @@ export const RechargeAccountOtherScreen = ({ navigation }: any) => {
               alignSelf: "flex-end",
             }}
           >
-            <Text style={{ fontSize: 22, fontWeight: "700" }}>
+            <AppText fontSize={22} fontWeight={700} >
               Recharge du compte
-            </Text>
+            </AppText>
           </View>
         </View>
         <View
@@ -51,16 +52,16 @@ export const RechargeAccountOtherScreen = ({ navigation }: any) => {
             height: "15%",
           }}
         >
-          <Text style={{ fontSize: 20, fontWeight: "700", lineHeight: 24 }}>
+          <AppText fontSize={20} fontWeight={700} style={{lineHeight: 24 }}>
             Sélectionnez la méthode pour{" "}
-          </Text>
-          <Text style={{ fontSize: 20, fontWeight: "700", lineHeight: 24 }}>
+          </AppText>
+          <AppText fontSize={20} fontWeight={700} style={{  lineHeight: 24 }}>
             recharger le compte
-          </Text>
+          </AppText>
         </View>
         <View>
           <Pressable style={styles.creditCardBtn}>
-            <Text style={styles.creditCardText}>Credit card</Text>
+            <AppText fontSize={16} fontWeight={400} style={styles.creditCardText}>Credit card</AppText>
             <View style={{height : "40%" , width : "20%"  , justifyContent : "flex-end" , alignItems : "flex-end"}}>
               <Image
                 style={{ height: "100%", width: "100%", resizeMode: "contain" , alignSelf : "flex-end" }}
@@ -69,7 +70,7 @@ export const RechargeAccountOtherScreen = ({ navigation }: any) => {
             </View>
           </Pressable>
           <Pressable style={styles.creditCardBtn}>
-            <Text style={styles.creditCardText} >Autres</Text>
+            <AppText fontSize={16} fontWeight={400}  style={styles.creditCardText} >Autres</AppText>
             <IconNext name="navigate-next" size={22}/>
           </Pressable>
         </View>
@@ -110,8 +111,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   creditCardText: {
-    fontSize: 16,
-    fontWeight: "400",
     lineHeight: 19,
     color : "#100D10"
   },

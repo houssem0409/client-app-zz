@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, View, Pressable, Modal, TouchableOpacity } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Pressable,
+  Modal,
+  TouchableOpacity,
+} from "react-native";
 
 import Checkbox from "expo-checkbox";
 import { themeColors } from "../utils/Theme/Colors";
@@ -13,12 +20,13 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
+import AppText from "../components/Buttons/AppText";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [payement, setPayement] = useState(true);
-  const [modelHiddenAddress , setModelHiddenAddress] = useState(false)
+  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
 
   const { setSellingType, sellingType, userData, setUserData } =
     React.useContext(TodoContext) as TodoContextType;
@@ -33,15 +41,15 @@ export const PanierScreen = ({ navigation }: any) => {
     ProductListState.map((prod: Product) => {
       let totalPizza: number = prod.price;
       prod.ingrediant.map((ing: Ingrediant) => {
-        totalPizza =  (totalPizza + ing.price * ing.count);
+        totalPizza = totalPizza + ing.price * ing.count;
       });
       total = total + totalPizza * prod.quantity;
     });
     return total;
   }
 
-  console.log("product list ====>" , ProductListState);
-  
+  console.log("product list ====>", ProductListState);
+
   function OnepizzaPriceCaluculate(prod: Product) {
     let total: number = prod.price;
     prod.ingrediant.map((ing: Ingrediant) => {
@@ -50,246 +58,217 @@ export const PanierScreen = ({ navigation }: any) => {
     return total;
   }
 
-
   function pizzaComposition(prod: Product) {
     const textCompo = prod.ingrediant.reduce((acc, val) => {
       if (val) {
         return acc + val.count + " X " + val.name + " ";
       }
       return acc;
-    }, "")
-    return textCompo
-   
-    
+    }, "");
+    return textCompo;
   }
 
-  const addQuantity = (prod : Product) => {
+  const addQuantity = (prod: Product) => {
     console.log("adding quantity");
-    console.log("prod ===>",ProductListState);
-    
-    
-    // const p = ProductListState.map((p : Product) => {if(p.productId == prod.productId)  {  return p.quantity = p.quantity + 1 } return p.quantity } )   
+    console.log("prod ===>", ProductListState);
+
+    // const p = ProductListState.map((p : Product) => {if(p.productId == prod.productId)  {  return p.quantity = p.quantity + 1 } return p.quantity } )
     // console.log("p ===>" , p);
-    setProductListState(ProductListState , )
-   ProductListState.map((p) =>{
-      if( p.productId == prod.productId){
-        
-        p.quantity = p.quantity + 1
-      } 
+    setProductListState(ProductListState);
+    ProductListState.map((p) => {
+      if (p.productId == prod.productId) {
+        p.quantity = p.quantity + 1;
+      }
+    });
 
-      })
-      console.log("************************************",ProductListState);
-      
-      
-      
-    
-   setProductListState(ProductListState => ProductListState)
-  }
+    setProductListState((ProductListState) => ProductListState);
+  };
 
-     
-
-  useEffect(() => {
-
-  }, []);
+  useEffect(() => {}, []);
   return (
-    <View style={{ flex : 1}}>
-
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <PannierHeader props={pizzaPriceSize} />
-      </View>
-      <View style={styles.head}>
-        <HomeHead  setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress} />
-      </View>
-      <View style={styles.orderTitle}>
-        <Text style={styles.orderSummarytext}>Panier</Text>
-        <Text style={styles.orderidText}>Order id {panierState.panierId}</Text>
-      </View>
-      <View style={{ height: "32%", width: "100%" }}>
-        <ScrollView   showsVerticalScrollIndicator={false}
-               style={{ height: "18%" }}>
-          {ProductListState.length ? (
-            ProductListState.map((prod, index) => (
-              <View key={index} style={styles.pizzaDescription}>
-                <View style={{width : "60%"}}>
-                  <View
-                    style={{
-                      display: "flex",
-                      flexDirection: "row",
-                      width: "70%",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <Text
+    <View style={{ flex: 1 }}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <PannierHeader props={pizzaPriceSize} />
+        </View>
+        <View style={styles.head}>
+          <HomeHead
+            setModelHiddenAddress={setModelHiddenAddress}
+            modelHiddenAddress={modelHiddenAddress}
+          />
+        </View>
+        <View style={styles.orderTitle}>
+          <AppText fontSize={22} fontWeight={700} >Panier</AppText>
+          <AppText fontSize={14} fontWeight={400}>
+            Order id {panierState.panierId}
+          </AppText>
+        </View>
+        <View style={{ height: "32%", width: "100%" }}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            style={{ height: "18%" }}
+          >
+            {ProductListState.length ? (
+              ProductListState.map((prod, index) => (
+                <View key={index} style={styles.pizzaDescription}>
+                  <View style={{ width: "60%" }}>
+                    <View
                       style={{
-                        fontSize: 10,
-                        fontWeight: "700",
-                        marginTop: 8,
-                        color: "#676767",
+                        display: "flex",
+                        flexDirection: "row",
+                        width: "70%",
+                        justifyContent: "center",
                       }}
                     >
-                      1.
-                    </Text>
-                    <Text style={styles.textPizzaSize}>Pizza 28 cm</Text>
+                      <AppText
+                          fontWeight= {700}
+                          fontSize={10}
+                           style={{
+                          marginTop: 8,
+                          color: "#676767",
+                      
+                        }}
+                      >
+                        1.
+                      </AppText>
+                      <AppText fontWeight={700} fontSize={18} >Pizza 28 cm</AppText>
+                    </View>
+                    <View
+                      style={{
+                        marginLeft: 10,
+                        width: "70%",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <AppText
+                      fontSize={12}
+                      fontWeight={400}
+                        style={{
+                          width: "100%",
+                          alignSelf: "flex-start",
+                          marginLeft: 15,
+                        }}
+                      >
+                        {pizzaComposition(prod)}
+                      </AppText>
+                    </View>
                   </View>
-                  <View
-                    style={{
-                      marginLeft: 10,
-                      width: "70%",
-                      justifyContent: "center",
-                    }}
-                  >
+                  <AppText fontWeight={700} fontSize={18} >
+                    {OnepizzaPriceCaluculate(prod)} DT
+                  </AppText>
+                  <View style={styles.quantityView}>
+                    <AppButton title="-" fontWeigth={700} fontSize={18} style={styles.btnquantity}/>
+                    <AppText fontWeight={700} fontSize={18} style={styles.pizzaQuatityText}>{prod.quantity}</AppText>
+                    <AppButton title="+" fontWeigth={700} fontSize={18} style={styles.btnquantity}/>
 
-                        <Text
-                          key={index}
-                          style={{
-                            fontSize: 12,
-                            fontWeight: "400",
-                            width : "100%",
-                            alignSelf : "flex-start",
-                            marginLeft : 15
-                          }}
-                        >
-                          {pizzaComposition(prod)}
-                        </Text>
-                  
                   </View>
                 </View>
-                <Text style={styles.textPizzaPrice}>
-                  {OnepizzaPriceCaluculate(prod)} DT
-                </Text>
-                <View style={styles.quantityView}>
-                  <Pressable style={styles.btnquantity}>
-                    <Text style={styles.pizzaQuatityText}>-</Text>
-                  </Pressable>
-                  <Text style={styles.pizzaQuatityText}>{prod.quantity}</Text>
-                  <Pressable style={styles.btnquantity}>
-                    <Text style={styles.pizzaQuatityText} onPress={() => addQuantity(prod) }>+</Text>
-                  </Pressable>
-                </View>
-              </View>
-            ))
-          ) : (
-            <></>
-          )}
+              ))
+            ) : (
+              <></>
+            )}
 
-          {/* <View style={styles.pizzaDescription}>
-            <View>
-              <View style={{ display: "flex", flexDirection: "row" }}>
-                <Text
-                  style={{
-                    fontSize: 10,
-                    fontWeight: "700",
-                    marginTop: 8,
-                    color: "#676767",
-                  }}
-                >
-                  2.
-                </Text>
-                <Text style={styles.textPizzaSize}>Pizza 28 cm</Text>
-              </View>
-              <Text style={{ fontSize: 12, fontWeight: "400", marginLeft: 10 }}>
-                Thon , Pepperoni , Scalope
-              </Text>
-            </View>
-            <Text style={styles.textPizzaPrice}>16.200</Text>
-            <View style={styles.quantityView}>
-              <Pressable style={styles.btnquantity}>
-                <Text style={styles.pizzaQuatityText}>-</Text>
-              </Pressable>
-              <Text style={styles.pizzaQuatityText}>1</Text>
-              <Pressable style={styles.btnquantity}>
-                <Text style={styles.pizzaQuatityText}>+</Text>
-              </Pressable>
-            </View>
-          </View> */}
-        </ScrollView>
-        <View style={styles.deliveryView}>
-          <Text style={styles.deliveryText}>Delivery </Text>
-          <Text style={styles.deliveryPriceText}>3 dt</Text>
-        </View>
-        <View
-          style={{
-            height: 0,
-            width: "90%",
-            backgroundColor: "#707070",
-            borderRadius: 0.4,
-            borderStyle: "solid",
-            borderColor: "#707070",
-            borderWidth: 0.5,
-            alignSelf: "center",
-            marginTop: 30,
-          }}
-        ></View>
-        <View style={styles.ViewTotal}>
-          <Text style={styles.TotalText}>Total</Text>
-          <Text style={styles.TotalTextNumber}>
-            {totalPrice(ProductListState)} DT
-          </Text>
-        </View>
-      </View>
-      <View style={{ height: "24%" }}>
-        <Pressable style={styles.payerLivraisonWrapper}>
-          <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
-          <Text style={styles.textPayer}>Payer à la livraison</Text>
-        </Pressable>
-        <Pressable style={styles.payerWalletWrapper}>
-          <Checkbox value={false} color="#757575" style={styles.checkbox} />
-          <Text style={styles.textPayer}>Payer avec votre wallet</Text>
-          <Pressable style={styles.Rechargebtn}>
-            <Text style={{ fontSize: 11, fontWeight: "700", lineHeight: 13  }}>
-              Recharger
-            </Text>
-          </Pressable>
-        </Pressable>
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            marginHorizontal: 60,
-            marginTop: 5,
-          }}
-        >
-          <IconExclamation
-            name="exclamationcircle"
-            color={themeColors.InsufissantSoldeColor}
-            size={14}
-          />
-          <Text
+          
+          </ScrollView>
+          <View style={styles.deliveryView}>
+            <AppText fontSize={16} fontWeight={400} style={styles.deliveryText}>
+              Delivery{" "}
+            </AppText>
+            <AppText
+              fontSize={16}
+              fontWeight={700}
+              style={styles.deliveryPriceText}
+            >
+              3 dt
+            </AppText>
+          </View>
+          <View
             style={{
-              fontSize: 12,
-              fontWeight: "600",
-              color: themeColors.InsufissantSoldeColor,
-              marginLeft: 8,
+              height: 0,
+              width: "90%",
+              backgroundColor: "#707070",
+              borderRadius: 0.4,
+              borderStyle: "solid",
+              borderColor: "#707070",
+              borderWidth: 0.5,
+              alignSelf: "center",
+              marginTop: 30,
+            }}
+          ></View>
+          <View style={styles.ViewTotal}>
+            <AppText fontWeight={700} fontSize={16} >Total</AppText>
+            <AppText fontWeight={700} fontSize={16} >
+              {totalPrice(ProductListState)} DT
+            </AppText>
+          </View>
+        </View>
+        <View style={{ height: "24%" }}>
+          <Pressable style={styles.payerLivraisonWrapper}>
+            <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
+            <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
+              Payer à la livraison
+            </AppText>
+          </Pressable>
+          <Pressable style={styles.payerWalletWrapper}>
+            <Checkbox value={false} color="#757575" style={styles.checkbox} />
+            <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
+              Payer avec votre wallet
+            </AppText>
+            <Pressable style={styles.Rechargebtn}>
+              <AppText
+                fontSize={11}
+                fontWeight={700}
+                style={{ lineHeight: 13 }}
+              >
+                Recharger
+              </AppText>
+            </Pressable>
+          </Pressable>
+          <View
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              marginHorizontal: 60,
+              marginTop: 5,
             }}
           >
-            Solde insuffisant
-          </Text>
+            <IconExclamation
+              name="exclamationcircle"
+              color={themeColors.InsufissantSoldeColor}
+              size={14}
+            />
+            <AppText
+              fontSize={12}
+              fontWeight={700}
+              style={{
+                color: themeColors.InsufissantSoldeColor,
+                marginLeft: 8,
+              }}
+            >
+              Solde insuffisant
+            </AppText>
+          </View>
+        </View>
+        <View
+          style={{
+            height: "8%",
+            justifyContent: "space-evenly",
+            marginTop: 20,
+          }}
+        >
+          <AppButton
+            onPress={() => navigation.navigate("ValidPayement")}
+            title={"Suivant"}
+            color={themeColors.primaryColor}
+            textColor={themeColors.TextColor}
+            fontSize={20}
+            fontWeigth={700}
+            style={styles.nextbtn}
+            width="49%"
+          />
         </View>
       </View>
-      <View
-        style={{ height: "8%", justifyContent: "space-evenly", marginTop: 20 }}
-      >
-         <AppButton
-             onPress={() => navigation.navigate("ValidPayement")}
-              title={"Suivant" }
-              color={themeColors.primaryColor}
-              textColor={themeColors.TextColor}
-              fontSize={20}
-              fontWeigth={700}
-              style={styles.nextbtn}
-              width="49%"
-            />
-        
-        {/* <Pressable
-          style={styles.nextbtn}
-          onPress={() => navigation.navigate("ValidPayement")}
-        >
-          <Text style={styles.textnextbtn}>Suivant</Text>
-        </Pressable> */}
-      </View>
-    </View>
-    <View>
+      <View>
         <Modal
           visible={modelHiddenAddress}
           transparent={true}
@@ -300,17 +279,14 @@ export const PanierScreen = ({ navigation }: any) => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-             <ModalEditAddress
+            <ModalEditAddress
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
-             
             />
-           
           </TouchableOpacity>
         </Modal>
       </View>
     </View>
-
   );
 };
 const styles = StyleSheet.create({
@@ -383,12 +359,10 @@ const styles = StyleSheet.create({
   },
   deliveryText: {
     fontSize: 16,
-    fontWeight: "400",
     color: themeColors.validPayement,
   },
   deliveryPriceText: {
     fontSize: 16,
-    fontWeight: "700",
     color: themeColors.validPayement,
   },
   ViewTotal: {
@@ -405,7 +379,6 @@ const styles = StyleSheet.create({
   },
   TotalTextNumber: {
     fontSize: 20,
-    fontWeight: "700",
     color: themeColors.TextColor,
   },
   checkbox: {
@@ -460,7 +433,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginLeft: "10%",
-
   },
   nextbtn: {
     height: 40,
@@ -475,7 +447,6 @@ const styles = StyleSheet.create({
   },
   textnextbtn: {
     fontSize: 20,
-    fontWeight: "700",
     lineHeight: 24,
   },
 });

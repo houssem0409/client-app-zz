@@ -9,6 +9,8 @@ import {
   Pressable,
   Modal,
 } from "react-native";
+import AppButton from "../components/Buttons/AppButton";
+import AppText from "../components/Buttons/AppText";
 
 import Facture from "../components/Facture";
 import PannierHeader from "../components/headers/PannierHeader";
@@ -33,23 +35,23 @@ export const OrderAcceptedScreen = () => {
           <View
             style={styles.OrderAcceptedCircle}
           ></View>
-          <Text style={styles.OrderAcceptedText}>
+          <AppText fontSize={22} fontWeight={700}>
             Order Accepted
-          </Text>
+          </AppText>
         </View>
         <View
           style={styles.OrderAcceptedAddress}
         >
-          <Text
-            style={styles.OrderAcceptedAddressContent}
+          <AppText
+           fontSize={16} fontWeight={700}
           >
             Delivery Address
-          </Text>
-          <Text
-            style={styles.OrderAcceptedAddressDesc}
+          </AppText>
+          <AppText
+            fontSize={16} fontWeight={400}
           >
             Rue Yasser Arafet - 74221 Sahloul 4000{" "}
-          </Text>
+          </AppText>
         </View>
 
         <Pressable
@@ -71,17 +73,20 @@ export const OrderAcceptedScreen = () => {
           source={require("./../assets/QRcode.png")}
         />
       </View>
-      <Pressable
-        style={styles.FactureButton}
-        onPress={() => setModalHidden(true)}
-      >
-        <Text style={styles.FactureText}>Voir Facture</Text>
-      </Pressable>
-      <Text
-        style={styles.CancelOrderText}
+       <AppButton
+       title="Voir Facture"
+       style={styles.FactureButton}
+       onPress={() => setModalHidden(true)}
+       fontSize={20}
+       fontWeigth={700}
+       />
+      <AppText
+       fontSize={14}
+       fontWeight={400}
+       style={styles.CancelOrderText}
       >
         Annuler la commande
-      </Text>
+      </AppText>
     </View>
     <View>
         <Modal
