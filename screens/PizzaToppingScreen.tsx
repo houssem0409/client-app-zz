@@ -21,6 +21,8 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import { themeColors } from "../utils/Theme/Colors";
 import ListMain from "../components/ListIngredients/ListMain";
 import AppButton from "../components/Buttons/AppButton";
+import Footer from "../components/footer/Footer";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -67,8 +69,10 @@ export const PizzaToppingScreen = () => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
-
-  console.log("modelHien ===>", modalhidden);
+  const { colors, setSellingType, sellingType, selectedTab, setSelectedTab } =
+    React.useContext(TodoContext) as TodoContextType;
+    
+    console.log("modelHien ===>", modalhidden);
   console.log("the state ===>", state);
   console.log(
     "the composition =============================================================================>",
@@ -124,7 +128,7 @@ export const PizzaToppingScreen = () => {
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.container]}>
-        <TouchableOpacity>
+        <View style={{height : "90%"}}>
           <View style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
@@ -167,7 +171,8 @@ export const PizzaToppingScreen = () => {
                   Topping
                 </Text>
                 <Pressable
-                  style={styles.iconWrapper}
+                
+                  style={[ sellingType == "delivery" ?  {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet }, styles.iconWrapper]}
                   onPress={() => setModalFavoriteHidden(true)}
                 >
                   <Icon name="star" size={30} color="white" />
@@ -213,7 +218,7 @@ export const PizzaToppingScreen = () => {
                         ? {
                             height: 40,
                             width: 100,
-                            backgroundColor: themeColors.secondaryColor,
+                            backgroundColor: sellingType == "delivery" ? themeColors.secondaryColor : themeColors.secondaryViolet,
                             alignSelf: "flex-start",
                             justifyContent: "center",
                             borderRadius: 6,
@@ -238,7 +243,7 @@ export const PizzaToppingScreen = () => {
                         ? {
                             height: 40,
                             width: 100,
-                            backgroundColor: themeColors.secondaryColor,
+                            backgroundColor: sellingType == "delivery" ? themeColors.secondaryColor : themeColors.secondaryViolet,
                             alignSelf: "flex-start",
                             justifyContent: "center",
                             borderRadius: 6,
@@ -263,7 +268,7 @@ export const PizzaToppingScreen = () => {
                         ? {
                             height: 40,
                             width: 100,
-                            backgroundColor: themeColors.secondaryColor,
+                            backgroundColor: sellingType == "delivery" ? themeColors.secondaryColor : themeColors.secondaryViolet,
                             alignSelf: "flex-start",
                             justifyContent: "center",
                             borderRadius: 6,
@@ -293,11 +298,14 @@ export const PizzaToppingScreen = () => {
               textColor={themeColors.TextColor}
               fontSize={20}
               fontWeigth={700}
-              style={styles.startBtn}
+              style={[ sellingType == "delivery" ? {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.startBtn]}
               width="49%"
             />
           </>
-        </TouchableOpacity>
+        </View>
+        <View style={{height : "10%"}}>
+          <Footer/>
+        </View>
       </View>
       <View>
         <Modal
@@ -373,7 +381,6 @@ const styles = StyleSheet.create({
   iconWrapper: {
     height: 50,
     width: 50,
-    backgroundColor: themeColors.primaryColor,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 24,
@@ -432,7 +439,6 @@ const styles = StyleSheet.create({
     height: 40,
     width: "70%",
     justifyContent: "center",
-    backgroundColor: themeColors.primaryColor,
     alignSelf: "center",
     marginTop: 20,
     borderRadius: 8,

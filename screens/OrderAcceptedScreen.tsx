@@ -13,6 +13,7 @@ import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 
 import Facture from "../components/Facture";
+import Footer from "../components/footer/Footer";
 import PannierHeader from "../components/headers/PannierHeader";
 import { themeColors } from "../utils/Theme/Colors";
 
@@ -22,7 +23,7 @@ export const OrderAcceptedScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1 , backgroundColor : "white" }}>
 
     <View style={styles.container}>
       <View style={styles.header}>
@@ -88,6 +89,9 @@ export const OrderAcceptedScreen = () => {
         Annuler la commande
       </AppText>
     </View>
+    <View style ={{height : "10%" , backgroundColor : "white"}}>
+      <Footer/>
+    </View>
     <View>
         <Modal
           visible={modalhidden}
@@ -117,7 +121,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    height: "100%",
+    height: "90%",
     width: "100%",
   },
   header: {

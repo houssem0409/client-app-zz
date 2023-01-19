@@ -21,6 +21,7 @@ import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
+import Footer from "../components/footer/Footer";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -86,7 +87,7 @@ export const PanierScreen = ({ navigation }: any) => {
 
   useEffect(() => {}, []);
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1 , backgroundColor : "white" }}>
       <View style={styles.container}>
         <View style={styles.header}>
           <PannierHeader props={pizzaPriceSize} />
@@ -268,6 +269,9 @@ export const PanierScreen = ({ navigation }: any) => {
           />
         </View>
       </View>
+        <View style={{height : "10%" }}>
+           <Footer/>
+        </View>
       <View>
         <Modal
           visible={modelHiddenAddress}
@@ -293,7 +297,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    height: "100%",
+    height: "90%",
     width: "100%",
   },
 

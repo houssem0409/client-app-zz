@@ -31,6 +31,9 @@ import ChatScreen from "../screens/ChatScreen";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { getUser } from "../services/User.service";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import TabPanierNavigation from "./TabPanierNavigation";
+import TabAccountNavigation from "./TabAccountNavigation";
+import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
 
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
@@ -62,22 +65,6 @@ const NavigationDrawerStructure = (props: any) => {
   );
 };
 
-export function Root() {
-  return (
-    <StackInner.Navigator initialRouteName="Profile">
-      <StackInner.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInner.Screen
-        name="ProfileEdit"
-        component={ProfileEditScreen}
-        options={{ headerShown: false }}
-      />
-    </StackInner.Navigator>
-  );
-}
 
 function RootWallet() {
   return (
@@ -106,68 +93,6 @@ function RootWallet() {
   );
 }
 
-export function RootPizzaCycle() {
-  return (
-    <StackInnerHome.Navigator initialRouteName="Home">
-      <StackInnerHome.Screen
-        name="Home"
-        component={PizzaDefaultScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaSize"
-        component={PizzaSizeScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaTopping"
-        component={PizzaToppingScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaOrder"
-        component={PizzaOrderScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaStore"
-        component={PizzaStoreScreen}
-        options={{ headerShown: false }}
-      />
-    </StackInnerHome.Navigator>
-  );
-}
-export function RootPanierCycle() {
-  return (
-    <StackInnerPanier.Navigator initialRouteName="PanierHome">
-      <StackInnerPanier.Screen
-        name="PanierHome"
-        component={PanierScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="ValidPayement"
-        component={ValidPayementScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="OrderAccepted"
-        component={OrderAcceptedScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="OrderTracking"
-        component={OrderTrackingScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="Chat"
-        component={ChatScreen}
-        options={{ headerShown: false }}
-      />
-    </StackInnerPanier.Navigator>
-  );
-}
 
 function DrawerNavigation() {
 
@@ -187,15 +112,18 @@ function DrawerNavigation() {
   
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
+  
   return (
     <Drawer.Navigator
       screenOptions={{ headerShown: false }}
       drawerContent={(props) => <CustomSidebarMenu {...props} />}
+      
     >
       <Drawer.Screen
         name="tabnav"
         options={{ drawerLabel: "Acceuil" }}
-        component={TabNavigation}
+        component={RootPizzaCycle}
+        
       />
       <Drawer.Screen
         name="Commandes"
@@ -203,10 +131,9 @@ function DrawerNavigation() {
         component={CommandesScreen}
       />
       <Drawer.Screen
-        name="Panier"
+        name="RootPanierCycle"
         options={{ drawerLabel: "Panier" }}
         component={RootPanierCycle}
-        initialParams={{ initialRouteName }}
       />
 
       <Drawer.Screen

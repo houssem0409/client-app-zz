@@ -13,17 +13,18 @@ export interface Selling {
 }
 export type TodoContextType = {
   colors: IColors[];
-  sellingType: Selling;
+  sellingType: string;
   setSellingType: any;
   userData : User ,
   setUserData : React.Dispatch<React.SetStateAction<User>>
+  selectedTab : string,
+  setSelectedTab : any
 };
 export const TodoContext = React.createContext<TodoContextType | null>(null);
 
 const TodoProvider: React.FC<any> = ( {children} ) => {
-  const [sellingType, setSellingType] = React.useState<Selling>({
-    selling: "delivery",
-  });
+  const [sellingType, setSellingType] = React.useState<string>("delivery");
+  const [selectedTab, setSelectedTab] = React.useState<string>("commander");
   const [userData , setUserData] = React.useState<User>(user)
   const [colors, setColors] = React.useState<IColors[]>([
     {
@@ -41,7 +42,7 @@ const TodoProvider: React.FC<any> = ( {children} ) => {
   ]);
 
   return (
-    <TodoContext.Provider value={{ colors, sellingType, setSellingType , userData , setUserData }}>
+    <TodoContext.Provider value={{ colors, sellingType, setSellingType , userData , setUserData , selectedTab , setSelectedTab }}>
       {children}
     </TodoContext.Provider>
   );

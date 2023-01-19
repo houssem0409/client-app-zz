@@ -85,7 +85,7 @@ export const CommandesScreen = ({ navigation }: any) => {
         <Icon name="left" size={20} color="black" />
       </Pressable>
       <View style={{ width: "100%", marginTop: "5%" , paddingBottom : 15 }}>
-        <Text style={{ alignSelf: "center", fontSize: 22 }}>Commandes</Text>
+        <AppText fontSize={22} fontWeight={700}  style={{ alignSelf: "center" }}>Commandes</AppText>
         <View style={styles.HistoriqueText}>
           <AppText fontSize={12} fontWeight={400} >
             on the way

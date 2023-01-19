@@ -19,6 +19,7 @@ import {
 } from "formik";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 const DATA = [
   {
@@ -45,6 +46,8 @@ const DATA = [
 ];
 
 const IngrediantsComposition = () => {
+  const { colors, setSellingType, sellingType, selectedTab, setSelectedTab } =
+    React.useContext(TodoContext) as TodoContextType;
   const renderItem = ({ item }: any) => {
     return <Item item={item} />;
   };
@@ -53,7 +56,7 @@ const IngrediantsComposition = () => {
       <View
         style={{
           height: 30,
-          backgroundColor: themeColors.primaryColor,
+          backgroundColor: sellingType == "delivery" ?  themeColors.primaryColor : themeColors.primaryViolet,
           justifyContent: "center",
           borderRadius: 24,
           alignItems: "center",

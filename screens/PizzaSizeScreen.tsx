@@ -18,6 +18,8 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 // import SVGImg from "./../assets/pizza.svg";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
+import Footer from "../components/footer/Footer";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -28,30 +30,32 @@ export const PizzaSizeScreen = () => {
   const [clickedCheese, setClickedCheese] = useState();
   const [ingrediantType, setIngrediantType] = useState("légumes");
   const [modalhidden, setModalHidden] = useState(false);
-  const [modelHiddenAddress , setModelHiddenAddress] = useState(false)
+  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [composition, setComposition] = useState([]);
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
-  const [modalFavoriteHidden , setModalFavoriteHidden] = useState(false)
-
+  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+  const { colors, setSellingType, sellingType, selectedTab, setSelectedTab } =
+    React.useContext(TodoContext) as TodoContextType;
 
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);
   };
 
-
- 
-
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.container]}>
-        <TouchableOpacity>
+        <View style={{ height: "90%" }}>
           <View style={styles.header}>
             <HomeHeader testId="Header" props={pizzaPriceSize} />
           </View>
           <View style={styles.head}>
-            <HomeHead testId="Head" setModelHiddenAddress={setModelHiddenAddress} modelHiddenAddress={modelHiddenAddress}  />
+            <HomeHead
+              testId="Head"
+              setModelHiddenAddress={setModelHiddenAddress}
+              modelHiddenAddress={modelHiddenAddress}
+            />
           </View>
           <>
             <View style={styles.sizetoppingview}>
@@ -70,7 +74,11 @@ export const PizzaSizeScreen = () => {
                     Size
                   </Text>
                   {state !== "size" && (
-                    <Icon name="check" size={16} color={themeColors.checkColor} />
+                    <Icon
+                      name="check"
+                      size={16}
+                      color={themeColors.checkColor}
+                    />
                   )}
                 </View>
                 <Text
@@ -88,7 +96,15 @@ export const PizzaSizeScreen = () => {
                 >
                   Topping
                 </Text>
-                <Pressable style={styles.iconWrapper} onPress={() => setModalFavoriteHidden(true)}>
+                <Pressable
+                  style={[
+                    sellingType == "delivery"
+                      ? { backgroundColor: themeColors.primaryColor }
+                      : { backgroundColor: themeColors.primaryViolet },
+                    styles.iconWrapper,
+                  ]}
+                  onPress={() => setModalFavoriteHidden(true)}
+                >
                   <Icon name="star" size={30} color="white" />
                 </Pressable>
               </View>
@@ -113,8 +129,18 @@ export const PizzaSizeScreen = () => {
               <View style={styles.sizesView}>
                 <Pressable
                   style={[
+                    sellingType == "delivery" ? 
                     pizzaPriceSize.size == 20
-                      ? { backgroundColor: themeColors.primaryColor, borderWidth: 1 }
+                      ? {
+                          backgroundColor: themeColors.primaryColor,
+                          borderWidth: 1,
+                        }
+                      : { backgroundColor: themeColors.unSelectedSizeColor } : 
+                      pizzaPriceSize.size == 20 
+                      ? {
+                          backgroundColor: themeColors.primaryViolet,
+                          borderWidth: 1,
+                        }
                       : { backgroundColor: themeColors.unSelectedSizeColor },
                     styles.btnSize,
                   ]}
@@ -125,8 +151,18 @@ export const PizzaSizeScreen = () => {
                 </Pressable>
                 <Pressable
                   style={[
+                    sellingType == "delivery" ? 
                     pizzaPriceSize.size == 30
-                      ? { backgroundColor: themeColors.primaryColor, borderWidth: 1 }
+                      ? {
+                          backgroundColor: themeColors.primaryColor,
+                          borderWidth: 1,
+                        }
+                      : { backgroundColor: themeColors.unSelectedSizeColor } : 
+                      pizzaPriceSize.size == 30
+                      ? {
+                          backgroundColor: themeColors.primaryViolet,
+                          borderWidth: 1,
+                        }
                       : { backgroundColor: themeColors.unSelectedSizeColor },
                     styles.btnSize,
                   ]}
@@ -137,8 +173,18 @@ export const PizzaSizeScreen = () => {
                 </Pressable>
                 <Pressable
                   style={[
-                    pizzaPriceSize.size == 42
-                      ? { backgroundColor: themeColors.primaryColor, borderWidth: 1 }
+                    sellingType == "delivery" ? 
+                    pizzaPriceSize.size == 42 
+                      ? {
+                          backgroundColor: themeColors.primaryColor,
+                          borderWidth: 1,
+                        }
+                      : { backgroundColor: themeColors.unSelectedSizeColor } : 
+                      pizzaPriceSize.size == 42 
+                      ? {
+                          backgroundColor: themeColors.primaryViolet,
+                          borderWidth: 1,
+                        }
                       : { backgroundColor: themeColors.unSelectedSizeColor },
                     styles.btnSize,
                   ]}
@@ -152,16 +198,23 @@ export const PizzaSizeScreen = () => {
 
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
-              title={"suivant" }
-              color={themeColors.primaryColor}
+              title={"start"}
               textColor={themeColors.TextColor}
               fontSize={20}
               fontWeigth={700}
-              style={styles.startBtn}
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.primaryColor }
+                  : { backgroundColor: themeColors.primaryViolet },
+                styles.startBtn,
+              ]}
               width="49%"
             />
           </>
-        </TouchableOpacity>
+        </View>
+        <View style={{ height: "10%" }}>
+          <Footer />
+        </View>
       </View>
       <View>
         <Modal
@@ -174,12 +227,10 @@ export const PizzaSizeScreen = () => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-             <ModalEditAddress
+            <ModalEditAddress
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
-             
             />
-           
           </TouchableOpacity>
         </Modal>
       </View>
@@ -194,12 +245,10 @@ export const PizzaSizeScreen = () => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-             <ModalFavorite
+            <ModalFavorite
               setModelHiddenAddress={setModalFavoriteHidden}
               modelHiddenAddress={modalFavoriteHidden}
-             
             />
-           
           </TouchableOpacity>
         </Modal>
       </View>
@@ -241,7 +290,6 @@ const styles = StyleSheet.create({
   iconWrapper: {
     height: 50,
     width: 50,
-    backgroundColor: themeColors.primaryColor,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 24,
@@ -294,13 +342,12 @@ const styles = StyleSheet.create({
     height: 40,
     width: "70%",
     justifyContent: "center",
-    backgroundColor: themeColors.primaryColor,
     alignSelf: "center",
     marginTop: 20,
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,
     borderColor: themeColors.TextColor,
-    alignItems : "center"
+    alignItems: "center",
   },
 });

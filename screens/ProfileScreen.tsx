@@ -14,6 +14,7 @@ import { TextInput } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { Address } from "../utils/mock/PizzaClientDataList";
 import AppText from "../components/Buttons/AppText";
+import Footer from "../components/footer/Footer";
 
 export const ProfileScreen = ({ navigation }: any) => {
   const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
@@ -21,6 +22,8 @@ export const ProfileScreen = ({ navigation }: any) => {
   ) as TodoContextType;
   const [address , setAddress] = useState(userData.address[0].address)
   return (
+    <View style={{flex : 1}}>
+
     <View style={styles.container}>
       <Pressable
         style={{
@@ -29,7 +32,7 @@ export const ProfileScreen = ({ navigation }: any) => {
           justifyContent: "flex-end",
         
         }}
-        onPress={() => navigation.navigate("tabnav")}
+        onPress={() => navigation.goBack()}
       >
         <Icon name="left" size={20} color="black" />
       </Pressable>
@@ -74,13 +77,22 @@ export const ProfileScreen = ({ navigation }: any) => {
 
       </KeyboardAwareScrollView>
     </View>
+    <View style={{height : "10%" , backgroundColor : "white" , alignItems : "center" , justifyContent : "center" , shadowColor: "#e2e2e2",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 5, }}>
+        <Footer/>
+    </View>
+
+    </View>
   );
 };
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    height: "100%",
+    height: "90%",
     paddingLeft: 30,
   },
   viewProfileInfo: {

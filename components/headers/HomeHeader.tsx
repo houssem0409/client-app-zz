@@ -7,8 +7,12 @@ import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 const HomeHeader = (props: any) => {
+  const { setSellingType, sellingType } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   console.log(props);
   const navigation: any = React.useContext(NavigationContext);
 
@@ -16,7 +20,7 @@ const HomeHeader = (props: any) => {
     <View style={styles.container}>
       <Icon style={{ width: "33%" }} name="menu" size={28} color="black" />
 
-      <View style={styles.total}>
+      <View style={[sellingType == "delivery" ? {     backgroundColor: themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.total]}>
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
           {props?.props?.price}.000 DT
@@ -55,7 +59,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 33,
     width: 119,
-    backgroundColor: themeColors.primaryColor,
     borderRadius: 8,
   },
   card: {

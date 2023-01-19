@@ -12,11 +12,14 @@ import IconMessage from "react-native-vector-icons/MaterialCommunityIcons";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
+import Footer from "../components/footer/Footer";
 
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
+    <View style={{flex : 1 , backgroundColor : "white"}}>
+
     <View style={styles.container}>
       <View style={styles.header}>
         <PannierHeader />
@@ -107,6 +110,10 @@ export const OrderTrackingScreen = () => {
       
       </View>
     </View>
+    <View style={{height : "10%" , backgroundColor : "white"}}>
+        <Footer/>
+    </View>
+    </View>
   );
 };
 
@@ -114,7 +121,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    height: "100%",
+    height: "90%",
     width: "100%",
   },
   header: {

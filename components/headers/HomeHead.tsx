@@ -14,18 +14,18 @@ const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
   ) as TodoContextType;
 
   const ToggleSellingMode = () => {
-    if (sellingType.selling == "delivery") {
-      setSellingType({ selling: "pickup" });
+    if (sellingType == "delivery") {
+      setSellingType( "pickup" );
     } else {
-      setSellingType({ selling: "delivery" });
+      setSellingType( "delivery" );
     }
   };
   return (
-    <View style={styles.container}>
+    <View style={[ sellingType == "delivery" ? {     backgroundColor: themeColors.secondaryColor } : {backgroundColor : themeColors.secondaryViolet} , styles.container]}>
       <View style={styles.wrapperView}>
         <View
           style={[
-            sellingType.selling == "delivery" && {
+            sellingType == "delivery" && {
               backgroundColor: themeColors.primaryColor,
             },
             styles.pizzaView,
@@ -40,7 +40,7 @@ const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
         </View>
         <View
           style={[
-            sellingType.selling == "pickup" && {
+            sellingType == "pickup" && {
               backgroundColor: themeColors.primaryViolet,
             },
             styles.pizzaView,
@@ -83,7 +83,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     height: "100%",
     width: "100%",
-    backgroundColor: themeColors.secondaryColor,
     justifyContent: "space-around",
   },
   wrapperView: {
@@ -118,7 +117,7 @@ const styles = StyleSheet.create({
     height: 40,
     width: 40,
     justifyContent: "center",
-    borderRadius: 30,
+    borderRadius: 50,
     display: "flex",
     alignSelf: "flex-start",
     padding: 3,

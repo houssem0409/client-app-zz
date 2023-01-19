@@ -8,7 +8,7 @@ import {
   Root,
   RootPanierCycle,
   RootPizzaCycle,
-} from "./DrawerNavigation";
+} from "./InnerStackNavigation";
 
 const Tab = createBottomTabNavigator();
 
@@ -16,7 +16,7 @@ export default function TabNavigation() {
   return (
     <Tab.Navigator screenOptions={{ headerShown: false }}>
       <Tab.Screen
-        name="Commander"
+        name="CommanderHome"
         component={RootPizzaCycle}
         options={{
           tabBarLabel: "Commander",
@@ -26,7 +26,7 @@ export default function TabNavigation() {
         }}
       />
       <Tab.Screen
-        name="RootPanierCycle"
+        name="RootTabPanierCycleHome"
         component={RootPanierCycle}
         options={{
           tabBarLabel: "Panier",
@@ -36,7 +36,7 @@ export default function TabNavigation() {
         }}
       />
       <Tab.Screen
-        name="Root"
+        name="RootTabHome"
         component={Root}
         options={{
           tabBarLabel: "compte",
@@ -48,3 +48,4 @@ export default function TabNavigation() {
     </Tab.Navigator>
   );
 }
+

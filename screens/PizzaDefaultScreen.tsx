@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -21,6 +21,7 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
+import Footer from "../components/footer/Footer";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -60,12 +61,17 @@ export const PizzaDefaultScreen = () => {
   const [modalhidden, setModalHidden] = useState(false);
   const [prepare, setPrepare] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const { colors, setSellingType, sellingType } = React.useContext(
+  const { colors, setSellingType, sellingType , selectedTab , setSelectedTab} = React.useContext(
     TodoContext
   ) as TodoContextType;
 
   const navigation: any = React.useContext(NavigationContext);
 
+  useEffect(() => {
+    setSelectedTab("commander")
+    console.log("uuuuuuuuuuu");
+    
+}, [])
   console.log("sellingType ==>", sellingType);
 
   const renderItem = ({ item }: any) => {
@@ -79,7 +85,8 @@ export const PizzaDefaultScreen = () => {
     return (
       <Pressable onPress={() => setModalHidden(true)}>
         <View
-          style={{
+          style={[ sellingType == "delivery" ? {            backgroundColor: themeColors.secondaryColor,
+          } : { backgroundColor : themeColors.secondaryViolet},{
             height: 140,
             width: 170,
 
@@ -88,10 +95,9 @@ export const PizzaDefaultScreen = () => {
             alignItems: "center",
             padding: 10,
             margin: 5,
-            backgroundColor: themeColors.secondaryColor,
-          }}
+          }]}
         >
-          <DefaultPizza testId="DefaultPizza" modalhidden={modalhidden} />
+          <DefaultPizza/>
         </View>
         <Text
           style={{
@@ -110,7 +116,7 @@ export const PizzaDefaultScreen = () => {
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.container]}>
-        <TouchableOpacity>
+        <View style={{height : "90%" }}>
           <View style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
@@ -121,7 +127,7 @@ export const PizzaDefaultScreen = () => {
             />
           </View>
 
-          <View style={{ height: "65%" }}>
+          <View style={{ height: "65%" , justifyContent : "center" }}>
             <ScrollView showsVerticalScrollIndicator={false} nestedScrollEnabled={true} style={{ width: "100%" }}>
               <View style={{ justifyContent: "center", alignSelf: "center" }}>
                 <ScrollView horizontal={true} style={{ width: "100%" }}>
@@ -139,18 +145,27 @@ export const PizzaDefaultScreen = () => {
               </View>
             </ScrollView>
           </View>
+          <View style={{height : "25%" , width : "100%" , justifyContent : "flex-start" }}>
+            <View style={{height : "30%" , width : "100%" }}>
+
           <AppButton
               onPress={() => navigation.navigate("PizzaSize")}
               title={"start" }
-              color={themeColors.primaryColor}
               textColor={themeColors.TextColor}
               fontSize={20}
               fontWeigth={700}
-              style={styles.startBtn}
+              style={[ sellingType == "delivery" ? {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.startBtn]}
               width="49%"
             />
+            </View>
        
-        </TouchableOpacity>
+          </View>
+           
+        </View>
+             <View style={{height : "10%" , width : "100%"}}>
+                
+                <Footer/>
+             </View>
       </View>
       <View>
         <Modal
@@ -200,6 +215,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: "100%",
     backgroundColor: "white",
+    width : "100%"
   },
   header: {
     height: "12%",
@@ -208,10 +224,9 @@ const styles = StyleSheet.create({
     height: "10%",
   },
   startBtn: {
-    height: 40,
+    height: "80%",
     width: "70%",
     justifyContent: "center",
-    backgroundColor: themeColors.primaryColor,
     alignSelf: "center",
     marginTop: 20,
     borderRadius: 8,
