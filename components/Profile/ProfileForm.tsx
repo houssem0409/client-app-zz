@@ -15,6 +15,7 @@ import AppButton from "../Buttons/AppButton";
 import AppTextInput from "../Buttons/AppTextInput";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
+import { loginValidationSchema } from "../../utils/Validation";
 
 const ProfileForm = () => {
   const navigation: any = React.useContext(NavigationContext);
@@ -24,14 +25,15 @@ const ProfileForm = () => {
       <View style={styles.formwrapper}>
         <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>Votre profile</AppText>
         <Formik
+        validationSchema={loginValidationSchema}
           initialValues={{
             fullName: "",
             email: "",
-            phonenumber: "",
+            phonenumber: 0,
           }}
           onSubmit={(values) => console.log(values)}
         >
-          {({ handleChange, handleBlur, handleSubmit, values }) => (
+          {({ handleChange, handleBlur, handleSubmit, values , errors , touched , validateOnChange }) => (
             <View style={styles.viewform}>
               <AppTextInput
                 textAlignVertical="center"
@@ -41,6 +43,10 @@ const ProfileForm = () => {
                 onBlur={() => handleBlur("fullName")}
                 value={values.fullName}
               />
+               {errors.fullName &&
+               <Text style={{ fontSize: 10, color: 'red' , alignSelf : "center" , width : "70%" }}>{errors.fullName}</Text>
+                }
+             
 
               <AppTextInput
                 textAlignVertical="center"
@@ -50,6 +56,9 @@ const ProfileForm = () => {
                 onBlur={() => handleBlur("email")}
                 value={values.email}
               />
+               {(errors.email && touched.email) &&
+               <Text style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.email}</Text>
+                }
               <AppTextInput
                 textAlignVertical="center"
                 placeholder="9800000"
@@ -58,6 +67,10 @@ const ProfileForm = () => {
                 onBlur={() => handleBlur("phonenumber")}
                 value={values.phonenumber}
               />
+               {errors.phonenumber &&
+               <Text style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.phonenumber}</Text>
+                }
+              
               <TouchableOpacity
                 style={styles.adressecontainer}
                 onPress={() => navigation.navigate("DrawerNavigation")}

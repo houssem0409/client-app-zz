@@ -107,12 +107,7 @@ const styles = StyleSheet.create({
     width: "20%",
     justifyContent: "space-evenly",
   },
-  Logo: {
-    alignSelf: "center",
-    height: 32,
-    width: 32,
-    resizeMode: "contain",
-  },
+
   pizzaView: {
     height: 40,
     width: 40,
@@ -122,10 +117,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     padding: 3,
   },
-  BoxView: {
-    justifyContent: "center",
-    marginRight: 4,
-  },
+
   verticaleLine: {
     height: "100%",
     width: 1,

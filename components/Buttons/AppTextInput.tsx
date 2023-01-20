@@ -43,7 +43,7 @@ type AppTextProps = {
   pickerTitle? : boolean;
   isLogin? : boolean;
   inputStyle? : {};
-  value? : string;
+  value? : any;
   numberofLines? : number;
 
 };
@@ -85,7 +85,7 @@ function AppTextInput(props : AppTextProps & Record<string, any>) {
         pickerTitle = false,
         isLogin = false,
         inputStyle = {},
-        value = "",
+        value ,
         numberofLines = 1
       } = props;
     

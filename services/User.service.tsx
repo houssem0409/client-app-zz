@@ -17,3 +17,21 @@ export const getUser = () => {
     })
 
 }
+
+
+export const postPhoneNumber = (phonenumber : string) => {
+    return fetch(`${API}`, {
+        method: "POST" ,
+      
+        
+    })
+    .then(response => {
+        return phonenumber 
+    })
+    .catch(err => {
+        return phonenumber
+        // console.log(err);
+    })
+
+}
+

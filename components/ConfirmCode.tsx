@@ -54,9 +54,11 @@ const ConfirmCode = () => {
 
         navigation.navigate("Autorisation")
       }
+
+      
+    }
+    confirmedCode()
     
-  }
-  confirmedCode()
 
   } , [value])
   
@@ -67,6 +69,7 @@ const ConfirmCode = () => {
         ref={ref}
         {...props}
         // Use `caretHidden={false}` when users can't paste a text value, because context menu doesn't appear
+        // caretHidden={false}
         value={value}
         onChangeText={setValue}
         cellCount={CELL_COUNT}
