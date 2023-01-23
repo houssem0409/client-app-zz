@@ -7,49 +7,63 @@ import IconPencil from "react-native-vector-icons/Feather";
 import IconBox from "react-native-vector-icons/Octicons";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
+import Toggle from "react-native-toggle-element";
+import IconDeliveryMode from "react-native-vector-icons/FontAwesome5";
+import { NavigationContext } from "@react-navigation/native";
+
 // import SVGimage from "./../../assets/delivery.svg"
 const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
-  const { setSellingType, sellingType } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const navigation: any = React.useContext(NavigationContext);
 
-  const ToggleSellingMode = () => {
-    if (sellingType == "delivery") {
-      setSellingType( "pickup" );
+  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+    React.useContext(TodoContext) as TodoContextType;
+
+  useEffect(() => {
+    if (toggleValue) {
+      setSellingType("pickup");
     } else {
-      setSellingType( "delivery" );
+      setSellingType("delivery");
     }
-  };
+  }, [toggleValue]);
   return (
-    <View style={[ sellingType == "delivery" ? {     backgroundColor: themeColors.secondaryColor } : {backgroundColor : themeColors.secondaryViolet} , styles.container]}>
+    <View
+      style={[
+        sellingType == "delivery"
+          ? { backgroundColor: themeColors.secondaryColor }
+          : { backgroundColor: themeColors.secondaryViolet },
+        styles.container,
+      ]}
+    >
       <View style={styles.wrapperView}>
-        <View
-          style={[
-            sellingType == "delivery" && {
-              backgroundColor: themeColors.primaryColor,
-            },
-            styles.pizzaView,
-          ]}
-        >
-          <Pressable onPress={() => ToggleSellingMode()}>
-            <Image
-              style={{ height: "100%", width: "100%", resizeMode: "contain" }}
-              source={require("./../../assets/pizza-img.png")}
-            />
-          </Pressable>
-        </View>
-        <View
-          style={[
-            sellingType == "pickup" && {
-              backgroundColor: themeColors.primaryViolet,
-            },
-            styles.pizzaView,
-          ]}
-        >
-          <Pressable onPress={() => ToggleSellingMode()}>
+        <Toggle
+          value={toggleValue}
+          onPress={(newState: any) => {
+            setToggleValue(newState);
+            newState
+              ? navigation.navigate("PizzaStore")
+              : navigation.navigate("Home");
+          }}
+          trackBar={{
+            width: 80,
+            height: 40,
+            radius: 25,
+            activeBackgroundColor: themeColors.ToggleGreyColor,
+            inActiveBackgroundColor: themeColors.ToggleGreyColor,
+          }}
+          thumbButton={{
+            width: 40,
+            height: 40,
+            radius: 30,
+            activeBackgroundColor: themeColors.primaryViolet,
+            inActiveBackgroundColor: themeColors.primaryColor,
+          }}
+          leftComponent={<IconDeliveryMode name="pizza-slice" size={18} />}
+          rightComponent={
             <IconBox name="inbox" size={22} style={{ alignSelf: "center" }} />
-          </Pressable>
-        </View>
+          }
+        />
+
+      
       </View>
       <View style={styles.addressView}>
         <View style={styles.verticaleLine}></View>
@@ -136,7 +150,7 @@ const styles = StyleSheet.create({
   },
   textView: {
     justifyContent: "center",
-    alignSelf: "flex-end",
+    alignSelf: "center",
     marginLeft: 10,
   },
   pencilView: {

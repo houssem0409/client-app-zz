@@ -11,11 +11,16 @@ import {
   Image,
   Pressable,
 } from "react-native";
-import Icon from "react-native-vector-icons/FontAwesome5";
+import Icon from "react-native-vector-icons/AntDesign";
+import IconStore from "react-native-vector-icons/FontAwesome5";
+
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import MapView from "react-native-maps";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { themeColors } from "../../utils/Theme/Colors";
+import { ScrollView } from "react-native-gesture-handler";
+import AppText from "../Buttons/AppText";
+import { NavigationContext } from "@react-navigation/native";
 
 const UselessTextInput = (props: any) => {
   return (
@@ -34,88 +39,175 @@ const ModalStore = ({
   setPrepare,
 }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
+  const navigation: any = React.useContext(NavigationContext);
+
   return (
     <View style={[styles.container]}>
-              <Pressable style={{height : 0 , width : "30%" , alignSelf : "center" , borderWidth : 1 , borderColor : "black"  }}></Pressable>
-
-      <View style={{ alignSelf: "flex-end" }}>
-        <Pressable onPress={() => setModelHiddenAddress(false)}>
-          <Text>Fermer</Text>
-        </Pressable>
-        
-      </View>
-      <View style={styles.modalWrapper}>
-       
-
-        <View>
-          <UselessTextInput
-            multiline
-            numberOfLines={4}
-            onChangeText={(text: React.SetStateAction<string>) =>
-              onChangeText(text)
-            }
-            textAlignVertical="top"
-            value={value}
+      <View style={{ flexDirection: "row", width: "100%" }}>
+        <View
+          style={{
+            width: "90%",
+            alignItems: "center",
+            justifyContent: "center",
+            paddingLeft: 40,
+          }}
+        >
+          <View
             style={{
-              padding: 10,
-              height: "60%",
-              width: "90%",
-              borderRadius: 10,
               borderWidth: 2,
-              borderColor: "bleck",
+              borderStyle: "solid",
+              borderColor: themeColors.primaryColor,
+              backgroundColor: themeColors.primaryColor,
+              borderRadius: 6,
+              width: "20%",
               alignSelf: "center",
-              marginTop: 10,
             }}
-          />
-          <Pressable style={styles.btnSavePressable}>
-            <Text style={styles.btnSaveText}>Save</Text>
-          </Pressable>
+          ></View>
         </View>
+        <Pressable
+          style={{ width: "10%" }}
+          onPress={() => setModelHiddenAddress(false)}
+        >
+          <Icon name="close" size={16} />
+        </Pressable>
       </View>
+      <ScrollView>
+        <Pressable onPress={() => navigation.navigate('Home') }>
+          <View style={styles.storeWrapper}>
+            <View style={{ width: "20%", margin: 15 }}>
+              <View style={styles.BigCircle}></View>
+              <View style={styles.SmallCircle}></View>
+              <View style={styles.StoreContainer}>
+                <IconStore name="store" size={40} />
+              </View>
+            </View>
+            <View style={{ justifyContent: "center" }}>
+              <AppText fontSize={13} fontWeight={700}>
+                Store Sahloul 4
+              </AppText>
+              <AppText fontSize={13} fontWeight={400}>
+                Rue yesser aarafet 4000 - Sahloul4
+              </AppText>
+            </View>
+          </View>
+          <View
+            style={{
+              borderWidth: 0.8,
+              borderStyle: "solid",
+              borderColor: "#e2e2e2",
+              backgroundColor: "black",
+              borderRadius: 6,
+              width: "90%",
+              alignSelf: "center",
+            }}
+          ></View>
+        </Pressable>
+        <View>
+          <View style={styles.storeWrapper}>
+            <View style={{ width: "20%", margin: 15 }}>
+              <View style={styles.BigCircle}></View>
+              <View style={styles.SmallCircle}></View>
+              <View style={styles.StoreContainer}>
+                <IconStore name="store" size={40} />
+              </View>
+            </View>
+            <View style={{ justifyContent: "center" }}>
+              <AppText fontSize={13} fontWeight={700}>
+                Store Sahloul 4
+              </AppText>
+              <AppText fontSize={13} fontWeight={400}>
+                Rue yesser aarafet 4000 - Sahloul4
+              </AppText>
+            </View>
+          </View>
+          <View
+            style={{
+              borderWidth: 0.8,
+              borderStyle: "solid",
+              borderColor: "#e2e2e2",
+              backgroundColor: "black",
+              borderRadius: 6,
+              width: "90%",
+              alignSelf: "center",
+            }}
+          ></View>
+        </View>
+        <View>
+          <View style={styles.storeWrapper}>
+            <View style={{ width: "20%", margin: 15 }}>
+              <View style={styles.BigCircle}></View>
+              <View style={styles.SmallCircle}></View>
+              <View style={styles.StoreContainer}>
+                <IconStore name="store" size={40} />
+              </View>
+            </View>
+            <View style={{ justifyContent: "center" }}>
+              <AppText fontSize={13} fontWeight={700}>
+                Store Sahloul 4
+              </AppText>
+              <AppText fontSize={13} fontWeight={400}>
+                Rue yesser aarafet 4000 - Sahloul4
+              </AppText>
+            </View>
+          </View>
+          <View
+            style={{
+              borderWidth: 0.8,
+              borderStyle: "solid",
+              borderColor: "#e2e2e2",
+              backgroundColor: "black",
+              borderRadius: 6,
+              width: "90%",
+              alignSelf: "center",
+            }}
+          ></View>
+        </View>
+      </ScrollView>
     </View>
   );
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "66%",
-    width: "98%",
+    marginTop: 620,
+    width: "95%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: "100%",
-    borderRadius: 15,
+    height: 450,
+    borderTopEndRadius: 35,
+    borderTopStartRadius: 35,
     borderStyle: "solid",
-    borderColor: themeColors.TextColor,
-    borderWidth: 2,
-    backgroundColor: "white",
     padding: 10,
+    backgroundColor: "white",
   },
-  map: {
-    height: "100%",
+  storeWrapper: {
+    height: 100,
     width: "100%",
-    borderRadius: 16,
+    flexDirection: "row",
   },
-  mapWrapper: {
-    height: "60%",
-    width: "90%",
-    alignSelf: "center",
-    borderRadius: 16,
-    backgroundColor: "pink",
-  },
-  modalWrapper: { height: "50%", width: "100%" },
-  addressText: { fontSize: 18, fontWeight: "700", marginLeft: 10 },
-  btnSavePressable: {
+  BigCircle: {
     height: 48,
-    width: "90%",
-    alignSelf: "center",
-    justifyContent: "center",
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 6,
-    borderColor: " #2D2D2D",
-    borderStyle: "solid",
-    alignItems: "center",
-    marginTop: 40,
-    borderWidth: 2,
+    width: 48,
+    backgroundColor: "#F6E0E0",
+    borderRadius: 28,
+    zIndex: 1,
   },
-  btnSaveText: { fontSize: 20, fontWeight: "700" },
+  SmallCircle: {
+    height: 29,
+    width: 29,
+    backgroundColor: "#F6E0E0",
+    borderRadius: 18,
+    marginLeft: 35,
+    position: "absolute",
+    marginTop: 30,
+    zIndex: 2,
+  },
+  StoreContainer: {
+    height: 45,
+    width: 45,
+    position: "absolute",
+    marginLeft: 20,
+    marginTop: 10,
+    zIndex: 3,
+  },
 });
 export default ModalStore;

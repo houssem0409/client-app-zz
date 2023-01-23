@@ -1,12 +1,35 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { View, StyleSheet, Text , Image , Pressable} from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
+import AppText from "../components/Buttons/AppText";
+import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 function AutorisationScreen() {
   const navigation : any = React.useContext(NavigationContext);
 
+
+  const offset = useSharedValue(0);
+
+  const animatedStyles = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: offset.value * 255 }],
+      
+    };
+  });
+
+  useEffect(()=> {
+     console.log(Math.random());
+     
+    setTimeout(() => {
+    
+      
+      offset.value =  0.2
+    },2000 )
+
+
+  }, [])
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -25,8 +48,8 @@ function AutorisationScreen() {
             source={require("./../assets/localisation.png")}
           />
         </View>
-        <View  style={styles.autorisationview}>
-          <Text>Allow ZZ to access your location</Text>
+        <Animated.View  style={[styles.autorisationview, animatedStyles]}>
+          <AppText fontSize={14} fontWeight={700}>Allow ZZ to access your location</AppText>
           <AppButton
               
               onPress={() => navigation.navigate("Register")}
@@ -39,7 +62,8 @@ function AutorisationScreen() {
               width="49%"
             />
          
-        </View>
+        </Animated.View>
+      
 
       </View>
     </View>

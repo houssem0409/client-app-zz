@@ -18,11 +18,14 @@ export type TodoContextType = {
   userData : User ,
   setUserData : React.Dispatch<React.SetStateAction<User>>
   selectedTab : string,
-  setSelectedTab : any
+  setSelectedTab : any,
+  toggleValue : any,
+  setToggleValue : any
 };
 export const TodoContext = React.createContext<TodoContextType | null>(null);
 
 const TodoProvider: React.FC<any> = ( {children} ) => {
+  const [toggleValue , setToggleValue] = React.useState<boolean>(false)
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
   const [userData , setUserData] = React.useState<User>(user)
@@ -42,7 +45,7 @@ const TodoProvider: React.FC<any> = ( {children} ) => {
   ]);
 
   return (
-    <TodoContext.Provider value={{ colors, sellingType, setSellingType , userData , setUserData , selectedTab , setSelectedTab }}>
+    <TodoContext.Provider value={{ colors, sellingType, setSellingType , userData , setUserData , selectedTab , setSelectedTab , toggleValue , setToggleValue }}>
       {children}
     </TodoContext.Provider>
   );

@@ -22,6 +22,7 @@ export interface AppColors {
   OrderGreenCircle : string;
   TextColor : string;
   DiscoverTextColor : string;
+  ToggleGreyColor : string;
 }
 
 export const themeColors: AppColors = {
@@ -47,6 +48,7 @@ export const themeColors: AppColors = {
   warningColor: "#F85B5B",
   OrderGreenCircle : "#D2F5D1",
   TextColor :"#000000",
-  DiscoverTextColor : "#818181"
+  DiscoverTextColor : "#818181",
+  ToggleGreyColor : "#EEEEEE"
 
 };

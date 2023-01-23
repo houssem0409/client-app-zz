@@ -82,11 +82,7 @@ export const PizzaOrderScreen = () => {
     setPizzaPriceSize(value);
   };
 
-  // useEffect(() => {
-  //     setSelectedTab("commander")
-  //     console.log("uuuuuuuuuuu");
 
-  // }, [selectedTab])
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.container]}>
@@ -214,7 +210,6 @@ export const PizzaOrderScreen = () => {
                     />
                   </View>
                   <AppButton
-                    onPress={() => navigation.navigate("PizzaStore")}
                     title={"Ajouter à mon panier"}
                     color={themeColors.primaryColor}
                     textColor={themeColors.TextColor}
