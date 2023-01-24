@@ -45,6 +45,7 @@ type AppTextProps = {
   inputStyle? : {};
   value? : any;
   numberofLines? : number;
+  testID? : string;
 
 };
 
@@ -86,18 +87,21 @@ function AppTextInput(props : AppTextProps & Record<string, any>) {
         isLogin = false,
         inputStyle = {},
         value ,
-        numberofLines = 1
+        numberofLines = 1,
+        testID
       } = props;
     
     
   return (
-    <View>
+    <View
+    >
 
         <TextInput
+          testID={testID ?? "AppTextInput-test-id"}
                 numberOfLines={numberofLines}
                 textAlignVertical={textAlignVertical}
                 placeholder={placeholder}
-                style={inputStyle}
+                style={[inputStyle]}
                 onChangeText={onChangeText}
                 onBlur={onBlur}
                 value={value}

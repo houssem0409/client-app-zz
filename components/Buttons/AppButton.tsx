@@ -22,6 +22,8 @@ interface AppButtonProps {
   fontSize?: number;
   disabled?: boolean;
   withShadow?: boolean;
+  testID?: string;
+
 }
 
 const AppButton: React.FC<AppButtonProps> = ({
@@ -35,17 +37,19 @@ const AppButton: React.FC<AppButtonProps> = ({
   fontSize = 14,
   disabled = false,
   withShadow = false,
+  testID,
   ...otherProps
 }) => {
   return (
     <TouchableOpacity
+    testID={testID ?? "AppButton-test"}
       disabled={disabled}
       style={style}
       onPress={onPress}
       {...otherProps}
     >
       <AppText
-        testId="AppText"
+        testID="AppText-wrapper-inside-AppButton"
         numberOfLines={1}
         color={textColor ?? themeColors.TextColor}
         fontSize={fontSize}

@@ -13,27 +13,27 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 const Footer = () => {
   const navigation: any = React.useContext(NavigationContext);
   const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
+    
     selectedTab,
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
 
-  useEffect(() => {
+  // useEffect(() => {
 
-    if (selectedTab == "commander") {
-      navigation.navigate("tabnav");
-    }
-    if (selectedTab == "panier") {
-      navigation.navigate("RootPanierCycle");
-    }
-    if (selectedTab == "compte") {
-        navigation.navigate("Root");
-      }
-  }, [ selectedTab]);
+  //   if (selectedTab == "commander") {
+  //     navigation.navigate("tabnav");
+  //   }
+  //   if (selectedTab == "panier") {
+  //     navigation.navigate("RootPanierCycle");
+  //   }
+  //   if (selectedTab == "compte") {
+  //       navigation.navigate("Root");
+  //     }
+  // }, [ selectedTab]);
 
+  const onNavigateSetState = () => {
+    setSelectedTab("commander");
+  }
   return (
     <View style={styles.container}>
       <View
@@ -46,6 +46,7 @@ const Footer = () => {
         }}
       >
         <Pressable
+          testID="commandeBtn-test-id"
           style={[
             selectedTab == "commander"
               ? { backgroundColor: themeColors.secondaryColor }
@@ -59,7 +60,9 @@ const Footer = () => {
             },
           ]}
           onPress={() => {
-            setSelectedTab((current : string) => "commander");
+            onNavigateSetState()
+            navigation.navigate("tabnav");
+
           }}
         >
           <View>
@@ -86,6 +89,8 @@ const Footer = () => {
           ]}
           onPress={() => {
             setSelectedTab((current : string) => "panier");
+            navigation.navigate("RootPanierCycle");
+
           }}
         >
           <View>
@@ -112,6 +117,8 @@ const Footer = () => {
           ]}
           onPress={() => {
             setSelectedTab((current : string) => "compte");
+            navigation.navigate("Root");
+
           }}
         >
           <View>

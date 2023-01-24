@@ -20,13 +20,15 @@ function AppText({
   fontWeight = 700,
   fontSize = 14,
   color,
+  testID,
+
   ...otherProps
 }: AppTextProps & Record<string, any>) {
     
   return (
 
     <Text
-    
+    testID={testID ?? "AppText-test-id"}
       style={[
         fontWeight == 700 ? {
             fontFamily: font[700],
