@@ -17,7 +17,7 @@ import AppText from "../components/Buttons/AppText";
 import Footer from "../components/footer/Footer";
 
 export const ProfileScreen = ({ navigation }: any) => {
-  const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
+  const {  setSellingType, sellingType , userData , setUserData ,  selectedTab , setSelectedTab } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const [address , setAddress] = useState(userData.address[0].address)
@@ -82,7 +82,7 @@ export const ProfileScreen = ({ navigation }: any) => {
     shadowOpacity: 0.2,
     shadowRadius: 2,
     elevation: 5, }}>
-        <Footer/>
+             <Footer setSelectedTab={setSelectedTab}/>
     </View>
 
     </View>

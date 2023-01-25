@@ -224,7 +224,7 @@ export const PizzaOrderScreen = () => {
           </>
         </View>
         <View style={{ height: "10%" }}>
-          <Footer />
+        <Footer setSelectedTab={setSelectedTab}/>
         </View>
       </View>
       <View>

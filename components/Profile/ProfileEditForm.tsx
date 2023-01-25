@@ -44,6 +44,7 @@ const ProfileEditForm = () => {
               <View style={{ height: "90%", paddingBottom: 10 }}>
                 <ScrollView showsVerticalScrollIndicator={false}>
                   <AppTextInput
+                  testID="input-fullname-test-id"
                     textAlignVertical="center"
                     placeholder="Nom et Prénom"
                     inputStyle={styles.textinput}
@@ -53,6 +54,7 @@ const ProfileEditForm = () => {
                   />
                   {errors.fullName && (
                     <Text
+                    testID="text-error-id"
                       style={{
                         fontSize: 10,
                         color: "red",
@@ -79,6 +81,7 @@ const ProfileEditForm = () => {
                   />
                   {errors.email && touched.email && (
                     <Text
+                    
                       style={{
                         fontSize: 10,
                         color: "red",
@@ -149,6 +152,7 @@ const ProfileEditForm = () => {
 
               <View style={{ height: "20%", width: "100%" }}>
                 <AppButton
+                testID="submit-button-test-id"
                   onPress={() => handleSubmit()}
                   title={"Sauvegarder"}
                   color={themeColors.primaryColor}

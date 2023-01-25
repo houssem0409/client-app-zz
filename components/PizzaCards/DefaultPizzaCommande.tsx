@@ -38,9 +38,9 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
         <View style={styles.ViewPizzaQuantity}>
         <AppButton
               onPress={() => {
-                const newQuantity = myQuantity - 1;
-                setMyQuantity(newQuantity);
-                console.log("new Quantity ==>", myQuantity);
+                
+                setMyQuantity(newQuantity => myQuantity - 1);
+                
               }}
               title={"-"}
               color={themeColors.primaryGray}
@@ -55,9 +55,8 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
             </AppText>
             <AppButton
               onPress={() => {
-                const newQuantity = myQuantity + 1;
-                setMyQuantity(newQuantity);
-                console.log("new Quantity ==>", myQuantity);
+                
+                setMyQuantity(newQuantity => myQuantity + 1);
               }}
               title={"+"}
               color={themeColors.primaryColor}

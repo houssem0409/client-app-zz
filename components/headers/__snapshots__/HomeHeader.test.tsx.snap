@@ -1,0 +1,172 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HomeHead renders same snapShot 1`] = `
+<View
+  style={
+    {
+      "alignItems": "center",
+      "flex": 1,
+      "flexDirection": "row",
+      "height": "100%",
+      "justifyContent": "space-between",
+      "marginTop": 10,
+      "padding": 5,
+      "width": "100%",
+    }
+  }
+>
+  <Text
+    allowFontScaling={false}
+    selectable={false}
+    style={
+      [
+        {
+          "color": "black",
+          "fontSize": 28,
+        },
+        {
+          "width": "33%",
+        },
+        {
+          "fontFamily": "entypo",
+          "fontStyle": "normal",
+          "fontWeight": "normal",
+        },
+        {},
+      ]
+    }
+  >
+    
+  </Text>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#FBE6D0",
+        },
+        {
+          "alignItems": "center",
+          "borderRadius": 8,
+          "display": "flex",
+          "flexDirection": "row",
+          "height": 33,
+          "justifyContent": "space-around",
+          "width": 119,
+        },
+      ]
+    }
+  >
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "black",
+            "fontSize": 20,
+          },
+          undefined,
+          {
+            "fontFamily": "anticon",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Montserrat_700Bold",
+          },
+          {
+            "color": "#000000",
+            "fontSize": 14,
+          },
+          {
+            "fontSize": 14,
+            "lineHeight": 16,
+            "marginLeft": 3,
+          },
+        ]
+      }
+      testID="AppText-test-id"
+    >
+      .000 DT
+    </Text>
+  </View>
+  <View
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "height": 33,
+        "isplay": "flex",
+        "justifyContent": "flex-end",
+        "width": "33%",
+      }
+    }
+  >
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "black",
+            "fontSize": 20,
+          },
+          undefined,
+          {
+            "fontFamily": "FontAwesome5Free-Solid",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {
+            "fontWeight": "700",
+          },
+        ]
+      }
+    >
+      
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Montserrat_700Bold",
+          },
+          {
+            "color": "#000000",
+            "fontSize": 10,
+          },
+          {
+            "fontSize": 10,
+            "lineHeight": 16,
+            "marginLeft": 25,
+          },
+        ]
+      }
+      testID="AppText-test-id"
+    >
+      4.700 Dt
+    </Text>
+  </View>
+</View>
+`;

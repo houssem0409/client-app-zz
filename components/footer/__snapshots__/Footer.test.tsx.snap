@@ -131,6 +131,7 @@ exports[`Footer renders same snapShot 1`] = `
           },
         ]
       }
+      testID="panierBtn-test-id"
     >
       <View>
         <Text
@@ -204,6 +205,7 @@ exports[`Footer renders same snapShot 1`] = `
           },
         ]
       }
+      testID="accountBtn-test-id"
     >
       <View>
         <Text

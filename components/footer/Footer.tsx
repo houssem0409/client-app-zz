@@ -10,26 +10,14 @@ import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 // import SVGimage from "./../../assets/delivery.svg"
-const Footer = () => {
+const Footer = ({setSelectedTab} : any ) => {
   const navigation: any = React.useContext(NavigationContext);
   const {
     
     selectedTab,
-    setSelectedTab,
+    
   } = React.useContext(TodoContext) as TodoContextType;
 
-  // useEffect(() => {
-
-  //   if (selectedTab == "commander") {
-  //     navigation.navigate("tabnav");
-  //   }
-  //   if (selectedTab == "panier") {
-  //     navigation.navigate("RootPanierCycle");
-  //   }
-  //   if (selectedTab == "compte") {
-  //       navigation.navigate("Root");
-  //     }
-  // }, [ selectedTab]);
 
   const onNavigateSetState = () => {
     setSelectedTab("commander");
@@ -75,6 +63,7 @@ const Footer = () => {
           </View>
         </Pressable>
         <Pressable
+        testID="panierBtn-test-id"
           style={[
             selectedTab == "panier"
               ? { backgroundColor: themeColors.secondaryColor }
@@ -103,6 +92,7 @@ const Footer = () => {
           </View>
         </Pressable>
         <Pressable
+        testID="accountBtn-test-id"
           style={[
             selectedTab == "compte"
               ? { backgroundColor: themeColors.secondaryColor }

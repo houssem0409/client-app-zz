@@ -13,9 +13,12 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import Footer from "../components/footer/Footer";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
+  const { setSellingType, sellingType, userData, setUserData , selectedTab , setSelectedTab} =
+  React.useContext(TodoContext) as TodoContextType;
 
   return (
     <View style={{flex : 1 , backgroundColor : "white"}}>
@@ -111,7 +114,7 @@ export const OrderTrackingScreen = () => {
       </View>
     </View>
     <View style={{height : "10%" , backgroundColor : "white"}}>
-        <Footer/>
+        <Footer setSelectedTab={setSelectedTab}/>
     </View>
     </View>
   );

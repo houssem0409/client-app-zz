@@ -17,7 +17,7 @@ export type TodoContextType = {
   userData : User ,
   setUserData : React.Dispatch<React.SetStateAction<User>>
   selectedTab : string,
-   setSelectedTab?: React.Dispatch<React.SetStateAction<string>>,
+   setSelectedTab?: any,
   toggleValue : any,
   setToggleValue : React.Dispatch<React.SetStateAction<boolean>>,
 };

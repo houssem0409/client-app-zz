@@ -13,9 +13,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [myCompo, setMyCompo] = useState(Object);
 
-  useEffect(() => {
-    setMyCompo(clickedCheese);
-  }, [setMyQuantity]);
+
   return (
     <View>
       <View style={styles.container}>
@@ -56,7 +54,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
           </View>
         </View>
         <View style={styles.wrapperVide}></View>
-        <View style={styles.circle}>
+          <View style={styles.circle}>
           {props.name == "Gruyère" || props.name == "Brie de Meaux" ? (
             <Image
               style={{
@@ -93,7 +91,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               source={require("./../../assets/CheeseRapee.png")}
             />
           ) : null}
-        </View>
+          </View>
         {clickedCheese?.name == props?.name && (
           <View
             style={{
@@ -106,10 +104,9 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
             }}
           >
             <AppButton
+             testID="minusButton-test-id"
               onPress={() => {
-                const newQuantity = myQuantity - 1;
-                setMyQuantity(newQuantity);
-                console.log("new Quantity ==>", myQuantity);
+                setMyQuantity(newQuantity => myQuantity - 1);
               }}
               title={"-"}
               color={themeColors.primaryGray}
@@ -119,14 +116,15 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               style={styles.moinsBtn}
               width="49%"
             />
-            <AppText fontSize={18} fontWeight={700}>
+            <AppText 
+            testID="myQuantity"
+            fontSize={18} fontWeight={700}>
               {myQuantity}
             </AppText>
             <AppButton
+              testID="plusButton-test-id"
               onPress={() => {
-                const newQuantity = myQuantity + 1;
-                setMyQuantity(newQuantity);
-                console.log("new Quantity ==>", myQuantity);
+                setMyQuantity(newQuantity => myQuantity + 1 );
               }}
               title={"+"}
               color={themeColors.primaryGray}

@@ -16,10 +16,12 @@ import Facture from "../components/Facture";
 import Footer from "../components/footer/Footer";
 import PannierHeader from "../components/headers/PannierHeader";
 import { themeColors } from "../utils/Theme/Colors";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 export const OrderAcceptedScreen = () => {
   const [modalhidden, setModalHidden] = useState(false);
-
+  const { setSellingType, sellingType, userData, setUserData , selectedTab , setSelectedTab} =
+  React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   return (
@@ -90,7 +92,7 @@ export const OrderAcceptedScreen = () => {
       </AppText>
     </View>
     <View style ={{height : "10%" , backgroundColor : "white"}}>
-      <Footer/>
+    <Footer setSelectedTab={setSelectedTab}/>
     </View>
     <View>
         <Modal

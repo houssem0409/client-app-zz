@@ -1,0 +1,249 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`IngrediantsComposition renders same snapShot 1`] = `
+<View
+  style={
+    {
+      "height": "15%",
+      "justifyContent": "flex-end",
+      "width": "100%",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "alignSelf": "center",
+        "display": "flex",
+        "flexDirection": "row",
+        "justifyContent": "center",
+        "width": "80%",
+      }
+    }
+  >
+    <RCTScrollView
+      data={
+        [
+          {
+            "id": "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
+            "title": "pouple",
+          },
+          {
+            "id": "3ac68afc-c605-48d3-a4f8-fbd91aa97f63",
+            "title": "permijano",
+          },
+          {
+            "id": "58694a0f-3da1-471f-bd96-145571e29d72",
+            "title": "poivre",
+          },
+          {
+            "id": "58694a0f-3da1-471f-bd96-554545457",
+            "title": "scalope",
+          },
+          {
+            "id": "54440108694a0f-3da1-471f-bd96-554545457",
+            "title": "Rapé",
+          },
+        ]
+      }
+      getItem={[Function]}
+      getItemCount={[Function]}
+      keyExtractor={[Function]}
+      onContentSizeChange={[Function]}
+      onLayout={[Function]}
+      onMomentumScrollBegin={[Function]}
+      onMomentumScrollEnd={[Function]}
+      onScroll={[Function]}
+      onScrollBeginDrag={[Function]}
+      onScrollEndDrag={[Function]}
+      removeClippedSubviews={false}
+      renderItem={[Function]}
+      scrollEventThrottle={50}
+      stickyHeaderIndices={[]}
+      viewabilityConfigCallbackPairs={[]}
+    >
+      <View>
+        <View
+          onLayout={[Function]}
+          style={null}
+        >
+          <View
+            style={
+              [
+                {
+                  "flexDirection": "row",
+                },
+                {
+                  "flex": 1,
+                  "justifyContent": "center",
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FBE6D0",
+                  "borderRadius": 24,
+                  "height": 30,
+                  "justifyContent": "center",
+                  "margin": 5,
+                  "padding": 5,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "700",
+                    "justifyContent": "center",
+                    "textAlign": "center",
+                  }
+                }
+              >
+                2 X 
+                pouple
+                 
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FBE6D0",
+                  "borderRadius": 24,
+                  "height": 30,
+                  "justifyContent": "center",
+                  "margin": 5,
+                  "padding": 5,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "700",
+                    "justifyContent": "center",
+                    "textAlign": "center",
+                  }
+                }
+              >
+                2 X 
+                permijano
+                 
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FBE6D0",
+                  "borderRadius": 24,
+                  "height": 30,
+                  "justifyContent": "center",
+                  "margin": 5,
+                  "padding": 5,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "700",
+                    "justifyContent": "center",
+                    "textAlign": "center",
+                  }
+                }
+              >
+                2 X 
+                poivre
+                 
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          onLayout={[Function]}
+          style={null}
+        >
+          <View
+            style={
+              [
+                {
+                  "flexDirection": "row",
+                },
+                {
+                  "flex": 1,
+                  "justifyContent": "center",
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FBE6D0",
+                  "borderRadius": 24,
+                  "height": 30,
+                  "justifyContent": "center",
+                  "margin": 5,
+                  "padding": 5,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "700",
+                    "justifyContent": "center",
+                    "textAlign": "center",
+                  }
+                }
+              >
+                2 X 
+                scalope
+                 
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FBE6D0",
+                  "borderRadius": 24,
+                  "height": 30,
+                  "justifyContent": "center",
+                  "margin": 5,
+                  "padding": 5,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "fontSize": 12,
+                    "fontWeight": "700",
+                    "justifyContent": "center",
+                    "textAlign": "center",
+                  }
+                }
+              >
+                2 X 
+                Rapé
+                 
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;

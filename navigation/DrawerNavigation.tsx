@@ -65,7 +65,6 @@ const NavigationDrawerStructure = (props: any) => {
   );
 };
 
-
 function RootWallet() {
   return (
     <StackInnerWallet.Navigator initialRouteName="WalletHome">
@@ -93,37 +92,33 @@ function RootWallet() {
   );
 }
 
-
 function DrawerNavigation() {
-
-  const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const { setSellingType, sellingType, userData, setUserData } =
+    React.useContext(TodoContext) as TodoContextType;
 
   const getUserData = () => {
     getUser().then((response) => {
-      setUserData(response)
-    })
-  }
+      setUserData(response);
+    });
+  };
 
   React.useEffect(() => {
-     getUserData()
-  }, [])
-  
+    getUserData();
+  }, []);
+
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
-  
+
   return (
     <Drawer.Navigator
+      backBehavior="history"
       screenOptions={{ headerShown: false }}
       drawerContent={(props) => <CustomSidebarMenu {...props} />}
-      
     >
       <Drawer.Screen
         name="tabnav"
         options={{ drawerLabel: "Acceuil" }}
         component={RootPizzaCycle}
-        
       />
       <Drawer.Screen
         name="Commandes"

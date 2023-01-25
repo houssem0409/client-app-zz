@@ -1,0 +1,39 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DefaultPizza renders same snapShot 1`] = `
+<View
+  style={
+    [
+      {
+        "alignSelf": "center",
+        "justifyContent": "center",
+        "width": "90%",
+      },
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "alignSelf": "center",
+        "height": "100%",
+        "justifyContent": "center",
+        "resizeMode": "contain",
+        "width": "100%",
+      }
+    }
+  >
+    <Image
+      source={1}
+      style={
+        {
+          "height": "100%",
+          "resizeMode": "contain",
+          "width": "100%",
+        }
+      }
+    />
+  </View>
+</View>
+`;

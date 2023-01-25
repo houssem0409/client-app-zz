@@ -22,10 +22,33 @@ describe("Footer", () => {
 
 
   it("navigates to the commandes when the commandes tab is pressed", async () => {
-    const { getByTestId } = render(<Footer />);
+    const setSelectedTab = jest.fn()
+    const { getByTestId } = render(<Footer setSelectedTab={setSelectedTab} />);
     fireEvent.press(getByTestId("commandeBtn-test-id"));
     await waitFor(() =>
       expect(mockNavigation.navigate).toHaveBeenCalledWith("tabnav"),
+      
+      
+    );
+  });
+  
+  it("navigates to panier when the panier tab is pressed", async () => {
+    const setSelectedTab = jest.fn()
+    const { getByTestId } = render(<Footer setSelectedTab={setSelectedTab} />);
+    fireEvent.press(getByTestId("panierBtn-test-id"));
+    await waitFor(() =>
+      expect(mockNavigation.navigate).toHaveBeenCalledWith("RootPanierCycle"),
+      
+      
+    );
+  });
+     
+  it("navigates to account when the account tab is pressed", async () => {
+    const setSelectedTab = jest.fn()
+    const { getByTestId } = render(<Footer setSelectedTab={setSelectedTab} />);
+    fireEvent.press(getByTestId("accountBtn-test-id"));
+    await waitFor(() =>
+      expect(mockNavigation.navigate).toHaveBeenCalledWith("Root"),
       
       
     );

@@ -1,0 +1,313 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HomeHead renders same snapShot 1`] = `
+<View
+  style={
+    [
+      {
+        "backgroundColor": "#FFFBF6",
+      },
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "height": "100%",
+        "justifyContent": "space-around",
+        "width": "100%",
+      },
+    ]
+  }
+  testID="toggleWrapper-test-id"
+>
+  <View
+    style={
+      {
+        "alignSelf": "center",
+        "backgroundColor": "#EEEEEE",
+        "borderRadius": 50,
+        "display": "flex",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "width": 84,
+      }
+    }
+    testID="Toggle-test-id"
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+        }
+      }
+    >
+      <View
+        accessibilityState={
+          {
+            "disabled": false,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "opacity": 1,
+          }
+        }
+        testID="ToggleButton"
+      >
+        <View
+          style={
+            {
+              "backgroundColor": "#EEEEEE",
+              "borderColor": "transparent",
+              "borderRadius": 25,
+              "borderWidth": 0,
+              "height": 40,
+              "justifyContent": "center",
+              "width": 80,
+            }
+          }
+          testID="TrackBar"
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "borderRadius": 30,
+                "height": 40,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "width": 40,
+              }
+            }
+            testID="ThumbButtonLeft"
+          >
+            <View>
+              <Text
+                allowFontScaling={false}
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": undefined,
+                      "fontSize": 18,
+                    },
+                    undefined,
+                    {
+                      "fontFamily": "FontAwesome5Free-Solid",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {
+                      "fontWeight": "700",
+                    },
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+          </View>
+          <View
+            collapsable={false}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FBE6D0",
+                "borderRadius": 30,
+                "height": 40,
+                "justifyContent": "center",
+                "position": "absolute",
+                "transform": [
+                  {
+                    "translateX": 0,
+                  },
+                ],
+                "width": 40,
+                "zIndex": -1,
+              }
+            }
+            testID="ThumbButton"
+          />
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "borderRadius": 30,
+                "height": 40,
+                "justifyContent": "center",
+                "position": "absolute",
+                "right": 0,
+                "width": 40,
+              }
+            }
+            testID="ThumbButtonRight"
+          >
+            <View>
+              <Text
+                allowFontScaling={false}
+                selectable={false}
+                style={
+                  [
+                    {
+                      "color": undefined,
+                      "fontSize": 22,
+                    },
+                    {
+                      "alignSelf": "center",
+                    },
+                    {
+                      "fontFamily": "octicons",
+                      "fontStyle": "normal",
+                      "fontWeight": "normal",
+                    },
+                    {},
+                  ]
+                }
+              >
+                
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "alignSelf": "center",
+        "display": "flex",
+        "flexDirection": "row",
+        "height": "80%",
+        "width": "45%",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "backgroundColor": "#909090",
+          "height": "100%",
+          "width": 1,
+        }
+      }
+    />
+    <View
+      style={
+        {
+          "alignSelf": "center",
+          "justifyContent": "center",
+          "marginLeft": 10,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Montserrat_700Bold",
+            },
+            {
+              "color": "#000000",
+              "fontSize": 10,
+            },
+            {
+              "color": "black",
+              "fontSize": 10,
+              "fontStyle": "normal",
+              "fontWeight": "700",
+              "lineHeight": 16,
+            },
+          ]
+        }
+        testID="AppText-test-id"
+      >
+        Delivery
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Montserrat_400Regular",
+            },
+            {
+              "color": "#000000",
+              "fontSize": 10,
+            },
+            {
+              "fontSize": 10,
+              "fontWeight": "400",
+            },
+          ]
+        }
+        testID="AppText-test-id"
+      >
+        N452 Rue Cote d'Azure Sahloul 4000 Sousse Sahloul
+      </Text>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "justifyContent": "space-evenly",
+        "width": "20%",
+      }
+    }
+  >
+    <View
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignSelf": "center",
+        }
+      }
+      testID="edit-btn-test-id"
+    >
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": undefined,
+              "fontSize": 22,
+            },
+            undefined,
+            {
+              "fontFamily": "feather",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+  </View>
+</View>
+`;

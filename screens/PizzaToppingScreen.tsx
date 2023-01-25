@@ -23,6 +23,8 @@ import ListMain from "../components/ListIngredients/ListMain";
 import AppButton from "../components/Buttons/AppButton";
 import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
+import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -69,8 +71,10 @@ export const PizzaToppingScreen = () => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
-  const { colors, setSellingType, sellingType, selectedTab, setSelectedTab } =
+  const {  setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
+    const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
+
     
     console.log("modelHien ===>", modalhidden);
   console.log("the state ===>", state);
@@ -191,14 +195,17 @@ export const PizzaToppingScreen = () => {
                     <ListCheese
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
-                      composition={composition}
-                      setComposition={setComposition}
+                      setIngrediantList={setIngrediantList}
+                      ingrediantList={ingrediantList}
+                    
                     />
                   )}
                   {ingrediantType == "légumes" && (
                     <ListLegume
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
+                      setIngrediantList={setIngrediantList}
+                      ingrediantList={ingrediantList}
                     />
                   )}
 
@@ -206,6 +213,8 @@ export const PizzaToppingScreen = () => {
                     <ListMain
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
+                      setIngrediantList={setIngrediantList}
+                      ingrediantList={ingrediantList}
                     />
                   )}
                 </View>
@@ -304,7 +313,7 @@ export const PizzaToppingScreen = () => {
           </>
         </View>
         <View style={{height : "10%"}}>
-          <Footer/>
+        <Footer setSelectedTab={setSelectedTab}/>
         </View>
       </View>
       <View>

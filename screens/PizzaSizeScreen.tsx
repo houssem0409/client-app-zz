@@ -36,7 +36,7 @@ export const PizzaSizeScreen = () => {
   const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const { colors, setSellingType, sellingType, selectedTab, setSelectedTab } =
+  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 
   const handlePizzaSize = (value: any) => {
@@ -213,7 +213,7 @@ export const PizzaSizeScreen = () => {
           </>
         </View>
         <View style={{ height: "10%" }}>
-          <Footer />
+        <Footer setSelectedTab={setSelectedTab}/>
         </View>
       </View>
       <View>

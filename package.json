@@ -8,10 +8,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest"
-
   },
-  
-  
   "dependencies": {
     "@expo-google-fonts/montserrat": "^0.2.2",
     "@expo/webpack-config": "^0.17.3",
@@ -24,11 +21,17 @@
     "@react-navigation/native-stack": "^6.9.6",
     "@react-navigation/stack": "^6.3.9",
     "@testing-library/react-native": "^11.5.0",
+    "enzyme": "^3.11.0",
+    "enzyme-adapter-react-15": "^1.4.4",
     "expo": "~47.0.8",
     "expo-camera": "~13.1.0",
     "expo-checkbox": "^2.2.2",
     "expo-status-bar": "~1.4.2",
     "formik": "^2.2.9",
+    "jest": "^29.3.1",
+    "jest-enzyme": "^7.1.2",
+    "jest-expo": "^47.0.0",
+    "jest-fetch-mock": "^3.0.3",
     "react": "18.1.0",
     "react-dom": "18.1.0",
     "react-native": "0.70.5",
@@ -51,22 +54,20 @@
     "react-native-vector-icons": "^9.2.0",
     "react-native-web": "~0.18.9",
     "react-navigation-tabs": "^2.11.2",
-    "yup": "^0.32.11",
-    "jest": "^29.3.1",
-    "jest-expo": "^47.0.0"
+    "yup": "^0.32.11"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
-    "@types/react": "~18.0.14",
-    "@types/react-native": "~0.70.6",
-    "react-native-svg-transformer": "^1.0.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.9.4",
     "@testing-library/jest-native": "^5.4.1",
     "@types/jest": "^29.2.5",
+    "@types/react": "~18.0.14",
+    "@types/react-native": "~0.70.6",
     "@types/react-test-renderer": "^18.0.0",
+    "react-native-svg-transformer": "^1.0.0",
     "react-native-testing-library": "^6.0.0",
-    "react-test-renderer": "^18.2.0"
+    "react-test-renderer": "^18.2.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^4.9.4"
   },
   "private": true
 }

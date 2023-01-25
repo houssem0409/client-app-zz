@@ -13,9 +13,8 @@ import IngrediantsComposition from "./IngrediantsComposition";
 import { listIngrediants } from "../../utils/mock/IngrediantFakeData";
 
 
-const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposition }: any) => {
+const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngrediantList   }: any) => {
   const [pizzaQuantity , setPizzaQuantity] = useState(1)
-  const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
   const scrollView = useRef();
 
     const getIgrediantList = () => {
@@ -38,12 +37,12 @@ const ListCheese = ({ setClickedCheese, clickedCheese , composition , setComposi
       }}
     >
       <View style={styles.container}>
-        {ingrediantList?.length ? ingrediantList?.filter((ingrediant ) => ingrediant.type == "Cheese").map((c, index) => (
+        {ingrediantList?.length ? ingrediantList?.filter((ingrediant : Ingrediant ) => ingrediant.type == "Cheese").map((c : Ingrediant, index : any) => (
           <View key={index}>
             <Pressable key={index} onPress={() => { 
               setClickedCheese(c) 
             }}>
-              <CheeseCard key={index} props={c} clickedCheese={clickedCheese} setPizzaQuantity={setPizzaQuantity}  pizzaQuantity={pizzaQuantity} composition={composition} setComposition={setComposition}/>
+              <CheeseCard key={index} props={c} clickedCheese={clickedCheese} setPizzaQuantity={setPizzaQuantity}  pizzaQuantity={pizzaQuantity} />
             </Pressable>
           </View>
         )) : <></>}

@@ -11,9 +11,8 @@ import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataL
 import { getIngrediants } from "../../services/Ingrediant.service";
 
 
-const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
+const ListMain = ({ setClickedCheese, clickedCheese , ingrediantList , setIngrediantList }: any) => {
 
-  const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
   const scrollView = useRef();
 
     const getIgrediantList = () => {
@@ -36,7 +35,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
       }}
     >
       <View style={styles.container}>
-        {ingrediantList ? ingrediantList?.filter((ingrediant) => ingrediant.type == "Viande").map((c, index) => (
+        {ingrediantList ? ingrediantList?.filter((ingrediant : Ingrediant) => ingrediant.type == "Viande").map((c : Ingrediant, index : any) => (
           <View key={index}>
             <Pressable key={index} onPress={() => setClickedCheese(c)}>
               <MainIngredientCard key={index} props={c} clickedCheese={clickedCheese} />

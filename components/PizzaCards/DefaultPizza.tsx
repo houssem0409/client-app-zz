@@ -9,7 +9,7 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGImg from "./../assets/pizza.svg";
 
 const DefaultPizza = ({ modalhidden }: any) => {
-  const { colors, setSellingType, sellingType , selectedTab , setSelectedTab} = React.useContext(
+  const {  setSellingType, sellingType , selectedTab , setSelectedTab} = React.useContext(
     TodoContext
   ) as TodoContextType;
 

@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ListCheese renders same snapShot 1`] = `
+<RCTScrollView
+  horizontal={true}
+  showsHorizontalScrollIndicator={false}
+  style={
+    {
+      "alignContent": "space-between",
+      "display": "flex",
+    }
+  }
+>
+  <View>
+    <View
+      style={
+        {
+          "display": "flex",
+          "flexDirection": "row",
+          "height": "100%",
+          "width": "100%",
+        }
+      }
+    />
+  </View>
+</RCTScrollView>
+`;

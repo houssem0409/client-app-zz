@@ -46,7 +46,7 @@ const DATA = [
 ];
 
 const IngrediantsComposition = () => {
-  const { colors, setSellingType, sellingType, selectedTab, setSelectedTab } =
+  const {  setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
   const renderItem = ({ item }: any) => {
     return <Item item={item} />;

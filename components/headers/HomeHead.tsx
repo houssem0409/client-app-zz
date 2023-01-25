@@ -4,29 +4,28 @@ import { Text, StyleSheet, View, Image, Pressable } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconPencil from "react-native-vector-icons/Feather";
-import IconBox from "react-native-vector-icons/Octicons";
+
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 import Toggle from "react-native-toggle-element";
-import IconDeliveryMode from "react-native-vector-icons/FontAwesome5";
 import { NavigationContext } from "@react-navigation/native";
+import AppSwitch from "../Buttons/AppSwitchButton";
 
 // import SVGimage from "./../../assets/delivery.svg"
-const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
+const HomeHead = ({
+  setModelHiddenAddress,
+  modelHiddenAddress,
+  todoContext,
+}: any) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
 
-  useEffect(() => {
-    if (toggleValue) {
-      setSellingType("pickup");
-    } else {
-      setSellingType("delivery");
-    }
-  }, [toggleValue]);
   return (
+
     <View
+    testID="toggleWrapper-test-id"
       style={[
         sellingType == "delivery"
           ? { backgroundColor: themeColors.secondaryColor }
@@ -34,37 +33,19 @@ const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
         styles.container,
       ]}
     >
-      <View style={styles.wrapperView}>
-        <Toggle
-          value={toggleValue}
-          onPress={(newState: any) => {
-            setToggleValue(newState);
-            newState
-              ? navigation.navigate("PizzaStore")
-              : navigation.navigate("Home");
-          }}
-          trackBar={{
-            width: 80,
-            height: 40,
-            radius: 25,
-            activeBackgroundColor: themeColors.ToggleGreyColor,
-            inActiveBackgroundColor: themeColors.ToggleGreyColor,
-          }}
-          thumbButton={{
-            width: 40,
-            height: 40,
-            radius: 30,
-            activeBackgroundColor: themeColors.primaryViolet,
-            inActiveBackgroundColor: themeColors.primaryColor,
-          }}
-          leftComponent={<IconDeliveryMode name="pizza-slice" size={18} />}
-          rightComponent={
-            <IconBox name="inbox" size={22} style={{ alignSelf: "center" }} />
+      <AppSwitch
+        onPress={() => {
+          setToggleValue((current) => !toggleValue);
+          if (!toggleValue) {
+            navigation.navigate("PizzaStore");
+            setSellingType("pickup");
+          } else {
+            navigation.navigate("Home");
+            setSellingType("delivery");
           }
-        />
-
-      
-      </View>
+        }}
+        state={toggleValue}
+      />
       <View style={styles.addressView}>
         <View style={styles.verticaleLine}></View>
         <View style={styles.textView}>
@@ -74,13 +55,11 @@ const HomeHead = ({ setModelHiddenAddress, modelHiddenAddress }: any) => {
           <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
             N452 Rue Cote d'Azure Sahloul 4000 Sousse Sahloul
           </AppText>
-          {/* <Text style={styles.paragraphe}>
-            N452 Rue Cote d'Azure Sahloul 4000 Sousse Sahloul
-          </Text> */}
         </View>
       </View>
       <View style={styles.editView}>
         <Pressable
+          testID="edit-btn-test-id"
           style={styles.pencilView}
           onPress={() => setModelHiddenAddress(true)}
         >

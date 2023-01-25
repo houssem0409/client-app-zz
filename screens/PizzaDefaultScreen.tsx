@@ -61,7 +61,7 @@ export const PizzaDefaultScreen = () => {
   const [modalhidden, setModalHidden] = useState(false);
   const [prepare, setPrepare] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const { colors, setSellingType, sellingType , selectedTab , setSelectedTab} = React.useContext(
+  const { setSellingType, sellingType , selectedTab , setSelectedTab} = React.useContext(
     TodoContext
   ) as TodoContextType;
 
@@ -164,7 +164,8 @@ export const PizzaDefaultScreen = () => {
         </View>
              <View style={{height : "10%" , width : "100%"}}>
                 
-                <Footer/>
+             <Footer setSelectedTab={setSelectedTab}/>
+
              </View>
       </View>
       <View>

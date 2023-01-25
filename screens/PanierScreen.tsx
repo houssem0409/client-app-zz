@@ -29,7 +29,7 @@ export const PanierScreen = ({ navigation }: any) => {
   const [payement, setPayement] = useState(true);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
 
-  const { setSellingType, sellingType, userData, setUserData } =
+  const { setSellingType, sellingType, userData, setUserData , selectedTab , setSelectedTab} =
     React.useContext(TodoContext) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(userData.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
@@ -270,7 +270,7 @@ export const PanierScreen = ({ navigation }: any) => {
         </View>
       </View>
         <View style={{height : "10%" }}>
-           <Footer/>
+        <Footer setSelectedTab={setSelectedTab}/>
         </View>
       <View>
         <Modal
