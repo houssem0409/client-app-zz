@@ -15,6 +15,7 @@ import { Dimensions } from "react-native";
 import { Camera } from "expo-camera";
 import IconShare from "react-native-vector-icons/Fontisto"
 import AppButton from "../components/Buttons/AppButton";
+import AppText from "../components/Buttons/AppText";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const RechargeScreen = ({ navigation }: any) => {
@@ -112,13 +113,15 @@ export const RechargeScreen = ({ navigation }: any) => {
           style={styles.buttonsView}
         >
          
-         <AppButton
-         title="Autre methode de recharge"
-         style={styles.buttonTransferer}
-         onPress={() => navigation.navigate('RechargeAccountOther')}
-         fontSize={20}
-         fontWeigth={700}
-  />
+         <Pressable style={styles.creditCardBtn}>
+            <AppText fontSize={16} fontWeight={400} style={styles.creditCardText}>Credit card</AppText>
+            <View style={{height : "40%" , width : "20%"  , justifyContent : "flex-end" , alignItems : "flex-end"}}>
+              <Image
+                style={{ height: "100%", width: "100%", resizeMode: "contain" , alignSelf : "flex-end" }}
+                source={require("./../assets/visa.png")}
+              />
+            </View>
+          </Pressable>
          
         </View>
       </View>
@@ -176,7 +179,28 @@ const styles = StyleSheet.create({
     alignSelf : "center"
   },
   btnRechergerTransferer : { fontSize: 20, fontWeight: "700" },
-  walletWrapper : { display: "flex", flexDirection: "row" , height : "10%" , width : "100%"  }
-
+  walletWrapper : { display: "flex", flexDirection: "row" , height : "10%" , width : "100%"  },
+  creditCardBtn: {
+    height: 55,
+    width: "100%",
+    backgroundColor: themeColors.secondaryColor,
+    justifyContent: "space-between",
+    alignSelf: "center",
+    borderRadius: 6,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 5,
+    margin: 5,
+    display: "flex",
+    flexDirection: "row",
+    padding: 5,
+    alignItems: "center",
+  },
+  creditCardText: {
+    lineHeight: 19,
+    color : "#100D10"
+  },
 
 });

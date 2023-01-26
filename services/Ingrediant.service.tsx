@@ -1,5 +1,5 @@
 
-import { API } from "../config";
+import { API } from "../config/baseApi";
 import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 
 export const getIngrediants = () => {
@@ -13,7 +13,6 @@ export const getIngrediants = () => {
     })
     .catch(err => {
         return listIngrediants 
-        // console.log(err);
     })
 
 }

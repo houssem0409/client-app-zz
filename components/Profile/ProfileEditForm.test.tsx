@@ -38,14 +38,34 @@ describe("LoginScreen render", () => {
   });
 });
 describe('ProfileEditForm', () => {
-    it('should display error messages for invalid input', async () => {
+    it('should display error messages for invalid input FullName', async () => {
       const { getByPlaceholder , getByTestId } = render(<ProfileEditForm />);
       const fullNameInput = getByPlaceholder('Nom et Prénom');
       
       fireEvent(fullNameInput , "onBlur"  )
       await waitFor(() => {
 
-        expect(getByTestId("text-error-id")
+        expect(getByTestId("text-error-name-id")
+        ).toBeTruthy()      })
+    });
+    it('should display error messages for invalid input phone number', async () => {
+      const {  getByTestId } = render(<ProfileEditForm />);
+      const phoneNumber = getByTestId('phone-test-id');
+      
+      fireEvent(phoneNumber , "onBlur"  )
+      await waitFor(() => {
+
+        expect(getByTestId("text-error-phone-id")
+        ).toBeTruthy()      })
+    });
+    it('should display error messages for invalid input email', async () => {
+      const {  getByTestId } = render(<ProfileEditForm />);
+      const Email = getByTestId('email-test-id');
+      
+      fireEvent(Email , "onBlur"  )
+      await waitFor(() => {
+
+        expect(getByTestId("text-error-email-id")
         ).toBeTruthy()      })
     });
   });

@@ -49,7 +49,6 @@ export const PanierScreen = ({ navigation }: any) => {
     return total;
   }
 
-  console.log("product list ====>", ProductListState);
 
   function OnepizzaPriceCaluculate(prod: Product) {
     let total: number = prod.price;
@@ -70,11 +69,7 @@ export const PanierScreen = ({ navigation }: any) => {
   }
 
   const addQuantity = (prod: Product) => {
-    console.log("adding quantity");
-    console.log("prod ===>", ProductListState);
 
-    // const p = ProductListState.map((p : Product) => {if(p.productId == prod.productId)  {  return p.quantity = p.quantity + 1 } return p.quantity } )
-    // console.log("p ===>" , p);
     setProductListState(ProductListState);
     ProductListState.map((p) => {
       if (p.productId == prod.productId) {

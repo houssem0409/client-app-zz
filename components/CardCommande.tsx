@@ -11,11 +11,9 @@ import AppText from "./Buttons/AppText";
 
 const CardCommande = ({onTheWay , order} : any) => {
 
-  console.log("order ===> " , order);
   
   function pizzaComposition(order : any) {
     const textCompo = order.order.ingrediants.reduce((acc : any, val : any) => {
-      console.log(val);
       
       if (val) {
         return acc + val + " , " ;

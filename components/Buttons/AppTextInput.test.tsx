@@ -15,7 +15,6 @@ describe("AppTextInput", () => {
   it("should render the correct number of line", () => {
     const { getByTestId } = render(<AppTextInput numberOfLines={1} >Test Text</AppTextInput>);
     const textInput = getByTestId("AppTextInput-test-id");
-    console.log("number of line ===>",textInput.props.numberOfLines);
     
     expect(textInput.props.numberOfLines).toEqual(1);
   });

@@ -1,30 +1,24 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-
-  Pressable,
-} from "react-native";
+import { Text, StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import DefaultPizza from "./DefaultPizza";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 
-const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {
-  const [myQuantity , setMyQuantity] = useState(1)
-  const [pizzaSize , setPizzaSize] = useState("S")
+const DefaultPizzaCommande = ({
+  setModalHidden,
+  modalhidden,
+  state,
+  setState,
+  setPrepare,
+}: any) => {
+  const [myQuantity, setMyQuantity] = useState(1);
+  const [pizzaSize, setPizzaSize] = useState("S");
 
-  console.log("state value ===> " , state);
-  
+
   return (
-    <View
-      style={[
-        
-        styles.container,
-      ]}
-    >
+    <View style={[styles.container]}>
       <Pressable style={styles.closebtn} onPress={() => setModalHidden(false)}>
         <Icon name="close" />
       </Pressable>
@@ -32,40 +26,37 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
         <DefaultPizza />
       </View>
       <View style={styles.pizzaDetails}>
-      <AppText fontSize={16} fontWeight={700}>
-      Pizza Thon
-            </AppText>
+        <AppText fontSize={16} fontWeight={700}>
+          Pizza Thon
+        </AppText>
         <View style={styles.ViewPizzaQuantity}>
-        <AppButton
-              onPress={() => {
-                
-                setMyQuantity(newQuantity => myQuantity - 1);
-                
-              }}
-              title={"-"}
-              color={themeColors.primaryGray}
-              textColor={themeColors.TextColor}
-              fontSize={18}
-              fontWeigth={700}
-              style={styles.moinsBtn}
-              width="49%"
-            />
-            <AppText fontSize={18} fontWeight={700}>
-              {myQuantity}
-            </AppText>
-            <AppButton
-              onPress={() => {
-                
-                setMyQuantity(newQuantity => myQuantity + 1);
-              }}
-              title={"+"}
-              color={themeColors.primaryColor}
-              textColor={themeColors.TextColor}
-              fontSize={18}
-              fontWeigth={700}
-              style={styles.moinsBtn}
-              width="49%"
-            />
+          <AppButton
+            onPress={() => {
+              setMyQuantity((newQuantity) => myQuantity - 1);
+            }}
+            title={"-"}
+            color={themeColors.primaryGray}
+            textColor={themeColors.TextColor}
+            fontSize={18}
+            fontWeigth={700}
+            style={styles.moinsBtn}
+            width="49%"
+          />
+          <AppText fontSize={18} fontWeight={700}>
+            {myQuantity}
+          </AppText>
+          <AppButton
+            onPress={() => {
+              setMyQuantity((newQuantity) => myQuantity + 1);
+            }}
+            title={"+"}
+            color={themeColors.primaryColor}
+            textColor={themeColors.TextColor}
+            fontSize={18}
+            fontWeigth={700}
+            style={styles.moinsBtn}
+            width="49%"
+          />
         </View>
       </View>
       <View style={{ marginLeft: 25, marginTop: 10 }}>
@@ -75,38 +66,41 @@ const DefaultPizzaCommande = ({ setModalHidden, modalhidden , state , setState ,
       </View>
       <View style={styles.pizzaSelectSizePersonaliserView}>
         <Pressable style={styles.smallMediumLargebtn}>
-          <Text style={styles.smlText} onPress={() => setPizzaSize("S")}>S</Text>
-          <Text style={styles.smlText} onPress={() => setPizzaSize("M")}>M</Text>
-          <Text style={styles.smlText} onPress={() => setPizzaSize("L")}>L</Text>
-        
+          <Text style={styles.smlText} onPress={() => setPizzaSize("S")}>
+            S
+          </Text>
+          <Text style={styles.smlText} onPress={() => setPizzaSize("M")}>
+            M
+          </Text>
+          <Text style={styles.smlText} onPress={() => setPizzaSize("L")}>
+            L
+          </Text>
         </Pressable>
         <Pressable
           style={styles.personaliserBtn}
-          onPress={() =>{ setState((current : any) => "Topping") 
-        setPrepare(true)
-        setModalHidden(false)
-        }}
+          onPress={() => {
+            setState((current: any) => "Topping");
+            setPrepare(true);
+            setModalHidden(false);
+          }}
         >
           <Text style={styles.personaliserText}>Personaliser</Text>
         </Pressable>
         <View
-            style={[pizzaSize == "S" && {marginLeft : 10} , pizzaSize == "M" &&{marginLeft : 57} , pizzaSize == "L" && {marginLeft : 100} ,styles.sizeSelector]}
-          >
-            <Text style={styles.smlText}>{pizzaSize}</Text>
-          </View>
-      </View>
-      <View
-        style={styles.priceView}
-      >
-        <Text style={styles.priceText}>
-          12,4 DT
-        </Text>
-        <Pressable
-          style={styles.commanderBtn}
+          style={[
+            pizzaSize == "S" && { marginLeft: 10 },
+            pizzaSize == "M" && { marginLeft: 57 },
+            pizzaSize == "L" && { marginLeft: 100 },
+            styles.sizeSelector,
+          ]}
         >
-          <Text style={styles.commanderText}>
-            Commander
-          </Text>
+          <Text style={styles.smlText}>{pizzaSize}</Text>
+        </View>
+      </View>
+      <View style={styles.priceView}>
+        <Text style={styles.priceText}>12,4 DT</Text>
+        <Pressable style={styles.commanderBtn}>
+          <Text style={styles.commanderText}>Commander</Text>
         </Pressable>
       </View>
     </View>
@@ -177,7 +171,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginTop: 15,
-
   },
   smallMediumLargebtn: {
     height: 34,
@@ -192,8 +185,8 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     paddingRight: 10,
   },
-  smlText : { fontSize: 14, fontWeight: "700" },
-  sizeSelector : {
+  smlText: { fontSize: 14, fontWeight: "700" },
+  sizeSelector: {
     height: 37,
     width: 37,
     backgroundColor: themeColors.primaryColor,
@@ -204,11 +197,8 @@ const styles = StyleSheet.create({
     borderColor: "#FBDEB9",
     borderStyle: "solid",
     borderWidth: 1,
-    
-  
-    
   },
-  personaliserBtn : {
+  personaliserBtn: {
     height: 27,
     width: 94,
     backgroundColor: "#FFF8EF",
@@ -217,8 +207,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  personaliserText : { fontSize: 11, fontWeight: "700" },
-  priceView : {
+  personaliserText: { fontSize: 11, fontWeight: "700" },
+  priceView: {
     height: 60,
     width: "100%",
     display: "flex",
@@ -226,8 +216,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginTop: 10,
   },
-  priceText : { fontWeight: "700", fontSize: 24, marginLeft: 25 },
-  commanderBtn : {
+  priceText: { fontWeight: "700", fontSize: 24, marginLeft: 25 },
+  commanderBtn: {
     height: 48,
     width: 202,
     backgroundColor: themeColors.primaryColor,
@@ -238,18 +228,18 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  commanderText : { 
+  commanderText: {
     fontSize: 20,
-     fontWeight: "700", lineHeight: 24
-     },
-     moinsBtn: {
-      height: 22,
-      width: 22,
-      backgroundColor: themeColors.primaryColor,
-      borderRadius: 10,
-      alignItems: "center",
-      justifyContent: "center",
-    },
- 
+    fontWeight: "700",
+    lineHeight: 24,
+  },
+  moinsBtn: {
+    height: 22,
+    width: 22,
+    backgroundColor: themeColors.primaryColor,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
 export default DefaultPizzaCommande;

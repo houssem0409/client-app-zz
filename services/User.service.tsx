@@ -1,5 +1,5 @@
 
-import { API } from "../config";
+import { API } from "../config/baseApi";
 import {  user } from "../utils/mock/IngrediantFakeData";
 
 export const getUser = () => {
@@ -13,7 +13,6 @@ export const getUser = () => {
     })
     .catch(err => {
         return user 
-        // console.log(err);
     })
 
 }
@@ -30,7 +29,6 @@ export const postPhoneNumber = (phonenumber : string) => {
     })
     .catch(err => {
         return phonenumber
-        // console.log(err);
     })
 
 }

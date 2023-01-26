@@ -69,10 +69,8 @@ export const PizzaDefaultScreen = () => {
 
   useEffect(() => {
     setSelectedTab("commander")
-    console.log("uuuuuuuuuuu");
     
 }, [])
-  console.log("sellingType ==>", sellingType);
 
   const renderItem = ({ item }: any) => {
     return (

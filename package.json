@@ -22,7 +22,6 @@
     "@react-navigation/stack": "^6.3.9",
     "@testing-library/react-native": "^11.5.0",
     "enzyme": "^3.11.0",
-    "enzyme-adapter-react-15": "^1.4.4",
     "expo": "~47.0.8",
     "expo-camera": "~13.1.0",
     "expo-checkbox": "^2.2.2",

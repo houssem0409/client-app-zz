@@ -33,8 +33,6 @@ function LoginScreen() {
     }, 3000);
   };
 
-  console.log("showSucces ==>", showSuccess );
-  console.log("showError ==>", showError );
   
   const successMessage = (phonenumber : string) => {
     return(
@@ -100,7 +98,6 @@ function LoginScreen() {
               }
             })
             .catch((err) => {
-              // console.log(err);
               setShowError(true);
             });
         }}

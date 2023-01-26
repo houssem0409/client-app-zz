@@ -13,12 +13,14 @@ const HomeHeader = (props: any) => {
   const { setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
-  console.log(props);
   const navigation: any = React.useContext(NavigationContext);
 
   return (
     <View style={styles.container}>
-      <Icon style={{ width: "33%" }} name="menu" size={28} color="black" />
+      <Pressable onPress={() => navigation.openDrawer() } style={{alignItems : "center" , justifyContent: "center" , width: "30%"}}>
+
+      <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
+      </Pressable>
 
       <View style={[sellingType == "delivery" ? {     backgroundColor: themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.total]}>
         <IconCircle name="codepen-circle" size={20} color="black" />

@@ -14,7 +14,6 @@ import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
 const MainIngredientCard = ({ props, clickedCheese }: any) => {
-  console.log("clicked cheese insiide card ===>", clickedCheese);
   const [myQuantity , setMyQuantity] = useState(1)
 
 
@@ -145,7 +144,6 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
               onPress={() => {
                 const newQuantity = myQuantity - 1;
                 setMyQuantity(newQuantity);
-                console.log("new Quantity ==>", myQuantity);
               }}
               title={"-"}
               color={themeColors.primaryGray}
@@ -162,7 +160,6 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
               onPress={() => {
                 const newQuantity = myQuantity + 1;
                 setMyQuantity(newQuantity);
-                console.log("new Quantity ==>", myQuantity);
               }}
               title={"+"}
               color={themeColors.primaryColor}

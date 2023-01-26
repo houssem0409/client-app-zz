@@ -19,17 +19,17 @@ function AutorisationScreen() {
     };
   });
 
-  useEffect(()=> {
-     console.log(Math.random());
+  // useEffect(()=> {
+  //    console.log(Math.random());
      
-    setTimeout(() => {
+  //   setTimeout(() => {
     
       
-      offset.value =  0.2
-    },2000 )
+  //     offset.value =  0.2
+  //   },2000 )
 
 
-  }, [])
+  // }, [])
   return (
     <View style={styles.container}>
       <View style={styles.header}>

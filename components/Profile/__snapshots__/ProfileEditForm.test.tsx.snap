@@ -104,27 +104,30 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                 value=""
               />
             </View>
-            <TextInput
-              editable={false}
-              placeholder="9800000"
-              style={
-                {
-                  "alignSelf": "center",
-                  "borderRadius": 5,
-                  "borderStyle": "solid",
-                  "borderWidth": 2,
-                  "height": 40,
-                  "marginTop": 10,
-                  "padding": 5,
-                  "width": "75%",
-                }
-              }
-              textAlignVertical="center"
-            />
             <View>
               <TextInput
                 collapsable={false}
                 handlerTag={3}
+                handlerType="NativeViewGestureHandler"
+                numberOfLines={1}
+                onBlur={[Function]}
+                onChangeText={[Function]}
+                onGestureHandlerEvent={[Function]}
+                onGestureHandlerStateChange={[Function]}
+                placeholder="9800000"
+                style={
+                  [
+                    {},
+                  ]
+                }
+                testID="phone-test-id"
+                textAlignVertical="center"
+              />
+            </View>
+            <View>
+              <TextInput
+                collapsable={false}
+                handlerTag={4}
                 handlerType="NativeViewGestureHandler"
                 numberOfLines={1}
                 onBlur={[Function]}
@@ -146,7 +149,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                     },
                   ]
                 }
-                testID="AppTextInput-test-id"
+                testID="email-test-id"
                 textAlignVertical="center"
                 value=""
               />
@@ -154,7 +157,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
             <View>
               <TextInput
                 collapsable={false}
-                handlerTag={4}
+                handlerTag={5}
                 handlerType="NativeViewGestureHandler"
                 numberOfLines={1}
                 onBlur={[Function]}
@@ -184,7 +187,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
             <View>
               <TextInput
                 collapsable={false}
-                handlerTag={5}
+                handlerTag={6}
                 handlerType="NativeViewGestureHandler"
                 numberOfLines={1}
                 onBlur={[Function]}

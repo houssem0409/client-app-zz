@@ -12,7 +12,6 @@ import AppText from "./Buttons/AppText";
 
 const Facture = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {
 
-  console.log("state value ===> " , state);
   
   return (
     <View

@@ -27,7 +27,7 @@ const ProfileEditForm = () => {
           initialValues={{
             fullName: "",
             email: "",
-            phoneNumber: "",
+            phonenumber: "",
             address: "",
           }}
           onSubmit={(values) => console.log(values)}
@@ -54,7 +54,7 @@ const ProfileEditForm = () => {
                   />
                   {errors.fullName && (
                     <Text
-                    testID="text-error-id"
+                    testID="text-error-name-id"
                       style={{
                         fontSize: 10,
                         color: "red",
@@ -65,13 +65,30 @@ const ProfileEditForm = () => {
                       {errors.fullName}
                     </Text>
                   )}
-                  <TextInput
+                  <AppTextInput
+                  testID="phone-test-id"
                     textAlignVertical="center"
-                    editable={false}
+                    onChangeText={handleChange("phonenumber")}
                     style={styles.textinput}
                     placeholder="9800000"
+                    onBlur={() => handleBlur("phonenumber")}
+
                   />
+                      {errors.phonenumber && (
+                    <Text
+                    testID="text-error-phone-id"
+                      style={{
+                        fontSize: 10,
+                        color: "red",
+                        alignSelf: "center",
+                        width: "70%",
+                      }}
+                    >
+                      {errors.phonenumber}
+                    </Text>
+                  )}
                   <AppTextInput
+                    testID="email-test-id"
                     textAlignVertical="center"
                     placeholder="Email"
                     inputStyle={styles.textinput}
@@ -79,9 +96,9 @@ const ProfileEditForm = () => {
                     onBlur={() => handleBlur("email")}
                     value={values.email}
                   />
-                  {errors.email && touched.email && (
+                  {errors.email  && (
                     <Text
-                    
+                      testID="text-error-email-id"
                       style={{
                         fontSize: 10,
                         color: "red",

@@ -76,12 +76,6 @@ export const PizzaToppingScreen = () => {
     const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
 
     
-    console.log("modelHien ===>", modalhidden);
-  console.log("the state ===>", state);
-  console.log(
-    "the composition =============================================================================>",
-    composition
-  );
 
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);
@@ -125,9 +119,7 @@ export const PizzaToppingScreen = () => {
       </Pressable>
     );
   };
-  console.log("state ====>", state);
 
-  console.log(clickedCheese);
 
   return (
     <View style={{ flex: 1 }}>

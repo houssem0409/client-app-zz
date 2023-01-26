@@ -181,7 +181,6 @@ export const PizzaOrderScreen = () => {
                       onPress={() => {
                         const newQuantity = myQuantity - 1;
                         setMyQuantity(newQuantity);
-                        console.log("new Quantity ==>", myQuantity);
                       }}
                       title={"-"}
                       color={themeColors.primaryGray}
@@ -198,7 +197,6 @@ export const PizzaOrderScreen = () => {
                       onPress={() => {
                         const newQuantity = myQuantity + 1;
                         setMyQuantity(newQuantity);
-                        console.log("new Quantity ==>", myQuantity);
                       }}
                       title={"+"}
                       color={themeColors.primaryColor}
