@@ -7,13 +7,14 @@ import {
   Pressable,
 } from "react-native";
 import PannierHeader from "../components/headers/PannierHeader";
-import IconPhone from "react-native-vector-icons/Feather";
-import IconMessage from "react-native-vector-icons/MaterialCommunityIcons";
+
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
+import ContactWrapperCard from "../components/card/ContactWrapperCard";
 
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
@@ -28,79 +29,11 @@ export const OrderTrackingScreen = () => {
         <PannierHeader />
       </View>
       <View style={styles.OrderStatusWrapper}>
-        <View style={styles.OrderTrackingView}>
-          <AppText fontSize={22} fontWeight={700} style={styles.OrderTrackingText}>Order Tracking</AppText>
-        </View>
-        <View style={styles.OrderStatusView}>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusCircleActive}></View>
-              <Text style={styles.OrderStatusActiveTimeText}>12:30</Text>
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={700} style={styles.OrderStatusActiveDescription}>
-                Order Placed
-              </AppText>
-            </View>
-          </View>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusInactiveCircle}></View>
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            </View>
-            <AppText fontSize={16} fontWeight={400} >
-                Order is Accepted
-              </AppText>
-          </View>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusInactiveCircle}></View>
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={400}>Order is being prepared</AppText>
-            </View>
-          </View>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusInactiveCircle}></View>
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={400}>Ready to delivery</AppText>
-            </View>
-          </View>
-          <View style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              <View style={styles.OrderStatusInactiveCircle}></View>
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={400}>Picked up by the delivery agent</AppText>
-            </View>
-          </View>
-        </View>
+         <OrderStatusWrapperCard/>
       </View>
 
       <View style={styles.ContactWrapper}>
-        <Pressable style={styles.ContactDeliveryBtn}>
-          <Text style={styles.ContactText}>Contact the delivery agent</Text>
-          <View style={styles.IconsWrapper}>
-            <IconPhone name="phone" size={24} />
-            <Pressable onPress={() => navigation.navigate("Chat")}>
-              <IconMessage name="message-text-outline" size={24} />
-            </Pressable>
-          </View>
-        </Pressable>
-        <Pressable style={styles.ContactDeliveryBtn}>
-          <Text style={styles.ContactText}>Contact us</Text>
-          <View style={styles.IconsWrapper}>
-            <IconPhone name="phone" size={24} />
-            <Pressable onPress={() => navigation.navigate("Chat")}>
-              <IconMessage name="message-text-outline" size={24} />
-            </Pressable>
-          </View>
-        </Pressable>
+       <ContactWrapperCard/>
       </View>
       <View style={styles.CancelOrderWrapper}>
         <AppButton

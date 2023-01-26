@@ -22,6 +22,8 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import Footer from "../components/footer/Footer";
+import ModePayementCard from "../components/card/ModePayementCard";
+import PanierContentCard from "../components/card/PanierContentCard";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -37,7 +39,7 @@ export const PanierScreen = ({ navigation }: any) => {
   );
   const [pizzaPrice, setPizzaPrice] = useState();
 
-  function totalPrice(ProductListState: Product[]) {
+  const totalPrice = (ProductListState: Product[]) => {
     let total: number = 0;
     ProductListState.map((prod: Product) => {
       let totalPizza: number = prod.price;
@@ -50,7 +52,7 @@ export const PanierScreen = ({ navigation }: any) => {
   }
 
 
-  function OnepizzaPriceCaluculate(prod: Product) {
+  const OnepizzaPriceCaluculate = (prod: Product) => {
     let total: number = prod.price;
     prod.ingrediant.map((ing: Ingrediant) => {
       total = total + ing.price * ing.count;
@@ -58,7 +60,7 @@ export const PanierScreen = ({ navigation }: any) => {
     return total;
   }
 
-  function pizzaComposition(prod: Product) {
+  const pizzaComposition = (prod: Product) => {
     const textCompo = prod.ingrediant.reduce((acc, val) => {
       if (val) {
         return acc + val.count + " X " + val.name + " ";
@@ -100,150 +102,10 @@ export const PanierScreen = ({ navigation }: any) => {
           </AppText>
         </View>
         <View style={{ height: "32%", width: "100%" }}>
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            style={{ height: "18%" }}
-          >
-            {ProductListState.length ? (
-              ProductListState.map((prod, index) => (
-                <View key={index} style={styles.pizzaDescription}>
-                  <View style={{ width: "60%" }}>
-                    <View
-                      style={{
-                        display: "flex",
-                        flexDirection: "row",
-                        width: "70%",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <AppText
-                          fontWeight= {700}
-                          fontSize={10}
-                           style={{
-                          marginTop: 8,
-                          color: "#676767",
-                      
-                        }}
-                      >
-                        1.
-                      </AppText>
-                      <AppText fontWeight={700} fontSize={18} >Pizza 28 cm</AppText>
-                    </View>
-                    <View
-                      style={{
-                        marginLeft: 10,
-                        width: "70%",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <AppText
-                      fontSize={12}
-                      fontWeight={400}
-                        style={{
-                          width: "100%",
-                          alignSelf: "flex-start",
-                          marginLeft: 15,
-                        }}
-                      >
-                        {pizzaComposition(prod)}
-                      </AppText>
-                    </View>
-                  </View>
-                  <AppText fontWeight={700} fontSize={18} >
-                    {OnepizzaPriceCaluculate(prod)} DT
-                  </AppText>
-                  <View style={styles.quantityView}>
-                    <AppButton title="-" fontWeigth={700} fontSize={18} style={styles.btnquantity}/>
-                    <AppText fontWeight={700} fontSize={18} style={styles.pizzaQuatityText}>{prod.quantity}</AppText>
-                    <AppButton title="+" fontWeigth={700} fontSize={18} style={styles.btnquantity}/>
-
-                  </View>
-                </View>
-              ))
-            ) : (
-              <></>
-            )}
-
-          
-          </ScrollView>
-          <View style={styles.deliveryView}>
-            <AppText fontSize={16} fontWeight={400} style={styles.deliveryText}>
-              Delivery{" "}
-            </AppText>
-            <AppText
-              fontSize={16}
-              fontWeight={700}
-              style={styles.deliveryPriceText}
-            >
-              3 dt
-            </AppText>
-          </View>
-          <View
-            style={{
-              height: 0,
-              width: "90%",
-              backgroundColor: "#707070",
-              borderRadius: 0.4,
-              borderStyle: "solid",
-              borderColor: "#707070",
-              borderWidth: 0.5,
-              alignSelf: "center",
-              marginTop: 30,
-            }}
-          ></View>
-          <View style={styles.ViewTotal}>
-            <AppText fontWeight={700} fontSize={16} >Total</AppText>
-            <AppText fontWeight={700} fontSize={16} >
-              {totalPrice(ProductListState)} DT
-            </AppText>
-          </View>
+          <PanierContentCard ProductListState={ProductListState}  />
         </View>
         <View style={{ height: "24%" }}>
-          <Pressable style={styles.payerLivraisonWrapper}>
-            <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
-            <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
-              Payer à la livraison
-            </AppText>
-          </Pressable>
-          <Pressable style={styles.payerWalletWrapper}>
-            <Checkbox value={false} color="#757575" style={styles.checkbox} />
-            <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
-              Payer avec votre wallet
-            </AppText>
-            <Pressable style={styles.Rechargebtn}>
-              <AppText
-                fontSize={11}
-                fontWeight={700}
-                style={{ lineHeight: 13 }}
-              >
-                Recharger
-              </AppText>
-            </Pressable>
-          </Pressable>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              marginHorizontal: 60,
-              marginTop: 5,
-            }}
-          >
-            <IconExclamation
-              name="exclamationcircle"
-              color={themeColors.InsufissantSoldeColor}
-              size={14}
-            />
-            <AppText
-              fontSize={12}
-              fontWeight={700}
-              style={{
-                color: themeColors.InsufissantSoldeColor,
-                marginLeft: 8,
-              }}
-            >
-              Solde insuffisant
-            </AppText>
-          </View>
+         <ModePayementCard/>
         </View>
         <View
           style={{
