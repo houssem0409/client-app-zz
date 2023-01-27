@@ -19,17 +19,6 @@ function AutorisationScreen() {
     };
   });
 
-  // useEffect(()=> {
-  //    console.log(Math.random());
-     
-  //   setTimeout(() => {
-    
-      
-  //     offset.value =  0.2
-  //   },2000 )
-
-
-  // }, [])
   return (
     <View style={styles.container}>
       <View style={styles.header}>

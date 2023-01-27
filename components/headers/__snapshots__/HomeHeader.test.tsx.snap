@@ -15,29 +15,51 @@ exports[`HomeHead renders same snapShot 1`] = `
     }
   }
 >
-  <Text
-    allowFontScaling={false}
-    selectable={false}
+  <View
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
     style={
-      [
-        {
-          "color": "black",
-          "fontSize": 28,
-        },
-        {
-          "width": "33%",
-        },
-        {
-          "fontFamily": "entypo",
-          "fontStyle": "normal",
-          "fontWeight": "normal",
-        },
-        {},
-      ]
+      {
+        "alignItems": "center",
+        "justifyContent": "center",
+        "width": "30%",
+      }
     }
   >
-    
-  </Text>
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "black",
+            "fontSize": 28,
+          },
+          {
+            "width": "100%",
+          },
+          {
+            "fontFamily": "entypo",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
   <View
     style={
       [

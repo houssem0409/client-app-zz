@@ -7,7 +7,6 @@ import {
   Pressable,
   Modal,
 } from "react-native";
-import Icon from "react-native-vector-icons/Entypo";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import ListCheese from "../components/ListIngredients/ListCheese";
@@ -24,40 +23,11 @@ import AppButton from "../components/Buttons/AppButton";
 import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
-import { listIngrediants } from "../utils/mock/IngrediantFakeData";
+import SizeToppingBar from "../components/SizeToppingBar";
+import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
 
-const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-const DATA = [
-  {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
-    title: "pizza thon",
-  },
-  {
-    id: "3ac68afc-c605-48d3-a4f8-fbd91aa97f63",
-    title: "pizza salami",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-145571e29d72",
-    title: "pizza margeritte",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-554545457",
-    title: "pizza speciale",
-  },
-  {
-    id: "5558694a0f-3da1-471f-bd96-554545457",
-    title: "pizza fruit de mer",
-  },
-  {
-    id: "5118694a0f-3da1-471f-bd96-554545457",
-    title: "pizza fruit de mer",
-  },
-  {
-    id: "5500694a0f-3da1-471f-bd96-554545457",
-    title: "pizza fruit de mer",
-  },
-];
+
 export const PizzaToppingScreen = () => {
   const [state, setState] = useState("Topping");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -67,15 +37,10 @@ export const PizzaToppingScreen = () => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
 
-  const [composition, setComposition] = useState([]);
-  const [modalsavehidden, setModalSaveHidden] = useState(false);
-  const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
-  const {  setSellingType, sellingType, selectedTab, setSelectedTab } =
+  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
-    const [ingrediantList , setIngrediantList] = useState<IngrediantStocked[]>()
-
-    
+  const [ingrediantList, setIngrediantList] = useState<IngrediantStocked[]>();
 
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);
@@ -120,11 +85,10 @@ export const PizzaToppingScreen = () => {
     );
   };
 
-
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.container]}>
-        <View style={{height : "90%"}}>
+        <View style={{ height: "90%" }}>
           <View style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
@@ -134,51 +98,18 @@ export const PizzaToppingScreen = () => {
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
-          <>
-            <View style={styles.sizetoppingview}>
-              <View style={{ height: "100%", width: "25%" }}></View>
-              <View
-                style={[
-                  { width: "75%", justifyContent: "space-evenly" },
-                  styles.sizetopping,
-                ]}
-              >
-                <View style={{ display: "flex", flexDirection: "row" }}>
-                  <Text
-                    style={styles.sizeText}
-                    onPress={() => navigation.navigate("PizzaSize")}
-                  >
-                    Size
-                  </Text>
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                </View>
-                <Text
-                  style={[
-                    {
-                      color: "black",
-                      fontSize: 12,
-                      lineHeight: 18,
-                      fontWeight: "700",
-                    },
+          <View style={{ height: "100%" }}>
+            <SizeToppingBar
+              setModalFavoriteHidden={setModalFavoriteHidden}
+              setState={setState}
+              state={state}
+              sellingType={sellingType}
+            />
 
-                    styles.toppingText,
-                  ]}
-                >
-                  Topping
-                </Text>
-                <Pressable
-                
-                  style={[ sellingType == "delivery" ?  {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet }, styles.iconWrapper]}
-                  onPress={() => setModalFavoriteHidden(true)}
-                >
-                  <Icon name="star" size={30} color="white" />
-                </Pressable>
-              </View>
-            </View>
+<View style={styles.pizzaWrapper}>
 
-            <>
               <PizzaComposition />
-            </>
+            </View>
 
             <View style={styles.ingrediantSetting}>
               <View style={styles.ingrediants}>
@@ -189,7 +120,6 @@ export const PizzaToppingScreen = () => {
                       clickedCheese={clickedCheese}
                       setIngrediantList={setIngrediantList}
                       ingrediantList={ingrediantList}
-                    
                     />
                   )}
                   {ingrediantType == "légumes" && (
@@ -212,83 +142,11 @@ export const PizzaToppingScreen = () => {
                 </View>
               </View>
               <View style={styles.selectIngredient}>
-                <View style={styles.pressablesContainer}>
-                  <Pressable
-                    style={
-                      ingrediantType == "légumes"
-                        ? {
-                            height: 40,
-                            width: 100,
-                            backgroundColor: sellingType == "delivery" ? themeColors.secondaryColor : themeColors.secondaryViolet,
-                            alignSelf: "flex-start",
-                            justifyContent: "center",
-                            borderRadius: 6,
-                            borderColor: "black",
-                            borderWidth: 2,
-                          }
-                        : {
-                            height: 40,
-                            width: 100,
-                            alignSelf: "flex-start",
-                            justifyContent: "center",
-                            borderRadius: 6,
-                          }
-                    }
-                    onPress={() => setIngrediantType("légumes")}
-                  >
-                    <Text style={styles.pressableText}>Légumes</Text>
-                  </Pressable>
-                  <Pressable
-                    style={
-                      ingrediantType == "viande"
-                        ? {
-                            height: 40,
-                            width: 100,
-                            backgroundColor: sellingType == "delivery" ? themeColors.secondaryColor : themeColors.secondaryViolet,
-                            alignSelf: "flex-start",
-                            justifyContent: "center",
-                            borderRadius: 6,
-                            borderColor: "black",
-                            borderWidth: 2,
-                          }
-                        : {
-                            height: 40,
-                            width: 100,
-                            alignSelf: "flex-start",
-                            justifyContent: "center",
-                            borderRadius: 6,
-                          }
-                    }
-                    onPress={() => setIngrediantType("viande")}
-                  >
-                    <Text style={styles.pressableText}>Viande</Text>
-                  </Pressable>
-                  <Pressable
-                    style={
-                      ingrediantType == "fromage"
-                        ? {
-                            height: 40,
-                            width: 100,
-                            backgroundColor: sellingType == "delivery" ? themeColors.secondaryColor : themeColors.secondaryViolet,
-                            alignSelf: "flex-start",
-                            justifyContent: "center",
-                            borderRadius: 6,
-                            borderColor: "black",
-                            borderWidth: 2,
-                          }
-                        : {
-                            height: 40,
-                            width: 100,
-                            alignSelf: "flex-start",
-                            justifyContent: "center",
-                            borderRadius: 6,
-                          }
-                    }
-                    onPress={() => setIngrediantType("fromage")}
-                  >
-                    <Text style={styles.pressableText}>Fromage</Text>
-                  </Pressable>
-                </View>
+                <SelectedIngrediantButtons
+                  sellingType={sellingType}
+                  setIngrediantType={setIngrediantType}
+                  ingrediantType={ingrediantType}
+                />
               </View>
             </View>
 
@@ -299,13 +157,18 @@ export const PizzaToppingScreen = () => {
               textColor={themeColors.TextColor}
               fontSize={20}
               fontWeigth={700}
-              style={[ sellingType == "delivery" ? {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.startBtn]}
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.primaryColor }
+                  : { backgroundColor: themeColors.primaryViolet },
+                styles.startBtn,
+              ]}
               width="49%"
             />
-          </>
+          </View>
         </View>
-        <View style={{height : "10%"}}>
-        <Footer setSelectedTab={setSelectedTab}/>
+        <View style={{ height: "10%" }}>
+          <Footer setSelectedTab={setSelectedTab} />
         </View>
       </View>
       <View>
@@ -447,5 +310,10 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: themeColors.TextColor,
     alignItems: "center",
+  },
+  pizzaWrapper: {
+    width: "100%",
+    height: "20%",
+    justifyContent: "flex-end",
   },
 });

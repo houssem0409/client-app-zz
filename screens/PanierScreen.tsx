@@ -31,60 +31,29 @@ export const PanierScreen = ({ navigation }: any) => {
   const [payement, setPayement] = useState(true);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
 
-  const { setSellingType, sellingType, userData, setUserData , selectedTab , setSelectedTab} =
-    React.useContext(TodoContext) as TodoContextType;
+  const {
+    setSellingType,
+    sellingType,
+    userData,
+    setUserData,
+    selectedTab,
+    setSelectedTab,
+  } = React.useContext(TodoContext) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(userData.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
     panierState.product
   );
   const [pizzaPrice, setPizzaPrice] = useState();
 
-  const totalPrice = (ProductListState: Product[]) => {
-    let total: number = 0;
-    ProductListState.map((prod: Product) => {
-      let totalPizza: number = prod.price;
-      prod.ingrediant.map((ing: Ingrediant) => {
-        totalPizza = totalPizza + ing.price * ing.count;
-      });
-      total = total + totalPizza * prod.quantity;
-    });
-    return total;
-  }
+ 
 
 
-  const OnepizzaPriceCaluculate = (prod: Product) => {
-    let total: number = prod.price;
-    prod.ingrediant.map((ing: Ingrediant) => {
-      total = total + ing.price * ing.count;
-    });
-    return total;
-  }
 
-  const pizzaComposition = (prod: Product) => {
-    const textCompo = prod.ingrediant.reduce((acc, val) => {
-      if (val) {
-        return acc + val.count + " X " + val.name + " ";
-      }
-      return acc;
-    }, "");
-    return textCompo;
-  }
-
-  const addQuantity = (prod: Product) => {
-
-    setProductListState(ProductListState);
-    ProductListState.map((p) => {
-      if (p.productId == prod.productId) {
-        p.quantity = p.quantity + 1;
-      }
-    });
-
-    setProductListState((ProductListState) => ProductListState);
-  };
+ 
 
   useEffect(() => {}, []);
   return (
-    <View style={{ flex: 1 , backgroundColor : "white" }}>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
       <View style={styles.container}>
         <View style={styles.header}>
           <PannierHeader props={pizzaPriceSize} />
@@ -96,16 +65,18 @@ export const PanierScreen = ({ navigation }: any) => {
           />
         </View>
         <View style={styles.orderTitle}>
-          <AppText fontSize={22} fontWeight={700} >Panier</AppText>
+          <AppText fontSize={22} fontWeight={700}>
+            Panier
+          </AppText>
           <AppText fontSize={14} fontWeight={400}>
             Order id {panierState.panierId}
           </AppText>
         </View>
         <View style={{ height: "32%", width: "100%" }}>
-          <PanierContentCard ProductListState={ProductListState}  />
+          <PanierContentCard ProductListState={ProductListState} />
         </View>
         <View style={{ height: "24%" }}>
-         <ModePayementCard/>
+          <ModePayementCard />
         </View>
         <View
           style={{
@@ -126,9 +97,9 @@ export const PanierScreen = ({ navigation }: any) => {
           />
         </View>
       </View>
-        <View style={{height : "10%" }}>
-        <Footer setSelectedTab={setSelectedTab}/>
-        </View>
+      <View style={{ height: "10%" }}>
+        <Footer setSelectedTab={setSelectedTab} />
+      </View>
       <View>
         <Modal
           visible={modelHiddenAddress}
@@ -169,132 +140,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  orderSummarytext: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
-  orderidText: {
-    fontSize: 14,
-    fontWeight: "400",
-  },
-  pizzaDescription: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    marginTop: 20,
-    width: "100%",
-  },
-  quantityView: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    width: "25%",
-  },
-  btnquantity: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  textPizzaSize: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  textPizzaPrice: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  pizzaQuatityText: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  deliveryView: {
-    display: "flex",
-    flexDirection: "row",
-    width: "75%",
-    justifyContent: "space-between",
-    paddingLeft: 15,
-    paddingRight: 50,
-    paddingTop: 8,
-  },
-  deliveryText: {
-    fontSize: 16,
-    color: themeColors.validPayement,
-  },
-  deliveryPriceText: {
-    fontSize: 16,
-    color: themeColors.validPayement,
-  },
-  ViewTotal: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 25,
-    paddingTop: 10,
-  },
-  TotalText: {
-    fontSize: 16,
-    fontWeight: "400",
-    color: themeColors.TextColor,
-  },
-  TotalTextNumber: {
-    fontSize: 20,
-    color: themeColors.TextColor,
-  },
-  checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: 15,
-    backgroundColor: " #1CC87E",
-    marginRight: 20,
-    marginLeft: 10,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: "black",
-  },
-  payerLivraisonWrapper: {
-    height: 50,
-    width: "85%",
-    backgroundColor: themeColors.secondaryColor,
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    marginTop: "5%",
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: "black",
-  },
-  textPayer: {
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  payerWalletWrapper: {
-    height: 50,
-    width: "85%",
-    backgroundColor: "#F6F6F6",
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    marginTop: 5,
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: "black",
-  },
-  Rechargebtn: {
-    height: 27,
-    width: 83,
-    backgroundColor: themeColors.secondaryColor,
-    borderRadius: 6,
-    borderStyle: "solid",
-    borderColor: "#707070",
-    borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    marginLeft: "10%",
-  },
+
   nextbtn: {
     height: 40,
     width: "84%",
@@ -305,9 +151,5 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 2,
     borderColor: "black",
-  },
-  textnextbtn: {
-    fontSize: 20,
-    lineHeight: 24,
   },
 });

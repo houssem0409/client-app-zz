@@ -14,6 +14,7 @@ import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 import { infoProfileValidationSchema } from "../../utils/Validation";
 import { ScrollView } from "react-native-gesture-handler";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 const ProfileEditForm = () => {
   return (
@@ -40,8 +41,10 @@ const ProfileEditForm = () => {
             errors,
             touched,
           }) => (
+            <KeyboardAwareScrollView>
+
             <View style={styles.viewform}>
-              <View style={{ height: "90%", paddingBottom: 10 }}>
+              <View style={{ height: "80%", paddingBottom: 10 }}>
                 <ScrollView showsVerticalScrollIndicator={false}>
                   <AppTextInput
                   testID="input-fullname-test-id"
@@ -69,7 +72,7 @@ const ProfileEditForm = () => {
                   testID="phone-test-id"
                     textAlignVertical="center"
                     onChangeText={handleChange("phonenumber")}
-                    style={styles.textinput}
+                    inputStyle={styles.textinput}
                     placeholder="9800000"
                     onBlur={() => handleBlur("phonenumber")}
 
@@ -130,26 +133,7 @@ const ProfileEditForm = () => {
                       {errors.address}
                     </Text>
                   )}
-                  <AppTextInput
-                    textAlignVertical="top"
-                    placeholder="Address"
-                    inputStyle={styles.textinputAddress}
-                    onChangeText={handleChange("address")}
-                    onBlur={() => handleBlur("address")}
-                    value={values.address}
-                  />
-                  {errors.address && touched.address && (
-                    <Text
-                      style={{
-                        fontSize: 10,
-                        color: "red",
-                        alignSelf: "center",
-                        width: "70%",
-                      }}
-                    >
-                      {errors.address}
-                    </Text>
-                  )}
+                 
                   <TouchableOpacity
                     style={styles.adressecontainer}
                     onPress={() => {}}
@@ -163,7 +147,6 @@ const ProfileEditForm = () => {
                     </AppText>
                     <Icon name="home" size={20} color="#887700" />
                   </TouchableOpacity>
-                  <View style={{ height: "5%" }}></View>
                 </ScrollView>
               </View>
 
@@ -181,6 +164,7 @@ const ProfileEditForm = () => {
                 />
               </View>
             </View>
+            </KeyboardAwareScrollView>
           )}
         </Formik>
       </View>

@@ -78,7 +78,6 @@ const IngrediantsComposition = () => {
     );
   };
   return (
-    <View style={styles.ingrediantComposition}>
       <View
         style={{
           width: "80%",
@@ -97,7 +96,6 @@ const IngrediantsComposition = () => {
           columnWrapperStyle={{ flex: 1, justifyContent: "center" }}
         />
       </View>
-    </View>
   );
 };
 

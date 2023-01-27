@@ -25,47 +25,9 @@ import AppText from "../components/Buttons/AppText";
 import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
-const DATA = [
-  {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
-    title: "pizza thon",
-  },
-  {
-    id: "3ac68afc-c605-48d3-a4f8-fbd91aa97f63",
-    title: "pizza salami",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-145571e29d72",
-    title: "pizza margeritte",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-554545457",
-    title: "pizza speciale",
-  },
-  {
-    id: "5558694a0f-3da1-471f-bd96-554545457",
-    title: "pizza fruit de mer",
-  },
-  {
-    id: "5118694a0f-3da1-471f-bd96-554545457",
-    title: "pizza fruit de mer",
-  },
-  {
-    id: "5500694a0f-3da1-471f-bd96-554545457",
-    title: "pizza fruit de mer",
-  },
-];
 export const PizzaOrderScreen = () => {
-  const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
-  const [clickedCheese, setClickedCheese] = useState();
-  const [ingrediantType, setIngrediantType] = useState("légumes");
-  const [modalhidden, setModalHidden] = useState(false);
-  const [composition, setComposition] = useState([]);
   const [modalsavehidden, setModalSaveHidden] = useState(false);
-  const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
@@ -77,11 +39,6 @@ export const PizzaOrderScreen = () => {
     selectedTab,
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
-
-  const handlePizzaSize = (value: any) => {
-    setPizzaPriceSize(value);
-  };
-
 
   return (
     <View style={{ flex: 1 }}>
@@ -97,132 +54,142 @@ export const PizzaOrderScreen = () => {
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
-          <>
-            <View style={styles.sizetoppingview}>
+          <View style={styles.sizetoppingview}>
+            <View
+              style={[
+                { width: "100%", justifyContent: "center" },
+                styles.sizetopping,
+              ]}
+            >
               <View
-                style={[
-                  { width: "100%", justifyContent: "center" },
-                  styles.sizetopping,
-                ]}
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  width: "20%",
+                  justifyContent: "center",
+                }}
               >
-                <View
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "20%",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Text
-                    style={styles.sizeText}
-                    onPress={() => setState("size")}
-                  >
-                    Size
-                  </Text>
+                <Text style={styles.sizeText}>Size</Text>
 
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                </View>
-                <Pressable
-                  onPress={() => navigation.navigate("PizzaTopping")}
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "20%",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Text style={styles.sizeText}>Topping</Text>
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                </Pressable>
+                <Icon name="check" size={16} color={themeColors.checkColor} />
               </View>
+              <Pressable
+                onPress={() => navigation.navigate("PizzaTopping")}
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  width: "20%",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={styles.sizeText}>Topping</Text>
+                <Icon name="check" size={16} color={themeColors.checkColor} />
+              </Pressable>
             </View>
+          </View>
+          <View style={styles.ingrediantComposition}>
 
-            <>
-              <IngrediantsComposition />
-              <PizzaComposition />
-            </>
+          <IngrediantsComposition />
+          </View>
+          <View style={styles.pizzaWrapper}>
 
-            <>
-              <View style={styles.editsavebtn}>
+          <PizzaComposition />
+          </View>
+
+
+          <View style={styles.editsavebtn}>
+            <AppButton
+              onPress={() => navigation.navigate("PizzaTopping")}
+              title={"Modifier"}
+              textColor={themeColors.TextColor}
+              fontSize={12}
+              fontWeigth={700}
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.secondaryColor }
+                  : { backgroundColor: themeColors.secondaryViolet },
+                styles.btnEdit,
+              ]}
+              width="49%"
+            />
+            <AppButton
+              onPress={() => setModalSaveHidden(true)}
+              title={"Sauvegarder comme favorite"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={12}
+              fontWeigth={700}
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.secondaryColor }
+                  : { backgroundColor: themeColors.secondaryViolet },
+                styles.btnsauvgarder,
+              ]}
+              width="49%"
+            />
+          </View>
+          <View style={styles.addToBasket}>
+            <View style={styles.basketWrapper}>
+              <View style={styles.number}>
                 <AppButton
-                  onPress={() => navigation.navigate("PizzaTopping")}
-                  title={"Modifier"}
+                  onPress={() => {
+                    const newQuantity = myQuantity - 1;
+                    setMyQuantity(newQuantity);
+                  }}
+                  title={"-"}
+                  color={themeColors.primaryGray}
                   textColor={themeColors.TextColor}
-                  fontSize={12}
+                  fontSize={18}
                   fontWeigth={700}
                   style={[
                     sellingType == "delivery"
-                      ? { backgroundColor: themeColors.secondaryColor }
-                      : { backgroundColor: themeColors.secondaryViolet },
-                    styles.btnEdit,
+                      ? { backgroundColor: themeColors.primaryColor }
+                      : { backgroundColor: themeColors.primaryViolet },
+                    styles.moinsBtn,
                   ]}
                   width="49%"
                 />
+                <AppText fontSize={18} fontWeight={700}>
+                  {myQuantity}
+                </AppText>
                 <AppButton
-                  onPress={() => setModalSaveHidden(true)}
-                  title={"Sauvegarder comme favorite"}
+                  onPress={() => {
+                    const newQuantity = myQuantity + 1;
+                    setMyQuantity(newQuantity);
+                  }}
+                  title={"+"}
                   color={themeColors.primaryColor}
                   textColor={themeColors.TextColor}
-                  fontSize={12}
+                  fontSize={18}
                   fontWeigth={700}
                   style={[
                     sellingType == "delivery"
-                      ? { backgroundColor: themeColors.secondaryColor }
-                      : { backgroundColor: themeColors.secondaryViolet },
-                    styles.btnsauvgarder,
+                      ? { backgroundColor: themeColors.primaryColor }
+                      : { backgroundColor: themeColors.primaryViolet },
+                    styles.moinsBtn,
                   ]}
                   width="49%"
                 />
               </View>
-              <View style={styles.addToBasket}>
-                <View style={styles.basketWrapper}>
-                  <View style={styles.number}>
-                    <AppButton
-                      onPress={() => {
-                        const newQuantity = myQuantity - 1;
-                        setMyQuantity(newQuantity);
-                      }}
-                      title={"-"}
-                      color={themeColors.primaryGray}
-                      textColor={themeColors.TextColor}
-                      fontSize={18}
-                      fontWeigth={700}
-                      style={[sellingType == "delivery" ? {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.moinsBtn]}
-                      width="49%"
-                    />
-                    <AppText fontSize={18} fontWeight={700}>
-                      {myQuantity}
-                    </AppText>
-                    <AppButton
-                      onPress={() => {
-                        const newQuantity = myQuantity + 1;
-                        setMyQuantity(newQuantity);
-                      }}
-                      title={"+"}
-                      color={themeColors.primaryColor}
-                      textColor={themeColors.TextColor}
-                      fontSize={18}
-                      fontWeigth={700}
-                      style={[sellingType == "delivery" ? {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.moinsBtn]}
-                      width="49%"
-                    />
-                  </View>
-                  <AppButton
-                    title={"Ajouter à mon panier"}
-                    color={themeColors.primaryColor}
-                    textColor={themeColors.TextColor}
-                    fontSize={20}
-                    fontWeigth={700}
-                    style={[ sellingType == "delivery" ? {backgroundColor : themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.addToBasketBtn]}
-                    width="49%"
-                  />
-                </View>
-              </View>
-            </>
-          </>
+              <AppButton
+                title={"Ajouter à mon panier"}
+                color={themeColors.primaryColor}
+                textColor={themeColors.TextColor}
+                fontSize={20}
+                fontWeigth={700}
+                style={[
+                  sellingType == "delivery"
+                    ? { backgroundColor: themeColors.primaryColor }
+                    : { backgroundColor: themeColors.primaryViolet },
+                  styles.addToBasketBtn,
+                ]}
+                width="49%"
+              />
+            </View>
+          </View>
         </View>
         <View style={{ height: "10%" }}>
-        <Footer setSelectedTab={setSelectedTab}/>
+          <Footer setSelectedTab={setSelectedTab} />
         </View>
       </View>
       <View>
@@ -235,7 +202,6 @@ export const PizzaOrderScreen = () => {
           <TouchableOpacity
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-            onPress={() => setModalHidden(true)}
           >
             <View
               style={{
@@ -292,13 +258,18 @@ export const PizzaOrderScreen = () => {
                   }}
                 />
                 <Pressable
-                  style={[ sellingType == "delivery" ? { backgroundColor: themeColors.primaryColor   } : { backgroundColor : themeColors.primaryViolet},{
-                    width: 295,
-                    height: 48,
-                    borderRadius: 6,
-                    alignSelf: "center",
-                    justifyContent: "center",
-                  }]}
+                  style={[
+                    sellingType == "delivery"
+                      ? { backgroundColor: themeColors.primaryColor }
+                      : { backgroundColor: themeColors.primaryViolet },
+                    {
+                      width: 295,
+                      height: 48,
+                      borderRadius: 6,
+                      alignSelf: "center",
+                      justifyContent: "center",
+                    },
+                  ]}
                 >
                   <Text
                     style={{
@@ -471,5 +442,15 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
+  },
+  ingrediantComposition: {
+    width: "100%",
+    height: "15%",
+    justifyContent: "flex-end",
+  },
+  pizzaWrapper: {
+    width: "100%",
+    height: "20%",
+    justifyContent: "flex-end",
   },
 });

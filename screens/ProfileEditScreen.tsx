@@ -3,18 +3,17 @@ import { StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import Footer from "../components/footer/Footer";
 import ProfileEditForm from "../components/Profile/ProfileEditForm";
-import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 export const ProfileEditScreen = ({ navigation }: any) => {
-  const {  setSellingType, sellingType, selectedTab, setSelectedTab } =
-  React.useContext(TodoContext) as TodoContextType;
+  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
+    React.useContext(TodoContext) as TodoContextType;
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.container}>
         <Pressable
           style={{
-            height: "10%",
+            height: "12%",
             width: "100%",
             justifyContent: "flex-end",
             marginLeft: 10,
@@ -29,7 +28,7 @@ export const ProfileEditScreen = ({ navigation }: any) => {
       </View>
       <View
         style={{
-          height: "10%",
+          height: "8%",
           backgroundColor: "white",
           shadowColor: "#e2e2e2",
           shadowOffset: { width: 0, height: 1 },
@@ -39,7 +38,7 @@ export const ProfileEditScreen = ({ navigation }: any) => {
           borderTopWidth: 0.6,
         }}
       >
-             <Footer setSelectedTab={setSelectedTab}/>
+        <Footer setSelectedTab={setSelectedTab} />
       </View>
     </View>
   );

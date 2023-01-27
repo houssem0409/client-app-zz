@@ -2,7 +2,6 @@ import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Image, Pressable, Text, View , StyleSheet } from "react-native"
 import { themeColors } from "../../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText"
 
 
@@ -11,7 +10,7 @@ import AppText from "../Buttons/AppText"
 const OrderAcceptedCard = () => {
     const navigation: any = React.useContext(NavigationContext);
     return(
-        <View >
+        <View testID="OrderAccepted-test-id">
         <View
           style={styles.OrderAcceptedTitleWrapper}
         >
@@ -55,19 +54,9 @@ const OrderAcceptedCard = () => {
 
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: "#fff",
-      height: "90%",
-      width: "100%",
-    },
-    header: {
-      height: "12%",
-    },
-    head: {
-      height: "10%",
-    },
-    OrderAcceptedWrapper : { height: "40%", width: "100%" },
+
+ 
+   
     OrderAcceptedTitleWrapper : {
       display: "flex",
       flexDirection: "row",
@@ -81,15 +70,12 @@ const styles = StyleSheet.create({
       borderRadius: 12,
       margin: 5,
     },
-    OrderAcceptedText : { fontSize: 22, fontWeight: "700" },
     OrderAcceptedAddress : {
       height: "30%",
       width: "100%",
       justifyContent: "center",
       paddingLeft: 30,
     },
-    OrderAcceptedAddressContent : { fontSize: 16, fontWeight: "700", width: 142, height: 24 },
-    OrderAcceptedAddressDesc : { fontSize: 16, fontWeight: "400", width: 333, height: 24 },
     OrderAcceptedButtonTrack : {
       height: "30%",
       width: "90%",
@@ -108,26 +94,7 @@ const styles = StyleSheet.create({
     TrackOrderText : { fontSize: 20, fontWeight: "700" },
     TrackOrderImageWrapper : { height: 60, width: 60 },
     TrackOrderImage : { height: "100%", width: "100%", resizeMode: "contain" },
-    ImageQRcodeWrapper : { height: "30%", width: "100%" },
-    ImageQRcode : { height: "100%", width: "100%", resizeMode: "contain" },
-    FactureButton : {
-      height: 48,
-      width: "90%",
-      alignSelf: "center",
-      borderRadius: 6,
-      borderWidth: 2,
-      borderColor: themeColors.TextColor,
-      marginTop: 35,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    FactureText : { fontWeight: "700", fontSize: 20 },
-    CancelOrderText : {
-      fontSize: 14,
-      fontWeight: "500",
-      color: themeColors.cancelOrderText,
-      alignSelf: "center",
-    }
+
   });
 
   export default OrderAcceptedCard

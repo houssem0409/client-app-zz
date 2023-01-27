@@ -29,7 +29,7 @@ export const OrderTrackingScreen = () => {
         <PannierHeader />
       </View>
       <View style={styles.OrderStatusWrapper}>
-         <OrderStatusWrapperCard/>
+         <OrderStatusWrapperCard />
       </View>
 
       <View style={styles.ContactWrapper}>

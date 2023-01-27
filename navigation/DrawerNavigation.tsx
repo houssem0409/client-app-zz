@@ -34,6 +34,7 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import TabPanierNavigation from "./TabPanierNavigation";
 import TabAccountNavigation from "./TabAccountNavigation";
 import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
+import QrCodeScanner from "../screens/QrCodeScanner";
 
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
@@ -86,6 +87,11 @@ function RootWallet() {
       <StackInnerWallet.Screen
         name="RechargeAccountOther"
         component={RechargeAccountOtherScreen}
+        options={{ headerShown: false }}
+      />
+       <StackInnerWallet.Screen
+        name="QrCodeScanner"
+        component={QrCodeScanner}
         options={{ headerShown: false }}
       />
     </StackInnerWallet.Navigator>

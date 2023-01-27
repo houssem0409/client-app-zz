@@ -5,22 +5,16 @@ import {
   View,
   Image,
   Pressable,
-  Alert,
-  Share
+  Share,
 } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
 import Icon from "react-native-vector-icons/AntDesign";
 import { Dimensions } from "react-native";
-import { Camera } from "expo-camera";
-import IconShare from "react-native-vector-icons/Fontisto"
-import AppButton from "../components/Buttons/AppButton";
+import IconShare from "react-native-vector-icons/Fontisto";
 import AppText from "../components/Buttons/AppText";
-const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const RechargeScreen = ({ navigation }: any) => {
-  const [startCamera,setStartCamera] = React.useState(false)
-  let camera: Camera
 
   const onShare = async () => {
     try {
@@ -38,95 +32,104 @@ export const RechargeScreen = ({ navigation }: any) => {
       } else if (result.action === Share.dismissedAction) {
         // dismissed
       }
-    } catch (error : any) {
+    } catch (error: any) {
       alert(error.message);
     }
   };
-  
-  const __startCamera = async () => {
-        const {status} = await Camera.requestCameraPermissionsAsync()
-    if (status === 'granted') {
-      // start the camera
-      setStartCamera(true)
-    } else {
-      Alert.alert('Access denied')
-    }
-  }
+
+ 
 
   return (
     <>
-  
-
-    <View style={styles.container}>
-      <View style={styles.walletWrapper}>
-        <Pressable
-          style={{
-         
-            justifyContent: "flex-end",
-            width : "20%",
-            height : 65,
-            marginLeft : 5
-          }}
-          onPress={() => navigation.navigate("WalletHome")}
-        >
-          <Icon name="left" size={20} color="black" />
-        </Pressable>
-        <View  style={{
-         
-         marginLeft : "5%",
-         width : "80%",
-         alignSelf : "flex-end"
-
-       }}>
-          <Text style={{ fontSize: 22, fontWeight: "700" }}>Recevoir des fonds</Text>
-        </View>
-      </View>
-      <View
-        style={styles.soldeViewWrapper}
-      >
-        <View
-          style={styles.viewSolde}
-        >
-          <Text style={styles.soldeText}>Laissez le caissier scanner votre code QR après  </Text>
-          <Text style={styles.soldeText}> avoir payé au magasin.</Text>
-          <Text style={{fontSize : 12 , fontWeight : '400' , lineHeight : 17}}>(pour le prototype merci d'appuyer sur le code qr)</Text>
-          <View style={{height : 220 , width : 200  , justifyContent : "flex-end"}}>
-            <Image
-              style={styles.Logo}
-              source={require("./../assets/QRcode.png")}
-            />
-          </View>
-          <View style={{display : "flex" , flexDirection : "row" , marginTop : 20 , justifyContent : "space-evenly" , width : "40%" }}>
-
-          <Text style={styles.messageText}>
-            Partager
-          </Text>
-          <Pressable onPress={() => onShare()}>
-
-          <IconShare name="share-a" size={18} color="black"/>
+      <View style={styles.container}>
+        <View style={styles.walletWrapper}>
+          <Pressable
+            style={{
+              justifyContent: "flex-end",
+              width: "20%",
+              height: 65,
+              marginLeft: 5,
+            }}
+            onPress={() => navigation.navigate("WalletHome")}
+          >
+            <Icon name="left" size={20} color="black" />
           </Pressable>
+          <View
+            style={{
+              marginLeft: "5%",
+              width: "80%",
+              alignSelf: "flex-end",
+            }}
+          >
+            <Text style={{ fontSize: 22, fontWeight: "700" }}>
+              Recevoir des fonds
+            </Text>
           </View>
-          
         </View>
-      
-        <View
-          style={styles.buttonsView}
-        >
-         
-         <Pressable style={styles.creditCardBtn}>
-            <AppText fontSize={16} fontWeight={400} style={styles.creditCardText}>Credit card</AppText>
-            <View style={{height : "40%" , width : "20%"  , justifyContent : "flex-end" , alignItems : "flex-end"}}>
+        <View style={styles.soldeViewWrapper}>
+          <View style={styles.viewSolde}>
+            <Text style={styles.soldeText}>
+              Laissez le caissier scanner votre code QR après{" "}
+            </Text>
+            <Text style={styles.soldeText}> avoir payé au magasin.</Text>
+            <Text style={{ fontSize: 12, fontWeight: "400", lineHeight: 17 }}>
+              (pour le prototype merci d'appuyer sur le code qr)
+            </Text>
+            <View
+              style={{ height: 220, width: 200, justifyContent: "flex-end" }}
+            >
               <Image
-                style={{ height: "100%", width: "100%", resizeMode: "contain" , alignSelf : "flex-end" }}
-                source={require("./../assets/visa.png")}
+                style={styles.Logo}
+                source={require("./../assets/QRcode.png")}
               />
             </View>
-          </Pressable>
-         
+            <View
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                marginTop: 20,
+                justifyContent: "space-evenly",
+                width: "40%",
+              }}
+            >
+              <Text style={styles.messageText}>Partager</Text>
+              <Pressable onPress={() => onShare()}>
+                <IconShare name="share-a" size={18} color="black" />
+              </Pressable>
+            </View>
+          </View>
+
+          <View style={styles.buttonsView}>
+            <Pressable style={styles.creditCardBtn}>
+              <AppText
+                fontSize={16}
+                fontWeight={400}
+                style={styles.creditCardText}
+              >
+                Credit card
+              </AppText>
+              <View
+                style={{
+                  height: "40%",
+                  width: "20%",
+                  justifyContent: "flex-end",
+                  alignItems: "flex-end",
+                }}
+              >
+                <Image
+                  style={{
+                    height: "100%",
+                    width: "100%",
+                    resizeMode: "contain",
+                    alignSelf: "flex-end",
+                  }}
+                  source={require("./../assets/visa.png")}
+                />
+              </View>
+            </Pressable>
+          </View>
         </View>
       </View>
-    </View>
-    
     </>
   );
 };
@@ -145,28 +148,32 @@ const styles = StyleSheet.create({
     width: 180,
     resizeMode: "contain",
   },
-  soldeViewWrapper : {
+  soldeViewWrapper: {
     height: "90%",
     width: "100%",
     backgroundColor: "white",
     justifyContent: "center",
     alignItems: "center",
   },
-  viewSolde : {
+  viewSolde: {
     height: windowHeight * 0.4,
     width: windowHeight * 0.5,
     alignItems: "center",
   },
-  soldeText : { fontSize: 14, fontWeight: "400" , lineHeight : 16.8 , color : "#100D10" },
-  messageText : { fontSize: 18, fontWeight: "400" },
-  buttonsView : {
+  soldeText: {
+    fontSize: 14,
+    fontWeight: "400",
+    lineHeight: 16.8,
+    color: "#100D10",
+  },
+  messageText: { fontSize: 18, fontWeight: "400" },
+  buttonsView: {
     height: windowHeight * 0.2,
     width: windowHeight * 0.5,
     marginTop: 100,
     justifyContent: "space-around",
-    
   },
-  buttonTransferer : {
+  buttonTransferer: {
     height: 52,
     width: "90%",
     backgroundColor: themeColors.primaryColor,
@@ -176,13 +183,18 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderStyle: "solid",
     borderColor: "#2D2D2D",
-    alignSelf : "center"
+    alignSelf: "center",
   },
-  btnRechergerTransferer : { fontSize: 20, fontWeight: "700" },
-  walletWrapper : { display: "flex", flexDirection: "row" , height : "10%" , width : "100%"  },
+  btnRechergerTransferer: { fontSize: 20, fontWeight: "700" },
+  walletWrapper: {
+    display: "flex",
+    flexDirection: "row",
+    height: "10%",
+    width: "100%",
+  },
   creditCardBtn: {
     height: 55,
-    width: "100%",
+    width: "90%",
     backgroundColor: themeColors.secondaryColor,
     justifyContent: "space-between",
     alignSelf: "center",
@@ -200,7 +212,6 @@ const styles = StyleSheet.create({
   },
   creditCardText: {
     lineHeight: 19,
-    color : "#100D10"
+    color: "#100D10",
   },
-
 });

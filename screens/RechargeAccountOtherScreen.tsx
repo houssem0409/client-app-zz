@@ -1,20 +1,17 @@
 import React from "react";
 import {
   StyleSheet,
-  Text,
+  
   View,
   Image,
   Pressable,
 } from "react-native";
 
 import Icon from "react-native-vector-icons/AntDesign";
-import { Dimensions } from "react-native";
 import IconNext from "react-native-vector-icons/MaterialIcons";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
 export const RechargeAccountOtherScreen = ({ navigation }: any) => {
   const [startCamera, setStartCamera] = React.useState(false);
 

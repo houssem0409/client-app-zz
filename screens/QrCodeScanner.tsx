@@ -1,0 +1,76 @@
+import React, { useState, useEffect } from "react";
+
+import { Text, View, StyleSheet, Button, Pressable } from "react-native";
+
+import { NavigationContext } from "@react-navigation/native";
+
+import { BarCodeScanner } from "expo-barcode-scanner";
+
+import Icon from "react-native-vector-icons/AntDesign";
+import { themeColors } from "../utils/Theme/Colors";
+
+export default function QrCodeScanner() {
+  const [hasPermission, setHasPermission] = useState(null);
+  const [scanned, setScanned] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const { status } = await BarCodeScanner.requestPermissionsAsync();
+      setHasPermission(status === "granted");
+    })();
+  }, []);
+
+  const handleBarCodeScanned = ({ type, data }: any) => {
+    setScanned(true);
+    console.log("type and data", { type, data });
+  };
+
+  if (hasPermission === null) {
+    return <Text>Requesting for Camera Permission</Text>;
+  }
+  if (hasPermission === false) {
+    return <Text>No Access to Camera</Text>;
+  }
+
+  const navigation = React.useContext(NavigationContext);
+
+  return (
+    <>
+      <Pressable
+        style={{
+          height: "12%",
+          width: "100%",
+          justifyContent: "center",
+          marginLeft: 10,
+          marginTop: 20,
+        }}
+        onPress={() => navigation?.goBack()}
+      >
+        <Icon name="left" size={20} color="black" />
+      </Pressable>
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor: themeColors.primaryColor,
+          },
+        ]}
+      >
+        <BarCodeScanner
+          onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
+          style={StyleSheet.absoluteFillObject}
+        />
+      </View>
+      {scanned && (
+        <Button title="Tap to Scan Again" onPress={() => setScanned(false)} />
+      )}
+    </>
+  );
+}
+const styles = StyleSheet.create({
+  container: {
+    // flex: 2,
+    height: "80%",
+    justifyContent: "center",
+  },
+});

@@ -35,87 +35,8 @@ const ContactWrapperCard = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    height: "90%",
-    width: "100%",
-  },
-  header: {
-    height: "12%",
-  },
-  head: {
-    height: "10%",
-  },
-  OrderStatusWrapper: { height: "50%", width: "100%" },
-  OrderTrackingView: {
-    display: "flex",
-    flexDirection: "row",
-    marginLeft: "10%",
-    marginTop: 10,
-  },
-  OrderTrackingText: { fontSize: 22, fontWeight: "700" },
-  OrderStatusView: {
-    height: "100%",
-    width: "100%",
-    paddingLeft: 10,
-    marginTop: 30,
-  },
-  OrderStatusLine: {
-    display: "flex",
-    flexDirection: "row",
-    width: "100%",
-    marginTop: 10,
-  },
-  OrderStatusTimeCircleWrapper: {
-    display: "flex",
-    flexDirection: "row",
-    width: "30%",
-    justifyContent: "space-evenly",
-  },
-  OrderStatusCircleActive: {
-    height: 22,
-    width: 22,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#707070",
-    borderStyle: "solid",
-    backgroundColor: themeColors.checkTracking,
-  },
-  OrderStatusActiveTimeText: { fontSize: 16, fontWeight: "700", width: "50%" },
-  OrderStatusActiveDescription: { fontSize: 16, fontWeight: "700" },
-  OrderStatusInactiveCircle: {
-    height: 22,
-    width: 22,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#707070",
-    borderStyle: "solid",
-  },
-  CancelOrderWrapper: { height: "15%", width: "100%" },
-  CancelOrderBtn: {
-    height: 55,
-    width: "90%",
-    justifyContent: "center",
-    alignSelf: "center",
-    backgroundColor: themeColors.cancelOrder,
-    borderRadius: 6,
-    alignItems: "center",
-  },
-  CancelOrderText: {
-    color: "white",
-    alignSelf: "center",
-    fontSize: 18,
-  },
-  ContactWrapper: {
-    height: "25%",
-    width: "100%",
-    alignSelf: "center",
-    borderRadius: 6,
-    justifyContent: "flex-start",
-    alignItems: "center",
-    display: "flex",
-  },
+
+
   ContactDeliveryBtn: {
     height: "30%",
     width: "90%",

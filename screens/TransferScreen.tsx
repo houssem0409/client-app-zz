@@ -5,7 +5,6 @@ import {
   TextInput,
   View,
   Pressable,
-  Alert,
   FlatList,
 } from "react-native";
 const DATA = [
@@ -51,20 +50,13 @@ const DATA = [
   },
 ];
 import Icon from "react-native-vector-icons/AntDesign";
-import { Dimensions } from "react-native";
-import { Camera } from "expo-camera";
-import IconShare from "react-native-vector-icons/Fontisto";
 import IconScaner from "react-native-vector-icons/MaterialCommunityIcons";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import AppTextInput from "../components/Buttons/AppTextInput";
 
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
 export const TransferScreen = ({ navigation }: any) => {
-  const [startCamera, setStartCamera] = React.useState(false);
-  let camera: Camera;
   const [amount, setAmount] = useState();
   const renderItem = ({ item }: any) => {
     return <Item item={item} />;
@@ -72,18 +64,11 @@ export const TransferScreen = ({ navigation }: any) => {
   const Item = ({ item }: any) => {
     return <AppButton title={item.title} style={styles.QrNameBtn} />;
   };
-  const __startCamera = async () => {
-    const { status } = await Camera.requestCameraPermissionsAsync();
-    if (status === "granted") {
-      // start the camera
-      setStartCamera(true);
-    } else {
-      Alert.alert("Access denied");
-    }
-  };
 
   return (
     <>
+   
+   
       <View style={styles.container}>
         <View style={styles.walletWrapper}>
           <Pressable
@@ -105,7 +90,6 @@ export const TransferScreen = ({ navigation }: any) => {
             }}
           >
             <AppText fontSize={22} fontWeight={700}>
-              {" "}
               Envoyer de l'argent
             </AppText>
           </View>
@@ -153,6 +137,7 @@ export const TransferScreen = ({ navigation }: any) => {
                 alignItems: "center",
                 width: "10%",
               }}
+              onPress={() => navigation.navigate("QrCodeScanner")}
             >
               <IconScaner name="line-scan" size={22} color="#100D10" />
             </Pressable>
@@ -182,7 +167,7 @@ export const TransferScreen = ({ navigation }: any) => {
         </Pressable>
       </View>
     </>
-  );
+  )
 };
 const styles = StyleSheet.create({
   container: {

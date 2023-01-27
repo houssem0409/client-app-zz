@@ -23,19 +23,10 @@ const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaStoreScreen = () => {
-  const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
-  const [clickedCheese, setClickedCheese] = useState();
-  const [ingrediantType, setIngrediantType] = useState("légumes");
-  const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modelHiddenMapStore, setModelHiddenMapStore] = useState(false);
 
-  const [composition, setComposition] = useState([]);
-  const [modalsavehidden, setModalSaveHidden] = useState(false);
-  const [prepare, setPrepare] = useState(false);
-  const navigation: any = React.useContext(NavigationContext);
-  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
 
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);

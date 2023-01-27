@@ -1,14 +1,11 @@
 import React, { useState } from "react";
 import {
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   Image,
-  Pressable,
   Modal,
 } from "react-native";
-import Icon from "react-native-vector-icons/Entypo";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
@@ -20,20 +17,15 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import SizeToppingBar from "../components/SizeToppingBar";
 
-const windowWidth = Dimensions.get("window").width;
+import SizeButtons from "../components/SizeButtons";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaSizeScreen = () => {
   const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
-  const [clickedCheese, setClickedCheese] = useState();
-  const [ingrediantType, setIngrediantType] = useState("légumes");
-  const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [composition, setComposition] = useState([]);
-  const [modalsavehidden, setModalSaveHidden] = useState(false);
-  const [prepare, setPrepare] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
@@ -57,58 +49,13 @@ export const PizzaSizeScreen = () => {
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
-          <>
-            <View style={styles.sizetoppingview}>
-              <View style={{ height: "100%", width: "25%" }}></View>
-              <View
-                style={[
-                  { width: "75%", justifyContent: "space-evenly" },
-                  styles.sizetopping,
-                ]}
-              >
-                <View style={{ display: "flex", flexDirection: "row" }}>
-                  <Text
-                    style={styles.sizeText}
-                    onPress={() => setState("size")}
-                  >
-                    Size
-                  </Text>
-                  {state !== "size" && (
-                    <Icon
-                      name="check"
-                      size={16}
-                      color={themeColors.checkColor}
-                    />
-                  )}
-                </View>
-                <Text
-                  style={[
-                    state == "Topping"
-                      ? {
-                          color: "black",
-                          fontSize: 12,
-                          lineHeight: 18,
-                          fontWeight: "700",
-                        }
-                      : { color: "#C1C1C1", fontWeight: "400" },
-                    styles.toppingText,
-                  ]}
-                >
-                  Topping
-                </Text>
-                <Pressable
-                  style={[
-                    sellingType == "delivery"
-                      ? { backgroundColor: themeColors.primaryColor }
-                      : { backgroundColor: themeColors.primaryViolet },
-                    styles.iconWrapper,
-                  ]}
-                  onPress={() => setModalFavoriteHidden(true)}
-                >
-                  <Icon name="star" size={30} color="white" />
-                </Pressable>
-              </View>
-            </View>
+          <View style={{ height: "100%" }}>
+            <SizeToppingBar
+              setModalFavoriteHidden={setModalFavoriteHidden}
+              setState={setState}
+              state={state}
+              sellingType={sellingType}
+            />
             <View style={styles.viewImage}>
               <Image
                 style={
@@ -126,74 +73,11 @@ export const PizzaSizeScreen = () => {
             </View>
 
             <View style={styles.sizebtnView}>
-              <View style={styles.sizesView}>
-                <Pressable
-                  style={[
-                    sellingType == "delivery" ? 
-                    pizzaPriceSize.size == 20
-                      ? {
-                          backgroundColor: themeColors.primaryColor,
-                          borderWidth: 1,
-                        }
-                      : { backgroundColor: themeColors.unSelectedSizeColor } : 
-                      pizzaPriceSize.size == 20 
-                      ? {
-                          backgroundColor: themeColors.primaryViolet,
-                          borderWidth: 1,
-                        }
-                      : { backgroundColor: themeColors.unSelectedSizeColor },
-                    styles.btnSize,
-                  ]}
-                  onPress={() => handlePizzaSize({ size: 20, price: 4 })}
-                >
-                  <Text style={styles.textSize}>20 cm</Text>
-                  <Text style={styles.textcm}>4 DT</Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    sellingType == "delivery" ? 
-                    pizzaPriceSize.size == 30
-                      ? {
-                          backgroundColor: themeColors.primaryColor,
-                          borderWidth: 1,
-                        }
-                      : { backgroundColor: themeColors.unSelectedSizeColor } : 
-                      pizzaPriceSize.size == 30
-                      ? {
-                          backgroundColor: themeColors.primaryViolet,
-                          borderWidth: 1,
-                        }
-                      : { backgroundColor: themeColors.unSelectedSizeColor },
-                    styles.btnSize,
-                  ]}
-                  onPress={(e) => handlePizzaSize({ size: 30, price: 6 })}
-                >
-                  <Text style={styles.textSize}>30 cm</Text>
-                  <Text style={styles.textcm}>6 DT</Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    sellingType == "delivery" ? 
-                    pizzaPriceSize.size == 42 
-                      ? {
-                          backgroundColor: themeColors.primaryColor,
-                          borderWidth: 1,
-                        }
-                      : { backgroundColor: themeColors.unSelectedSizeColor } : 
-                      pizzaPriceSize.size == 42 
-                      ? {
-                          backgroundColor: themeColors.primaryViolet,
-                          borderWidth: 1,
-                        }
-                      : { backgroundColor: themeColors.unSelectedSizeColor },
-                    styles.btnSize,
-                  ]}
-                  onPress={(e) => handlePizzaSize({ size: 42, price: 8 })}
-                >
-                  <Text style={styles.textSize}>42 cm</Text>
-                  <Text style={styles.textcm}>8 DT</Text>
-                </Pressable>
-              </View>
+              <SizeButtons
+                pizzaPriceSize={pizzaPriceSize}
+                sellingType={sellingType}
+                handlePizzaSize={handlePizzaSize}
+              />
             </View>
 
             <AppButton
@@ -210,10 +94,10 @@ export const PizzaSizeScreen = () => {
               ]}
               width="49%"
             />
-          </>
+          </View>
         </View>
         <View style={{ height: "10%" }}>
-        <Footer setSelectedTab={setSelectedTab}/>
+          <Footer setSelectedTab={setSelectedTab} />
         </View>
       </View>
       <View>

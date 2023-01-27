@@ -1,7 +1,17 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
-import { Text, View, StyleSheet, Image } from "react-native";
+import {
+  Text,
+  View,
+  StyleSheet,
+  Image,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
+  Keyboard,
+} from "react-native";
+import { ScrollView } from "react-native-gesture-handler";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { postPhoneNumber } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -60,10 +70,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
       >
         <AppText fontSize={12} fontWeight={700}>
           phone number +216
-          <Text style={{ color: themeColors.cancelOrder }}>
-            
-            {phonenumber}
-          </Text>
+          <Text style={{ color: themeColors.cancelOrder }}>{phonenumber}</Text>
           unable to be registered
         </AppText>
       </View>
@@ -82,108 +89,114 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
     };
   }, [showSuccess]);
   return (
-    <View>
-      <Spinner
-        //visibility of Overlay Loading Spinner
-        visible={showLoading}
-        //Text with the Spinner
-        textContent={"Loading..."}
-        //Text style of the Spinner Text
-        textStyle={styles.spinnerTextStyle}
-      />
-      <View style={styles.header}>
-        <View style={styles.ViewLogo}>
-          <Image
-            style={styles.Logo}
-            source={require("./../../assets/PizzaFactoryLogo.png")}
-          />
-        </View>
-      </View>
-      <Formik
-        validationSchema={loginPhoneNumberValidation}
-        validateOnMount
-        initialValues={{
-          phoneNumber: "",
-        }}
-        onSubmit={(values) => {
-          console.log(values);
-          startLoading();
-          postPhoneNumber(values.phoneNumber)
-            .then((response: string) => {
-              if (response.length) {
-                setShowSuccess(true);
-              } else {
-                setShowError(true);
-              }
-            })
-            .catch((err) => {
-              setShowError(true);
-            });
-        }}
-      >
-        {({
-          handleChange,
-          handleBlur,
-          handleSubmit,
-          values,
-          errors,
-          touched,
-        }) => (
-          <>
-            {!showError && !showSuccess ? (
-              <View style={{ height: "5%" }}></View>
-            ) : null}
-            {showSuccess ? successMessage(values.phoneNumber) : null}
-            {showError ? errorMessage(values.phoneNumber) : null}
-            <View style={styles.content}>
-              <AppTextInput
-                textAlignVertical="center"
-                inputStyle={styles.textinput}
-                placeholder="Téléphone"
-                onChangeText={handleChange("phoneNumber")}
-                onBlur={() => handleBlur("phoneNumber")}
-                value={values.phoneNumber}
+ 
+        <View>
+            <View style={{ height: 700 }}>
+              <Spinner
+                //visibility of Overlay Loading Spinner
+                visible={showLoading}
+                //Text with the Spinner
+                textContent={"Loading..."}
+                //Text style of the Spinner Text
+                textStyle={styles.spinnerTextStyle}
               />
-              {errors.phoneNumber && (
-                <Text
-                  style={{
-                    fontSize: 10,
-                    color: "red",
-                    alignSelf: "center",
-                    width: "70%",
-                  }}
-                >
-                  {errors.phoneNumber}
-                </Text>
-              )}
-            </View>
-            <View style={styles.footer}>
-              <View style={{ alignSelf: "center" }}>
-                <AppText
-                  fontSize={16}
-                  fontWeigth={700}
-                  color={themeColors.DiscoverTextColor}
-                >
-                  Discover as guest
-                </AppText>
+              <View style={styles.header}>
+                <View style={styles.ViewLogo}>
+                  <Image
+                    style={styles.Logo}
+                    source={require("./../../assets/PizzaFactoryLogo.png")}
+                  />
+                </View>
               </View>
-              <View style={styles.btnStart}>
-                <AppButton
-                  onPress={() => handleSubmit()}
-                  title={"Start"}
-                  color={themeColors.primaryColor}
-                  textColor={themeColors.TextColor}
-                  fontSize={20}
-                  fontWeigth={700}
-                  style={styles.button}
-                  width="49%"
-                />
-              </View>
+              <Formik
+                validationSchema={loginPhoneNumberValidation}
+                validateOnMount
+                initialValues={{
+                  phoneNumber: "",
+                }}
+                onSubmit={(values) => {
+                  console.log(values);
+                  startLoading();
+                  postPhoneNumber(values.phoneNumber)
+                    .then((response: string) => {
+                      if (response.length) {
+                        setShowSuccess(true);
+                      } else {
+                        setShowError(true);
+                      }
+                    })
+                    .catch((err) => {
+                      setShowError(true);
+                    });
+                }}
+              >
+                {({
+                  handleChange,
+                  handleBlur,
+                  handleSubmit,
+                  values,
+                  errors,
+                  touched,
+                }) => (
+                  <>
+                    {!showError && !showSuccess ? (
+                      <View style={{ height: "5%" }}></View>
+                    ) : null}
+                    {showSuccess ? successMessage(values.phoneNumber) : null}
+                    {showError ? errorMessage(values.phoneNumber) : null}
+                    <View style={styles.content}>
+                      <AppTextInput
+                        textAlignVertical="center"
+                        inputStyle={styles.textinput}
+                        placeholder="Téléphone"
+                        onChangeText={handleChange("phoneNumber")}
+                        onBlur={() => handleBlur("phoneNumber")}
+                        value={values.phoneNumber}
+                      />
+                      {errors.phoneNumber && (
+                        <Text
+                          style={{
+                            fontSize: 10,
+                            color: "red",
+                            alignSelf: "center",
+                            width: "70%",
+                          }}
+                        >
+                          {errors.phoneNumber}
+                        </Text>
+                      )}
+                    </View>
+                    <View style={styles.footer}>
+                      <View style={{ alignSelf: "center" }}>
+                        <AppText
+                          fontSize={16}
+                          fontWeigth={700}
+                          color={themeColors.DiscoverTextColor}
+                        >
+                          Discover as guest
+                        </AppText>
+                      </View>
+                      <View style={styles.btnStart}>
+                        <AppButton
+                          onPress={() => handleSubmit()}
+                          title={"Start"}
+                          color={themeColors.primaryColor}
+                          textColor={themeColors.TextColor}
+                          fontSize={20}
+                          fontWeigth={700}
+                          style={styles.button}
+                          width="49%"
+                        />
+                      </View>
+                    </View>
+                  </>
+                )}
+              </Formik>
+             
             </View>
-          </>
-        )}
-      </Formik>
-    </View>
+         
+        </View>
+  
   );
 };
 
@@ -251,7 +264,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   policy: {
-    height: 17.5,
+    height: 50,
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",

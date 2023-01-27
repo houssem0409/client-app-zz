@@ -1,0 +1,154 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`OrderAcceptedCard test render renders same snapShot 1`] = `
+<View
+  testID="OrderAccepted-test-id"
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "marginLeft": "7%",
+        "marginTop": 10,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "backgroundColor": "#D2F5D1",
+          "borderRadius": 12,
+          "height": 24,
+          "margin": 5,
+          "width": 24,
+        }
+      }
+    />
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Montserrat_700Bold",
+          },
+          {
+            "color": "#000000",
+            "fontSize": 22,
+          },
+          {},
+        ]
+      }
+      testID="AppText-test-id"
+    >
+      Order Accepted
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "height": "30%",
+        "justifyContent": "center",
+        "paddingLeft": 30,
+        "width": "100%",
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Montserrat_700Bold",
+          },
+          {
+            "color": "#000000",
+            "fontSize": 16,
+          },
+          {},
+        ]
+      }
+      testID="AppText-test-id"
+    >
+      Delivery Address
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Montserrat_400Regular",
+          },
+          {
+            "color": "#000000",
+            "fontSize": 16,
+          },
+          {},
+        ]
+      }
+      testID="AppText-test-id"
+    >
+      Rue Yasser Arafet - 74221 Sahloul 4000
+       
+    </Text>
+  </View>
+  <View
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "alignSelf": "center",
+        "backgroundColor": "#F6FFF7",
+        "borderColor": "black",
+        "borderRadius": 6,
+        "borderWidth": 2,
+        "display": "flex",
+        "flexDirection": "row",
+        "height": "30%",
+        "justifyContent": "space-between",
+        "marginTop": 40,
+        "paddingLeft": 40,
+        "width": "90%",
+      }
+    }
+  >
+    <Text
+      style={
+        {
+          "fontSize": 20,
+          "fontWeight": "700",
+        }
+      }
+    >
+      Track Order
+    </Text>
+    <View
+      style={
+        {
+          "height": 60,
+          "width": 60,
+        }
+      }
+    >
+      <Image
+        source={1}
+        style={
+          {
+            "height": "100%",
+            "resizeMode": "contain",
+            "width": "100%",
+          }
+        }
+      />
+    </View>
+  </View>
+</View>
+`;
