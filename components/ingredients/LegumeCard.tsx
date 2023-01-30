@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  Pressable,
-  Image,
-} from "react-native";
+import { Text, StyleSheet, View, Pressable, Image } from "react-native";
 
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
@@ -15,12 +9,11 @@ import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
 const LegumeCard = ({ props, clickedCheese }: any) => {
-  const [myQuantity , setMyQuantity] = useState(1)
-
+  const [myQuantity, setMyQuantity] = useState(1);
 
   return (
     <View>
-      <View style={styles.container}>
+      <View testID="container" style={styles.container}>
         <View
           style={[
             clickedCheese?.name == props?.name
@@ -37,7 +30,7 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
         >
           <View style={{ height: 40, marginLeft: 5 }}>
             <View>
-              <Text style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text testID="legume-name" style={{ fontWeight: "700", fontSize: 14 }}>
                 {props?.name}
               </Text>
             </View>
@@ -51,51 +44,50 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
                 200 gr
               </Text>
-              <Text style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text testID="legume-price" style={{ fontWeight: "700", fontSize: 14 }}>
                 {props?.price} dt
               </Text>
             </View>
           </View>
         </View>
-        <View style={styles.wrapperVide}>
-      
-        </View>
+        <View style={styles.wrapperVide}></View>
         <View style={styles.circle}>
-          {props.name == "Poivre" || props.name == "Laitue"   ?
-          
-          (
-
+          {props.name == "Poivre" || props.name == "Laitue" ? (
             <Image
-                style={{ height: "100%", width: "100%" , resizeMode: "contain" , zIndex : 3 , alignSelf : "flex-end"}}
-                source={require("./../../assets/Poivre.png")}
-              />
-          ):
-          null
-          }
-           {props.name == "Basilic" || props.name == "Carotte"   ?
-          
-          (
-
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={require("./../../assets/Poivre.png")}
+            />
+          ) : null}
+          {props.name == "Basilic" || props.name == "Carotte" ? (
             <Image
-                style={{ height: "100%", width: "100%" , resizeMode: "contain" , zIndex : 3 , alignSelf : "flex-end"}}
-                source={require("./../../assets/Basillic.png")}
-              />
-          ):
-          null
-          }
-             {props.name == "Champinion" || props.name == "Onion"   ?
-          
-          (
-
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={require("./../../assets/Basillic.png")}
+            />
+          ) : null}
+          {props.name == "Champinion" || props.name == "Onion" ? (
             <Image
-                style={{ height: "100%", width: "100%" , resizeMode: "contain" , zIndex : 3 , alignSelf : "flex-end"}}
-                source={require("./../../assets/Champinion.png")}
-              />
-          ):
-          null
-          }
-
-            
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={require("./../../assets/Champinion.png")}
+            />
+          ) : null}
         </View>
         {clickedCheese?.name == props?.name && (
           <View
@@ -108,7 +100,8 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
               justifyContent: "space-evenly",
             }}
           >
-              <AppButton
+            <AppButton
+              testID="minusButton-test-id"
               onPress={() => {
                 const newQuantity = myQuantity - 1;
                 setMyQuantity(newQuantity);
@@ -121,10 +114,11 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
               style={styles.moinsBtn}
               width="49%"
             />
-            <AppText fontSize={18} fontWeight={700}>
+            <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
               {myQuantity}
             </AppText>
             <AppButton
+              testID="plusButton-test-id"
               onPress={() => {
                 const newQuantity = myQuantity + 1;
                 setMyQuantity(newQuantity);
@@ -150,18 +144,18 @@ const styles = StyleSheet.create({
     width: windowWidth * 0.3,
     marginLeft: 15,
     marginRight: 6,
-    zIndex : 1
+    zIndex: 1,
   },
   wrapperVide: {
     height: windowHeight * 0.02,
     width: windowWidth * 0.3,
     backgroundColor: "white",
     position: "absolute",
-    zIndex : 2,
-    justifyContent : "flex-start",
-    borderBottomColor : themeColors.primaryGreen,
-    borderStyle : "solid",
-    borderBottomWidth : 4
+    zIndex: 2,
+    justifyContent: "flex-start",
+    borderBottomColor: themeColors.primaryGreen,
+    borderStyle: "solid",
+    borderBottomWidth: 4,
   },
   wrapper: {
     height: windowHeight * 0.14,
@@ -179,7 +173,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,
-    zIndex : 2
+    zIndex: 2,
   },
   moinsBtn: {
     height: 22,

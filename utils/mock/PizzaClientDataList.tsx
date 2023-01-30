@@ -58,6 +58,10 @@ export interface Invoice {
   invoiceId: string;
   date: string;
 }
+export interface Store {
+  name : string,
+  address : string
+}
 export enum Status {
   Placed = "Placed",
   Accepted = "Accepted",

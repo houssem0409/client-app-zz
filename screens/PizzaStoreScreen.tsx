@@ -27,7 +27,6 @@ export const PizzaStoreScreen = () => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modelHiddenMapStore, setModelHiddenMapStore] = useState(false);
 
-
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);
   };

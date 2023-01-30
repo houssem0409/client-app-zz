@@ -17,7 +17,7 @@ const HomeHeader = (props: any) => {
 
   return (
     <View style={styles.container}>
-      <Pressable onPress={() => navigation.openDrawer() } style={{alignItems : "center" , justifyContent: "center" , width: "30%"}}>
+      <Pressable testID="open-drawer-test-id" onPress={() => navigation.openDrawer() } style={{alignItems : "center" , justifyContent: "center" , width: "30%"}}>
 
       <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
       </Pressable>
@@ -29,6 +29,7 @@ const HomeHeader = (props: any) => {
         </AppText>
       </View>
       <Pressable
+      testID="btn-wallet-test-id"
         style={styles.card}
         onPress={() => navigation.navigate("RootWallet")}
       >

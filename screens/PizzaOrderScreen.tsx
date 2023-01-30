@@ -88,14 +88,11 @@ export const PizzaOrderScreen = () => {
             </View>
           </View>
           <View style={styles.ingrediantComposition}>
-
-          <IngrediantsComposition />
+            <IngrediantsComposition />
           </View>
           <View style={styles.pizzaWrapper}>
-
-          <PizzaComposition />
+            <PizzaComposition />
           </View>
-
 
           <View style={styles.editsavebtn}>
             <AppButton

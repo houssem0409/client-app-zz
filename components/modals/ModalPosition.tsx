@@ -32,8 +32,8 @@ const ModalPosition = ({
         </Pressable>
       </View>
       <View>
-        <Text style={{ marginLeft: 10, marginBottom: 10 }}>Position</Text>
-        <View style={styles.mapWrapper}>
+        <Text testID="position-text-test-id" style={{ marginLeft: 10, marginBottom: 10 }}>Position</Text>
+        <View testID="map-wrapper-test-id" style={styles.mapWrapper}>
           <MapView style={styles.map} />
         </View>
       </View>

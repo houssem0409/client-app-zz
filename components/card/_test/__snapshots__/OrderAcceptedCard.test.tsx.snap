@@ -119,6 +119,7 @@ exports[`OrderAcceptedCard test render renders same snapShot 1`] = `
         "width": "90%",
       }
     }
+    testID="btn-track-order-test-id"
   >
     <Text
       style={

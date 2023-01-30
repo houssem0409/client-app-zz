@@ -30,4 +30,20 @@ describe("ListCheese", () => {
     expect(getByText("Mozzarella")).toBeTruthy();
     expect(getByText("Cheddar")).toBeTruthy();
   });
+  it("verif number of elements in the list " , async () => {
+    const mockSetClickedCheese = jest.fn()
+    const mockIngrediantList = [
+      { name: "Mozzarella", type: "Cheese" },
+      { name: "Cheddar", type: "Cheese" },
+    ];
+
+    const { getByText, getByTestId , getAllByTestId  } = render(
+      <ListCheese ingrediantList={mockIngrediantList}  />
+    
+    );
+    const elements = getAllByTestId('item-test')
+    await waitFor(() => {
+      expect(elements.length).toBe(2);
+    });
+  })
 });

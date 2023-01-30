@@ -21,7 +21,9 @@ import { themeColors } from "../../utils/Theme/Colors";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
-
+import { ListStore } from "../../utils/mock/IngrediantFakeData";
+import { Store } from "../../utils/mock/PizzaClientDataList";
+import CardStore from "../card/CardStore";
 const UselessTextInput = (props: any) => {
   return (
     <TextInput
@@ -43,7 +45,10 @@ const ModalStore = ({
 
   return (
     <View style={[styles.container]}>
-      <View style={{ flexDirection: "row", width: "100%" }}>
+      <View
+        testID="btn-close-container-test-id"
+        style={{ flexDirection: "row", width: "100%" }}
+      >
         <View
           style={{
             width: "90%",
@@ -65,6 +70,7 @@ const ModalStore = ({
           ></View>
         </View>
         <Pressable
+          testID="btn-close-test-id"
           style={{ width: "10%" }}
           onPress={() => setModelHiddenAddress(false)}
         >
@@ -72,96 +78,11 @@ const ModalStore = ({
         </Pressable>
       </View>
       <ScrollView>
-        <Pressable onPress={() => navigation.navigate('Home') }>
-          <View style={styles.storeWrapper}>
-            <View style={{ width: "20%", margin: 15 }}>
-              <View style={styles.BigCircle}></View>
-              <View style={styles.SmallCircle}></View>
-              <View style={styles.StoreContainer}>
-                <IconStore name="store" size={40} />
-              </View>
-            </View>
-            <View style={{ justifyContent: "center" }}>
-              <AppText fontSize={13} fontWeight={700}>
-                Store Sahloul 4
-              </AppText>
-              <AppText fontSize={13} fontWeight={400}>
-                Rue yesser aarafet 4000 - Sahloul4
-              </AppText>
-            </View>
+        {ListStore?.map((currentStore: Store, index: any) => (
+          <View testID="Stores-container-test-id" key={index}>
+            <CardStore currentStore={currentStore} />
           </View>
-          <View
-            style={{
-              borderWidth: 0.8,
-              borderStyle: "solid",
-              borderColor: "#e2e2e2",
-              backgroundColor: "black",
-              borderRadius: 6,
-              width: "90%",
-              alignSelf: "center",
-            }}
-          ></View>
-        </Pressable>
-        <View>
-          <View style={styles.storeWrapper}>
-            <View style={{ width: "20%", margin: 15 }}>
-              <View style={styles.BigCircle}></View>
-              <View style={styles.SmallCircle}></View>
-              <View style={styles.StoreContainer}>
-                <IconStore name="store" size={40} />
-              </View>
-            </View>
-            <View style={{ justifyContent: "center" }}>
-              <AppText fontSize={13} fontWeight={700}>
-                Store Sahloul 4
-              </AppText>
-              <AppText fontSize={13} fontWeight={400}>
-                Rue yesser aarafet 4000 - Sahloul4
-              </AppText>
-            </View>
-          </View>
-          <View
-            style={{
-              borderWidth: 0.8,
-              borderStyle: "solid",
-              borderColor: "#e2e2e2",
-              backgroundColor: "black",
-              borderRadius: 6,
-              width: "90%",
-              alignSelf: "center",
-            }}
-          ></View>
-        </View>
-        <View>
-          <View style={styles.storeWrapper}>
-            <View style={{ width: "20%", margin: 15 }}>
-              <View style={styles.BigCircle}></View>
-              <View style={styles.SmallCircle}></View>
-              <View style={styles.StoreContainer}>
-                <IconStore name="store" size={40} />
-              </View>
-            </View>
-            <View style={{ justifyContent: "center" }}>
-              <AppText fontSize={13} fontWeight={700}>
-                Store Sahloul 4
-              </AppText>
-              <AppText fontSize={13} fontWeight={400}>
-                Rue yesser aarafet 4000 - Sahloul4
-              </AppText>
-            </View>
-          </View>
-          <View
-            style={{
-              borderWidth: 0.8,
-              borderStyle: "solid",
-              borderColor: "#e2e2e2",
-              backgroundColor: "black",
-              borderRadius: 6,
-              width: "90%",
-              alignSelf: "center",
-            }}
-          ></View>
-        </View>
+        ))}
       </ScrollView>
     </View>
   );

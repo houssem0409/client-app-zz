@@ -16,7 +16,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
 
   return (
     <View>
-      <View style={styles.container}>
+      <View testID="container" style={styles.container}>
         <View
           style={[
             clickedCheese?.name == props?.name
@@ -33,7 +33,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
         >
           <View style={{ height: 40, marginLeft: 5 }}>
             <View>
-              <Text style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text testID="cheese-name" style={{ fontWeight: "700", fontSize: 14 }}>
                 {props?.name}
               </Text>
             </View>
@@ -47,7 +47,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
                 200 gr
               </Text>
-              <Text style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text testID="cheese-price" style={{ fontWeight: "700", fontSize: 14 }}>
                 {props?.price} dt
               </Text>
             </View>

@@ -9,20 +9,10 @@ import {
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 
-const UselessTextInput = (props: any) => {
-  return (
-    <TextInput
-      {...props} // Inherit any props passed to it; e.g., multiline, numberOfLines below
-      editable
-      maxLength={40}
-    />
-  );
-};
 const ModalFavorite = ({
   setModelHiddenAddress,
 
 }: any) => {
-  const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (
     <View style={[styles.container]}>
       <View style={{ alignSelf: "flex-end" , marginBottom : 15 }}>
@@ -32,11 +22,11 @@ const ModalFavorite = ({
       </View>
       <View>
         <Pressable style={styles.favoritePizzaWrapper}>
-          <View style={styles.PizzaTitle}>
+          <View testID="pizza-fav-title-test-id" style={styles.PizzaTitle}>
             <Icon name="star" size={18} />
             <Text style={styles.textPizzaTitle}>myPizza1</Text>
           </View>
-          <View style={styles.PizzaDetailsView}>
+          <View testID="pizza-description-test-id" style={styles.PizzaDetailsView}>
             <View>
               <Text style={styles.pizzaQuantity}>1 X Pizza 28 cm</Text>
               <Text>Thon , Pepperoni , Scalope</Text>

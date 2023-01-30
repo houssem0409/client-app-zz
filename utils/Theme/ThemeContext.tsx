@@ -13,7 +13,7 @@ export interface Selling {
 }
 export type TodoContextType = {
   sellingType: string;
-  setSellingType: any;
+  setSellingType: React.Dispatch<React.SetStateAction<string>>;
   userData : User ,
   setUserData : React.Dispatch<React.SetStateAction<User>>
   selectedTab : string,

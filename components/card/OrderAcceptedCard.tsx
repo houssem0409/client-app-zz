@@ -37,6 +37,7 @@ const OrderAcceptedCard = () => {
         </View>
 
         <Pressable
+          testID="btn-track-order-test-id"
           style={styles.OrderAcceptedButtonTrack}
           onPress={() => navigation.navigate('OrderTracking')}
         >

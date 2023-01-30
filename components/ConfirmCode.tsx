@@ -63,7 +63,7 @@ const ConfirmCode = () => {
   } , [value])
   
   return (
-    <SafeAreaView style={styles.root}>
+    <SafeAreaView testID='ConfirmCode-test-id' style={styles.root}>
      
       <CodeField
         ref={ref}

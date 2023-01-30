@@ -33,7 +33,10 @@ const HomeHead = ({
         styles.container,
       ]}
     >
+      <View testID="btn-switch-wrapper-test-id" style={{justifyContent : "center"}}>
+
       <AppSwitch
+      
         onPress={() => {
           setToggleValue((current) => !toggleValue);
           if (!toggleValue) {
@@ -46,6 +49,7 @@ const HomeHead = ({
         }}
         state={toggleValue}
       />
+      </View>
       <View style={styles.addressView}>
         <View style={styles.verticaleLine}></View>
         <View style={styles.textView}>
@@ -57,7 +61,7 @@ const HomeHead = ({
           </AppText>
         </View>
       </View>
-      <View style={styles.editView}>
+      <View style={styles.editView} >
         <Pressable
           testID="edit-btn-test-id"
           style={styles.pencilView}

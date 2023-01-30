@@ -70,7 +70,6 @@ const data = [
 
 export const CommandesScreen = ({ navigation }: any) => {
   return (
-    
     <View style={styles.container}>
       <Pressable
         style={{
@@ -78,28 +77,30 @@ export const CommandesScreen = ({ navigation }: any) => {
           width: "100%",
           justifyContent: "flex-end",
           marginLeft: 10,
-          marginTop : 20
+          marginTop: 20,
         }}
         onPress={() => navigation.goBack()}
       >
         <Icon name="left" size={20} color="black" />
       </Pressable>
-      <View style={{ width: "100%", marginTop: "5%" , paddingBottom : 15 }}>
-        <AppText fontSize={22} fontWeight={700}  style={{ alignSelf: "center" }}>Commandes</AppText>
+      <View style={{ width: "100%", marginTop: "5%", paddingBottom: 15 }}>
+        <AppText fontSize={22} fontWeight={700} style={{ alignSelf: "center" }}>
+          Commandes
+        </AppText>
         <View style={styles.HistoriqueText}>
-          <AppText fontSize={12} fontWeight={400} >
+          <AppText fontSize={12} fontWeight={400}>
             on the way
           </AppText>
         </View>
 
         <CardCommande onTheWay={true} order={onTheWayOrder} />
-        
+
         <View style={styles.HistoriqueText}>
-          <AppText fontSize={12} fontWeight={400} >
+          <AppText fontSize={12} fontWeight={400}>
             Historique
           </AppText>
         </View>
-        <ScrollView >
+        <ScrollView>
           {data.map((od, index) => (
             <View key={index}>
               <View
@@ -127,7 +128,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
     height: "100%",
-    paddingBottom : "60%"
+    paddingBottom: "60%",
   },
   HistoriqueText: {
     fontSize: 12,

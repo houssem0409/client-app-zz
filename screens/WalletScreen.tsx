@@ -9,79 +9,71 @@ import AppButton from "../components/Buttons/AppButton";
 
 const windowHeight = Dimensions.get("window").height;
 export const WalletScreen = ({ navigation }: any) => {
-
-
   return (
-   
-        <View style={styles.container}>
-          <View style={styles.walletWrapper}>
-            <Pressable
-              style={{
-                justifyContent: "flex-end",
-                width: "20%",
-                height: 65,
-                marginLeft: 5,
-              }}
-              onPress={() => navigation.navigate("tabnav")}
-            >
-              <Icon name="left" size={20} color="black" />
-            </Pressable>
-            <View
-              style={{
-                marginLeft: "20%",
-                width: "80%",
-                alignSelf: "flex-end",
-              }}
-            >
-              <AppText fontSize={22} fontWeight={700}>
-                Wallet
-              </AppText>
-            </View>
-          </View>
-          <View style={styles.soldeViewWrapper}>
-            <View style={styles.viewSolde}>
-              <AppText
-                fontSize={18}
-                fontWeight={400}
-                style={{ lineHeight: 22 }}
-              >
-                Solde{" "}
-              </AppText>
-              <Text style={styles.soldeNumberText}>741.00$</Text>
-              <AppText
-                fontSize={14}
-                fontWeight={400}
-                style={{ lineHeight: 17, textAlign: "center", width: "100%" }}
-              >
-                Vous pouvez recharger ou transférer vos crédits ici
-              </AppText>
-              <View>
-                <Image
-                  style={styles.Logo}
-                  source={require("./../assets/portemoney.png")}
-                />
-              </View>
-            </View>
-            <View style={styles.buttonsView}>
-              <AppButton
-                title="Recharger"
-                style={styles.buttonRecharger}
-                onPress={() => navigation.navigate("Recharge")}
-                fontSize={20}
-                fontWeigth={700}
-              />
-
-              <AppButton
-                title="Transferer"
-                style={styles.buttonRecharger}
-                onPress={() => navigation.navigate("Transfer")}
-                fontSize={20}
-                fontWeigth={700}
-              />
-            </View>
+    <View style={styles.container}>
+      <View style={styles.walletWrapper}>
+        <Pressable
+          style={{
+            justifyContent: "flex-end",
+            width: "20%",
+            height: 65,
+            marginLeft: 5,
+          }}
+          onPress={() => navigation.navigate("tabnav")}
+        >
+          <Icon name="left" size={20} color="black" />
+        </Pressable>
+        <View
+          style={{
+            marginLeft: "20%",
+            width: "80%",
+            alignSelf: "flex-end",
+          }}
+        >
+          <AppText fontSize={22} fontWeight={700}>
+            Wallet
+          </AppText>
+        </View>
+      </View>
+      <View style={styles.soldeViewWrapper}>
+        <View style={styles.viewSolde}>
+          <AppText fontSize={18} fontWeight={400} style={{ lineHeight: 22 }}>
+            Solde{" "}
+          </AppText>
+          <Text style={styles.soldeNumberText}>741.00$</Text>
+          <AppText
+            fontSize={14}
+            fontWeight={400}
+            style={{ lineHeight: 17, textAlign: "center", width: "100%" }}
+          >
+            Vous pouvez recharger ou transférer vos crédits ici
+          </AppText>
+          <View>
+            <Image
+              style={styles.Logo}
+              source={require("./../assets/portemoney.png")}
+            />
           </View>
         </View>
-    
+        <View style={styles.buttonsView}>
+          <AppButton
+            title="Recharger"
+            style={styles.buttonRecharger}
+            onPress={() => navigation.navigate("Recharge")}
+            fontSize={20}
+            fontWeigth={700}
+          />
+
+          <AppButton
+            title="Transferer"
+            style={styles.buttonRecharger}
+            onPress={() => navigation.navigate("Transfer")}
+            fontSize={20}
+            fontWeigth={700}
+          />
+        </View>
+      </View>
+    </View>
   );
 };
 const styles = StyleSheet.create({

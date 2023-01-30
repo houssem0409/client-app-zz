@@ -5,7 +5,6 @@ import { Pressable, Text, View, StyleSheet } from "react-native";
 import IconPhone from "react-native-vector-icons/Feather";
 import IconMessage from "react-native-vector-icons/MaterialCommunityIcons";
 import { themeColors } from "../../utils/Theme/Colors";
-import OrderStatusWrapperCard from "./OrderStatusWrapperCard";
 
 const ContactWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);

@@ -1,74 +1,61 @@
 import React from "react";
-import {  StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import ConfirmCode from "../components/ConfirmCode";
 
-
-export const VerficationCodeScreen = ({ navigation  } : any) => {
-
-
+export const VerficationCodeScreen = ({ navigation }: any) => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.ViewLogo}>
           <Image
             style={styles.Logo}
-            source={require('./../assets/PizzaFactoryLogo.png')}
+            source={require("./../assets/PizzaFactoryLogo.png")}
           />
         </View>
       </View>
       <View style={styles.boddy}>
         <View style={styles.viewtext}>
-          <AppText fontSize={16} fontWeight={400}>Entrer le code de vérification</AppText>
+          <AppText fontSize={16} fontWeight={400}>
+            Entrer le code de vérification
+          </AppText>
         </View>
         <View style={styles.viewinput}>
-       
           <ConfirmCode />
-
-
         </View>
       </View>
       <View style={styles.footer}>
         <View style={styles.viewpolicy}>
-          <View style={{ borderBottomColor: '#A2A2A2', borderBottomWidth: 2, }} />
+          <View
+            style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }}
+          />
           <View style={styles.policy}>
             <AppText>Terms of use</AppText>
             <AppText>Privacy Policy</AppText>
           </View>
-
         </View>
-
       </View>
-
-
-
     </View>
   );
-}
+};
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    height: "100%"
-
-
+    backgroundColor: "#fff",
+    height: "100%",
   },
   header: {
-    width: '100%',
-    height: "33%"
-
+    width: "100%",
+    height: "33%",
   },
   boddy: {
-    width: '100%',
+    width: "100%",
     height: "34%",
-
   },
   footer: {
-    width: '100%',
+    width: "100%",
     height: "33%",
-    justifyContent : "flex-end"
-
-
+    justifyContent: "flex-end",
   },
   ViewLogo: {
     justifyContent: "flex-end",
@@ -81,24 +68,20 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     height: 180,
     width: 180,
-    resizeMode: "contain"
-
+    resizeMode: "contain",
   },
   viewtext: {
     display: "flex",
     height: "50%",
     justifyContent: "center",
-    alignItems: "center"
-
-
+    alignItems: "center",
   },
   viewinput: {
     display: "flex",
     flexDirection: "row",
     height: "50%",
     alignItems: "center",
-    justifyContent: "space-evenly"
-
+    justifyContent: "space-evenly",
   },
 
   policy: {
@@ -106,13 +89,10 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",
-    marginTop: 12
+    marginTop: 12,
   },
-  viewpolicy : {
+  viewpolicy: {},
+  textenter: {
+    fontSize: 16,
   },
-  textenter : {
-    fontSize : 16,
-  }
-
-
 });

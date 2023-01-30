@@ -1,4 +1,4 @@
-import { Ingrediant , Address , User , Panier , Invoice , Status , Product, IngrediantStocked} from "./PizzaClientDataList";
+import { Ingrediant , Address , User , Panier , Invoice , Status , Product, IngrediantStocked, Store} from "./PizzaClientDataList";
 
 export const listIngrediants : IngrediantStocked[]  = [
   {
@@ -233,7 +233,16 @@ export const panier : Panier = {
     status: Status.Placed,
     product : [product1 , product2]
 }
+export const store1 : Store = {
+  name : "sahloul 4",
+  address : "Rue yesser aarafet 4000 - Sahloul4"
+}
 
+export const store2 : Store = {
+  name : "sahloul 4",
+  address : "Rue yesser aarafet 4000 - Sahloul4"
+}
+export const ListStore : Store[] = [store1 , store2]
 
 export const user : User = {
    userId : "14125257",

@@ -11,8 +11,6 @@ import { OnepizzaPriceCaluculate, pizzaComposition } from "../../../utils";
 import PanierItem from "../PanierItem";
 import { product1 } from "../../../utils/mock/IngrediantFakeData";
 
-
-
 describe("PanierItem", () => {
   it("renders the correct pizza composition and price", () => {
     const { getByTestId } = render(<PanierItem prod={product1} />);

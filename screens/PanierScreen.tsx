@@ -45,12 +45,6 @@ export const PanierScreen = ({ navigation }: any) => {
   );
   const [pizzaPrice, setPizzaPrice] = useState();
 
- 
-
-
-
- 
-
   useEffect(() => {}, []);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>

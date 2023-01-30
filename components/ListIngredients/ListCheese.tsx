@@ -39,7 +39,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngr
       <View style={styles.container}>
         {ingrediantList?.length ? ingrediantList?.filter((ingrediant : Ingrediant ) => ingrediant.type == "Cheese").map((c : Ingrediant, index : any) => (
           <View key={index}>
-            <Pressable key={index} onPress={() => { 
+            <Pressable testID="item-test" key={index} onPress={() => { 
               setClickedCheese(c) 
             }}>
               <CheeseCard key={index} props={c} clickedCheese={clickedCheese} setPizzaQuantity={setPizzaQuantity}  pizzaQuantity={pizzaQuantity} />

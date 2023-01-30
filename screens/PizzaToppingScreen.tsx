@@ -106,8 +106,7 @@ export const PizzaToppingScreen = () => {
               sellingType={sellingType}
             />
 
-<View style={styles.pizzaWrapper}>
-
+            <View style={styles.pizzaWrapper}>
               <PizzaComposition />
             </View>
 
