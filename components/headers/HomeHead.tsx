@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, Image, Pressable } from "react-native";
+import React from "react";
+import {  StyleSheet, View,  Pressable } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -7,7 +7,6 @@ import IconPencil from "react-native-vector-icons/Feather";
 
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
-import Toggle from "react-native-toggle-element";
 import { NavigationContext } from "@react-navigation/native";
 import AppSwitch from "../Buttons/AppSwitchButton";
 

@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   Text,
   StyleSheet,
   View,
-  TextInput,
   Pressable,
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";

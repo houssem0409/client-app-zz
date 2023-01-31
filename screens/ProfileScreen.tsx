@@ -89,21 +89,7 @@ export const ProfileScreen = ({ navigation }: any) => {
           </View>
         </KeyboardAwareScrollView>
       </View>
-      <View
-        style={{
-          height: "10%",
-          backgroundColor: "white",
-          alignItems: "center",
-          justifyContent: "center",
-          shadowColor: "#e2e2e2",
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.2,
-          shadowRadius: 2,
-          elevation: 5,
-        }}
-      >
-        <Footer setSelectedTab={setSelectedTab} />
-      </View>
+    
     </View>
   );
 };

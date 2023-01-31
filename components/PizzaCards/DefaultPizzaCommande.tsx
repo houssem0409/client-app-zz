@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import { Text, StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import DefaultPizza from "./DefaultPizza";
@@ -8,8 +8,6 @@ import AppButton from "../Buttons/AppButton";
 
 const DefaultPizzaCommande = ({
   setModalHidden,
-  modalhidden,
-  state,
   setState,
   setPrepare,
 }: any) => {

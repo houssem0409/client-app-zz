@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Text, StyleSheet, View, Pressable } from "react-native";
 
 import Icon from "react-native-vector-icons/Entypo";

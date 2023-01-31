@@ -1,13 +1,10 @@
 import { ScrollView, View, StyleSheet } from "react-native";
 import { Product } from "../../utils/mock/PizzaClientDataList";
 import { themeColors } from "../../utils/Theme/Colors";
-import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
 import {
   totalPrice,
-  OnepizzaPriceCaluculate,
-  pizzaComposition,
 } from "../../utils";
 import PanierItem from "./PanierItem";
 

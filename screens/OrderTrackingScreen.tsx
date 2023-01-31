@@ -2,14 +2,11 @@ import { NavigationContext } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Text,
   View,
-  Pressable,
 } from "react-native";
 import PannierHeader from "../components/headers/PannierHeader";
 
 import { themeColors } from "../utils/Theme/Colors";
-import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";

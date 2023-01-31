@@ -13,10 +13,8 @@ import IconAnt from "react-native-vector-icons/AntDesign";
 
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
-import { Dimensions } from "react-native";
 import PizzaComposition from "../components/PizzaCards/PizzaComposition";
 import IngrediantsComposition from "../components/ListIngredients/IngrediantsComposition";
-import DefaultPizza from "../components/PizzaCards/DefaultPizza";
 import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { themeColors } from "../utils/Theme/Colors";
@@ -185,9 +183,7 @@ export const PizzaOrderScreen = () => {
             </View>
           </View>
         </View>
-        <View style={{ height: "10%" }}>
-          <Footer setSelectedTab={setSelectedTab} />
-        </View>
+       
       </View>
       <View>
         <Modal

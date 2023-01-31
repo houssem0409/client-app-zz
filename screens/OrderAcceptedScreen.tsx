@@ -2,11 +2,9 @@ import { NavigationContext } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   Image,
-  Pressable,
   Modal,
 } from "react-native";
 import AppButton from "../components/Buttons/AppButton";

@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
-import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, Pressable } from "react-native";
+import React  from "react";
+import {  StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/Entypo";
 import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";

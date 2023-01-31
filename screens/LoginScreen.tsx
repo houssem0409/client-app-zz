@@ -4,26 +4,11 @@ import React, { useEffect, useState } from "react";
 import {
   View,
   StyleSheet,
-  Text,
-  Button,
-  TextInput,
-  Image,
-  Pressable,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
-  Keyboard,
+
 } from "react-native";
-import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
-import AppTextInput from "../components/Buttons/AppTextInput";
-import { postPhoneNumber } from "../services/User.service";
-import { themeColors } from "../utils/Theme/Colors";
-import { loginPhoneNumberValidation } from "../utils/Validation";
-import Spinner from "react-native-loading-spinner-overlay";
 import { NavigationContext } from "@react-navigation/native";
 import LoginForm from "../components/Profile/LoginForm";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { ScrollView } from "react-native-gesture-handler";
 
 function LoginScreen() {
   const [showError, setShowError] = useState<boolean>(false);

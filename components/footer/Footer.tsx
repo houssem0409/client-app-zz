@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, Image, Pressable } from "react-native";
+import {  StyleSheet, View,  Pressable } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";

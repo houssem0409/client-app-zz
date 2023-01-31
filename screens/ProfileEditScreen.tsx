@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
-import Footer from "../components/footer/Footer";
 import ProfileEditForm from "../components/Profile/ProfileEditForm";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
@@ -26,20 +25,7 @@ export const ProfileEditScreen = ({ navigation }: any) => {
           <ProfileEditForm />
         </View>
       </View>
-      <View
-        style={{
-          height: "8%",
-          backgroundColor: "white",
-          shadowColor: "#e2e2e2",
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.2,
-          shadowRadius: 2,
-          elevation: 5,
-          borderTopWidth: 0.6,
-        }}
-      >
-        <Footer setSelectedTab={setSelectedTab} />
-      </View>
+    
     </View>
   );
 };

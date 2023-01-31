@@ -7,7 +7,7 @@ import {
 } from "react-native";
 
 import MainIngredientCard from "../ingredients/MainIngredientCard";
-import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataList";
+import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
 import { getIngrediants } from "../../services/Ingrediant.service";
 
 

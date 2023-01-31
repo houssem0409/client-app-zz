@@ -38,7 +38,7 @@ export const PizzaSizeScreen = () => {
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.container]}>
-        <View style={{ height: "90%" }}>
+        <View style={{ height: "100%" }}>
           <View style={styles.header}>
             <HomeHeader testId="Header" props={pizzaPriceSize} />
           </View>
@@ -96,9 +96,7 @@ export const PizzaSizeScreen = () => {
             />
           </View>
         </View>
-        <View style={{ height: "10%" }}>
-          <Footer setSelectedTab={setSelectedTab} />
-        </View>
+      
       </View>
       <View>
         <Modal

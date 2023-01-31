@@ -4,7 +4,6 @@ import { Pressable, View , StyleSheet } from "react-native"
 import AppText from "../Buttons/AppText";
 
 
-import Icon from "react-native-vector-icons/AntDesign";
 import IconStore from "react-native-vector-icons/FontAwesome5";
 const CardStore = ({currentStore} : any) => {
     const navigation: any = React.useContext(NavigationContext);

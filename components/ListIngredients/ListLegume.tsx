@@ -1,28 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  SafeAreaView,
-  Text,
   StyleSheet,
-  Button,
   View,
-  TextInput,
-  TouchableOpacity,
   ScrollView,
   Pressable,
 } from "react-native";
-import {
-  Formik,
-  FormikHelpers,
-  FormikProps,
-  Form,
-  Field,
-  FieldProps,
-} from "formik";
-import Icon from "react-native-vector-icons/AntDesign";
-import CheeseCard from "../ingredients/CheeseCard";
+
 import LegumeCard from "../ingredients/LegumeCard";
-import { themeColors } from "../../utils/Theme/Colors";
-import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataList";
+import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
 import { getIngrediants } from "../../services/Ingrediant.service";
 
 

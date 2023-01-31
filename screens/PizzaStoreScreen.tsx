@@ -11,12 +11,10 @@ import {
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
-import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 // import SVGImg from "./../assets/pizza.svg";
 import MapView from "react-native-maps";
 import ModalStore from "../components/modals/ModalStore";
-import { Icon } from "react-native-vector-icons/Icon";
 import IconCircle from "react-native-vector-icons/FontAwesome";
 
 const windowWidth = Dimensions.get("window").width;

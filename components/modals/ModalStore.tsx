@@ -12,14 +12,9 @@ import {
   Pressable,
 } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
-import IconStore from "react-native-vector-icons/FontAwesome5";
 
-import DefaultPizza from "../PizzaCards/DefaultPizza";
-import MapView from "react-native-maps";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { themeColors } from "../../utils/Theme/Colors";
 import { ScrollView } from "react-native-gesture-handler";
-import AppText from "../Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
 import { ListStore } from "../../utils/mock/IngrediantFakeData";
 import { Store } from "../../utils/mock/PizzaClientDataList";

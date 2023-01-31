@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, Pressable, Image } from "react-native";
+import React, {  useState } from "react";
+import { Text, StyleSheet, View,  Image } from "react-native";
 
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;

@@ -1,27 +1,21 @@
 import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
-  Text,
   View,
-  Pressable,
   Modal,
   TouchableOpacity,
 } from "react-native";
 
-import Checkbox from "expo-checkbox";
 import { themeColors } from "../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
-import IconExclamation from "react-native-vector-icons/AntDesign";
-import { ScrollView } from "react-native-gesture-handler";
 import PannierHeader from "../components/headers/PannierHeader";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
-import Footer from "../components/footer/Footer";
 import ModePayementCard from "../components/card/ModePayementCard";
 import PanierContentCard from "../components/card/PanierContentCard";
 const windowWidth = Dimensions.get("window").width;
@@ -91,9 +85,7 @@ export const PanierScreen = ({ navigation }: any) => {
           />
         </View>
       </View>
-      <View style={{ height: "10%" }}>
-        <Footer setSelectedTab={setSelectedTab} />
-      </View>
+     
       <View>
         <Modal
           visible={modelHiddenAddress}
@@ -119,7 +111,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    height: "90%",
+    height: "100%",
     width: "100%",
   },
 

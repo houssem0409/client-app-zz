@@ -3,7 +3,6 @@ import {
   Text,
   StyleSheet,
   View,
-  TextInput,
   TouchableOpacity,
 } from "react-native";
 import { Formik } from "formik";

@@ -7,10 +7,8 @@ import {
 } from "react-native";
 
 import CheeseCard from "../ingredients/CheeseCard";
-import { Ingrediant, IngrediantStocked } from "../../utils/mock/PizzaClientDataList";
+import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
 import { getIngrediants } from "../../services/Ingrediant.service";
-import IngrediantsComposition from "./IngrediantsComposition";
-import { listIngrediants } from "../../utils/mock/IngrediantFakeData";
 
 
 const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngrediantList   }: any) => {

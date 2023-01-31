@@ -1,9 +1,7 @@
 import React from "react";
 
-import { Text, StyleProp, TextStyle, View } from "react-native";
+import { View } from "react-native";
 import { TextInput } from "react-native-gesture-handler";
-import font from "../../config/font";
-import { themeColors } from "../../utils/Theme/Colors";
 
 // import font from "../../config/font";
 

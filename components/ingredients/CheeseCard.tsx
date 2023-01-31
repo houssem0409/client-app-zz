@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, Pressable, Image } from "react-native";
+import React, {  useState } from "react";
+import { Text, StyleSheet, View, Image } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
-import SVGimage from "./../../assets/pizza.svg";
 import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 const CheeseCard = ({ props, clickedCheese }: any) => {

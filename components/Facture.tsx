@@ -1,93 +1,171 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  Image,
-  Pressable,
-} from "react-native";
+import { Text, StyleSheet, View, Image, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 
-const Facture = ({ setModalHidden, modalhidden , state , setState , setPrepare }: any) => {
-
-  
+const Facture = ({
+  setModalHidden,
+  modalhidden,
+  state,
+  setState,
+  setPrepare,
+}: any) => {
   return (
-    <View
-      style={[
-        
-        styles.container,
-      ]}
-    >
-        <View style={{alignSelf : "flex-end"}}>
-            <Pressable onPress={() => setModalHidden(false) }><Text>Fermer</Text></Pressable>
-        </View>
-     <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20 , marginTop : 25}}>
-        <AppText fontSize={22} fontWeight={700} style={{fontSize : 22 , fontWeight : "700"}} >
-           Facture n°1 
-        </AppText>
-        <Pressable style={{display : "flex" , flexDirection : "row" , justifyContent : "flex-end" , width : "40%"  , alignItems : "center" }}>
-            <Pressable>
-
-            <AppText fontSize={12} style={{marginRight : 5}}>Télécharger</AppText>
-            </Pressable>
-            <Icon name="angle-double-down"/>
+    <View style={[styles.container]}>
+      <View style={{ alignSelf: "flex-end" }}>
+        <Pressable onPress={() => setModalHidden(false)}>
+          <Text>Fermer</Text>
         </Pressable>
-     </View>
-     <View style={{paddingTop : 30}}>
-        <AppText fontSize={18} fontWeight={400} style={{marginLeft : 20}}>Pizza 28 cm</AppText>
-        <View style={{marginTop : 10}}>
-            <AppText fontSize={14} fontWeight={400} style={{ marginLeft : 20 }}>Topping :</AppText>
-            <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <AppText fontSize={18} fontWeight={400} >
-                Thon
-                </AppText>
-                <AppText fontSize={20} fontWeight={400} >
-                   5700
-                </AppText>
-            </View>
-            <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <AppText fontSize={18} fontWeight={400} >
-                Pepperoni
-                </AppText>
-                <AppText fontSize={20} fontWeight={400}>
-                   2500
-                </AppText>
-            </View>
+      </View>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          marginHorizontal: 20,
+          marginTop: 25,
+        }}
+      >
+        <AppText
+          fontSize={22}
+          fontWeight={700}
+          style={{ fontSize: 22, fontWeight: "700" }}
+        >
+          Facture n°1
+        </AppText>
+        <Pressable
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-end",
+            width: "40%",
+            alignItems: "center",
+          }}
+        >
+          <Pressable>
+            <AppText fontSize={12} style={{ marginRight: 5 }}>
+              Télécharger
+            </AppText>
+          </Pressable>
+          <Icon name="angle-double-down" />
+        </Pressable>
+      </View>
+      <View style={{ paddingTop: 30 }}>
+        <AppText fontSize={18} fontWeight={400} style={{ marginLeft: 20 }}>
+          Pizza 28 cm
+        </AppText>
+        <View style={{ marginTop: 10 }}>
+          <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
+            Topping :
+          </AppText>
+          <View
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              marginHorizontal: 20,
+            }}
+          >
+            <AppText fontSize={18} fontWeight={400}>
+              Thon
+            </AppText>
+            <AppText fontSize={20} fontWeight={400}>
+              5700
+            </AppText>
+          </View>
+          <View
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              marginHorizontal: 20,
+            }}
+          >
+            <AppText fontSize={18} fontWeight={400}>
+              Pepperoni
+            </AppText>
+            <AppText fontSize={20} fontWeight={400}>
+              2500
+            </AppText>
+          </View>
         </View>
-        <View style={{marginTop : 10}}>
-            <AppText fontSize={14} fontWeight={400} style={{ marginLeft : 20 }}>Extra Topping :</AppText>
-            <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <AppText fontSize={18} fontWeight={400}>
-                   Scalope
-                </AppText>
-                <AppText fontSize={20} fontWeight={400}>
-                   8000
-                </AppText>
-            </View>
-            <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20}}>
-                <AppText fontSize={18} fontWeight={400}>
-                Livraison
-                </AppText>
-                <AppText fontSize={20} fontWeight={400}>
-                   3000
-                </AppText>
-            </View>
-           
+        <View style={{ marginTop: 10 }}>
+          <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
+            Extra Topping :
+          </AppText>
+          <View
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              marginHorizontal: 20,
+            }}
+          >
+            <AppText fontSize={18} fontWeight={400}>
+              Scalope
+            </AppText>
+            <AppText fontSize={20} fontWeight={400}>
+              8000
+            </AppText>
+          </View>
+          <View
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              marginHorizontal: 20,
+            }}
+          >
+            <AppText fontSize={18} fontWeight={400}>
+              Livraison
+            </AppText>
+            <AppText fontSize={20} fontWeight={400}>
+              3000
+            </AppText>
+          </View>
         </View>
-     </View>
-        <View style={{height : 0 , width : "90%" , borderWidth : 1 , borderColor : "#e2e2e2" , borderStyle : "solid" , alignSelf : "center" , marginTop : 20}}></View>
-        <View style={{display : "flex" , flexDirection : "row" , justifyContent : "space-between" , marginHorizontal : 20 , marginTop : 10}}>
-            <AppText fontSize={18} fontWeight={700}>Total</AppText>
-            <AppText fontSize={18} fontWeight={700}>19.200</AppText>
-        </View>
-      <View style={{paddingTop : 20 , height : "27%"  , width : "45%" , alignSelf : "center" }}>
-      <Image
-            style={{ height: "100%", width: "100%" , resizeMode: "contain"}}
-            source={require("./../assets/QRcode.png")}
-          />
-     </View>
+      </View>
+      <View
+        style={{
+          height: 0,
+          width: "90%",
+          borderWidth: 1,
+          borderColor: "#e2e2e2",
+          borderStyle: "solid",
+          alignSelf: "center",
+          marginTop: 20,
+        }}
+      ></View>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          marginHorizontal: 20,
+          marginTop: 10,
+        }}
+      >
+        <AppText fontSize={18} fontWeight={700}>
+          Total
+        </AppText>
+        <AppText fontSize={18} fontWeight={700}>
+          19.200
+        </AppText>
+      </View>
+      <View
+        style={{
+          paddingTop: 20,
+          height: "27%",
+          width: "45%",
+          alignSelf: "center",
+        }}
+      >
+        <Image
+          style={{ height: "100%", width: "100%", resizeMode: "contain" }}
+          source={require("./../assets/QRcode.png")}
+        />
+      </View>
     </View>
   );
 };
@@ -176,8 +254,8 @@ const styles = StyleSheet.create({
     paddingLeft: 5,
     paddingRight: 5,
   },
-  smlText : { fontSize: 14, fontWeight: "700" },
-  sizeSelector : {
+  smlText: { fontSize: 14, fontWeight: "700" },
+  sizeSelector: {
     height: 37,
     width: 37,
     backgroundColor: themeColors.primaryColor,
@@ -189,7 +267,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderWidth: 1,
   },
-  personaliserBtn : {
+  personaliserBtn: {
     height: 27,
     width: 94,
     backgroundColor: "#FFF8EF",
@@ -198,8 +276,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  personaliserText : { fontSize: 11, fontWeight: "700" },
-  priceView : {
+  personaliserText: { fontSize: 11, fontWeight: "700" },
+  priceView: {
     height: 60,
     width: "100%",
     display: "flex",
@@ -207,8 +285,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginTop: 10,
   },
-  priceText : { fontWeight: "700", fontSize: 24, marginLeft: 25 },
-  commanderBtn : {
+  priceText: { fontWeight: "700", fontSize: 24, marginLeft: 25 },
+  commanderBtn: {
     height: 48,
     width: 202,
     backgroundColor: themeColors.primaryColor,
@@ -219,6 +297,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  commanderText : { fontSize: 20, fontWeight: "700", lineHeight: 24 }
+  commanderText: { fontSize: 20, fontWeight: "700", lineHeight: 24 },
 });
 export default Facture;
