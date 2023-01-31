@@ -83,23 +83,40 @@ export const CommandesScreen = ({ navigation }: any) => {
       >
         <Icon name="left" size={20} color="black" />
       </Pressable>
-      <View style={{ width: "100%", marginTop: "5%", paddingBottom: 15 }}>
-        <AppText fontSize={22} fontWeight={700} style={{ alignSelf: "center" }}>
-          Commandes
-        </AppText>
-        <View style={styles.HistoriqueText}>
-          <AppText fontSize={12} fontWeight={400}>
-            on the way
+      <View
+        style={{
+          height: "100%",
+          width: "100%",
+          marginTop: "5%",
+          paddingBottom: 15,
+        }}
+      >
+        <View>
+          <AppText
+            fontSize={22}
+            fontWeight={700}
+            style={{ alignSelf: "center" }}
+          >
+            Commandes
           </AppText>
+          <View style={styles.HistoriqueText}>
+            <AppText fontSize={12} fontWeight={400}>
+              on the way
+            </AppText>
+          </View>
         </View>
 
-        <CardCommande onTheWay={true} order={onTheWayOrder} />
+        <View style={{height : "20%"}}>
+          <CardCommande onTheWay={true} order={onTheWayOrder} />
+        </View>
 
         <View style={styles.HistoriqueText}>
           <AppText fontSize={12} fontWeight={400}>
             Historique
           </AppText>
         </View>
+        <View style={{height : "80%"}}>
+
         <ScrollView>
           {data.map((od, index) => (
             <View key={index}>
@@ -119,6 +136,7 @@ export const CommandesScreen = ({ navigation }: any) => {
             </View>
           ))}
         </ScrollView>
+        </View>
       </View>
     </View>
   );

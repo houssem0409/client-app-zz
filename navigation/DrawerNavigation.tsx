@@ -203,6 +203,7 @@ function DrawerNavigation() {
         options={{ drawerLabel: "Commandes" }}
         component={CommandesScreen}
       />
+       {/*
       <Drawer.Screen
         name="Panier"
         options={{ drawerLabel: "Panier" }}
@@ -214,7 +215,7 @@ function DrawerNavigation() {
         name="Root"
         options={{ drawerLabel: "Compte" }}
         component={TabAccountNav}
-      />
+      /> */}
       <Drawer.Screen
         name="RootWallet"
         options={{ drawerLabel: "Wallet" }}

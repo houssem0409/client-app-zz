@@ -7,6 +7,8 @@ import {
   View,
   Pressable,
   Modal,
+  KeyboardAvoidingView,
+  ScrollView,
 } from "react-native";
 import Icon from "react-native-vector-icons/Entypo";
 import IconAnt from "react-native-vector-icons/AntDesign";
@@ -20,8 +22,8 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
-import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export const PizzaOrderScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -40,7 +42,7 @@ export const PizzaOrderScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
+      <View  style={[styles.container]}>
         <View style={{ height: "90%" }}>
           <View style={styles.header}>
             <HomeHeader testId="Header" props={pizzaPriceSize} />
@@ -183,7 +185,6 @@ export const PizzaOrderScreen = () => {
             </View>
           </View>
         </View>
-       
       </View>
       <View>
         <Modal
@@ -192,7 +193,7 @@ export const PizzaOrderScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
+          <View
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
@@ -218,15 +219,17 @@ export const PizzaOrderScreen = () => {
                 }}
               >
                 <Pressable
+                  hitSlop={20}
                   style={{
                     alignSelf: "flex-end",
                     height: 15,
                     width: 15,
+                    marginRight: 5,
                     justifyContent: "flex-start",
                   }}
                   onPress={() => setModalSaveHidden(false)}
                 >
-                  <IconAnt name="close" />
+                  <IconAnt name="close" size={18} />
                 </Pressable>
 
                 <Text
@@ -277,7 +280,7 @@ export const PizzaOrderScreen = () => {
                 </Pressable>
               </View>
             </View>
-          </TouchableOpacity>
+          </View>
         </Modal>
       </View>
       <View>
@@ -287,7 +290,7 @@ export const PizzaOrderScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
+          <View
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
@@ -295,7 +298,7 @@ export const PizzaOrderScreen = () => {
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
             />
-          </TouchableOpacity>
+          </View>
         </Modal>
       </View>
     </View>

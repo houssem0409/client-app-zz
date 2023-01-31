@@ -1,18 +1,11 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  Image,
-  Modal,
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View, Image, Modal } from "react-native";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
 
 import Facture from "../components/Facture";
-import Footer from "../components/footer/Footer";
 import PannierHeader from "../components/headers/PannierHeader";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
@@ -56,9 +49,7 @@ export const OrderAcceptedScreen = () => {
           Annuler la commande
         </AppText>
       </View>
-      <View style={{ height: "10%", backgroundColor: "white" }}>
-        <Footer setSelectedTab={setSelectedTab} />
-      </View>
+    
       <View>
         <Modal
           visible={modalhidden}
@@ -66,16 +57,15 @@ export const OrderAcceptedScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
+          <View
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-            onPress={() => setModalHidden(true)}
           >
             <Facture
               setModalHidden={setModalHidden}
               modalhidden={modalhidden}
             />
-          </TouchableOpacity>
+          </View>
         </Modal>
       </View>
     </View>

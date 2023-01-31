@@ -1,6 +1,16 @@
-import { Ingrediant , Address , User , Panier , Invoice , Status , Product, IngrediantStocked, Store} from "./PizzaClientDataList";
+import {
+  Ingrediant,
+  Address,
+  User,
+  Panier,
+  Invoice,
+  Status,
+  Product,
+  IngrediantStocked,
+  Store,
+} from "./PizzaClientDataList";
 
-export const listIngrediants : IngrediantStocked[]  = [
+export const listIngrediants: IngrediantStocked[] = [
   {
     ingrediantId: "1415255",
     name: "Basilic",
@@ -129,127 +139,134 @@ export const listIngrediants : IngrediantStocked[]  = [
   },
 ];
 
-export const listIngrediantsPizza : Ingrediant[]  = [
-    {
-      ingrediantId: "1415255",
-      name: "Basilic",
-      stock: 5000,
-      type: "Légume",
-      price: 2,
-      count : 2
-    },
-    {
-      ingrediantId: "1415255",
-      name: "Laitue",
-      stock: 5000,
-      type: "Légume",
-      price: 5,
-      count : 2
+export const listIngrediantsPizza: Ingrediant[] = [
+  {
+    ingrediantId: "1415255",
+    name: "Basilic",
+    stock: 5000,
+    type: "Légume",
+    price: 2,
+    count: 2,
+  },
+  {
+    ingrediantId: "1415255",
+    name: "Laitue",
+    stock: 5000,
+    type: "Légume",
+    price: 5,
+    count: 2,
+  },
 
-    },
+  {
+    ingrediantId: "1415255",
+    name: "Champinion",
+    stock: 5000,
+    type: "Légume",
+    price: 2,
+    count: 3,
+  },
 
-    {
-      ingrediantId: "1415255",
-      name: "Champinion",
-      stock: 5000,
-      type: "Légume",
-      price: 2,      
-      count : 3
-    },
+  {
+    ingrediantId: "1415255",
+    name: "Munster",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+    count: 4,
+  },
 
-    {
-      ingrediantId: "1415255",
-      name: "Munster",
-      stock: 5000,
-      type: "Cheese",
-      price: 6,
-      count : 4
+  {
+    ingrediantId: "1415255",
+    name: "Brie de Meaux",
+    stock: 5000,
+    type: "Cheese",
+    price: 6,
+    count: 3,
+  },
+  {
+    ingrediantId: "14141455 ",
+    name: "Scalope",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+    count: 8,
+  },
+  {
+    ingrediantId: "585214",
+    name: "Cordon Blue",
+    stock: 6000,
+    type: "Viande",
+    price: 7,
+    count: 2,
+  },
+];
 
-    },
-
-    {
-      ingrediantId: "1415255",
-      name: "Brie de Meaux",
-      stock: 5000,
-      type: "Cheese",
-      price: 6,
-      count : 3
-
-    },
-    {
-      ingrediantId: "14141455 ",
-      name: "Scalope",
-      stock: 6000,
-      type: "Viande",
-      price: 7,
-      count : 8
-
-    },
-    {
-      ingrediantId: "585214",
-      name: "Cordon Blue",
-      stock: 6000,
-      type: "Viande",
-      price: 7,
-      count : 2
-
-    },
-  ];
-  
+const data = [
+  {
+    id: "1",
+    size: "28",
+    topping: listIngrediantsPizza,
+    extraTopping: listIngrediantsPizza,
+  },
+  {
+    id: "1",
+    size: "28",
+    topping: listIngrediantsPizza,
+    extraTopping: listIngrediantsPizza,
+  },
+];
+export const address1: Address = {
+  addressId: "141452",
+  address: "4020 Avenue Yasser arafet Sahloul",
+  latitude: 14,
+  longtitude: 12,
+};
+export const address2: Address = {
+  addressId: "141452",
+  address: "4020 Avenue Med ali hammi Khzema",
+  latitude: 14,
+  longtitude: 12,
+};
 
 
-export const address1 : Address = {
-    addressId : "141452",
-    address : "4020 Avenue Yasser arafet Sahloul",
-    latitude : 14 , 
-    longtitude : 12,
-}
-export const address2 : Address = {
-    addressId : "141452",
-    address : "4020 Avenue Med ali hammi Khzema",
-    latitude : 14 , 
-    longtitude : 12,
-}
-export const invoice : Invoice = {
-    invoiceId : "1455522",
-    date : "01/01/2023",
-}
+export const product1: Product = {
+  productId: "145222022",
+  price: 8,
+  quantity: 2,
+  ingrediant: listIngrediantsPizza,
+};
+export const product2: Product = {
+  productId: "145222021",
+  price: 8,
+  quantity: 2,
+  ingrediant: listIngrediantsPizza,
+};
+export const panier: Panier = {
+  panierId: "14587477",
+  status: Status.Placed,
+  product: [product1, product2],
+};
+export const store1: Store = {
+  name: "sahloul 4",
+  address: "Rue yesser aarafet 4000 - Sahloul4",
+};
 
-export const product1 : Product = {
-    productId : "145222022",
-    price : 8, 
-    quantity : 2,
-    ingrediant : listIngrediantsPizza
-}
-export const product2 : Product = {
-    productId : "145222021",
-    price : 8, 
-    quantity : 2,
-    ingrediant : listIngrediantsPizza
-}
-export const panier : Panier = {
-    panierId: "14587477",
-    invoice: invoice,
-    status: Status.Placed,
-    product : [product1 , product2]
-}
-export const store1 : Store = {
-  name : "sahloul 4",
-  address : "Rue yesser aarafet 4000 - Sahloul4"
-}
-
-export const store2 : Store = {
-  name : "sahloul 4",
-  address : "Rue yesser aarafet 4000 - Sahloul4"
-}
-export const ListStore : Store[] = [store1 , store2]
-
-export const user : User = {
-   userId : "14125257",
-    name : "killian",
-    lastName : "Mbappé",
-    phoneNumber : 58852211,
-    email : "killian@gmail.com",
-    address : [address1 , address2],
-    panier : panier
-}
+export const store2: Store = {
+  name: "sahloul 4",
+  address: "Rue yesser aarafet 4000 - Sahloul4",
+};
+export const ListStore: Store[] = [store1, store2];
+export const invoice: Invoice = {
+  invoiceId: "1455522",
+  date: "01/01/2023",
+  panier : panier,
+};
+export const user: User = {
+  userId: "14125257",
+  name: "killian",
+  lastName: "Mbappé",
+  phoneNumber: 58852211,
+  email: "killian@gmail.com",
+  address: [address1, address2],
+  panier: panier,
+};

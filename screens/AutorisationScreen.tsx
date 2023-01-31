@@ -12,16 +12,8 @@ import Animated, {
 function AutorisationScreen() {
   const navigation: any = React.useContext(NavigationContext);
 
-  const offset = useSharedValue(0);
-
-  const animatedStyles = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateX: offset.value * 255 }],
-    };
-  });
-
   return (
-    <View style={styles.container}>
+    <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
         <View>
           <Image
@@ -30,18 +22,19 @@ function AutorisationScreen() {
           />
         </View>
       </View>
-      <View style={styles.boddy}>
+      <View testID="body-test-id" style={styles.boddy}>
         <View>
           <Image
             style={styles.localisation}
             source={require("./../assets/localisation.png")}
           />
         </View>
-        <Animated.View style={[styles.autorisationview, animatedStyles]}>
+        <View style={[styles.autorisationview]}>
           <AppText fontSize={14} fontWeight={700}>
             Allow ZZ to access your location
           </AppText>
           <AppButton
+            testID="autorisation-btn-test-id"
             onPress={() => navigation.navigate("Register")}
             title={"Autorisation"}
             color={themeColors.primaryColor}
@@ -51,7 +44,7 @@ function AutorisationScreen() {
             style={styles.button}
             width="49%"
           />
-        </Animated.View>
+        </View>
       </View>
     </View>
   );

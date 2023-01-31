@@ -20,7 +20,6 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import { themeColors } from "../utils/Theme/Colors";
 import ListMain from "../components/ListIngredients/ListMain";
 import AppButton from "../components/Buttons/AppButton";
-import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
 import SizeToppingBar from "../components/SizeToppingBar";
@@ -166,7 +165,6 @@ export const PizzaToppingScreen = () => {
             />
           </View>
         </View>
-      
       </View>
       <View>
         <Modal

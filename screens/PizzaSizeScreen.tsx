@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  Image,
-  Modal,
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View, Image, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
@@ -15,7 +9,6 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 // import SVGImg from "./../assets/pizza.svg";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import SizeToppingBar from "../components/SizeToppingBar";
 
@@ -96,7 +89,6 @@ export const PizzaSizeScreen = () => {
             />
           </View>
         </View>
-      
       </View>
       <View>
         <Modal

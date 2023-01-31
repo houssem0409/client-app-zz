@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useState } from "react";
 import { Text, StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import DefaultPizza from "./DefaultPizza";
@@ -10,13 +10,13 @@ const DefaultPizzaCommande = ({
   setModalHidden,
   setState,
   setPrepare,
+  myQuantity,
+  setMyQuantity,
+  setPizzaSize,
+  pizzaSize,
 }: any) => {
-  const [myQuantity, setMyQuantity] = useState(1);
-  const [pizzaSize, setPizzaSize] = useState("S");
-
-
   return (
-    <View style={[styles.container]}>
+    <View testID="container-test-id" style={[styles.container]}>
       <Pressable style={styles.closebtn} onPress={() => setModalHidden(false)}>
         <Icon name="close" />
       </Pressable>
@@ -29,6 +29,7 @@ const DefaultPizzaCommande = ({
         </AppText>
         <View style={styles.ViewPizzaQuantity}>
           <AppButton
+            testID="minus-btn-test-id"
             onPress={() => {
               setMyQuantity((newQuantity) => myQuantity - 1);
             }}
@@ -44,6 +45,7 @@ const DefaultPizzaCommande = ({
             {myQuantity}
           </AppText>
           <AppButton
+            testID="maximus-btn-test-id"
             onPress={() => {
               setMyQuantity((newQuantity) => myQuantity + 1);
             }}
@@ -64,15 +66,27 @@ const DefaultPizzaCommande = ({
       </View>
       <View style={styles.pizzaSelectSizePersonaliserView}>
         <Pressable style={styles.smallMediumLargebtn}>
-          <Text style={styles.smlText} onPress={() => setPizzaSize("S")}>
-            S
-          </Text>
-          <Text style={styles.smlText} onPress={() => setPizzaSize("M")}>
-            M
-          </Text>
-          <Text style={styles.smlText} onPress={() => setPizzaSize("L")}>
-            L
-          </Text>
+          <Pressable
+            testID="S-btn-test-id"
+            hitSlop={20}
+            onPress={() => setPizzaSize("S")}
+          >
+            <Text style={styles.smlText}>S</Text>
+          </Pressable>
+          <Pressable
+            testID="M-btn-test-id"
+            hitSlop={20}
+            onPress={() => setPizzaSize("M")}
+          >
+            <Text style={styles.smlText}>M</Text>
+          </Pressable>
+          <Pressable
+            testID="L-btn-test-id"
+            hitSlop={20}
+            onPress={() => setPizzaSize("L")}
+          >
+            <Text style={styles.smlText}>L</Text>
+          </Pressable>
         </Pressable>
         <Pressable
           style={styles.personaliserBtn}

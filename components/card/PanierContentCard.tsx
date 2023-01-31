@@ -9,7 +9,6 @@ import {
 import PanierItem from "./PanierItem";
 
 const PanierContentCard = ({ ProductListState }: any) => {
-  console.log(ProductListState);
 
   return (
     <>

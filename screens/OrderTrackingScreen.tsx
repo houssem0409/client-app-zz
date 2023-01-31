@@ -8,7 +8,6 @@ import PannierHeader from "../components/headers/PannierHeader";
 
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import Footer from "../components/footer/Footer";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
@@ -43,9 +42,7 @@ export const OrderTrackingScreen = () => {
       
       </View>
     </View>
-    <View style={{height : "10%" , backgroundColor : "white"}}>
-        <Footer setSelectedTab={setSelectedTab}/>
-    </View>
+  
     </View>
   );
 };

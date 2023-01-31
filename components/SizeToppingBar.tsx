@@ -14,7 +14,7 @@ const SizeToppingBar = ({
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View style={styles.sizetoppingview}>
+    <View testID="container-test-id" style={styles.sizetoppingview}>
       <View style={{ height: "100%", width: "25%" }}></View>
       <View
         style={[
@@ -24,6 +24,7 @@ const SizeToppingBar = ({
       >
         <View style={{ display: "flex", flexDirection: "row" }}>
           <Text
+          testID="size-text-click-test-id"
             style={styles.sizeText}
             onPress={() => {
               setState("size");
@@ -52,6 +53,7 @@ const SizeToppingBar = ({
           Topping
         </Text>
         <Pressable
+        testID="btn-close-modal-test-id"
           style={[
             sellingType == "delivery"
               ? { backgroundColor: themeColors.primaryColor }

@@ -23,7 +23,6 @@ interface User_Address {
 export interface Panier {
   panierId: string;
   product : Product[]
-  invoice: Invoice;
   status: Status;
 }
 
@@ -57,6 +56,7 @@ interface Product_Ingrediant {
 export interface Invoice {
   invoiceId: string;
   date: string;
+  panier : Panier;
 }
 export interface Store {
   name : string,

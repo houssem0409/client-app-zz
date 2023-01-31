@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Text, StyleSheet, View, Image, Pressable } from "react-native";
+import { ScrollView } from "react-native-gesture-handler";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
+import FactureCardItem from "./card/FactureCardItem";
+import { invoice } from "../utils/mock/IngrediantFakeData";
+import { Product } from "../utils/mock/PizzaClientDataList";
+import { totalPrice } from "../utils";
 
 const Facture = ({
   setModalHidden,
@@ -13,12 +18,13 @@ const Facture = ({
 }: any) => {
   return (
     <View style={[styles.container]}>
-      <View style={{ alignSelf: "flex-end" }}>
+      <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
         <Pressable onPress={() => setModalHidden(false)}>
           <Text>Fermer</Text>
         </Pressable>
       </View>
       <View
+        testID="facture-head-test-id"
         style={{
           display: "flex",
           flexDirection: "row",
@@ -51,92 +57,46 @@ const Facture = ({
           <Icon name="angle-double-down" />
         </Pressable>
       </View>
-      <View style={{ paddingTop: 30 }}>
-        <AppText fontSize={18} fontWeight={400} style={{ marginLeft: 20 }}>
-          Pizza 28 cm
-        </AppText>
-        <View style={{ marginTop: 10 }}>
-          <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
-            Topping :
-          </AppText>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginHorizontal: 20,
-            }}
-          >
-            <AppText fontSize={18} fontWeight={400}>
-              Thon
-            </AppText>
-            <AppText fontSize={20} fontWeight={400}>
-              5700
-            </AppText>
+      <View style={{ height: "40%" }}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={{ height: "60%" }}>
+            <View testID="container-products-test-id">
+              {invoice?.panier?.product?.map((pizza: Product, index) => (
+                <View testID="container-product-test-id" key={index}>
+                  <FactureCardItem pizza={pizza} />
+                </View>
+              ))}
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                paddingHorizontal: 20,
+              }}
+            >
+              <AppText fontSize={18} fontWeight={400}>
+                Livraison
+              </AppText>
+              <AppText fontSize={20} fontWeight={400}>
+                3000
+              </AppText>
+            </View>
+            <View
+              style={{
+                height: "0%",
+                width: "90%",
+                borderWidth: 1,
+                borderColor: "#e2e2e2",
+                borderStyle: "solid",
+                alignSelf: "center",
+                marginTop: 20,
+              }}
+            ></View>
           </View>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginHorizontal: 20,
-            }}
-          >
-            <AppText fontSize={18} fontWeight={400}>
-              Pepperoni
-            </AppText>
-            <AppText fontSize={20} fontWeight={400}>
-              2500
-            </AppText>
-          </View>
-        </View>
-        <View style={{ marginTop: 10 }}>
-          <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
-            Extra Topping :
-          </AppText>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginHorizontal: 20,
-            }}
-          >
-            <AppText fontSize={18} fontWeight={400}>
-              Scalope
-            </AppText>
-            <AppText fontSize={20} fontWeight={400}>
-              8000
-            </AppText>
-          </View>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginHorizontal: 20,
-            }}
-          >
-            <AppText fontSize={18} fontWeight={400}>
-              Livraison
-            </AppText>
-            <AppText fontSize={20} fontWeight={400}>
-              3000
-            </AppText>
-          </View>
-        </View>
+        </ScrollView>
       </View>
-      <View
-        style={{
-          height: 0,
-          width: "90%",
-          borderWidth: 1,
-          borderColor: "#e2e2e2",
-          borderStyle: "solid",
-          alignSelf: "center",
-          marginTop: 20,
-        }}
-      ></View>
+
       <View
         style={{
           display: "flex",
@@ -149,8 +109,8 @@ const Facture = ({
         <AppText fontSize={18} fontWeight={700}>
           Total
         </AppText>
-        <AppText fontSize={18} fontWeight={700}>
-          19.200
+        <AppText testID="total-test-id" fontSize={18} fontWeight={700}>
+          {totalPrice(invoice.panier.product)}.000
         </AppText>
       </View>
       <View
@@ -175,7 +135,7 @@ const styles = StyleSheet.create({
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: "90%",
+    height: "85%",
     borderRadius: 15,
     borderStyle: "solid",
     borderColor: themeColors.TextColor,

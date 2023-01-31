@@ -7,8 +7,9 @@ const SelectedIngrediantButtons = ({
   ingrediantType,
 }: any) => {
   return (
-    <View style={styles.pressablesContainer}>
+    <View testID="container-test-id" style={styles.pressablesContainer}>
       <Pressable
+      testID="setLegume-btn-test-id"
         style={
           ingrediantType == "légumes"
             ? {
@@ -37,6 +38,7 @@ const SelectedIngrediantButtons = ({
         <Text style={styles.pressableText}>Légumes</Text>
       </Pressable>
       <Pressable
+      testID="setViande-btn-test-id"
         style={
           ingrediantType == "viande"
             ? {
@@ -65,6 +67,7 @@ const SelectedIngrediantButtons = ({
         <Text style={styles.pressableText}>Viande</Text>
       </Pressable>
       <Pressable
+      testID="setCheese-btn-test-id"
         style={
           ingrediantType == "fromage"
             ? {

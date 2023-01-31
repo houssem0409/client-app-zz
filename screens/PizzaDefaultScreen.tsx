@@ -13,7 +13,6 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import Footer from "../components/footer/Footer";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 
 
@@ -25,7 +24,8 @@ export const PizzaDefaultScreen = () => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
-
+    const [myQuantity, setMyQuantity] = useState(1);
+    const [pizzaSize, setPizzaSize] = useState("S");
   const navigation: any = React.useContext(NavigationContext);
 
   return (
@@ -93,6 +93,10 @@ export const PizzaDefaultScreen = () => {
               state={state}
               setState={setState}
               setPrepare={setPrepare}
+              setPizzaSize={setPizzaSize}
+              setMyQuantity={setMyQuantity}
+              myQuantity={myQuantity}
+              pizzaSize={pizzaSize}
             />
           </TouchableOpacity>
         </Modal>

@@ -3,8 +3,9 @@ import { themeColors } from "../utils/Theme/Colors";
 
 const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
   return (
-    <View style={styles.sizesView}>
+    <View testID="container-test-id" style={styles.sizesView}>
       <Pressable
+      testID="btn-pizza-size-20-test-id"
         style={[
           sellingType == "delivery"
             ? pizzaPriceSize.size == 20
@@ -27,6 +28,7 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
         <Text style={styles.textcm}>4 DT</Text>
       </Pressable>
       <Pressable
+      testID="btn-pizza-size-30-test-id"
         style={[
           sellingType == "delivery"
             ? pizzaPriceSize.size == 30
@@ -43,12 +45,13 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
             : { backgroundColor: themeColors.unSelectedSizeColor },
           styles.btnSize,
         ]}
-        onPress={(e) => handlePizzaSize({ size: 30, price: 6 })}
+        onPress={() => handlePizzaSize({ size: 30, price: 6 })}
       >
         <Text style={styles.textSize}>30 cm</Text>
         <Text style={styles.textcm}>6 DT</Text>
       </Pressable>
       <Pressable
+      testID="btn-pizza-size-40-test-id"
         style={[
           sellingType == "delivery"
             ? pizzaPriceSize.size == 42
@@ -65,7 +68,7 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
             : { backgroundColor: themeColors.unSelectedSizeColor },
           styles.btnSize,
         ]}
-        onPress={(e) => handlePizzaSize({ size: 42, price: 8 })}
+        onPress={() => handlePizzaSize({ size: 42, price: 8 })}
       >
         <Text style={styles.textSize}>42 cm</Text>
         <Text style={styles.textcm}>8 DT</Text>
