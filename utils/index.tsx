@@ -36,5 +36,3 @@ export function pizzaComposition(prod: Product) {
   }
   return "No Ingredients";
 }
-
-

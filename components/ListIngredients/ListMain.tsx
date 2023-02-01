@@ -15,14 +15,8 @@ const ListMain = ({ setClickedCheese, clickedCheese , ingrediantList , setIngred
 
   const scrollView = useRef();
 
-    const getIgrediantList = () => {
-      getIngrediants().then((response) => {
-        setIngrediantList(response)
-      })
-    }
 
   useEffect(() => {
-      getIgrediantList()
   }, [])
     
   return (

@@ -4,8 +4,9 @@ import Icon from "react-native-vector-icons/AntDesign";
 import CardCommande from "../components/CardCommande";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
+import ListCommandesHistorique from "../components/ListCommandesHistorique";
 
-const onTheWayOrder = {
+ const onTheWayOrder = {
   day: "05",
   month: "Déc",
   order: {
@@ -15,7 +16,7 @@ const onTheWayOrder = {
   },
   total: "16.200",
 };
-const data = [
+export const data = [
   {
     day: "26",
     month: "Nov",
@@ -70,8 +71,9 @@ const data = [
 
 export const CommandesScreen = ({ navigation }: any) => {
   return (
-    <View style={styles.container}>
+    <View testID="container-commandes-test-id" style={styles.container}>
       <Pressable
+      testID="go-back-btn-test-id"
         style={{
           height: "8%",
           width: "100%",
@@ -91,7 +93,9 @@ export const CommandesScreen = ({ navigation }: any) => {
           paddingBottom: 15,
         }}
       >
-        <View>
+        <View
+        testID="on-the-way-head-test-id"
+        >
           <AppText
             fontSize={22}
             fontWeight={700}
@@ -106,36 +110,21 @@ export const CommandesScreen = ({ navigation }: any) => {
           </View>
         </View>
 
-        <View style={{height : "20%"}}>
+        <View testID="on-the-way-component-test-id" style={{ height: "20%" }}>
           <CardCommande onTheWay={true} order={onTheWayOrder} />
         </View>
 
-        <View style={styles.HistoriqueText}>
+        <View
+        testID="historique-head-test-id"
+        style={styles.HistoriqueText}>
           <AppText fontSize={12} fontWeight={400}>
             Historique
           </AppText>
         </View>
-        <View style={{height : "80%"}}>
-
-        <ScrollView>
-          {data.map((od, index) => (
-            <View key={index}>
-              <View
-                style={{
-                  width: "90%",
-                  backgroundColor: "#707070",
-                  borderRadius: 0.4,
-                  borderStyle: "solid",
-                  borderColor: "#707070",
-                  borderWidth: 0.4,
-                  alignSelf: "center",
-                }}
-              ></View>
-
-              <CardCommande onTheWay={false} order={od} />
-            </View>
-          ))}
-        </ScrollView>
+        <View testID="historique-components-test-id" style={{ height: "80%" }}>
+          <ScrollView>
+           <ListCommandesHistorique data={data}/>
+          </ScrollView>
         </View>
       </View>
     </View>
@@ -153,6 +142,6 @@ const styles = StyleSheet.create({
     fontWeight: "400",
     alignSelf: "center",
     marginBottom: 10,
-    marginTop: 10,
+    marginTop: 30,
   },
 });

@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  Modal,
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -15,7 +10,6 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 
-
 export const PizzaDefaultScreen = () => {
   const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -24,31 +18,38 @@ export const PizzaDefaultScreen = () => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
-    const [myQuantity, setMyQuantity] = useState(1);
-    const [pizzaSize, setPizzaSize] = useState("S");
+  const [myQuantity, setMyQuantity] = useState(1);
+  const [pizzaSize, setPizzaSize] = useState("S");
   const navigation: any = React.useContext(NavigationContext);
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
+      <View
+        testID="Pizza-default-screen-container-test-id"
+        style={[styles.container]}
+      >
         <View style={{ height: "100%" }}>
-          <View style={styles.header}>
+          <View testID="Pizza-default-header-test-id" style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
-          <View style={styles.head}>
+          <View testID="Pizza-default-head-test-id" style={styles.head}>
             <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
 
-          <View style={{ height: "65%", justifyContent: "center" }}>
+          <View
+            testID="Pizza-default-list-test-id"
+            style={{ height: "65%", justifyContent: "center" }}
+          >
             <DefaultPizzaList
               setModalHidden={setModalHidden}
               sellingType={sellingType}
             />
           </View>
           <View
+            testID="Pizza-default-btn-start-test-id"
             style={{
               height: "25%",
               width: "100%",
@@ -73,50 +74,33 @@ export const PizzaDefaultScreen = () => {
             </View>
           </View>
         </View>
-      
       </View>
-      <View>
-        <Modal
-          visible={modalhidden}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-            onPress={() => setModalHidden(true)}
-          >
-            <DefaultPizzaCommande
-              setModalHidden={setModalHidden}
-              modalhidden={modalhidden}
-              state={state}
-              setState={setState}
-              setPrepare={setPrepare}
-              setPizzaSize={setPizzaSize}
-              setMyQuantity={setMyQuantity}
-              myQuantity={myQuantity}
-              pizzaSize={pizzaSize}
-            />
-          </TouchableOpacity>
-        </Modal>
+      <View testID="Pizza-default-modal-test-id">
+        <DefaultPizzaCommande
+          setModalHidden={setModalHidden}
+          modalhidden={modalhidden}
+          state={state}
+          setState={setState}
+          setPrepare={setPrepare}
+          setPizzaSize={setPizzaSize}
+          setMyQuantity={setMyQuantity}
+          myQuantity={myQuantity}
+          pizzaSize={pizzaSize}
+        />
       </View>
-      <View>
+      <View
+      testID="Pizza-default-modal-edit-address-test-id"
+      >
         <Modal
           visible={modelHiddenAddress}
           transparent={true}
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-          >
-            <ModalEditAddress
-              setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
-            />
-          </TouchableOpacity>
+          <ModalEditAddress
+            setModelHiddenAddress={setModelHiddenAddress}
+            modelHiddenAddress={modelHiddenAddress}
+          />
         </Modal>
       </View>
     </View>

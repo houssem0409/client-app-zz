@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  StyleSheet,
-  
-  View,
-  Image,
-  Pressable,
-} from "react-native";
+import { StyleSheet, View, Image, Pressable } from "react-native";
 
 import Icon from "react-native-vector-icons/AntDesign";
 import IconNext from "react-native-vector-icons/MaterialIcons";
@@ -37,7 +31,7 @@ export const RechargeAccountOtherScreen = ({ navigation }: any) => {
               alignSelf: "flex-end",
             }}
           >
-            <AppText fontSize={22} fontWeight={700} >
+            <AppText fontSize={22} fontWeight={700}>
               Recharge du compte
             </AppText>
           </View>
@@ -49,26 +43,50 @@ export const RechargeAccountOtherScreen = ({ navigation }: any) => {
             height: "15%",
           }}
         >
-          <AppText fontSize={20} fontWeight={700} style={{lineHeight: 24 }}>
+          <AppText fontSize={20} fontWeight={700} style={{ lineHeight: 24 }}>
             Sélectionnez la méthode pour{" "}
           </AppText>
-          <AppText fontSize={20} fontWeight={700} style={{  lineHeight: 24 }}>
+          <AppText fontSize={20} fontWeight={700} style={{ lineHeight: 24 }}>
             recharger le compte
           </AppText>
         </View>
         <View>
           <Pressable style={styles.creditCardBtn}>
-            <AppText fontSize={16} fontWeight={400} style={styles.creditCardText}>Credit card</AppText>
-            <View style={{height : "40%" , width : "20%"  , justifyContent : "flex-end" , alignItems : "flex-end"}}>
+            <AppText
+              fontSize={16}
+              fontWeight={400}
+              style={styles.creditCardText}
+            >
+              Credit card
+            </AppText>
+            <View
+              style={{
+                height: "40%",
+                width: "20%",
+                justifyContent: "flex-end",
+                alignItems: "flex-end",
+              }}
+            >
               <Image
-                style={{ height: "100%", width: "100%", resizeMode: "contain" , alignSelf : "flex-end" }}
+                style={{
+                  height: "100%",
+                  width: "100%",
+                  resizeMode: "contain",
+                  alignSelf: "flex-end",
+                }}
                 source={require("./../assets/visa.png")}
               />
             </View>
           </Pressable>
           <Pressable style={styles.creditCardBtn}>
-            <AppText fontSize={16} fontWeight={400}  style={styles.creditCardText} >Autres</AppText>
-            <IconNext name="navigate-next" size={22}/>
+            <AppText
+              fontSize={16}
+              fontWeight={400}
+              style={styles.creditCardText}
+            >
+              Autres
+            </AppText>
+            <IconNext name="navigate-next" size={22} />
           </Pressable>
         </View>
       </View>
@@ -109,6 +127,6 @@ const styles = StyleSheet.create({
   },
   creditCardText: {
     lineHeight: 19,
-    color : "#100D10"
+    color: "#100D10",
   },
 });

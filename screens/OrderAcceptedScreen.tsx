@@ -23,8 +23,11 @@ export const OrderAcceptedScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View style={{ flex: 1, backgroundColor: "white" }}>
-      <View style={styles.container}>
+    <View
+      testID="OrderAccepted-container-test-id"
+      style={{ flex: 1, backgroundColor: "white" }}
+    >
+      <View testID="screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
           <PannierHeader />
         </View>
@@ -39,6 +42,7 @@ export const OrderAcceptedScreen = () => {
           />
         </View>
         <AppButton
+        testID="open-facture-test-id"
           title="Voir Facture"
           style={styles.FactureButton}
           onPress={() => setModalHidden(true)}
@@ -49,8 +53,8 @@ export const OrderAcceptedScreen = () => {
           Annuler la commande
         </AppText>
       </View>
-    
-      <View>
+
+      <View testID="modal-test-id">
         <Modal
           visible={modalhidden}
           transparent={true}

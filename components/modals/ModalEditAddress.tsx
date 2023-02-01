@@ -4,8 +4,9 @@ import {
   StyleSheet,
   View,
   TextInput,
-
   Pressable,
+  Modal,
+  TouchableOpacity,
 } from "react-native";
 
 import MapView from "react-native-maps";
@@ -22,49 +23,55 @@ const UselessTextInput = (props: any) => {
 };
 const ModalEditAddress = ({
   setModelHiddenAddress,
-
+  modelHiddenAddress,
 }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (
-    <View style={[styles.container]}>
-      <View style={{ alignSelf: "flex-end" }}>
-        <Pressable onPress={() => setModelHiddenAddress(false)}>
-          <Text>Fermer</Text>
-        </Pressable>
-      </View>
-      <View style={styles.modalWrapper}>
-        <Text style={styles.addressText}>Address </Text>
-        <View style={styles.mapWrapper}>
-          <MapView style={styles.map} />
-        </View>
+    
+      <View
+        testID="ModalbackgroundTouch"
+        style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+      >
+        <View style={[styles.container]}>
+          <View style={{ alignSelf: "flex-end" }}>
+            <Pressable onPress={() => setModelHiddenAddress(false)}>
+              <Text>Fermer</Text>
+            </Pressable>
+          </View>
+          <View style={styles.modalWrapper}>
+            <Text style={styles.addressText}>Address </Text>
+            <View style={styles.mapWrapper}>
+              <MapView style={styles.map} />
+            </View>
 
-        <View>
-          <UselessTextInput
-          placeholder="Useless Multiline Placeholder"
-            multiline
-            numberOfLines={4}
-            onChangeText={(text: React.SetStateAction<string>) =>
-              onChangeText(text)
-            }
-            textAlignVertical="top"
-            value={value}
-            style={{
-              padding: 10,
-              height: "60%",
-              width: "90%",
-              borderRadius: 10,
-              borderWidth: 2,
-              borderColor: "bleck",
-              alignSelf: "center",
-              marginTop: 10,
-            }}
-          />
-          <Pressable style={styles.btnSavePressable}>
-            <Text style={styles.btnSaveText}>Save</Text>
-          </Pressable>
+            <View>
+              <UselessTextInput
+                placeholder="Useless Multiline Placeholder"
+                multiline
+                numberOfLines={4}
+                onChangeText={(text: React.SetStateAction<string>) =>
+                  onChangeText(text)
+                }
+                textAlignVertical="top"
+                value={value}
+                style={{
+                  padding: 10,
+                  height: "60%",
+                  width: "90%",
+                  borderRadius: 10,
+                  borderWidth: 2,
+                  borderColor: "bleck",
+                  alignSelf: "center",
+                  marginTop: 10,
+                }}
+              />
+              <Pressable style={styles.btnSavePressable}>
+                <Text style={styles.btnSaveText}>Save</Text>
+              </Pressable>
+            </View>
+          </View>
         </View>
       </View>
-    </View>
   );
 };
 const styles = StyleSheet.create({

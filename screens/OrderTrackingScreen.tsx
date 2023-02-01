@@ -1,9 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
-import {
-  StyleSheet,
-  View,
-} from "react-native";
+import { StyleSheet, View } from "react-native";
 import PannierHeader from "../components/headers/PannierHeader";
 
 import { themeColors } from "../utils/Theme/Colors";
@@ -14,35 +11,38 @@ import ContactWrapperCard from "../components/card/ContactWrapperCard";
 
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
-  const { setSellingType, sellingType, userData, setUserData , selectedTab , setSelectedTab} =
-  React.useContext(TodoContext) as TodoContextType;
+  const {
+    setSellingType,
+    sellingType,
+    userData,
+    setUserData,
+    selectedTab,
+    setSelectedTab,
+  } = React.useContext(TodoContext) as TodoContextType;
 
   return (
-    <View style={{flex : 1 , backgroundColor : "white"}}>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
+      <View testID="order-tracking-container-test-id" style={styles.container}>
+        <View testID="header-test-id" style={styles.header}>
+          <PannierHeader />
+        </View>
+        <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
+          <OrderStatusWrapperCard />
+        </View>
 
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <PannierHeader />
+        <View testID="contact-wrapped-card-test-id" style={styles.ContactWrapper}>
+          <ContactWrapperCard />
+        </View>
+        <View testID="btn-cancel-wrapper-test-id" style={styles.CancelOrderWrapper}>
+          <AppButton
+            style={styles.CancelOrderBtn}
+            title="Annuler l'ordre"
+            fontSize={18}
+            fontWeigth={700}
+            textColor="white"
+          />
+        </View>
       </View>
-      <View style={styles.OrderStatusWrapper}>
-         <OrderStatusWrapperCard />
-      </View>
-
-      <View style={styles.ContactWrapper}>
-       <ContactWrapperCard/>
-      </View>
-      <View style={styles.CancelOrderWrapper}>
-        <AppButton
-        style={styles.CancelOrderBtn}
-        title="Annuler l'ordre"
-        fontSize={18}
-        fontWeigth={700}
-        textColor="white"
-        />
-      
-      </View>
-    </View>
-  
     </View>
   );
 };
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     backgroundColor: themeColors.cancelOrder,
     borderRadius: 6,
-    alignItems : "center"
+    alignItems: "center",
   },
   CancelOrderText: {
     color: "white",

@@ -4,15 +4,22 @@ import {
   StyleSheet,
   View,
   Pressable,
+  TouchableOpacity,
+  Modal,
 } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 
 const ModalFavorite = ({
   setModelHiddenAddress,
-
+  modalFavoriteHidden
 }: any) => {
   return (
+   
+    <View
+      testID="ModalbackgroundTouch"
+      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+    >
     <View style={[styles.container]}>
       <View style={{ alignSelf: "flex-end" , marginBottom : 15 }}>
         <Pressable onPress={() => setModelHiddenAddress(false)}>
@@ -34,6 +41,7 @@ const ModalFavorite = ({
           </View>
         </Pressable>
       </View>
+    </View>
     </View>
   );
 };

@@ -10,6 +10,7 @@ import {
   FlatList,
   Image,
   Pressable,
+  Modal,
 } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 
@@ -34,52 +35,66 @@ const ModalStore = ({
   state,
   setState,
   setPrepare,
+  modelHiddenMapStore,
 }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View style={[styles.container]}>
-      <View
-        testID="btn-close-container-test-id"
-        style={{ flexDirection: "row", width: "100%" }}
-      >
-        <View
-          style={{
-            width: "90%",
-            alignItems: "center",
-            justifyContent: "center",
-            paddingLeft: 40,
-          }}
-        >
-          <View
-            style={{
-              borderWidth: 2,
-              borderStyle: "solid",
-              borderColor: themeColors.primaryColor,
-              backgroundColor: themeColors.primaryColor,
-              borderRadius: 6,
-              width: "20%",
-              alignSelf: "center",
-            }}
-          ></View>
+    <Modal
+      visible={modelHiddenMapStore}
+      transparent={true}
+      animationType="fade"
+      testID="ModalPicker"
+    >
+      <View style={{ height: "100%" }}>
+        <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
+          <ScrollView scrollIndicatorInsets={{ right: 1 }}>
+            <View style={[styles.container]}>
+              <View
+                testID="btn-close-container-test-id"
+                style={{ flexDirection: "row", width: "100%" }}
+              >
+                <View
+                  style={{
+                    width: "90%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    paddingLeft: 40,
+                  }}
+                >
+                  <View
+                    style={{
+                      borderWidth: 2,
+                      borderStyle: "solid",
+                      borderColor: themeColors.primaryColor,
+                      backgroundColor: themeColors.primaryColor,
+                      borderRadius: 6,
+                      width: "20%",
+                      alignSelf: "center",
+                    }}
+                  ></View>
+                </View>
+                <Pressable
+                  testID="btn-close-test-id"
+                  style={{ width: "10%" }}
+                  onPress={() => setModelHiddenAddress(false)}
+                >
+                  <Icon name="close" size={16} />
+                </Pressable>
+              </View>
+              <ScrollView>
+                {ListStore?.map((currentStore: Store, index: any) => (
+                  <View testID="Stores-container-test-id" key={index}>
+                    <CardStore currentStore={currentStore} />
+                  </View>
+                ))}
+              </ScrollView>
+            </View>
+          </ScrollView>
         </View>
-        <Pressable
-          testID="btn-close-test-id"
-          style={{ width: "10%" }}
-          onPress={() => setModelHiddenAddress(false)}
-        >
-          <Icon name="close" size={16} />
-        </Pressable>
       </View>
-      <ScrollView>
-        {ListStore?.map((currentStore: Store, index: any) => (
-          <View testID="Stores-container-test-id" key={index}>
-            <CardStore currentStore={currentStore} />
-          </View>
-        ))}
-      </ScrollView>
-    </View>
+    </Modal>
   );
 };
 const styles = StyleSheet.create({

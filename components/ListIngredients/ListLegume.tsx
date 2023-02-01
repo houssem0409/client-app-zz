@@ -14,14 +14,9 @@ import { getIngrediants } from "../../services/Ingrediant.service";
 const ListLegume = ({ setClickedCheese, clickedCheese  , ingrediantList , setIngrediantList}: any) => {
   const scrollView = useRef();
 
-    const getIgrediantList = () => {
-      getIngrediants().then((response) => {
-        setIngrediantList(response)
-      })
-    }
+   
 
   useEffect(() => {
-      getIgrediantList()
   }, [])
   
   return (

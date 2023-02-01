@@ -15,14 +15,8 @@ const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngr
   const [pizzaQuantity , setPizzaQuantity] = useState(1)
   const scrollView = useRef();
 
-    const getIgrediantList = () => {
-      getIngrediants().then((response ) => {
-        setIngrediantList(response)
-      })
-    }
-
+  
   useEffect(() => {
-      getIgrediantList()
   }, [])
   
   return (

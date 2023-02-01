@@ -24,7 +24,7 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
 import SizeToppingBar from "../components/SizeToppingBar";
 import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
-
+import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = () => {
@@ -39,59 +39,17 @@ export const PizzaToppingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
-  const [ingrediantList, setIngrediantList] = useState<IngrediantStocked[]>();
-
-  const handlePizzaSize = (value: any) => {
-    setPizzaPriceSize(value);
-  };
-
-  const renderItem = ({ item }: any) => {
-    return (
-      <View>
-        <Item item={item} />
-      </View>
-    );
-  };
-  const Item = ({ item }: any) => {
-    return (
-      <Pressable onPress={() => setModalHidden(true)}>
-        <View
-          style={{
-            height: 140,
-            width: 170,
-
-            justifyContent: "center",
-            borderRadius: 5,
-            alignItems: "center",
-            padding: 10,
-            margin: 5,
-            backgroundColor: themeColors.secondaryColor,
-          }}
-        >
-          <DefaultPizza modalhidden={modalhidden} />
-        </View>
-        <Text
-          style={{
-            fontSize: 14,
-            fontWeight: "700",
-            textAlign: "center",
-            justifyContent: "center",
-          }}
-        >
-          {item?.title}{" "}
-        </Text>
-      </Pressable>
-    );
-  };
+  const [ingrediantList, setIngrediantList] =
+    useState<IngrediantStocked[]>(listIngrediants);
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
+      <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "100%" }}>
-          <View style={styles.header}>
+          <View testID="Pizza-topping-header-test-id" style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
-          <View style={styles.head}>
+          <View testID="Pizza-topping-head-test-id" style={styles.head}>
             <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
@@ -99,17 +57,24 @@ export const PizzaToppingScreen = () => {
           </View>
           <View style={{ height: "100%" }}>
             <SizeToppingBar
+              testID="Pizza-topping-sizetopping-test-id"
               setModalFavoriteHidden={setModalFavoriteHidden}
               setState={setState}
               state={state}
               sellingType={sellingType}
             />
 
-            <View style={styles.pizzaWrapper}>
+            <View
+              testID="Pizza-topping-pizza-composition-test-id"
+              style={styles.pizzaWrapper}
+            >
               <PizzaComposition />
             </View>
 
-            <View style={styles.ingrediantSetting}>
+            <View
+              testID="Pizza-topping-ingrediants-settings-test-id"
+              style={styles.ingrediantSetting}
+            >
               <View style={styles.ingrediants}>
                 <View style={styles.ingredients}>
                   {ingrediantType == "fromage" && (
@@ -149,6 +114,7 @@ export const PizzaToppingScreen = () => {
             </View>
 
             <AppButton
+              testID="Pizza-topping-next-btn-test-id"
               onPress={() => navigation.navigate("PizzaOrder")}
               title={"suivant"}
               color={themeColors.primaryColor}
@@ -166,7 +132,7 @@ export const PizzaToppingScreen = () => {
           </View>
         </View>
       </View>
-      <View>
+      <View testID="Pizza-topping-edit-address-modal-test-id">
         <Modal
           visible={modelHiddenAddress}
           transparent={true}
@@ -177,29 +143,31 @@ export const PizzaToppingScreen = () => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-            <ModalEditAddress
-              setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
-            />
+            <Modal
+              visible={modelHiddenAddress}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalEditAddress
+                setModelHiddenAddress={setModelHiddenAddress}
+                modelHiddenAddress={modelHiddenAddress}
+              />
+            </Modal>
           </TouchableOpacity>
         </Modal>
       </View>
-      <View>
+      <View testID="Pizza-topping-favorite-modal-test-id">
         <Modal
           visible={modalFavoriteHidden}
           transparent={true}
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-          >
-            <ModalFavorite
-              setModelHiddenAddress={setModalFavoriteHidden}
-              modelHiddenAddress={modalFavoriteHidden}
-            />
-          </TouchableOpacity>
+          <ModalFavorite
+            setModelHiddenAddress={setModalFavoriteHidden}
+            modelHiddenAddress={modalFavoriteHidden}
+          />
         </Modal>
       </View>
     </View>

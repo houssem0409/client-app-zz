@@ -8,7 +8,7 @@ import {
 import AutorisationScreen from "../AutorisationScreen";
 
 afterEach(cleanup);
-describe("CheeseCard component", () => {
+describe("Autorisation Screen ", () => {
   let mockNavigation: any;
   beforeEach(() => {
     mockNavigation = {

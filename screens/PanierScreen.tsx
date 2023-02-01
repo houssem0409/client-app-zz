@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Modal,
-  TouchableOpacity,
-} from "react-native";
+import { StyleSheet, View, Modal, TouchableOpacity } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
 
@@ -18,6 +13,7 @@ import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import ModePayementCard from "../components/card/ModePayementCard";
 import PanierContentCard from "../components/card/PanierContentCard";
+import { user } from "../utils/mock/IngrediantFakeData";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -33,7 +29,7 @@ export const PanierScreen = ({ navigation }: any) => {
     selectedTab,
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
-  const [panierState, setPanierState] = useState<Panier>(userData.panier);
+  const [panierState, setPanierState] = useState<Panier>(user.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
     panierState.product
   );
@@ -42,17 +38,17 @@ export const PanierScreen = ({ navigation }: any) => {
   useEffect(() => {}, []);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
-      <View style={styles.container}>
-        <View style={styles.header}>
+      <View testID="PanierScreen-container-test-id" style={styles.container}>
+        <View testID="panier-header-test-id" style={styles.header}>
           <PannierHeader props={pizzaPriceSize} />
         </View>
-        <View style={styles.head}>
+        <View testID="head-test-id" style={styles.head}>
           <HomeHead
             setModelHiddenAddress={setModelHiddenAddress}
             modelHiddenAddress={modelHiddenAddress}
           />
         </View>
-        <View style={styles.orderTitle}>
+        <View testID="title-test-id"  style={styles.orderTitle}>
           <AppText fontSize={22} fontWeight={700}>
             Panier
           </AppText>
@@ -60,13 +56,14 @@ export const PanierScreen = ({ navigation }: any) => {
             Order id {panierState.panierId}
           </AppText>
         </View>
-        <View style={{ height: "32%", width: "100%" }}>
+        <View testID="panier-card-test-id" style={{ height: "32%", width: "100%" }}>
           <PanierContentCard ProductListState={ProductListState} />
         </View>
-        <View style={{ height: "24%" }}>
+        <View testID="modePayement-test-id" style={{ height: "24%" }}>
           <ModePayementCard />
         </View>
         <View
+        testID="btn-next-test-id"
           style={{
             height: "8%",
             justifyContent: "space-evenly",
@@ -85,23 +82,18 @@ export const PanierScreen = ({ navigation }: any) => {
           />
         </View>
       </View>
-     
-      <View>
-        <Modal
-          visible={modelHiddenAddress}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-          >
-            <ModalEditAddress
-              setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
-            />
-          </TouchableOpacity>
+
+      <View testID="modal-test-id">
+      <Modal
+      visible={modelHiddenAddress}
+      transparent={true}
+      animationType="fade"
+      testID="ModalPicker"
+    >
+        <ModalEditAddress
+          setModelHiddenAddress={setModelHiddenAddress}
+          modelHiddenAddress={modelHiddenAddress}
+        />
         </Modal>
       </View>
     </View>

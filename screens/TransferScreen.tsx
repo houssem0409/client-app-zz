@@ -67,8 +67,6 @@ export const TransferScreen = ({ navigation }: any) => {
 
   return (
     <>
-   
-   
       <View style={styles.container}>
         <View style={styles.walletWrapper}>
           <Pressable
@@ -110,7 +108,7 @@ export const TransferScreen = ({ navigation }: any) => {
               lineHeight: 50,
               width: 150,
               height: 70,
-              textAlign : "center"
+              textAlign: "center",
             }}
             placeholder="0.00$"
             value={amount}
@@ -167,7 +165,7 @@ export const TransferScreen = ({ navigation }: any) => {
         </Pressable>
       </View>
     </>
-  )
+  );
 };
 const styles = StyleSheet.create({
   container: {

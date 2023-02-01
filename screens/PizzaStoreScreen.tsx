@@ -31,58 +31,40 @@ export const PizzaStoreScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
-        <TouchableOpacity>
-          <View style={styles.header}>
+      <View testID="Pizza-store-container-test-id" style={[styles.container]}>
+        <View>
+          <View testID="Pizza-store-header-test-id" style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
-          <View style={styles.head}>
+          <View testID="Pizza-store-head-test-id" style={styles.head}>
             <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
-          <View style={{ height: "90%", width: "100%" }}>
+          <View testID="Pizza-store-mapView-test-id" style={{ height: "90%", width: "100%" }}>
             <MapView style={styles.map} />
           </View>
-        </TouchableOpacity>
+        </View>
       </View>
-      <View>
-        <Modal
-          visible={modelHiddenAddress}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-          >
-            <ModalEditAddress
-              setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
-            />
-          </TouchableOpacity>
+      <View testID="Pizza-store-modal-edit-address-test-id">
+      <Modal
+      visible={modelHiddenAddress}
+      transparent={true}
+      animationType="fade"
+      testID="ModalPicker"
+    >
+        <ModalEditAddress
+          setModelHiddenAddress={setModelHiddenAddress}
+          modelHiddenAddress={modelHiddenAddress}
+        />
         </Modal>
       </View>
-      <View style={{ backgroundColor: "red" }}>
-        <Modal
-          visible={modelHiddenMapStore}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <View style={{ height: "100%" }}>
-            <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
-              <ScrollView scrollIndicatorInsets={{ right: 1 }}>
-                <ModalStore
-                  setModelHiddenAddress={setModelHiddenMapStore}
-                  modelHiddenAddress={modelHiddenMapStore}
-                />
-              </ScrollView>
-            </View>
-          </View>
-        </Modal>
+      <View testID="modal-store-test-id" style={{ backgroundColor: "red" }}>
+        <ModalStore
+          setModelHiddenAddress={setModelHiddenMapStore}
+          modelHiddenMapStore={modelHiddenMapStore}
+        />
       </View>
       <View
         style={{
@@ -99,7 +81,7 @@ export const PizzaStoreScreen = () => {
       >
         <View style={{ flexDirection: "row" }}>
           <Text style={{ width: "80%" }}></Text>
-          <Pressable onPress={() => setModelHiddenMapStore(true)}>
+          <Pressable testID="circle-btn-test-id" onPress={() => setModelHiddenMapStore(true)}>
             <IconCircle name="circle-o" size={18} />
           </Pressable>
         </View>

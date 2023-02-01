@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Text, StyleSheet, View, Pressable } from "react-native";
+import { Text, StyleSheet, View, Pressable, Modal } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import DefaultPizza from "./DefaultPizza";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -14,8 +14,19 @@ const DefaultPizzaCommande = ({
   setMyQuantity,
   setPizzaSize,
   pizzaSize,
+  modalhidden
 }: any) => {
   return (
+    <Modal
+    visible={modalhidden}
+    transparent={true}
+    animationType="fade"
+    testID="ModalPicker"
+  >
+    <View
+      testID="ModalbackgroundTouch"
+      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+    >
     <View testID="container-test-id" style={[styles.container]}>
       <Pressable style={styles.closebtn} onPress={() => setModalHidden(false)}>
         <Icon name="close" />
@@ -116,6 +127,8 @@ const DefaultPizzaCommande = ({
         </Pressable>
       </View>
     </View>
+    </View>
+    </Modal>
   );
 };
 const styles = StyleSheet.create({

@@ -30,26 +30,26 @@ export const PizzaSizeScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
+      <View testID="Pizza-size-container-test-id" style={[styles.container]}>
         <View style={{ height: "100%" }}>
-          <View style={styles.header}>
+          <View testID="Pizza-size-header-test-id"  style={styles.header}>
             <HomeHeader testId="Header" props={pizzaPriceSize} />
           </View>
-          <View style={styles.head}>
+          <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead
               testId="Head"
               setModelHiddenAddress={setModelHiddenAddress}
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
-          <View style={{ height: "100%" }}>
+          <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
               setState={setState}
               state={state}
               sellingType={sellingType}
             />
-            <View style={styles.viewImage}>
+            <View  style={styles.viewImage}>
               <Image
                 style={
                   pizzaPriceSize.size == 20
@@ -90,40 +90,30 @@ export const PizzaSizeScreen = () => {
           </View>
         </View>
       </View>
-      <View>
+      <View testID="Pizza-size-edit-address-test-id">
         <Modal
           visible={modelHiddenAddress}
           transparent={true}
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-          >
-            <ModalEditAddress
-              setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
-            />
-          </TouchableOpacity>
+          <ModalEditAddress
+            setModelHiddenAddress={setModelHiddenAddress}
+            modelHiddenAddress={modelHiddenAddress}
+          />
         </Modal>
       </View>
-      <View>
+      <View testID="Pizza-size-modalFavorite-test-id">
         <Modal
           visible={modalFavoriteHidden}
           transparent={true}
           animationType="fade"
           testID="ModalPicker"
         >
-          <TouchableOpacity
-            testID="ModalbackgroundTouch"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-          >
-            <ModalFavorite
-              setModelHiddenAddress={setModalFavoriteHidden}
-              modelHiddenAddress={modalFavoriteHidden}
-            />
-          </TouchableOpacity>
+          <ModalFavorite
+            setModelHiddenAddress={setModalFavoriteHidden}
+            modelHiddenAddress={modalFavoriteHidden}
+          />
         </Modal>
       </View>
     </View>
