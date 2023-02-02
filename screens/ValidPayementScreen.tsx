@@ -18,6 +18,7 @@ export const ValidPayementScreen = () => {
   }, []);
   return (
     <View
+    testID="ValidPayement-container-test-id"
       style={{
         height: "100%",
         width: "100%",

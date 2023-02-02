@@ -30,9 +30,15 @@ const ProfileForm = () => {
           }}
           onSubmit={(values) => console.log(values)}
         >
-          {({ handleChange, handleBlur, handleSubmit, values , errors , touched , validateOnChange }) => (
+          {({ handleChange,
+            handleBlur,
+            handleSubmit,
+            values,
+            errors,
+            touched, }) => (
             <View style={styles.viewform}>
               <AppTextInput
+                testID="Profile-form-input-fullname-test-id"
                 textAlignVertical="center"
                 placeholder="Nom et Prénom"
                 inputStyle={styles.textinput}
@@ -41,11 +47,12 @@ const ProfileForm = () => {
                 value={values.fullName}
               />
                {errors.fullName &&
-               <Text style={{ fontSize: 10, color: 'red' , alignSelf : "center" , width : "70%" }}>{errors.fullName}</Text>
+               <Text testID="profile-form-text-error-name-id" style={{ fontSize: 10, color: 'red' , alignSelf : "center" , width : "70%" }}>{errors.fullName}</Text>
                 }
              
 
               <AppTextInput
+              testID="email-test-id"
                 textAlignVertical="center"
                 placeholder="Email"
                 inputStyle={styles.textinput}
@@ -54,9 +61,10 @@ const ProfileForm = () => {
                 value={values.email}
               />
                {(errors.email && touched.email) &&
-               <Text style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.email}</Text>
+               <Text testID="text-error-email-id" style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.email}</Text>
                 }
               <AppTextInput
+               testID="phone-test-id"
                 textAlignVertical="center"
                 placeholder="9800000"
                 inputStyle={styles.textinput}
@@ -65,7 +73,7 @@ const ProfileForm = () => {
                 value={values.phonenumber}
               />
                {errors.phonenumber &&
-               <Text style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.phonenumber}</Text>
+               <Text testID="text-error-phone-id" style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.phonenumber}</Text>
                 }
               
               <TouchableOpacity
@@ -77,6 +85,7 @@ const ProfileForm = () => {
               </TouchableOpacity>
               <View style={{ height: "40%" }}></View>
               <AppButton
+              testID="Profile-form-submit-button-test-id"
                 onPress={() => handleSubmit()}
                 title={"Sauvegarder"}
                 color={themeColors.primaryColor}

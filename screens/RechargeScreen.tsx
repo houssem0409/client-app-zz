@@ -1,12 +1,5 @@
 import React from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Pressable,
-  Share,
-} from "react-native";
+import { StyleSheet, Text, View, Image, Pressable, Share } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
 import Icon from "react-native-vector-icons/AntDesign";
@@ -15,7 +8,6 @@ import IconShare from "react-native-vector-icons/Fontisto";
 import AppText from "../components/Buttons/AppText";
 const windowHeight = Dimensions.get("window").height;
 export const RechargeScreen = ({ navigation }: any) => {
-
   const onShare = async () => {
     try {
       const result = await Share.share({
@@ -37,13 +29,12 @@ export const RechargeScreen = ({ navigation }: any) => {
     }
   };
 
- 
-
   return (
     <>
-      <View style={styles.container}>
+      <View testID="Recharge-screen-container-test-id" style={styles.container}>
         <View style={styles.walletWrapper}>
           <Pressable
+           testID="Recharge-screen-goBack-btn-test-id"
             style={{
               justifyContent: "flex-end",
               width: "20%",
@@ -55,6 +46,7 @@ export const RechargeScreen = ({ navigation }: any) => {
             <Icon name="left" size={20} color="black" />
           </Pressable>
           <View
+          testID="Recharge-screen-title-test-id"
             style={{
               marginLeft: "5%",
               width: "80%",
@@ -66,7 +58,7 @@ export const RechargeScreen = ({ navigation }: any) => {
             </Text>
           </View>
         </View>
-        <View style={styles.soldeViewWrapper}>
+        <View testID="Recharge-screen-solde-wrapper-test-id" style={styles.soldeViewWrapper}>
           <View style={styles.viewSolde}>
             <Text style={styles.soldeText}>
               Laissez le caissier scanner votre code QR après{" "}

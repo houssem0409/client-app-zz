@@ -5,8 +5,8 @@ import ConfirmCode from "../components/ConfirmCode";
 
 export const VerficationCodeScreen = ({ navigation }: any) => {
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
+    <View testID="VerificationCode-container-test-id" style={styles.container}>
+      <View testID="VerificationCode-header-test-id" style={styles.header}>
         <View style={styles.ViewLogo}>
           <Image
             style={styles.Logo}
@@ -14,7 +14,7 @@ export const VerficationCodeScreen = ({ navigation }: any) => {
           />
         </View>
       </View>
-      <View style={styles.boddy}>
+      <View testID="VerificationCode-body-test-id" style={styles.boddy}>
         <View style={styles.viewtext}>
           <AppText fontSize={16} fontWeight={400}>
             Entrer le code de vérification
@@ -24,7 +24,7 @@ export const VerficationCodeScreen = ({ navigation }: any) => {
           <ConfirmCode />
         </View>
       </View>
-      <View style={styles.footer}>
+      <View testID="VerificationCode-footer-test-id" style={styles.footer}>
         <View style={styles.viewpolicy}>
           <View
             style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }}

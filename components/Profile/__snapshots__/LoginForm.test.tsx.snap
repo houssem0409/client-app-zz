@@ -1,0 +1,218 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`login renders same snapShot 1`] = `
+<View>
+  <View
+    style={
+      {
+        "height": 700,
+      }
+    }
+  >
+    <Modal
+      animationType="none"
+      hardwareAccelerated={false}
+      onRequestClose={[Function]}
+      statusBarTranslucent={true}
+      supportedOrientations={
+        [
+          "landscape",
+          "portrait",
+        ]
+      }
+      transparent={true}
+      visible={false}
+    />
+    <View
+      style={
+        {
+          "height": "30%",
+          "justifyContent": "flex-end",
+          "width": "100%",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignSelf": "center",
+            "height": 180,
+            "justifyContent": "flex-end",
+            "width": 180,
+          }
+        }
+      >
+        <Image
+          source={1}
+          style={
+            {
+              "alignSelf": "center",
+              "height": 180,
+              "justifyContent": "center",
+              "resizeMode": "contain",
+              "width": 180,
+            }
+          }
+        />
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "height": "5%",
+        }
+      }
+    />
+    <View
+      style={
+        {
+          "height": "25%",
+          "justifyContent": "center",
+          "width": "100%",
+        }
+      }
+    >
+      <View>
+        <TextInput
+          collapsable={false}
+          handlerTag={1}
+          handlerType="NativeViewGestureHandler"
+          numberOfLines={1}
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          onGestureHandlerEvent={[Function]}
+          onGestureHandlerStateChange={[Function]}
+          placeholder="Téléphone"
+          style={
+            [
+              {
+                "alignSelf": "center",
+                "borderColor": "#A3A3A3",
+                "borderRadius": 5,
+                "borderStyle": "solid",
+                "borderWidth": 2,
+                "height": 40,
+                "padding": 5,
+                "width": "70%",
+              },
+            ]
+          }
+          testID="AppTextInput-test-id"
+          textAlignVertical="center"
+          value=""
+        />
+      </View>
+      <Text
+        style={
+          {
+            "alignSelf": "center",
+            "color": "red",
+            "fontSize": 10,
+            "width": "70%",
+          }
+        }
+      >
+          required(*)
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "height": "33%",
+          "justifyContent": "space-evenly",
+          "width": "100%",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "alignSelf": "center",
+          }
+        }
+      >
+        <Text
+          fontWeigth={700}
+          style={
+            [
+              {
+                "fontFamily": "Montserrat_700Bold",
+              },
+              {
+                "color": "#818181",
+                "fontSize": 16,
+              },
+              {},
+              {
+                "color": "#818181",
+              },
+            ]
+          }
+          testID="AppText-test-id"
+        >
+          Discover as guest
+        </Text>
+      </View>
+      <View
+        style={{}}
+      >
+        <View
+          accessibilityState={
+            {
+              "disabled": false,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "alignSelf": "center",
+              "backgroundColor": "#F9D9B0",
+              "borderRadius": 5,
+              "borderStyle": "solid",
+              "borderWidth": 2,
+              "color": "black",
+              "height": 40,
+              "justifyContent": "center",
+              "opacity": 1,
+              "width": "70%",
+            }
+          }
+          testID="AppButton-test"
+        >
+          <Text
+            numberOfLines={1}
+            style={
+              [
+                {
+                  "fontFamily": "Montserrat_700Bold",
+                },
+                {
+                  "color": "#000000",
+                  "fontSize": 20,
+                },
+                {},
+                {
+                  "color": "#000000",
+                },
+              ]
+            }
+            testID="AppText-wrapper-inside-AppButton"
+          >
+            Start
+          </Text>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;

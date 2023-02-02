@@ -1,0 +1,269 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ProfileForm render renders same snapShot 1`] = `
+<View
+  style={
+    {
+      "height": "100%",
+      "width": "100%",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "height": "100%",
+        "width": "100%",
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Montserrat_700Bold",
+          },
+          {
+            "color": "#000000",
+            "fontSize": 18,
+          },
+          {
+            "alignSelf": "center",
+            "fontSize": 18,
+            "fontWeight": "700",
+            "justifyContent": "center",
+            "lineHeight": 18,
+            "marginBottom": 20,
+            "width": "70%",
+          },
+          {
+            "color": undefined,
+          },
+        ]
+      }
+      testID="AppText-test-id"
+    >
+      Votre profile
+    </Text>
+    <View
+      style={
+        {
+          "display": "flex",
+          "height": "100%",
+        }
+      }
+    >
+      <View>
+        <TextInput
+          collapsable={false}
+          handlerTag={1}
+          handlerType="NativeViewGestureHandler"
+          numberOfLines={1}
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          onGestureHandlerEvent={[Function]}
+          onGestureHandlerStateChange={[Function]}
+          placeholder="Nom et Prénom"
+          style={
+            [
+              {
+                "alignSelf": "center",
+                "borderRadius": 5,
+                "borderStyle": "solid",
+                "borderWidth": 2,
+                "height": 40,
+                "marginTop": 10,
+                "padding": 5,
+                "width": "75%",
+              },
+            ]
+          }
+          testID="Profile-form-input-fullname-test-id"
+          textAlignVertical="center"
+          value=""
+        />
+      </View>
+      <View>
+        <TextInput
+          collapsable={false}
+          handlerTag={2}
+          handlerType="NativeViewGestureHandler"
+          numberOfLines={1}
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          onGestureHandlerEvent={[Function]}
+          onGestureHandlerStateChange={[Function]}
+          placeholder="Email"
+          style={
+            [
+              {
+                "alignSelf": "center",
+                "borderRadius": 5,
+                "borderStyle": "solid",
+                "borderWidth": 2,
+                "height": 40,
+                "marginTop": 10,
+                "padding": 5,
+                "width": "75%",
+              },
+            ]
+          }
+          testID="email-test-id"
+          textAlignVertical="center"
+          value=""
+        />
+      </View>
+      <View>
+        <TextInput
+          collapsable={false}
+          handlerTag={3}
+          handlerType="NativeViewGestureHandler"
+          numberOfLines={1}
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          onGestureHandlerEvent={[Function]}
+          onGestureHandlerStateChange={[Function]}
+          placeholder="9800000"
+          style={
+            [
+              {
+                "alignSelf": "center",
+                "borderRadius": 5,
+                "borderStyle": "solid",
+                "borderWidth": 2,
+                "height": 40,
+                "marginTop": 10,
+                "padding": 5,
+                "width": "75%",
+              },
+            ]
+          }
+          testID="phone-test-id"
+          textAlignVertical="center"
+          value={0}
+        />
+      </View>
+      <View
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "alignSelf": "center",
+            "backgroundColor": "#FFFBF6",
+            "borderRadius": 5,
+            "borderStyle": "solid",
+            "borderWidth": 2,
+            "display": "flex",
+            "flexDirection": "row",
+            "height": 40,
+            "justifyContent": "space-between",
+            "marginTop": 10,
+            "opacity": 1,
+            "padding": 5,
+            "width": "75%",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontFamily": "Montserrat_700Bold",
+              },
+              {
+                "color": "#000000",
+                "fontSize": 20,
+              },
+              {
+                "fontSize": 20,
+                "fontStyle": "normal",
+                "fontWeight": "700",
+                "lineHeight": 24,
+                "textAlign": "center",
+              },
+              {
+                "color": undefined,
+              },
+            ]
+          }
+          testID="AppText-test-id"
+        >
+          Votre addresse
+        </Text>
+        <Text />
+      </View>
+      <View
+        style={
+          {
+            "height": "40%",
+          }
+        }
+      />
+      <View
+        accessibilityState={
+          {
+            "disabled": false,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "alignSelf": "center",
+            "backgroundColor": "#FBE6D0",
+            "borderRadius": 5,
+            "borderStyle": "solid",
+            "borderWidth": 2,
+            "height": 40,
+            "justifyContent": "center",
+            "opacity": 1,
+            "padding": 5,
+            "width": "75%",
+          }
+        }
+        testID="Profile-form-submit-button-test-id"
+      >
+        <Text
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Montserrat_700Bold",
+              },
+              {
+                "color": "#000000",
+                "fontSize": 20,
+              },
+              {},
+              {
+                "color": "#000000",
+              },
+            ]
+          }
+          testID="AppText-wrapper-inside-AppButton"
+        >
+          Sauvegarder
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;

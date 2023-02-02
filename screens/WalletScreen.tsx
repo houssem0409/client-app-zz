@@ -10,9 +10,10 @@ import AppButton from "../components/Buttons/AppButton";
 const windowHeight = Dimensions.get("window").height;
 export const WalletScreen = ({ navigation }: any) => {
   return (
-    <View style={styles.container}>
+    <View testID="Wallet-screen-container-test-id" style={styles.container}>
       <View style={styles.walletWrapper}>
         <Pressable
+          testID="Wallet-screen-btn-goBack-test-id"
           style={{
             justifyContent: "flex-end",
             width: "20%",
@@ -35,7 +36,10 @@ export const WalletScreen = ({ navigation }: any) => {
           </AppText>
         </View>
       </View>
-      <View style={styles.soldeViewWrapper}>
+      <View
+        testID="Wallet-screen-Solde-wrapper-test-id"
+        style={styles.soldeViewWrapper}
+      >
         <View style={styles.viewSolde}>
           <AppText fontSize={18} fontWeight={400} style={{ lineHeight: 22 }}>
             Solde{" "}
@@ -57,6 +61,7 @@ export const WalletScreen = ({ navigation }: any) => {
         </View>
         <View style={styles.buttonsView}>
           <AppButton
+            testID="wallet-screen-btn-recharge-test-id"
             title="Recharger"
             style={styles.buttonRecharger}
             onPress={() => navigation.navigate("Recharge")}
@@ -65,6 +70,7 @@ export const WalletScreen = ({ navigation }: any) => {
           />
 
           <AppButton
+            testID="wallet-screen-btn-transfer-test-id"
             title="Transferer"
             style={styles.buttonRecharger}
             onPress={() => navigation.navigate("Transfer")}

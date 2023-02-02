@@ -4,24 +4,18 @@ import IconPencil from "react-native-vector-icons/Feather";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { TextInput } from "react-native-gesture-handler";
+import { ScrollView, TextInput } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import AppText from "../components/Buttons/AppText";
-
+import {user} from "../utils/mock/IngrediantFakeData"
 export const ProfileScreen = ({ navigation }: any) => {
-  const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
-    selectedTab,
-    setSelectedTab,
-  } = React.useContext(TodoContext) as TodoContextType;
-  const [address, setAddress] = useState(userData.address[0].address);
+
+  const [address, setAddress] = useState(user.address[0].address);
   return (
-    <View style={{ flex: 1 }}>
-      <View style={styles.container}>
+    <View  style={{ flex: 1 }}>
+      <View testID="profile-screeen-container-test-id" style={styles.container}>
         <Pressable
+        testID="Profile-screen-btn-goBack-test-id"
           style={{
             height: 60,
             width: "100%",
@@ -32,7 +26,7 @@ export const ProfileScreen = ({ navigation }: any) => {
           <Icon name="left" size={20} color="black" />
         </Pressable>
 
-        <View style={styles.viewProfileInfo}>
+        <View testID="Profile-screen-title-test-id" style={styles.viewProfileInfo}>
           <AppText
             fontSize={18}
             fontWeight={700}
@@ -40,34 +34,35 @@ export const ProfileScreen = ({ navigation }: any) => {
           >
             Informations de profile
           </AppText>
-          <Pressable onPress={() => navigation.navigate("ProfileEdit")}>
+          <Pressable testID="Profile-screen-btn-edit-test-id" onPress={() => navigation.navigate("ProfileEdit")}>
             <IconPencil name="edit-3" size={22} />
           </Pressable>
         </View>
-        <KeyboardAwareScrollView>
+        <ScrollView >
           <View style={styles.textView}>
-            <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>
-              {userData.name}
+            <AppText testID="Profile-screen-name-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+              {user.name}
             </AppText>
           </View>
           <View style={styles.textView}>
-            <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>
-              {userData.lastName}
+            <AppText testID="Profile-screen-lastname-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+              {user.lastName}
             </AppText>
           </View>
           <View style={styles.textView}>
-            <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>
-              +216 {userData.phoneNumber}
+            <AppText testID="Profile-screen-phone-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+              +216 {user.phoneNumber}
             </AppText>
           </View>
           <View style={styles.textView}>
-            <AppText fontSize={16} fontWeight={700} style={styles.textInfo}>
-              {userData.email}
+            <AppText testID="Profile-screen-email-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+              {user.email}
             </AppText>
           </View>
           <View style={styles.textViewAddress}>
             <View style={styles.textViewWrapper}>
               <TextInput
+              testID="Profile-screen-input-test-id"
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
@@ -77,11 +72,11 @@ export const ProfileScreen = ({ navigation }: any) => {
                 }
               />
             </View>
-            <Pressable style={styles.editView}>
+            <Pressable testID="Profile-screen-edit-address-test-id" style={styles.editView}>
               <Text style={styles.editText}>Edit</Text>
             </Pressable>
           </View>
-        </KeyboardAwareScrollView>
+        </ScrollView>
       </View>
     </View>
   );
@@ -160,3 +155,4 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+

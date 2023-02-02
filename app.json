@@ -29,5 +29,12 @@
     "web": {
       "favicon": "./assets/favicon.png"
     }
-  }
+  },
+  "name": "pizza-app-mobile-client",
+  "plugins": [
+    ["expo-community-flipper"],
+    ["@react-native-community/blur"],
+    ["react-native-localize"],
+    ["react-native-otp-verify"]
+  ]
 }

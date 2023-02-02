@@ -36,6 +36,9 @@ exports[`AppButton renders same snapShot 1`] = `
           "fontSize": 14,
         },
         {},
+        {
+          "color": "#000000",
+        },
       ]
     }
     testID="AppText-wrapper-inside-AppButton"

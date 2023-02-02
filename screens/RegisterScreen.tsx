@@ -7,7 +7,7 @@ function RegisterScreen() {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View style={styles.container}>
+    <View testID="Register-screen-container-test-id" style={styles.container}>
       <View style={styles.header}>
         <View>
           <Image

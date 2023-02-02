@@ -6,7 +6,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import ListCommandesHistorique from "../components/ListCommandesHistorique";
 
- const onTheWayOrder = {
+const onTheWayOrder = {
   day: "05",
   month: "Déc",
   order: {
@@ -73,7 +73,7 @@ export const CommandesScreen = ({ navigation }: any) => {
   return (
     <View testID="container-commandes-test-id" style={styles.container}>
       <Pressable
-      testID="go-back-btn-test-id"
+        testID="commandes-screen-go-back-btn-test-id"
         style={{
           height: "8%",
           width: "100%",
@@ -93,9 +93,7 @@ export const CommandesScreen = ({ navigation }: any) => {
           paddingBottom: 15,
         }}
       >
-        <View
-        testID="on-the-way-head-test-id"
-        >
+        <View testID="commandes-screen-on-the-way-head-test-id">
           <AppText
             fontSize={22}
             fontWeight={700}
@@ -110,20 +108,18 @@ export const CommandesScreen = ({ navigation }: any) => {
           </View>
         </View>
 
-        <View testID="on-the-way-component-test-id" style={{ height: "20%" }}>
+        <View testID="commandes-screen-on-the-way-component-test-id" style={{ height: "20%" }}>
           <CardCommande onTheWay={true} order={onTheWayOrder} />
         </View>
 
-        <View
-        testID="historique-head-test-id"
-        style={styles.HistoriqueText}>
+        <View testID="commandes-screen-historique-head-test-id" style={styles.HistoriqueText}>
           <AppText fontSize={12} fontWeight={400}>
             Historique
           </AppText>
         </View>
-        <View testID="historique-components-test-id" style={{ height: "80%" }}>
+        <View testID="commandes-screen-historique-components-test-id" style={{ height: "80%" }}>
           <ScrollView>
-           <ListCommandesHistorique data={data}/>
+            <ListCommandesHistorique data={data} />
           </ScrollView>
         </View>
       </View>

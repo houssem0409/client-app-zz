@@ -237,6 +237,9 @@ exports[`HomeHead renders same snapShot 1`] = `
               "fontWeight": "700",
               "lineHeight": 16,
             },
+            {
+              "color": undefined,
+            },
           ]
         }
         testID="AppText-test-id"
@@ -256,6 +259,9 @@ exports[`HomeHead renders same snapShot 1`] = `
             {
               "fontSize": 10,
               "fontWeight": "400",
+            },
+            {
+              "color": undefined,
             },
           ]
         }

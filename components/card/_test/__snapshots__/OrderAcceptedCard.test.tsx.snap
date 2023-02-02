@@ -36,6 +36,9 @@ exports[`OrderAcceptedCard test render renders same snapShot 1`] = `
             "fontSize": 22,
           },
           {},
+          {
+            "color": undefined,
+          },
         ]
       }
       testID="AppText-test-id"
@@ -64,6 +67,9 @@ exports[`OrderAcceptedCard test render renders same snapShot 1`] = `
             "fontSize": 16,
           },
           {},
+          {
+            "color": undefined,
+          },
         ]
       }
       testID="AppText-test-id"
@@ -81,6 +87,9 @@ exports[`OrderAcceptedCard test render renders same snapShot 1`] = `
             "fontSize": 16,
           },
           {},
+          {
+            "color": undefined,
+          },
         ]
       }
       testID="AppText-test-id"

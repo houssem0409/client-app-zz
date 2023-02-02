@@ -125,6 +125,9 @@ exports[`HomeHead renders same snapShot 1`] = `
               "lineHeight": 16,
               "marginLeft": 25,
             },
+            {
+              "color": undefined,
+            },
           ]
         }
         testID="AppText-test-id"

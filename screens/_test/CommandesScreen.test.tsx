@@ -4,7 +4,7 @@ import {
   fireEvent,
   cleanup,
   waitFor,
-} from "@testing-library/react-native";
+} from "react-native-testing-library";
 import AutorisationScreen from "../AutorisationScreen";
 import { CommandesScreen } from "../CommandesScreen";
 import {data} from "../CommandesScreen"
@@ -20,13 +20,13 @@ describe("Commandes Screen ", () => {
     React.useContext = jest.fn(() => mockNavigation);
   });
   it("renders correctly", () => {
-    const { getByTestId, queryByTestId } = render(<CommandesScreen />);
+    const { getByTestId} = render(<CommandesScreen />);
 
     const container = getByTestId("container-commandes-test-id");
-    const onTheWayHead = getByTestId("on-the-way-head-test-id");
-    const historiqyeHead = getByTestId("historique-head-test-id");
-    const onTheWayComponent = getByTestId("on-the-way-component-test-id");
-    const historiqueComponents = getByTestId("historique-components-test-id");
+    const onTheWayHead = getByTestId("commandes-screen-on-the-way-head-test-id");
+    const historiqyeHead = getByTestId("commandes-screen-historique-head-test-id");
+    const onTheWayComponent = getByTestId("commandes-screen-on-the-way-component-test-id");
+    const historiqueComponents = getByTestId("commandes-screen-historique-components-test-id");
 
 
     expect(container).toBeTruthy();

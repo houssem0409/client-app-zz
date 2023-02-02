@@ -13,7 +13,7 @@ describe("PanierContentCard", () => {
       <ListCommandesHistorique data={mockData} />
     );
 
-    const containCardCommndes = getByTestId("container-commandes-test-id");
+    const containCardCommndes = getByTestId("container-list-commandes-test-id");
 
     expect(containCardCommndes).toBeTruthy();
   });

@@ -1,0 +1,386 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ProfileForm render renders same snapShot 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#fff",
+        "flex": 1,
+        "height": "90%",
+        "paddingLeft": 30,
+      }
+    }
+    testID="profile-screeen-container-test-id"
+  >
+    <View
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "height": 60,
+          "justifyContent": "flex-end",
+          "width": "100%",
+        }
+      }
+      testID="Profile-screen-btn-goBack-test-id"
+    >
+      <Text />
+    </View>
+    <View
+      style={
+        {
+          "display": "flex",
+          "flexDirection": "row",
+          "height": "15%",
+          "justifyContent": "space-between",
+          "marginTop": 50,
+          "padding": 10,
+          "width": "90%",
+        }
+      }
+      testID="Profile-screen-title-test-id"
+    >
+      <Text
+        style={
+          [
+            {
+              "fontFamily": "Montserrat_700Bold",
+            },
+            {
+              "color": "#000000",
+              "fontSize": 18,
+            },
+            {
+              "fontSize": 18,
+              "fontWeight": "700",
+            },
+            {
+              "color": undefined,
+            },
+          ]
+        }
+        testID="AppText-test-id"
+      >
+        Informations de profile
+      </Text>
+      <View
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        testID="Profile-screen-btn-edit-test-id"
+      >
+        <Text />
+      </View>
+    </View>
+    <RCTScrollView
+      collapsable={false}
+      handlerTag={1}
+      handlerType="NativeViewGestureHandler"
+      onGestureHandlerEvent={[Function]}
+      onGestureHandlerStateChange={[Function]}
+      waitFor={
+        [
+          {
+            "current": null,
+          },
+        ]
+      }
+    >
+      <View>
+        <View
+          style={
+            {
+              "backgroundColor": "#FFFBF6",
+              "borderRadius": 6,
+              "elevation": 20,
+              "height": 48,
+              "justifyContent": "center",
+              "margin": 5,
+              "paddingLeft": 20,
+              "shadowColor": "rgba(0, 0, 0, 0.160784)",
+              "shadowOffset": {
+                "height": 4,
+                "width": -2,
+              },
+              "shadowOpacity": 0.1,
+              "shadowRadius": 3,
+              "width": "80%",
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Montserrat_700Bold",
+                },
+                {
+                  "color": "#000000",
+                  "fontSize": 16,
+                },
+                {
+                  "fontSize": 16,
+                  "margin": 2,
+                },
+                {
+                  "color": undefined,
+                },
+              ]
+            }
+            testID="Profile-screen-name-test-id"
+          >
+            killian
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "#FFFBF6",
+              "borderRadius": 6,
+              "elevation": 20,
+              "height": 48,
+              "justifyContent": "center",
+              "margin": 5,
+              "paddingLeft": 20,
+              "shadowColor": "rgba(0, 0, 0, 0.160784)",
+              "shadowOffset": {
+                "height": 4,
+                "width": -2,
+              },
+              "shadowOpacity": 0.1,
+              "shadowRadius": 3,
+              "width": "80%",
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Montserrat_700Bold",
+                },
+                {
+                  "color": "#000000",
+                  "fontSize": 16,
+                },
+                {
+                  "fontSize": 16,
+                  "margin": 2,
+                },
+                {
+                  "color": undefined,
+                },
+              ]
+            }
+            testID="Profile-screen-lastname-test-id"
+          >
+            Mbappé
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "#FFFBF6",
+              "borderRadius": 6,
+              "elevation": 20,
+              "height": 48,
+              "justifyContent": "center",
+              "margin": 5,
+              "paddingLeft": 20,
+              "shadowColor": "rgba(0, 0, 0, 0.160784)",
+              "shadowOffset": {
+                "height": 4,
+                "width": -2,
+              },
+              "shadowOpacity": 0.1,
+              "shadowRadius": 3,
+              "width": "80%",
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Montserrat_700Bold",
+                },
+                {
+                  "color": "#000000",
+                  "fontSize": 16,
+                },
+                {
+                  "fontSize": 16,
+                  "margin": 2,
+                },
+                {
+                  "color": undefined,
+                },
+              ]
+            }
+            testID="Profile-screen-phone-test-id"
+          >
+            +216 
+            58852211
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "#FFFBF6",
+              "borderRadius": 6,
+              "elevation": 20,
+              "height": 48,
+              "justifyContent": "center",
+              "margin": 5,
+              "paddingLeft": 20,
+              "shadowColor": "rgba(0, 0, 0, 0.160784)",
+              "shadowOffset": {
+                "height": 4,
+                "width": -2,
+              },
+              "shadowOpacity": 0.1,
+              "shadowRadius": 3,
+              "width": "80%",
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "fontFamily": "Montserrat_700Bold",
+                },
+                {
+                  "color": "#000000",
+                  "fontSize": 16,
+                },
+                {
+                  "fontSize": 16,
+                  "margin": 2,
+                },
+                {
+                  "color": undefined,
+                },
+              ]
+            }
+            testID="Profile-screen-email-test-id"
+          >
+            killian@gmail.com
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "#FFFBF6",
+              "borderRadius": 6,
+              "display": "flex",
+              "elevation": 20,
+              "flexDirection": "row",
+              "height": 116,
+              "justifyContent": "space-between",
+              "margin": 5,
+              "paddingLeft": 20,
+              "shadowColor": "rgba(0, 0, 0, 0.160784)",
+              "shadowOffset": {
+                "height": 4,
+                "width": -2,
+              },
+              "shadowOpacity": 0.1,
+              "shadowRadius": 3,
+              "width": "80%",
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "height": "100%",
+                "justifyContent": "center",
+                "padding": 10,
+                "width": "60%",
+              }
+            }
+          >
+            <TextInput
+              collapsable={false}
+              handlerTag={2}
+              handlerType="NativeViewGestureHandler"
+              multiline={true}
+              numberOfLines={4}
+              onChangeText={[Function]}
+              onGestureHandlerEvent={[Function]}
+              onGestureHandlerStateChange={[Function]}
+              testID="Profile-screen-input-test-id"
+              textAlignVertical="top"
+              value="4020 Avenue Yasser arafet Sahloul"
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FBE6D0",
+                "borderRadius": 2,
+                "height": 25,
+                "justifyContent": "center",
+                "margin": 10,
+                "width": 48,
+              }
+            }
+            testID="Profile-screen-edit-address-test-id"
+          >
+            <Text
+              style={
+                {
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                }
+              }
+            >
+              Edit
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;

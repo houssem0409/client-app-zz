@@ -44,8 +44,12 @@ function AppText({
           
         },
         style
-        
+        ,
+        {
+          color : color
+        }
       ]}
+       
       {...otherProps}
     >
       {children}

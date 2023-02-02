@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Keyboard,
+  Modal,
 } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
@@ -19,6 +20,7 @@ import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 import AppTextInput from "../Buttons/AppTextInput";
+import ModalNotification from "../modals/ModalNotification";
 
 const LoginForm = ({ setShowLoading, showLoading }: any) => {
   const [showError, setShowError] = useState<boolean>(false);
@@ -192,6 +194,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
           )}
         </Formik>
       </View>
+ 
     </View>
   );
 };

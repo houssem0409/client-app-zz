@@ -55,6 +55,7 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import AppTextInput from "../components/Buttons/AppTextInput";
+import { ScrollView } from "react-native-gesture-handler";
 
 export const TransferScreen = ({ navigation }: any) => {
   const [amount, setAmount] = useState();
@@ -66,105 +67,113 @@ export const TransferScreen = ({ navigation }: any) => {
   };
 
   return (
-    <>
-      <View style={styles.container}>
-        <View style={styles.walletWrapper}>
-          <Pressable
-            style={{
-              justifyContent: "flex-end",
-              width: "20%",
-              height: 65,
-              marginLeft: 5,
-            }}
-            onPress={() => navigation.navigate("WalletHome")}
-          >
-            <Icon name="left" size={20} color="black" />
-          </Pressable>
-          <View
-            style={{
-              marginLeft: "5%",
-              width: "80%",
-              alignSelf: "flex-end",
-            }}
-          >
-            <AppText fontSize={22} fontWeight={700}>
-              Envoyer de l'argent
-            </AppText>
-          </View>
-        </View>
-        <View
-          style={{
-            height: "15%",
-            width: "100%",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <AppTextInput
-            textAlignVertical="center"
-            inputStyle={{
-              fontSize: 42,
-              fontWeight: "700",
-              lineHeight: 50,
-              width: 150,
-              height: 70,
-              textAlign: "center",
-            }}
-            placeholder="0.00$"
-            value={amount}
-            onChangeText={(text: any) => setAmount(text)}
-          />
-        </View>
-        <View
-          style={{
-            height: "15%",
-            width: "100%",
-            justifyContent: "center",
-            marginLeft: 15,
-          }}
-        >
-          <AppText fontSize={16} fontWeight={400}>
-            Code du récepteur
-          </AppText>
-          <View style={styles.textInputView}>
-            <TextInput placeholder="QR code text" />
-            <Pressable
-              style={{
-                height: "100%",
-                justifyContent: "center",
-                alignItems: "center",
-                width: "10%",
-              }}
-              onPress={() => navigation.navigate("QrCodeScanner")}
-            >
-              <IconScaner name="line-scan" size={22} color="#100D10" />
-            </Pressable>
-          </View>
-        </View>
-        <View style={styles.recentScanView}>
-          <AppText
-            fontSize={16}
-            fontWeight={400}
-            style={{ marginLeft: 10, lineHeight: 19 }}
-          >
-            Recent scanned
-          </AppText>
-          <FlatList
-            data={DATA}
-            renderItem={renderItem}
-            keyExtractor={(item) => item.id}
-            numColumns={2}
-            columnWrapperStyle={{ flex: 1 }}
-          />
-        </View>
+    <View testID="Transfer-screen-container-test-id" style={styles.container}>
+      <View style={styles.walletWrapper}>
         <Pressable
+          testID="Transfer-screen-btn-goBack-test-id"
+          style={{
+            justifyContent: "flex-end",
+            width: "20%",
+            height: 65,
+            marginLeft: 5,
+          }}
+          onPress={() => navigation.navigate("WalletHome")}
+        >
+          <Icon name="left" size={20} color="black" />
+        </Pressable>
+        <View
+          testID="Tansfer-screen-title-test-id"
+          style={{
+            marginLeft: "5%",
+            width: "80%",
+            alignSelf: "flex-end",
+          }}
+        >
+          <AppText fontSize={22} fontWeight={700}>
+            Envoyer de l'argent
+          </AppText>
+        </View>
+      </View>
+      <View
+        testID="Transfer-screen-Qr-code-input-amount-wrapper-test-id"
+        style={{
+          height: "15%",
+          width: "100%",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <AppTextInput
+          textAlignVertical="center"
+          inputStyle={{
+            fontSize: 42,
+            fontWeight: "700",
+            lineHeight: 50,
+            width: 150,
+            height: 70,
+            textAlign: "center",
+          }}
+          placeholder="0.00$"
+          value={amount}
+          onChangeText={(text: any) => setAmount(text)}
+        />
+      </View>
+      <View
+        testID="Transfer-screen-text-input-wrapper-test-id"
+        style={{
+          height: "15%",
+          width: "100%",
+          justifyContent: "center",
+          marginLeft: 15,
+        }}
+      >
+        <AppText fontSize={16} fontWeight={400}>
+          Code du récepteur
+        </AppText>
+        <View style={styles.textInputView}>
+          <TextInput placeholder="QR code text" />
+          <Pressable
+           testID="Transfer-screen-Qr-code-scanner-btn-test-id"
+            style={{
+              height: "100%",
+              justifyContent: "center",
+              alignItems: "center",
+              width: "10%",
+            }}
+            onPress={() => navigation.navigate("QrCodeScanner")}
+          >
+            <IconScaner name="line-scan" size={22} color="#100D10" />
+          </Pressable>
+        </View>
+      </View>
+      <View
+        testID="Transfer-screen-Qr-names-table-test-id"
+        style={styles.recentScanView}
+      >
+        <AppText
+          fontSize={16}
+          fontWeight={400}
+          style={{ marginLeft: 10, lineHeight: 19 }}
+        >
+          Recent scanned
+        </AppText>
+
+        <FlatList
+          data={DATA}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={{ flex: 1 }}
+        />
+        <Pressable
+          testID="Transfer-screen-btn-transfer-test-id"
           style={styles.buttonTransferer}
           onPress={() => navigation.navigate("WalletHome")}
         >
           <Text style={styles.btnRechergerTransferer}>Transferer</Text>
         </Pressable>
       </View>
-    </>
+    </View>
   );
 };
 const styles = StyleSheet.create({
@@ -186,12 +195,13 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderColor: "#2D2D2D",
     alignSelf: "center",
+    marginTop: 10,
   },
   btnRechergerTransferer: { fontSize: 20, fontWeight: "700" },
   walletWrapper: {
     display: "flex",
     flexDirection: "row",
-    height: "10%",
+    height: 70,
     width: "100%",
   },
   textInputView: {
@@ -208,7 +218,7 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
   },
   recentScanView: {
-    height: "42%",
+    height: "45%",
     width: "95%",
     alignSelf: "center",
     marginTop: 15,

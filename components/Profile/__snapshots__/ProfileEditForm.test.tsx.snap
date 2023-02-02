@@ -9,6 +9,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
       "width": "100%",
     }
   }
+  testID="Profile-edit-screen-form-test-id"
 >
   <View
     style={
@@ -35,6 +36,9 @@ exports[`LoginScreen render renders same snapShot 1`] = `
             "lineHeight": 18,
             "marginBottom": 20,
             "width": "70%",
+          },
+          {
+            "color": undefined,
           },
         ]
       }
@@ -242,6 +246,9 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                           "lineHeight": 24,
                           "textAlign": "center",
                         },
+                        {
+                          "color": undefined,
+                        },
                       ]
                     }
                     testID="AppText-test-id"
@@ -306,6 +313,9 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                       "fontSize": 20,
                     },
                     {},
+                    {
+                      "color": "#000000",
+                    },
                   ]
                 }
                 testID="AppText-wrapper-inside-AppButton"

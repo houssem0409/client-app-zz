@@ -35,8 +35,9 @@ export default function QrCodeScanner() {
   const navigation = React.useContext(NavigationContext);
 
   return (
-    <>
+    <View >
       <Pressable
+        testID="qrcode-scanner-go-back-btn-test-id"
         style={{
           height: "12%",
           width: "100%",
@@ -49,6 +50,7 @@ export default function QrCodeScanner() {
         <Icon name="left" size={20} color="black" />
       </Pressable>
       <View
+        testID="bar-code-scanner-test-id"
         style={[
           styles.container,
           {
@@ -64,7 +66,7 @@ export default function QrCodeScanner() {
       {scanned && (
         <Button title="Tap to Scan Again" onPress={() => setScanned(false)} />
       )}
-    </>
+    </View>
   );
 }
 const styles = StyleSheet.create({

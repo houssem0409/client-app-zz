@@ -12,6 +12,9 @@ exports[`AppText renders same snapShot 1`] = `
         "fontSize": 14,
       },
       {},
+      {
+        "color": undefined,
+      },
     ]
   }
   testID="AppText-test-id"

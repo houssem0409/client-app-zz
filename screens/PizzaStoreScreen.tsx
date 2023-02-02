@@ -73,7 +73,7 @@ export const PizzaStoreScreen = () => {
           width: 330,
           backgroundColor: "#FFFFFF",
           alignSelf: "center",
-          marginTop: windowWidth * 0.4,
+          marginTop: windowWidth * 0.55,
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 6,

@@ -49,7 +49,7 @@ const ModalStore = ({
     >
       <View style={{ height: "100%" }}>
         <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
-          <ScrollView scrollIndicatorInsets={{ right: 1 }}>
+          <ScrollView showsVerticalScrollIndicator={false} scrollIndicatorInsets={{ right: 1 }}>
             <View style={[styles.container]}>
               <View
                 testID="btn-close-container-test-id"
@@ -109,6 +109,8 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     padding: 10,
     backgroundColor: "white",
+    borderColor : "black",
+    borderWidth : 2
   },
   storeWrapper: {
     height: 100,

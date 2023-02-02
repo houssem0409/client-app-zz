@@ -7,6 +7,12 @@ import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import TodoProvider from "./utils/Theme/ThemeContext";
+import { defaultStore } from "./store";
+import { Provider } from "react-redux";
+import { injectStore } from "./store/storeInterceptor";
+import { useEffect } from "react";
+import { PersistGate } from "redux-persist/integration/react";
+
 import {
   useFonts,
   Montserrat_100Thin,
@@ -32,7 +38,12 @@ const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
 export default function App() {
-
+  const appStore = defaultStore;
+  useEffect(() => {
+    if (appStore) {
+      injectStore(appStore);
+    }
+  }, [appStore]);
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_200ExtraLight,
@@ -54,9 +65,7 @@ export default function App() {
     Montserrat_900Black_Italic,
   });
 
-  React.useEffect(() => {
-
-  }, [])
+ 
   if (!fontsLoaded) {
     return null;
   } else {
@@ -64,9 +73,13 @@ export default function App() {
     <>
       <StatusBar backgroundColor="white" />
       <TodoProvider>
+      <Provider store={appStore.store}>
+        <PersistGate loading={null} persistor={appStore.persistor}>
         <NavigationContainer>
           <AppNavigator />
         </NavigationContainer>
+        </PersistGate>
+        </Provider>
       </TodoProvider>
     </>
   );
