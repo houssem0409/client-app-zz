@@ -18,7 +18,11 @@ import MapView from "react-native-maps";
 import ModalStore from "../components/modals/ModalStore";
 import IconCircle from "react-native-vector-icons/FontAwesome";
 import { useWindowDimensions } from "react-native-web";
-
+import { ListStore } from "../utils/mock/IngrediantFakeData";
+import CardStore from "../components/card/CardStore";
+import { Store } from "../utils/mock/PizzaClientDataList";
+import { useCallback, useMemo } from "react";
+import BottomSheet from "@gorhom/bottom-sheet";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 
@@ -31,19 +35,35 @@ export const PizzaStoreScreen = () => {
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);
   };
-  const [position, setPosition] = useState({
-    x: 0,
-    y: 0,
-  });
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: (evt, gestureState) => {
-        const newY = Math.min(Math.max(gestureState.dy, -10), 250);
-        setPosition({ x: 0, y: newY });
-      },
-    })
-  ).current;
+  // const MAX_DY = 100;
+  // const [position, setPosition] = useState({
+  //   x: 0,
+  //   y: 0,
+  // });
+  // const panResponder = useRef(
+  //   PanResponder.create({
+  //     onStartShouldSetPanResponder: () => true,
+  //     onPanResponderMove: (evt, gestureState) => {
+  //       if ( gestureState.dy < -10 &&  gestureState.dy > -240.81251525878906) {
+  //         setPosition({ x: 0, y: gestureState.dy });
+  //         console.log("gestureState.dy ====>",gestureState.dy);
+
+  //       }
+  //       return
+  //       console.log("gestureState.dy hhhhhh ====>",gestureState.dy);
+
+  //     },
+  //   })
+  // ).current;
+  const bottomSheetRef = useRef<BottomSheet>(null);
+
+  // variables
+  const snapPoints = useMemo(() => ["25%", "50%"], []);
+
+  // callbacks
+  const handleSheetChanges = useCallback((index: number) => {
+    console.log("handleSheetChanges", index);
+  }, []);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -80,22 +100,22 @@ export const PizzaStoreScreen = () => {
         </Modal>
       </View>
 
-      <View
-        {...panResponder.panHandlers}
-        style={{
-          zIndex: 2,
-          justifyContent : "center",
-          alignItems : "center",
-          alignSelf : "center",
-          position: "absolute",
-          transform: [ { translateY: position.y }],
-        }}
+      <BottomSheet
+        ref={bottomSheetRef}
+        index={1}
+        snapPoints={snapPoints}
+        onChange={handleSheetChanges}
       >
-        <ModalStore
-          setModelHiddenAddress={setModelHiddenMapStore}
-          modelHiddenMapStore={modelHiddenMapStore}
-        />
-      </View>
+        <View style={styles.contentContainer}>
+          <ScrollView>
+            {ListStore?.map((currentStore: Store, index: any) => (
+              <View testID="Stores-container-test-id" key={index}>
+                <CardStore currentStore={currentStore} />
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+      </BottomSheet>
       <View
         style={{
           position: "absolute",
@@ -150,5 +170,9 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     borderRadius: 16,
+  },
+  contentContainer: {
+    flex: 1,
+    alignItems: "center",
   },
 });

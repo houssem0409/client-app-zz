@@ -249,7 +249,15 @@ export const store2: Store = {
   name: "sahloul 4",
   address: "Rue yesser aarafet 4000 - Sahloul4",
 };
-export const ListStore: Store[] = [store1, store2];
+export const store3: Store = {
+  name: "sahloul 4",
+  address: "Rue yesser aarafet 4000 - Sahloul4",
+};
+export const store4: Store = {
+  name: "sahloul 4",
+  address: "Rue yesser aarafet 4000 - Sahloul4",
+};
+export const ListStore: Store[] = [store1, store2 , store3 , store4];
 export const invoice: Invoice = {
   invoiceId: "1455522",
   date: "01/01/2023",

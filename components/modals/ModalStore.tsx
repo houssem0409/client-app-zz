@@ -41,17 +41,8 @@ const ModalStore = ({
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View
-      style={{
-        height: "50%",
-        alignSelf: "flex-end",
-        width: "100%",
-        backgroundColor: "yellow",
-      }}
-    >
-      <View style={{ height: "100%"   }}>
-        <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
-          <ScrollView showsVerticalScrollIndicator={false} scrollIndicatorInsets={{ right: 1 }}>
+
+      
             <View style={[styles.container]}>
               <View
                 testID="btn-close-container-test-id"
@@ -93,10 +84,6 @@ const ModalStore = ({
                 ))}
               </ScrollView>
             </View>
-          </ScrollView>
-        </View>
-      </View>
-    </View>
     // <Modal
     //   visible={modelHiddenMapStore}
     //   transparent={true}
