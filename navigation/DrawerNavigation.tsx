@@ -3,11 +3,9 @@ import "react-native-gesture-handler";
 import * as React from "react";
 import { View, TouchableOpacity, Image, Text } from "react-native";
 
-import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 
-import RegisterScreen from "../screens/RegisterScreen";
 import { CommandesScreen } from "../screens/CommandesScreen";
 // Import Custom Sidebar
 import CustomSidebarMenu from "./CustomSidebarMenu";
@@ -31,9 +29,7 @@ import ChatScreen from "../screens/ChatScreen";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { getUser } from "../services/User.service";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import TabPanierNavigation from "./TabPanierNavigation";
-import TabAccountNav from "./TabAccountNav";
-import QrCodeScanner from "../screens/QrCodeScanner";
+import {QrCodeScanner} from "../screens/QrCodeScanner";
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
 const StackInnerHome = createStackNavigator();

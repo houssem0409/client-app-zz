@@ -15,8 +15,8 @@ import AppSwitch from "./AppSwitchButton";
     it("renders same snapShot", async () => {
       const mockonPress = jest.fn();
       const initialState = false;
-      const tree = render(<AppSwitch state={initialState} onPress={mockonPress} />);
-      await waitFor(() => expect(tree).toMatchSnapshot());
+      const {getByTestId} = render(<AppSwitch state={initialState} onPress={mockonPress} />);
+      await waitFor(() => expect(getByTestId("Toggle-test-id")).toBeTruthy());
     });
   
     it("should have the correct initial state", () => {

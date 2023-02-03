@@ -7,8 +7,9 @@ import AppText from "../Buttons/AppText";
 
 const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
     return(
-        <View style={styles.number}>
+        <View testID="Quantity-card-container-test-id" style={styles.number}>
         <AppButton
+        testID="Quantity-card-minus-btn-test-id"
           onPress={() => {
             const newQuantity = myQuantity - 1;
             setMyQuantity(newQuantity);
@@ -30,6 +31,7 @@ const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
           {myQuantity}
         </AppText>
         <AppButton
+        testID="Quantity-card-maximus-btn-test-id"
           onPress={() => {
             const newQuantity = myQuantity + 1;
             setMyQuantity(newQuantity);

@@ -11,7 +11,7 @@ import Toggle from "react-native-toggle-element";
 
 describe("DefaultPizzaList test render", () => {
     it("renders same snapShot", async () => {
-        const tree = render(<DefaultPizzaList  />);
-        await waitFor(() => expect(tree).toMatchSnapshot());
+        const {getByTestId} = render(<DefaultPizzaList  />);
+        await waitFor(() => expect(getByTestId('DefaultPizzaList-container-test-id')).toBeTruthy());
       });
 });

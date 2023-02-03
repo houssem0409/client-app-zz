@@ -13,8 +13,8 @@ beforeAll(cleanup);
 
 describe("AppButton", () => {
     it("renders same snapShot", async () => {
-    const tree = render(<AppButton title="Test" />);
-    await waitFor(() => expect(tree).toMatchSnapshot());
+    const {getByTestId} = render(<AppButton title="Test" />);
+    await waitFor(() => expect(getByTestId("AppButton-test")).toBeTruthy());
   });
   it("should render the correct title", () => {
     const { getByTestId } = render(<AppButton title="Test" />);

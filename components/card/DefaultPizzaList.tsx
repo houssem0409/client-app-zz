@@ -80,6 +80,7 @@ const DefaultPizzaList = ({setModalHidden , sellingType} : any) => {
     return(
 
         <ScrollView
+        testID="DefaultPizzaList-container-test-id"
         showsVerticalScrollIndicator={false}
         nestedScrollEnabled={true}
         style={{ width: "100%" }}

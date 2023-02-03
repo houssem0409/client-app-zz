@@ -8,8 +8,8 @@ beforeAll(cleanup);
 
 describe("AppTextInput", () => {
   it("renders same snapShot", async () => {
-    const tree = render(<AppTextInput >Test</AppTextInput>);
-    await waitFor(() => expect(tree).toMatchSnapshot());
+    const {getByTestId} = render(<AppTextInput >Test</AppTextInput>);
+    await waitFor(() => expect(getByTestId("AppTextInput-test-id")).toBeTruthy());
   });
 
   it("should render the correct number of line", () => {

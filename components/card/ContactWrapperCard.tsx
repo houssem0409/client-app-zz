@@ -10,9 +10,11 @@ const ContactWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <>
+    <View testID="Conatct-wrapper-container-test-id" style={{ width: "100%", alignSelf: "center", alignItems: "center" }}>
       <Pressable style={styles.ContactDeliveryBtn}>
-        <Text style={styles.ContactText}>Contact the delivery agent</Text>
+        <View style={{ width: "70%" }}>
+          <Text style={styles.ContactText}>Contact the delivery agent</Text>
+        </View>
         <View style={styles.IconsWrapper}>
           <IconPhone name="phone" size={24} />
           <Pressable onPress={() => navigation.navigate("Chat")}>
@@ -21,7 +23,9 @@ const ContactWrapperCard = () => {
         </View>
       </Pressable>
       <Pressable style={styles.ContactDeliveryBtn}>
-        <Text style={styles.ContactText}>Contact us</Text>
+        <View style={{ width: "70%" }}>
+          <Text style={styles.ContactText}>Contact us</Text>
+        </View>
         <View style={styles.IconsWrapper}>
           <IconPhone name="phone" size={24} />
           <Pressable onPress={() => navigation.navigate("Chat")}>
@@ -29,13 +33,11 @@ const ContactWrapperCard = () => {
           </Pressable>
         </View>
       </Pressable>
-    </>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-
-
   ContactDeliveryBtn: {
     height: "30%",
     width: "90%",

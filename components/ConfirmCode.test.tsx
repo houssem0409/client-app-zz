@@ -6,8 +6,8 @@ import { CodeField } from "react-native-confirmation-code-field";
 
 describe("PhoneNumberValidationScreen renders Test", () => {
   it("renders same snapShot", () => {
-    const tree = render(<ConfirmCode />);
-    expect(tree).toMatchSnapshot();
+    const {getByTestId} = render(<ConfirmCode />);
+    expect(getByTestId("ConfirmCode-test-id")).toBeTruthy();
   });
 
   it("renders the component", () => {

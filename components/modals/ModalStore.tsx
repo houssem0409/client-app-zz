@@ -41,13 +41,15 @@ const ModalStore = ({
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <Modal
-      visible={modelHiddenMapStore}
-      transparent={true}
-      animationType="fade"
-      testID="ModalPicker"
+    <View
+      style={{
+        height: "50%",
+        alignSelf: "flex-end",
+        width: "100%",
+        backgroundColor: "yellow",
+      }}
     >
-      <View style={{ height: "100%" }}>
+      <View style={{ height: "100%"   }}>
         <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
           <ScrollView showsVerticalScrollIndicator={false} scrollIndicatorInsets={{ right: 1 }}>
             <View style={[styles.container]}>
@@ -94,7 +96,61 @@ const ModalStore = ({
           </ScrollView>
         </View>
       </View>
-    </Modal>
+    </View>
+    // <Modal
+    //   visible={modelHiddenMapStore}
+    //   transparent={true}
+    //   animationType="fade"
+    //   testID="ModalPicker"
+    // >
+    //   <View style={{ height: "100%" }}>
+    //     <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
+    //       <ScrollView showsVerticalScrollIndicator={false} scrollIndicatorInsets={{ right: 1 }}>
+    //         <View style={[styles.container]}>
+    //           <View
+    //             testID="btn-close-container-test-id"
+    //             style={{ flexDirection: "row", width: "100%" }}
+    //           >
+    //             <View
+    //               style={{
+    //                 width: "90%",
+    //                 alignItems: "center",
+    //                 justifyContent: "center",
+    //                 paddingLeft: 40,
+    //               }}
+    //             >
+    //               <View
+    //                 style={{
+    //                   borderWidth: 2,
+    //                   borderStyle: "solid",
+    //                   borderColor: themeColors.primaryColor,
+    //                   backgroundColor: themeColors.primaryColor,
+    //                   borderRadius: 6,
+    //                   width: "20%",
+    //                   alignSelf: "center",
+    //                 }}
+    //               ></View>
+    //             </View>
+    //             <Pressable
+    //               testID="btn-close-test-id"
+    //               style={{ width: "10%" }}
+    //               onPress={() => setModelHiddenAddress(false)}
+    //             >
+    //               <Icon name="close" size={16} />
+    //             </Pressable>
+    //           </View>
+    //           <ScrollView>
+    //             {ListStore?.map((currentStore: Store, index: any) => (
+    //               <View testID="Stores-container-test-id" key={index}>
+    //                 <CardStore currentStore={currentStore} />
+    //               </View>
+    //             ))}
+    //           </ScrollView>
+    //         </View>
+    //       </ScrollView>
+    //     </View>
+    //   </View>
+    // </Modal>
   );
 };
 const styles = StyleSheet.create({
@@ -109,8 +165,8 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     padding: 10,
     backgroundColor: "white",
-    borderColor : "black",
-    borderWidth : 2
+    borderColor: "black",
+    borderWidth: 2,
   },
   storeWrapper: {
     height: 100,

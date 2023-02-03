@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   StyleSheet,
   TouchableOpacity,
@@ -7,6 +7,7 @@ import {
   Modal,
   Text,
   Pressable,
+  PanResponder,
 } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -16,6 +17,7 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import MapView from "react-native-maps";
 import ModalStore from "../components/modals/ModalStore";
 import IconCircle from "react-native-vector-icons/FontAwesome";
+import { useWindowDimensions } from "react-native-web";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -24,13 +26,27 @@ export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modelHiddenMapStore, setModelHiddenMapStore] = useState(false);
+  const { height } = useWindowDimensions();
 
   const handlePizzaSize = (value: any) => {
     setPizzaPriceSize(value);
   };
+  const [position, setPosition] = useState({
+    x: 0,
+    y: 0,
+  });
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onPanResponderMove: (evt, gestureState) => {
+        const newY = Math.min(Math.max(gestureState.dy, -10), 250);
+        setPosition({ x: 0, y: newY });
+      },
+    })
+  ).current;
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
           <View testID="Pizza-store-header-test-id" style={styles.header}>
@@ -42,25 +58,39 @@ export const PizzaStoreScreen = () => {
               modelHiddenAddress={modelHiddenAddress}
             />
           </View>
-          <View testID="Pizza-store-mapView-test-id" style={{ height: "90%", width: "100%" }}>
+          <View
+            testID="Pizza-store-mapView-test-id"
+            style={{ height: "90%", width: "100%" }}
+          >
             <MapView style={styles.map} />
           </View>
         </View>
       </View>
       <View testID="Pizza-store-modal-edit-address-test-id">
-      <Modal
-      visible={modelHiddenAddress}
-      transparent={true}
-      animationType="fade"
-      testID="ModalPicker"
-    >
-        <ModalEditAddress
-          setModelHiddenAddress={setModelHiddenAddress}
-          modelHiddenAddress={modelHiddenAddress}
-        />
+        <Modal
+          visible={modelHiddenAddress}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalEditAddress
+            setModelHiddenAddress={setModelHiddenAddress}
+            modelHiddenAddress={modelHiddenAddress}
+          />
         </Modal>
       </View>
-      <View testID="modal-store-test-id" style={{ backgroundColor: "red" }}>
+
+      <View
+        {...panResponder.panHandlers}
+        style={{
+          zIndex: 2,
+          justifyContent : "center",
+          alignItems : "center",
+          alignSelf : "center",
+          position: "absolute",
+          transform: [ { translateY: position.y }],
+        }}
+      >
         <ModalStore
           setModelHiddenAddress={setModelHiddenMapStore}
           modelHiddenMapStore={modelHiddenMapStore}
@@ -77,11 +107,15 @@ export const PizzaStoreScreen = () => {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 6,
+          zIndex: 2,
         }}
       >
         <View style={{ flexDirection: "row" }}>
           <Text style={{ width: "80%" }}></Text>
-          <Pressable testID="circle-btn-test-id" onPress={() => setModelHiddenMapStore(true)}>
+          <Pressable
+            testID="circle-btn-test-id"
+            onPress={() => setModelHiddenMapStore(true)}
+          >
             <IconCircle name="circle-o" size={18} />
           </Pressable>
         </View>

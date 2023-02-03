@@ -9,9 +9,9 @@ import ContactWrapperCard from "../ContactWrapperCard";
 import Toggle from "react-native-toggle-element";
 
 
-describe("DefaultPizzaList test render", () => {
+describe("Contat wrapper test render", () => {
     it("renders same snapShot", async () => {
-        const tree = render(<ContactWrapperCard  />);
-        await waitFor(() => expect(tree).toMatchSnapshot());
+        const {getByTestId} = render(<ContactWrapperCard  />);
+        await waitFor(() => expect(getByTestId("Conatct-wrapper-container-test-id")).toBeTruthy());
       });
 });

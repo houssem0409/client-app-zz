@@ -9,7 +9,7 @@ import { BarCodeScanner } from "expo-barcode-scanner";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 
-export default function QrCodeScanner() {
+export const QrCodeScanner = () => {
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
 
@@ -35,7 +35,7 @@ export default function QrCodeScanner() {
   const navigation = React.useContext(NavigationContext);
 
   return (
-    <View >
+    <View testID="qrCode-scanner-container-test-id" >
       <Pressable
         testID="qrcode-scanner-go-back-btn-test-id"
         style={{

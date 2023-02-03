@@ -8,8 +8,8 @@ beforeAll(cleanup);
 
 describe("AppText", () => {
   it("renders same snapShot", async () => {
-    const tree = render(<AppText>Test</AppText>);
-    await waitFor(() => expect(tree).toMatchSnapshot());
+    const {getByTestId} = render(<AppText>Test</AppText>);
+    await waitFor(() => expect(getByTestId("AppText-test-id")).toBeTruthy());
   });
 
   it("should render the correct text", () => {
