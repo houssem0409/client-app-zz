@@ -182,7 +182,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                     onPress={() => handleSubmit()}
                     title={"Start"}
                     color={themeColors.primaryColor}
-                    textColor={themeColors.TextColor}
+                    textColor={themeColors.whiteColor}
                     fontSize={20}
                     fontWeigth={700}
                     style={styles.button}
@@ -194,7 +194,6 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
           )}
         </Formik>
       </View>
- 
     </View>
   );
 };
@@ -252,7 +251,8 @@ const styles = StyleSheet.create({
   },
   button: {
     justifyContent: "center",
-    backgroundColor: "#F9D9B0",
+    backgroundColor: themeColors.btnGreen,
+    borderColor : themeColors.btnGreen,
     height: 40,
     width: "70%",
     alignSelf: "center",

@@ -17,13 +17,13 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
           style={[
             clickedCheese?.name == props?.name
               ? {
-                  backgroundColor: themeColors.secondaryColor,
+                  backgroundColor: themeColors.secondaryPink,
                   borderRadius: 5,
-                  borderColor: themeColors.primaryColor,
+                  borderColor: themeColors.primaryPink,
                   borderStyle: "solid",
                   borderWidth: 4,
                 }
-              : { backgroundColor: themeColors.primaryColor },
+              : { backgroundColor: themeColors.primaryPink },
             styles.wrapper,
           ]}
         >
@@ -159,7 +159,7 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
                 setMyQuantity(newQuantity);
               }}
               title={"+"}
-              color={themeColors.primaryColor}
+              color={themeColors.primaryPink}
               textColor={themeColors.TextColor}
               fontSize={18}
               fontWeigth={700}
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     zIndex: 2,
     justifyContent: "flex-start",
-    borderBottomColor: themeColors.primaryColor,
+    borderBottomColor: themeColors.primaryPink,
     borderStyle: "solid",
     borderBottomWidth: 4,
   },
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   moinsBtn: {
     height: 22,
     width: 22,
-    backgroundColor: themeColors.primaryColor,
+    backgroundColor: themeColors.yellowGold,
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",

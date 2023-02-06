@@ -1,7 +1,14 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect } from "react";
-import { StyleSheet, View, Pressable, ScrollView, Text, TouchableOpacity } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+} from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Icon from "react-native-vector-icons/AntDesign";
 import AppButton from "../components/Buttons/AppButton";
@@ -32,157 +39,160 @@ export const ProfileEditScreen = () => {
         >
           <Icon name="left" size={20} color="black" />
         </Pressable>
-        <View testID="Profile-edit-screen-form-test-id" style={styles.container}>
-      <View style={styles.formwrapper}>
-        <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
-          Informations de profile
-        </AppText>
-
-        <Formik
-          validationSchema={infoProfileValidationSchema}
-          validateOnMount
-          initialValues={{
-            fullName: "",
-            email: "",
-            phonenumber: "",
-            address: "",
-          }}
-          onSubmit={(values) => console.log(values)}
+        <View
+          testID="Profile-edit-screen-form-test-id"
+          style={styles.container}
         >
-          {({
-            handleChange,
-            handleBlur,
-            handleSubmit,
-            values,
-            errors,
-            touched,
-          }) => (
-            <KeyboardAwareScrollView>
-              <View style={styles.viewform}>
-                <View style={{ height: "80%", paddingBottom: 10 }}>
-                  <ScrollView showsVerticalScrollIndicator={false}>
-                    <AppTextInput
-                      testID="input-fullname-test-id"
-                      textAlignVertical="center"
-                      placeholder="Nom et Prénom"
-                      inputStyle={styles.textinput}
-                      onChangeText={handleChange("fullName")}
-                      onBlur={() => handleBlur("fullName")}
-                      value={values.fullName}
-                    />
-                    {errors.fullName && (
-                      <Text
-                        testID="text-error-name-id"
-                        style={{
-                          fontSize: 10,
-                          color: "red",
-                          alignSelf: "center",
-                          width: "70%",
-                        }}
-                      >
-                        {errors.fullName}
-                      </Text>
-                    )}
-                    <AppTextInput
-                      testID="phone-test-id"
-                      textAlignVertical="center"
-                      onChangeText={handleChange("phonenumber")}
-                      inputStyle={styles.textinput}
-                      placeholder="9800000"
-                      onBlur={() => handleBlur("phonenumber")}
-                    />
-                    {errors.phonenumber && (
-                      <Text
-                        testID="text-error-phone-id"
-                        style={{
-                          fontSize: 10,
-                          color: "red",
-                          alignSelf: "center",
-                          width: "70%",
-                        }}
-                      >
-                        {errors.phonenumber}
-                      </Text>
-                    )}
-                    <AppTextInput
-                      testID="email-test-id"
-                      textAlignVertical="center"
-                      placeholder="Email"
-                      inputStyle={styles.textinput}
-                      onChangeText={handleChange("email")}
-                      onBlur={() => handleBlur("email")}
-                      value={values.email}
-                    />
-                    {errors.email && (
-                      <Text
-                        testID="text-error-email-id"
-                        style={{
-                          fontSize: 10,
-                          color: "red",
-                          alignSelf: "center",
-                          width: "70%",
-                        }}
-                      >
-                        {errors.email}
-                      </Text>
-                    )}
+          <View style={styles.formwrapper}>
+            <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
+              Informations de profile
+            </AppText>
 
-                    <AppTextInput
-                      textAlignVertical="top"
-                      placeholder="Address"
-                      inputStyle={styles.textinputAddress}
-                      onChangeText={handleChange("address")}
-                      onBlur={() => handleBlur("address")}
-                      value={values.address}
-                    />
-                    {errors.address && touched.address && (
-                      <Text
-                        style={{
-                          fontSize: 10,
-                          color: "red",
-                          alignSelf: "center",
-                          width: "70%",
-                        }}
-                      >
-                        {errors.address}
-                      </Text>
-                    )}
+            <Formik
+              validationSchema={infoProfileValidationSchema}
+              validateOnMount
+              initialValues={{
+                fullName: "",
+                email: "",
+                phonenumber: "",
+                address: "",
+              }}
+              onSubmit={(values) => console.log(values)}
+            >
+              {({
+                handleChange,
+                handleBlur,
+                handleSubmit,
+                values,
+                errors,
+                touched,
+              }) => (
+                <KeyboardAwareScrollView>
+                  <View style={styles.viewform}>
+                    <View style={{ height: "80%", paddingBottom: 10 }}>
+                      <ScrollView showsVerticalScrollIndicator={false}>
+                        <AppTextInput
+                          testID="input-fullname-test-id"
+                          textAlignVertical="center"
+                          placeholder="Nom et Prénom"
+                          inputStyle={styles.textinput}
+                          onChangeText={handleChange("fullName")}
+                          onBlur={() => handleBlur("fullName")}
+                          value={values.fullName}
+                        />
+                        {errors.fullName && (
+                          <Text
+                            testID="text-error-name-id"
+                            style={{
+                              fontSize: 10,
+                              color: "red",
+                              alignSelf: "center",
+                              width: "70%",
+                            }}
+                          >
+                            {errors.fullName}
+                          </Text>
+                        )}
+                        <AppTextInput
+                          testID="phone-test-id"
+                          textAlignVertical="center"
+                          onChangeText={handleChange("phonenumber")}
+                          inputStyle={styles.textinput}
+                          placeholder="9800000"
+                          onBlur={() => handleBlur("phonenumber")}
+                        />
+                        {errors.phonenumber && (
+                          <Text
+                            testID="text-error-phone-id"
+                            style={{
+                              fontSize: 10,
+                              color: "red",
+                              alignSelf: "center",
+                              width: "70%",
+                            }}
+                          >
+                            {errors.phonenumber}
+                          </Text>
+                        )}
+                        <AppTextInput
+                          testID="email-test-id"
+                          textAlignVertical="center"
+                          placeholder="Email"
+                          inputStyle={styles.textinput}
+                          onChangeText={handleChange("email")}
+                          onBlur={() => handleBlur("email")}
+                          value={values.email}
+                        />
+                        {errors.email && (
+                          <Text
+                            testID="text-error-email-id"
+                            style={{
+                              fontSize: 10,
+                              color: "red",
+                              alignSelf: "center",
+                              width: "70%",
+                            }}
+                          >
+                            {errors.email}
+                          </Text>
+                        )}
 
-                    <TouchableOpacity
-                      style={styles.adressecontainer}
-                      onPress={() => {}}
-                    >
-                      <AppText
+                        <AppTextInput
+                          textAlignVertical="top"
+                          placeholder="Address"
+                          inputStyle={styles.textinputAddress}
+                          onChangeText={handleChange("address")}
+                          onBlur={() => handleBlur("address")}
+                          value={values.address}
+                        />
+                        {errors.address && touched.address && (
+                          <Text
+                            style={{
+                              fontSize: 10,
+                              color: "red",
+                              alignSelf: "center",
+                              width: "70%",
+                            }}
+                          >
+                            {errors.address}
+                          </Text>
+                        )}
+
+                        <TouchableOpacity
+                          style={styles.adressecontainer}
+                          onPress={() => {}}
+                        >
+                          <AppText
+                            fontSize={20}
+                            fontWeight={700}
+                            style={styles.submitadresse}
+                          >
+                            Add address
+                          </AppText>
+                          <Icon name="home" size={20} color="#887700" />
+                        </TouchableOpacity>
+                      </ScrollView>
+                    </View>
+
+                    <View style={{ height: "20%", width: "100%" }}>
+                      <AppButton
+                        testID="submit-button-test-id"
+                        onPress={() => handleSubmit()}
+                        title={"Sauvegarder"}
+                        color={themeColors.primaryColor}
+                        textColor={themeColors.whiteColor}
                         fontSize={20}
-                        fontWeight={700}
-                        style={styles.submitadresse}
-                      >
-                        Add address
-                      </AppText>
-                      <Icon name="home" size={20} color="#887700" />
-                    </TouchableOpacity>
-                  </ScrollView>
-                </View>
-
-                <View style={{ height: "20%", width: "100%" }}>
-                  <AppButton
-                    testID="submit-button-test-id"
-                    onPress={() => handleSubmit()}
-                    title={"Sauvegarder"}
-                    color={themeColors.primaryColor}
-                    textColor={themeColors.TextColor}
-                    fontSize={20}
-                    fontWeigth="700"
-                    style={styles.sauvegardecontainer}
-                    width="49%"
-                  />
-                </View>
-              </View>
-            </KeyboardAwareScrollView>
-          )}
-        </Formik>
-      </View>
-    </View>
+                        fontWeigth="700"
+                        style={styles.sauvegardecontainer}
+                        width="49%"
+                      />
+                    </View>
+                  </View>
+                </KeyboardAwareScrollView>
+              )}
+            </Formik>
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -211,6 +221,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
+    borderColor : "#A5A5A5"
   },
   submitadresse: {
     fontSize: 20,
@@ -248,7 +259,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
-    backgroundColor: themeColors.primaryColor,
+    backgroundColor: themeColors.btnGreen,
+    borderColor : themeColors.btnGreen
   },
   submitsauvgarde: {
     fontSize: 20,
@@ -273,5 +285,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
+    borderColor : "#A5A5A5",
+    
   },
 });

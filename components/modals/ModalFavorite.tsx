@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     height: 104,
     width: "90%",
     alignSelf: "center",
-    backgroundColor: themeColors.secondaryColor,
+    backgroundColor: themeColors.favoriteCardColor,
     justifyContent: "space-evenly",
     borderRadius: 9,
     borderColor: themeColors.primaryColor,

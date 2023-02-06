@@ -74,8 +74,8 @@ const SaveAsFavoriteCard = ({
           <Pressable
             style={[
               sellingType == "delivery"
-                ? { backgroundColor: themeColors.primaryColor }
-                : { backgroundColor: themeColors.primaryViolet },
+                ? { backgroundColor: themeColors.yellowGold }
+                : { backgroundColor: themeColors.yellowGold },
               {
                 width: 295,
                 height: 48,

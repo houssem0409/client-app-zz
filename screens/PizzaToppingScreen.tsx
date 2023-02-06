@@ -117,14 +117,14 @@ export const PizzaToppingScreen = () => {
               testID="Pizza-topping-next-btn-test-id"
               onPress={() => navigation.navigate("PizzaOrder")}
               title={"suivant"}
-              color={themeColors.primaryColor}
-              textColor={themeColors.TextColor}
+              color={themeColors.btnGreen}
+              textColor={themeColors.whiteColor}
               fontSize={20}
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.primaryColor }
-                  : { backgroundColor: themeColors.primaryViolet },
+                  ? { backgroundColor: themeColors.btnGreen }
+                  : { backgroundColor: themeColors.btnGreen },
                 styles.startBtn,
               ]}
               width="49%"
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,
-    borderColor: themeColors.TextColor,
+    borderColor: themeColors.btnGreen,
     alignItems: "center",
   },
   pizzaWrapper: {

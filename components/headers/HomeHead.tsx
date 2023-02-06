@@ -27,8 +27,8 @@ const HomeHead = ({
     testID="toggleWrapper-test-id"
       style={[
         sellingType == "delivery"
-          ? { backgroundColor: themeColors.secondaryColor }
-          : { backgroundColor: themeColors.secondaryViolet },
+          ? { backgroundColor: themeColors.quaternary }
+          : { backgroundColor: themeColors.headerPickupModeColor },
         styles.container,
       ]}
     >

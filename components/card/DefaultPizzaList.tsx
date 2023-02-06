@@ -48,8 +48,8 @@ const DefaultPizzaList = ({setModalHidden , sellingType} : any) => {
             <View
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.secondaryColor }
-                  : { backgroundColor: themeColors.secondaryViolet },
+                  ? { backgroundColor: themeColors.pizzaBgColor }
+                  : { backgroundColor: themeColors.pizzaBgColor },
                 {
                   height: 140,
                   width: 170,

@@ -50,9 +50,10 @@ const ModePayementCard = () => {
           fontSize={12}
           fontWeight={700}
           style={{
-            color: themeColors.InsufissantSoldeColor,
+            color: themeColors.cancelOrder,
             marginLeft: 8,
           }}
+          color={themeColors.cancelOrder}
         >
           Solde insuffisant
         </AppText>
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
   payerLivraisonWrapper: {
     height: 50,
     width: "85%",
-    backgroundColor: themeColors.secondaryColor,
+    backgroundColor: themeColors.ingrediantCompositionColor,
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
@@ -83,7 +84,7 @@ const styles = StyleSheet.create({
     marginTop: "5%",
     borderRadius: 7,
     borderWidth: 1,
-    borderColor: "black",
+    borderColor: themeColors.ingrediantCompositionColor,
   },
   textPayer: {
     fontSize: 14,
@@ -99,13 +100,11 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 5,
     borderRadius: 7,
-    borderWidth: 1,
-    borderColor: "black",
   },
   Rechargebtn: {
     height: 27,
     width: 83,
-    backgroundColor: themeColors.secondaryColor,
+    backgroundColor: themeColors.whiteColor,
     borderRadius: 6,
     borderStyle: "solid",
     borderColor: "#707070",

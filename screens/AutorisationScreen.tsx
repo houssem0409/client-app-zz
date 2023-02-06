@@ -37,8 +37,8 @@ function AutorisationScreen() {
             testID="autorisation-btn-test-id"
             onPress={() => navigation.navigate("Register")}
             title={"Autorisation"}
-            color={themeColors.primaryColor}
-            textColor={themeColors.TextColor}
+            color={themeColors.btnGreen}
+            textColor={themeColors.whiteColor}
             fontSize={20}
             fontWeigth={700}
             style={styles.button}
@@ -103,7 +103,8 @@ const styles = StyleSheet.create({
   },
   button: {
     justifyContent: "center",
-    backgroundColor: themeColors.primaryColor,
+    backgroundColor: themeColors.btnGreen,
+    borderColor : themeColors.btnGreen,
     height: 40,
     width: "70%",
     alignSelf: "center",

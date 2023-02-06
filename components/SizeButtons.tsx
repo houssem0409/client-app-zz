@@ -10,13 +10,13 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
           sellingType == "delivery"
             ? pizzaPriceSize.size == 20
               ? {
-                  backgroundColor: themeColors.primaryColor,
+                  backgroundColor: themeColors.yellowGold,
                   borderWidth: 1,
                 }
               : { backgroundColor: themeColors.unSelectedSizeColor }
             : pizzaPriceSize.size == 20
             ? {
-                backgroundColor: themeColors.primaryViolet,
+                backgroundColor: themeColors.yellowGold,
                 borderWidth: 1,
               }
             : { backgroundColor: themeColors.unSelectedSizeColor },
@@ -33,13 +33,13 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
           sellingType == "delivery"
             ? pizzaPriceSize.size == 30
               ? {
-                  backgroundColor: themeColors.primaryColor,
+                  backgroundColor: themeColors.yellowGold,
                   borderWidth: 1,
                 }
               : { backgroundColor: themeColors.unSelectedSizeColor }
             : pizzaPriceSize.size == 30
             ? {
-                backgroundColor: themeColors.primaryViolet,
+                backgroundColor: themeColors.yellowGold,
                 borderWidth: 1,
               }
             : { backgroundColor: themeColors.unSelectedSizeColor },
@@ -56,13 +56,13 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
           sellingType == "delivery"
             ? pizzaPriceSize.size == 42
               ? {
-                  backgroundColor: themeColors.primaryColor,
+                  backgroundColor: themeColors.yellowGold,
                   borderWidth: 1,
                 }
               : { backgroundColor: themeColors.unSelectedSizeColor }
             : pizzaPriceSize.size == 42
             ? {
-                backgroundColor: themeColors.primaryViolet,
+                backgroundColor: themeColors.yellowGold,
                 borderWidth: 1,
               }
             : { backgroundColor: themeColors.unSelectedSizeColor },

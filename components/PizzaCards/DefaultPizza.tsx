@@ -17,7 +17,7 @@ const DefaultPizza = ({ modalhidden }: any) => {
       <View style={styles.viewImageTopping}>
       <Image
             style={{ height: "100%", width: "100%" , resizeMode: "contain"}}
-            source={require("./../../assets/pizza-model.png")}
+            source={require("./../../assets/margherita.png")}
           />
       </View>
     </View>

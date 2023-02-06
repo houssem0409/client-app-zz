@@ -63,6 +63,8 @@ export const WalletScreen = ({ navigation }: any) => {
           <AppButton
             testID="wallet-screen-btn-recharge-test-id"
             title="Recharger"
+            textColor={themeColors.TextColor}
+
             style={styles.buttonRecharger}
             onPress={() => navigation.navigate("Recharge")}
             fontSize={20}
@@ -72,6 +74,7 @@ export const WalletScreen = ({ navigation }: any) => {
           <AppButton
             testID="wallet-screen-btn-transfer-test-id"
             title="Transferer"
+            textColor={themeColors.TextColor}
             style={styles.buttonRecharger}
             onPress={() => navigation.navigate("Transfer")}
             fontSize={20}
@@ -121,13 +124,13 @@ const styles = StyleSheet.create({
   buttonRecharger: {
     height: 52,
     width: "90%",
-    backgroundColor: themeColors.primaryColor,
+    backgroundColor: themeColors.yellowGold,
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 6,
     borderWidth: 2,
     borderStyle: "solid",
-    borderColor: "#2D2D2D",
+    borderColor: themeColors.yellowGold,
     alignSelf: "center",
   },
   buttonTransferer: {

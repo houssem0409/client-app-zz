@@ -56,8 +56,8 @@ const SizeToppingBar = ({
         testID="btn-close-modal-test-id"
           style={[
             sellingType == "delivery"
-              ? { backgroundColor: themeColors.primaryColor }
-              : { backgroundColor: themeColors.primaryViolet },
+              ? { backgroundColor: themeColors.yellowGold }
+              : { backgroundColor: themeColors.yellowGold },
             styles.iconWrapper,
           ]}
           onPress={() => setModalFavoriteHidden(true)}

@@ -21,8 +21,8 @@ const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
           fontWeigth={700}
           style={[
             sellingType == "delivery"
-              ? { backgroundColor: themeColors.primaryColor }
-              : { backgroundColor: themeColors.primaryViolet },
+              ? { backgroundColor: themeColors.yellowGold }
+              : { backgroundColor: themeColors.yellowGold },
             styles.moinsBtn,
           ]}
           width="49%"
@@ -43,8 +43,8 @@ const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
           fontWeigth={700}
           style={[
             sellingType == "delivery"
-              ? { backgroundColor: themeColors.primaryColor }
-              : { backgroundColor: themeColors.primaryViolet },
+              ? { backgroundColor: themeColors.yellowGold }
+              : { backgroundColor: themeColors.yellowGold },
             styles.moinsBtn,
           ]}
           width="49%"

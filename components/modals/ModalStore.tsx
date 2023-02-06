@@ -1,143 +1,63 @@
-import React, { useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import {
-  SafeAreaView,
-  Text,
   StyleSheet,
-  Button,
-  View,
-  TextInput,
   TouchableOpacity,
-  FlatList,
-  Image,
-  Pressable,
+  View,
   Modal,
+  Text,
+  Pressable,
+  PanResponder,
 } from "react-native";
-import Icon from "react-native-vector-icons/AntDesign";
-
-import { themeColors } from "../../utils/Theme/Colors";
-import { ScrollView } from "react-native-gesture-handler";
+import { Dimensions } from "react-native";
+// import SVGImg from "./../assets/pizza.svg";
+import MapView from "react-native-maps";
+import IconCircle from "react-native-vector-icons/FontAwesome";
+import { useWindowDimensions } from "react-native-web";
+import { useCallback, useMemo } from "react";
+import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import {
+  ScrollView,
+  FlatList
+} from 'react-native-gesture-handler';
 import { NavigationContext } from "@react-navigation/native";
 import { ListStore } from "../../utils/mock/IngrediantFakeData";
-import { Store } from "../../utils/mock/PizzaClientDataList";
 import CardStore from "../card/CardStore";
-const UselessTextInput = (props: any) => {
-  return (
-    <TextInput
-      {...props} // Inherit any props passed to it; e.g., multiline, numberOfLines below
-      editable
-      maxLength={40}
-    />
-  );
-};
-const ModalStore = ({
-  setModelHiddenAddress,
-  modelHiddenAddress,
-  state,
-  setState,
-  setPrepare,
-  modelHiddenMapStore,
-}: any) => {
-  const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
+import { Store } from "../../utils/mock/PizzaClientDataList";
+
+const windowWidth = Dimensions.get("window").width;
+const windowHeight = Dimensions.get("window").height;
+
+const ModalStore = () => {
   const navigation: any = React.useContext(NavigationContext);
 
-  return (
+  const bottomSheetRef = useRef<BottomSheet>(null);
 
+  const handleSheetChanges = useCallback((index: number) => {
+    console.log("handleSheetChanges", index);
+  }, []);
+  const sheetRef = useRef<BottomSheet>(null);
+
+
+  const snapPoints = useMemo(() => ["25%", "50%"], []);
+  return (
+  
+
+    <BottomSheet
+    
+    ref={bottomSheetRef}
+    index={1}
+    snapPoints={snapPoints}
+    onChange={handleSheetChanges}
+  >
+    <ScrollView>
+    {ListStore?.map((currentStore: Store, index: any) => (
+        <View testID="Stores-container-test-id" key={index}>
+          <CardStore currentStore={currentStore} />
+        </View>
+      ))}
+    </ScrollView>
+  </BottomSheet>
       
-            <View style={[styles.container]}>
-              <View
-                testID="btn-close-container-test-id"
-                style={{ flexDirection: "row", width: "100%" }}
-              >
-                <View
-                  style={{
-                    width: "90%",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    paddingLeft: 40,
-                  }}
-                >
-                  <View
-                    style={{
-                      borderWidth: 2,
-                      borderStyle: "solid",
-                      borderColor: themeColors.primaryColor,
-                      backgroundColor: themeColors.primaryColor,
-                      borderRadius: 6,
-                      width: "20%",
-                      alignSelf: "center",
-                    }}
-                  ></View>
-                </View>
-                <Pressable
-                  testID="btn-close-test-id"
-                  style={{ width: "10%" }}
-                  onPress={() => setModelHiddenAddress(false)}
-                >
-                  <Icon name="close" size={16} />
-                </Pressable>
-              </View>
-              <ScrollView>
-                {ListStore?.map((currentStore: Store, index: any) => (
-                  <View testID="Stores-container-test-id" key={index}>
-                    <CardStore currentStore={currentStore} />
-                  </View>
-                ))}
-              </ScrollView>
-            </View>
-    // <Modal
-    //   visible={modelHiddenMapStore}
-    //   transparent={true}
-    //   animationType="fade"
-    //   testID="ModalPicker"
-    // >
-    //   <View style={{ height: "100%" }}>
-    //     <View testID="ModalbackgroundTouch" style={{ height: "100%" }}>
-    //       <ScrollView showsVerticalScrollIndicator={false} scrollIndicatorInsets={{ right: 1 }}>
-    //         <View style={[styles.container]}>
-    //           <View
-    //             testID="btn-close-container-test-id"
-    //             style={{ flexDirection: "row", width: "100%" }}
-    //           >
-    //             <View
-    //               style={{
-    //                 width: "90%",
-    //                 alignItems: "center",
-    //                 justifyContent: "center",
-    //                 paddingLeft: 40,
-    //               }}
-    //             >
-    //               <View
-    //                 style={{
-    //                   borderWidth: 2,
-    //                   borderStyle: "solid",
-    //                   borderColor: themeColors.primaryColor,
-    //                   backgroundColor: themeColors.primaryColor,
-    //                   borderRadius: 6,
-    //                   width: "20%",
-    //                   alignSelf: "center",
-    //                 }}
-    //               ></View>
-    //             </View>
-    //             <Pressable
-    //               testID="btn-close-test-id"
-    //               style={{ width: "10%" }}
-    //               onPress={() => setModelHiddenAddress(false)}
-    //             >
-    //               <Icon name="close" size={16} />
-    //             </Pressable>
-    //           </View>
-    //           <ScrollView>
-    //             {ListStore?.map((currentStore: Store, index: any) => (
-    //               <View testID="Stores-container-test-id" key={index}>
-    //                 <CardStore currentStore={currentStore} />
-    //               </View>
-    //             ))}
-    //           </ScrollView>
-    //         </View>
-    //       </ScrollView>
-    //     </View>
-    //   </View>
-    // </Modal>
   );
 };
 const styles = StyleSheet.create({

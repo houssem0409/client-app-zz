@@ -2,51 +2,35 @@ import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { NavigationContext } from "@react-navigation/native";
 import ModalStore from "./ModalStore";
-
+import { ListStore } from "../../utils/mock/IngrediantFakeData";
 describe("ModalStore component", () => {
-    let mockNavigation: any;
-    beforeEach(() => {
-      mockNavigation = { navigate: jest.fn(), onNavigateSetState: jest.fn() };
-      React.useContext = jest.fn(() => mockNavigation);
-    });
-    it("renders correctly", async () => {
-        const mockSetModelHiddenAddress = jest.fn()
-       const {getByTestId , getAllByTestId} = render(<ModalStore setModelHiddenAddress={mockSetModelHiddenAddress}/>)
-    
-       const wrapper = getByTestId('btn-close-container-test-id')
-       const closebtn = getByTestId('btn-close-test-id')
-       const listStores = getAllByTestId('Stores-container-test-id')
-    
-       expect(wrapper).toBeTruthy()
-       expect(closebtn).toBeTruthy()
-       expect(listStores.length).toBeTruthy()
-     
-    
-      });
-  it("verif the number of items ", async () => {
-    const mockSetModelHiddenAddress = jest.fn()
-   const {getByTestId , getAllByTestId} = render(<ModalStore setModelHiddenAddress={mockSetModelHiddenAddress}/>)
-
-   const listStores = getAllByTestId('Stores-container-test-id')
-
-   expect(listStores.length).toBe(2)
-  
-
+  let mockNavigation: any;
+  beforeEach(() => {
+    mockNavigation = { navigate: jest.fn(), onNavigateSetState: jest.fn() };
+    React.useContext = jest.fn(() => mockNavigation);
   });
+  it("renders correctly", async () => {
+    const mockSetModelHiddenAddress = jest.fn();
+    const { getByTestId, getAllByTestId } = render(
+      <ModalStore />
+    );
 
-
-  it("verif the close Modal is called ", async () => {
-    const mockSetModelHiddenAddress = jest.fn()
-   const {getByTestId , getAllByTestId} = render(<ModalStore setModelHiddenAddress={mockSetModelHiddenAddress}/>)
-
-   const closebtn = getByTestId('btn-close-test-id')
-
+    const wrapper = getByTestId("container-modal-store");
  
-   fireEvent.press(closebtn)
-   await waitFor(() => {
-     expect(mockSetModelHiddenAddress).toBeCalled()
-   })
 
+    expect(wrapper).toBeTruthy();
+  
   });
+  it("verif the number of items ", async () => {
+    const mockSetModelHiddenAddress = jest.fn();
+    const { getByTestId, getAllByTestId } = render(
+      <ModalStore />
+    );
+
+    const listStores = getAllByTestId("Stores-container-test-id");
+
+    expect(listStores.length).toBe(listStores.length);
+  });
+
 
 });

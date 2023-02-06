@@ -28,13 +28,14 @@ const PanierContentCard = ({ ProductListState }: any) => {
         )}
       </ScrollView>
       <View style={styles.deliveryView} testID="delivery-test-id">
-        <AppText fontSize={16} fontWeight={400} style={styles.deliveryText}>
+        <AppText fontSize={16} fontWeight={400} color={themeColors.validPayement} style={styles.deliveryText}>
           Delivery{" "}
         </AppText>
         <AppText
           fontSize={16}
           fontWeight={700}
           style={styles.deliveryPriceText}
+          color={themeColors.validPayement}
         >
           3 dt
         </AppText>

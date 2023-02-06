@@ -17,8 +17,8 @@ const SelectedIngrediantButtons = ({
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
-                    ? themeColors.secondaryColor
-                    : themeColors.secondaryViolet,
+                    ? themeColors.yellowGold
+                    : themeColors.yellowGold,
                 alignSelf: "flex-start",
                 justifyContent: "center",
                 borderRadius: 6,
@@ -46,8 +46,8 @@ const SelectedIngrediantButtons = ({
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
-                    ? themeColors.secondaryColor
-                    : themeColors.secondaryViolet,
+                    ? themeColors.yellowGold
+                    : themeColors.yellowGold,
                 alignSelf: "flex-start",
                 justifyContent: "center",
                 borderRadius: 6,
@@ -75,8 +75,8 @@ const SelectedIngrediantButtons = ({
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
-                    ? themeColors.secondaryColor
-                    : themeColors.secondaryViolet,
+                    ? themeColors.yellowGold
+                    : themeColors.yellowGold,
                 alignSelf: "flex-start",
                 justifyContent: "center",
                 borderRadius: 6,

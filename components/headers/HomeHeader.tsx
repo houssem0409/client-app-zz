@@ -22,7 +22,7 @@ const HomeHeader = (props: any) => {
       <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
       </Pressable>
 
-      <View style={[sellingType == "delivery" ? {     backgroundColor: themeColors.primaryColor} : {backgroundColor : themeColors.primaryViolet}, styles.total]}>
+      <View style={[sellingType == "delivery" ? {     backgroundColor: themeColors.yellowGold} : {backgroundColor : themeColors.pickupBtn}, styles.total]}>
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
           {props?.props?.price}.000 DT

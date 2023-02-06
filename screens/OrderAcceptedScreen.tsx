@@ -49,7 +49,7 @@ export const OrderAcceptedScreen = () => {
           fontSize={20}
           fontWeigth={700}
         />
-        <AppText fontSize={14} fontWeight={400} style={styles.CancelOrderText}>
+        <AppText color={themeColors.cancelOrderText} fontSize={14} fontWeight={400} style={styles.CancelOrderText}>
           Annuler la commande
         </AppText>
       </View>
@@ -148,7 +148,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: themeColors.TextColor,
+    backgroundColor : themeColors.yellowGold,
+    borderColor: themeColors.yellowGold,
     marginTop: 35,
     alignItems: "center",
     justifyContent: "center",
@@ -157,7 +158,7 @@ const styles = StyleSheet.create({
   CancelOrderText: {
     fontSize: 14,
     fontWeight: "500",
-    color: themeColors.cancelOrderText,
+    color: themeColors.primaryRedColor,
     alignSelf: "center",
   },
 });

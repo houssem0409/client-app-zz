@@ -123,8 +123,8 @@ export const PizzaOrderScreen = () => {
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.secondaryColor }
-                  : { backgroundColor: themeColors.secondaryViolet },
+                  ? { backgroundColor: themeColors.quaternary }
+                  : { backgroundColor: themeColors.secondaryPink },
                 styles.btnEdit,
               ]}
               width="49%"
@@ -138,8 +138,8 @@ export const PizzaOrderScreen = () => {
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.secondaryColor }
-                  : { backgroundColor: themeColors.secondaryViolet },
+                  ? { backgroundColor: themeColors.quaternary , borderColor : themeColors.quaternary  }
+                  : { backgroundColor: themeColors.secondaryPink },
                 styles.btnsauvgarder,
               ]}
               width="49%"
@@ -158,13 +158,13 @@ export const PizzaOrderScreen = () => {
               <AppButton
                 title={"Ajouter à mon panier"}
                 color={themeColors.primaryColor}
-                textColor={themeColors.TextColor}
+                textColor={themeColors.whiteColor}
                 fontSize={20}
                 fontWeigth={700}
                 style={[
                   sellingType == "delivery"
-                    ? { backgroundColor: themeColors.primaryColor }
-                    : { backgroundColor: themeColors.primaryViolet },
+                    ? { backgroundColor: themeColors.primaryRedColor , borderColor : themeColors.primaryRedColor}
+                    : { backgroundColor: themeColors.primaryRedColor , borderColor : themeColors.primaryRedColor},
                   styles.addToBasketBtn,
                 ]}
                 width="49%"
@@ -249,17 +249,17 @@ const styles = StyleSheet.create({
     width: 106,
     borderRadius: 24,
     borderWidth: 0.6,
-    borderColor: themeColors.secondaryColor,
     borderStyle: "solid",
     justifyContent: "center",
     alignItems: "center",
+    borderColor :themeColors.quaternary
   },
   btnsauvgarder: {
     height: 33,
     width: 215,
     borderRadius: 24,
     borderWidth: 0.6,
-    borderColor: themeColors.secondaryColor,
+    borderColor: themeColors.quaternary,
     borderStyle: "solid",
     justifyContent: "center",
     alignItems: "center",
@@ -297,7 +297,6 @@ const styles = StyleSheet.create({
     width: 263,
     borderRadius: 6,
     borderStyle: "solid",
-    borderColor: themeColors.TextColor,
     borderWidth: 2,
     justifyContent: "center",
     alignItems: "center",

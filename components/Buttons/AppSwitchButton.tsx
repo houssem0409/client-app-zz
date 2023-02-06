@@ -21,7 +21,7 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
   switchHeight = 12,
 }) => {
   return (
-    <View style={styles.wrapperView} testID="Toggle-test-id">
+    <View style={[ state ? { backgroundColor : themeColors.fifthColor} : {backgroundColor : themeColors.whiteColor},styles.wrapperView ]} testID="Toggle-test-id">
       <Toggle
       leftTitle="O"
         value={state}
@@ -30,15 +30,15 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
           width: 80,
           height: 40,
           radius: 25,
-          activeBackgroundColor: themeColors.ToggleGreyColor,
-          inActiveBackgroundColor: themeColors.ToggleGreyColor,
+          activeBackgroundColor: themeColors.whiteColor,
+          inActiveBackgroundColor: themeColors.fifthColor,
         }}
         thumbButton={{
           width: 40,
           height: 40,
           radius: 30,
-          activeBackgroundColor: themeColors.primaryViolet,
-          inActiveBackgroundColor: themeColors.primaryColor,
+          activeBackgroundColor: themeColors.pickupBtn,
+          inActiveBackgroundColor: themeColors.tertiary,
         }}
         leftComponent={<IconDeliveryMode name="pizza-slice" size={18} />}
         rightComponent={
@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   wrapperView: {
-    backgroundColor: "#EEEEEE",
     display: "flex",
     flexDirection: "row",
     width: 84,

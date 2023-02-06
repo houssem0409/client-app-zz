@@ -37,9 +37,10 @@ export const OrderTrackingScreen = () => {
           <AppButton
             style={styles.CancelOrderBtn}
             title="Annuler l'ordre"
+            
             fontSize={18}
             fontWeigth={700}
-            textColor="white"
+            textColor={themeColors.cancelOrder}
           />
         </View>
       </View>
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
-    backgroundColor: themeColors.cancelOrder,
+    backgroundColor: themeColors.grayCancelBgBtn,
     borderRadius: 6,
     alignItems: "center",
   },

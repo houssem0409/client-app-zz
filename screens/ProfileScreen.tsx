@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   textView: {
     height: 48,
     width: "80%",
-    backgroundColor: themeColors.secondaryColor,
+    backgroundColor: themeColors.profileInputBgColor,
     margin: 5,
     justifyContent: "center",
     paddingLeft: 20,
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   textViewAddress: {
     height: 116,
     width: "80%",
-    backgroundColor: themeColors.secondaryColor,
+    backgroundColor: themeColors.profileInputBgColor,
     margin: 5,
     justifyContent: "space-between",
     display: "flex",

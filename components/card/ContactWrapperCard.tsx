@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   ContactDeliveryBtn: {
     height: "30%",
     width: "90%",
-    backgroundColor: themeColors.secondaryColor,
+    backgroundColor: themeColors.ingrediantCompositionColor,
     alignSelf: "center",
     borderRadius: 6,
     margin: 10,

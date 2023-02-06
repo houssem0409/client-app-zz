@@ -74,7 +74,7 @@ export const PanierScreen = ({ navigation }: any) => {
             onPress={() => navigation.navigate("ValidPayement")}
             title={"Suivant"}
             color={themeColors.primaryColor}
-            textColor={themeColors.TextColor}
+            textColor={themeColors.whiteColor}
             fontSize={20}
             fontWeigth={700}
             style={styles.nextbtn}
@@ -122,12 +122,12 @@ const styles = StyleSheet.create({
   nextbtn: {
     height: 40,
     width: "84%",
-    backgroundColor: themeColors.primaryColor,
+    backgroundColor: themeColors.btnGreen,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: "black",
+    borderColor: themeColors.btnGreen,
   },
 });

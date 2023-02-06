@@ -44,7 +44,7 @@ const IngrediantsComposition = () => {
       <View
         style={{
           height: 30,
-          backgroundColor: sellingType == "delivery" ?  themeColors.primaryColor : themeColors.primaryViolet,
+          backgroundColor: sellingType == "delivery" ?  themeColors.primaryColor : themeColors.ingrediantCompositionColor,
           justifyContent: "center",
           borderRadius: 24,
           alignItems: "center",

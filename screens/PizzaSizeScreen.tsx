@@ -76,13 +76,13 @@ export const PizzaSizeScreen = () => {
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
               title={"start"}
-              textColor={themeColors.TextColor}
+              textColor={ sellingType == "delivery" ? themeColors.whiteColor : themeColors.whiteColor}
               fontSize={20}
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.primaryColor }
-                  : { backgroundColor: themeColors.primaryViolet },
+                  ? { backgroundColor: themeColors.btnGreen , borderColor : themeColors.btnGreen }
+                  : { backgroundColor: themeColors.btnGreen , borderColor : themeColors.btnGreen},
                 styles.startBtn,
               ]}
               width="49%"
@@ -211,7 +211,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,
-    borderColor: themeColors.TextColor,
     alignItems: "center",
   },
 });
