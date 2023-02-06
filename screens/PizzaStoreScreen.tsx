@@ -3,7 +3,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
-  ScrollView,
   Modal,
   Text,
   Pressable,
@@ -22,48 +21,31 @@ import { ListStore } from "../utils/mock/IngrediantFakeData";
 import CardStore from "../components/card/CardStore";
 import { Store } from "../utils/mock/PizzaClientDataList";
 import { useCallback, useMemo } from "react";
-import BottomSheet from "@gorhom/bottom-sheet";
+import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import {
+  ScrollView,
+  FlatList
+} from 'react-native-gesture-handler';
+
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [modelHiddenMapStore, setModelHiddenMapStore] = useState(false);
-  const { height } = useWindowDimensions();
 
-  const handlePizzaSize = (value: any) => {
-    setPizzaPriceSize(value);
-  };
-  // const MAX_DY = 100;
-  // const [position, setPosition] = useState({
-  //   x: 0,
-  //   y: 0,
-  // });
-  // const panResponder = useRef(
-  //   PanResponder.create({
-  //     onStartShouldSetPanResponder: () => true,
-  //     onPanResponderMove: (evt, gestureState) => {
-  //       if ( gestureState.dy < -10 &&  gestureState.dy > -240.81251525878906) {
-  //         setPosition({ x: 0, y: gestureState.dy });
-  //         console.log("gestureState.dy ====>",gestureState.dy);
 
-  //       }
-  //       return
-  //       console.log("gestureState.dy hhhhhh ====>",gestureState.dy);
 
-  //     },
-  //   })
-  // ).current;
   const bottomSheetRef = useRef<BottomSheet>(null);
 
-  // variables
-  const snapPoints = useMemo(() => ["25%", "50%"], []);
-
-  // callbacks
   const handleSheetChanges = useCallback((index: number) => {
     console.log("handleSheetChanges", index);
   }, []);
+  const sheetRef = useRef<BottomSheet>(null);
+
+
+  const snapPoints = useMemo(() => ["25%", "50%"], []);
+
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -100,22 +82,22 @@ export const PizzaStoreScreen = () => {
         </Modal>
       </View>
 
-      <BottomSheet
+   
+       <BottomSheet
         ref={bottomSheetRef}
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
       >
-        <View style={styles.contentContainer}>
-          <ScrollView>
-            {ListStore?.map((currentStore: Store, index: any) => (
-              <View testID="Stores-container-test-id" key={index}>
-                <CardStore currentStore={currentStore} />
-              </View>
-            ))}
-          </ScrollView>
-        </View>
+        <ScrollView>
+        {ListStore?.map((currentStore: Store, index: any) => (
+            <View testID="Stores-container-test-id" key={index}>
+              <CardStore currentStore={currentStore} />
+            </View>
+          ))}
+        </ScrollView>
       </BottomSheet>
+
       <View
         style={{
           position: "absolute",
@@ -134,7 +116,7 @@ export const PizzaStoreScreen = () => {
           <Text style={{ width: "80%" }}></Text>
           <Pressable
             testID="circle-btn-test-id"
-            onPress={() => setModelHiddenMapStore(true)}
+           
           >
             <IconCircle name="circle-o" size={18} />
           </Pressable>
