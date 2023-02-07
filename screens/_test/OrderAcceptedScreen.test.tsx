@@ -11,7 +11,7 @@ import { act } from "react-test-renderer";
 
 afterEach(cleanup);
 describe("Order accepted Screen ", () => {
-    const mockSetModalHidden = jest.fn()
+  const mockSetModalHidden = jest.fn();
   let mockNavigation: any;
   beforeEach(() => {
     mockNavigation = {
@@ -20,7 +20,6 @@ describe("Order accepted Screen ", () => {
       onNavigateSetState: jest.fn(),
     };
     React.useContext = jest.fn(() => mockNavigation);
-    
   });
 
   it("renders correctly", () => {
@@ -33,18 +32,14 @@ describe("Order accepted Screen ", () => {
     expect(screen).toBeTruthy();
     expect(modal).toBeTruthy();
   });
-  
-  it("renders correctly", async () => {
 
-    const { getByTestId } = render(<OrderAcceptedScreen  />);
+  it("renders correctly", async () => {
+    const { getByTestId } = render(<OrderAcceptedScreen />);
     const btnOpenFacture = getByTestId("open-facture-test-id");
     act(() => {
-        fireEvent.press(getByTestId("open-facture-test-id"));
-      });
-      const modal = getByTestId("ModalPicker");
-      expect(modal).toBeTruthy();
-
-
-  
+      fireEvent.press(getByTestId("open-facture-test-id"));
+    });
+    const modal = getByTestId("ModalPicker");
+    expect(modal).toBeTruthy();
   });
 });

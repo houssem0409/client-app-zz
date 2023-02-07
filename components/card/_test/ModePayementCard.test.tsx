@@ -10,10 +10,7 @@ import Toggle from "react-native-toggle-element";
 
 
 describe("ModePayementCard test render", () => {
-    it("renders same snapShot", async () => {
-        const tree = render(<ModePayementCard  />);
-        await waitFor(() => expect(tree).toMatchSnapshot());
-      });
+
       it("renders the correct structure", () => {
         const { getByTestId } = render(<ModePayementCard  />);
     

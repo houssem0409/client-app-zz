@@ -65,7 +65,7 @@ exports[`HomeHead renders same snapShot 1`] = `
     style={
       [
         {
-          "backgroundColor": "#E4DAF6",
+          "backgroundColor": "#FFBFBF",
         },
         {
           "alignItems": "center",

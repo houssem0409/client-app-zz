@@ -29,7 +29,7 @@ import ChatScreen from "../screens/ChatScreen";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { getUser } from "../services/User.service";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import {QrCodeScanner} from "../screens/QrCodeScanner";
+import { QrCodeScanner } from "../screens/QrCodeScanner";
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
 const StackInnerHome = createStackNavigator();
@@ -100,7 +100,7 @@ function RootWallet() {
         component={RechargeAccountOtherScreen}
         options={{ headerShown: false }}
       />
-       <StackInnerWallet.Screen
+      <StackInnerWallet.Screen
         name="QrCodeScanner"
         component={QrCodeScanner}
         options={{ headerShown: false }}
@@ -173,21 +173,19 @@ export function RootPanierCycle() {
 }
 
 function DrawerNavigation() {
-
-  const {  setSellingType, sellingType , userData , setUserData } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const { setSellingType, sellingType, userData, setUserData } =
+    React.useContext(TodoContext) as TodoContextType;
 
   const getUserData = () => {
     getUser().then((response) => {
-      setUserData(response)
-    })
-  }
+      setUserData(response);
+    });
+  };
 
   React.useEffect(() => {
-     getUserData()
-  }, [])
-  
+    getUserData();
+  }, []);
+
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
   return (
@@ -205,7 +203,7 @@ function DrawerNavigation() {
         options={{ drawerLabel: "Commandes" }}
         component={CommandesScreen}
       />
-       {/*
+      {/*
       <Drawer.Screen
         name="Panier"
         options={{ drawerLabel: "Panier" }}

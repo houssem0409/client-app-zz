@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  TouchableOpacity,
-} from "react-native";
+import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Formik } from "formik";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -20,9 +15,11 @@ const ProfileForm = () => {
   return (
     <View style={styles.container}>
       <View style={styles.formwrapper}>
-        <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>Votre profile</AppText>
+        <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
+          Votre profile
+        </AppText>
         <Formik
-        validationSchema={loginValidationSchema}
+          validationSchema={loginValidationSchema}
           initialValues={{
             fullName: "",
             email: "",
@@ -30,12 +27,14 @@ const ProfileForm = () => {
           }}
           onSubmit={(values) => console.log(values)}
         >
-          {({ handleChange,
+          {({
+            handleChange,
             handleBlur,
             handleSubmit,
             values,
             errors,
-            touched, }) => (
+            touched,
+          }) => (
             <View style={styles.viewform}>
               <AppTextInput
                 testID="Profile-form-input-fullname-test-id"
@@ -46,13 +45,22 @@ const ProfileForm = () => {
                 onBlur={() => handleBlur("fullName")}
                 value={values.fullName}
               />
-               {errors.fullName &&
-               <Text testID="profile-form-text-error-name-id" style={{ fontSize: 10, color: 'red' , alignSelf : "center" , width : "70%" }}>{errors.fullName}</Text>
-                }
-             
+              {errors.fullName && (
+                <Text
+                  testID="profile-form-text-error-name-id"
+                  style={{
+                    fontSize: 10,
+                    color: "red",
+                    alignSelf: "center",
+                    width: "70%",
+                  }}
+                >
+                  {errors.fullName}
+                </Text>
+              )}
 
               <AppTextInput
-              testID="email-test-id"
+                testID="email-test-id"
                 textAlignVertical="center"
                 placeholder="Email"
                 inputStyle={styles.textinput}
@@ -60,11 +68,21 @@ const ProfileForm = () => {
                 onBlur={() => handleBlur("email")}
                 value={values.email}
               />
-               {(errors.email && touched.email) &&
-               <Text testID="text-error-email-id" style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.email}</Text>
-                }
+              {errors.email && touched.email && (
+                <Text
+                  testID="text-error-email-id"
+                  style={{
+                    fontSize: 10,
+                    color: "red",
+                    alignSelf: "center",
+                    width: "70%",
+                  }}
+                >
+                  {errors.email}
+                </Text>
+              )}
               <AppTextInput
-               testID="phone-test-id"
+                testID="phone-test-id"
                 textAlignVertical="center"
                 placeholder="9800000"
                 inputStyle={styles.textinput}
@@ -72,24 +90,40 @@ const ProfileForm = () => {
                 onBlur={() => handleBlur("phonenumber")}
                 value={values.phonenumber}
               />
-               {errors.phonenumber &&
-               <Text testID="text-error-phone-id" style={{ fontSize: 10, color: 'red' ,  alignSelf : "center" , width : "70%" }}>{errors.phonenumber}</Text>
-                }
-              
+              {errors.phonenumber && (
+                <Text
+                  testID="text-error-phone-id"
+                  style={{
+                    fontSize: 10,
+                    color: "red",
+                    alignSelf: "center",
+                    width: "70%",
+                  }}
+                >
+                  {errors.phonenumber}
+                </Text>
+              )}
+
               <TouchableOpacity
                 style={styles.adressecontainer}
                 onPress={() => navigation.navigate("DrawerNavigation")}
               >
-              <AppText fontSize={20} fontWeight={700} style={styles.submitadresse}>Votre addresse</AppText>
+                <AppText
+                  fontSize={20}
+                  fontWeight={700}
+                  style={styles.submitadresse}
+                >
+                  Votre addresse
+                </AppText>
                 <Icon name="home" size={20} color="#887700" />
               </TouchableOpacity>
               <View style={{ height: "40%" }}></View>
               <AppButton
-              testID="Profile-form-submit-button-test-id"
+                testID="Profile-form-submit-button-test-id"
                 onPress={() => handleSubmit()}
                 title={"Sauvegarder"}
-                color={themeColors.primaryColor}
-                textColor={themeColors.TextColor}
+                color={themeColors.primaryRedColor}
+                textColor={themeColors.whiteColor}
                 fontSize={20}
                 fontWeigth="700"
                 style={styles.sauvegardecontainer}
@@ -117,10 +151,11 @@ const styles = StyleSheet.create({
     width: "75%",
     borderStyle: "solid",
     borderRadius: 5,
-    borderWidth: 2,
+    borderWidth: 1,
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
+    borderColor : themeColors.grayBorderInput
   },
   submitadresse: {
     fontSize: 20,
@@ -136,7 +171,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     width: "75%",
     borderStyle: "solid",
-    borderWidth: 2,
     borderRadius: 5,
     alignSelf: "center",
     alignItems: "center",
@@ -152,13 +186,12 @@ const styles = StyleSheet.create({
     height: 40,
     width: "75%",
     borderStyle: "solid",
-    borderWidth: 2,
     borderRadius: 5,
     padding: 5,
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
-    backgroundColor: themeColors.primaryColor,
+    backgroundColor: themeColors.primaryRedColor,
   },
   submitsauvgarde: {
     fontStyle: "normal",

@@ -23,7 +23,6 @@ const SelectedIngrediantButtons = ({
                 justifyContent: "center",
                 borderRadius: 6,
                 borderColor: "black",
-                borderWidth: 2,
               }
             : {
                 height: 40,
@@ -52,7 +51,6 @@ const SelectedIngrediantButtons = ({
                 justifyContent: "center",
                 borderRadius: 6,
                 borderColor: "black",
-                borderWidth: 2,
               }
             : {
                 height: 40,
@@ -81,7 +79,6 @@ const SelectedIngrediantButtons = ({
                 justifyContent: "center",
                 borderRadius: 6,
                 borderColor: "black",
-                borderWidth: 2,
               }
             : {
                 height: 40,

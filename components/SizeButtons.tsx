@@ -11,13 +11,11 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
             ? pizzaPriceSize.size == 20
               ? {
                   backgroundColor: themeColors.yellowGold,
-                  borderWidth: 1,
                 }
               : { backgroundColor: themeColors.unSelectedSizeColor }
             : pizzaPriceSize.size == 20
             ? {
                 backgroundColor: themeColors.yellowGold,
-                borderWidth: 1,
               }
             : { backgroundColor: themeColors.unSelectedSizeColor },
           styles.btnSize,
@@ -34,13 +32,11 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
             ? pizzaPriceSize.size == 30
               ? {
                   backgroundColor: themeColors.yellowGold,
-                  borderWidth: 1,
                 }
               : { backgroundColor: themeColors.unSelectedSizeColor }
             : pizzaPriceSize.size == 30
             ? {
                 backgroundColor: themeColors.yellowGold,
-                borderWidth: 1,
               }
             : { backgroundColor: themeColors.unSelectedSizeColor },
           styles.btnSize,
@@ -57,13 +53,11 @@ const SizeButtons = ({ pizzaPriceSize, sellingType, handlePizzaSize }: any) => {
             ? pizzaPriceSize.size == 42
               ? {
                   backgroundColor: themeColors.yellowGold,
-                  borderWidth: 1,
                 }
               : { backgroundColor: themeColors.unSelectedSizeColor }
             : pizzaPriceSize.size == 42
             ? {
                 backgroundColor: themeColors.yellowGold,
-                borderWidth: 1,
               }
             : { backgroundColor: themeColors.unSelectedSizeColor },
           styles.btnSize,

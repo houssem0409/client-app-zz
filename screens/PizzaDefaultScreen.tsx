@@ -21,7 +21,7 @@ export const PizzaDefaultScreen = () => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [pizzaSize, setPizzaSize] = useState("S");
   const navigation: any = React.useContext(NavigationContext);
-
+  const [selectedPizza, setSelectedPizza] = useState({title: "Start"});
   return (
     <View style={{ flex: 1 }}>
       <View
@@ -41,37 +41,13 @@ export const PizzaDefaultScreen = () => {
 
           <View
             testID="Pizza-default-list-test-id"
-            style={{ height: "65%", justifyContent: "center" }}
+            style={{ height: "75%", justifyContent: "center" }}
           >
             <DefaultPizzaList
               setModalHidden={setModalHidden}
               sellingType={sellingType}
+              setSelectedPizza={setSelectedPizza}
             />
-          </View>
-          <View
-            testID="Pizza-default-btn-start-test-id"
-            style={{
-              height: "25%",
-              width: "100%",
-              justifyContent: "flex-start",
-            }}
-          >
-            <View style={{ height: "30%", width: "100%" }}>
-              <AppButton
-                onPress={() => navigation.navigate("PizzaSize")}
-                title={"start"}
-                textColor={sellingType == "delivery" ? themeColors.TextColor : themeColors.whiteColor} 
-                fontSize={20}
-                fontWeigth={700}
-                style={[
-                  sellingType == "delivery"
-                    ? { backgroundColor: themeColors.yellowGold , borderColor : themeColors.yellowGold }
-                    : { backgroundColor: themeColors.btnGreen , borderColor : themeColors.btnGreen },
-                  styles.startBtn,
-                ]}
-                width="49%"
-              />
-            </View>
           </View>
         </View>
       </View>
@@ -86,11 +62,10 @@ export const PizzaDefaultScreen = () => {
           setMyQuantity={setMyQuantity}
           myQuantity={myQuantity}
           pizzaSize={pizzaSize}
+          selectedPizza={selectedPizza}
         />
       </View>
-      <View
-      testID="Pizza-default-modal-edit-address-test-id"
-      >
+      <View testID="Pizza-default-modal-edit-address-test-id">
         <Modal
           visible={modelHiddenAddress}
           transparent={true}

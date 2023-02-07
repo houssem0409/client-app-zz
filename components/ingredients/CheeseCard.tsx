@@ -108,7 +108,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
                 setMyQuantity(newQuantity => myQuantity - 1);
               }}
               title={"-"}
-              color={themeColors.primaryGray}
+              color={themeColors.yellowGold}
               textColor={themeColors.TextColor}
               fontSize={18}
               fontWeigth={700}
@@ -126,7 +126,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
                 setMyQuantity(newQuantity => myQuantity + 1 );
               }}
               title={"+"}
-              color={themeColors.primaryGray}
+              color={themeColors.yellowGold}
               textColor={themeColors.TextColor}
               fontSize={18}
               fontWeigth={700}
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   moinsBtn: {
     height: 22,
     width: 22,
-    backgroundColor: themeColors.primaryGray,
+    backgroundColor: themeColors.yellowGold,
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",

@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   buttonRecharger: {
     height: 52,
-    width: "90%",
+    width: "100%",
     backgroundColor: themeColors.yellowGold,
     justifyContent: "center",
     alignItems: "center",

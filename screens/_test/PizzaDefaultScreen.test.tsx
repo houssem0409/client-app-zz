@@ -18,7 +18,6 @@ describe("DefaultPizza Screen", () => {
         const list = getByTestId("Pizza-default-list-test-id")
         const modal = getByTestId("Pizza-default-modal-test-id")
         const modalEditAddress = getByTestId("Pizza-default-modal-edit-address-test-id")
-        const btnNextWrapper = getByTestId("Pizza-default-btn-start-test-id")
         
         expect(container).toBeTruthy
         expect(header).toBeTruthy
@@ -26,7 +25,6 @@ describe("DefaultPizza Screen", () => {
         expect(list).toBeTruthy
         expect(modal).toBeTruthy
         expect(modalEditAddress).toBeTruthy
-        expect(btnNextWrapper).toBeTruthy
 
     });
 

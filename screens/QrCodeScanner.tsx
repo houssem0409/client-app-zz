@@ -35,7 +35,7 @@ export const QrCodeScanner = () => {
   const navigation = React.useContext(NavigationContext);
 
   return (
-    <View testID="qrCode-scanner-container-test-id" >
+    <View testID="qrCode-scanner-container-test-id">
       <Pressable
         testID="qrcode-scanner-go-back-btn-test-id"
         style={{
@@ -68,7 +68,7 @@ export const QrCodeScanner = () => {
       )}
     </View>
   );
-}
+};
 const styles = StyleSheet.create({
   container: {
     // flex: 2,

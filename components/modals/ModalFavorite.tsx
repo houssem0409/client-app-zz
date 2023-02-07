@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
-    borderWidth: 2,
     backgroundColor: "white",
     padding: 10,
   },

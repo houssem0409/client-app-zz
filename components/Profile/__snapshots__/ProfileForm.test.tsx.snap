@@ -68,9 +68,10 @@ exports[`ProfileForm render renders same snapShot 1`] = `
             [
               {
                 "alignSelf": "center",
+                "borderColor": "#A5A5A5",
                 "borderRadius": 5,
                 "borderStyle": "solid",
-                "borderWidth": 2,
+                "borderWidth": 1,
                 "height": 40,
                 "marginTop": 10,
                 "padding": 5,
@@ -98,9 +99,10 @@ exports[`ProfileForm render renders same snapShot 1`] = `
             [
               {
                 "alignSelf": "center",
+                "borderColor": "#A5A5A5",
                 "borderRadius": 5,
                 "borderStyle": "solid",
-                "borderWidth": 2,
+                "borderWidth": 1,
                 "height": 40,
                 "marginTop": 10,
                 "padding": 5,
@@ -128,9 +130,10 @@ exports[`ProfileForm render renders same snapShot 1`] = `
             [
               {
                 "alignSelf": "center",
+                "borderColor": "#A5A5A5",
                 "borderRadius": 5,
                 "borderStyle": "solid",
-                "borderWidth": 2,
+                "borderWidth": 1,
                 "height": 40,
                 "marginTop": 10,
                 "padding": 5,
@@ -158,10 +161,9 @@ exports[`ProfileForm render renders same snapShot 1`] = `
           {
             "alignItems": "center",
             "alignSelf": "center",
-            "backgroundColor": "#FFFBF6",
+            "backgroundColor": "#FEBF3F",
             "borderRadius": 5,
             "borderStyle": "solid",
-            "borderWidth": 2,
             "display": "flex",
             "flexDirection": "row",
             "height": 40,
@@ -228,10 +230,9 @@ exports[`ProfileForm render renders same snapShot 1`] = `
           {
             "alignItems": "center",
             "alignSelf": "center",
-            "backgroundColor": "#FBE6D0",
+            "backgroundColor": "#CC4242",
             "borderRadius": 5,
             "borderStyle": "solid",
-            "borderWidth": 2,
             "height": 40,
             "justifyContent": "center",
             "opacity": 1,
@@ -249,12 +250,12 @@ exports[`ProfileForm render renders same snapShot 1`] = `
                 "fontFamily": "Montserrat_700Bold",
               },
               {
-                "color": "#000000",
+                "color": "#FFFFFF",
                 "fontSize": 20,
               },
               {},
               {
-                "color": "#000000",
+                "color": "#FFFFFF",
               },
             ]
           }

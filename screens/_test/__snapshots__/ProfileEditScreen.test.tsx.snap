@@ -125,6 +125,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                           [
                             {
                               "alignSelf": "center",
+                              "borderColor": "#A5A5A5",
                               "borderRadius": 5,
                               "borderStyle": "solid",
                               "borderWidth": 2,
@@ -155,6 +156,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                           [
                             {
                               "alignSelf": "center",
+                              "borderColor": "#A5A5A5",
                               "borderRadius": 5,
                               "borderStyle": "solid",
                               "borderWidth": 2,
@@ -184,6 +186,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                           [
                             {
                               "alignSelf": "center",
+                              "borderColor": "#A5A5A5",
                               "borderRadius": 5,
                               "borderStyle": "solid",
                               "borderWidth": 2,
@@ -214,6 +217,7 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                           [
                             {
                               "alignSelf": "center",
+                              "borderColor": "#A5A5A5",
                               "borderRadius": 5,
                               "borderStyle": "solid",
                               "borderWidth": 2,
@@ -244,10 +248,9 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                         {
                           "alignItems": "center",
                           "alignSelf": "center",
-                          "backgroundColor": "#FFFBF6",
+                          "backgroundColor": "#FEBF3F",
                           "borderRadius": 5,
                           "borderStyle": "solid",
-                          "borderWidth": 2,
                           "display": "flex",
                           "flexDirection": "row",
                           "height": 40,
@@ -318,7 +321,8 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                     {
                       "alignItems": "center",
                       "alignSelf": "center",
-                      "backgroundColor": "#FBE6D0",
+                      "backgroundColor": "#159B7B",
+                      "borderColor": "#159B7B",
                       "borderRadius": 5,
                       "borderStyle": "solid",
                       "borderWidth": 2,
@@ -339,12 +343,12 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                           "fontFamily": "Montserrat_700Bold",
                         },
                         {
-                          "color": "#000000",
+                          "color": "#FFFFFF",
                           "fontSize": 20,
                         },
                         {},
                         {
-                          "color": "#000000",
+                          "color": "#FFFFFF",
                         },
                       ]
                     }

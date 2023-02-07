@@ -147,6 +147,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
               {showError ? errorMessage(values.phoneNumber) : null}
               <View style={styles.content}>
                 <AppTextInput
+                  
                   textAlignVertical="center"
                   inputStyle={styles.textinput}
                   placeholder="Téléphone"
@@ -181,7 +182,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                   <AppButton
                     onPress={() => handleSubmit()}
                     title={"Start"}
-                    color={themeColors.primaryColor}
+                    color={themeColors.primaryRedColor}
                     textColor={themeColors.whiteColor}
                     fontSize={20}
                     fontWeigth={700}
@@ -229,12 +230,14 @@ const styles = StyleSheet.create({
   textinput: {
     borderStyle: "solid",
     borderColor: "#A3A3A3",
+    backgroundColor : "#FDFDFD",
     borderRadius: 5,
-    borderWidth: 2,
-    height: 40,
+    borderWidth: 1,
+    height: 60,
     width: "70%",
     alignSelf: "center",
     padding: 5,
+    textAlign : "center",
   },
   Logo: {
     justifyContent: "center",
@@ -251,13 +254,11 @@ const styles = StyleSheet.create({
   },
   button: {
     justifyContent: "center",
-    backgroundColor: themeColors.btnGreen,
-    borderColor : themeColors.btnGreen,
+    backgroundColor: themeColors.primaryRedColor,
     height: 40,
     width: "70%",
     alignSelf: "center",
     borderStyle: "solid",
-    borderWidth: 2,
     borderRadius: 5,
     color: "black",
     alignItems: "center",

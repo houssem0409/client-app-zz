@@ -22,7 +22,7 @@ const SizeToppingBar = ({
           styles.sizetopping,
         ]}
       >
-        <View style={{ display: "flex", flexDirection: "row" }}>
+        <View style={{ display: "flex", flexDirection: "row"   }}>
           <Text
           testID="size-text-click-test-id"
             style={styles.sizeText}
@@ -62,7 +62,7 @@ const SizeToppingBar = ({
           ]}
           onPress={() => setModalFavoriteHidden(true)}
         >
-          <Icon name="star" size={30} color="white" />
+          <Icon name="star" size={22} color="white" />
         </Pressable>
       </View>
     </View>
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     height: "10%",
-    width: "100%",
+    width: "85%",
   },
 
   sizetopping: {
@@ -81,13 +81,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: "100%",
+    width : "100%"
   },
   iconWrapper: {
-    height: 50,
-    width: 50,
+    height: 40,
+    width: 40,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 24,
+    
   },
 
   sizeText: {

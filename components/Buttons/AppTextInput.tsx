@@ -99,6 +99,7 @@ function AppTextInput(props: AppTextProps & Record<string, any>) {
         onChangeText={onChangeText}
         onBlur={onBlur}
         value={value}
+        
       />
     </View>
   );

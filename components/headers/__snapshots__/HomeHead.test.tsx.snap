@@ -5,7 +5,7 @@ exports[`HomeHead renders same snapShot 1`] = `
   style={
     [
       {
-        "backgroundColor": "#F9F6FF",
+        "backgroundColor": "#FFECEC",
       },
       {
         "display": "flex",
@@ -28,15 +28,19 @@ exports[`HomeHead renders same snapShot 1`] = `
   >
     <View
       style={
-        {
-          "alignSelf": "center",
-          "backgroundColor": "#EEEEEE",
-          "borderRadius": 50,
-          "display": "flex",
-          "flexDirection": "row",
-          "justifyContent": "space-between",
-          "width": 84,
-        }
+        [
+          {
+            "backgroundColor": "#FFFFFF",
+          },
+          {
+            "alignSelf": "center",
+            "borderRadius": 50,
+            "display": "flex",
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "width": 84,
+          },
+        ]
       }
       testID="Toggle-test-id"
     >
@@ -74,7 +78,7 @@ exports[`HomeHead renders same snapShot 1`] = `
           <View
             style={
               {
-                "backgroundColor": "#EEEEEE",
+                "backgroundColor": "#F1FFFC",
                 "borderColor": "transparent",
                 "borderRadius": 25,
                 "borderWidth": 0,
@@ -130,7 +134,7 @@ exports[`HomeHead renders same snapShot 1`] = `
               style={
                 {
                   "alignItems": "center",
-                  "backgroundColor": "#FBE6D0",
+                  "backgroundColor": "#B1E2D7",
                   "borderRadius": 30,
                   "height": 40,
                   "justifyContent": "center",

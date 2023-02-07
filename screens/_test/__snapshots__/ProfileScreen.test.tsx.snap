@@ -116,7 +116,7 @@ exports[`ProfileForm render renders same snapShot 1`] = `
         <View
           style={
             {
-              "backgroundColor": "#FFFBF6",
+              "backgroundColor": "#FBFBFB",
               "borderRadius": 6,
               "elevation": 20,
               "height": 48,
@@ -161,7 +161,7 @@ exports[`ProfileForm render renders same snapShot 1`] = `
         <View
           style={
             {
-              "backgroundColor": "#FFFBF6",
+              "backgroundColor": "#FBFBFB",
               "borderRadius": 6,
               "elevation": 20,
               "height": 48,
@@ -206,7 +206,7 @@ exports[`ProfileForm render renders same snapShot 1`] = `
         <View
           style={
             {
-              "backgroundColor": "#FFFBF6",
+              "backgroundColor": "#FBFBFB",
               "borderRadius": 6,
               "elevation": 20,
               "height": 48,
@@ -252,7 +252,7 @@ exports[`ProfileForm render renders same snapShot 1`] = `
         <View
           style={
             {
-              "backgroundColor": "#FFFBF6",
+              "backgroundColor": "#FBFBFB",
               "borderRadius": 6,
               "elevation": 20,
               "height": 48,
@@ -297,7 +297,7 @@ exports[`ProfileForm render renders same snapShot 1`] = `
         <View
           style={
             {
-              "backgroundColor": "#FFFBF6",
+              "backgroundColor": "#FBFBFB",
               "borderRadius": 6,
               "display": "flex",
               "elevation": 20,

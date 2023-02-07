@@ -214,10 +214,9 @@ exports[`LoginScreen render renders same snapShot 1`] = `
                     {
                       "alignItems": "center",
                       "alignSelf": "center",
-                      "backgroundColor": "#FFFBF6",
+                      "backgroundColor": "#FEBF3F",
                       "borderRadius": 5,
                       "borderStyle": "solid",
-                      "borderWidth": 2,
                       "display": "flex",
                       "flexDirection": "row",
                       "height": 40,

@@ -36,3 +36,25 @@ export function pizzaComposition(prod: Product) {
   }
   return "No Ingredients";
 }
+
+export const getpizzaImage = (pizzaName : any) => {
+  
+  switch (pizzaName) {
+    case "Start":
+      return require("./../assets/EmptyPizza.png");
+    case "tuna":
+      return require("./../assets/tuna.png");
+    case "margherita":
+      return require("./../assets//margherita.png");
+    case "vegetarian":
+      return require("./../assets/vegetarian.png");
+    case "mexican":
+      return require("./../assets/mexican.png");
+    case "pepperoni":
+      return require("./../assets/pepperoni.png");
+    case "four-season":
+      return require("./../assets/four-season.png");
+    default:
+      return require("./../assets/tuna.png");
+  }
+};

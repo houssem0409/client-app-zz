@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   moinsBtn: {
     height: 22,
     width: 22,
-    backgroundColor: themeColors.primaryGreen,
+    backgroundColor: themeColors.yellowGold,
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",

@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   },
   startBtn: {
     height: 40,
-    width: "70%",
+    width: "85%",
     justifyContent: "center",
     alignSelf: "center",
     marginTop: 20,

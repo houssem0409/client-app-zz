@@ -200,7 +200,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     width: "75%",
     borderStyle: "solid",
-    borderWidth: 2,
     borderRadius: 5,
     alignSelf: "center",
     alignItems: "center",
