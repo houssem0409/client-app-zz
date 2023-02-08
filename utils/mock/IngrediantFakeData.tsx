@@ -67,13 +67,7 @@ export const listIngrediants: IngrediantStocked[] = [
     type: "Cheese",
     price: 6,
   },
-  {
-    ingrediantId: "1415255",
-    name: "Pélardon",
-    stock: 5000,
-    type: "Cheese",
-    price: 6,
-  },
+
   {
     ingrediantId: "1415255",
     name: "Munster",

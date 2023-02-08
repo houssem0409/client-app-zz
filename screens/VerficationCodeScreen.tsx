@@ -1,9 +1,13 @@
 import React from "react";
 import { StyleSheet, Text, View, Image } from "react-native";
+import { log } from "react-native-reanimated";
 import AppText from "../components/Buttons/AppText";
 import ConfirmCode from "../components/ConfirmCode";
 
-export const VerficationCodeScreen = ({ navigation }: any) => {
+export const VerficationCodeScreen = ({ route, navigation }: any) => {
+
+  const {phoneNumber} = route.params;
+  console.log("gggggggg",phoneNumber)
   return (
     <View testID="VerificationCode-container-test-id" style={styles.container}>
       <View testID="VerificationCode-header-test-id" style={styles.header}>
@@ -21,7 +25,7 @@ export const VerficationCodeScreen = ({ navigation }: any) => {
           </AppText>
         </View>
         <View style={styles.viewinput}>
-          <ConfirmCode />
+          <ConfirmCode phoneNumber={phoneNumber} />
         </View>
       </View>
       <View testID="VerificationCode-footer-test-id" style={styles.footer}>

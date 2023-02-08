@@ -1,4 +1,4 @@
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import { Pressable, Text, View, StyleSheet, Image } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
 import Icon from "react-native-vector-icons/Entypo";
@@ -15,16 +15,54 @@ const SizeToppingBar = ({
 
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
-      <View style={{ height: "100%", width: "25%" }}></View>
+      <View
+        style={{
+          height: "60%",
+          width: "25%",
+          alignSelf: "center",
+          justifyContent: "center",
+        }}
+      >
+        <View   style={{
+            height: 40,
+            width: 40,
+            backgroundColor: "#E1F2EE",
+            alignSelf: "center",
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius : 20
+          }}>
+
+        <View
+          style={{
+            height: "50%",
+            width: "50%",
+            alignSelf: "center",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Image
+            style={{
+              height: "90%",
+              width: "90%",
+              resizeMode: "contain",
+              alignSelf: "center",
+            }}
+            source={require("./../assets/reset.png")}
+          />
+        </View>
+        </View>
+      </View>
       <View
         style={[
           { width: "75%", justifyContent: "space-evenly" },
           styles.sizetopping,
         ]}
       >
-        <View style={{ display: "flex", flexDirection: "row"   }}>
+        <View style={{ display: "flex", flexDirection: "row" }}>
           <Text
-          testID="size-text-click-test-id"
+            testID="size-text-click-test-id"
             style={styles.sizeText}
             onPress={() => {
               setState("size");
@@ -53,7 +91,7 @@ const SizeToppingBar = ({
           Topping
         </Text>
         <Pressable
-        testID="btn-close-modal-test-id"
+          testID="btn-close-modal-test-id"
           style={[
             sellingType == "delivery"
               ? { backgroundColor: themeColors.yellowGold }
@@ -81,7 +119,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: "100%",
-    width : "100%"
+    width: "100%",
   },
   iconWrapper: {
     height: 40,
@@ -89,7 +127,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 24,
-    
   },
 
   sizeText: {

@@ -79,17 +79,17 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
     );
   };
 
-  useEffect(() => {
-    setShowError(false);
-    setShowSuccess(false);
-    if (showSuccess) {
-      navigation.navigate("VerficationCode");
-    }
-    return () => {
-      setShowError(false);
-      setShowSuccess(false);
-    };
-  }, [showSuccess]);
+  // useEffect(() => {
+  //   setShowError(false);
+  //   setShowSuccess(false);
+  //   if (showSuccess) {
+  //     navigation.navigate("VerficationCode", {});
+  //   }
+  //   return () => {
+  //     setShowError(false);
+  //     setShowSuccess(false);
+  //   };
+  // }, [showSuccess]);
   return (
     <View>
       <View style={{ height: 700 }}>
@@ -118,10 +118,11 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
           onSubmit={(values) => {
             console.log(values);
             startLoading();
-            postPhoneNumber(values.phoneNumber)
-              .then((response: string) => {
-                if (response.length) {
+            postPhoneNumber({"phoneNumber" : parseInt(values.phoneNumber)})
+              .then((response) => {
+                if (response.success) {
                   setShowSuccess(true);
+                  navigation.navigate("VerficationCode", {"phoneNumber" : values.phoneNumber});
                 } else {
                   setShowError(true);
                 }
@@ -238,6 +239,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     padding: 5,
     textAlign : "center",
+    
   },
   Logo: {
     justifyContent: "center",

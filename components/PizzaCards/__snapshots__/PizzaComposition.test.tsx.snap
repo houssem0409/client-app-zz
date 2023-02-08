@@ -12,6 +12,7 @@ exports[`PizzaComposition renders same snapShot 1`] = `
       "width": "60%",
     }
   }
+  testID="container-details-image-test-id"
 >
   <Image
     source={1}

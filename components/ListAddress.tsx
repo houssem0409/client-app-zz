@@ -28,7 +28,7 @@ const ListAddress = ({ data, setIsAddAddress }: any) => {
             <View testID="data-count-test-id">
 
           {data.map((add, index) =>
-            add.selected ? <SelectedAddressCard add={add} /> : <></>
+            add.selected && <View key={index}><SelectedAddressCard add={add} /></View> 
           )}
           <View style={{ marginTop: 15 }}>
             <AppText
@@ -39,14 +39,12 @@ const ListAddress = ({ data, setIsAddAddress }: any) => {
               other address
             </AppText>
             {data.map((addr, index) =>
-              addr.selected == false ? (
-                <View >
+              addr.selected == false && (
+                <View key={index} >
 
                 <UnselectedAddressCard addr={addr} />
                 </View>
-              ) : (
-                <></>
-              )
+              ) 
             )}
           </View>
           </View>

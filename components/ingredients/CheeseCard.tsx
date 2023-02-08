@@ -1,6 +1,8 @@
-import React, {  useState } from "react";
+import React, {  useEffect, useState } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
+import { useStore } from "react-redux";
 
+import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
@@ -8,11 +10,18 @@ const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
+import { log } from "react-native-reanimated";
 const CheeseCard = ({ props, clickedCheese }: any) => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [myCompo, setMyCompo] = useState(Object);
+  const store = useStore() as Store;
 
+  console.log("clickedCheese ===>" ,clickedCheese)
+  useEffect(() => {
 
+     
+     
+  }, [myQuantity])
   return (
     <View>
       <View testID="container" style={styles.container}>
@@ -53,6 +62,9 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
           </View>
         </View>
         <View style={styles.wrapperVide}></View>
+        <View style={styles.fixedQuantity}>
+          <Text style={{color : themeColors.whiteColor}}>{myQuantity}</Text>
+        </View>
           <View style={styles.circle}>
           {props.name == "Gruyère" || props.name == "Brie de Meaux" ? (
             <Image
@@ -106,6 +118,11 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
              testID="minusButton-test-id"
               onPress={() => {
                 setMyQuantity(newQuantity => myQuantity - 1);
+                try {
+                  store.dispatch({ type : "basketSlice/update", payload: {name: clickedCheese , quantity : myQuantity - 1}  });
+                }catch(error){
+                  console.log(error)
+                }
               }}
               title={"-"}
               color={themeColors.yellowGold}
@@ -124,6 +141,11 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               testID="plusButton-test-id"
               onPress={() => {
                 setMyQuantity(newQuantity => myQuantity + 1 );
+                try {
+                  store.dispatch({ type : "basketSlice/update", payload: {name: clickedCheese , quantity : myQuantity + 1}  });
+                }catch(error){
+                  console.log(error)
+                }
               }}
               title={"+"}
               color={themeColors.yellowGold}
@@ -170,10 +192,23 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
  
   },
+  fixedQuantity : {
+    zIndex : 3,
+    position : "absolute",
+    height : 28,
+    width : 28,
+    backgroundColor : "#159B7B",
+    justifyContent : "center",
+    borderBottomRightRadius : 30,
+    borderTopLeftRadius : 5,
+    marginTop : 10,
+    alignItems : "center"
+
+
+  },
   circle: {
     height: windowHeight * 0.08,
     width: windowWidth * 0.12,
-    backgroundColor: "white",
     justifyContent: "center",
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,

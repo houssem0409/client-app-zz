@@ -24,7 +24,7 @@ const DefaultPizza = ({ modalhidden, pizzaName , selectedPizza}: any) => {
 };
 const styles = StyleSheet.create({
   pizzaWrapper: {
-    width: "90%",
+    width: "100%",
     justifyContent: "center",
     alignSelf: "center",
   },

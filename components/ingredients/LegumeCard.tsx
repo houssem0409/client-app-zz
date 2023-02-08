@@ -51,6 +51,9 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
           </View>
         </View>
         <View style={styles.wrapperVide}></View>
+        <View style={styles.fixedQuantity}>
+          <Text style={{color : themeColors.whiteColor}}>{myQuantity}</Text>
+        </View>
         <View style={styles.circle}>
           {props.name == "Poivre" || props.name == "Laitue" ? (
             <Image
@@ -174,6 +177,20 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,
     zIndex: 2,
+  },
+  fixedQuantity : {
+    zIndex : 3,
+    position : "absolute",
+    height : 28,
+    width : 28,
+    backgroundColor : "#159B7B",
+    justifyContent : "center",
+    borderBottomRightRadius : 30,
+    borderTopLeftRadius : 5,
+    marginTop : 10,
+    alignItems : "center"
+
+
   },
   moinsBtn: {
     height: 22,

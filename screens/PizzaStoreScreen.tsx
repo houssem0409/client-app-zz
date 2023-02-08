@@ -22,10 +22,7 @@ import CardStore from "../components/card/CardStore";
 import { Store } from "../utils/mock/PizzaClientDataList";
 import { useCallback, useMemo } from "react";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import {
-  ScrollView,
-  FlatList
-} from 'react-native-gesture-handler';
+import { ScrollView, FlatList } from "react-native-gesture-handler";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -34,8 +31,6 @@ export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
 
-
-
   const bottomSheetRef = useRef<BottomSheet>(null);
 
   const handleSheetChanges = useCallback((index: number) => {
@@ -43,9 +38,7 @@ export const PizzaStoreScreen = () => {
   }, []);
   const sheetRef = useRef<BottomSheet>(null);
 
-
-  const snapPoints = useMemo(() => ["25%", "50%"], []);
-
+  const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -82,15 +75,14 @@ export const PizzaStoreScreen = () => {
         </Modal>
       </View>
 
-   
-       <BottomSheet
+      <BottomSheet
         ref={bottomSheetRef}
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
       >
-        <ScrollView>
-        {ListStore?.map((currentStore: Store, index: any) => (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {ListStore?.map((currentStore: Store, index: any) => (
             <View testID="Stores-container-test-id" key={index}>
               <CardStore currentStore={currentStore} />
             </View>
@@ -114,10 +106,7 @@ export const PizzaStoreScreen = () => {
       >
         <View style={{ flexDirection: "row" }}>
           <Text style={{ width: "80%" }}></Text>
-          <Pressable
-            testID="circle-btn-test-id"
-           
-          >
+          <Pressable testID="circle-btn-test-id">
             <IconCircle name="circle-o" size={18} />
           </Pressable>
         </View>

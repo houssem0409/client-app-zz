@@ -3,7 +3,7 @@ import { StyleSheet, View, Image } from "react-native";
 
 const PizzaComposition = () => {
   return (
-    <View style={styles.viewImageTopping}>
+    <View testID="container-details-image-test-id" style={styles.viewImageTopping}>
       <Image
         style={{ height: "100%", width: "100%", resizeMode: "contain" }}
         source={require("./../../assets/pizzaTopping.png")}

@@ -33,20 +33,27 @@ const DATA = [
   },
 ];
 
-const DefaultPizzaList = ({ setModalHidden, sellingType , setSelectedPizza}: any) => {
+const DefaultPizzaList = ({
+  setModalHidden,
+  sellingType,
+  setSelectedPizza,
+}: any) => {
   const renderItem = ({ item }: any) => {
     return (
-      <View>
+      <View style={{ width: "80%", margin: 5 }}>
         <Item item={item} />
       </View>
     );
   };
   const Item = ({ item }: any) => {
     return (
-      <Pressable onPress={() => {
-        setModalHidden(true)
-        setSelectedPizza(item)
-      }}>
+      <Pressable
+        style={{ width: "100%" }}
+        onPress={() => {
+          setModalHidden(true);
+          setSelectedPizza(item);
+        }}
+      >
         <View
           style={[
             item?.title == "Start"
@@ -54,7 +61,7 @@ const DefaultPizzaList = ({ setModalHidden, sellingType , setSelectedPizza}: any
               : { backgroundColor: themeColors.pizzaBgColor },
             {
               height: 140,
-              width: 170,
+              width: "100%",
 
               justifyContent: "center",
               borderRadius: 5,
@@ -80,15 +87,12 @@ const DefaultPizzaList = ({ setModalHidden, sellingType , setSelectedPizza}: any
     );
   };
   return (
-    <ScrollView
-      testID="DefaultPizzaList-container-test-id"
-      showsVerticalScrollIndicator={false}
-      nestedScrollEnabled={true}
-      style={{ width: "100%" }}
-    >
-      <View style={{ justifyContent: "center", alignSelf: "center" }}>
-        <ScrollView horizontal={true} style={{ width: "100%" }}>
+ 
+      <View
+        style={{ justifyContent: "center", alignSelf: "center", width: "100%" }}
+      >
           <FlatList
+          showsVerticalScrollIndicator={false}
             data={DATA}
             renderItem={renderItem}
             keyExtractor={(item) => item.id}
@@ -96,11 +100,11 @@ const DefaultPizzaList = ({ setModalHidden, sellingType , setSelectedPizza}: any
             columnWrapperStyle={{
               flex: 1,
               justifyContent: "center",
+              width: "60%",
+              alignSelf: "center",
             }}
           />
-        </ScrollView>
       </View>
-    </ScrollView>
   );
 };
 

@@ -8,6 +8,7 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
+import { verifCode } from '../services/User.service';
 
 const styles = StyleSheet.create({
   root: {flex: 1, padding: 20},
@@ -35,7 +36,7 @@ const styles = StyleSheet.create({
 
 const CELL_COUNT = 6;
 
-const ConfirmCode = () => {
+const ConfirmCode = ({phoneNumber} : any) => {
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
@@ -45,14 +46,20 @@ const ConfirmCode = () => {
   const navigation: any = React.useContext(NavigationContext);
 
 
-
+console.log(typeof phoneNumber)
  
 
   useEffect(() => {
     const confirmedCode = () => {
       if(value.length > 5){
-
-        navigation.navigate("Autorisation")
+        verifCode({"otp" : value , "phoneNumber" : phoneNumber}).then((response) => {
+          if(response.status == 200){
+           console.log(response) 
+           navigation.navigate("Autorisation")
+          }else{
+            console.log(response.message)
+          }
+        })
       }
 
       

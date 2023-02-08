@@ -20,7 +20,8 @@ const HomeHead = ({
 
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
-
+const delivery = "Delivery"
+const pickup = "Pickup"
   return (
 
     <View
@@ -53,7 +54,7 @@ const HomeHead = ({
         <View style={styles.verticaleLine}></View>
         <View style={styles.textView}>
           <AppText fontSize={10} fontWeight={700} style={styles.title}>
-            Delivery
+            {sellingType == "delivery" ? delivery : pickup}
           </AppText>
           <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
             N452 Rue Cote d'Azure Sahloul 4000 Sousse Sahloul

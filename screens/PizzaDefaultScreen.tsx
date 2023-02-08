@@ -28,7 +28,7 @@ export const PizzaDefaultScreen = () => {
         testID="Pizza-default-screen-container-test-id"
         style={[styles.container]}
       >
-        <View style={{ height: "100%" }}>
+        <View style={{ height: "100%" , width : "100%" }}>
           <View testID="Pizza-default-header-test-id" style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
@@ -41,7 +41,7 @@ export const PizzaDefaultScreen = () => {
 
           <View
             testID="Pizza-default-list-test-id"
-            style={{ height: "75%", justifyContent: "center" }}
+            style={{ height: "75%", justifyContent: "center" , width : "100%" , alignSelf : "center"  }}
           >
             <DefaultPizzaList
               setModalHidden={setModalHidden}
@@ -51,7 +51,7 @@ export const PizzaDefaultScreen = () => {
           </View>
         </View>
       </View>
-      <View testID="Pizza-default-modal-test-id">
+      <View style={{width : "100%" }} testID="Pizza-default-modal-test-id">
         <DefaultPizzaCommande
           setModalHidden={setModalHidden}
           modalhidden={modalhidden}

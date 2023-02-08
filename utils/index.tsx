@@ -58,3 +58,35 @@ export const getpizzaImage = (pizzaName : any) => {
       return require("./../assets/tuna.png");
   }
 };
+
+export const getIngrediantImage = (ingrediantName : any) => {
+  
+  switch (ingrediantName) {
+    case "Basilic":
+      return require("./../assets/Basillic.png");
+    case "Carotte":
+      return require("./../assets/Basillic.png");
+    case "Poulpe":
+      return require("./../assets//Poulpe.png");
+    case "Thon":
+      return require("./../assets/Thon.png");
+    case "Gruyère":
+      return require("./../assets/cheese.png");
+    case "pepperoni":
+      return require("./../assets/pepperoni.png");
+    case "Pélardon":
+      return require("./../assets/CheeseRapee.png");
+    case "Poivre":
+      return require("./../assets/Poivre.png");
+    case "Champinion":
+      return require("./../assets/Champinion.png");
+    case "Munster":
+      return require("./../assets/cheeseCarre.png");
+    default:
+      return require("./../assets/Basillic.png");
+  }
+};
+
+
+
+
