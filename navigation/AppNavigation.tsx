@@ -9,14 +9,14 @@ import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
 import { Image, TouchableOpacity, View } from "react-native";
 
-const AppNavigator = () => {
+const AppNavigator = ({initialRoute} : any) => {
   const NavigationDrawerStructure = (props: any) => {
     //Structure for the navigatin Drawer
     const toggleDrawer = () => {
       //Props to open/close the drawer
       props.navigationProps.toggleDrawer();
     };
-
+console.log("initiale route",initialRoute)
     return (
       <View style={{ flexDirection: "row", backgroundColor: "green" }}>
         <TouchableOpacity onPress={toggleDrawer}>
@@ -33,7 +33,14 @@ const AppNavigator = () => {
   };
 
   return (
-    <Stack.Navigator initialRouteName="Login">
+    <Stack.Navigator 
+    initialRouteName={
+      initialRoute && initialRoute?.toUpperCase() === "VALID"
+        ? "Autorisation"
+        : "Login"
+    }
+    
+    >
       <Stack.Screen
         name="Login"
         component={LoginScreen}

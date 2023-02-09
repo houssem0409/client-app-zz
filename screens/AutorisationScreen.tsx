@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
@@ -8,18 +8,55 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
 } from "react-native-reanimated";
+import * as Location from 'expo-location';
+import { useStore } from "react-redux";
+import { Store } from "redux";
+
 
 function AutorisationScreen() {
   const navigation: any = React.useContext(NavigationContext);
+  const [location, setLocation] = useState<any>(null);
+  const store = useStore() as Store;
 
+  async function getLocation() {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== 'granted') {
+      console.log('Permission to access location was denied');
+    }
+
+    let location = await Location.getCurrentPositionAsync({});
+    setLocation(location);
+    try {
+      
+      store.dispatch({
+        type: "locationSlice/setLocation",
+        payload: { latitude: location.coords.latitude, longtitude: location.coords.longitude },
+      });
+    } catch (error) {
+      console.log("error redux store",error)
+    }
+   console.log(location)
+  }
+console.log("location ===>" , location)
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
+        <View style={{flexDirection : "row" , justifyContent : "space-between"}}>
+
         <View>
           <Image
             style={styles.Logo}
             source={require("./../assets/PizzaFactoryLogo.png")}
           />
+        </View>
+        <View style={{height : "100%" , width : "100%" , justifyContent : "center" }}>
+        <Pressable style={{height : "15%" , width : "30%"  , alignSelf : "center"}} onPress={() => navigation.navigate('Register')}>
+          <Text style={{alignSelf : 'center'}}>Passer</Text>
+        </Pressable>
+        </View>
+      
+          
+        
         </View>
       </View>
       <View testID="body-test-id" style={styles.boddy}>
@@ -35,7 +72,6 @@ function AutorisationScreen() {
           </AppText>
           <AppButton
             testID="autorisation-btn-test-id"
-            onPress={() => navigation.navigate("Register")}
             title={"Autorisation"}
             color={themeColors.btnGreen}
             textColor={themeColors.whiteColor}
@@ -43,6 +79,7 @@ function AutorisationScreen() {
             fontWeigth={700}
             style={styles.button}
             width="49%"
+            onPress={() => getLocation()}
           />
         </View>
       </View>

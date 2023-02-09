@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, StyleSheet, View, Pressable } from "react-native";
+import { Text, StyleSheet, View, Pressable, Image } from "react-native";
 
 import Icon from "react-native-vector-icons/Entypo";
 import IconCircle from "react-native-vector-icons/AntDesign";
@@ -8,38 +8,87 @@ import { themeColors } from "../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 const HomeHeader = (props: any) => {
   const { setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
+  const [status, setStatus] = React.useState("");
 
+  const getStatus = async () => {
+    const data = await getFromSecureStorage("accountStatus");
+    const token = await getFromSecureStorage("token")
+    console.log("token" , token)
+    console.log("datafffffff",data)
+    if (data == "Valid") {
+      
+      setStatus("Valid");
+    }else{
+      setStatus('')
+    }
+  };
+  React.useEffect(() => {
+    getStatus();
+  }, []);
   return (
     <View style={styles.container}>
-      <Pressable testID="open-drawer-test-id" onPress={() => navigation.openDrawer() } style={{alignItems : "center" , justifyContent: "center" , width: "30%"}}>
-
-      <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
+      <Pressable
+        testID="open-drawer-test-id"
+        onPress={() => navigation.openDrawer()}
+        style={{ alignItems: "center", justifyContent: "center", width: "30%" }}
+      >
+        <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
       </Pressable>
 
-      <View style={[sellingType == "delivery" ? {     backgroundColor: themeColors.yellowGold} : {backgroundColor : themeColors.pickupBtn}, styles.total]}>
+      <View
+        style={[
+          sellingType == "delivery"
+            ? { backgroundColor: themeColors.yellowGold }
+            : { backgroundColor: themeColors.pickupBtn },
+          styles.total,
+        ]}
+      >
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
           {props?.props?.price}.000 DT
         </AppText>
       </View>
-      <Pressable
-      testID="btn-wallet-test-id"
-        style={styles.card}
-        onPress={() => navigation.navigate("RootWallet")}
-      >
-        <IconMoney name="money-check" size={20} color="black" />
+      {status == "Valid" ? (
+        <Pressable
+          testID="btn-wallet-test-id"
+          style={styles.card}
+          onPress={() => navigation.navigate("RootWallet")}
+        >
+          <IconMoney name="money-check" size={20} color="black" />
 
-        <AppText fontSize={10} fontWeight={700} style={styles.WalletTotalText}>
-          4.700 Dt
-        </AppText>
-
-      </Pressable>
+          <AppText
+            fontSize={10}
+            fontWeight={700}
+            style={styles.WalletTotalText}
+          >
+            4.700 Dt
+          </AppText>
+        </Pressable>
+      ) : (
+        <Pressable
+          style={styles.connect}
+          onPress={() => navigation.navigate("Login")}
+        >
+          <Image
+            style={{ height: "50%", width: "50%", resizeMode: "contain" }}
+            source={require("./../../assets/connect.png")}
+          />
+          <AppText
+            color={themeColors.cancelOrder}
+            fontSize={12}
+            fontWeight={700}
+          >
+            Connect
+          </AppText>
+        </Pressable>
+      )}
     </View>
   );
 };
@@ -65,12 +114,20 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   card: {
-    isplay: "flex",
+    display: "flex",
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",
     height: 33,
     width: "33%",
+  },
+  connect: {
+    isplay: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    alignItems: "center",
+    height: 33,
+    width: "25%",
   },
   totalText: {
     fontSize: 14,
@@ -81,7 +138,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 16,
     marginLeft: 25,
-    
   },
 });
 export default HomeHeader;

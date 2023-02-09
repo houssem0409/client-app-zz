@@ -30,6 +30,18 @@ import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { getUser } from "../services/User.service";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { QrCodeScanner } from "../screens/QrCodeScanner";
+import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
+
+import { SafeAreaView, StyleSheet, Linking } from "react-native";
+
+import {
+  DrawerContentScrollView,
+  DrawerItemList,
+  DrawerItem,
+} from "@react-navigation/drawer";
+import { themeColors } from "../utils/Theme/Colors";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
 const StackInnerHome = createStackNavigator();
@@ -172,7 +184,7 @@ export function RootPanierCycle() {
   );
 }
 
-function DrawerNavigation() {
+function DrawerNavigation({ navigation }: any) {
   const { setSellingType, sellingType, userData, setUserData } =
     React.useContext(TodoContext) as TodoContextType;
 
@@ -186,6 +198,57 @@ function DrawerNavigation() {
     getUserData();
   }, []);
 
+  const CustomSidebarMenu = (props: any) => {
+    const [status, setStatus] = React.useState("");
+
+    const getStatus = async () => {
+      const data = await getFromSecureStorage("accountStatus");
+      console.log("datafffffff",data)
+      if (data == "Valid") {
+        
+        setStatus("Valid");
+      }else{
+        setStatus('')
+      }
+    };
+
+    React.useEffect(() => {
+      getStatus();
+    }, []);
+    return (
+      <SafeAreaView style={{ flex: 1 }}>
+        {/*Top Large Image */}
+        <Image
+          source={require("./../assets/PizzaFactoryLogo.png")}
+          style={styles.Logo}
+        />
+        <DrawerContentScrollView {...props}>
+          <DrawerItemList {...props} />
+          {status == "Valid" ? (
+            <DrawerItem
+              label="Déconnexion"
+              allowFontScaling={true}
+              onPress={() => {
+                deleteFromSecureStorage("token");
+                deleteFromSecureStorage("publicKey");
+                deleteFromSecureStorage("privateKey");
+                deleteFromSecureStorage("accountStatus");
+                navigation.navigate("Login");
+              }}
+            />
+          ) : (
+            <DrawerItem
+              label="Connect"
+              allowFontScaling={true}
+              onPress={() => {
+                navigation.navigate("Login");
+              }}
+            />
+          )}
+        </DrawerContentScrollView>
+      </SafeAreaView>
+    );
+  };
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
   return (
@@ -224,5 +287,32 @@ function DrawerNavigation() {
     </Drawer.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  sideMenuProfileIcon: {
+    resizeMode: "center",
+    width: 100,
+    height: 100,
+    borderRadius: 100 / 2,
+    alignSelf: "center",
+  },
+  iconStyle: {
+    width: 15,
+    height: 15,
+    marginHorizontal: 5,
+  },
+  customItem: {
+    padding: 16,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  Logo: {
+    justifyContent: "center",
+    alignSelf: "center",
+    height: 120,
+    width: 120,
+    resizeMode: "contain",
+  },
+});
 
 export default DrawerNavigation;

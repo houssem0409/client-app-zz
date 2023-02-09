@@ -37,8 +37,7 @@ export function pizzaComposition(prod: Product) {
   return "No Ingredients";
 }
 
-export const getpizzaImage = (pizzaName : any) => {
-  
+export const getpizzaImage = (pizzaName: any) => {
   switch (pizzaName) {
     case "Start":
       return require("./../assets/EmptyPizza.png");
@@ -59,8 +58,7 @@ export const getpizzaImage = (pizzaName : any) => {
   }
 };
 
-export const getIngrediantImage = (ingrediantName : any) => {
-  
+export const getIngrediantImage = (ingrediantName: any) => {
   switch (ingrediantName) {
     case "Basilic":
       return require("./../assets/Basillic.png");
@@ -86,7 +84,3 @@ export const getIngrediantImage = (ingrediantName : any) => {
       return require("./../assets/Basillic.png");
   }
 };
-
-
-
-

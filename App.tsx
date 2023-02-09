@@ -34,16 +34,45 @@ import {
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
 } from '@expo-google-fonts/montserrat';
+import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
 export default function App() {
   const appStore = defaultStore;
+  const [accountStatusStatus, setaccountStatusStatus] =
+  React.useState<string>();
   useEffect(() => {
     if (appStore) {
       injectStore(appStore);
     }
+
+    const publicKey = getFromSecureStorage("publicKey")
+    const privateKey = getFromSecureStorage("privateKey")
+    const token = getFromSecureStorage("token")
+    const accountStatus = getFromSecureStorage('accountStatus')
+
+    console.log("publicKey" , publicKey)
+    console.log("account" , accountStatus)
+
+
+
   }, [appStore]);
+
+  React.useEffect(() => {
+    const getInitialRoute = async () => {
+      const data = await getFromSecureStorage("accountStatus");
+      console.log("datafffffff",data)
+      if (data == "Valid") {
+        
+        setaccountStatusStatus("Valid");
+      }else{
+        setaccountStatusStatus('')
+      }
+    };
+
+    getInitialRoute();
+  }, []);
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_200ExtraLight,
@@ -76,7 +105,7 @@ export default function App() {
       <Provider store={appStore.store}>
         <PersistGate loading={null} persistor={appStore.persistor}>
         <NavigationContainer>
-          <AppNavigator />
+          <AppNavigator initialRoute={accountStatusStatus}  />
         </NavigationContainer>
         </PersistGate>
         </Provider>

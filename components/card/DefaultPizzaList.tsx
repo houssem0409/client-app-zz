@@ -87,24 +87,23 @@ const DefaultPizzaList = ({
     );
   };
   return (
- 
-      <View
-        style={{ justifyContent: "center", alignSelf: "center", width: "100%" }}
-      >
-          <FlatList
-          showsVerticalScrollIndicator={false}
-            data={DATA}
-            renderItem={renderItem}
-            keyExtractor={(item) => item.id}
-            numColumns={2}
-            columnWrapperStyle={{
-              flex: 1,
-              justifyContent: "center",
-              width: "60%",
-              alignSelf: "center",
-            }}
-          />
-      </View>
+    <View
+      style={{ justifyContent: "center", alignSelf: "center", width: "100%" }}
+    >
+      <FlatList
+        showsVerticalScrollIndicator={false}
+        data={DATA}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        columnWrapperStyle={{
+          flex: 1,
+          justifyContent: "center",
+          width: "60%",
+          alignSelf: "center",
+        }}
+      />
+    </View>
   );
 };
 

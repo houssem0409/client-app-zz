@@ -23,35 +23,36 @@ const SizeToppingBar = ({
           justifyContent: "center",
         }}
       >
-        <View   style={{
+        <View
+          style={{
             height: 40,
             width: 40,
             backgroundColor: "#E1F2EE",
             alignSelf: "center",
             justifyContent: "center",
             alignItems: "center",
-            borderRadius : 20
-          }}>
-
-        <View
-          style={{
-            height: "50%",
-            width: "50%",
-            alignSelf: "center",
-            justifyContent: "center",
-            alignItems: "center",
+            borderRadius: 20,
           }}
         >
-          <Image
+          <View
             style={{
-              height: "90%",
-              width: "90%",
-              resizeMode: "contain",
+              height: "50%",
+              width: "50%",
               alignSelf: "center",
+              justifyContent: "center",
+              alignItems: "center",
             }}
-            source={require("./../assets/reset.png")}
-          />
-        </View>
+          >
+            <Image
+              style={{
+                height: "90%",
+                width: "90%",
+                resizeMode: "contain",
+                alignSelf: "center",
+              }}
+              source={require("./../assets/reset.png")}
+            />
+          </View>
         </View>
       </View>
       <View

@@ -1,5 +1,5 @@
-import React from "react";
-import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Text, StyleSheet, View, TouchableOpacity, TextInput } from "react-native";
 import { Formik } from "formik";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -8,16 +8,36 @@ import AppTextInput from "../Buttons/AppTextInput";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
 import { loginValidationSchema } from "../../utils/Validation";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { ScrollView } from "react-native-gesture-handler";
 
 const ProfileForm = () => {
   const navigation: any = React.useContext(NavigationContext);
-
+   const [phone , setPhone] = useState("")
+  const getPhoneNumber = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token")
+    console.log("token" , token)
+    console.log("datafffffff",data)
+    if (data) {
+      if( (typeof parseInt(data)) == "number")
+      setPhone(data)
+    }else{
+      setPhone("")
+    }
+  };
+  useEffect(() => {
+      getPhoneNumber()
+  }, [])
+   
   return (
     <View style={styles.container}>
+
       <View style={styles.formwrapper}>
         <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
           Votre profile
         </AppText>
+
         <Formik
           validationSchema={loginValidationSchema}
           initialValues={{
@@ -81,28 +101,15 @@ const ProfileForm = () => {
                   {errors.email}
                 </Text>
               )}
-              <AppTextInput
+              <TextInput
+                 editable={false}
                 testID="phone-test-id"
                 textAlignVertical="center"
                 placeholder="9800000"
-                inputStyle={styles.textinput}
-                onChangeText={handleChange("phonenumber")}
-                onBlur={() => handleBlur("phonenumber")}
-                value={values.phonenumber}
+                style={styles.textinput}
+                value={phone}
               />
-              {errors.phonenumber && (
-                <Text
-                  testID="text-error-phone-id"
-                  style={{
-                    fontSize: 10,
-                    color: "red",
-                    alignSelf: "center",
-                    width: "70%",
-                  }}
-                >
-                  {errors.phonenumber}
-                </Text>
-              )}
+             
 
               <TouchableOpacity
                 style={styles.adressecontainer}

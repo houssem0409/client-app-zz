@@ -9,6 +9,7 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
 import { verifCode } from '../services/User.service';
+import saveToSecureStorage from '../utils/secure-storage/saveToSecureStorage';
 
 const styles = StyleSheet.create({
   root: {flex: 1, padding: 20},
@@ -53,11 +54,19 @@ console.log(typeof phoneNumber)
     const confirmedCode = () => {
       if(value.length > 5){
         verifCode({"otp" : value , "phoneNumber" : phoneNumber}).then((response) => {
+          console.log("res",response)
           if(response.status == 200){
            console.log(response) 
-           navigation.navigate("Autorisation")
+           console.log("acount status =>>>>>>>>>",response.content.AccountStatus)
+            saveToSecureStorage("phoneNumber", phoneNumber);
+            saveToSecureStorage("publicKey", response.content.publicKey);
+            saveToSecureStorage("privateKey", response.content.privateKey);
+            saveToSecureStorage("token", response.content.token);
+            saveToSecureStorage("accountStatus", response.content.AccountStatus);
+
+            navigation.navigate("Autorisation")
           }else{
-            console.log(response.message)
+            console.log("confirm code error",response.message)
           }
         })
       }

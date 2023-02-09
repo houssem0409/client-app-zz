@@ -15,6 +15,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { postPhoneNumber } from "../../services/User.service";
+import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
@@ -123,8 +124,10 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                 if (response.success) {
                   setShowSuccess(true);
                   navigation.navigate("VerficationCode", {"phoneNumber" : values.phoneNumber});
+
                 } else {
                   setShowError(true);
+                  console.log(response)
                 }
               })
               .catch((err) => {
@@ -175,6 +178,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                     fontSize={16}
                     fontWeigth={700}
                     color={themeColors.DiscoverTextColor}
+                    onPress={() => navigation.navigate('DrawerNavigation')}
                   >
                     Discover as guest
                   </AppText>

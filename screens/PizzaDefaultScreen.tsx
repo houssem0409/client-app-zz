@@ -22,6 +22,7 @@ export const PizzaDefaultScreen = () => {
   const [pizzaSize, setPizzaSize] = useState("S");
   const navigation: any = React.useContext(NavigationContext);
   const [selectedPizza, setSelectedPizza] = useState({title: "Start"});
+  
   return (
     <View style={{ flex: 1 }}>
       <View

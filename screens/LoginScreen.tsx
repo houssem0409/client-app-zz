@@ -5,12 +5,15 @@ import { View, StyleSheet, ImageBackground } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
 import LoginForm from "../components/Profile/LoginForm";
+import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 
 function LoginScreen() {
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
+
+  
 
   return (
     <ImageBackground

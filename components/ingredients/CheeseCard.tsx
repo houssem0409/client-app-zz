@@ -1,6 +1,6 @@
-import React, {  useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -16,12 +16,24 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
   const [myCompo, setMyCompo] = useState(Object);
   const store = useStore() as Store;
 
-  console.log("clickedCheese ===>" ,clickedCheese)
-  useEffect(() => {
+  console.log("clickedCheese ===>", clickedCheese);
 
-     
-     
-  }, [myQuantity])
+  const state = useSelector((state) => state);
+  const getQuantityFromStore = (state) => {
+    console.log("/////////////////", state.entities.basketSlice.product);
+    const existingProductIndex = state.entities.basketSlice.product.filter(
+      (product) => product.name.name === props.name
+    );
+    if (existingProductIndex !== -1) {
+      console.log("dddd", existingProductIndex);
+      setMyQuantity(existingProductIndex);
+    } else {
+      setMyQuantity(0);
+    }
+  };
+  useEffect(() => {
+    getQuantityFromStore(state);
+  }, [myQuantity , state]);
   return (
     <View>
       <View testID="container" style={styles.container}>
@@ -41,7 +53,10 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
         >
           <View style={{ height: 40, marginLeft: 5 }}>
             <View>
-              <Text testID="cheese-name" style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text
+                testID="cheese-name"
+                style={{ fontWeight: "700", fontSize: 14 }}
+              >
                 {props?.name}
               </Text>
             </View>
@@ -55,7 +70,10 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
                 200 gr
               </Text>
-              <Text testID="cheese-price" style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text
+                testID="cheese-price"
+                style={{ fontWeight: "700", fontSize: 14 }}
+              >
                 {props?.price} dt
               </Text>
             </View>
@@ -63,9 +81,9 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
         </View>
         <View style={styles.wrapperVide}></View>
         <View style={styles.fixedQuantity}>
-          <Text style={{color : themeColors.whiteColor}}>{myQuantity}</Text>
+          <Text style={{ color: themeColors.whiteColor }}>{myQuantity}</Text>
         </View>
-          <View style={styles.circle}>
+        <View style={styles.circle}>
           {props.name == "Gruyère" || props.name == "Brie de Meaux" ? (
             <Image
               style={{
@@ -102,7 +120,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               source={require("./../../assets/CheeseRapee.png")}
             />
           ) : null}
-          </View>
+        </View>
         {clickedCheese?.name == props?.name && (
           <View
             style={{
@@ -115,13 +133,16 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
             }}
           >
             <AppButton
-             testID="minusButton-test-id"
+              testID="minusButton-test-id"
               onPress={() => {
-                setMyQuantity(newQuantity => myQuantity - 1);
+                setMyQuantity((newQuantity) => myQuantity - 1);
                 try {
-                  store.dispatch({ type : "basketSlice/update", payload: {name: clickedCheese , quantity : myQuantity - 1}  });
-                }catch(error){
-                  console.log(error)
+                  store.dispatch({
+                    type: "basketSlice/update",
+                    payload: { name: clickedCheese, quantity: myQuantity - 1 },
+                  });
+                } catch (error) {
+                  console.log(error);
                 }
               }}
               title={"-"}
@@ -132,19 +153,20 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               style={styles.moinsBtn}
               width="49%"
             />
-            <AppText 
-            testID="myQuantity"
-            fontSize={18} fontWeight={700}>
+            <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
               {myQuantity}
             </AppText>
             <AppButton
               testID="plusButton-test-id"
               onPress={() => {
-                setMyQuantity(newQuantity => myQuantity + 1 );
+                setMyQuantity((newQuantity) => myQuantity + 1);
                 try {
-                  store.dispatch({ type : "basketSlice/update", payload: {name: clickedCheese , quantity : myQuantity + 1}  });
-                }catch(error){
-                  console.log(error)
+                  store.dispatch({
+                    type: "basketSlice/update",
+                    payload: { name: clickedCheese, quantity: myQuantity + 1 },
+                  });
+                } catch (error) {
+                  console.log(error);
                 }
               }}
               title={"+"}
@@ -180,7 +202,6 @@ const styles = StyleSheet.create({
     borderBottomColor: themeColors.primaryGray,
     borderStyle: "solid",
     borderBottomWidth: 4,
-    
   },
   wrapper: {
     height: windowHeight * 0.14,
@@ -190,21 +211,18 @@ const styles = StyleSheet.create({
     borderRadius: windowHeight * 0.02,
     display: "flex",
     justifyContent: "flex-end",
- 
   },
-  fixedQuantity : {
-    zIndex : 3,
-    position : "absolute",
-    height : 28,
-    width : 28,
-    backgroundColor : "#159B7B",
-    justifyContent : "center",
-    borderBottomRightRadius : 30,
-    borderTopLeftRadius : 5,
-    marginTop : 10,
-    alignItems : "center"
-
-
+  fixedQuantity: {
+    zIndex: 3,
+    position: "absolute",
+    height: 28,
+    width: 28,
+    backgroundColor: "#159B7B",
+    justifyContent: "center",
+    borderBottomRightRadius: 30,
+    borderTopLeftRadius: 5,
+    marginTop: 10,
+    alignItems: "center",
   },
   circle: {
     height: windowHeight * 0.08,

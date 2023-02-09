@@ -17,6 +17,7 @@ import {
   DrawerItem,
 } from "@react-navigation/drawer";
 import { themeColors } from "../utils/Theme/Colors";
+import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
 
 
 const CustomSidebarMenu = (props: any) => {
@@ -31,6 +32,18 @@ const CustomSidebarMenu = (props: any) => {
       />
       <DrawerContentScrollView {...props}>
         <DrawerItemList {...props} />
+        <DrawerItem
+       
+        label="Déconnexion"
+        allowFontScaling={true}
+        onPress={() => {
+          deleteFromSecureStorage("token");
+          deleteFromSecureStorage("publicKey");
+          deleteFromSecureStorage("privateKey");
+          deleteFromSecureStorage("accountStatus");
+        }}
+      
+      />
       </DrawerContentScrollView>
     </SafeAreaView>
   );
