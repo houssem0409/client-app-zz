@@ -23,25 +23,115 @@ import { TextInput } from "react-native-gesture-handler";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import AddAddress from "../components/AddAddress";
 import ModalAddAddress from "../components/modals/ModalAddAddress";
-const data = [{address : "dfgtgtdgtdg" , selcted : true} ];
+import {
+  addInfoProfile,
+  deleteAddress,
+  getAddresses,
+  updateAddress,
+} from "../services/User.service";
+const data = [{ address: "dfgtgtdgtdg", selcted: true }];
 function RegisterScreen() {
+  const [listAddresses, setListAddresses] = useState([]);
   const navigation: any = React.useContext(NavigationContext);
   const [phone, setPhone] = useState("");
   const [modalHiden, setModalHiden] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError , setShowError] = useState(false)
+  const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
+  const [showDeleteError , setShowDeleteError] = useState(false)
+
   const getPhoneNumber = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-    console.log("token", token);
-    console.log("datafffffff", data);
     if (data) {
       if (typeof parseInt(data) == "number") setPhone(data);
     } else {
       setPhone("");
     }
   };
+
+  const getListAddress = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    getAddresses(data).then((response) => {
+      if (response.success) {
+        setListAddresses(response.content.addresses);
+      }
+    });
+  };
+  const doDeleteAddress = async (id: any) => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    deleteAddress(id, phone).then((response) => {
+      if (response.success) {
+        setShowDeleteSuccess(true)
+        setListAddresses(response.content.address);
+      }
+    });
+  };
+
+  const doUpdateStatusAddress = async (id) => {
+    const phone = await getFromSecureStorage("phoneNumber");
+
+    updateAddress(id, { phoneNumber: phone }).then((response) => {
+      if (response.success) {
+        setListAddresses(response.content.address);
+      }
+    });
+  };
+  const successMessage = (message : any) => {
+    return (
+      <View
+        style={{
+          position: "absolute",
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+          marginTop : "22%"
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          {message}
+        </AppText>
+      </View>
+    );
+  };
+  const errorMessage = () => {
+    return (
+      <View
+        style={{
+          position: "absolute",
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+          marginTop : 10
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          unable to add address
+        </AppText>
+      </View>
+    );
+  };
+  const doAddProfileInfo = (data: any) => {
+    addInfoProfile(data).then((response) => {
+      console.log(response.success)
+      if (response.success) {
+        setShowSuccess(true);
+      }
+    });
+  };
+
   useEffect(() => {
     getPhoneNumber();
-  }, []);
+    getListAddress();
+  }, [setListAddresses]);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Register-screen-container-test-id" style={styles.container}>
@@ -59,22 +149,33 @@ function RegisterScreen() {
             <Text style={styles.text}>Passer</Text>
           </Pressable>
         </View>
+        {showSuccess && successMessage("Profile Infos Added successfuly")}
+        {showDeleteSuccess && successMessage("address deleted successfuly")}
+        
         <View style={styles.boddy}>
+
           <View style={styles.formwrapper}>
             <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
               Votre Profile
             </AppText>
-
+    
             <Formik
               validationSchema={infoProfileValidationSchema}
               validateOnMount
               initialValues={{
                 fullName: "",
                 email: "",
-                phonenumber: "",
-                address: "",
               }}
-              onSubmit={(values) => console.log(values)}
+              onSubmit={async (values) => {console.log(values)
+              
+                const phone = await getFromSecureStorage("phoneNumber");
+                doAddProfileInfo({
+                  phoneNumber: phone,
+                  FullName: values.fullName,
+                  Email: values.email,
+                });
+              }}
+              
             >
               {({
                 handleChange,
@@ -97,7 +198,7 @@ function RegisterScreen() {
                           onBlur={() => handleBlur("fullName")}
                           value={values.fullName}
                         />
-                        {errors.fullName && (
+                        {errors.fullName && touched.fullName && (
                           <Text
                             testID="text-error-name-id"
                             style={{
@@ -120,7 +221,7 @@ function RegisterScreen() {
                           onBlur={() => handleBlur("email")}
                           value={values.email}
                         />
-                        {errors.email && (
+                        {errors.email && touched.email && (
                           <Text
                             testID="text-error-email-id"
                             style={{
@@ -142,49 +243,112 @@ function RegisterScreen() {
                           placeholder="9800000"
                           value={phone}
                         />
-                        {data.length > 0 ? (
-                          data?.map((addrs) => (
-                            <View
-                              style={[
-                                addrs.selcted
-                                  ? { borderColor: "#159B7B" }
-                                  : { borderColor: "#A5A5A5" },
-                                styles.textinputAddress,
-                              ]}
-                            >
+                        {listAddresses.length > 0 ? (
+                          listAddresses
+                            ?.filter((addrs) => addrs.isSelected == true)
+                            .map((addrs, index) => (
                               <View
-                                style={{
-                                  flexDirection: "row",
-                                  justifyContent: "space-between",
-                                }}
+                                style={[
+                                  addrs.isSelected
+                                    ? { borderColor: "#159B7B" }
+                                    : { borderColor: "#A5A5A5" },
+                                  styles.textinputAddress,
+                                ]}
                               >
-                                {addrs.selcted ? (
-                                  <Text
-                                    style={{ fontSize: 10, color: "#159B7B" }}
+                                <View
+                                  style={{
+                                    flexDirection: "row",
+                                    justifyContent: "space-between",
+                                  }}
+                                >
+                                  {addrs.isSelected ? (
+                                    <Text
+                                      style={{ fontSize: 10, color: "#159B7B" }}
+                                    >
+                                      Default address
+                                    </Text>
+                                  ) : (
+                                    <Text
+                                      style={{ fontSize: 10, color: "#159B7B" }}
+                                    ></Text>
+                                  )}
+                                  <Pressable
+                                    onPress={() => doDeleteAddress(addrs.id)}
                                   >
-                                    Default address
-                                  </Text>
-                                ) : (
-                                  <Text
-                                    style={{ fontSize: 10, color: "#159B7B" }}
-                                  ></Text>
-                                )}
-                                <Text style={{ alignSelf: "flex-end" }}>X</Text>
-                              </View>
+                                    <Text style={{ alignSelf: "flex-end" }}>
+                                      X
+                                    </Text>
+                                  </Pressable>
+                                </View>
 
-                              <TextInput
-                                editable={false}
-                                textAlignVertical="top"
-                                placeholder="Address"
-                                style={{
-                                  color: "black",
-                                  fontSize: 14,
-                                  lineHeight: 24,
-                                }}
-                                value={addrs.address}
-                              />
-                            </View>
-                          ))
+                                <TextInput
+                                  editable={false}
+                                  textAlignVertical="top"
+                                  placeholder="Address"
+                                  style={{
+                                    color: "black",
+                                    fontSize: 14,
+                                    lineHeight: 24,
+                                  }}
+                                  value={addrs.name.substring(0, 40)}
+                                />
+                              </View>
+                            ))
+                        ) : (
+                          <></>
+                        )}
+                        {listAddresses.length > 0 ? (
+                          listAddresses
+                            ?.filter((addrs) => addrs.isSelected == false)
+                            .map((addrs, index) => (
+                              <Pressable
+                                onPress={() => doUpdateStatusAddress(addrs.id)}
+                                style={[
+                                  addrs.isSelected
+                                    ? { borderColor: "#159B7B" }
+                                    : { borderColor: "#A5A5A5" },
+                                  styles.textinputAddress,
+                                ]}
+                              >
+                                <View
+                                  style={{
+                                    flexDirection: "row",
+                                    justifyContent: "space-between",
+                                  }}
+                                >
+                                  {addrs.isSelected ? (
+                                    <Text
+                                      style={{ fontSize: 10, color: "#159B7B" }}
+                                    >
+                                      Default address
+                                    </Text>
+                                  ) : (
+                                    <Text
+                                      style={{ fontSize: 10, color: "#159B7B" }}
+                                    ></Text>
+                                  )}
+                                  <Pressable
+                                    onPress={() => doDeleteAddress(addrs.id)}
+                                  >
+                                    <Text style={{ alignSelf: "flex-end" }}>
+                                      X
+                                    </Text>
+                                  </Pressable>
+                                </View>
+
+                                <TextInput
+                                  editable={false}
+                                  textAlignVertical="top"
+                                  placeholder="Address"
+                                  style={{
+                                    color: "black",
+                                    fontSize: 14,
+                                    lineHeight: 24,
+                                  }}
+                                  value={addrs.name.substring(0, 40)}
+                                />
+                              </Pressable>
+                            ))
                         ) : (
                           <></>
                         )}
@@ -234,7 +398,11 @@ function RegisterScreen() {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalAddAddress setModelHiddenAddress={setModalHiden} />
+          <ModalAddAddress
+            setModelHiddenAddress={setModalHiden}
+            setListAddresses={setListAddresses}
+            listAddresses={listAddresses}
+          />
         </Modal>
       </View>
     </View>
@@ -360,6 +528,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 5,
     fontSize: 14,
+    paddingLeft: 5,
   },
 });
 

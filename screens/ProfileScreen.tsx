@@ -8,9 +8,28 @@ import { ScrollView, TextInput } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import AppText from "../components/Buttons/AppText";
 import {user} from "../utils/mock/IngrediantFakeData"
+import { getProfileInfo } from "../services/User.service";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { object } from "yup";
 export const ProfileScreen = ({ navigation }: any) => {
 
   const [address, setAddress] = useState(user.address[0].address);
+   const [profileInfo , setProfileInfo] = useState({FullName : "" , phoneNumber : "" , Email : ""  })
+
+const doGetProfileInfo = async () => {
+  const phone = await getFromSecureStorage("phoneNumber")
+  getProfileInfo(phone).then((response) => {
+    if(response.success){
+
+      setProfileInfo(response.content.client)
+    }
+  })
+}
+
+console.log(profileInfo)
+useEffect(() => {
+     doGetProfileInfo()
+}, [])
   return (
     <View  style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
@@ -41,22 +60,17 @@ export const ProfileScreen = ({ navigation }: any) => {
         <ScrollView >
           <View style={styles.textView}>
             <AppText testID="Profile-screen-name-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
-              {user.name}
-            </AppText>
-          </View>
-          <View style={styles.textView}>
-            <AppText testID="Profile-screen-lastname-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
-              {user.lastName}
+              {profileInfo.FullName}
             </AppText>
           </View>
           <View style={styles.textView}>
             <AppText testID="Profile-screen-phone-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
-              +216 {user.phoneNumber}
+              +216 {profileInfo.phoneNumber}
             </AppText>
           </View>
           <View style={styles.textView}>
             <AppText testID="Profile-screen-email-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
-              {user.email}
+              {profileInfo.Email}
             </AppText>
           </View>
           <View style={styles.textViewAddress}>

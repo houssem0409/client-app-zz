@@ -1,6 +1,7 @@
 import React, {  useState } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
 import { Dimensions } from "react-native";
+import { getIngrediantImage, getpizzaImage } from "../../utils";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
@@ -54,7 +55,6 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
           <Text style={{color : themeColors.whiteColor}}>{myQuantity}</Text>
         </View>
         <View style={styles.circle}>
-          {props.name == "Scalope" ? (
             <Image
               style={{
                 height: "100%",
@@ -63,69 +63,9 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
                 zIndex: 3,
                 alignSelf: "flex-end",
               }}
-              source={require("./../../assets/scalope.png")}
+              source={getIngrediantImage(props.name)}
             />
-          ) : null}
-          {props.name == "Poulpe" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Poulpe.png")}
-            />
-          ) : null}
-          {props.name == "Thon" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Thon.png")}
-            />
-          ) : null}
-          {props.name == "Cordon Blue" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Cordon.png")}
-            />
-          ) : null}
-          {props.name == "Chawarma" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Chawarma.png")}
-            />
-          ) : null}
-          {props.name == "Scalope panée" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Panée.png")}
-            />
-          ) : null}
+       
         </View>
         {clickedCheese?.name == props?.name && (
           <View

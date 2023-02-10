@@ -10,13 +10,16 @@ import {
   RootPanierCycle,
   RootPizzaCycle,
 } from "./InnerStackNavigation";
+import { themeColors } from "../utils/Theme/Colors";
 
 const Tab = createBottomTabNavigator();
 
 
 export default function TabAccountNav() {
     return (
-      <Tab.Navigator screenOptions={{ headerShown: false }} initialRouteName="RootAccount">
+      <Tab.Navigator screenOptions={{ headerShown: false  , tabBarActiveTintColor : themeColors.primaryRedColor , tabBarInactiveTintColor : themeColors.whiteColor}} initialRouteName="RootAccount"
+      
+      >
         <Tab.Screen
           name="CommanderAccount"
           component={RootPizzaCycle}
@@ -28,6 +31,7 @@ export default function TabAccountNav() {
           }}
         />
         <Tab.Screen
+
           name="RootPanierCycleAccount"
           component={RootPanierCycle}
           options={{

@@ -1,109 +1,169 @@
-import { NavigationContext } from '@react-navigation/native';
-import React, {useEffect, useState} from 'react';
-import {SafeAreaView, Text, StyleSheet , Button} from 'react-native';
-
+import { NavigationContext } from "@react-navigation/native";
+import React, { useEffect, useState } from "react";
+import { SafeAreaView, Text, StyleSheet, Button, View } from "react-native";
 import {
   CodeField,
   Cursor,
   useBlurOnFulfill,
   useClearByFocusCell,
-} from 'react-native-confirmation-code-field';
-import { verifCode } from '../services/User.service';
-import saveToSecureStorage from '../utils/secure-storage/saveToSecureStorage';
-
-const styles = StyleSheet.create({
-  root: {flex: 1, padding: 20},
-  codeFieldRoot: {marginTop: 20},
-  cell: {
-    width: 45,
-    height: 60,
-    lineHeight: 38,
-    fontSize: 24,
-    borderWidth: 2,
-    borderRadius : 5,
-    borderColor: '#00000030',
-    textAlign: 'center',
-    justifyContent : "center",
-    textAlignVertical : "center"
-
-    
-  },
-  focusCell: {
-    textAlign : "center",
-    borderColor: '#000',
-    textAlignVertical : "center"
-  },
-});
+} from "react-native-confirmation-code-field";
+import Spinner from "react-native-loading-spinner-overlay/lib";
+import { verifCode } from "../services/User.service";
+import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
+import { themeColors } from "../utils/Theme/Colors";
+import AppText from "./Buttons/AppText";
 
 const CELL_COUNT = 6;
 
-const ConfirmCode = ({phoneNumber} : any) => {
-  const [value, setValue] = useState('');
-  const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
+const ConfirmCode = ({ phoneNumber }: any) => {
+  const [showError, setShowError] = useState<boolean>(false);
+  const [showSuccess, setShowSuccess] = useState<boolean>(false);
+  const [value, setValue] = useState("");
+  const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
+  const [showLoading, setShowLoading] = useState(false);
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value,
     setValue,
   });
   const navigation: any = React.useContext(NavigationContext);
 
+  const successMessage = (phonenumber: string) => {
+    return (
+      <View
+        style={{
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          phone number +216
+          <Text style={{ color: themeColors.validPayement }}>
+            {phonenumber}
+          </Text>
+          Registered succesfuly
+        </AppText>
+      </View>
+    );
+  };
+  const errorMessage = (phonenumber: string) => {
+    return (
+      <View
+        style={{
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          phone number +216
+          <Text style={{ color: themeColors.cancelOrder }}>{phonenumber}</Text>
+          unable to be registered
+        </AppText>
+      </View>
+    );
+  };
 
-console.log(typeof phoneNumber)
- 
+  console.log(typeof phoneNumber);
 
   useEffect(() => {
     const confirmedCode = () => {
-      if(value.length > 5){
-        verifCode({"otp" : value , "phoneNumber" : phoneNumber}).then((response) => {
-          console.log("res",response)
-          if(response.status == 200){
-           console.log(response) 
-           console.log("acount status =>>>>>>>>>",response.content.AccountStatus)
+      setShowLoading(false);
+      console.log("yess");
+      if (value.length > 5) {
+        setShowLoading(true);
+
+        verifCode({ otp: value, phoneNumber: phoneNumber }).then((response) => {
+          console.log("res", response);
+          if (response.status == 200) {
+            console.log(response);
+            setShowSuccess(true);
             saveToSecureStorage("phoneNumber", phoneNumber);
             saveToSecureStorage("publicKey", response.content.publicKey);
             saveToSecureStorage("privateKey", response.content.privateKey);
             saveToSecureStorage("token", response.content.token);
-            saveToSecureStorage("accountStatus", response.content.AccountStatus);
-
-            navigation.navigate("Autorisation")
-          }else{
-            console.log("confirm code error",response.message)
+            saveToSecureStorage(
+              "accountStatus",
+              response.content.AccountStatus
+            );
+            setValue("");
+            navigation.navigate("Autorisation");
+          } else {
+            setShowError(true);
+            console.log("confirm code error", response.message);
+            setValue("");
           }
-        })
+          setShowLoading(false);
+          setValue("");
+        });
       }
+    };
+    confirmedCode();
+  }, [value]);
 
-      
-    }
-    confirmedCode()
-    
-
-  } , [value])
-  
   return (
-    <SafeAreaView testID='ConfirmCode-test-id' style={styles.root}>
-     
+    <SafeAreaView testID="ConfirmCode-test-id" style={styles.root}>
+      <Spinner
+        visible={showLoading}
+        textContent={"Loading..."}
+        textStyle={styles.spinnerTextStyle}
+      />
+      {showSuccess ? successMessage(phoneNumber) : null}
+      {showError ? errorMessage(phoneNumber) : null}
       <CodeField
         ref={ref}
         {...props}
-        // Use `caretHidden={false}` when users can't paste a text value, because context menu doesn't appear
-        // caretHidden={false}
         value={value}
         onChangeText={setValue}
         cellCount={CELL_COUNT}
         rootStyle={styles.codeFieldRoot}
         keyboardType="number-pad"
         textContentType="oneTimeCode"
-        renderCell={({index, symbol, isFocused}) => (
+        renderCell={({ index, symbol, isFocused }) => (
           <Text
             key={index}
             style={[styles.cell, isFocused && styles.focusCell]}
-            onLayout={getCellOnLayoutHandler(index)}>
+            onLayout={getCellOnLayoutHandler(index)}
+          >
             {symbol || (isFocused ? <Cursor /> : null)}
           </Text>
         )}
-      
       />
     </SafeAreaView>
   );
 };
+
+const styles = StyleSheet.create({
+  root: { flex: 1, padding: 20 },
+  codeFieldRoot: { marginTop: 20 },
+  cell: {
+    width: 45,
+    height: 60,
+    lineHeight: 38,
+    fontSize: 24,
+    borderWidth: 2,
+    borderRadius: 5,
+    borderColor: "#00000030",
+    textAlign: "center",
+    justifyContent: "center",
+    textAlignVertical: "center",
+  },
+  focusCell: {
+    textAlign: "center",
+    borderColor: "#000",
+    textAlignVertical: "center",
+  },
+  spinnerTextStyle: {
+    color: "#FFF",
+  },
+});
 
 export default ConfirmCode;

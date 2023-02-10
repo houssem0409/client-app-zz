@@ -4,17 +4,22 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import PizzaIcon from "react-native-vector-icons/FontAwesome5";
 
-import {
-  Root,
-  RootPanierCycle,
-  RootPizzaCycle,
-} from "./InnerStackNavigation";
+import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
+import { themeColors } from "../utils/Theme/Colors";
+import { View } from "react-native";
 
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
   return (
-    <Tab.Navigator screenOptions={{ headerShown: false }}>
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveBackgroundColor : "#FFFBF6",
+        tabBarInactiveBackgroundColor : themeColors.whiteColor,
+        tabBarActiveTintColor : themeColors.TextColor
+      }}
+    >
       <Tab.Screen
         name="CommanderHome"
         component={RootPizzaCycle}
@@ -48,4 +53,3 @@ export default function TabNavigation() {
     </Tab.Navigator>
   );
 }
-

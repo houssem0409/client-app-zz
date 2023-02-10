@@ -2,6 +2,7 @@ import React, {  useState } from "react";
 import { Text, StyleSheet, View,  Image } from "react-native";
 
 import { Dimensions } from "react-native";
+import { getIngrediantImage } from "../../utils";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
@@ -55,7 +56,6 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
           <Text style={{color : themeColors.whiteColor}}>{myQuantity}</Text>
         </View>
         <View style={styles.circle}>
-          {props.name == "Poivre" || props.name == "Laitue" ? (
             <Image
               style={{
                 height: "100%",
@@ -64,33 +64,10 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
                 zIndex: 3,
                 alignSelf: "flex-end",
               }}
-              source={require("./../../assets/Poivre.png")}
+              source={getIngrediantImage(props.name)}
             />
-          ) : null}
-          {props.name == "Basilic" || props.name == "Carotte" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Basillic.png")}
-            />
-          ) : null}
-          {props.name == "Champinion" || props.name == "Onion" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/Champinion.png")}
-            />
-          ) : null}
+          
+
         </View>
         {clickedCheese?.name == props?.name && (
           <View

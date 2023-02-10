@@ -1,9 +1,36 @@
+import { useEffect, useRef, useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
-import MapView from "react-native-maps";
+import MapView, { Marker } from "react-native-maps";
+import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
 import AppTextInput from "./Buttons/AppTextInput";
 
 const AddAddress = ({ setIsAddAddress }: any) => {
+  const mapRef = useRef(null);
+
+   const state = useSelector((state : any) => state?.entities.locationSlice.user)
+   console.log("state ====>",state)
+  const [region, setRegion] = useState({
+    latitude: 35.825603,
+    longitude: 10.608395,
+    latitudeDelta: 0.0922,
+    longitudeDelta: 0.0421
+  });
+
+  useEffect(() => {
+
+    if(state.latitude && state.longitude){
+      if(state.latitude !== "" && state.longtitude != "" ){
+        setRegion({...state , latitudeDelta: 0.0922,
+          longitudeDelta: 0.0421 })
+
+      }
+
+    }
+     
+  }, [])
+
+  console.log(region)
   return (
     <View testID="container-add-address-test-id" style={styles.modalWrapper}>
       <Text style={styles.addressText}>Address </Text>
@@ -13,7 +40,21 @@ const AddAddress = ({ setIsAddAddress }: any) => {
         placeholder="N452 Rue Cote d'Azure Sahloul"
       />
       <View style={styles.mapWrapper}>
-        <MapView style={styles.map} />
+        <MapView style={styles.map} 
+        ref={mapRef}
+        region={region}
+        onRegionChangeComplete={newRegion => {
+          setRegion(newRegion);
+          mapRef.current.animateToRegion(newRegion, 500);
+        }}
+        >
+           <Marker
+        coordinate={{
+          latitude: region.latitude,
+          longitude: region.longitude
+        }}
+      />
+        </MapView>
 
         <Pressable
         testID="btn-save-add-address-test-id"

@@ -19,6 +19,7 @@ import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage"
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
+import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
 import AppTextInput from "../Buttons/AppTextInput";
 import ModalNotification from "../modals/ModalNotification";
@@ -119,15 +120,16 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
           onSubmit={(values) => {
             console.log(values);
             startLoading();
-            postPhoneNumber({"phoneNumber" : parseInt(values.phoneNumber)})
+            postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
                 if (response.success) {
                   setShowSuccess(true);
-                  navigation.navigate("VerficationCode", {"phoneNumber" : values.phoneNumber});
-
+                  navigation.navigate("VerficationCode", {
+                    phoneNumber: values.phoneNumber,
+                  });
                 } else {
                   setShowError(true);
-                  console.log(response)
+                  console.log(response);
                 }
               })
               .catch((err) => {
@@ -150,14 +152,16 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
               {showSuccess ? successMessage(values.phoneNumber) : null}
               {showError ? errorMessage(values.phoneNumber) : null}
               <View style={styles.content}>
-                <AppTextInput
-                  
-                  textAlignVertical="center"
-                  inputStyle={styles.textinput}
-                  placeholder="Téléphone"
-                  onChangeText={handleChange("phoneNumber")}
-                  onBlur={() => handleBlur("phoneNumber")}
-                  value={values.phoneNumber}
+                <AppPhoneNumberInput
+                  onSubmitEditing={handleSubmit}
+                  returnKeyType="go"
+                  style={[styles.textinput]}
+                  defaultValue={values?.phoneNumber}
+                  placeholder="PhoneNumber"
+                  value={values?.phoneNumber}
+                  onChangeText={(value: string) => {
+                    handleChange("phoneNumber")(value);
+                  }}
                 />
                 {errors.phoneNumber && (
                   <Text
@@ -178,7 +182,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                     fontSize={16}
                     fontWeigth={700}
                     color={themeColors.DiscoverTextColor}
-                    onPress={() => navigation.navigate('DrawerNavigation')}
+                    onPress={() => navigation.navigate("DrawerNavigation")}
                   >
                     Discover as guest
                   </AppText>
@@ -235,15 +239,14 @@ const styles = StyleSheet.create({
   textinput: {
     borderStyle: "solid",
     borderColor: "#A3A3A3",
-    backgroundColor : "#FDFDFD",
+    backgroundColor: "#FDFDFD",
     borderRadius: 5,
     borderWidth: 1,
     height: 60,
     width: "70%",
     alignSelf: "center",
     padding: 5,
-    textAlign : "center",
-    
+    textAlign: "center",
   },
   Logo: {
     justifyContent: "center",

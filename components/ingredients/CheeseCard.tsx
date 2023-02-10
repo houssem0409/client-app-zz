@@ -11,6 +11,7 @@ const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import { log } from "react-native-reanimated";
+import { getIngrediantImage } from "../../utils";
 const CheeseCard = ({ props, clickedCheese }: any) => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [myCompo, setMyCompo] = useState(Object);
@@ -32,7 +33,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
     }
   };
   useEffect(() => {
-    getQuantityFromStore(state);
+    // getQuantityFromStore(state);
   }, [myQuantity , state]);
   return (
     <View>
@@ -84,7 +85,6 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
           <Text style={{ color: themeColors.whiteColor }}>{myQuantity}</Text>
         </View>
         <View style={styles.circle}>
-          {props.name == "Gruyère" || props.name == "Brie de Meaux" ? (
             <Image
               style={{
                 height: "100%",
@@ -93,33 +93,9 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
                 zIndex: 3,
                 alignSelf: "flex-end",
               }}
-              source={require("./../../assets/cheese.png")}
+              source={getIngrediantImage(props.name)}
             />
-          ) : null}
-          {props.name == "Munster" || props.name == "Charolais" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/cheeseCarre.png")}
-            />
-          ) : null}
-          {props.name == "Pélardon" || props.name == "Bleu d'Auvergne" ? (
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={require("./../../assets/CheeseRapee.png")}
-            />
-          ) : null}
+    
         </View>
         {clickedCheese?.name == props?.name && (
           <View
