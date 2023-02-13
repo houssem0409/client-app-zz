@@ -1,4 +1,5 @@
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
+import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 
 export function totalPrice(ProductListState: Product[]) {
   let total: number = 0;
@@ -37,21 +38,33 @@ export function pizzaComposition(prod: Product) {
   return "No Ingredients";
 }
 
+export function pizzaCompositionData(prod: any) {
+  if (prod.toppings) {
+    const textCompo = prod?.toppings.reduce((acc, val) => {
+      if (val) {
+        return acc + val.quantity + " X " + val.toppingName + " ";
+      }
+    }, "");
+    return textCompo;
+  }
+  return "No Ingredients";
+}
+
 export const getpizzaImage = (pizzaName: any) => {
   switch (pizzaName) {
     case "Start":
       return require("./../assets/EmptyPizza.png");
-    case "tuna":
+    case "PZZ_Tuna":
       return require("./../assets/tuna.png");
-    case "margherita":
+    case "PZZ_Margherita":
       return require("./../assets//margherita.png");
-    case "vegetarian":
+    case "PZZ_Vegetarian":
       return require("./../assets/vegetarian.png");
-    case "mexican":
+    case "PZZ_Mexican":
       return require("./../assets/mexican.png");
-    case "pepperoni":
+    case "PZZ_Pepperoni":
       return require("./../assets/pepperoni.png");
-    case "four-season":
+    case "PZZ_Four_Seasons":
       return require("./../assets/four-season.png");
     default:
       return require("./../assets/tuna.png");
@@ -84,3 +97,12 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/Basillic.png");
   }
 };
+
+export const isAuthenticated  = async () => {
+  const phone = await getFromSecureStorage('phoneNumber')
+  if(typeof parseInt( phone) == "number"){
+    return phone
+  }else{
+    return false
+  }
+}

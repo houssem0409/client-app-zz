@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, StyleSheet, View, Pressable, Modal } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import DefaultPizza from "./DefaultPizza";
@@ -7,6 +7,8 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
+import { pizzaCompositionData } from "../../utils";
+import { getPizzaBySize } from "../../services/User.service";
 
 const DefaultPizzaCommande = ({
   setModalHidden,
@@ -18,9 +20,37 @@ const DefaultPizzaCommande = ({
   pizzaSize,
   modalhidden,
   selectedPizza,
+  setSelectedPizza
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
 
+  const doGetSmallType = ( ) => {
+    setPizzaSize("Small")
+    getPizzaBySize(selectedPizza.name , "Small").then((response) => {
+      if(response.success){
+        setSelectedPizza(response.content.pizzas)
+      }
+    })
+  }
+  const doGetMediumType = ( ) => {
+    setPizzaSize("Medium")
+    getPizzaBySize(selectedPizza.name , "Medium").then((response) => {
+      if(response.success){
+        setSelectedPizza(response.content.pizzas)
+      }
+    })
+  }
+  const doGetLargeType = ( ) => {
+    setPizzaSize("Large")
+    getPizzaBySize(selectedPizza.name , "Large").then((response) => {
+      if(response.success){
+        setSelectedPizza(response.content.pizzas)
+      }
+    })
+  }
+  useEffect(() => {
+     setPizzaSize("Medium")
+  },[])
   return (
     <Modal
       visible={modalhidden}
@@ -35,7 +65,9 @@ const DefaultPizzaCommande = ({
         <View testID="container-test-id" style={[styles.container]}>
           <Pressable
             style={styles.closebtn}
-            onPress={() => setModalHidden(false)}
+            onPress={() =>{ setModalHidden(false) 
+                    setPizzaSize("Medium")}
+          }
           >
             <Icon name="close" />
           </Pressable>
@@ -44,7 +76,7 @@ const DefaultPizzaCommande = ({
           </View>
           <View style={styles.pizzaDetails}>
             <AppText fontSize={16} fontWeight={700}>
-              Pizza Thon
+              Pizza {selectedPizza.name?.substring(4)}
             </AppText>
             <View style={styles.ViewPizzaQuantity}>
               <AppButton
@@ -79,32 +111,29 @@ const DefaultPizzaCommande = ({
             </View>
           </View>
           <View style={{ marginLeft: 25, marginTop: 10 }}>
-            <Text style={styles.descriptionText}>Thon</Text>
-            <Text style={styles.descriptionText}>
-              Double Fromage , Double Pate
-            </Text>
-            <Text style={styles.descriptionText}>Sauce Rouge , Frites</Text>
+            <Text style={styles.descriptionText}>{pizzaCompositionData(selectedPizza)}</Text>
+           
           </View>
           <View style={styles.pizzaSelectSizePersonaliserView}>
             <Pressable style={styles.smallMediumLargebtn}>
               <Pressable
                 testID="S-btn-test-id"
                 hitSlop={20}
-                onPress={() => setPizzaSize("S")}
+                onPress={() => doGetSmallType()}
               >
                 <Text style={styles.smlText}>S</Text>
               </Pressable>
               <Pressable
                 testID="M-btn-test-id"
                 hitSlop={20}
-                onPress={() => setPizzaSize("M")}
+                onPress={() => doGetMediumType()}
               >
                 <Text style={styles.smlText}>M</Text>
               </Pressable>
               <Pressable
                 testID="L-btn-test-id"
                 hitSlop={20}
-                onPress={() => setPizzaSize("L")}
+                onPress={() => doGetLargeType()}
               >
                 <Text style={styles.smlText}>L</Text>
               </Pressable>
@@ -120,17 +149,17 @@ const DefaultPizzaCommande = ({
             </Pressable>
             <View
               style={[
-                pizzaSize == "S" && { marginLeft: 10 },
-                pizzaSize == "M" && { marginLeft: 57 },
-                pizzaSize == "L" && { marginLeft: 100 },
+                pizzaSize == "Small" && { marginLeft: 10 },
+                pizzaSize == "Medium" && { marginLeft: 57 },
+                pizzaSize == "Large" && { marginLeft: 100 },
                 styles.sizeSelector,
               ]}
             >
-              <Text style={styles.smlText}>{pizzaSize}</Text>
+              <Text style={styles.smlText}>{pizzaSize?.substring(0 , 1)}</Text>
             </View>
           </View>
           <View style={styles.priceView}>
-            <Text style={styles.priceText}>12,4 DT</Text>
+            <Text style={styles.priceText}>{selectedPizza.Price} DT</Text>
             <Pressable style={styles.commanderBtn}>
               <Text style={styles.commanderText}>Commander</Text>
             </Pressable>

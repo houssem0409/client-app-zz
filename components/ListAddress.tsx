@@ -5,7 +5,9 @@ import PlusIcon from "react-native-vector-icons/AntDesign";
 import SelectedAddressCard from "./card/SelectedAddressCard";
 import UnselectedAddressCard from "./card/UnselectedAddressCard";
 
-const ListAddress = ({ data, setIsAddAddress }: any) => {
+const ListAddress = ({ data, setModelHiddenAddAddress , doDeleteAddress , doUpdateStatusAddress}: any) => {
+  console.log("data =================>" ,data);
+  
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
       <View style={{ flexDirection: "row" }}>
@@ -15,7 +17,7 @@ const ListAddress = ({ data, setIsAddAddress }: any) => {
         <Pressable
         testID="btn-list-address-test-id"
           style={styles.addAddressBtn}
-          onPress={() => setIsAddAddress(true)}
+          onPress={() => setModelHiddenAddAddress(true)}
         >
           <PlusIcon name="plus" size={18} />
           <AppText fontSize={14} fontWeight={700}>
@@ -28,7 +30,7 @@ const ListAddress = ({ data, setIsAddAddress }: any) => {
             <View testID="data-count-test-id">
 
           {data.map((add, index) =>
-            add.selected && <View key={index}><SelectedAddressCard add={add} /></View> 
+            add.isSelected && <View key={index}><SelectedAddressCard add={add} /></View> 
           )}
           <View style={{ marginTop: 15 }}>
             <AppText
@@ -39,10 +41,10 @@ const ListAddress = ({ data, setIsAddAddress }: any) => {
               other address
             </AppText>
             {data.map((addr, index) =>
-              addr.selected == false && (
+              addr.isSelected == false && (
                 <View key={index} >
 
-                <UnselectedAddressCard addr={addr} />
+                <UnselectedAddressCard addr={addr} doDeleteAddress={doDeleteAddress} doUpdateStatusAddress={doUpdateStatusAddress} />
                 </View>
               ) 
             )}

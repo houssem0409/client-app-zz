@@ -10,7 +10,7 @@ const loginValidationSchema = yup.object().shape({
   fullName: yup
     .string()
     .required("FullName is required")
-    .matches(fullNameRegExp , "ddddddddd" )
+    .matches(fullNameRegExp, "ddddddddd")
     .min(3, ({ min }) => `fullname must be at least ${min} characters`),
   phonenumber: yup
     .string()
@@ -28,10 +28,7 @@ const infoProfileValidationSchema = yup.object().shape({
     .string()
     .min(3, ({ min }) => `fullname must be at least ${min} characters`)
     .required("FullName is required")
-    .matches(fullNameRegExp , "Please enter valid full name" )
-
-    ,
-
+    .matches(fullNameRegExp, "Please enter valid full name"),
 });
 const loginPhoneNumberValidation = yup.object().shape({
   phoneNumber: yup

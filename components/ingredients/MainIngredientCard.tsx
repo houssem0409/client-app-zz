@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useState } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
 import { Dimensions } from "react-native";
 import { getIngrediantImage, getpizzaImage } from "../../utils";
@@ -30,7 +30,10 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
         >
           <View style={{ height: 40, marginLeft: 5 }}>
             <View>
-              <Text testID="main-name" style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text
+                testID="main-name"
+                style={{ fontWeight: "700", fontSize: 14 }}
+              >
                 {props?.name}
               </Text>
             </View>
@@ -44,7 +47,10 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
                 200 gr
               </Text>
-              <Text testID="main-price" style={{ fontWeight: "700", fontSize: 14 }}>
+              <Text
+                testID="main-price"
+                style={{ fontWeight: "700", fontSize: 14 }}
+              >
                 {props?.price} dt
               </Text>
             </View>
@@ -52,20 +58,19 @@ const MainIngredientCard = ({ props, clickedCheese }: any) => {
         </View>
         <View style={styles.wrapperVide}></View>
         <View style={styles.fixedQuantity}>
-          <Text style={{color : themeColors.whiteColor}}>{myQuantity}</Text>
+          <Text style={{ color: themeColors.whiteColor }}>{myQuantity}</Text>
         </View>
         <View style={styles.circle}>
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={getIngrediantImage(props.name)}
-            />
-       
+          <Image
+            style={{
+              height: "100%",
+              width: "100%",
+              resizeMode: "contain",
+              zIndex: 3,
+              alignSelf: "flex-end",
+            }}
+            source={getIngrediantImage(props.name)}
+          />
         </View>
         {clickedCheese?.name == props?.name && (
           <View
@@ -153,19 +158,17 @@ const styles = StyleSheet.create({
     borderRadius: windowHeight * 0.035,
     zIndex: 2,
   },
-  fixedQuantity : {
-    zIndex : 3,
-    position : "absolute",
-    height : 28,
-    width : 28,
-    backgroundColor : "#159B7B",
-    justifyContent : "center",
-    borderBottomRightRadius : 30,
-    borderTopLeftRadius : 5,
-    marginTop : 10,
-    alignItems : "center"
-
-
+  fixedQuantity: {
+    zIndex: 3,
+    position: "absolute",
+    height: 28,
+    width: 28,
+    backgroundColor: "#159B7B",
+    justifyContent: "center",
+    borderBottomRightRadius: 30,
+    borderTopLeftRadius: 5,
+    marginTop: 10,
+    alignItems: "center",
   },
   moinsBtn: {
     height: 22,

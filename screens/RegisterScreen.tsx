@@ -36,9 +36,9 @@ function RegisterScreen() {
   const [phone, setPhone] = useState("");
   const [modalHiden, setModalHiden] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
-  const [showError , setShowError] = useState(false)
+  const [showError, setShowError] = useState(false);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
-  const [showDeleteError , setShowDeleteError] = useState(false)
+  const [showDeleteError, setShowDeleteError] = useState(false);
 
   const getPhoneNumber = async () => {
     const data = await getFromSecureStorage("phoneNumber");
@@ -62,7 +62,7 @@ function RegisterScreen() {
     const phone = await getFromSecureStorage("phoneNumber");
     deleteAddress(id, phone).then((response) => {
       if (response.success) {
-        setShowDeleteSuccess(true)
+        setShowDeleteSuccess(true);
         setListAddresses(response.content.address);
       }
     });
@@ -77,7 +77,7 @@ function RegisterScreen() {
       }
     });
   };
-  const successMessage = (message : any) => {
+  const successMessage = (message: any) => {
     return (
       <View
         style={{
@@ -89,7 +89,7 @@ function RegisterScreen() {
           alignItems: "center",
           justifyContent: "center",
           alignSelf: "center",
-          marginTop : "22%"
+          marginTop: "22%",
         }}
       >
         <AppText fontSize={12} fontWeight={700}>
@@ -110,7 +110,7 @@ function RegisterScreen() {
           alignItems: "center",
           justifyContent: "center",
           alignSelf: "center",
-          marginTop : 10
+          marginTop: 10,
         }}
       >
         <AppText fontSize={12} fontWeight={700}>
@@ -121,7 +121,7 @@ function RegisterScreen() {
   };
   const doAddProfileInfo = (data: any) => {
     addInfoProfile(data).then((response) => {
-      console.log(response.success)
+      console.log(response.success);
       if (response.success) {
         setShowSuccess(true);
       }
@@ -151,14 +151,13 @@ function RegisterScreen() {
         </View>
         {showSuccess && successMessage("Profile Infos Added successfuly")}
         {showDeleteSuccess && successMessage("address deleted successfuly")}
-        
-        <View style={styles.boddy}>
 
+        <View style={styles.boddy}>
           <View style={styles.formwrapper}>
             <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
-              Votre Profile
+              Complétez votre profile
             </AppText>
-    
+
             <Formik
               validationSchema={infoProfileValidationSchema}
               validateOnMount
@@ -166,8 +165,9 @@ function RegisterScreen() {
                 fullName: "",
                 email: "",
               }}
-              onSubmit={async (values) => {console.log(values)
-              
+              onSubmit={async (values) => {
+                console.log(values);
+
                 const phone = await getFromSecureStorage("phoneNumber");
                 doAddProfileInfo({
                   phoneNumber: phone,
@@ -175,7 +175,6 @@ function RegisterScreen() {
                   Email: values.email,
                 });
               }}
-              
             >
               {({
                 handleChange,
@@ -235,7 +234,7 @@ function RegisterScreen() {
                           </Text>
                         )}
 
-                        <TextInput
+                        {/* <TextInput
                           editable={false}
                           testID="phone-test-id"
                           textAlignVertical="center"
@@ -351,9 +350,9 @@ function RegisterScreen() {
                             ))
                         ) : (
                           <></>
-                        )}
+                        )} */}
 
-                        <TouchableOpacity
+                        {/* <TouchableOpacity
                           style={styles.adressecontainer}
                           onPress={() => setModalHiden(true)}
                         >
@@ -365,7 +364,7 @@ function RegisterScreen() {
                             Add address
                           </AppText>
                           <Icon name="home" size={20} color="#887700" />
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
                       </ScrollView>
                     </View>
 
@@ -391,20 +390,7 @@ function RegisterScreen() {
           </View>
         </View>
       </View>
-      <View>
-        <Modal
-          visible={modalHiden}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalAddAddress
-            setModelHiddenAddress={setModalHiden}
-            setListAddresses={setListAddresses}
-            listAddresses={listAddresses}
-          />
-        </Modal>
-      </View>
+  
     </View>
   );
 }

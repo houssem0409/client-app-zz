@@ -15,9 +15,9 @@ export default function TabNavigation() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveBackgroundColor : "#FFFBF6",
-        tabBarInactiveBackgroundColor : themeColors.whiteColor,
-        tabBarActiveTintColor : themeColors.TextColor
+        tabBarActiveBackgroundColor: "#FFFBF6",
+        tabBarInactiveBackgroundColor: themeColors.whiteColor,
+        tabBarActiveTintColor: themeColors.TextColor,
       }}
     >
       <Tab.Screen

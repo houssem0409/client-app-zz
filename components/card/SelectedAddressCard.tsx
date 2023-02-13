@@ -13,8 +13,11 @@ const SelectedAddressCard = ({ add }: any) => {
         Selcted address
       </AppText>
       <Pressable style={styles.container}>
+        <View>
+          
+        </View>
         <AppText fontSize={16} fontWeight={400}>
-          {add.address}
+          {add.name}
         </AppText>
       </Pressable>
     </View>

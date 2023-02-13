@@ -9,6 +9,8 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
+import { getPizzaCatalogue } from "../services/User.service";
+import ModalFavorite from "../components/modals/ModalFavorite";
 
 export const PizzaDefaultScreen = () => {
   const [state, setState] = useState("size");
@@ -19,17 +21,31 @@ export const PizzaDefaultScreen = () => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
   const [myQuantity, setMyQuantity] = useState(1);
-  const [pizzaSize, setPizzaSize] = useState("S");
+  const [pizzaSize, setPizzaSize] = useState("Medium");
   const navigation: any = React.useContext(NavigationContext);
-  const [selectedPizza, setSelectedPizza] = useState({title: "Start"});
-  
+  const [selectedPizza, setSelectedPizza] = useState({ title: "Start" });
+  const [catalogue, setCatalogue] = useState([]);
+  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+
+  const doGetPizzaCatalogue = () => {
+    getPizzaCatalogue().then((response) => {
+      if (response.success) {
+        setCatalogue(response.content.pizzas);
+      }
+    });
+  };
+  useEffect(() => {
+    doGetPizzaCatalogue();
+  }, []);
+  console.log(catalogue);
+
   return (
     <View style={{ flex: 1 }}>
       <View
         testID="Pizza-default-screen-container-test-id"
         style={[styles.container]}
       >
-        <View style={{ height: "100%" , width : "100%" }}>
+        <View style={{ height: "100%", width: "100%" }}>
           <View testID="Pizza-default-header-test-id" style={styles.header}>
             <HomeHeader props={pizzaPriceSize} />
           </View>
@@ -42,17 +58,24 @@ export const PizzaDefaultScreen = () => {
 
           <View
             testID="Pizza-default-list-test-id"
-            style={{ height: "75%", justifyContent: "center" , width : "100%" , alignSelf : "center"  }}
+            style={{
+              height: "75%",
+              justifyContent: "center",
+              width: "100%",
+              alignSelf: "center",
+            }}
           >
             <DefaultPizzaList
+              catalogue={catalogue}
               setModalHidden={setModalHidden}
               sellingType={sellingType}
               setSelectedPizza={setSelectedPizza}
+              setModalFavoriteHidden={setModalFavoriteHidden}
             />
           </View>
         </View>
       </View>
-      <View style={{width : "100%" }} testID="Pizza-default-modal-test-id">
+      <View style={{ width: "100%" }} testID="Pizza-default-modal-test-id">
         <DefaultPizzaCommande
           setModalHidden={setModalHidden}
           modalhidden={modalhidden}
@@ -64,6 +87,7 @@ export const PizzaDefaultScreen = () => {
           myQuantity={myQuantity}
           pizzaSize={pizzaSize}
           selectedPizza={selectedPizza}
+          setSelectedPizza={setSelectedPizza}
         />
       </View>
       <View testID="Pizza-default-modal-edit-address-test-id">
@@ -76,6 +100,19 @@ export const PizzaDefaultScreen = () => {
           <ModalEditAddress
             setModelHiddenAddress={setModelHiddenAddress}
             modelHiddenAddress={modelHiddenAddress}
+          />
+        </Modal>
+      </View>
+      <View testID="Pizza-topping-favorite-modal-test-id">
+        <Modal
+          visible={modalFavoriteHidden}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalFavorite
+            setModelHiddenAddress={setModalFavoriteHidden}
+            modelHiddenAddress={modalFavoriteHidden}
           />
         </Modal>
       </View>

@@ -155,3 +155,41 @@ export const getProfileInfo = (phoneNumber: any) => {
       console.log(err);
     });
 };
+
+
+export const getPizzaCatalogue = () => {
+  return fetch(`http://192.168.1.86:3001/Pizza/Catalogue`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      // Authorization: `Bearer ${token}`
+    },
+  })
+    .then((response) => {
+      return response.json();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+export const getPizzaBySize = (name : any , size : any) => {
+  return fetch(`http://192.168.1.86:3001/Pizza/${name}/${size}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      // Authorization: `Bearer ${token}`
+    },
+  })
+    .then((response) => {
+      return response.json();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+
+

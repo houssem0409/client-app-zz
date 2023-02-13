@@ -14,7 +14,7 @@ import { object } from "yup";
 export const ProfileScreen = ({ navigation }: any) => {
 
   const [address, setAddress] = useState(user.address[0].address);
-   const [profileInfo , setProfileInfo] = useState({FullName : "" , phoneNumber : "" , Email : ""  })
+   const [profileInfo , setProfileInfo] = useState({FullName : "" , phoneNumber : "" , Email : "" , adresses : []  })
 
 const doGetProfileInfo = async () => {
   const phone = await getFromSecureStorage("phoneNumber")
@@ -26,7 +26,6 @@ const doGetProfileInfo = async () => {
   })
 }
 
-console.log(profileInfo)
 useEffect(() => {
      doGetProfileInfo()
 }, [])
@@ -73,23 +72,26 @@ useEffect(() => {
               {profileInfo.Email}
             </AppText>
           </View>
-          <View style={styles.textViewAddress}>
+          {profileInfo ? profileInfo.adresses.map((address : any, index : any) => (
+
+          <View key={index} style={styles.textViewAddress}>
             <View style={styles.textViewWrapper}>
               <TextInput
               testID="Profile-screen-input-test-id"
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
-                value={address}
+                value={address.name}
                 onChangeText={(text: React.SetStateAction<string>) =>
                   setAddress(text)
                 }
               />
             </View>
-            <Pressable testID="Profile-screen-edit-address-test-id" style={styles.editView}>
+            {/* <Pressable testID="Profile-screen-edit-address-test-id" style={styles.editView}>
               <Text style={styles.editText}>Edit</Text>
-            </Pressable>
+            </Pressable> */}
           </View>
+          )): <></>}
         </ScrollView>
       </View>
     </View>
@@ -119,7 +121,7 @@ const styles = StyleSheet.create({
     height: 48,
     width: "80%",
     backgroundColor: themeColors.profileInputBgColor,
-    margin: 5,
+    margin: 10,
     justifyContent: "center",
     paddingLeft: 20,
     borderRadius: 6,
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     shadowColor: "rgba(0, 0, 0, 0.160784)",
     shadowOffset: { width: -2, height: 4 },
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.2,
     shadowRadius: 3,
     elevation: 20,
   },
@@ -150,6 +152,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 10,
     width: "60%",
+    margin : 10
   },
   editView: {
     height: 25,

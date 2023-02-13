@@ -1,13 +1,26 @@
-import { Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View, StyleSheet, Text } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-
-const UnselectedAddressCard = ({ addr }: any) => {
+import Icon from "react-native-vector-icons/AntDesign";
+const UnselectedAddressCard = ({ addr, doDeleteAddress , doUpdateStatusAddress}: any) => {
   return (
-    <Pressable style={styles.container}>
-      <AppText fontSize={16} fontWeight={400}>
-        {addr.address}
-      </AppText>
+    <Pressable style={styles.container}  onPress={() => doUpdateStatusAddress(addr.id)}>
+      <View style={{ width: "90%", alignSelf: "flex-start" }}>
+        <AppText fontSize={16} fontWeight={400}>
+          {addr.name}
+        </AppText>
+      </View>
+      <Pressable
+        style={{
+          width: "10%",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100%",
+        }}
+        onPress={() => doDeleteAddress(addr.id)}
+      >
+        <Icon style={{ alignSelf: "center" }} name="closecircleo" size={24} />
+      </Pressable>
     </Pressable>
   );
 };
@@ -23,6 +36,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginVertical: 5,
     paddingLeft: 15,
+    flexDirection: "row",
   },
 });
 

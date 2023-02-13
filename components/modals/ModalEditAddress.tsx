@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Text,
   StyleSheet,
@@ -19,6 +19,16 @@ import AppButton from "../Buttons/AppButton";
 import { ScrollView } from "react-native-gesture-handler";
 import ListAddress from "../ListAddress";
 import AddAddress from "../AddAddress";
+import {
+  addInfoProfile,
+  deleteAddress,
+  getAddresses,
+  updateAddress,
+} from "../../services/User.service";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { NavigationContext } from "@react-navigation/native";
+import ModalAddAddress from "./ModalAddAddress";
+import ModalNotification from "./ModalNotification";
 export const data = [
   { address: "N452 Rue Coted'Azure Sahloul 4000", selected: true },
   { address: "N452 Rue Coted'Azure Sahloul 4000", selected: false },
@@ -40,11 +50,117 @@ const ModalEditAddress = ({
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
 
   const [isAddAddress, setIsAddAddress] = useState(false);
+  const [listAddresses, setListAddresses] = useState([]);
+  const navigation: any = React.useContext(NavigationContext);
+  const [phone, setPhone] = useState("");
+  const [modalHiden, setModalHiden] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
+  const [showDeleteError, setShowDeleteError] = useState(false);
+  const [modelHidenAddAddress, setModelHiddenAddAddress] = useState(false);
+
+  const getPhoneNumber = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    if (data) {
+      if (typeof parseInt(data) == "number") setPhone(data);
+    } else {
+      setPhone("");
+    }
+  };
+
+  const getListAddress = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    getAddresses(data).then((response) => {
+      if (response.success) {
+        setListAddresses(response.content.addresses);
+      }
+    });
+  };
+  const doDeleteAddress = async (id: any) => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    deleteAddress(id, phone).then((response) => {
+      if (response.success) {
+        setShowDeleteSuccess(true);
+        setListAddresses(response.content.address);
+      }
+    });
+  };
+
+  const doUpdateStatusAddress = async (id) => {
+    const phone = await getFromSecureStorage("phoneNumber");
+
+    updateAddress(id, { phoneNumber: phone }).then((response) => {
+      if (response.success) {
+        setListAddresses(response.content.address);
+      }
+    });
+  };
+  const successMessage = (message: any) => {
+    return (
+      <View
+        style={{
+          position: "absolute",
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+          marginTop: "22%",
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          {message}
+        </AppText>
+      </View>
+    );
+  };
+  const errorMessage = () => {
+    return (
+      <View
+        style={{
+          position: "absolute",
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+          marginTop: 10,
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          unable to add address
+        </AppText>
+      </View>
+    );
+  };
+  const doAddProfileInfo = (data: any) => {
+    addInfoProfile(data).then((response) => {
+      console.log(response.success);
+      if (response.success) {
+        setShowSuccess(true);
+      }
+    });
+  };
+  console.log("list addresses ========>", listAddresses);
+
+  useEffect(() => {
+    getPhoneNumber();
+    getListAddress();
+  }, [setListAddresses]);
+
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
+        {showSuccess && ModalNotification({message : "" ,title : "address added successfulyy"})}
+        {showDeleteSuccess && successMessage("address deleted successfuly")}
       <View style={styles.highContainer}>
         <View style={{ alignSelf: "flex-end", height: "5%" }}>
           <Pressable onPress={() => setModelHiddenAddress(false)}>
@@ -52,8 +168,27 @@ const ModalEditAddress = ({
           </Pressable>
         </View>
         <View style={[styles.container]}>
-          {isAddAddress ? <AddAddress setIsAddAddress={setIsAddAddress} /> : <ListAddress data={data}  setIsAddAddress={setIsAddAddress} />}
+          <ListAddress
+            data={listAddresses}
+            setModelHiddenAddAddress={setModelHiddenAddAddress}
+            doDeleteAddress={doDeleteAddress}
+            doUpdateStatusAddress={doUpdateStatusAddress}
+          />
         </View>
+      </View>
+      <View>
+        <Modal
+          visible={modelHidenAddAddress}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalAddAddress
+            listAddresses={listAddresses}
+            setListAddresses={setListAddresses}
+            setModelHiddenAddAddress={setModelHiddenAddAddress}
+          />
+        </Modal>
       </View>
     </View>
   );

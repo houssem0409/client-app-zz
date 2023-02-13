@@ -7,9 +7,10 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import AppTextInput from "../Buttons/AppTextInput";
 import ListAddress from "../ListAddress";
+import ModalNotification from "./ModalNotification";
 
 const ModalAddAddress = ({
-  setModelHiddenAddress,
+  setModelHiddenAddAddress,
   setListAddresses,
   listAddresses,
 }) => {
@@ -60,7 +61,8 @@ const ModalAddAddress = ({
       }).then((response) => {
         if (response.success) {
           setShowSuccess(true);
-          console.log("what i neeeddddd", response);
+       
+         
           setListAddresses(response?.content?.address);
         } else {
           setShowError(true);
@@ -141,17 +143,18 @@ const ModalAddAddress = ({
     );
   };
 
+
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      {showSuccess && successMessage()}
+      {showSuccess && ModalNotification({message : "" , title : "address added successfuly"})}
       {showError && errorMessage()}
 
       <View style={styles.highContainer}>
         <View style={{ alignSelf: "flex-end", height: "5%" }}>
-          <Pressable onPress={() => setModelHiddenAddress(false)}>
+          <Pressable onPress={() => setModelHiddenAddAddress(false)}>
             <Text>Fermer</Text>
           </Pressable>
         </View>

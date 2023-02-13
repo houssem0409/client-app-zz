@@ -11,13 +11,12 @@ const PizzaDetailImage = ({ modalhidden, pizzaName, selectedPizza }: any) => {
 
   console.log(pizzaName);
 
-
   return (
     <View style={[styles.pizzaWrapper]}>
       <View style={styles.viewImageTopping}>
         <Image
           style={{ height: "100%", width: "100%", resizeMode: "contain" }}
-          source={getpizzaImage(selectedPizza?.title)}
+          source={getpizzaImage(selectedPizza?.name)}
         />
       </View>
     </View>
