@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -14,16 +14,107 @@ import Icon from "react-native-vector-icons/AntDesign";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
+import ModalNotification from "../components/modals/ModalNotification";
 import DefaultPizza from "../components/PizzaCards/DefaultPizza";
 import ProfileEditForm from "../components/Profile/ProfileEditForm";
 import SizeButtons from "../components/SizeButtons";
+import { addInfoProfile, deleteAddress, getAddresses, updateAddress } from "../services/User.service";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { infoProfileValidationSchema } from "../utils/Validation";
 
 export const ProfileEditScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
+  const [listAddresses, setListAddresses] = useState([]);
+  const [phone, setPhone] = useState("");
+  const [modalHiden, setModalHiden] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
+  const [showDeleteError, setShowDeleteError] = useState(false);
 
+  const getPhoneNumber = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    if (data) {
+      if (typeof parseInt(data) == "number") setPhone(data);
+    } else {
+      setPhone("");
+    }
+  };
+
+  const getListAddress = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    getAddresses(data).then((response) => {
+      if (response.success) {
+        setListAddresses(response.content.addresses);
+      }
+    });
+  };
+
+  const successMessage = (message: any) => {
+    return (
+      <View
+        style={{
+          position: "absolute",
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+          marginTop: "22%",
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          {message}
+        </AppText>
+      </View>
+    );
+  };
+  const errorMessage = () => {
+    return (
+      <View
+        style={{
+          position: "absolute",
+          height: "5%",
+          width: "90%",
+          backgroundColor: themeColors.secondaryColor,
+          borderRadius: 20,
+          alignItems: "center",
+          justifyContent: "center",
+          alignSelf: "center",
+          marginTop: 10,
+        }}
+      >
+        <AppText fontSize={12} fontWeight={700}>
+          unable to add address
+        </AppText>
+      </View>
+    );
+  };
+  const doAddProfileInfo = (data: any) => {
+    addInfoProfile(data).then((response) => {
+      console.log(response.success);
+      if (response.success) {
+        setShowSuccess(true);
+      }
+    });
+  };
+
+  useEffect(() => {
+    getPhoneNumber();
+    getListAddress();
+    
+    if(showSuccess){
+      setTimeout(() => {
+        setShowSuccess(false)
+      },3000)
+    }
+    
+  }, [setListAddresses]);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
@@ -43,9 +134,13 @@ export const ProfileEditScreen = () => {
           testID="Profile-edit-screen-form-test-id"
           style={styles.container}
         >
-          <View style={styles.formwrapper}>
+          <View style={{position : "absolute" , top : 10 , height : "10%" , width : "100%"}}>
+
+          {showSuccess && <ModalNotification message="" title="profile updated successfuly !"/>}
+          </View>
+              <View style={styles.formwrapper}>
             <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
-              Informations de profile
+              Complétez votre profile
             </AppText>
 
             <Formik
@@ -54,10 +149,17 @@ export const ProfileEditScreen = () => {
               initialValues={{
                 fullName: "",
                 email: "",
-                phonenumber: "",
-                address: "",
               }}
-              onSubmit={(values) => console.log(values)}
+              onSubmit={async (values) => {
+                console.log(values);
+
+                const phone = await getFromSecureStorage("phoneNumber");
+                doAddProfileInfo({
+                  phoneNumber: phone,
+                  FullName: values.fullName,
+                  Email: values.email,
+                });
+              }}
             >
               {({
                 handleChange,
@@ -80,7 +182,7 @@ export const ProfileEditScreen = () => {
                           onBlur={() => handleBlur("fullName")}
                           value={values.fullName}
                         />
-                        {errors.fullName && (
+                        {errors.fullName && touched.fullName && (
                           <Text
                             testID="text-error-name-id"
                             style={{
@@ -93,27 +195,7 @@ export const ProfileEditScreen = () => {
                             {errors.fullName}
                           </Text>
                         )}
-                        <AppTextInput
-                          testID="phone-test-id"
-                          textAlignVertical="center"
-                          onChangeText={handleChange("phonenumber")}
-                          inputStyle={styles.textinput}
-                          placeholder="9800000"
-                          onBlur={() => handleBlur("phonenumber")}
-                        />
-                        {errors.phonenumber && (
-                          <Text
-                            testID="text-error-phone-id"
-                            style={{
-                              fontSize: 10,
-                              color: "red",
-                              alignSelf: "center",
-                              width: "70%",
-                            }}
-                          >
-                            {errors.phonenumber}
-                          </Text>
-                        )}
+
                         <AppTextInput
                           testID="email-test-id"
                           textAlignVertical="center"
@@ -123,7 +205,7 @@ export const ProfileEditScreen = () => {
                           onBlur={() => handleBlur("email")}
                           value={values.email}
                         />
-                        {errors.email && (
+                        {errors.email && touched.email && (
                           <Text
                             testID="text-error-email-id"
                             style={{
@@ -137,44 +219,13 @@ export const ProfileEditScreen = () => {
                           </Text>
                         )}
 
-                        <AppTextInput
-                          textAlignVertical="top"
-                          placeholder="Address"
-                          inputStyle={styles.textinputAddress}
-                          onChangeText={handleChange("address")}
-                          onBlur={() => handleBlur("address")}
-                          value={values.address}
-                        />
-                        {errors.address && touched.address && (
-                          <Text
-                            style={{
-                              fontSize: 10,
-                              color: "red",
-                              alignSelf: "center",
-                              width: "70%",
-                            }}
-                          >
-                            {errors.address}
-                          </Text>
-                        )}
-
-                        <TouchableOpacity
-                          style={styles.adressecontainer}
-                          onPress={() => {}}
-                        >
-                          <AppText
-                            fontSize={20}
-                            fontWeight={700}
-                            style={styles.submitadresse}
-                          >
-                            Add address
-                          </AppText>
-                          <Icon name="home" size={20} color="#887700" />
-                        </TouchableOpacity>
+                     
                       </ScrollView>
                     </View>
 
-                    <View style={{ height: "20%", width: "100%" }}>
+                    <View
+                      style={{ height: "20%", width: "100%", marginTop: "10%" }}
+                    >
                       <AppButton
                         testID="submit-button-test-id"
                         onPress={() => handleSubmit()}

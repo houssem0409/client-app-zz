@@ -7,7 +7,9 @@ import PizzaIcon from "react-native-vector-icons/FontAwesome5";
 import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
 import { themeColors } from "../utils/Theme/Colors";
 import { View } from "react-native";
-
+import IconHome from "react-native-vector-icons/Octicons"
+import IconBasket from "react-native-vector-icons/AntDesign"
+import IconSlider from "react-native-vector-icons/FontAwesome"
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
@@ -24,9 +26,10 @@ export default function TabNavigation() {
         name="CommanderHome"
         component={RootPizzaCycle}
         options={{
+          tabBarLabelPosition : "beside-icon",
           tabBarLabel: "Commander",
           tabBarIcon: ({ color, size }) => (
-            <PizzaIcon name="pizza-slice" color="black" size={22} />
+            <IconHome name="home" color="black" size={26} />
           ),
         }}
       />
@@ -34,9 +37,11 @@ export default function TabNavigation() {
         name="RootTabPanierCycleHome"
         component={RootPanierCycle}
         options={{
+          tabBarLabelPosition : "beside-icon",
+
           tabBarLabel: "Panier",
           tabBarIcon: ({ color, size }) => (
-            <PizzaIcon name="fire" color="black" size={22} />
+            <IconBasket name="shoppingcart" color="black" size={26} />
           ),
         }}
       />
@@ -44,9 +49,11 @@ export default function TabNavigation() {
         name="RootTabHome"
         component={Root}
         options={{
+          tabBarLabelPosition : "beside-icon",
+
           tabBarLabel: "compte",
           tabBarIcon: ({ color, size }) => (
-            <Icon name="account-alert-outline" color="black" size={26} />
+            <IconSlider name="sliders" color="black" size={26} />
           ),
         }}
       />

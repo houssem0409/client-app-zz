@@ -8,6 +8,7 @@ import AppText from "../Buttons/AppText";
 import AppTextInput from "../Buttons/AppTextInput";
 import ListAddress from "../ListAddress";
 import ModalNotification from "./ModalNotification";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -18,6 +19,15 @@ const ModalAddAddress = ({
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const mapRef = useRef(null);
+  const ref = useRef<any>();
+
+
+  useEffect(() => {
+    ref.current?.setAddressText('Some Text');
+    console.log("ref",ref);
+    
+  }, []);
+
 
   const [region, setRegion] = useState({
     latitude: 35.825603,
@@ -41,7 +51,6 @@ const ModalAddAddress = ({
       }).then((response) => {
         if (response.success) {
           setShowSuccess(true);
-          console.log("what i neeeddddd", response);
           setListAddresses(response?.content?.address);
         } else {
           setShowError(true);
@@ -61,8 +70,7 @@ const ModalAddAddress = ({
       }).then((response) => {
         if (response.success) {
           setShowSuccess(true);
-       
-         
+
           setListAddresses(response?.content?.address);
         } else {
           setShowError(true);
@@ -99,8 +107,17 @@ const ModalAddAddress = ({
         getAddressFromApi(state.latitude, state.longtitude);
       }
     }
+
     return;
   }, []);
+
+  useEffect(() => {
+    if (showSuccess) {
+      setInterval(() => {
+        setShowSuccess(false);
+      }, 4000);
+    }
+  }, [showSuccess]);
 
   const successMessage = () => {
     return (
@@ -143,13 +160,13 @@ const ModalAddAddress = ({
     );
   };
 
-
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      {showSuccess && ModalNotification({message : "" , title : "address added successfuly"})}
+      {showSuccess &&
+        ModalNotification({ message: "", title: "address added successfuly" })}
       {showError && errorMessage()}
 
       <View style={styles.highContainer}>
@@ -164,13 +181,43 @@ const ModalAddAddress = ({
             style={styles.modalWrapper}
           >
             <Text style={styles.addressText}>Address </Text>
-            <AppTextInput
+            <View style={{ height: 80, width: "90%" , alignSelf : "center" }}>
+             
+                <GooglePlacesAutocomplete
+                      ref={ref}
+
+                 styles={{
+                  textInputContainer: {
+                    backgroundColor: 'grey',
+                  },
+                  textInput: {
+                    height: 38,
+                    color: '#5d5d5d',
+                    fontSize: 16,
+                  },
+                  predefinedPlacesDescription: {
+                    color: '#1faadb',
+                  },
+                }}
+                  placeholder="Search"
+                  onPress={(data, details = null) => {
+                    // 'details' is provided when fetchDetails = true
+                    console.log(data, details);
+                    setAddress(data.description)
+                  }}
+                  query={{
+                    key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
+                    language: "en",
+                  }}
+                />
+            </View>
+            {/* <AppTextInput
               textAlignVertical="center"
               inputStyle={styles.input}
               placeholder="N452 Rue Cote d'Azure Sahloul"
               value={address}
               onChangeText={(text) => setAddress(text)}
-            />
+            /> */}
             <View style={styles.mapWrapper}>
               <MapView
                 style={styles.map}

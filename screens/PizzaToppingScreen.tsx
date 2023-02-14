@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -25,6 +25,7 @@ import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
 import SizeToppingBar from "../components/SizeToppingBar";
 import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
 import { listIngrediants } from "../utils/mock/IngrediantFakeData";
+import { useSelector } from "react-redux";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = () => {
@@ -42,6 +43,13 @@ export const PizzaToppingScreen = () => {
   const [ingrediantList, setIngrediantList] =
     useState<IngrediantStocked[]>(listIngrediants);
 
+     const stateStore = useSelector((state : any) => state.entities.basketSlice)
+     console.log("state thisss",stateStore);
+     
+    useEffect(() => {
+
+
+    }, [])
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>

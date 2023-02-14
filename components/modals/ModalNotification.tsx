@@ -12,7 +12,10 @@ import Icon from "react-native-vector-icons/Entypo";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppText from "../Buttons/AppText";
 import IconClose from "react-native-vector-icons/AntDesign"
-const ModalNotification = ({ message, title }) => {
+import { useEffect } from "react";
+const ModalNotification = ({ message, title } : any) => {
+
+  
   return <View style={styles.container}>
     <AppText fontSize={14} color="black" style={styles.text}>{title} </AppText>
     <IconClose name="closecircleo" size={18}/>

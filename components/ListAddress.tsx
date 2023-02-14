@@ -5,9 +5,14 @@ import PlusIcon from "react-native-vector-icons/AntDesign";
 import SelectedAddressCard from "./card/SelectedAddressCard";
 import UnselectedAddressCard from "./card/UnselectedAddressCard";
 
-const ListAddress = ({ data, setModelHiddenAddAddress , doDeleteAddress , doUpdateStatusAddress}: any) => {
-  console.log("data =================>" ,data);
-  
+const ListAddress = ({
+  data,
+  setModelHiddenAddAddress,
+  doDeleteAddress,
+  doUpdateStatusAddress,
+}: any) => {
+  console.log("data =================>", data);
+
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
       <View style={{ flexDirection: "row" }}>
@@ -15,7 +20,7 @@ const ListAddress = ({ data, setModelHiddenAddAddress , doDeleteAddress , doUpda
           Address
         </AppText>
         <Pressable
-        testID="btn-list-address-test-id"
+          testID="btn-list-address-test-id"
           style={styles.addAddressBtn}
           onPress={() => setModelHiddenAddAddress(true)}
         >
@@ -26,31 +31,38 @@ const ListAddress = ({ data, setModelHiddenAddAddress , doDeleteAddress , doUpda
         </Pressable>
       </View>
       <View style={{ height: "55%", marginTop: 5 }}>
-        <ScrollView  showsVerticalScrollIndicator={false}>
-            <View testID="data-count-test-id">
-
-          {data.map((add, index) =>
-            add.isSelected && <View key={index}><SelectedAddressCard add={add} /></View> 
-          )}
-          <View style={{ marginTop: 15 }}>
-            <AppText
-              fontSize={14}
-              fontWeight={700}
-              color={themeColors.grayBorderInput}
-            >
-              other address
-            </AppText>
-            {data.map((addr, index) =>
-              addr.isSelected == false && (
-                <View key={index} >
-
-                <UnselectedAddressCard addr={addr} doDeleteAddress={doDeleteAddress} doUpdateStatusAddress={doUpdateStatusAddress} />
-                </View>
-              ) 
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View testID="data-count-test-id">
+            {data.map(
+              (add, index) =>
+                add.isSelected && (
+                  <View key={index}>
+                    <SelectedAddressCard add={add} />
+                  </View>
+                )
             )}
+            <View style={{ marginTop: 15 }}>
+              <AppText
+                fontSize={14}
+                fontWeight={700}
+                color={themeColors.grayBorderInput}
+              >
+                other address
+              </AppText>
+              {data.map(
+                (addr, index) =>
+                  addr.isSelected == false && (
+                    <View key={index}>
+                      <UnselectedAddressCard
+                        addr={addr}
+                        doDeleteAddress={doDeleteAddress}
+                        doUpdateStatusAddress={doUpdateStatusAddress}
+                      />
+                    </View>
+                  )
+              )}
+            </View>
           </View>
-          </View>
-
         </ScrollView>
       </View>
       <Pressable style={styles.btnSavePressable}>

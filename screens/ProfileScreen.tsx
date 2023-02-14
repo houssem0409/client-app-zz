@@ -11,12 +11,15 @@ import {user} from "../utils/mock/IngrediantFakeData"
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { object } from "yup";
+import { useIsFocused } from '@react-navigation/native';
+
 export const ProfileScreen = ({ navigation }: any) => {
 
   const [address, setAddress] = useState(user.address[0].address);
    const [profileInfo , setProfileInfo] = useState({FullName : "" , phoneNumber : "" , Email : "" , adresses : []  })
 
-const doGetProfileInfo = async () => {
+   const isFocused = useIsFocused();
+ const doGetProfileInfo = async () => {
   const phone = await getFromSecureStorage("phoneNumber")
   getProfileInfo(phone).then((response) => {
     if(response.success){
@@ -25,10 +28,10 @@ const doGetProfileInfo = async () => {
     }
   })
 }
-
-useEffect(() => {
+   useEffect(() => {
+    
      doGetProfileInfo()
-}, [])
+}, [isFocused])
   return (
     <View  style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>

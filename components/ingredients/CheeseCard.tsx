@@ -13,7 +13,7 @@ import AppButton from "../Buttons/AppButton";
 import { log } from "react-native-reanimated";
 import { getIngrediantImage } from "../../utils";
 const CheeseCard = ({ props, clickedCheese }: any) => {
-  const [myQuantity, setMyQuantity] = useState(1);
+  const [myQuantity, setMyQuantity] = useState(0);
   const [myCompo, setMyCompo] = useState(Object);
   const store = useStore() as Store;
 

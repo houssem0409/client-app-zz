@@ -152,15 +152,21 @@ const ModalEditAddress = ({
   useEffect(() => {
     getPhoneNumber();
     getListAddress();
-  }, [setListAddresses]);
+    if(showDeleteSuccess){
+      setInterval(() => {
+        setShowDeleteSuccess(false)
+     } , 4000)
+    }
+   
+  }, [setListAddresses ]);
 
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-        {showSuccess && ModalNotification({message : "" ,title : "address added successfulyy"})}
-        {showDeleteSuccess && successMessage("address deleted successfuly")}
+        {showSuccess && <ModalNotification message="" title="address added successfulyy" />}
+        {showDeleteSuccess && <ModalNotification message="" title="address deleted successfulyy" />}
       <View style={styles.highContainer}>
         <View style={{ alignSelf: "flex-end", height: "5%" }}>
           <Pressable onPress={() => setModelHiddenAddress(false)}>
