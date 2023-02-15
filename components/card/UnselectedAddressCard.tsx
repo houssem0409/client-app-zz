@@ -2,9 +2,16 @@ import { Pressable, View, StyleSheet, Text } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import Icon from "react-native-vector-icons/AntDesign";
-const UnselectedAddressCard = ({ addr, doDeleteAddress , doUpdateStatusAddress}: any) => {
+const UnselectedAddressCard = ({
+  addr,
+  doDeleteAddress,
+  doUpdateStatusAddress,
+}: any) => {
   return (
-    <Pressable style={styles.container}  onPress={() => doUpdateStatusAddress(addr.id)}>
+    <Pressable
+      style={styles.container}
+      onPress={() => doUpdateStatusAddress(addr.id)}
+    >
       <View style={{ width: "90%", alignSelf: "flex-start" }}>
         <AppText fontSize={16} fontWeight={400}>
           {addr.name}

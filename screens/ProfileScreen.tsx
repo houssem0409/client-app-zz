@@ -7,36 +7,38 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { ScrollView, TextInput } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import AppText from "../components/Buttons/AppText";
-import {user} from "../utils/mock/IngrediantFakeData"
+import { user } from "../utils/mock/IngrediantFakeData";
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { object } from "yup";
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "@react-navigation/native";
 
 export const ProfileScreen = ({ navigation }: any) => {
-
   const [address, setAddress] = useState(user.address[0].address);
-   const [profileInfo , setProfileInfo] = useState({FullName : "" , phoneNumber : "" , Email : "" , adresses : []  })
+  const [profileInfo, setProfileInfo] = useState({
+    FullName: "",
+    phoneNumber: "",
+    Email: "",
+    adresses: [],
+  });
 
-   const isFocused = useIsFocused();
- const doGetProfileInfo = async () => {
-  const phone = await getFromSecureStorage("phoneNumber")
-  getProfileInfo(phone).then((response) => {
-    if(response.success){
-
-      setProfileInfo(response.content.client)
-    }
-  })
-}
-   useEffect(() => {
-    
-     doGetProfileInfo()
-}, [isFocused])
+  const isFocused = useIsFocused();
+  const doGetProfileInfo = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    getProfileInfo(phone).then((response) => {
+      if (response.success) {
+        setProfileInfo(response.content.client);
+      }
+    });
+  };
+  useEffect(() => {
+    doGetProfileInfo();
+  }, [isFocused]);
   return (
-    <View  style={{ flex: 1 }}>
+    <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
         <Pressable
-        testID="Profile-screen-btn-goBack-test-id"
+          testID="Profile-screen-btn-goBack-test-id"
           style={{
             height: 60,
             width: "100%",
@@ -47,7 +49,10 @@ export const ProfileScreen = ({ navigation }: any) => {
           <Icon name="left" size={20} color="black" />
         </Pressable>
 
-        <View testID="Profile-screen-title-test-id" style={styles.viewProfileInfo}>
+        <View
+          testID="Profile-screen-title-test-id"
+          style={styles.viewProfileInfo}
+        >
           <AppText
             fontSize={18}
             fontWeight={700}
@@ -55,46 +60,67 @@ export const ProfileScreen = ({ navigation }: any) => {
           >
             Informations de profile
           </AppText>
-          <Pressable testID="Profile-screen-btn-edit-test-id" onPress={() => navigation.navigate("ProfileEdit")}>
+          <Pressable
+            testID="Profile-screen-btn-edit-test-id"
+            onPress={() => navigation.navigate("ProfileEdit")}
+          >
             <IconPencil name="edit-3" size={22} />
           </Pressable>
         </View>
-        <ScrollView >
+        <ScrollView>
           <View style={styles.textView}>
-            <AppText testID="Profile-screen-name-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+            <AppText
+              testID="Profile-screen-name-test-id"
+              fontSize={16}
+              fontWeight={700}
+              style={styles.textInfo}
+            >
               {profileInfo.FullName}
             </AppText>
           </View>
           <View style={styles.textView}>
-            <AppText testID="Profile-screen-phone-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+            <AppText
+              testID="Profile-screen-phone-test-id"
+              fontSize={16}
+              fontWeight={700}
+              style={styles.textInfo}
+            >
               +216 {profileInfo.phoneNumber}
             </AppText>
           </View>
           <View style={styles.textView}>
-            <AppText testID="Profile-screen-email-test-id" fontSize={16} fontWeight={700} style={styles.textInfo}>
+            <AppText
+              testID="Profile-screen-email-test-id"
+              fontSize={16}
+              fontWeight={700}
+              style={styles.textInfo}
+            >
               {profileInfo.Email}
             </AppText>
           </View>
-          {profileInfo ? profileInfo.adresses.map((address : any, index : any) => (
-
-          <View key={index} style={styles.textViewAddress}>
-            <View style={styles.textViewWrapper}>
-              <TextInput
-              testID="Profile-screen-input-test-id"
-                multiline
-                numberOfLines={4}
-                textAlignVertical="top"
-                value={address.name}
-                onChangeText={(text: React.SetStateAction<string>) =>
-                  setAddress(text)
-                }
-              />
-            </View>
-            {/* <Pressable testID="Profile-screen-edit-address-test-id" style={styles.editView}>
+          {profileInfo ? (
+            profileInfo.adresses.map((address: any, index: any) => (
+              <View key={index} style={styles.textViewAddress}>
+                <View style={styles.textViewWrapper}>
+                  <TextInput
+                    testID="Profile-screen-input-test-id"
+                    multiline
+                    numberOfLines={4}
+                    textAlignVertical="top"
+                    value={address.name}
+                    onChangeText={(text: React.SetStateAction<string>) =>
+                      setAddress(text)
+                    }
+                  />
+                </View>
+                {/* <Pressable testID="Profile-screen-edit-address-test-id" style={styles.editView}>
               <Text style={styles.editText}>Edit</Text>
             </Pressable> */}
-          </View>
-          )): <></>}
+              </View>
+            ))
+          ) : (
+            <></>
+          )}
         </ScrollView>
       </View>
     </View>
@@ -155,7 +181,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 10,
     width: "60%",
-    margin : 10
+    margin: 10,
   },
   editView: {
     height: 25,
@@ -175,4 +201,3 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
-

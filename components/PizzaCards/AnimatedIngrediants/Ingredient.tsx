@@ -17,7 +17,6 @@ const Ingredient = ({ asset, progress, index, total, zIndex }: IngredientProps) 
   const width = dimension.width * INGREDIENT_SCALE;
   const height = dimension.height * INGREDIENT_SCALE;
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS);
-  console.log(index);
   
   const theta = index * 2 * Math.PI/30;
   const {x, y} = polar2Canvas({ radius, theta }, { x: PIZZA_SIZE/4 - width, y: PIZZA_SIZE/4-height/2 });
@@ -34,7 +33,6 @@ const Ingredient = ({ asset, progress, index, total, zIndex }: IngredientProps) 
     ]
   }))
 
-  console.log("ingrediant compo*****************************************************");
   
   return (
       <Animated.Image

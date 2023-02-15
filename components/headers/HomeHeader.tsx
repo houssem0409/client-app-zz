@@ -20,8 +20,6 @@ const HomeHeader = (props: any) => {
   const getStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
     const token = await getFromSecureStorage("token")
-    console.log("token" , token)
-    console.log("datafffffff",data)
     if (data == "Valid") {
       
       setStatus("Valid");

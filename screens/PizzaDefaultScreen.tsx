@@ -11,7 +11,10 @@ import AppButton from "../components/Buttons/AppButton";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import { getPizzaCatalogue } from "../services/User.service";
 import ModalFavorite from "../components/modals/ModalFavorite";
-
+import Pizza from "../utils/interfaces/Pizza";
+import { useIsFocused } from "@react-navigation/native";
+import { useStore } from "react-redux";
+import { Store } from "redux";
 export const PizzaDefaultScreen = () => {
   const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -24,20 +27,39 @@ export const PizzaDefaultScreen = () => {
   const [pizzaSize, setPizzaSize] = useState("Medium");
   const navigation: any = React.useContext(NavigationContext);
   const [selectedPizza, setSelectedPizza] = useState({ title: "Start" });
-  const [catalogue, setCatalogue] = useState([]);
+  const [catalogue, setCatalogue] = useState<Pizza[]>([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
 
   const doGetPizzaCatalogue = () => {
     getPizzaCatalogue().then((response) => {
       if (response.success) {
         setCatalogue(response.content.pizzas);
+        console.log("yess");
       }
     });
+    resetStore();
   };
+  const isFocused = useIsFocused();
+
+  const store = useStore() as Store;
+
+  const resetStore = () => {
+    try {
+      store.dispatch({
+        type: "basketSlice/delete",
+        payload: {},
+      });
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  };
+
+  if (isFocused == true) {
+    resetStore();
+  }
   useEffect(() => {
     doGetPizzaCatalogue();
   }, []);
-  console.log(catalogue);
 
   return (
     <View style={{ flex: 1 }}>

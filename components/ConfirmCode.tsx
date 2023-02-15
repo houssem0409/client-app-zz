@@ -72,19 +72,15 @@ const ConfirmCode = ({ phoneNumber }: any) => {
     );
   };
 
-  console.log(typeof phoneNumber);
 
   useEffect(() => {
     const confirmedCode = () => {
       setShowLoading(false);
-      console.log("yess");
       if (value.length > 5) {
         setShowLoading(true);
 
         verifCode({ otp: value, phoneNumber: phoneNumber }).then((response) => {
-          console.log("res", response);
           if (response.status == 200) {
-            console.log(response);
             setShowSuccess(true);
             saveToSecureStorage("phoneNumber", phoneNumber);
             saveToSecureStorage("publicKey", response.content.publicKey);

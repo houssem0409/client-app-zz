@@ -52,8 +52,6 @@ export default function App() {
     const token = getFromSecureStorage("token")
     const accountStatus = getFromSecureStorage('accountStatus')
 
-    console.log("publicKey" , publicKey)
-    console.log("account" , accountStatus)
 
 
 
@@ -62,7 +60,6 @@ export default function App() {
   React.useEffect(() => {
     const getInitialRoute = async () => {
       const data = await getFromSecureStorage("accountStatus");
-      console.log("datafffffff",data)
       if (data == "Valid") {
         
         setaccountStatusStatus("Valid");

@@ -13,12 +13,12 @@ import IconAnt from "react-native-vector-icons/AntDesign";
 import AppText from "../Buttons/AppText";
 import IconClose from "react-native-vector-icons/AntDesign"
 import { useEffect } from "react";
-const ModalNotification = ({ message, title } : any) => {
+const ModalNotification = ({ message, title , setShowSuccess } : any) => {
 
   
   return <View style={styles.container}>
     <AppText fontSize={14} color="black" style={styles.text}>{title} </AppText>
-    <IconClose name="closecircleo" size={18}/>
+    <IconClose name="closecircleo" size={18} onPress={() => setShowSuccess(false)}/>
   </View>;
 };
 const styles = StyleSheet.create({

@@ -16,7 +16,6 @@ const AppNavigator = ({initialRoute} : any) => {
       //Props to open/close the drawer
       props.navigationProps.toggleDrawer();
     };
-console.log("initiale route",initialRoute)
     return (
       <View style={{ flexDirection: "row", backgroundColor: "green" }}>
         <TouchableOpacity onPress={toggleDrawer}>

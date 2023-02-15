@@ -9,7 +9,6 @@ const AddAddress = ({ setIsAddAddress }: any) => {
   const mapRef = useRef(null);
 
   const state = useSelector((state: any) => state?.entities.locationSlice.user);
-  console.log("state ====>", state);
   const [region, setRegion] = useState({
     latitude: 35.825603,
     longitude: 10.608395,
@@ -25,7 +24,6 @@ const AddAddress = ({ setIsAddAddress }: any) => {
     }
   }, []);
 
-  console.log(region);
   return (
     <View testID="container-add-address-test-id" style={styles.modalWrapper}>
       <Text style={styles.addressText}>Address </Text>

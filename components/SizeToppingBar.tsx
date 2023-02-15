@@ -4,7 +4,8 @@ import { themeColors } from "../utils/Theme/Colors";
 import Icon from "react-native-vector-icons/Entypo";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-
+import { useStore } from "react-redux";
+import { Store } from "redux";
 const SizeToppingBar = ({
   sellingType,
   setState,
@@ -12,7 +13,20 @@ const SizeToppingBar = ({
   setModalFavoriteHidden,
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
+  const store = useStore() as Store;
 
+  const resetStore = () => {
+    try {
+        
+      store.dispatch({
+        type: "basketSlice/delete",
+        payload: { selectedPiza : {} },
+      });
+    } catch (error) {
+      console.log("error redux store",error)
+    }
+  }
+  
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
       <View
@@ -23,7 +37,7 @@ const SizeToppingBar = ({
           justifyContent: "center",
         }}
       >
-        <View
+        <Pressable
           style={{
             height: 40,
             width: 40,
@@ -33,6 +47,7 @@ const SizeToppingBar = ({
             alignItems: "center",
             borderRadius: 20,
           }}
+          onPress={() => resetStore()}
         >
           <View
             style={{
@@ -53,7 +68,7 @@ const SizeToppingBar = ({
               source={require("./../assets/reset.png")}
             />
           </View>
-        </View>
+        </Pressable>
       </View>
       <View
         style={[

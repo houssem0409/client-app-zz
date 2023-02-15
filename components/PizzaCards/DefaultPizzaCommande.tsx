@@ -9,7 +9,8 @@ import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
 import { pizzaCompositionData } from "../../utils";
 import { getPizzaBySize } from "../../services/User.service";
-
+import { useStore } from "react-redux";
+import { Store } from "redux";
 const DefaultPizzaCommande = ({
   setModalHidden,
   setState,
@@ -20,37 +21,54 @@ const DefaultPizzaCommande = ({
   pizzaSize,
   modalhidden,
   selectedPizza,
-  setSelectedPizza
+  setSelectedPizza,
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
+  const store = useStore() as Store;
 
-  const doGetSmallType = ( ) => {
-    setPizzaSize("Small")
-    getPizzaBySize(selectedPizza.name , "Small").then((response) => {
-      if(response.success){
-        setSelectedPizza(response.content.pizzas)
+  const doGetSmallType = () => {
+    setPizzaSize("Small");
+    getPizzaBySize(selectedPizza.name, "Small").then((response) => {
+      if (response.success) {
+        setSelectedPizza(response.content.pizzas);
       }
-    })
-  }
-  const doGetMediumType = ( ) => {
-    setPizzaSize("Medium")
-    getPizzaBySize(selectedPizza.name , "Medium").then((response) => {
-      if(response.success){
-        setSelectedPizza(response.content.pizzas)
+    });
+  };
+  const doGetMediumType = () => {
+    setPizzaSize("Medium");
+    getPizzaBySize(selectedPizza.name, "Medium").then((response) => {
+      if (response.success) {
+        setSelectedPizza(response.content.pizzas);
       }
-    })
-  }
-  const doGetLargeType = ( ) => {
-    setPizzaSize("Large")
-    getPizzaBySize(selectedPizza.name , "Large").then((response) => {
-      if(response.success){
-        setSelectedPizza(response.content.pizzas)
+    });
+  };
+  const doGetLargeType = () => {
+    setPizzaSize("Large");
+    getPizzaBySize(selectedPizza.name, "Large").then((response) => {
+      if (response.success) {
+        setSelectedPizza(response.content.pizzas);
       }
-    })
-  }
+    });
+  };
+  const personaliserAction = () => {
+    console.log("selected pizza ======>",selectedPizza);
+    
+    if (typeof selectedPizza == "object") {
+      try {
+        store.dispatch({
+          type: "basketSlice/add",
+          payload: { selectedPizza },
+        });
+        setModalHidden(false);
+        navigation.navigate("PizzaSize",  selectedPizza );
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+    }
+  };
   useEffect(() => {
-     setPizzaSize("Medium")
-  },[])
+    setPizzaSize("Medium");
+  }, []);
   return (
     <Modal
       visible={modalhidden}
@@ -65,9 +83,10 @@ const DefaultPizzaCommande = ({
         <View testID="container-test-id" style={[styles.container]}>
           <Pressable
             style={styles.closebtn}
-            onPress={() =>{ setModalHidden(false) 
-                    setPizzaSize("Medium")}
-          }
+            onPress={() => {
+              setModalHidden(false);
+              setPizzaSize("Medium");
+            }}
           >
             <Icon name="close" />
           </Pressable>
@@ -111,8 +130,9 @@ const DefaultPizzaCommande = ({
             </View>
           </View>
           <View style={{ marginLeft: 25, marginTop: 10 }}>
-            <Text style={styles.descriptionText}>{pizzaCompositionData(selectedPizza)}</Text>
-           
+            <Text style={styles.descriptionText}>
+              {pizzaCompositionData(selectedPizza)}
+            </Text>
           </View>
           <View style={styles.pizzaSelectSizePersonaliserView}>
             <Pressable style={styles.smallMediumLargebtn}>
@@ -140,10 +160,9 @@ const DefaultPizzaCommande = ({
             </Pressable>
             <Pressable
               style={styles.personaliserBtn}
-              onPress={() => {
-                setModalHidden(false);
-                navigation.navigate("PizzaSize");
-              }}
+              onPress={() => 
+                personaliserAction()
+              }
             >
               <Text style={styles.personaliserText}>Personaliser</Text>
             </Pressable>
@@ -155,7 +174,7 @@ const DefaultPizzaCommande = ({
                 styles.sizeSelector,
               ]}
             >
-              <Text style={styles.smlText}>{pizzaSize?.substring(0 , 1)}</Text>
+              <Text style={styles.smlText}>{pizzaSize?.substring(0, 1)}</Text>
             </View>
           </View>
           <View style={styles.priceView}>

@@ -9,6 +9,8 @@ import AppTextInput from "../Buttons/AppTextInput";
 import ListAddress from "../ListAddress";
 import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { ScrollView } from "react-native-gesture-handler";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -21,13 +23,9 @@ const ModalAddAddress = ({
   const mapRef = useRef(null);
   const ref = useRef<any>();
 
+  console.log("address ", address);
 
-  useEffect(() => {
-    ref.current?.setAddressText('Some Text');
-    console.log("ref",ref);
-    
-  }, []);
-
+  useEffect(() => {}, []);
 
   const [region, setRegion] = useState({
     latitude: 35.825603,
@@ -36,10 +34,11 @@ const ModalAddAddress = ({
     longitudeDelta: 0.0421,
   });
 
-  const submitAddress = () => {
+  const submitAddress = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
     if (listAddresses.length > 0) {
       addAddress({
-        phoneNumber: "58621294",
+        phoneNumber: phone,
         adresses: [
           {
             name: address,
@@ -58,7 +57,7 @@ const ModalAddAddress = ({
       });
     } else {
       addAddress({
-        phoneNumber: "58621294",
+        phoneNumber: phone,
         adresses: [
           {
             name: address,
@@ -80,18 +79,26 @@ const ModalAddAddress = ({
   };
 
   const getAddressFromApi = async (latitude: any, longitude: any) => {
+    console.log("getting address");
+
     try {
       const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
       );
       const result = await response.json();
+      console.log("getting address");
 
       setAddress(result.results[0].formatted_address.substring(1, 45));
+      ref.current?.setAddressText(
+        result.results[0].formatted_address.substring(1, 45)
+      );
     } catch (error) {
       console.log("error get address from map ", error);
     }
   };
   const state = useSelector((state: any) => state?.entities.locationSlice.user);
+  console.log("state ", state);
+
   useEffect(() => {
     if (state.latitude && state.longtitude) {
       if (
@@ -119,26 +126,6 @@ const ModalAddAddress = ({
     }
   }, [showSuccess]);
 
-  const successMessage = () => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          Address Added successfuly
-        </AppText>
-      </View>
-    );
-  };
   const errorMessage = () => {
     return (
       <View
@@ -165,8 +152,13 @@ const ModalAddAddress = ({
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      {showSuccess &&
-        ModalNotification({ message: "", title: "address added successfuly" })}
+      {showSuccess && (
+        <ModalNotification
+          message=""
+          title="address addded successfuly ! "
+          setShowSuccess={setShowSuccess}
+        />
+      )}
       {showError && errorMessage()}
 
       <View style={styles.highContainer}>
@@ -175,49 +167,54 @@ const ModalAddAddress = ({
             <Text>Fermer</Text>
           </Pressable>
         </View>
+
         <View style={[styles.container]}>
           <View
             testID="container-add-address-test-id"
             style={styles.modalWrapper}
           >
             <Text style={styles.addressText}>Address </Text>
-            <View style={{ height: 80, width: "90%" , alignSelf : "center" }}>
-             
-                <GooglePlacesAutocomplete
-                      ref={ref}
-
-                 styles={{
+            <View
+              style={{
+                height: "100%",
+                width: "90%",
+                alignSelf: "center",
+                position: "absolute",
+                justifyContent: "center",
+                zIndex: 2,
+                marginTop: 35,
+              }}
+            >
+              <GooglePlacesAutocomplete
+                ref={ref}
+                styles={{
                   textInputContainer: {
-                    backgroundColor: 'grey',
+                    borderWidth: 2,
+                    borderRadius: 6,
+                    borderColor: "#A5A5A5",
                   },
                   textInput: {
                     height: 38,
-                    color: '#5d5d5d',
+                    color: "#5d5d5d",
                     fontSize: 16,
                   },
                   predefinedPlacesDescription: {
-                    color: '#1faadb',
+                    color: "#1faadb",
                   },
                 }}
-                  placeholder="Search"
-                  onPress={(data, details = null) => {
-                    // 'details' is provided when fetchDetails = true
-                    console.log(data, details);
-                    setAddress(data.description)
-                  }}
-                  query={{
-                    key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
-                    language: "en",
-                  }}
-                />
+                placeholder="Search"
+                onPress={(data, details = null) => {
+                  // 'details' is provided when fetchDetails = true
+                  console.log(data, details);
+                  setAddress(data.description);
+                }}
+                query={{
+                  key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
+                  language: "fr",
+                }}
+              />
             </View>
-            {/* <AppTextInput
-              textAlignVertical="center"
-              inputStyle={styles.input}
-              placeholder="N452 Rue Cote d'Azure Sahloul"
-              value={address}
-              onChangeText={(text) => setAddress(text)}
-            /> */}
+
             <View style={styles.mapWrapper}>
               <MapView
                 style={styles.map}
@@ -263,6 +260,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 16,
     backgroundColor: "pink",
+    marginTop: 60,
   },
   modalWrapper: { height: "50%", width: "100%" },
   addressText: {

@@ -11,10 +11,8 @@ interface BasilProps {
 const Basil = ({ assets, zIndex }: BasilProps) => {
   const progress = useSharedValue(0);
 
-  console.log("i am here");
   
   useEffect(() => {
-    console.log("start timing");
     
     progress.value = withTiming(1);
   }, []);

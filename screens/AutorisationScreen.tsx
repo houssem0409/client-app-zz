@@ -15,29 +15,29 @@ import { Store } from "redux";
 
 function AutorisationScreen() {
   const navigation: any = React.useContext(NavigationContext);
-  const [location, setLocation] = useState<any>(null);
+  const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;
-
+   
   async function getLocation() {
+    
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (status !== 'granted') {
       console.log('Permission to access location was denied');
     }
-
-    let location = await Location.getCurrentPositionAsync({});
-    setLocation(location);
+     
+    const location = await Location.getCurrentPositionAsync({});
+    
+    setStateLocation(location);
     try {
       
       store.dispatch({
         type: "locationSlice/setLocation",
-        payload: { latitude: location.coords.latitude, longtitude: location.coords.longitude },
+        payload: { latitude: locationState.coords.latitude, longtitude: locationState.coords.longitude },
       });
     } catch (error) {
       console.log("error redux store",error)
     }
-   console.log(location)
   }
-console.log("location ===>" , location)
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>

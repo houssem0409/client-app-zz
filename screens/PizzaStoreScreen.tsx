@@ -30,7 +30,7 @@ const windowHeight = Dimensions.get("window").height;
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-
+  
   const bottomSheetRef = useRef<BottomSheet>(null);
 
   const handleSheetChanges = useCallback((index: number) => {

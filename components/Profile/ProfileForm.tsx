@@ -13,12 +13,10 @@ import { ScrollView } from "react-native-gesture-handler";
 
 const ProfileForm = () => {
   const navigation: any = React.useContext(NavigationContext);
-   const [phone , setPhone] = useState("")
+   const [phone , setPhone] = useState<string>("")
   const getPhoneNumber = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token")
-    console.log("token" , token)
-    console.log("datafffffff",data)
     if (data) {
       if( (typeof parseInt(data)) == "number")
       setPhone(data)

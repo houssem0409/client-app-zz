@@ -1,11 +1,10 @@
 const basketSlice = {
   initialState: {
     status: "",
-    product: [],
+    product: [{selectedPizza : {}}],
   },
   reducers: {
     update: (dataSet, action) => {
-
       const { name, quantity } = action.payload;
       const existingProductIndex = dataSet.product.findIndex(
         (product) => product.name.name === name.name
@@ -27,30 +26,37 @@ const basketSlice = {
       } else {
         return {
           ...dataSet,
-          product: [
-            ...dataSet.product,
-            action.payload,
-          ],
+          product: [...dataSet.product, action.payload],
         };
       }
-      //   console.log(" action.payload ********",action.payload);
-        
-      //     const exist = dataSet.product.filter((d) => d.name.name == action.payload.name.name)
-      //     console.log("exist ===>" , exist);
-          
-      //  if(exist.length < 1){
-      //   return {
-      //       ...dataSet,
-      //       product: [ ...dataSet.product , action.payload],
-      //     };
-      //  }else{
-
-      //      return {
-      //      ...dataSet,
-      //      product: [action.payload],
-      //    };
-      //  }
     },
+    add: (dataSet, action) => {
+      return {
+        ...dataSet,
+        product: [...dataSet.product, action.payload.selectedPizza],
+      };
+    },
+    delete: (dataSet, action) => {
+      return {
+        ...dataSet,
+        product: [],
+      };
+    },
+    updatePizza: (dataSet, action) => {
+      const { currentPizza, newPizza } = action.payload;
+      const existingProductIndex = dataSet.product.findIndex(
+        (product) => product.id === currentPizza.id
+      );
+      
+   
+      
+        return {
+          ...dataSet,
+          product: [newPizza],
+        };
+    
+    },
+    
     unsetLoading: (dataSet, action) => {
       return { ...dataSet, loading: false };
     },

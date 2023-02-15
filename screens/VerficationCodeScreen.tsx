@@ -7,7 +7,6 @@ import ConfirmCode from "../components/ConfirmCode";
 export const VerficationCodeScreen = ({ route, navigation }: any) => {
 
   const {phoneNumber} = route.params;
-  console.log("gggggggg",phoneNumber)
   return (
     <View testID="VerificationCode-container-test-id" style={styles.container}>
       <View testID="VerificationCode-header-test-id" style={styles.header}>

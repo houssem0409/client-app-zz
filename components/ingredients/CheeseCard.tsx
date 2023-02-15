@@ -17,16 +17,13 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
   const [myCompo, setMyCompo] = useState(Object);
   const store = useStore() as Store;
 
-  console.log("clickedCheese ===>", clickedCheese);
 
   const state = useSelector((state) => state);
   const getQuantityFromStore = (state) => {
-    console.log("/////////////////", state.entities.basketSlice.product);
     const existingProductIndex = state.entities.basketSlice.product.filter(
       (product) => product.name.name === props.name
     );
     if (existingProductIndex !== -1) {
-      console.log("dddd", existingProductIndex);
       setMyQuantity(existingProductIndex);
     } else {
       setMyQuantity(0);

@@ -2,7 +2,6 @@ import ListAddress from "../components/ListAddress";
 import { API } from "../config/baseApi";
 import { user } from "../utils/mock/IngrediantFakeData";
 
-console.log("api", API);
 export const getUser = () => {
   return fetch(`${API}`, {
     method: "GET",
@@ -16,7 +15,6 @@ export const getUser = () => {
 };
 
 export const postPhoneNumber = (data: object) => {
-  console.log("data ===>", data);
   return fetch(`http://192.168.1.86:3001/Client/sendOtpSms`, {
     method: "POST",
     headers: {
@@ -83,7 +81,6 @@ export const addAddress = (data: object) => {
 };
 
 export const deleteAddress = (id: any, phone: any) => {
-  console.log(phone, id);
   return fetch(`http://192.168.1.86:3001/Client/Adress/${phone}/${id}`, {
     method: "DELETE",
     headers: {
@@ -139,7 +136,6 @@ export const addInfoProfile = (data: any) => {
 };
 
 export const getProfileInfo = (phoneNumber: any) => {
-  console.log(phoneNumber)
   return fetch(`http://192.168.1.86:3001/Client/${phoneNumber}`, {
     method: "GET",
     headers: {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, TouchableOpacity, View, Image, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -11,28 +11,110 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import SizeToppingBar from "../components/SizeToppingBar";
+import { useSelector, useStore } from "react-redux";
+import { Store } from "redux";
 
 import SizeButtons from "../components/SizeButtons";
+import Pizza from "../utils/interfaces/Pizza";
+import { getPizzaBySize } from "../services/User.service";
 const windowHeight = Dimensions.get("window").height;
-
-export const PizzaSizeScreen = () => {
+export const PizzaSizeScreen = ({ route }) => {
   const [state, setState] = useState("size");
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
+  const [pizzaPriceSize, setPizzaPriceSize] = useState({
+    size: "Small",
+    price: 4,
+  });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
+  const [selectedPizza, setSelectedPizza] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+  const store = useStore() as Store;
+
+  const pizzaArray = useSelector(
+    (state: any) => state.entities.basketSlice.product
+  );
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 
   const handlePizzaSize = (value: any) => {
-    setPizzaPriceSize(value);
+    if (value.size == "Small" && pizzaArray.length > 0) {
+      const currentPizza = pizzaArray[0];
+      setPizzaPriceSize(value);
+      getPizzaBySize(currentPizza.name, value.size).then((response) => {
+        if (response.success) {
+          const newPizza = response.content.pizzas;
+          try {
+            store.dispatch({
+              type: "basketSlice/updatePizza",
+              payload: { currentPizza, newPizza },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      });
+    }else   if (value.size == "Medium" && pizzaArray.length > 0) {
+      const currentPizza = pizzaArray[0];
+      setPizzaPriceSize(value);
+      getPizzaBySize(currentPizza.name, value.size).then((response) => {
+        if (response.success) {
+          const newPizza = response.content.pizzas;
+          try {
+            store.dispatch({
+              type: "basketSlice/updatePizza",
+              payload: { currentPizza, newPizza },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      });
+    }   if (value.size == "Large" && pizzaArray.length > 0) {
+      const currentPizza = pizzaArray[0];
+      setPizzaPriceSize(value);
+      getPizzaBySize(currentPizza.name, value.size).then((response) => {
+        if (response.success) {
+          const newPizza = response.content.pizzas;
+          try {
+            store.dispatch({
+              type: "basketSlice/updatePizza",
+              payload: { currentPizza, newPizza },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      });
+    }
+
+    
   };
+
+  // const selectedPizza = route.params.selectedPizza;
+  // console.log("type ", typeof selectedPizza);
+
+  useEffect(() => {
+    if (pizzaArray.length > 0) {
+      setSelectedPizza(pizzaArray[0]);
+      if (pizzaArray[0].size == "Small") {
+        setPizzaPriceSize({ size: "Small", price: 4 });
+      } else if (pizzaArray[0].size == "Medium") {
+        setPizzaPriceSize({ size: "Medium", price: 6 });
+      } else {
+        setPizzaPriceSize({ size: "Large", price: 8 });
+      }
+    } else {
+      setSelectedPizza({});
+    }
+  }, []);
+
+  // console.log(selectedPizza);
 
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-size-container-test-id" style={[styles.container]}>
         <View style={{ height: "100%" }}>
-          <View testID="Pizza-size-header-test-id"  style={styles.header}>
+          <View testID="Pizza-size-header-test-id" style={styles.header}>
             <HomeHeader testId="Header" props={pizzaPriceSize} />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
@@ -49,14 +131,14 @@ export const PizzaSizeScreen = () => {
               state={state}
               sellingType={sellingType}
             />
-            <View  style={styles.viewImage}>
+            <View style={styles.viewImage}>
               <Image
                 style={
-                  pizzaPriceSize.size == 20
+                  pizzaPriceSize.size == "Small"
                     ? { height: "74%", width: "70%" }
-                    : pizzaPriceSize.size == 30
+                    : pizzaPriceSize.size == "Medium"
                     ? { height: "83%", width: "80%" }
-                    : pizzaPriceSize.size == 42 && {
+                    : pizzaPriceSize.size == "Large" && {
                         height: "98%",
                         width: "95%",
                       }
@@ -70,19 +152,30 @@ export const PizzaSizeScreen = () => {
                 pizzaPriceSize={pizzaPriceSize}
                 sellingType={sellingType}
                 handlePizzaSize={handlePizzaSize}
+                selectedPizza={selectedPizza}
               />
             </View>
 
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
               title={"start"}
-              textColor={ sellingType == "delivery" ? themeColors.whiteColor : themeColors.whiteColor}
+              textColor={
+                sellingType == "delivery"
+                  ? themeColors.whiteColor
+                  : themeColors.whiteColor
+              }
               fontSize={20}
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.btnGreen , borderColor : themeColors.btnGreen }
-                  : { backgroundColor: themeColors.btnGreen , borderColor : themeColors.btnGreen},
+                  ? {
+                      backgroundColor: themeColors.btnGreen,
+                      borderColor: themeColors.btnGreen,
+                    }
+                  : {
+                      backgroundColor: themeColors.btnGreen,
+                      borderColor: themeColors.btnGreen,
+                    },
                 styles.startBtn,
               ]}
               width="49%"

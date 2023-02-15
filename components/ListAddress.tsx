@@ -11,7 +11,6 @@ const ListAddress = ({
   doDeleteAddress,
   doUpdateStatusAddress,
 }: any) => {
-  console.log("data =================>", data);
 
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>

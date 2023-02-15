@@ -121,7 +121,6 @@ function RegisterScreen() {
   };
   const doAddProfileInfo = (data: any) => {
     addInfoProfile(data).then((response) => {
-      console.log(response.success);
       if (response.success) {
         setShowSuccess(true);
       }
@@ -234,137 +233,7 @@ function RegisterScreen() {
                           </Text>
                         )}
 
-                        {/* <TextInput
-                          editable={false}
-                          testID="phone-test-id"
-                          textAlignVertical="center"
-                          style={styles.textinput}
-                          placeholder="9800000"
-                          value={phone}
-                        />
-                        {listAddresses.length > 0 ? (
-                          listAddresses
-                            ?.filter((addrs) => addrs.isSelected == true)
-                            .map((addrs, index) => (
-                              <View
-                                style={[
-                                  addrs.isSelected
-                                    ? { borderColor: "#159B7B" }
-                                    : { borderColor: "#A5A5A5" },
-                                  styles.textinputAddress,
-                                ]}
-                              >
-                                <View
-                                  style={{
-                                    flexDirection: "row",
-                                    justifyContent: "space-between",
-                                  }}
-                                >
-                                  {addrs.isSelected ? (
-                                    <Text
-                                      style={{ fontSize: 10, color: "#159B7B" }}
-                                    >
-                                      Default address
-                                    </Text>
-                                  ) : (
-                                    <Text
-                                      style={{ fontSize: 10, color: "#159B7B" }}
-                                    ></Text>
-                                  )}
-                                  <Pressable
-                                    onPress={() => doDeleteAddress(addrs.id)}
-                                  >
-                                    <Text style={{ alignSelf: "flex-end" }}>
-                                      X
-                                    </Text>
-                                  </Pressable>
-                                </View>
-
-                                <TextInput
-                                  editable={false}
-                                  textAlignVertical="top"
-                                  placeholder="Address"
-                                  style={{
-                                    color: "black",
-                                    fontSize: 14,
-                                    lineHeight: 24,
-                                  }}
-                                  value={addrs.name.substring(0, 40)}
-                                />
-                              </View>
-                            ))
-                        ) : (
-                          <></>
-                        )}
-                        {listAddresses.length > 0 ? (
-                          listAddresses
-                            ?.filter((addrs) => addrs.isSelected == false)
-                            .map((addrs, index) => (
-                              <Pressable
-                                onPress={() => doUpdateStatusAddress(addrs.id)}
-                                style={[
-                                  addrs.isSelected
-                                    ? { borderColor: "#159B7B" }
-                                    : { borderColor: "#A5A5A5" },
-                                  styles.textinputAddress,
-                                ]}
-                              >
-                                <View
-                                  style={{
-                                    flexDirection: "row",
-                                    justifyContent: "space-between",
-                                  }}
-                                >
-                                  {addrs.isSelected ? (
-                                    <Text
-                                      style={{ fontSize: 10, color: "#159B7B" }}
-                                    >
-                                      Default address
-                                    </Text>
-                                  ) : (
-                                    <Text
-                                      style={{ fontSize: 10, color: "#159B7B" }}
-                                    ></Text>
-                                  )}
-                                  <Pressable
-                                    onPress={() => doDeleteAddress(addrs.id)}
-                                  >
-                                    <Text style={{ alignSelf: "flex-end" }}>
-                                      X
-                                    </Text>
-                                  </Pressable>
-                                </View>
-
-                                <TextInput
-                                  editable={false}
-                                  textAlignVertical="top"
-                                  placeholder="Address"
-                                  style={{
-                                    color: "black",
-                                    fontSize: 14,
-                                    lineHeight: 24,
-                                  }}
-                                  value={addrs.name.substring(0, 40)}
-                                />
-                              </Pressable>
-                            ))
-                        ) : (
-                          <></>
-                        )} */}
-
-                        {/* <TouchableOpacity
-                          style={styles.adressecontainer}
-                          onPress={() => setModalHiden(true)}
-                        >
-                          <AppText
-                            fontSize={20}
-                            fontWeight={700}
-                            style={styles.submitadresse}
-                          >
-                            Add address
-                          </AppText>
-                          <Icon name="home" size={20} color="#887700" />
-                        </TouchableOpacity> */}
+                     
                       </ScrollView>
                     </View>
 

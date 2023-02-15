@@ -8,15 +8,25 @@ import {
 
 import CheeseCard from "../ingredients/CheeseCard";
 import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
-import { getIngrediants } from "../../services/Ingrediant.service";
+import { getIngrediants, getListIngrediant } from "../../services/Ingrediant.service";
 
 
 const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngrediantList   }: any) => {
   const [pizzaQuantity , setPizzaQuantity] = useState(1)
+  const [listCheese , setListCheese ] = useState<any>([])
   const scrollView = useRef();
 
+  const doGetListCheese = () => {
+    getListIngrediant("cheese").then((response) => {
+      if(response.success){
+       setListCheese(response.content)
+      }
+
+    })
+  }
   
   useEffect(() => {
+    doGetListCheese()
   }, [])
   
   return (
@@ -29,7 +39,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngr
       }}
     >
       <View style={styles.container}>
-        {ingrediantList?.length ? ingrediantList?.filter((ingrediant : Ingrediant ) => ingrediant.type == "Cheese").map((c : Ingrediant, index : any) => (
+        {listCheese?.length ? listCheese?.map((c : Ingrediant, index : any) => (
           <View key={index}>
             <Pressable testID="item-test" key={index} onPress={() => { 
               setClickedCheese(c) 

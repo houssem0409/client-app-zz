@@ -16,3 +16,23 @@ export const getIngrediants = () => {
     })
 
 }
+
+
+export const getListIngrediant = (type : any) => {
+    return fetch(`http://192.168.1.86:3001/toppings/${type}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        // Authorization: `Bearer ${token}`
+      },
+    })
+      .then((response) => {
+        return response.json();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+  
+

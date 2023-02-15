@@ -8,13 +8,26 @@ import {
 
 import LegumeCard from "../ingredients/LegumeCard";
 import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
-import { getIngrediants } from "../../services/Ingrediant.service";
+import { getIngrediants, getListIngrediant } from "../../services/Ingrediant.service";
 
 
 const ListLegume = ({ setClickedCheese, clickedCheese  , ingrediantList , setIngrediantList}: any) => {
+
+  const [listVegetables, setListVegetables] = useState<any>([]);
   const scrollView = useRef();
 
-   
+  const doGetListVegetables = () => {
+    getListIngrediant("vegtables").then((response) => {
+      if (response.success) {
+        setListVegetables(response.content);
+      }
+    });
+  };
+
+  useEffect(() => {
+    doGetListVegetables();
+  }, []);
+
 
   useEffect(() => {
   }, [])
@@ -29,7 +42,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese  , ingrediantList , setIng
       }}
     >
       <View style={styles.container}>
-        {ingrediantList ? ingrediantList?.filter((ingrediant : Ingrediant) => ingrediant.type == "Légume" ).map((c : Ingrediant, index : any)  => (
+        {listVegetables ? listVegetables?.map((c : Ingrediant, index : any)  => (
           <View key={index}>
             <Pressable testID="item-test" key={index} onPress={() => setClickedCheese(c)}>
               <LegumeCard key={index} props={c} clickedCheese={clickedCheese} />

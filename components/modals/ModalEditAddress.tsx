@@ -29,28 +29,16 @@ import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorag
 import { NavigationContext } from "@react-navigation/native";
 import ModalAddAddress from "./ModalAddAddress";
 import ModalNotification from "./ModalNotification";
-export const data = [
-  { address: "N452 Rue Coted'Azure Sahloul 4000", selected: true },
-  { address: "N452 Rue Coted'Azure Sahloul 4000", selected: false },
-  { address: "N452 Rue Coted'Azure Sahloul 4000", selected: false },
-];
-const UselessTextInput = (props: any) => {
-  return (
-    <TextInput
-      {...props} // Inherit any props passed to it; e.g., multiline, numberOfLines below
-      editable
-      maxLength={40}
-    />
-  );
-};
+import Address from "../../utils/interfaces/Address";
+
+
 const ModalEditAddress = ({
   setModelHiddenAddress,
   modelHiddenAddress,
 }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
 
-  const [isAddAddress, setIsAddAddress] = useState(false);
-  const [listAddresses, setListAddresses] = useState([]);
+  const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const navigation: any = React.useContext(NavigationContext);
   const [phone, setPhone] = useState("");
   const [modalHiden, setModalHiden] = useState(false);
@@ -139,15 +127,6 @@ const ModalEditAddress = ({
       </View>
     );
   };
-  const doAddProfileInfo = (data: any) => {
-    addInfoProfile(data).then((response) => {
-      console.log(response.success);
-      if (response.success) {
-        setShowSuccess(true);
-      }
-    });
-  };
-  console.log("list addresses ========>", listAddresses);
 
   useEffect(() => {
     getPhoneNumber();
@@ -165,8 +144,8 @@ const ModalEditAddress = ({
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-        {showSuccess && <ModalNotification message="" title="address added successfulyy" />}
-        {showDeleteSuccess && <ModalNotification message="" title="address deleted successfulyy" />}
+        {showSuccess && <ModalNotification message="" title="address added successfulyy" setShowSuccess={setShowSuccess} />}
+        {showDeleteSuccess && <ModalNotification message="" title="address deleted successfulyy" setShowSuccess={setShowDeleteSuccess}/>}
       <View style={styles.highContainer}>
         <View style={{ alignSelf: "flex-end", height: "5%" }}>
           <Pressable onPress={() => setModelHiddenAddress(false)}>
