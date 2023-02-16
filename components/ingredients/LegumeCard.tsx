@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
 
 import { Dimensions } from "react-native";
@@ -8,16 +8,22 @@ const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
+import { useSelector, useStore } from "react-redux";
 
-const LegumeCard = ({ props, clickedCheese }: any) => {
-  const [myQuantity, setMyQuantity] = useState(1);
+import { Store } from "redux";
+const LegumeCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuantityFromStore , setClickedCheese}: any) => {
+  const store = useStore() as Store;
 
+  const state = useSelector((state) => state);
+
+  useEffect(() => {
+  }, []);
   return (
     <View>
       <View testID="container" style={styles.container}>
         <View
           style={[
-            clickedCheese?.name == props?.name
+            clickedCheese?.toppingName == props?.toppingName
               ? {
                   backgroundColor: themeColors.secondaryGreen,
                   borderRadius: 5,
@@ -35,7 +41,7 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
                 testID="legume-name"
                 style={{ fontWeight: "700", fontSize: 14 }}
               >
-                {props?.name}
+                {props?.toppingName}
               </Text>
             </View>
             <View
@@ -59,7 +65,7 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
         </View>
         <View style={styles.wrapperVide}></View>
         <View style={styles.fixedQuantity}>
-          <Text style={{ color: themeColors.whiteColor }}>{myQuantity}</Text>
+          <Text style={{ color: themeColors.whiteColor }}>{props.quantity}</Text>
         </View>
         <View style={styles.circle}>
           <Image
@@ -70,10 +76,10 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
               zIndex: 3,
               alignSelf: "flex-end",
             }}
-            source={getIngrediantImage(props.name)}
+            source={getIngrediantImage(props.toppingName)}
           />
         </View>
-        {clickedCheese?.name == props?.name && (
+        {clickedCheese?.toppingName == props?.toppingName && (
           <View
             style={{
               height: windowHeight * 0.12,
@@ -87,8 +93,17 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
             <AppButton
               testID="minusButton-test-id"
               onPress={() => {
-                const newQuantity = myQuantity - 1;
-                setMyQuantity(newQuantity);
+                setMyQuantity((newQuantity) => myQuantity - 1);
+                try {
+                  clickedCheese.quantity = clickedCheese.quantity - 1
+                  setClickedCheese(clickedCheese)
+                  store.dispatch({
+                    type: "basketSlice/decraseQuantity",
+                    payload: { name: clickedCheese, quantity: myQuantity - 1 },
+                  });
+                } catch (error) {
+                  console.log("errorrrr ------------------------------------",error);
+                }
               }}
               title={"-"}
               color={themeColors.primaryGreen}
@@ -99,13 +114,22 @@ const LegumeCard = ({ props, clickedCheese }: any) => {
               width="49%"
             />
             <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
-              {myQuantity}
+              {props.quantity}
             </AppText>
             <AppButton
               testID="plusButton-test-id"
               onPress={() => {
-                const newQuantity = myQuantity + 1;
-                setMyQuantity(newQuantity);
+                setMyQuantity((newQuantity) => myQuantity + 1);
+                try {
+                  clickedCheese.quantity = clickedCheese.quantity + 1
+                  setClickedCheese(clickedCheese)
+                  store.dispatch({
+                    type: "basketSlice/increaseQuantity",
+                    payload: { name: clickedCheese, quantity: myQuantity + 1 },
+                  });
+                } catch (error) {
+                  console.log("errorrrr ------------------------------------",error);
+                }
               }}
               title={"+"}
               color={themeColors.primaryGreen}

@@ -7,7 +7,6 @@ import Ingredients from "./AnimatedIngrediants/Ingredients";
 const PizzaComposition = () => {
   const state = useSelector((state: any) => state.entities.basketSlice.product);
 
-
   return (
     <View
       testID="container-details-image-test-id"
@@ -18,20 +17,28 @@ const PizzaComposition = () => {
         source={require("./../../assets/pizzaTopping.png")}
       />
 
-      {state.map(
-        (ing , index) =>
+      {/* {state.map(
+        (ing, index) =>
           ing.name.name == "Munster" &&
           ing.quantity > 0 && (
-            <Ingredients key={index} zIndex={ing.quantity} assets={assets.cheese} />
+            <Ingredients
+              key={index}
+              zIndex={ing.quantity}
+              assets={assets.cheese}
+            />
           )
       )}
       {state.map(
-        (ing , index) =>
+        (ing, index) =>
           ing.name.name == "Bleu d'Auvergne" &&
           ing.quantity > 0 && (
-            <Ingredients key={index} zIndex={ing.quantity} assets={assets.cheese} />
+            <Ingredients
+              key={index}
+              zIndex={ing.quantity}
+              assets={assets.cheese}
+            />
           )
-      )}
+      )} */}
     </View>
   );
 };

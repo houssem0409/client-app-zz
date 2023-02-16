@@ -1,40 +1,64 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  ScrollView,
-  Pressable,
-} from "react-native";
+import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 
 import LegumeCard from "../ingredients/LegumeCard";
 import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
-import { getIngrediants, getListIngrediant } from "../../services/Ingrediant.service";
+import {
+  getIngrediants,
+  getListIngrediant,
+} from "../../services/Ingrediant.service";
+import { useSelector } from "react-redux";
 
-
-const ListLegume = ({ setClickedCheese, clickedCheese  , ingrediantList , setIngrediantList}: any) => {
-
-  const [listVegetables, setListVegetables] = useState<any>([]);
+const ListLegume = ({
+  setClickedCheese,
+  clickedCheese,
+  ingrediantList,
+  setIngrediantList,
+}: any) => {
+  const [pizzaQuantity, setPizzaQuantity] = useState(1);
+  const [listVegtables, setListVegtables] = useState<any>([]);
+  const [myQuantity, setMyQuantity] = useState(0);
+  const [newListVegtables, setNewListVegtables] = useState<any>([]);
   const scrollView = useRef();
 
-  const doGetListVegetables = () => {
+  const doGetListCheese = () => {
     getListIngrediant("vegtables").then((response) => {
       if (response.success) {
-        setListVegetables(response.content);
+        response.content.map((vegtable) => {
+          vegtable.quantity = 0;
+        });
+        setListVegtables(response.content);
       }
+      getQuantityFromStore(state, response.content);
     });
   };
+  const state = useSelector((state) => state);
+
+  const getQuantityFromStore = (state, listVegtables) => {
+    if (state.entities.basketSlice.product.length > 0) {
+      const currentToppings = state.entities.basketSlice.product[0].toppings;
+
+      for (let i = 0; i < listVegtables.length; i++) {
+        for (let j = 0; j < currentToppings.length; j++) {
+          if (currentToppings[j].toppingName === listVegtables[i].toppingName) {
+            listVegtables[i].quantity = currentToppings[j].quantity;
+            break;
+          }
+        }
+      }
+      console.log("new list vegtables", listVegtables);
+      setNewListVegtables(listVegtables);
+    }
+  };
+  console.log(listVegtables);
 
   useEffect(() => {
-    doGetListVegetables();
+    doGetListCheese();
   }, []);
 
-
-  useEffect(() => {
-  }, [])
-  
   return (
     <ScrollView
-    showsHorizontalScrollIndicator={false}
+      showsHorizontalScrollIndicator={false}
       horizontal={true}
       style={{
         display: "flex",
@@ -42,13 +66,29 @@ const ListLegume = ({ setClickedCheese, clickedCheese  , ingrediantList , setIng
       }}
     >
       <View style={styles.container}>
-        {listVegetables ? listVegetables?.map((c : Ingrediant, index : any)  => (
-          <View key={index}>
-            <Pressable testID="item-test" key={index} onPress={() => setClickedCheese(c)}>
-              <LegumeCard key={index} props={c} clickedCheese={clickedCheese} />
-            </Pressable>
-          </View>
-        )): <></>}
+        {newListVegtables ? (
+          newListVegtables?.map((c: Ingrediant, index: any) => (
+            <View key={index}>
+              <Pressable
+                testID="item-test"
+                key={index}
+                onPress={() => setClickedCheese(c)}
+              >
+                <LegumeCard
+                  key={index}
+                  props={c}
+                  clickedCheese={clickedCheese}
+                  myQuantity={myQuantity}
+                  setMyQuantity={setMyQuantity}
+                  getQuantityFromStore={getQuantityFromStore}
+                  setClickedCheese={setClickedCheese}
+                />
+              </Pressable>
+            </View>
+          ))
+        ) : (
+          <></>
+        )}
       </View>
     </ScrollView>
   );

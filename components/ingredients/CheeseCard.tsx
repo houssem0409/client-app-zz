@@ -12,32 +12,23 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import { log } from "react-native-reanimated";
 import { getIngrediantImage } from "../../utils";
-const CheeseCard = ({ props, clickedCheese }: any) => {
-  const [myQuantity, setMyQuantity] = useState(0);
+const CheeseCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuantityFromStore , setClickedCheese}: any) => {
   const [myCompo, setMyCompo] = useState(Object);
   const store = useStore() as Store;
+console.log("props",props);
 
 
-  const state = useSelector((state) => state);
-  const getQuantityFromStore = (state) => {
-    const existingProductIndex = state.entities.basketSlice.product.filter(
-      (product) => product.name.name === props.name
-    );
-    if (existingProductIndex !== -1) {
-      setMyQuantity(existingProductIndex);
-    } else {
-      setMyQuantity(0);
-    }
-  };
+const state = useSelector((state) => state);
+
+// getQuantityFromStore(state , clickedCheese);
   useEffect(() => {
-    // getQuantityFromStore(state);
-  }, [myQuantity , state]);
+  }, []);
   return (
     <View>
       <View testID="container" style={styles.container}>
         <View
           style={[
-            clickedCheese?.name == props?.name
+            clickedCheese?.toppingName == props?.toppingName
               ? {
                   backgroundColor: themeColors.secondaryGray,
                   borderRadius: 5,
@@ -55,7 +46,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
                 testID="cheese-name"
                 style={{ fontWeight: "700", fontSize: 14 }}
               >
-                {props?.name}
+                {props?.toppingName}
               </Text>
             </View>
             <View
@@ -79,7 +70,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
         </View>
         <View style={styles.wrapperVide}></View>
         <View style={styles.fixedQuantity}>
-          <Text style={{ color: themeColors.whiteColor }}>{myQuantity}</Text>
+          <Text style={{ color: themeColors.whiteColor }}> {props.quantity}</Text>
         </View>
         <View style={styles.circle}>
             <Image
@@ -94,7 +85,7 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
             />
     
         </View>
-        {clickedCheese?.name == props?.name && (
+        {clickedCheese?.toppingName == props?.toppingName && (
           <View
             style={{
               height: windowHeight * 0.12,
@@ -110,12 +101,14 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               onPress={() => {
                 setMyQuantity((newQuantity) => myQuantity - 1);
                 try {
+                  clickedCheese.quantity = clickedCheese.quantity - 1
+                  setClickedCheese(clickedCheese)
                   store.dispatch({
-                    type: "basketSlice/update",
+                    type: "basketSlice/decraseQuantity",
                     payload: { name: clickedCheese, quantity: myQuantity - 1 },
                   });
                 } catch (error) {
-                  console.log(error);
+                  console.log("errorrrr ------------------------------------",error);
                 }
               }}
               title={"-"}
@@ -127,19 +120,21 @@ const CheeseCard = ({ props, clickedCheese }: any) => {
               width="49%"
             />
             <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
-              {myQuantity}
+              {props.quantity}
             </AppText>
             <AppButton
               testID="plusButton-test-id"
               onPress={() => {
                 setMyQuantity((newQuantity) => myQuantity + 1);
                 try {
+                  clickedCheese.quantity = clickedCheese.quantity + 1
+                  setClickedCheese(clickedCheese)
                   store.dispatch({
-                    type: "basketSlice/update",
+                    type: "basketSlice/increaseQuantity",
                     payload: { name: clickedCheese, quantity: myQuantity + 1 },
                   });
                 } catch (error) {
-                  console.log(error);
+                  console.log("errorrrr ------------------------------------",error);
                 }
               }}
               title={"+"}

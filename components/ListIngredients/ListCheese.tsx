@@ -1,37 +1,65 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  ScrollView,
-  Pressable,
-} from "react-native";
+import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 
 import CheeseCard from "../ingredients/CheeseCard";
 import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
-import { getIngrediants, getListIngrediant } from "../../services/Ingrediant.service";
+import {
+  getIngrediants,
+  getListIngrediant,
+} from "../../services/Ingrediant.service";
+import { useSelector } from "react-redux";
 
-
-const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngrediantList   }: any) => {
-  const [pizzaQuantity , setPizzaQuantity] = useState(1)
-  const [listCheese , setListCheese ] = useState<any>([])
+const ListCheese = ({
+  setClickedCheese,
+  clickedCheese,
+  ingrediantList,
+  setIngrediantList,
+}: any) => {
+  const [pizzaQuantity, setPizzaQuantity] = useState(1);
+  const [listCheese, setListCheese] = useState<any>([]);
+  const [myQuantity, setMyQuantity] = useState(0);
+  const [newListCheese, setNewListCheese] = useState<any>([]);
   const scrollView = useRef();
 
   const doGetListCheese = () => {
     getListIngrediant("cheese").then((response) => {
-      if(response.success){
-       setListCheese(response.content)
+      if (response.success) {
+        response.content.map((cheese) => {
+          cheese.quantity = 0;
+        });
+        setListCheese(response.content);
       }
+      getQuantityFromStore(state, response.content);
 
-    })
-  }
-  
+    });
+  };
+  const state = useSelector((state) => state);
+
+  const getQuantityFromStore = (state, listCheese) => {
+    if (state.entities.basketSlice.product.length > 0) {
+      const currentToppings = state.entities.basketSlice.product[0].toppings;
+
+      for (let i = 0; i < listCheese.length; i++) {
+        for (let j = 0; j < currentToppings.length; j++) {
+          if (currentToppings[j].toppingName === listCheese[i].toppingName) {
+            listCheese[i].quantity = currentToppings[j].quantity;
+            break;
+          }
+        }
+      }
+      console.log("new list Chhese", listCheese);
+      setNewListCheese(listCheese);
+    }
+  };
+  console.log(listCheese);
+
   useEffect(() => {
-    doGetListCheese()
-  }, [])
-  
+    doGetListCheese();
+  }, []);
+
   return (
     <ScrollView
-    showsHorizontalScrollIndicator={false}
+      showsHorizontalScrollIndicator={false}
       horizontal={true}
       style={{
         display: "flex",
@@ -39,15 +67,33 @@ const ListCheese = ({ setClickedCheese, clickedCheese , ingrediantList , setIngr
       }}
     >
       <View style={styles.container}>
-        {listCheese?.length ? listCheese?.map((c : Ingrediant, index : any) => (
-          <View key={index}>
-            <Pressable testID="item-test" key={index} onPress={() => { 
-              setClickedCheese(c) 
-            }}>
-              <CheeseCard key={index} props={c} clickedCheese={clickedCheese} setPizzaQuantity={setPizzaQuantity}  pizzaQuantity={pizzaQuantity} />
-            </Pressable>
-          </View>
-        )) : <></>}
+        {listCheese?.length ? (
+          newListCheese?.map((c: Ingrediant, index: any) => (
+            <View key={index}>
+              <Pressable
+                testID="item-test"
+                key={index}
+                onPress={() => {
+                  setClickedCheese(c);
+                }}
+              >
+                <CheeseCard
+                  key={index}
+                  props={c}
+                  clickedCheese={clickedCheese}
+                  setPizzaQuantity={setPizzaQuantity}
+                  pizzaQuantity={pizzaQuantity}
+                  myQuantity={myQuantity}
+                  setMyQuantity={setMyQuantity}
+                  getQuantityFromStore={getQuantityFromStore}
+                  setClickedCheese={setClickedCheese}
+                />
+              </Pressable>
+            </View>
+          ))
+        ) : (
+          <></>
+        )}
       </View>
     </ScrollView>
   );

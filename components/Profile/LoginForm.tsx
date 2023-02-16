@@ -163,7 +163,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                     handleChange("phoneNumber")(value);
                   }}
                 />
-                {errors.phoneNumber && (
+                {errors.phoneNumber && touched && (
                   <Text
                     style={{
                       fontSize: 10,
