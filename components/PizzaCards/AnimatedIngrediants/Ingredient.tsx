@@ -19,7 +19,7 @@ const Ingredient = ({ asset, progress, index, total, zIndex }: IngredientProps) 
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS);
   
   const theta = index * 2 * Math.PI/30;
-  const {x, y} = polar2Canvas({ radius, theta }, { x: PIZZA_SIZE/4 - width, y: PIZZA_SIZE/4-height/2 });
+  const {x, y} = polar2Canvas({ radius, theta }, { x: PIZZA_SIZE/4 - width, y: PIZZA_SIZE/3-height/2 });
   const side1 = (Math.round(Math.random()) === 0 ? -1 : 1);
   const side2 = (Math.round(Math.random()) === 0 ? -1 : 1);
   const style = useAnimatedStyle(() => ({

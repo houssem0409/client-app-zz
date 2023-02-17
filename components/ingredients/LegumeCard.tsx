@@ -93,7 +93,6 @@ const LegumeCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuan
             <AppButton
               testID="minusButton-test-id"
               onPress={() => {
-                setMyQuantity((newQuantity) => myQuantity - 1);
                 try {
                   clickedCheese.quantity = clickedCheese.quantity - 1
                   setClickedCheese(clickedCheese)
@@ -119,7 +118,6 @@ const LegumeCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuan
             <AppButton
               testID="plusButton-test-id"
               onPress={() => {
-                setMyQuantity((newQuantity) => myQuantity + 1);
                 try {
                   clickedCheese.quantity = clickedCheese.quantity + 1
                   setClickedCheese(clickedCheese)

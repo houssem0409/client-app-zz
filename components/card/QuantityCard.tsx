@@ -3,16 +3,41 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
+import { useSelector, useStore } from "react-redux";
 
+import { Store } from "redux";
+import { useEffect } from "react";
 
 const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
+  const store = useStore() as Store;
+
+  const state = useSelector((state : any) => state.entities.basketSlice.product)
+
+
+
+  useEffect(() => {
+      if(state.length > 0){
+        setMyQuantity(state[0].quantity)
+      }
+  }, [])
     return(
         <View testID="Quantity-card-container-test-id" style={styles.number}>
         <AppButton
         testID="Quantity-card-minus-btn-test-id"
           onPress={() => {
-            const newQuantity = myQuantity - 1;
-            setMyQuantity(newQuantity);
+            try {
+              const newQuantity = myQuantity - 1;
+              setMyQuantity(newQuantity);
+              store.dispatch({
+                type: "basketSlice/updateProductQuantityDecrease",
+                payload: { newQuantity: newQuantity },
+              });
+            } catch (error) {
+              console.log(
+                "errorrrr ------------------------------------",
+                error
+              );
+            }
           }}
           title={"-"}
           color={themeColors.primaryGray}
@@ -32,10 +57,23 @@ const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
         </AppText>
         <AppButton
         testID="Quantity-card-maximus-btn-test-id"
-          onPress={() => {
+        onPress={() => {
+          try {
             const newQuantity = myQuantity + 1;
             setMyQuantity(newQuantity);
-          }}
+            console.log("yess");
+            
+            store.dispatch({
+              type: "basketSlice/updateProductQuantityIncrease",
+              payload: { newQuantity: newQuantity },
+            });
+          } catch (error) {
+            console.log(
+              "errorrrr ------------------------------------",
+              error
+            );
+          }
+        }}
           title={"+"}
           color={themeColors.primaryColor}
           textColor={themeColors.TextColor}

@@ -36,7 +36,7 @@ const MainIngredientCard = ({ props, clickedCheese , myQuantity , setMyQuantity,
                 testID="main-name"
                 style={{ fontWeight: "700", fontSize: 14 }}
               >
-                {props?.name}
+                {props?.toppingName}
               </Text>
             </View>
             <View
@@ -71,7 +71,7 @@ const MainIngredientCard = ({ props, clickedCheese , myQuantity , setMyQuantity,
               zIndex: 3,
               alignSelf: "flex-end",
             }}
-            source={getIngrediantImage(props.name)}
+            source={getIngrediantImage(props.toppingName)}
           />
         </View>
         {clickedCheese?.toppingName == props?.toppingName && (
@@ -94,7 +94,7 @@ const MainIngredientCard = ({ props, clickedCheese , myQuantity , setMyQuantity,
                   setClickedCheese(clickedCheese)
                   store.dispatch({
                     type: "basketSlice/decraseQuantity",
-                    payload: { name: clickedCheese, quantity: myQuantity - 1 },
+                    payload: { name: clickedCheese },
                   });
                 } catch (error) {
                   console.log("errorrrr ------------------------------------",error);
@@ -120,7 +120,7 @@ const MainIngredientCard = ({ props, clickedCheese , myQuantity , setMyQuantity,
                   setClickedCheese(clickedCheese)
                   store.dispatch({
                     type: "basketSlice/increaseQuantity",
-                    payload: { name: clickedCheese, quantity: myQuantity + 1 },
+                    payload: { name: clickedCheese },
                   });
                 } catch (error) {
                   console.log("errorrrr ------------------------------------",error);

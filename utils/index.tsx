@@ -25,7 +25,16 @@ export function OnepizzaPriceCaluculate(prod: Product) {
   });
   return total;
 }
-
+export function OnepizzaZZPriceCaluculate(prod: any) {
+  if (!prod?.toppings) {
+    return prod.quantity * prod?.doughPrice;
+  }
+  let total: number = prod?.doughPrice;
+  prod?.toppings.map((ing: any) => {
+    total = total + ing?.price * ing?.quantity;
+  });
+  return prod.quantity * total;
+}
 export function pizzaComposition(prod: Product) {
   if (prod.ingrediant) {
     const textCompo = prod?.ingrediant.reduce((acc, val) => {
@@ -76,16 +85,16 @@ export const getIngrediantImage = (ingrediantName: any) => {
     case "Basilic":
       return require("./../assets/Basillic.png");
     case "Carotte":
-      return require("./../assets/Basillic.png");
+      return require("./../assets/Carotte.png");
     case "Poulpe":
       return require("./../assets//Poulpe.png");
     case "Thon":
       return require("./../assets/Thon.png");
     case "Gruyère":
       return require("./../assets/cheese.png");
-    case "pepperoni":
-      return require("./../assets/pepperoni.png");
-    case "Pélardon":
+    case "Pepperoni":
+      return require("./../assets/pepperoni_1.png");
+    case "Brie de Meaux":
       return require("./../assets/CheeseRapee.png");
     case "Poivre":
       return require("./../assets/Poivre.png");
@@ -93,16 +102,24 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/Champinion.png");
     case "Munster":
       return require("./../assets/cheeseCarre.png");
+    case "Chawarma":
+      return require("./../assets/Chawarma.png");
+    case "Scalope":
+      return require("./../assets/scalope.png");
+    case "Cordon Blue":
+      return require("./../assets/Cordon.png");
+    case "Scalope panée":
+      return require("./../assets/Panée.png");
     default:
       return require("./../assets/Basillic.png");
   }
 };
 
-export const isAuthenticated  = async () => {
-  const phone = await getFromSecureStorage('phoneNumber')
-  if(typeof parseInt( phone) == "number"){
-    return phone
-  }else{
-    return false
+export const isAuthenticated = async () => {
+  const phone = await getFromSecureStorage("phoneNumber");
+  if (typeof parseInt(phone) == "number") {
+    return phone;
+  } else {
+    return false;
   }
-}
+};

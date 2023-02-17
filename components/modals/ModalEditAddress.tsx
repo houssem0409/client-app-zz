@@ -31,11 +31,7 @@ import ModalAddAddress from "./ModalAddAddress";
 import ModalNotification from "./ModalNotification";
 import Address from "../../utils/interfaces/Address";
 
-
-const ModalEditAddress = ({
-  setModelHiddenAddress,
-  modelHiddenAddress,
-}: any) => {
+const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
 
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
@@ -85,67 +81,36 @@ const ModalEditAddress = ({
       }
     });
   };
-  const successMessage = (message: any) => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-          marginTop: "22%",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          {message}
-        </AppText>
-      </View>
-    );
-  };
-  const errorMessage = () => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-          marginTop: 10,
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          unable to add address
-        </AppText>
-      </View>
-    );
-  };
 
   useEffect(() => {
     getPhoneNumber();
     getListAddress();
-    if(showDeleteSuccess){
+    if (showDeleteSuccess) {
       setInterval(() => {
-        setShowDeleteSuccess(false)
-     } , 4000)
+        setShowDeleteSuccess(false);
+      }, 4000);
     }
-   
-  }, [setListAddresses ]);
+  }, [setListAddresses]);
 
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-        {showSuccess && <ModalNotification message="" title="address added successfulyy" setShowSuccess={setShowSuccess} />}
-        {showDeleteSuccess && <ModalNotification message="" title="address deleted successfulyy" setShowSuccess={setShowDeleteSuccess}/>}
+      {showSuccess && (
+        <ModalNotification
+          message=""
+          title="address added successfulyy"
+          setShowSuccess={setShowSuccess}
+        />
+      )}
+      {showDeleteSuccess && (
+        <ModalNotification
+          message=""
+          title="address deleted successfulyy"
+          setShowSuccess={setShowDeleteSuccess}
+        />
+      )}
       <View style={styles.highContainer}>
         <View style={{ alignSelf: "flex-end", height: "5%" }}>
           <Pressable onPress={() => setModelHiddenAddress(false)}>

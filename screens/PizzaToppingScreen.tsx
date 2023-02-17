@@ -44,7 +44,6 @@ export const PizzaToppingScreen = () => {
     useState<IngrediantStocked[]>(listIngrediants);
 
      const stateStore = useSelector((state : any) => state.entities.basketSlice)
-     console.log("state thisss",stateStore);
      
     useEffect(() => {
 
@@ -233,19 +232,19 @@ const styles = StyleSheet.create({
   selectIngredient: {
     display: "flex",
     flexDirection: "row",
-    height: 100,
+    height: "40%",
     width: "100%",
     justifyContent: "center",
     alignContent: "center",
   },
   ingredients: {
-    height: "90%",
+    height: "85%",
     width: "100%",
     display: "flex",
     flexDirection: "row",
   },
   ingrediantSetting: {
-    height: "35%",
+    height: "32%",
     width: "100%",
     justifyContent: "space-between",
     alignItems: "flex-end",
@@ -284,7 +283,7 @@ const styles = StyleSheet.create({
   },
   pizzaWrapper: {
     width: "100%",
-    height: "20%",
+    height: "25%",
     justifyContent: "flex-end",
   },
 });

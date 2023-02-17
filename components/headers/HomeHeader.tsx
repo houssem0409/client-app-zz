@@ -9,6 +9,8 @@ import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { useSelector } from "react-redux";
+import { OnepizzaZZPriceCaluculate } from "../../utils";
 
 const HomeHeader = (props: any) => {
   const { setSellingType, sellingType } = React.useContext(
@@ -19,14 +21,16 @@ const HomeHeader = (props: any) => {
 
   const getStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
-    const token = await getFromSecureStorage("token")
+    const token = await getFromSecureStorage("token");
     if (data == "Valid") {
-      
       setStatus("Valid");
-    }else{
-      setStatus('')
+    } else {
+      setStatus("");
     }
   };
+
+  const state = useSelector((state: any) => state.entities.basketSlice.product);
+
   React.useEffect(() => {
     getStatus();
   }, []);
@@ -50,7 +54,7 @@ const HomeHeader = (props: any) => {
       >
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
-          {props?.props?.price}.000 DT
+          {state?.length > 0 ? OnepizzaZZPriceCaluculate(state[0]) : 0.0} DT
         </AppText>
       </View>
       {status == "Valid" ? (

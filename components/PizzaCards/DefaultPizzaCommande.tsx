@@ -30,6 +30,8 @@ const DefaultPizzaCommande = ({
     setPizzaSize("Small");
     getPizzaBySize(selectedPizza.name, "Small").then((response) => {
       if (response.success) {
+        response.content.pizzas.quantity = 1
+
         setSelectedPizza(response.content.pizzas);
       }
     });
@@ -38,6 +40,8 @@ const DefaultPizzaCommande = ({
     setPizzaSize("Medium");
     getPizzaBySize(selectedPizza.name, "Medium").then((response) => {
       if (response.success) {
+        response.content.pizzas.quantity = 1
+
         setSelectedPizza(response.content.pizzas);
       }
     });
@@ -46,14 +50,18 @@ const DefaultPizzaCommande = ({
     setPizzaSize("Large");
     getPizzaBySize(selectedPizza.name, "Large").then((response) => {
       if (response.success) {
+        response.content.pizzas.quantity = 1
         setSelectedPizza(response.content.pizzas);
       }
     });
   };
   const personaliserAction = () => {
-    console.log("selected pizza ======>",selectedPizza);
     
     if (typeof selectedPizza == "object") {
+      console.log("myQuantity",myQuantity);
+      
+      selectedPizza.quantity = myQuantity
+      setSelectedPizza(selectedPizza)
       try {
         store.dispatch({
           type: "basketSlice/add",
@@ -68,6 +76,7 @@ const DefaultPizzaCommande = ({
   };
   useEffect(() => {
     setPizzaSize("Medium");
+    personaliserAction()
   }, []);
   return (
     <Modal

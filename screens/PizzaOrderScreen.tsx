@@ -26,7 +26,9 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import SaveAsFavoriteCard from "../components/modals/SaveAsFavoriteCard";
 import QuantityCard from "../components/card/QuantityCard";
+import { useSelector, useStore } from "react-redux";
 
+import { Store } from "redux";
 export const PizzaOrderScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modalsavehidden, setModalSaveHidden] = useState(false);
@@ -41,6 +43,28 @@ export const PizzaOrderScreen = () => {
     selectedTab,
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
+  const store = useStore() as Store;
+
+
+  const state = useSelector((state : any) => state.entities.basketSlice.product )
+  console.log("state from order screen",state);
+  
+
+  const doAddProductToBasket = () => {
+    // try {
+    //   clickedCheese.quantity = clickedCheese.quantity - 1;
+    //   setClickedCheese(clickedCheese);
+    //   store.dispatch({
+    //     type: "orderSlice/decraseQuantity",
+    //     payload: { name: clickedCheese },
+    //   });
+    // } catch (error) {
+    //   console.log(
+    //     "errorrrr ------------------------------------",
+    //     error
+    //   );
+    // }
+  }
 
   return (
     <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "100%" }}>
@@ -156,6 +180,7 @@ export const PizzaOrderScreen = () => {
                 myQuantity={myQuantity}
               />
               <AppButton
+              onPress={() => doAddProductToBasket()}
                 title={"Ajouter à mon panier"}
                 color={themeColors.primaryColor}
                 textColor={themeColors.whiteColor}

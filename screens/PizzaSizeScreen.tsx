@@ -44,6 +44,8 @@ export const PizzaSizeScreen = ({ route }) => {
         if (response.success) {
           const newPizza = response.content.pizzas;
           try {
+            newPizza.quantity = currentPizza.quantity
+
             store.dispatch({
               type: "basketSlice/updatePizza",
               payload: { currentPizza, newPizza },
@@ -53,29 +55,15 @@ export const PizzaSizeScreen = ({ route }) => {
           }
         }
       });
-    }else   if (value.size == "Medium" && pizzaArray.length > 0) {
+    } else if (value.size == "Medium" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       setPizzaPriceSize(value);
       getPizzaBySize(currentPizza.name, value.size).then((response) => {
         if (response.success) {
           const newPizza = response.content.pizzas;
           try {
-            store.dispatch({
-              type: "basketSlice/updatePizza",
-              payload: { currentPizza, newPizza },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
-          }
-        }
-      });
-    }   if (value.size == "Large" && pizzaArray.length > 0) {
-      const currentPizza = pizzaArray[0];
-      setPizzaPriceSize(value);
-      getPizzaBySize(currentPizza.name, value.size).then((response) => {
-        if (response.success) {
-          const newPizza = response.content.pizzas;
-          try {
+            newPizza.quantity = currentPizza.quantity
+
             store.dispatch({
               type: "basketSlice/updatePizza",
               payload: { currentPizza, newPizza },
@@ -86,8 +74,24 @@ export const PizzaSizeScreen = ({ route }) => {
         }
       });
     }
-
-    
+    if (value.size == "Large" && pizzaArray.length > 0) {
+      const currentPizza = pizzaArray[0];
+      setPizzaPriceSize(value);
+      getPizzaBySize(currentPizza.name, value.size).then((response) => {
+        if (response.success) {
+          const newPizza = response.content.pizzas;
+          try {
+            newPizza.quantity = currentPizza.quantity
+            store.dispatch({
+              type: "basketSlice/updatePizza",
+              payload: { currentPizza, newPizza },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      });
+    }
   };
 
   // const selectedPizza = route.params.selectedPizza;

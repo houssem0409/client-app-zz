@@ -35,6 +35,15 @@ export const assets = {
     require("./../assets/cheese/cheese_1.png"),
    
   ],
+  tuna: [
+    require("./../assets/tuna/tuna_1.png"),
+    require("./../assets/tuna/tuna_2.png"),
+    require("./../assets/tuna/tuna_3.png"),
+    require("./../assets/tuna/tuna_4.png"),
+    require("./../assets/tuna/tuna_5.png"),
+    require("./../assets/tuna/tuna_6.png"),
+   
+  ],
   // sausage: [
   //   require("./assets/Sausage/Sausage_1.png"),
   //   require("./assets/Sausage/Sausage_2.png"),

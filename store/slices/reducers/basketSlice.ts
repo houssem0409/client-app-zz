@@ -103,6 +103,38 @@ const basketSlice = {
         product: [newPizza],
       };
     },
+    updateProductQuantityIncrease : (dataSet, action) => {
+          const { newQuantity } = action.payload;
+          const newProduct = {
+            ...dataSet.product[0],
+            quantity: newQuantity
+          };
+          const newProductList = [
+            newProduct,
+            ...dataSet.product.slice(1)
+          ];
+          return {
+            ...dataSet,
+            product: [newProduct],
+          };
+    
+    },
+    updateProductQuantityDecrease : (dataSet, action) => {
+      const { newQuantity } = action.payload;
+      const newProduct = {
+        ...dataSet.product[0],
+        quantity: newQuantity
+      };
+      const newProductList = [
+        newProduct,
+        ...dataSet.product.slice(1)
+      ];
+      return {
+        ...dataSet,
+        product: [newProduct],
+      };
+
+},
 
     unsetLoading: (dataSet, action) => {
       return { ...dataSet, loading: false };

@@ -8,6 +8,7 @@ import {
   getListIngrediant,
 } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
+import Topping from "../../utils/interfaces/Topping";
 
 const ListLegume = ({
   setClickedCheese,
@@ -16,15 +17,15 @@ const ListLegume = ({
   setIngrediantList,
 }: any) => {
   const [pizzaQuantity, setPizzaQuantity] = useState(1);
-  const [listVegtables, setListVegtables] = useState<any>([]);
+  const [listVegtables, setListVegtables] = useState<Topping[]>([]);
   const [myQuantity, setMyQuantity] = useState(0);
-  const [newListVegtables, setNewListVegtables] = useState<any>([]);
+  const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
   const scrollView = useRef();
 
   const doGetListCheese = () => {
     getListIngrediant("vegtables").then((response) => {
       if (response.success) {
-        response.content.map((vegtable) => {
+        response.content.map((vegtable : Topping) => {
           vegtable.quantity = 0;
         });
         setListVegtables(response.content);
@@ -34,7 +35,7 @@ const ListLegume = ({
   };
   const state = useSelector((state) => state);
 
-  const getQuantityFromStore = (state, listVegtables) => {
+  const getQuantityFromStore = (state : any, listVegtables : Topping[]) => {
     if (state.entities.basketSlice.product.length > 0) {
       const currentToppings = state.entities.basketSlice.product[0].toppings;
 
@@ -46,11 +47,9 @@ const ListLegume = ({
           }
         }
       }
-      console.log("new list vegtables", listVegtables);
       setNewListVegtables(listVegtables);
     }
   };
-  console.log(listVegtables);
 
   useEffect(() => {
     doGetListCheese();
@@ -67,7 +66,7 @@ const ListLegume = ({
     >
       <View style={styles.container}>
         {newListVegtables ? (
-          newListVegtables?.map((c: Ingrediant, index: any) => (
+          newListVegtables?.map((c: Topping, index: any) => (
             <View key={index}>
               <Pressable
                 testID="item-test"

@@ -12,17 +12,20 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import { log } from "react-native-reanimated";
 import { getIngrediantImage } from "../../utils";
-const CheeseCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuantityFromStore , setClickedCheese}: any) => {
+const CheeseCard = ({
+  props,
+  clickedCheese,
+  myQuantity,
+  setMyQuantity,
+  getQuantityFromStore,
+  setClickedCheese,
+}: any) => {
   const [myCompo, setMyCompo] = useState(Object);
   const store = useStore() as Store;
-console.log("props",props);
 
+  const state = useSelector((state) => state);
 
-const state = useSelector((state) => state);
-
-// getQuantityFromStore(state , clickedCheese);
-  useEffect(() => {
-  }, []);
+  useEffect(() => {}, []);
   return (
     <View>
       <View testID="container" style={styles.container}>
@@ -70,20 +73,22 @@ const state = useSelector((state) => state);
         </View>
         <View style={styles.wrapperVide}></View>
         <View style={styles.fixedQuantity}>
-          <Text style={{ color: themeColors.whiteColor }}> {props.quantity}</Text>
+          <Text style={{ color: themeColors.whiteColor }}>
+            {" "}
+            {props.quantity}
+          </Text>
         </View>
         <View style={styles.circle}>
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-                zIndex: 3,
-                alignSelf: "flex-end",
-              }}
-              source={getIngrediantImage(props.name)}
-            />
-    
+          <Image
+            style={{
+              height: "100%",
+              width: "100%",
+              resizeMode: "contain",
+              zIndex: 3,
+              alignSelf: "flex-end",
+            }}
+            source={getIngrediantImage(props.toppingName)}
+          />
         </View>
         {clickedCheese?.toppingName == props?.toppingName && (
           <View
@@ -99,16 +104,18 @@ const state = useSelector((state) => state);
             <AppButton
               testID="minusButton-test-id"
               onPress={() => {
-                setMyQuantity((newQuantity) => myQuantity - 1);
                 try {
-                  clickedCheese.quantity = clickedCheese.quantity - 1
-                  setClickedCheese(clickedCheese)
+                  clickedCheese.quantity = clickedCheese.quantity - 1;
+                  setClickedCheese(clickedCheese);
                   store.dispatch({
                     type: "basketSlice/decraseQuantity",
-                    payload: { name: clickedCheese, quantity: myQuantity - 1 },
+                    payload: { name: clickedCheese },
                   });
                 } catch (error) {
-                  console.log("errorrrr ------------------------------------",error);
+                  console.log(
+                    "errorrrr ------------------------------------",
+                    error
+                  );
                 }
               }}
               title={"-"}
@@ -125,16 +132,18 @@ const state = useSelector((state) => state);
             <AppButton
               testID="plusButton-test-id"
               onPress={() => {
-                setMyQuantity((newQuantity) => myQuantity + 1);
                 try {
-                  clickedCheese.quantity = clickedCheese.quantity + 1
-                  setClickedCheese(clickedCheese)
+                  clickedCheese.quantity = clickedCheese.quantity + 1;
+                  setClickedCheese(clickedCheese);
                   store.dispatch({
                     type: "basketSlice/increaseQuantity",
-                    payload: { name: clickedCheese, quantity: myQuantity + 1 },
+                    payload: { name: clickedCheese },
                   });
                 } catch (error) {
-                  console.log("errorrrr ------------------------------------",error);
+                  console.log(
+                    "errorrrr ------------------------------------",
+                    error
+                  );
                 }
               }}
               title={"+"}

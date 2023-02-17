@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   StyleSheet,
   TouchableOpacity,
@@ -23,14 +23,15 @@ import { Store } from "../utils/mock/PizzaClientDataList";
 import { useCallback, useMemo } from "react";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { ScrollView, FlatList } from "react-native-gesture-handler";
-
+import { useIsFocused } from "@react-navigation/native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  
+  const isFocused = useIsFocused();
+
   const bottomSheetRef = useRef<BottomSheet>(null);
 
   const handleSheetChanges = useCallback((index: number) => {
@@ -39,6 +40,11 @@ export const PizzaStoreScreen = () => {
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
+ 
+  
+  useEffect(() => {
+      
+  }, [isFocused])
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
