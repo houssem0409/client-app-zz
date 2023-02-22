@@ -14,12 +14,25 @@ import AppText from "../components/Buttons/AppText";
 import ModePayementCard from "../components/card/ModePayementCard";
 import PanierContentCard from "../components/card/PanierContentCard";
 import { user } from "../utils/mock/IngrediantFakeData";
+import { useSelector } from "react-redux";
+import { addOrder } from "../services/Order.service";
+import { useIsFocused } from "@react-navigation/native";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { getProfileInfo } from "../services/User.service";
+import { isAuthenticated, totalPrice } from "../utils";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [payement, setPayement] = useState(true);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
+  const [profileInfo, setProfileInfo] = useState({
+    FullName: "",
+    phoneNumber: "",
+    Email: "",
+    adresses: [],
+  });
+  const [selectedAddress, setSelectedAddress] = useState<any>([]);
 
   const {
     setSellingType,
@@ -34,8 +47,73 @@ export const PanierScreen = ({ navigation }: any) => {
     panierState.product
   );
   const [pizzaPrice, setPizzaPrice] = useState();
+  const [successOrder, setSuccessOrder] = useState(false);
 
-  useEffect(() => {}, []);
+  const state = useSelector((state: any) => state.entities.orderSlice.product);
+  console.log("state from order", state);
+
+  const isFocused = useIsFocused();
+  const doGetProfileInfo = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+
+    getProfileInfo(phone).then((response) => {
+      if (response.success) {
+        setProfileInfo(response.content.client);
+        setSelectedAddress(
+          response.content.client.adresses?.find(
+            (addrs) => addrs.isSelected == true
+          )
+        );
+      }
+    });
+  };
+  console.log(profileInfo);
+
+  const doAddOrder = () => {
+    console.log("yesss");
+
+    addOrder({
+      order: {
+        Client: {
+          FullName: profileInfo?.FullName,
+          phoneNumber: profileInfo.phoneNumber,
+          address: {
+            name: selectedAddress?.name,
+            latitude: selectedAddress?.latitude,
+            longtitude: selectedAddress?.longtitude,
+          },
+        },
+        Store: {
+          name: "Pizza Store",
+        },
+        totalCost: totalPrice(state),
+        Status: "NOTASSIGNED",
+      },
+
+      orderLine: { product: state },
+    }).then((response) => {
+      console.log("response", response);
+
+      if (response?.success) {
+        setSuccessOrder(true);
+        //  navigation.navigate("ValidPayement")
+      }
+    });
+  };
+
+  console.log("***********************", selectedAddress);
+
+  useEffect(() => {
+    setProductListState(state);
+    doGetProfileInfo();
+    if (isAuthenticated) {
+      doGetProfileInfo().then(() => {});
+
+      setSelectedAddress(
+        profileInfo.adresses.find((addr) => addr.isSelected == true)
+      );
+    }
+  }, [isFocused]);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       <View testID="PanierScreen-container-test-id" style={styles.container}>
@@ -48,7 +126,7 @@ export const PanierScreen = ({ navigation }: any) => {
             modelHiddenAddress={modelHiddenAddress}
           />
         </View>
-        <View testID="title-test-id"  style={styles.orderTitle}>
+        <View testID="title-test-id" style={styles.orderTitle}>
           <AppText fontSize={22} fontWeight={700}>
             Panier
           </AppText>
@@ -56,14 +134,17 @@ export const PanierScreen = ({ navigation }: any) => {
             Order id {panierState.panierId}
           </AppText>
         </View>
-        <View testID="panier-card-test-id" style={{ height: "32%", width: "100%" }}>
+        <View
+          testID="panier-card-test-id"
+          style={{ height: "32%", width: "100%" }}
+        >
           <PanierContentCard ProductListState={ProductListState} />
         </View>
         <View testID="modePayement-test-id" style={{ height: "24%" }}>
           <ModePayementCard />
         </View>
         <View
-        testID="btn-next-test-id"
+          testID="btn-next-test-id"
           style={{
             height: "8%",
             justifyContent: "space-evenly",
@@ -71,7 +152,7 @@ export const PanierScreen = ({ navigation }: any) => {
           }}
         >
           <AppButton
-            onPress={() => navigation.navigate("ValidPayement")}
+            onPress={() => doAddOrder()}
             title={"Suivant"}
             color={themeColors.primaryColor}
             textColor={themeColors.whiteColor}
@@ -84,16 +165,16 @@ export const PanierScreen = ({ navigation }: any) => {
       </View>
 
       <View testID="modal-test-id">
-      <Modal
-      visible={modelHiddenAddress}
-      transparent={true}
-      animationType="fade"
-      testID="ModalPicker"
-    >
-        <ModalEditAddress
-          setModelHiddenAddress={setModelHiddenAddress}
-          modelHiddenAddress={modelHiddenAddress}
-        />
+        <Modal
+          visible={modelHiddenAddress}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalEditAddress
+            setModelHiddenAddress={setModelHiddenAddress}
+            modelHiddenAddress={modelHiddenAddress}
+          />
         </Modal>
       </View>
     </View>

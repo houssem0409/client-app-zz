@@ -83,7 +83,7 @@ const orderSlice = {
       add: (dataSet, action) => {
         return {
           ...dataSet,
-          product: [...dataSet.product, action.payload.selectedPizza],
+          product:[ ...dataSet.product , ...action.payload.pizza],
         };
       },
       delete: (dataSet, action) => {

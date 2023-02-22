@@ -1,5 +1,5 @@
 import { View , StyleSheet } from "react-native"
-import { OnepizzaPriceCaluculate, pizzaComposition } from "../../utils"
+import { OnepizzaPriceCaluculate, OnepizzaZZPriceCaluculate, pizzaComposition, pizzaCompositionData } from "../../utils"
 import { themeColors } from "../../utils/Theme/Colors"
 import AppButton from "../Buttons/AppButton"
 import AppText from "../Buttons/AppText"
@@ -50,12 +50,12 @@ const PanierItem = ({prod } : any) => {
               }}
               testID="pizzaComposition"
             >
-              {pizzaComposition(prod)}
+              {pizzaCompositionData(prod)}
             </AppText>
           </View>
         </View>
         <AppText fontWeight={700} fontSize={18} testID="price-test-id">
-          {OnepizzaPriceCaluculate(prod)} DT
+          {OnepizzaZZPriceCaluculate(prod)} DT
         </AppText>
         <View style={styles.quantityView}>
           <AppButton

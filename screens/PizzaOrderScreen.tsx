@@ -49,22 +49,25 @@ export const PizzaOrderScreen = () => {
   const state = useSelector((state : any) => state.entities.basketSlice.product )
   console.log("state from order screen",state);
   
-
   const doAddProductToBasket = () => {
-    // try {
-    //   clickedCheese.quantity = clickedCheese.quantity - 1;
-    //   setClickedCheese(clickedCheese);
-    //   store.dispatch({
-    //     type: "orderSlice/decraseQuantity",
-    //     payload: { name: clickedCheese },
-    //   });
-    // } catch (error) {
-    //   console.log(
-    //     "errorrrr ------------------------------------",
-    //     error
-    //   );
-    // }
+    console.log("hello" , state[0]);
+      
+    if(state.length > 0){
+      try {
+        store.dispatch({
+          type: "orderSlice/add",
+          payload: { pizza : state },
+        });
+      } catch (error) {
+        console.log(
+          "errorrrr ------------------------------------",
+          error
+        );
+      }
+    }
   }
+
+
 
   return (
     <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "100%" }}>
