@@ -19,7 +19,7 @@ const PizzaComposition = () => {
       />
       {state.length > 0 &&
         state[0].toppings.map(
-          (ing: Topping, index : any) =>
+          (ing: Topping, index: any) =>
             ing.toppingName == "Munster" &&
             ing.quantity > 0 && (
               <Ingredients
@@ -32,7 +32,7 @@ const PizzaComposition = () => {
 
       {state.length > 0 &&
         state[0].toppings.map(
-          (ing: Topping, index : any) =>
+          (ing: Topping, index: any) =>
             ing.toppingName == "Bleu d'Auvergne" &&
             ing.quantity > 0 && (
               <Ingredients
@@ -45,13 +45,37 @@ const PizzaComposition = () => {
 
       {state.length > 0 &&
         state[0].toppings.map(
-          (ing: Topping, index : any) =>
+          (ing: Topping, index: any) =>
             ing.toppingName == "Thon" &&
             ing.quantity > 0 && (
               <Ingredients
                 key={index}
                 zIndex={ing.quantity}
                 assets={assets.tuna}
+              />
+            )
+        )}
+      {state.length > 0 &&
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Basilic" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.basilic}
+              />
+            )
+        )}
+      {state.length > 0 &&
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Pepperoni" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.pepperoni}
               />
             )
         )}

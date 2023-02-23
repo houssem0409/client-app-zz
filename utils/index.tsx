@@ -1,9 +1,8 @@
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 
-export function totalPrice(ProductListState : any) {
-  
-  let total: any = 0;
+export function totalPrice(ProductListState: Product[]) {
+  let total: number = 3;
   ProductListState.map((prod: any) => {
     let totalPizza: any = prod.doughPrice;
     if (prod?.toppings) {
@@ -13,7 +12,7 @@ export function totalPrice(ProductListState : any) {
       total = total + totalPizza * prod.quantity;
     }
   });
-  
+
   return total;
 }
 

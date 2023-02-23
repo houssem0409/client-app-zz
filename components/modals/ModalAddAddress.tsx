@@ -5,12 +5,9 @@ import { useSelector } from "react-redux";
 import { addAddress } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-import AppTextInput from "../Buttons/AppTextInput";
-import ListAddress from "../ListAddress";
 import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { ScrollView } from "react-native-gesture-handler";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -23,7 +20,6 @@ const ModalAddAddress = ({
   const mapRef = useRef(null);
   const ref = useRef<any>();
 
-  console.log("address ", address);
 
   useEffect(() => {}, []);
 
@@ -54,7 +50,9 @@ const ModalAddAddress = ({
         } else {
           setShowError(true);
         }
-      });
+      }).catch(error => {
+        console.log(error);
+    })
     } else {
       addAddress({
         phoneNumber: phone,
@@ -74,19 +72,19 @@ const ModalAddAddress = ({
         } else {
           setShowError(true);
         }
-      });
+      }).catch(error => {
+        console.log(error);
+    })
     }
   };
 
   const getAddressFromApi = async (latitude: any, longitude: any) => {
-    console.log("getting address");
 
     try {
       const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
       );
       const result = await response.json();
-      console.log("getting address");
 
       setAddress(result.results[0].formatted_address.substring(1, 45));
       ref.current?.setAddressText(
@@ -97,7 +95,6 @@ const ModalAddAddress = ({
     }
   };
   const state = useSelector((state: any) => state?.entities.locationSlice.user);
-  console.log("state ", state);
 
   useEffect(() => {
     if (state.latitude && state.longtitude) {

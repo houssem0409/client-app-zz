@@ -61,7 +61,6 @@ const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
           try {
             const newQuantity = myQuantity + 1;
             setMyQuantity(newQuantity);
-            console.log("yess");
             
             store.dispatch({
               type: "basketSlice/updateProductQuantityIncrease",

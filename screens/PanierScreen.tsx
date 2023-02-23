@@ -14,12 +14,14 @@ import AppText from "../components/Buttons/AppText";
 import ModePayementCard from "../components/card/ModePayementCard";
 import PanierContentCard from "../components/card/PanierContentCard";
 import { user } from "../utils/mock/IngrediantFakeData";
-import { useSelector } from "react-redux";
 import { addOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
 import { isAuthenticated, totalPrice } from "../utils";
+import { useSelector, useStore } from "react-redux";
+
+import { Store } from "redux";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -33,6 +35,7 @@ export const PanierScreen = ({ navigation }: any) => {
     adresses: [],
   });
   const [selectedAddress, setSelectedAddress] = useState<any>([]);
+  const store = useStore() as Store;
 
   const {
     setSellingType,
@@ -50,28 +53,28 @@ export const PanierScreen = ({ navigation }: any) => {
   const [successOrder, setSuccessOrder] = useState(false);
 
   const state = useSelector((state: any) => state.entities.orderSlice.product);
-  console.log("state from order", state);
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
 
-    getProfileInfo(phone).then((response) => {
-      if (response.success) {
-        setProfileInfo(response.content.client);
-        setSelectedAddress(
-          response.content.client.adresses?.find(
-            (addrs) => addrs.isSelected == true
-          )
-        );
-      }
-    });
+    getProfileInfo(phone)
+      .then((response) => {
+        if (response.success) {
+          setProfileInfo(response.content.client);
+          setSelectedAddress(
+            response.content.client.adresses?.find(
+              (addrs) => addrs.isSelected == true
+            )
+          );
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
-  console.log(profileInfo);
 
   const doAddOrder = () => {
-    console.log("yesss");
-
     addOrder({
       order: {
         Client: {
@@ -86,22 +89,31 @@ export const PanierScreen = ({ navigation }: any) => {
         Store: {
           name: "Pizza Store",
         },
+        deliveryFees: 3,
         totalCost: totalPrice(state),
         Status: "NOTASSIGNED",
       },
 
       orderLine: { product: state },
-    }).then((response) => {
-      console.log("response", response);
-
-      if (response?.success) {
-        setSuccessOrder(true);
-        //  navigation.navigate("ValidPayement")
-      }
-    });
+    })
+      .then((response) => {
+        if (response?.success) {
+          setSuccessOrder(true);
+          try {
+            store.dispatch({
+              type: "orderSlice/delete",
+              payload: { selectedPiza: {} },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          }
+          navigation.navigate("ValidPayement");
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
-
-  console.log("***********************", selectedAddress);
 
   useEffect(() => {
     setProductListState(state);

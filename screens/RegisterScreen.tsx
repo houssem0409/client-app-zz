@@ -56,7 +56,9 @@ function RegisterScreen() {
       if (response.success) {
         setListAddresses(response.content.addresses);
       }
-    });
+    }).catch(error => {
+      console.log(error.message);
+  })
   };
   const doDeleteAddress = async (id: any) => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -65,7 +67,9 @@ function RegisterScreen() {
         setShowDeleteSuccess(true);
         setListAddresses(response.content.address);
       }
-    });
+    }).catch(error => {
+      console.log(error.message);
+  })
   };
 
   const doUpdateStatusAddress = async (id) => {
@@ -75,7 +79,9 @@ function RegisterScreen() {
       if (response.success) {
         setListAddresses(response.content.address);
       }
-    });
+    }).catch(error => {
+      console.log(error.message);
+  })
   };
   const successMessage = (message: any) => {
     return (
@@ -124,7 +130,9 @@ function RegisterScreen() {
       if (response.success) {
         setShowSuccess(true);
       }
-    });
+    }).catch(error => {
+      console.log(error.message);
+  })
   };
 
   useEffect(() => {

@@ -132,7 +132,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                   console.log(response);
                 }
               })
-              .catch((err) => {
+              .catch((error) => {
                 setShowError(true);
               });
           }}

@@ -22,7 +22,6 @@ export const QrCodeScanner = () => {
 
   const handleBarCodeScanned = ({ type, data }: any) => {
     setScanned(true);
-    console.log("type and data", { type, data });
   };
 
   if (hasPermission === null) {

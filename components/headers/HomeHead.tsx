@@ -13,11 +13,8 @@ import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
-// import SVGimage from "./../../assets/delivery.svg"
 const HomeHead = ({
   setModelHiddenAddress,
-  modelHiddenAddress,
-  todoContext,
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const [profileInfo, setProfileInfo] = useState({
@@ -36,16 +33,20 @@ const HomeHead = ({
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
 
-    getProfileInfo(phone).then((response) => {
-      if (response.success) {
-        setProfileInfo(response.content.client);
-        setSelectedAddress(
-          response.content.client.adresses?.find(
-            (addrs) => addrs.isSelected == true
-          )
-        );
-      }
-    });
+    getProfileInfo(phone)
+      .then((response) => {
+        if (response.success) {
+          setProfileInfo(response.content.client);
+          setSelectedAddress(
+            response.content.client.adresses?.find(
+              (addrs) => addrs.isSelected == true
+            )
+          );
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
   useEffect(() => {
     if (isAuthenticated) {

@@ -30,6 +30,18 @@ const DATA = [
     id: "54440108694a0f-3da1-471f-bd96-554545457",
     title: "Rapé",
   },
+  {
+    id: "58694a0f-3da1-471f-bd96-145571e29d2",
+    title: "poivre",
+  },
+  {
+    id: "58694a0f-3da1-471f-bd96-55454557",
+    title: "scalope",
+  },
+  {
+    id: "54440108694a0f-3da1-471f-bd96-5545457",
+    title: "Rapé",
+  },
 
 ];
 
@@ -77,6 +89,8 @@ const IngrediantsComposition = () => {
         }}
       >
         <FlatList
+        
+        showsVerticalScrollIndicator={false}
           data={DATA}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}

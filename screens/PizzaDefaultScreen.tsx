@@ -24,7 +24,7 @@ export const PizzaDefaultScreen = () => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
   const [myQuantity, setMyQuantity] = useState(1);
-  const [pizzaSize, setPizzaSize] = useState("Medium");
+  const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const navigation: any = React.useContext(NavigationContext);
   const [selectedPizza, setSelectedPizza] = useState({ title: "Start" });
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
@@ -34,9 +34,10 @@ export const PizzaDefaultScreen = () => {
     getPizzaCatalogue().then((response) => {
       if (response.success) {
         setCatalogue(response.content.pizzas);
-        console.log("yess");
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
     resetStore();
   };
   const isFocused = useIsFocused();

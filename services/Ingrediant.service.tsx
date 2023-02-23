@@ -31,7 +31,7 @@ export const getListIngrediant = (type : any) => {
         return response.json();
       })
       .catch((err) => {
-        console.log(err);
+        console.log(err.message);
       });
   };
   

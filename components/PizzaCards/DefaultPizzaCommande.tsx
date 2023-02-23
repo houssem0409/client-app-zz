@@ -34,7 +34,9 @@ const DefaultPizzaCommande = ({
 
         setSelectedPizza(response.content.pizzas);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
   const doGetMediumType = () => {
     setPizzaSize("Medium");
@@ -44,7 +46,9 @@ const DefaultPizzaCommande = ({
 
         setSelectedPizza(response.content.pizzas);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
   const doGetLargeType = () => {
     setPizzaSize("Large");
@@ -53,12 +57,13 @@ const DefaultPizzaCommande = ({
         response.content.pizzas.quantity = 1
         setSelectedPizza(response.content.pizzas);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
   const personaliserAction = () => {
     
     if (typeof selectedPizza == "object") {
-      console.log("myQuantity",myQuantity);
       
       selectedPizza.quantity = myQuantity
       setSelectedPizza(selectedPizza)

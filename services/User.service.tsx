@@ -80,7 +80,7 @@ export const addAddress = (data: object) => {
     });
 };
 
-export const deleteAddress = (id: any, phone: any) => {
+export const deleteAddress = (id: string, phone: string) => {
   return fetch(`http://192.168.1.86:3001/Client/Adress/${phone}/${id}`, {
     method: "DELETE",
     headers: {
@@ -98,7 +98,7 @@ export const deleteAddress = (id: any, phone: any) => {
 };
 
 
-export const updateAddress = (id: any, phone: any) => {
+export const updateAddress = (id: string, phone: object) => {
   return fetch(`http://192.168.1.86:3001/Client/Adresses/${id}`, {
     method: "PATCH",
     headers: {
@@ -116,7 +116,7 @@ export const updateAddress = (id: any, phone: any) => {
     });
 };
 
-export const addInfoProfile = (data: any) => {
+export const addInfoProfile = (data: object) => {
   console.log(data)
   return fetch(`http://192.168.1.86:3001/Client/Profile`, {
     method: "PATCH",
@@ -135,7 +135,7 @@ export const addInfoProfile = (data: any) => {
     });
 };
 
-export const getProfileInfo = (phoneNumber: any) => {
+export const getProfileInfo = (phoneNumber: string) => {
   return fetch(`http://192.168.1.86:3001/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
@@ -170,7 +170,7 @@ export const getPizzaCatalogue = () => {
     });
 };
 
-export const getPizzaBySize = (name : any , size : any) => {
+export const getPizzaBySize = (name : string , size : string) => {
   return fetch(`http://192.168.1.86:3001/Pizza/${name}/${size}`, {
     method: "GET",
     headers: {

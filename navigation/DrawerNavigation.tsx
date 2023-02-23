@@ -203,7 +203,6 @@ function DrawerNavigation({ navigation }: any) {
 
     const getStatus = async () => {
       const data = await getFromSecureStorage("accountStatus");
-      console.log("datafffffff",data)
       if (data == "Valid") {
         
         setStatus("Valid");

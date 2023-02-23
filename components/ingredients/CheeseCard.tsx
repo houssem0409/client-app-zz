@@ -25,6 +25,45 @@ const CheeseCard = ({
 
   const state = useSelector((state) => state);
 
+
+  const doDecrease = () => {
+    
+      try {
+        clickedCheese.quantity = clickedCheese.quantity - 1;
+        setClickedCheese(clickedCheese);
+        store.dispatch({
+          type: "basketSlice/decraseQuantity",
+          payload: { name: clickedCheese },
+        });
+      } catch (error) {
+        console.log(
+          "errorrrr ------------------------------------",
+          error
+        );
+      }
+    
+
+  }
+
+  const doIncrease = () => {
+
+    try {
+      clickedCheese.quantity = clickedCheese.quantity + 1;
+      setClickedCheese(clickedCheese);
+      store.dispatch({
+        type: "basketSlice/increaseQuantity",
+        payload: { name: clickedCheese },
+      });
+    } catch (error) {
+      console.log(
+        "errorrrr ------------------------------------",
+        error
+      );
+    }
+  }
+
+
+
   useEffect(() => {}, []);
   return (
     <View>
@@ -103,21 +142,7 @@ const CheeseCard = ({
           >
             <AppButton
               testID="minusButton-test-id"
-              onPress={() => {
-                try {
-                  clickedCheese.quantity = clickedCheese.quantity - 1;
-                  setClickedCheese(clickedCheese);
-                  store.dispatch({
-                    type: "basketSlice/decraseQuantity",
-                    payload: { name: clickedCheese },
-                  });
-                } catch (error) {
-                  console.log(
-                    "errorrrr ------------------------------------",
-                    error
-                  );
-                }
-              }}
+              onPress={() => doDecrease()}
               title={"-"}
               color={themeColors.yellowGold}
               textColor={themeColors.TextColor}
@@ -131,21 +156,7 @@ const CheeseCard = ({
             </AppText>
             <AppButton
               testID="plusButton-test-id"
-              onPress={() => {
-                try {
-                  clickedCheese.quantity = clickedCheese.quantity + 1;
-                  setClickedCheese(clickedCheese);
-                  store.dispatch({
-                    type: "basketSlice/increaseQuantity",
-                    payload: { name: clickedCheese },
-                  });
-                } catch (error) {
-                  console.log(
-                    "errorrrr ------------------------------------",
-                    error
-                  );
-                }
-              }}
+              onPress={() => doIncrease()}
               title={"+"}
               color={themeColors.yellowGold}
               textColor={themeColors.TextColor}

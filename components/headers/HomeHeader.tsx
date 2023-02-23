@@ -28,12 +28,12 @@ const HomeHeader = (props: any) => {
       setStatus("");
     }
   };
-
-  const state = useSelector((state: any) => state.entities.basketSlice.product);
-
   React.useEffect(() => {
     getStatus();
   }, []);
+
+  const state = useSelector((state: any) => state.entities.basketSlice.product);
+
   return (
     <View style={styles.container}>
       <Pressable

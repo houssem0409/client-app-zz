@@ -47,10 +47,8 @@ export const PizzaOrderScreen = () => {
 
 
   const state = useSelector((state : any) => state.entities.basketSlice.product )
-  console.log("state from order screen",state);
   
   const doAddProductToBasket = () => {
-    console.log("hello" , state[0]);
       
     if(state.length > 0){
       try {

@@ -44,6 +44,22 @@ export const assets = {
     require("./../assets/tuna/tuna_6.png"),
    
   ],
+  basilic: [
+    require("./../assets/basilic/basilic_1.png"),
+    require("./../assets/basilic/basilic_2.png"),
+    require("./../assets/basilic/basilic_3.png"),
+    require("./../assets/basilic/basilic_4.png"),
+    require("./../assets/basilic/basilic_5.png"),
+   
+  ],
+  pepperoni: [
+    require("./../assets/pepperoni/pepperoni_1.png"),
+    require("./../assets/pepperoni/pepperoni_2.png"),
+    require("./../assets/pepperoni/pepperoni_3.png"),
+    require("./../assets/pepperoni/pepperoni_4.png"),
+    require("./../assets/pepperoni/pepperoni_5.png"),
+   
+  ],
   // sausage: [
   //   require("./assets/Sausage/Sausage_1.png"),
   //   require("./assets/Sausage/Sausage_2.png"),

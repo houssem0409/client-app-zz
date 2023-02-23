@@ -54,7 +54,9 @@ export const PizzaSizeScreen = ({ route }) => {
             console.log("error redux store", error);
           }
         }
-      });
+      }).catch(error => {
+        console.log(error);
+    })
     } else if (value.size == "Medium" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       setPizzaPriceSize(value);
@@ -72,7 +74,9 @@ export const PizzaSizeScreen = ({ route }) => {
             console.log("error redux store", error);
           }
         }
-      });
+      }).catch(error => {
+        console.log(error);
+    })
     }
     if (value.size == "Large" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
@@ -90,12 +94,13 @@ export const PizzaSizeScreen = ({ route }) => {
             console.log("error redux store", error);
           }
         }
-      });
+      }).catch(error => {
+        console.log(error);
+    })
     }
   };
 
-  // const selectedPizza = route.params.selectedPizza;
-  // console.log("type ", typeof selectedPizza);
+
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
@@ -112,7 +117,6 @@ export const PizzaSizeScreen = ({ route }) => {
     }
   }, []);
 
-  // console.log(selectedPizza);
 
   return (
     <View style={{ flex: 1 }}>

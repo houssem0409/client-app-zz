@@ -8,7 +8,6 @@ const DefaultPizza = ({ modalhidden, pizzaName , selectedPizza}: any) => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 
-  console.log(pizzaName);
 
 
   return (

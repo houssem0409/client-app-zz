@@ -11,10 +11,37 @@ import AppText from "../Buttons/AppText";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
-const LegumeCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuantityFromStore , setClickedCheese}: any) => {
+const LegumeCard = ({ props, clickedCheese , myQuantity , setClickedCheese}: any) => {
   const store = useStore() as Store;
 
-  const state = useSelector((state) => state);
+
+
+  
+  const doDecrease = () => {
+    try {
+      clickedCheese.quantity = clickedCheese.quantity - 1
+      setClickedCheese(clickedCheese)
+      store.dispatch({
+        type: "basketSlice/decraseQuantity",
+        payload: { name: clickedCheese, quantity: myQuantity - 1 },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------",error);
+    }
+  };
+
+  const doIncrease = () => {
+    try {
+      clickedCheese.quantity = clickedCheese.quantity + 1;
+      setClickedCheese(clickedCheese);
+      store.dispatch({
+        type: "basketSlice/increaseQuantity",
+        payload: { name: clickedCheese },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
 
   useEffect(() => {
   }, []);
@@ -92,18 +119,7 @@ const LegumeCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuan
           >
             <AppButton
               testID="minusButton-test-id"
-              onPress={() => {
-                try {
-                  clickedCheese.quantity = clickedCheese.quantity - 1
-                  setClickedCheese(clickedCheese)
-                  store.dispatch({
-                    type: "basketSlice/decraseQuantity",
-                    payload: { name: clickedCheese, quantity: myQuantity - 1 },
-                  });
-                } catch (error) {
-                  console.log("errorrrr ------------------------------------",error);
-                }
-              }}
+              onPress={() => doDecrease()}
               title={"-"}
               color={themeColors.primaryGreen}
               textColor={themeColors.TextColor}
@@ -117,18 +133,7 @@ const LegumeCard = ({ props, clickedCheese , myQuantity , setMyQuantity, getQuan
             </AppText>
             <AppButton
               testID="plusButton-test-id"
-              onPress={() => {
-                try {
-                  clickedCheese.quantity = clickedCheese.quantity + 1
-                  setClickedCheese(clickedCheese)
-                  store.dispatch({
-                    type: "basketSlice/increaseQuantity",
-                    payload: { name: clickedCheese, quantity: myQuantity + 1 },
-                  });
-                } catch (error) {
-                  console.log("errorrrr ------------------------------------",error);
-                }
-              }}
+              onPress={() => doIncrease()}
               title={"+"}
               color={themeColors.primaryGreen}
               textColor={themeColors.TextColor}

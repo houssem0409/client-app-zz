@@ -50,7 +50,9 @@ export const ProfileEditScreen = () => {
       if (response.success) {
         setListAddresses(response.content.addresses);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
 
   const successMessage = (message: any) => {
@@ -101,7 +103,9 @@ export const ProfileEditScreen = () => {
       if (response.success) {
         setShowSuccess(true);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
 
   useEffect(() => {

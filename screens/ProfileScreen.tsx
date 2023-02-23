@@ -29,7 +29,9 @@ export const ProfileScreen = ({ navigation }: any) => {
       if (response.success) {
         setProfileInfo(response.content.client);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
   useEffect(() => {
     doGetProfileInfo();
@@ -98,29 +100,7 @@ export const ProfileScreen = ({ navigation }: any) => {
               {profileInfo.Email}
             </AppText>
           </View>
-          {profileInfo ? (
-            profileInfo.adresses.map((address: any, index: any) => (
-              <View key={index} style={styles.textViewAddress}>
-                <View style={styles.textViewWrapper}>
-                  <TextInput
-                    testID="Profile-screen-input-test-id"
-                    multiline
-                    numberOfLines={4}
-                    textAlignVertical="top"
-                    value={address.name}
-                    onChangeText={(text: React.SetStateAction<string>) =>
-                      setAddress(text)
-                    }
-                  />
-                </View>
-                {/* <Pressable testID="Profile-screen-edit-address-test-id" style={styles.editView}>
-              <Text style={styles.editText}>Edit</Text>
-            </Pressable> */}
-              </View>
-            ))
-          ) : (
-            <></>
-          )}
+         
         </ScrollView>
       </View>
     </View>

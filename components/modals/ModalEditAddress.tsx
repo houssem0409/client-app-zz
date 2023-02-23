@@ -36,12 +36,11 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
 
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const navigation: any = React.useContext(NavigationContext);
-  const [phone, setPhone] = useState("");
-  const [modalHiden, setModalHiden] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [showError, setShowError] = useState(false);
-  const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
-  const [showDeleteError, setShowDeleteError] = useState(false);
+  const [phone, setPhone] = useState<string>("");
+  const [showSuccess, setShowSuccess] = useState<Boolean>(false);
+  const [showError, setShowError] = useState<Boolean>(false);
+  const [showDeleteSuccess, setShowDeleteSuccess] = useState<Boolean>(false);
+  const [showDeleteError, setShowDeleteError] = useState<Boolean>(false);
   const [modelHidenAddAddress, setModelHiddenAddAddress] = useState(false);
 
   const getPhoneNumber = async () => {
@@ -60,26 +59,32 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
       if (response.success) {
         setListAddresses(response.content.addresses);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
-  const doDeleteAddress = async (id: any) => {
+  const doDeleteAddress = async (id: string) => {
     const phone = await getFromSecureStorage("phoneNumber");
     deleteAddress(id, phone).then((response) => {
       if (response.success) {
         setShowDeleteSuccess(true);
         setListAddresses(response.content.address);
       }
-    });
+    }).catch(error => {
+      console.log(error.message);
+  })
   };
 
-  const doUpdateStatusAddress = async (id) => {
+  const doUpdateStatusAddress = async (id: string) => {
     const phone = await getFromSecureStorage("phoneNumber");
 
     updateAddress(id, { phoneNumber: phone }).then((response) => {
       if (response.success) {
         setListAddresses(response.content.address);
       }
-    });
+    }).catch(error => {
+      console.log(error);
+  })
   };
 
   useEffect(() => {

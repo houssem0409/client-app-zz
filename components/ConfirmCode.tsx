@@ -80,6 +80,8 @@ const ConfirmCode = ({ phoneNumber }: any) => {
         setShowLoading(true);
 
         verifCode({ otp: value, phoneNumber: phoneNumber }).then((response) => {
+          console.log("response ========>",response);
+          
           if (response.status == 200) {
             setShowSuccess(true);
             saveToSecureStorage("phoneNumber", phoneNumber);
@@ -99,7 +101,9 @@ const ConfirmCode = ({ phoneNumber }: any) => {
           }
           setShowLoading(false);
           setValue("");
-        });
+        }).catch(error => {
+          console.log(error.message);
+      })
       }
     };
     confirmedCode();

@@ -1,7 +1,7 @@
 const orderSlice = {
     initialState: {
       status: "",
-      product: [{ selectedPizza: {} }],
+      product: [],
     },
     reducers: {
       increaseQuantity: (dataSet, action) => {

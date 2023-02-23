@@ -31,7 +31,9 @@ const ListMain = ({
         setListMeats(response.content);
       }
       getQuantityFromStore(state, response.content);
-    });
+    }).catch(error => {
+      console.log(error.message);
+  })
   };
   const state = useSelector((state) => state);
 
