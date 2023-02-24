@@ -71,6 +71,7 @@ export const ProfileScreen = ({ navigation }: any) => {
         </View>
         <ScrollView>
           <View style={styles.textView}>
+            <AppText fontSize={12} fontWeight={400}  style={styles.label}>username </AppText>
             <AppText
               testID="Profile-screen-name-test-id"
               fontSize={16}
@@ -81,6 +82,8 @@ export const ProfileScreen = ({ navigation }: any) => {
             </AppText>
           </View>
           <View style={styles.textView}>
+          <AppText fontSize={12} fontWeight={400}  style={styles.label}>Téléphone </AppText>
+
             <AppText
               testID="Profile-screen-phone-test-id"
               fontSize={16}
@@ -91,6 +94,8 @@ export const ProfileScreen = ({ navigation }: any) => {
             </AppText>
           </View>
           <View style={styles.textView}>
+          <AppText fontSize={12} fontWeight={400}  style={styles.label}>email </AppText>
+
             <AppText
               testID="Profile-screen-email-test-id"
               fontSize={16}
@@ -180,4 +185,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "700",
   },
+  label : {
+    lineHeight : 24,
+
+  }
 });

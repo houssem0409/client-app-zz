@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { useSelector } from "react-redux";
 import { assets, BREAD_PADDING, PIZZA_SIZE } from "../../config/animation";
@@ -6,8 +6,18 @@ import Topping from "../../utils/interfaces/Topping";
 import Ingredients from "./AnimatedIngrediants/Ingredients";
 
 const PizzaComposition = () => {
+
+  const [toppings , setToppings] = useState([])
   const state = useSelector((state: any) => state.entities.basketSlice.product);
 
+  useEffect(() => {
+    if(state.length > 0){
+
+      setToppings(state[0].toppings)
+    }
+  }, [])
+  console.log("toppings =============>",toppings);
+  
   return (
     <View
       testID="container-details-image-test-id"

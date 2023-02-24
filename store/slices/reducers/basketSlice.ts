@@ -92,12 +92,19 @@ const basketSlice = {
         product: [],
       };
     },
-    // reset: (dataSet, action) => {
-    //   return {
-    //     ...dataSet,
-    //     product: [...dataSet.product , toppings :  ],
-    //   };
-    // },
+    reset: (dataSet, action) => {
+      return {
+        ...dataSet,
+          product: [
+            {
+              ...dataSet.product[0],
+              toppings: []
+            },
+            ...dataSet.product.slice(1)
+          ]
+        }
+      }
+    ,
     updatePizza: (dataSet, action) => {
       const { currentPizza, newPizza } = action.payload;
       const existingProductIndex = dataSet.product.findIndex(

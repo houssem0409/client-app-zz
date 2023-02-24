@@ -41,6 +41,7 @@ export interface AppColors {
   grayCancelBgBtn : string;
   favoriteCardColor : string;
   greenBgAddressSelected : string;
+  personaliserColor : string;
 
 }
 
@@ -87,4 +88,5 @@ export const themeColors: AppColors = {
   grayCancelBgBtn : "#F6F6F6",
   favoriteCardColor : "#FFEAC0",
   greenBgAddressSelected : "#DBFFF6",
+  personaliserColor : "#FFF5E1"
 };

@@ -10,7 +10,7 @@ import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { OnepizzaZZPriceCaluculate } from "../../utils";
+import { OnepizzaZZPriceCaluculate, totalPrice, totalPriceInHeader } from "../../utils";
 
 const HomeHeader = (props: any) => {
   const { setSellingType, sellingType } = React.useContext(
@@ -54,7 +54,7 @@ const HomeHeader = (props: any) => {
       >
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
-          {state?.length > 0 ? OnepizzaZZPriceCaluculate(state[0]) : 0.0} DT
+          {state?.length > 0 ? totalPriceInHeader(state) : 0.0} DT
         </AppText>
       </View>
       {status == "Valid" ? (

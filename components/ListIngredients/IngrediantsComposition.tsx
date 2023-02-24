@@ -1,13 +1,11 @@
-import React from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  FlatList,
-} from "react-native";
+import React, { useEffect, useState  } from "react";
+import { Text, StyleSheet, View, FlatList } from "react-native";
+import { useSelector } from "react-redux";
+import { useIsFocused } from '@react-navigation/native';
 
 import { themeColors } from "../../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { FlatListExtra } from "flatlist-extra";
 
 const DATA = [
   {
@@ -42,12 +40,25 @@ const DATA = [
     id: "54440108694a0f-3da1-471f-bd96-5545457",
     title: "Rapé",
   },
-
 ];
 
 const IngrediantsComposition = () => {
-  const {  setSellingType, sellingType, selectedTab, setSelectedTab } =
+  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
+
+  const [toppings, setToppings] = useState([]);
+  const state = useSelector((state: any) => state.entities.basketSlice.product);
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    console.log("haello");
+    
+    if (state.length > 0) {
+      setToppings(state[0].toppings);
+    }
+  }, [isFocused]);
+  console.log("toppings =============>", toppings);
+
   const renderItem = ({ item }: any) => {
     return <Item item={item} />;
   };
@@ -56,7 +67,10 @@ const IngrediantsComposition = () => {
       <View
         style={{
           height: 30,
-          backgroundColor: sellingType == "delivery" ?  themeColors.primaryColor : themeColors.ingrediantCompositionColor,
+          backgroundColor:
+            sellingType == "delivery"
+              ? themeColors.primaryColor
+              : themeColors.ingrediantCompositionColor,
           justifyContent: "center",
           borderRadius: 24,
           alignItems: "center",
@@ -72,32 +86,31 @@ const IngrediantsComposition = () => {
             justifyContent: "center",
           }}
         >
-          2 X {item?.title}{" "}
+          {item?.quantity} X {item?.toppingName}{" "}
         </Text>
       </View>
     );
   };
   return (
-      <View
-        style={{
-          width: "80%",
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "center",
-          alignItems: "center",
-          alignSelf: "center",
-        }}
-      >
-        <FlatList
-        
+    <View
+      style={{
+        width: "80%",
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        alignSelf: "center",
+      }}
+    >
+      <FlatList
         showsVerticalScrollIndicator={false}
-          data={DATA}
-          renderItem={renderItem}
-          keyExtractor={(item) => item.id}
-          numColumns={3}
-          columnWrapperStyle={{ flex: 1, justifyContent: "center" }}
-        />
-      </View>
+        data={toppings}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        numColumns={3}
+        columnWrapperStyle={{ flex: 1, justifyContent: "center" }}
+      />
+    </View>
   );
 };
 

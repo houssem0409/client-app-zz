@@ -19,7 +19,7 @@ const SizeToppingBar = ({
     try {
         
       store.dispatch({
-        type: "basketSlice/delete",
+        type: "basketSlice/reset",
         payload: { selectedPiza : {} },
       });
     } catch (error) {

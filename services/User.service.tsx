@@ -3,7 +3,7 @@ import { API } from "../config/baseApi";
 import { user } from "../utils/mock/IngrediantFakeData";
 
 export const getUser = () => {
-  return fetch(`${API}`, {
+  return fetch(`http://192.168.1.56:3001`, {
     method: "GET",
   })
     .then((response) => {
@@ -15,7 +15,7 @@ export const getUser = () => {
 };
 
 export const postPhoneNumber = (data: object) => {
-  return fetch(`${API}/Client/sendOtpSms`, {
+  return fetch(`http://192.168.1.56:3001/Client/sendOtpSms`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -32,7 +32,7 @@ export const postPhoneNumber = (data: object) => {
 };
 
 export const verifCode = (data: object) => {
-  return fetch(`${API}/Client/validateOtp`, {
+  return fetch(`http://192.168.1.56:3001/Client/validateOtp`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -48,7 +48,7 @@ export const verifCode = (data: object) => {
     });
 };
 export const getAddresses = (phoneNumber: any) => {
-  return fetch(`${API}/Client/${phoneNumber}/Adresses`, {
+  return fetch(`http://192.168.1.56:3001/Client/${phoneNumber}/Adresses`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -64,7 +64,7 @@ export const getAddresses = (phoneNumber: any) => {
 };
 
 export const addAddress = (data: object) => {
-  return fetch(`${API}/Client/Adress`, {
+  return fetch(`http://192.168.1.56:3001/Client/Adress`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -81,7 +81,7 @@ export const addAddress = (data: object) => {
 };
 
 export const deleteAddress = (id: string, phone: string) => {
-  return fetch(`${API}/Client/Adress/${phone}/${id}`, {
+  return fetch(`http://192.168.1.56:3001/Client/Adress/${phone}/${id}`, {
     method: "DELETE",
     headers: {
       Accept: "application/json",
@@ -99,7 +99,7 @@ export const deleteAddress = (id: string, phone: string) => {
 
 
 export const updateAddress = (id: string, phone: object) => {
-  return fetch(`${API}/Client/Adresses/${id}`, {
+  return fetch(`http://192.168.1.56:3001/Client/Adresses/${id}`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",
@@ -118,7 +118,7 @@ export const updateAddress = (id: string, phone: object) => {
 
 export const addInfoProfile = (data: object) => {
   console.log(data)
-  return fetch(`${API}/Client/Profile`, {
+  return fetch(`http://192.168.1.56:3001/Client/Profile`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",
@@ -136,7 +136,7 @@ export const addInfoProfile = (data: object) => {
 };
 
 export const getProfileInfo = (phoneNumber: string) => {
-  return fetch(`${API}/Client/${phoneNumber}`, {
+  return fetch(`http://192.168.1.56:3001/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -154,7 +154,7 @@ export const getProfileInfo = (phoneNumber: string) => {
 
 
 export const getPizzaCatalogue = () => {
-  return fetch(`${API}/Pizza/Catalogue`, {
+  return fetch(`http://192.168.1.56:3001/Pizza/Catalogue`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -171,7 +171,7 @@ export const getPizzaCatalogue = () => {
 };
 
 export const getPizzaBySize = (name : string , size : string) => {
-  return fetch(`${API}/Pizza/${name}/${size}`, {
+  return fetch(`http://192.168.1.56:3001/Pizza/${name}/${size}`, {
     method: "GET",
     headers: {
       Accept: "application/json",

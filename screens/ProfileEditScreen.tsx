@@ -18,7 +18,12 @@ import ModalNotification from "../components/modals/ModalNotification";
 import DefaultPizza from "../components/PizzaCards/DefaultPizza";
 import ProfileEditForm from "../components/Profile/ProfileEditForm";
 import SizeButtons from "../components/SizeButtons";
-import { addInfoProfile, deleteAddress, getAddresses, updateAddress } from "../services/User.service";
+import {
+  addInfoProfile,
+  deleteAddress,
+  getAddresses,
+  updateAddress,
+} from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
@@ -46,13 +51,15 @@ export const ProfileEditScreen = () => {
 
   const getListAddress = async () => {
     const data = await getFromSecureStorage("phoneNumber");
-    getAddresses(data).then((response) => {
-      if (response.success) {
-        setListAddresses(response.content.addresses);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
+    getAddresses(data)
+      .then((response) => {
+        if (response.success) {
+          setListAddresses(response.content.addresses);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   const successMessage = (message: any) => {
@@ -98,26 +105,27 @@ export const ProfileEditScreen = () => {
     );
   };
   const doAddProfileInfo = (data: any) => {
-    addInfoProfile(data).then((response) => {
-      console.log(response.success);
-      if (response.success) {
-        setShowSuccess(true);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
+    addInfoProfile(data)
+      .then((response) => {
+        console.log(response.success);
+        if (response.success) {
+          setShowSuccess(true);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   useEffect(() => {
     getPhoneNumber();
     getListAddress();
-    
-    if(showSuccess){
+
+    if (showSuccess) {
       setTimeout(() => {
-        setShowSuccess(false)
-      },3000)
+        setShowSuccess(false);
+      }, 3000);
     }
-    
   }, [setListAddresses]);
   return (
     <View style={{ flex: 1 }}>
@@ -138,11 +146,22 @@ export const ProfileEditScreen = () => {
           testID="Profile-edit-screen-form-test-id"
           style={styles.container}
         >
-          <View style={{position : "absolute" , top : 10 , height : "10%" , width : "100%"}}>
-
-          {showSuccess && <ModalNotification message="" title="profile updated successfuly !"/>}
+          <View
+            style={{
+              position: "absolute",
+              top: 10,
+              height: "10%",
+              width: "100%",
+            }}
+          >
+            {showSuccess && (
+              <ModalNotification
+                message=""
+                title="profile updated successfuly !"
+              />
+            )}
           </View>
-              <View style={styles.formwrapper}>
+          <View style={styles.formwrapper}>
             <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
               Complétez votre profile
             </AppText>
@@ -175,55 +194,81 @@ export const ProfileEditScreen = () => {
               }) => (
                 <KeyboardAwareScrollView>
                   <View style={styles.viewform}>
-                    <View style={{ height: "80%", paddingBottom: 10 }}>
+                    <View style={{ height: "80%", paddingBottom: 10  }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
-                        <AppTextInput
-                          testID="input-fullname-test-id"
-                          textAlignVertical="center"
-                          placeholder="Nom et Prénom"
-                          inputStyle={styles.textinput}
-                          onChangeText={handleChange("fullName")}
-                          onBlur={() => handleBlur("fullName")}
-                          value={values.fullName}
-                        />
-                        {errors.fullName && touched.fullName && (
-                          <Text
-                            testID="text-error-name-id"
-                            style={{
-                              fontSize: 10,
-                              color: "red",
-                              alignSelf: "center",
-                              width: "70%",
-                            }}
+                        <View style={{ width: "75%", alignSelf: "center" , marginBottom : 10 }}>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={styles.label}
                           >
-                            {errors.fullName}
-                          </Text>
-                        )}
+                            username
+                          </AppText>
 
-                        <AppTextInput
-                          testID="email-test-id"
-                          textAlignVertical="center"
-                          placeholder="Email"
-                          inputStyle={styles.textinput}
-                          onChangeText={handleChange("email")}
-                          onBlur={() => handleBlur("email")}
-                          value={values.email}
-                        />
-                        {errors.email && touched.email && (
-                          <Text
-                            testID="text-error-email-id"
-                            style={{
-                              fontSize: 10,
-                              color: "red",
-                              alignSelf: "center",
-                              width: "70%",
-                            }}
+                          <AppTextInput
+                            testID="input-fullname-test-id"
+                            textAlignVertical="center"
+                            placeholder="Nom et Prénom"
+                            inputStyle={styles.textinput}
+                            onChangeText={handleChange("fullName")}
+                            onBlur={() => handleBlur("fullName")}
+                            value={values.fullName}
+                          />
+                          {errors.fullName && touched.fullName && (
+                            <Text
+                              testID="text-error-name-id"
+                              style={{
+                                fontSize: 10,
+                                color: "red",
+                                alignSelf: "center",
+                                width: "70%",
+                              }}
+                            >
+                              {errors.fullName}
+                            </Text>
+                          )}
+                        </View>
+                        <View style={{ width: "75%", alignSelf: "center" }}>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={styles.label}
                           >
-                            {errors.email}
-                          </Text>
-                        )}
-
-                     
+                            Téléphone
+                          </AppText>
+                            <AppText style={{height : 40 }}>+216 98 00 00 00</AppText>
+                        </View>
+                        <View style={{ width: "75%", alignSelf: "center" }}>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={styles.label}
+                          >
+                            Email
+                          </AppText>
+                          <AppTextInput
+                            testID="email-test-id"
+                            textAlignVertical="center"
+                            placeholder="Email"
+                            inputStyle={styles.textinput}
+                            onChangeText={handleChange("email")}
+                            onBlur={() => handleBlur("email")}
+                            value={values.email}
+                          />
+                          {errors.email && touched.email && (
+                            <Text
+                              testID="text-error-email-id"
+                              style={{
+                                fontSize: 10,
+                                color: "red",
+                                alignSelf: "center",
+                                width: "70%",
+                              }}
+                            >
+                              {errors.email}
+                            </Text>
+                          )}
+                        </View>
                       </ScrollView>
                     </View>
 
@@ -269,14 +314,14 @@ const styles = StyleSheet.create({
   },
   textinput: {
     height: 40,
-    width: "75%",
+    width: "100%",
     borderStyle: "solid",
     borderRadius: 5,
     borderWidth: 2,
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
-    borderColor : "#A5A5A5"
+    borderColor: "#A5A5A5",
   },
   submitadresse: {
     fontSize: 20,
@@ -314,7 +359,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     alignItems: "center",
     backgroundColor: themeColors.btnGreen,
-    borderColor : themeColors.btnGreen
+    borderColor: themeColors.btnGreen,
   },
   submitsauvgarde: {
     fontSize: 20,
@@ -339,7 +384,9 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
-    borderColor : "#A5A5A5",
-    
+    borderColor: "#A5A5A5",
+  },
+  label: {
+    lineHeight: 24,
   },
 });

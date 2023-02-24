@@ -7,10 +7,13 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
-import { pizzaCompositionData } from "../../utils";
-import { getPizzaBySize } from "../../services/User.service";
+import { isAuthenticated, pizzaCompositionData, totalPrice } from "../../utils";
+import { getPizzaBySize, getProfileInfo } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { addOrder } from "../../services/Order.service";
+import ModalNotification from "../modals/ModalNotification";
 const DefaultPizzaCommande = ({
   setModalHidden,
   setState,
@@ -24,7 +27,60 @@ const DefaultPizzaCommande = ({
   setSelectedPizza,
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
+  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
+  const [payement, setPayement] = useState(true);
+  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
+  const [profileInfo, setProfileInfo] = useState({
+    FullName: "",
+    phoneNumber: "",
+    Email: "",
+    adresses: [],
+  });
+  const [selectedAddress, setSelectedAddress] = useState<any>([]);
   const store = useStore() as Store;
+
+ const [showSuccess , setShowSuccess] = useState(false)
+  const [pizzaPrice, setPizzaPrice] = useState();
+  const [successOrder, setSuccessOrder] = useState(false);
+
+
+  const doGetProfileInfo = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+
+    getProfileInfo(phone)
+      .then((response) => {
+        if (response.success) {
+          setProfileInfo(response.content.client);
+          setSelectedAddress(
+            response.content.client.adresses?.find(
+              (addrs) => addrs.isSelected == true
+            )
+          );
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  console.log("selected pizza",selectedPizza);
+  
+  const doAddOrder = () => {
+    if (typeof selectedPizza == "object") {
+    selectedPizza.quantity = myQuantity
+    try {
+      store.dispatch({
+        type: "basketSlice/add",
+        payload: { selectedPizza },
+      });
+      setModalHidden(false);
+      navigation.navigate("PizzaOrder",  selectedPizza );
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  }
+  };
+
 
   const doGetSmallType = () => {
     setPizzaSize("Small");
@@ -79,10 +135,24 @@ const DefaultPizzaCommande = ({
       }
     }
   };
+
   useEffect(() => {
     setPizzaSize("Medium");
     personaliserAction()
+    doGetProfileInfo();
+    if (isAuthenticated) {
+      doGetProfileInfo().then(() => {});
+
+      setSelectedAddress(
+        profileInfo.adresses.find((addr) => addr.isSelected == true)
+      );
+    }
   }, []);
+  // useEffect(() => {
+  //   setPizzaSize("Medium");
+  //   personaliserAction()
+  // }, []);
+
   return (
     <Modal
       visible={modalhidden}
@@ -94,6 +164,13 @@ const DefaultPizzaCommande = ({
         testID="ModalbackgroundTouch"
         style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
       >
+          {showSuccess && (
+        <ModalNotification
+          message=""
+          title="order passed successfuly :D ! "
+          setShowSuccess={setShowSuccess}
+        />
+      )}
         <View testID="container-test-id" style={[styles.container]}>
           <Pressable
             style={styles.closebtn}
@@ -193,7 +270,7 @@ const DefaultPizzaCommande = ({
           </View>
           <View style={styles.priceView}>
             <Text style={styles.priceText}>{selectedPizza.Price} DT</Text>
-            <Pressable style={styles.commanderBtn}>
+            <Pressable style={styles.commanderBtn} onPress={() => doAddOrder()}>
               <Text style={styles.commanderText}>Commander</Text>
             </Pressable>
           </View>
@@ -296,11 +373,14 @@ const styles = StyleSheet.create({
   personaliserBtn: {
     height: 27,
     width: 94,
-    backgroundColor: themeColors.yellowGold,
+    backgroundColor: themeColors.personaliserColor,
     marginRight: 25,
     borderRadius: 4,
     justifyContent: "center",
     alignItems: "center",
+    borderWidth : 1,
+    borderColor : "#FEBF3F",
+
   },
   personaliserText: { fontSize: 11, fontWeight: "700" },
   priceView: {
@@ -315,7 +395,7 @@ const styles = StyleSheet.create({
   commanderBtn: {
     height: 48,
     width: 202,
-    backgroundColor: themeColors.primaryRedColor,
+    backgroundColor: themeColors.yellowGold,
     borderRadius: 6,
     borderStyle: "solid",
     justifyContent: "center",
@@ -325,7 +405,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "700",
     lineHeight: 24,
-    color: themeColors.whiteColor,
+    color: themeColors.TextColor,
   },
   moinsBtn: {
     height: 22,

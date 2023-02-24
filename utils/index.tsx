@@ -1,19 +1,36 @@
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 
-export function totalPrice(ProductListState: Product[]) {
-  let total: number = 3;
+
+export function totalPriceInHeader(ProductListState: Product[]) {
+  let total: number = 0;
   ProductListState.map((prod: any) => {
     let totalPizza: any = prod.doughPrice;
     if (prod?.toppings) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
       });
-      total = total + totalPizza * prod.quantity;
+      totalPizza = totalPizza * prod?.quantity;
     }
+    total = total + totalPizza
   });
 
   return total;
+}
+export function totalPrice(ProductListState: Product[]) {
+  let total: number = 0;
+  ProductListState.map((prod: any) => {
+    let totalPizza: any = prod.doughPrice;
+    if (prod?.toppings) {
+      prod?.toppings?.map((ing: any) => {
+        totalPizza = totalPizza + ing?.price * ing?.quantity;
+      });
+      totalPizza = totalPizza * prod?.quantity;
+    }
+    total = total + totalPizza
+  });
+
+  return total + 3;
 }
 
 export function OnepizzaPriceCaluculate(prod: Product) {
@@ -27,6 +44,8 @@ export function OnepizzaPriceCaluculate(prod: Product) {
   return total;
 }
 export function OnepizzaZZPriceCaluculate(prod: any) {
+  console.log("prod ===>" ,prod);
+  
   if (!prod?.toppings) {
     return prod.quantity * prod?.doughPrice;
   }
@@ -34,7 +53,7 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   prod?.toppings.map((ing: any) => {
     total = total + ing?.price * ing?.quantity;
   });
-  return prod.quantity * total;
+  return  total;
 }
 export function pizzaComposition(prod: Product) {
   if (prod.ingrediant) {
