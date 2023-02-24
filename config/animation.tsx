@@ -1,18 +1,17 @@
 import { Dimensions } from "react-native";
 
-const {width} = Dimensions.get("window");
+const { width } = Dimensions.get("window");
 export const PIZZA_SIZE = width - 64;
 export const BREAD_PADDING = PIZZA_SIZE * 0.03;
 export const INGREDIENT_SCALE = 0.06;
-export const MIN_RADIUS = PIZZA_SIZE/2 * 0.3;
-export const MAX_RADIUS = PIZZA_SIZE/2 * 0.6;
-
+export const MIN_RADIUS = (PIZZA_SIZE / 2) * 0.3;
+export const MAX_RADIUS = (PIZZA_SIZE / 2) * 0.6;
 
 export const assets = {
-//   plate: require("./assets/Plate.png"),
-//   bread: [
-//     require("./assets/Bread/Bread_1.png")
-//   ],  
+  //   plate: require("./assets/Plate.png"),
+  //   bread: [
+  //     require("./assets/Bread/Bread_1.png")
+  //   ],
   basil: [
     require("./../assets/basilic/basilic_1.png"),
     require("./../assets/basilic/basilic_1.png"),
@@ -33,7 +32,6 @@ export const assets = {
     require("./../assets/cheese/cheese_1.png"),
     require("./../assets/cheese/cheese_1.png"),
     require("./../assets/cheese/cheese_1.png"),
-   
   ],
   tuna: [
     require("./../assets/tuna/tuna_1.png"),
@@ -42,7 +40,6 @@ export const assets = {
     require("./../assets/tuna/tuna_4.png"),
     require("./../assets/tuna/tuna_5.png"),
     require("./../assets/tuna/tuna_6.png"),
-   
   ],
   basilic: [
     require("./../assets/basilic/basilic_1.png"),
@@ -50,7 +47,6 @@ export const assets = {
     require("./../assets/basilic/basilic_3.png"),
     require("./../assets/basilic/basilic_4.png"),
     require("./../assets/basilic/basilic_5.png"),
-   
   ],
   pepperoni: [
     require("./../assets/pepperoni/pepperoni_1.png"),
@@ -58,7 +54,6 @@ export const assets = {
     require("./../assets/pepperoni/pepperoni_3.png"),
     require("./../assets/pepperoni/pepperoni_4.png"),
     require("./../assets/pepperoni/pepperoni_5.png"),
-   
   ],
   // sausage: [
   //   require("./assets/Sausage/Sausage_1.png"),
@@ -86,4 +81,4 @@ export const assets = {
   //   require("./assets/Sausage/Sausage_23.png"),
   //   require("./assets/Sausage/Sausage_24.png"),
   // ]
-}
+};

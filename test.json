@@ -1,0 +1,91 @@
+{
+    "order": {
+      "Client": {
+        "name": "John Doe",
+        "phoneNumber": "555-555-5555",
+        "address": "123 Main St"
+      },
+      "Store": {
+        "name": "Pizza Store"
+      },
+      "Status": "NOTASSIGNED"
+    },
+    "orderLine": {
+      "product": [
+        {
+          "id": "63ebb9002db1c82fb0c7f7c8",
+          "name": "PZZ_4Season",
+          "size": "Medium",
+          "Price": 19.5,
+          "doughPrice": 4,
+          "toppings": [
+            {
+              "toppingName": "Munster",
+              "quantity": 1
+            },
+            {
+              "toppingName": "Tomato Sauce",
+              "quantity": 4
+            },
+            {
+              "toppingName": "Thon",
+              "quantity": 3
+            },
+            {
+              "toppingName": "Chawarma",
+              "quantity": 5
+            },
+            {
+              "id": "63ebb26f13214a5a545c0451",
+              "toppingName": "Basilic",
+              "type": "vegtables",
+              "price": 1,
+              "portion": "50g",
+              "quantity": 2
+            },
+            {
+              "id": "63ebb2cb13214a5a545c0455",
+              "toppingName": "Carotte",
+              "type": "vegtables",
+              "price": 0.5,
+              "portion": "50g",
+              "quantity": 2
+            },
+            {
+              "id": "63ebb29f13214a5a545c0453",
+              "toppingName": "Tuna",
+              "type": "meat",
+              "price": 2,
+              "portion": "50g",
+              "quantity": 2
+            },
+            {
+              "id": "63ebb2ab13214a5a545c0454",
+              "toppingName": "Pepperoni",
+              "type": "meat",
+              "price": 2,
+              "portion": "50g",
+              "quantity": 2
+            },
+            {
+              "id": "63ece0b5009bbf49c43e64fd",
+              "toppingName": "Gruyère",
+              "type": "cheese",
+              "price": 2.5,
+              "portion": "50g",
+              "quantity": 1
+            },
+            {
+              "id": "63ece0c2009bbf49c43e64fe",
+              "toppingName": "Brie de Meaux",
+              "type": "cheese",
+              "price": 3,
+              "portion": "50g",
+              "quantity": 4
+            }
+          ],
+          "quantity": 1
+        }
+      ]
+    }
+  }

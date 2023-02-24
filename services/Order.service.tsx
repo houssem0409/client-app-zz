@@ -1,7 +1,9 @@
+import { API } from "../config/baseApi";
+
 export const addOrder = (data: any) => {
   
     console.log(data)
-    return fetch(`http://192.168.1.86:3001/Order/create`, {
+    return fetch(`${API}/Order/create`, {
       method: "POST",
       headers: {
         Accept: "application/json",

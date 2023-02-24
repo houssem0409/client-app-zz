@@ -13,9 +13,7 @@ import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
-const HomeHead = ({
-  setModelHiddenAddress,
-}: any) => {
+const HomeHead = ({ setModelHiddenAddress }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",

@@ -31,13 +31,15 @@ export const PizzaDefaultScreen = () => {
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
 
   const doGetPizzaCatalogue = () => {
-    getPizzaCatalogue().then((response) => {
-      if (response.success) {
-        setCatalogue(response.content.pizzas);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
+    getPizzaCatalogue()
+      .then((response) => {
+        if (response.success) {
+          setCatalogue(response.content.pizzas);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
     resetStore();
   };
   const isFocused = useIsFocused();

@@ -12,41 +12,23 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import { log } from "react-native-reanimated";
 import { getIngrediantImage } from "../../utils";
-const CheeseCard = ({
-  props,
-  clickedCheese,
-  myQuantity,
-  setMyQuantity,
-  getQuantityFromStore,
-  setClickedCheese,
-}: any) => {
-  const [myCompo, setMyCompo] = useState(Object);
+const CheeseCard = ({ props, clickedCheese, setClickedCheese }: any) => {
   const store = useStore() as Store;
 
-  const state = useSelector((state) => state);
-
-
   const doDecrease = () => {
-    
-      try {
-        clickedCheese.quantity = clickedCheese.quantity - 1;
-        setClickedCheese(clickedCheese);
-        store.dispatch({
-          type: "basketSlice/decraseQuantity",
-          payload: { name: clickedCheese },
-        });
-      } catch (error) {
-        console.log(
-          "errorrrr ------------------------------------",
-          error
-        );
-      }
-    
-
-  }
+    try {
+      clickedCheese.quantity = clickedCheese.quantity - 1;
+      setClickedCheese(clickedCheese);
+      store.dispatch({
+        type: "basketSlice/decraseQuantity",
+        payload: { name: clickedCheese },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
 
   const doIncrease = () => {
-
     try {
       clickedCheese.quantity = clickedCheese.quantity + 1;
       setClickedCheese(clickedCheese);
@@ -55,14 +37,9 @@ const CheeseCard = ({
         payload: { name: clickedCheese },
       });
     } catch (error) {
-      console.log(
-        "errorrrr ------------------------------------",
-        error
-      );
+      console.log("errorrrr ------------------------------------", error);
     }
-  }
-
-
+  };
 
   useEffect(() => {}, []);
   return (
