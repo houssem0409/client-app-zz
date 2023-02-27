@@ -7,40 +7,6 @@ import { themeColors } from "../../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import { FlatListExtra } from "flatlist-extra";
 
-const DATA = [
-  {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
-    title: "pouple",
-  },
-  {
-    id: "3ac68afc-c605-48d3-a4f8-fbd91aa97f63",
-    title: "permijano",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-145571e29d72",
-    title: "poivre",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-554545457",
-    title: "scalope",
-  },
-  {
-    id: "54440108694a0f-3da1-471f-bd96-554545457",
-    title: "Rapé",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-145571e29d2",
-    title: "poivre",
-  },
-  {
-    id: "58694a0f-3da1-471f-bd96-55454557",
-    title: "scalope",
-  },
-  {
-    id: "54440108694a0f-3da1-471f-bd96-5545457",
-    title: "Rapé",
-  },
-];
 
 const IngrediantsComposition = () => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
@@ -51,13 +17,11 @@ const IngrediantsComposition = () => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    console.log("haello");
     
     if (state.length > 0) {
       setToppings(state[0].toppings);
     }
   }, [isFocused]);
-  console.log("toppings =============>", toppings);
 
   const renderItem = ({ item }: any) => {
     return <Item item={item} />;

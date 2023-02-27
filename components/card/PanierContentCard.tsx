@@ -7,9 +7,9 @@ import {
   totalPrice,
 } from "../../utils";
 import PanierItem from "./PanierItem";
+import { useState } from "react";
 
 const PanierContentCard = ({ ProductListState }: any) => {
-
   return (
     <>
       <ScrollView

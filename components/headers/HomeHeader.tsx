@@ -10,7 +10,11 @@ import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { OnepizzaZZPriceCaluculate, totalPrice, totalPriceInHeader } from "../../utils";
+import {
+  OnepizzaZZPriceCaluculate,
+  totalPrice,
+  totalPriceInHeader,
+} from "../../utils";
 
 const HomeHeader = (props: any) => {
   const { setSellingType, sellingType } = React.useContext(
@@ -31,7 +35,6 @@ const HomeHeader = (props: any) => {
   React.useEffect(() => {
     getStatus();
   }, []);
-
   const state = useSelector((state: any) => state.entities.basketSlice.product);
 
   return (
@@ -54,7 +57,7 @@ const HomeHeader = (props: any) => {
       >
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
-          {state?.length > 0 ? totalPriceInHeader(state) : 0.0} DT
+          {totalPriceInHeader(state)} 
         </AppText>
       </View>
       {status == "Valid" ? (
@@ -63,15 +66,36 @@ const HomeHeader = (props: any) => {
           style={styles.card}
           onPress={() => navigation.navigate("RootWallet")}
         >
-          <IconMoney name="money-check" size={20} color="black" />
-
-          <AppText
-            fontSize={10}
-            fontWeight={700}
-            style={styles.WalletTotalText}
+          <View
+            style={{
+              width: "50%",
+              height: "100%",
+              alignItems: "flex-end",
+              justifyContent: "center",
+            }}
           >
-            4.700 Dt
-          </AppText>
+            <IconMoney
+              name="money-check"
+              size={20}
+              color="black"
+              style={{ justifyContent: "flex-end" }}
+            />
+          </View>
+          <View
+            style={{
+              width: "50%",
+              justifyContent: "flex-start",
+              alignItems: "flex-start",
+            }}
+          >
+            <AppText
+              fontSize={10}
+              fontWeight={700}
+              style={styles.WalletTotalText}
+            >
+              4.700 Dt
+            </AppText>
+          </View>
         </Pressable>
       ) : (
         <Pressable
@@ -139,7 +163,6 @@ const styles = StyleSheet.create({
   WalletTotalText: {
     fontSize: 10,
     lineHeight: 16,
-    marginLeft: 25,
   },
 });
 export default HomeHeader;

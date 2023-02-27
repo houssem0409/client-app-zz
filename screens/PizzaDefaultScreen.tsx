@@ -40,11 +40,17 @@ export const PizzaDefaultScreen = () => {
       .catch((error) => {
         console.log(error);
       });
-    resetStore();
+    // resetStore();
   };
   const isFocused = useIsFocused();
 
   const store = useStore() as Store;
+
+  const dosetMyQuantity = (quantity : any) => {
+    
+    setMyQuantity(quantity)
+
+  }
 
   const resetStore = () => {
     try {
@@ -61,8 +67,10 @@ export const PizzaDefaultScreen = () => {
     resetStore();
   }
   useEffect(() => {
+    setMyQuantity(1)
     doGetPizzaCatalogue();
-  }, []);
+  }, [isFocused]);
+
 
   return (
     <View style={{ flex: 1 }}>
@@ -108,7 +116,7 @@ export const PizzaDefaultScreen = () => {
           setState={setState}
           setPrepare={setPrepare}
           setPizzaSize={setPizzaSize}
-          setMyQuantity={setMyQuantity}
+          dosetMyQuantity={dosetMyQuantity}
           myQuantity={myQuantity}
           pizzaSize={pizzaSize}
           selectedPizza={selectedPizza}

@@ -3,19 +3,24 @@ import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 
 
 export function totalPriceInHeader(ProductListState: Product[]) {
-  let total: number = 0;
-  ProductListState.map((prod: any) => {
-    let totalPizza: any = prod.doughPrice;
-    if (prod?.toppings) {
-      prod?.toppings?.map((ing: any) => {
-        totalPizza = totalPizza + ing?.price * ing?.quantity;
-      });
-      totalPizza = totalPizza * prod?.quantity;
-    }
-    total = total + totalPizza
-  });
+  if(ProductListState?.length > 0){
 
-  return total;
+    let total: number = 0;
+    ProductListState.map((prod: any) => {
+      let totalPizza: any = prod.doughPrice;
+      if (prod?.toppings) {
+        prod?.toppings?.map((ing: any) => {
+          totalPizza = totalPizza + ing?.price * ing?.quantity;
+        });
+        totalPizza = totalPizza * prod?.quantity;
+      }
+      total = total + totalPizza
+    });
+  
+    return `${total}`;
+  }else{
+    return "0.000"
+  }
 }
 export function totalPrice(ProductListState: Product[]) {
   let total: number = 0;
@@ -44,7 +49,6 @@ export function OnepizzaPriceCaluculate(prod: Product) {
   return total;
 }
 export function OnepizzaZZPriceCaluculate(prod: any) {
-  console.log("prod ===>" ,prod);
   
   if (!prod?.toppings) {
     return prod.quantity * prod?.doughPrice;
@@ -81,8 +85,8 @@ export function pizzaCompositionData(prod: any) {
 
 export const getpizzaImage = (pizzaName: any) => {
   switch (pizzaName) {
-    case "Start":
-      return require("./../assets/EmptyPizza.png");
+    case "PZZ_Start":
+      return require("./../assets/pizzaTopping.png");
     case "PZZ_Tuna":
       return require("./../assets/tuna.png");
     case "PZZ_Margherita":

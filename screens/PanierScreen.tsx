@@ -150,7 +150,7 @@ export const PanierScreen = ({ navigation }: any) => {
           testID="panier-card-test-id"
           style={{ height: "32%", width: "100%" }}
         >
-          <PanierContentCard ProductListState={ProductListState} />
+          <PanierContentCard ProductListState={state} />
         </View>
         <View testID="modePayement-test-id" style={{ height: "24%" }}>
           <ModePayementCard />

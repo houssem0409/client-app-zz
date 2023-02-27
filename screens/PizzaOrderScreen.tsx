@@ -29,12 +29,24 @@ import QuantityCard from "../components/card/QuantityCard";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
+import { getPizzaBySize } from "../services/User.service";
+import { defaultEqualityCheck } from "reselect";
+import { number, string } from "yup";
 export const PizzaOrderScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
+  const [pizza, setPizza] = useState({
+    Price: number,
+    doughPrice: number,
+    id: string,
+    name: string,
+    quantity: number,
+    size: string,
+    toppings: [],
+  });
   const {
     setSellingType,
     sellingType,
@@ -45,27 +57,59 @@ export const PizzaOrderScreen = () => {
   } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
 
+  const state = useSelector((state: any) => state.entities.basketSlice.product);
 
-  const state = useSelector((state : any) => state.entities.basketSlice.product )
-  
+  const equalsCheck = (a, b) => {
+    return JSON.stringify(a) === JSON.stringify(b);
+  };
+
   const doAddProductToBasket = () => {
-      
-    if(state.length > 0){
-      try {
-        store.dispatch({
-          type: "orderSlice/add",
-          payload: { pizza : state },
-        });
-      } catch (error) {
-        console.log(
-          "errorrrr ------------------------------------",
-          error
-        );
+    if (state.length > 0) {
+      if (equalsCheck(pizza.toppings, state[0].toppings)) {
+        console.log("not custum");
+
+        try {
+          store.dispatch({
+            type: "orderSlice/add",
+            payload: { pizza: state },
+          });
+          
+        } catch (error) {
+          console.log("errorrrr ------------------------------------", error);
+        }
+      } else {
+        console.log("custum");
+        const objCopy = { ...state[0] };
+        objCopy.name = "custum";
+
+        try {
+          store.dispatch({
+            type: "orderSlice/add",
+            payload: { pizza: [objCopy] },
+          });
+        } catch (error) {
+          console.log("errorrrr ------------------------------------", error);
+        }
       }
     }
-  }
+  };
+  const doGetPizzaByType = (name, size) => {
+    getPizzaBySize(name, size)
+      .then((response) => {
+        if (response.success) {
+          response.content.pizzas.quantity = 1;
 
+          setPizza(response.content.pizzas);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
+  useEffect(() => {
+    doGetPizzaByType(state[0].name, state[0].size);
+  }, []);
 
   return (
     <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "100%" }}>
@@ -163,7 +207,10 @@ export const PizzaOrderScreen = () => {
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.quaternary , borderColor : themeColors.quaternary  }
+                  ? {
+                      backgroundColor: themeColors.quaternary,
+                      borderColor: themeColors.quaternary,
+                    }
                   : { backgroundColor: themeColors.secondaryPink },
                 styles.btnsauvgarder,
               ]}
@@ -181,7 +228,7 @@ export const PizzaOrderScreen = () => {
                 myQuantity={myQuantity}
               />
               <AppButton
-              onPress={() => doAddProductToBasket()}
+                onPress={() => doAddProductToBasket()}
                 title={"Ajouter à mon panier"}
                 color={themeColors.primaryColor}
                 textColor={themeColors.whiteColor}
@@ -189,8 +236,14 @@ export const PizzaOrderScreen = () => {
                 fontWeigth={700}
                 style={[
                   sellingType == "delivery"
-                    ? { backgroundColor: themeColors.primaryRedColor , borderColor : themeColors.primaryRedColor}
-                    : { backgroundColor: themeColors.primaryRedColor , borderColor : themeColors.primaryRedColor},
+                    ? {
+                        backgroundColor: themeColors.primaryRedColor,
+                        borderColor: themeColors.primaryRedColor,
+                      }
+                    : {
+                        backgroundColor: themeColors.primaryRedColor,
+                        borderColor: themeColors.primaryRedColor,
+                      },
                   styles.addToBasketBtn,
                 ]}
                 width="49%"
@@ -212,9 +265,7 @@ export const PizzaOrderScreen = () => {
           />
         </Modal>
       </View>
-      <View
-      testID="Pizza-order-screen-modal-edit-address-test-id"
-      >
+      <View testID="Pizza-order-screen-modal-edit-address-test-id">
         <Modal
           visible={modelHiddenAddress}
           transparent={true}
@@ -278,7 +329,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     justifyContent: "center",
     alignItems: "center",
-    borderColor :themeColors.quaternary
+    borderColor: themeColors.quaternary,
   },
   btnsauvgarder: {
     height: 33,

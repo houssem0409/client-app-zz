@@ -16,7 +16,6 @@ const PizzaComposition = () => {
       setToppings(state[0].toppings)
     }
   }, [])
-  console.log("toppings =============>",toppings);
   
   return (
     <View

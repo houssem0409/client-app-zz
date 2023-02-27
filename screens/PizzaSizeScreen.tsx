@@ -123,7 +123,7 @@ export const PizzaSizeScreen = ({ route }) => {
       <View testID="Pizza-size-container-test-id" style={[styles.container]}>
         <View style={{ height: "100%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-            <HomeHeader testId="Header" props={pizzaPriceSize} />
+            <HomeHeader testId="Header" props={pizzaPriceSize}  />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead

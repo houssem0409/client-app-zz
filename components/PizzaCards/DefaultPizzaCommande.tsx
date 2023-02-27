@@ -12,6 +12,8 @@ import { getPizzaBySize, getProfileInfo } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { useIsFocused } from '@react-navigation/native';
+
 import { addOrder } from "../../services/Order.service";
 import ModalNotification from "../modals/ModalNotification";
 const DefaultPizzaCommande = ({
@@ -19,7 +21,7 @@ const DefaultPizzaCommande = ({
   setState,
   setPrepare,
   myQuantity,
-  setMyQuantity,
+  dosetMyQuantity,
   setPizzaSize,
   pizzaSize,
   modalhidden,
@@ -30,40 +32,14 @@ const DefaultPizzaCommande = ({
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [payement, setPayement] = useState(true);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [profileInfo, setProfileInfo] = useState({
-    FullName: "",
-    phoneNumber: "",
-    Email: "",
-    adresses: [],
-  });
-  const [selectedAddress, setSelectedAddress] = useState<any>([]);
+
   const store = useStore() as Store;
 
  const [showSuccess , setShowSuccess] = useState(false)
-  const [pizzaPrice, setPizzaPrice] = useState();
-  const [successOrder, setSuccessOrder] = useState(false);
+
+  const isFocused = useIsFocused();
 
 
-  const doGetProfileInfo = async () => {
-    const phone = await getFromSecureStorage("phoneNumber");
-
-    getProfileInfo(phone)
-      .then((response) => {
-        if (response.success) {
-          setProfileInfo(response.content.client);
-          setSelectedAddress(
-            response.content.client.adresses?.find(
-              (addrs) => addrs.isSelected == true
-            )
-          );
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-
-  console.log("selected pizza",selectedPizza);
   
   const doAddOrder = () => {
     if (typeof selectedPizza == "object") {
@@ -138,15 +114,7 @@ const DefaultPizzaCommande = ({
 
   useEffect(() => {
     setPizzaSize("Medium");
-    personaliserAction()
-    doGetProfileInfo();
-    if (isAuthenticated) {
-      doGetProfileInfo().then(() => {});
-
-      setSelectedAddress(
-        profileInfo.adresses.find((addr) => addr.isSelected == true)
-      );
-    }
+   
   }, []);
   // useEffect(() => {
   //   setPizzaSize("Medium");
@@ -177,6 +145,7 @@ const DefaultPizzaCommande = ({
             onPress={() => {
               setModalHidden(false);
               setPizzaSize("Medium");
+              
             }}
           >
             <Icon name="close" />
@@ -191,9 +160,9 @@ const DefaultPizzaCommande = ({
             <View style={styles.ViewPizzaQuantity}>
               <AppButton
                 testID="minus-btn-test-id"
-                onPress={() => {
-                  setMyQuantity((newQuantity) => myQuantity - 1);
-                }}
+                onPress={() => 
+                  dosetMyQuantity(myQuantity - 1)
+                }
                 title={"-"}
                 color={themeColors.primaryGray}
                 textColor={themeColors.TextColor}
@@ -207,9 +176,9 @@ const DefaultPizzaCommande = ({
               </AppText>
               <AppButton
                 testID="maximus-btn-test-id"
-                onPress={() => {
-                  setMyQuantity((newQuantity) => myQuantity + 1);
-                }}
+                onPress={() => 
+                  dosetMyQuantity(myQuantity + 1)
+                }
                 title={"+"}
                 color={themeColors.yellowGold}
                 textColor={themeColors.TextColor}

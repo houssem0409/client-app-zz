@@ -10,9 +10,12 @@ import { View } from "react-native";
 import IconHome from "react-native-vector-icons/Octicons"
 import IconBasket from "react-native-vector-icons/AntDesign"
 import IconSlider from "react-native-vector-icons/FontAwesome"
+import { Text } from "react-native"; 
+import { useSelector } from "react-redux";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
+  const state = useSelector((state : any) => state.entities.orderSlice.product)
   return (
     <Tab.Navigator
       screenOptions={{
@@ -21,9 +24,10 @@ export default function TabNavigation() {
         tabBarInactiveBackgroundColor: themeColors.whiteColor,
         tabBarActiveTintColor: themeColors.TextColor,
       }}
+      initialRouteName="RootPizzaCycle"
     >
       <Tab.Screen
-        name="CommanderHome"
+        name="RootPizzaCycle"
         component={RootPizzaCycle}
         options={{
           tabBarLabelPosition : "beside-icon",
@@ -41,7 +45,13 @@ export default function TabNavigation() {
 
           tabBarLabel: "Panier",
           tabBarIcon: ({ color, size }) => (
-            <IconBasket name="shoppingcart" color="black" size={26} />
+            <View>
+
+              <IconBasket name="shoppingcart" color="black" size={26} />
+              <View style={{height : 12 , width : 12 , backgroundColor : "red" , position : "absolute" , alignSelf : "flex-end" , borderRadius : 5}}>
+                <Text style={{fontSize : 8 , fontWeight : "700" , alignSelf : "center" , color : "white"}}>{state.length}</Text>
+              </View>
+            </View>
           ),
         }}
       />

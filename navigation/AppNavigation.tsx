@@ -8,6 +8,7 @@ import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
 import { Image, TouchableOpacity, View } from "react-native";
+import TabNavigation from "./TabNavigation";
 
 const AppNavigator = ({initialRoute} : any) => {
   const NavigationDrawerStructure = (props: any) => {
@@ -75,6 +76,12 @@ const AppNavigator = ({initialRoute} : any) => {
         component={DrawerNavigation}
         options={{ headerShown: false }}
       />
+       <Stack.Screen
+        name="TabNavigation"
+        component={TabNavigation}
+        options={{ headerShown: false }}
+      />
+      
     </Stack.Navigator>
   );
 };
