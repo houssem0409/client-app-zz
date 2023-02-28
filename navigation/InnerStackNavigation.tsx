@@ -14,7 +14,7 @@ import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScree
 import { RechargeScreen } from "../screens/RechargeScreen";
 import { TransferScreen } from "../screens/TransferScreen";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
-import { WalletScreen } from "../screens/WalletScreen";
+import  WalletScreen  from "../screens/WalletScreen";
 
 const StackInnerPanier = createStackNavigator();
 const StackInner = createStackNavigator();

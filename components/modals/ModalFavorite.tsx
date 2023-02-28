@@ -48,8 +48,7 @@ const ModalFavorite = ({ setModelHiddenAddress, modalFavoriteHidden }: any) => {
                     <Text style={styles.pizzaQuantity}>1 X Pizza 28 cm</Text>
                     <Text>
                       Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope{" "}
+                      Thon , Pepperoni , Scalope
                     </Text>
                   </View>
                   <Text style={styles.pizzaPrice}>16.200</Text>
@@ -78,9 +77,8 @@ const ModalFavorite = ({ setModelHiddenAddress, modalFavoriteHidden }: any) => {
                   <View>
                     <Text style={styles.pizzaQuantity}>1 X Pizza 28 cm</Text>
                     <Text>
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope{" "}
+                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope
+                 
                     </Text>
                   </View>
                   <Text style={styles.pizzaPrice}>16.200</Text>
@@ -108,9 +106,8 @@ const ModalFavorite = ({ setModelHiddenAddress, modalFavoriteHidden }: any) => {
                   <View>
                     <Text style={styles.pizzaQuantity}>1 X Pizza 28 cm</Text>
                     <Text>
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope{" "}
+                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope
+                    
                     </Text>
                   </View>
                   <Text style={styles.pizzaPrice}>16.200</Text>
@@ -139,9 +136,8 @@ const ModalFavorite = ({ setModelHiddenAddress, modalFavoriteHidden }: any) => {
                   <View>
                     <Text style={styles.pizzaQuantity}>1 X Pizza 28 cm</Text>
                     <Text>
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope ,
-                      Thon , Pepperoni , Scalope{" "}
+                      Thon , Pepperoni , Scalope , Thon , Pepperoni , Scalope
+                  
                     </Text>
                   </View>
                   <Text style={styles.pizzaPrice}>16.200</Text>

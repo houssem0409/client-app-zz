@@ -1,3 +1,4 @@
+import Pizza from "./interfaces/Pizza";
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 
@@ -69,6 +70,21 @@ export function pizzaComposition(prod: Product) {
     return textCompo;
   }
   return "No Ingredients";
+}
+
+export function pizzaCompositionOrder(prod: Pizza[]) {
+  prod.map((p) => {
+
+    if (p.toppings.length > 0) {
+      const textCompo = p?.toppings.reduce((acc, val) => {
+        if (val) {
+          return acc + val.quantity + " X " + val.toppingName + " ";
+        }
+      }, "");
+      return textCompo;
+    }
+    return "No Ingredients";
+  })
 }
 
 export function pizzaCompositionData(prod: any) {

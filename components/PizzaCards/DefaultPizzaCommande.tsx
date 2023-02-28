@@ -12,7 +12,7 @@ import { getPizzaBySize, getProfileInfo } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "@react-navigation/native";
 
 import { addOrder } from "../../services/Order.service";
 import ModalNotification from "../modals/ModalNotification";
@@ -35,77 +35,78 @@ const DefaultPizzaCommande = ({
 
   const store = useStore() as Store;
 
- const [showSuccess , setShowSuccess] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const isFocused = useIsFocused();
 
-
-  
   const doAddOrder = () => {
     if (typeof selectedPizza == "object") {
-    selectedPizza.quantity = myQuantity
-    try {
-      store.dispatch({
-        type: "basketSlice/add",
-        payload: { selectedPizza },
-      });
-      setModalHidden(false);
-      navigation.navigate("PizzaOrder",  selectedPizza );
-    } catch (error) {
-      console.log("error redux store", error);
-    }
-  }
-  };
-
-
-  const doGetSmallType = () => {
-    setPizzaSize("Small");
-    getPizzaBySize(selectedPizza.name, "Small").then((response) => {
-      if (response.success) {
-        response.content.pizzas.quantity = 1
-
-        setSelectedPizza(response.content.pizzas);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
-  };
-  const doGetMediumType = () => {
-    setPizzaSize("Medium");
-    getPizzaBySize(selectedPizza.name, "Medium").then((response) => {
-      if (response.success) {
-        response.content.pizzas.quantity = 1
-
-        setSelectedPizza(response.content.pizzas);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
-  };
-  const doGetLargeType = () => {
-    setPizzaSize("Large");
-    getPizzaBySize(selectedPizza.name, "Large").then((response) => {
-      if (response.success) {
-        response.content.pizzas.quantity = 1
-        setSelectedPizza(response.content.pizzas);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
-  };
-  const personaliserAction = () => {
-    
-    if (typeof selectedPizza == "object") {
-      
-      selectedPizza.quantity = myQuantity
-      setSelectedPizza(selectedPizza)
+      selectedPizza.quantity = myQuantity;
       try {
         store.dispatch({
           type: "basketSlice/add",
           payload: { selectedPizza },
         });
         setModalHidden(false);
-        navigation.navigate("PizzaSize",  selectedPizza );
+        navigation.navigate("PizzaOrder", selectedPizza);
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+    }
+  };
+
+  const doGetSmallType = () => {
+    setPizzaSize("Small");
+    getPizzaBySize(selectedPizza.name, "Small")
+      .then((response) => {
+        if (response.success) {
+          response.content.pizzas.quantity = 1;
+
+          setSelectedPizza(response.content.pizzas);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const doGetMediumType = () => {
+    setPizzaSize("Medium");
+    getPizzaBySize(selectedPizza.name, "Medium")
+      .then((response) => {
+        if (response.success) {
+          response.content.pizzas.quantity = 1;
+
+          setSelectedPizza(response.content.pizzas);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const doGetLargeType = () => {
+    setPizzaSize("Large");
+    getPizzaBySize(selectedPizza.name, "Large")
+      .then((response) => {
+        if (response.success) {
+          response.content.pizzas.quantity = 1;
+          setSelectedPizza(response.content.pizzas);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const personaliserAction = () => {
+    if (typeof selectedPizza == "object") {
+      selectedPizza.quantity = myQuantity;
+      setSelectedPizza(selectedPizza);
+      try {
+        store.dispatch({
+          type: "basketSlice/add",
+          payload: { selectedPizza },
+        });
+        setModalHidden(false);
+        navigation.navigate("PizzaSize", selectedPizza);
       } catch (error) {
         console.log("error redux store", error);
       }
@@ -114,7 +115,6 @@ const DefaultPizzaCommande = ({
 
   useEffect(() => {
     setPizzaSize("Medium");
-   
   }, []);
   // useEffect(() => {
   //   setPizzaSize("Medium");
@@ -132,20 +132,19 @@ const DefaultPizzaCommande = ({
         testID="ModalbackgroundTouch"
         style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
       >
-          {showSuccess && (
-        <ModalNotification
-          message=""
-          title="order passed successfuly :D ! "
-          setShowSuccess={setShowSuccess}
-        />
-      )}
+        {showSuccess && (
+          <ModalNotification
+            message=""
+            title="order passed successfuly :D ! "
+            setShowSuccess={setShowSuccess}
+          />
+        )}
         <View testID="container-test-id" style={[styles.container]}>
           <Pressable
             style={styles.closebtn}
             onPress={() => {
               setModalHidden(false);
               setPizzaSize("Medium");
-              
             }}
           >
             <Icon name="close" />
@@ -160,9 +159,7 @@ const DefaultPizzaCommande = ({
             <View style={styles.ViewPizzaQuantity}>
               <AppButton
                 testID="minus-btn-test-id"
-                onPress={() => 
-                  dosetMyQuantity(myQuantity - 1)
-                }
+                onPress={() => dosetMyQuantity(myQuantity - 1)}
                 title={"-"}
                 color={themeColors.primaryGray}
                 textColor={themeColors.TextColor}
@@ -176,9 +173,7 @@ const DefaultPizzaCommande = ({
               </AppText>
               <AppButton
                 testID="maximus-btn-test-id"
-                onPress={() => 
-                  dosetMyQuantity(myQuantity + 1)
-                }
+                onPress={() => dosetMyQuantity(myQuantity + 1)}
                 title={"+"}
                 color={themeColors.yellowGold}
                 textColor={themeColors.TextColor}
@@ -220,9 +215,7 @@ const DefaultPizzaCommande = ({
             </Pressable>
             <Pressable
               style={styles.personaliserBtn}
-              onPress={() => 
-                personaliserAction()
-              }
+              onPress={() => personaliserAction()}
             >
               <Text style={styles.personaliserText}>Personaliser</Text>
             </Pressable>
@@ -347,9 +340,8 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     justifyContent: "center",
     alignItems: "center",
-    borderWidth : 1,
-    borderColor : "#FEBF3F",
-
+    borderWidth: 1,
+    borderColor: "#FEBF3F",
   },
   personaliserText: { fontSize: 11, fontWeight: "700" },
   priceView: {

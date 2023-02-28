@@ -81,6 +81,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "space-evenly",
     alignItems: "center",
+    marginBottom : 10
   },
   dateView: { height: "100%", justifyContent: "flex-start", marginTop: 32 },
   viewSolde: { height: "100%", justifyContent: "flex-start", marginTop: 35 },

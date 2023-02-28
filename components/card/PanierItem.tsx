@@ -46,7 +46,6 @@ const PanierItem = ({ prod }: any) => {
   useEffect(() => {
     setProductQuantity(prod.quantity);
   }, []);
-  console.log("prod ======> ", prod);
 
   return (
     <View style={styles.pizzaDescription}>

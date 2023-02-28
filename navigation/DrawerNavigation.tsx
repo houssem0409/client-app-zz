@@ -12,7 +12,7 @@ import CustomSidebarMenu from "./CustomSidebarMenu";
 import TabNavigation from "./TabNavigation";
 import { ProfileScreen } from "../screens/ProfileScreen";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
-import { WalletScreen } from "../screens/WalletScreen";
+import WalletScreen  from "../screens/WalletScreen";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { PanierScreen } from "../screens/PanierScreen";
 import { RechargeScreen } from "../screens/RechargeScreen";
@@ -41,6 +41,8 @@ import {
 } from "@react-navigation/drawer";
 import { themeColors } from "../utils/Theme/Colors";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import RecieveFundsScreen from "../screens/RecieveFundsScreen";
+import SendFundsScreen from "../screens/SendFundsScreen";
 
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
@@ -117,9 +119,20 @@ function RootWallet() {
         component={QrCodeScanner}
         options={{ headerShown: false }}
       />
+       <StackInnerWallet.Screen
+        name="RecieveFundsScreen"
+        component={RecieveFundsScreen}
+        options={{ headerShown: false }}
+      />
+       <StackInnerWallet.Screen
+        name="SendFundsScreen"
+        component={SendFundsScreen}
+        options={{ headerShown: false }}
+      />
     </StackInnerWallet.Navigator>
   );
 }
+
 
 export function RootPizzaCycle() {
   return (

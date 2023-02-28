@@ -19,3 +19,21 @@ export const addOrder = (data: any) => {
         console.log(err.message);
       });
   };
+
+
+  export const getOrders = (phoneNumber: any) => {
+    return fetch(`http://192.168.1.56:3001/Orders/Client/${phoneNumber}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => {
+        return response.json();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+  

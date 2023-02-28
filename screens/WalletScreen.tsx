@@ -1,154 +1,143 @@
 import React from "react";
-import { StyleSheet, Text, View, Image, Pressable } from "react-native";
-import { themeColors } from "../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/AntDesign";
-import { Dimensions } from "react-native";
+import { Dimensions, StyleSheet, View } from "react-native";
+
+import { NavigationContext } from "@react-navigation/native";
+
+import CustomHeader from "../components/headers/CustomHeader";
+
+import { useSelector } from "react-redux";
+import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 
-const windowHeight = Dimensions.get("window").height;
-export const WalletScreen = ({ navigation }: any) => {
+const { height: phoneHeigth, width: phoneWidth } = Dimensions.get("window");
+
+const WalletScreen = () => {
+  const navigation = React.useContext(NavigationContext);
+
+  const walletSold = useSelector(
+    (state: Storage) => state?.entities?.walletSlice?.sold
+  );
+  console.log("solde wallet ===  >", walletSold);
+
+  const [showNotification, setshowNotification] =
+    React.useState<boolean>(false);
+
+  const handleReloadWalletClick = () =>
+    navigation.navigate("RecieveFundsScreen");
+
+  const handleSendFundsWalletClick = () =>
+    navigation.navigate("SendFundsScreen");
+
+  const handleHistoryIconClick = () => {
+    navigation.navigate("TransactionsHistoryScreen");
+  };
+
+  const handleShowNotifClick = () => {
+    // setshowNotification(true);
+    // toast.show(" + 24.22 ", {
+    //   type: "notification",
+    //   data: {
+    //     type: "success",
+    //     description: "Le recharger fait avec succès",
+    //     showCurrencyNextToTitle: true,
+    //   },
+    // });
+
+    global?.toast.show(" - 24.22 ", {
+      type: "notification",
+
+      data: {
+        type: "error",
+        description: "Le recharger fait avec succès",
+        showCurrencyNextToTitle: true,
+      },
+    });
+  };
+
+  const handleHideNotifClick = () => setshowNotification(false);
+
   return (
-    <View testID="Wallet-screen-container-test-id" style={styles.container}>
-      <View style={styles.walletWrapper}>
-        <Pressable
-          testID="Wallet-screen-btn-goBack-test-id"
-          style={{
-            justifyContent: "flex-end",
-            width: "20%",
-            height: 65,
-            marginLeft: 5,
-          }}
-          onPress={() => navigation.navigate("tabnav")}
-        >
-          <Icon name="left" size={20} color="black" />
-        </Pressable>
-        <View
-          style={{
-            marginLeft: "20%",
-            width: "80%",
-            alignSelf: "flex-end",
-          }}
-        >
-          <AppText fontSize={22} fontWeight={700}>
-            Wallet
-          </AppText>
-        </View>
-      </View>
-      <View
-        testID="Wallet-screen-Solde-wrapper-test-id"
-        style={styles.soldeViewWrapper}
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: themeColors.grayBorderInput,
+      }}
+    >
+      <CustomHeader
+        title="Wallet"
+        thirdIcon={{
+          iconName: "time-outline",
+          iconColor: themeColors.yellowGold,
+          onPress: handleHistoryIconClick,
+        }}
+      />
+      <AppText
+        onPress={handleShowNotifClick}
+        style={{ textAlign: "center", marginTop: 50 }}
       >
-        <View style={styles.viewSolde}>
-          <AppText fontSize={18} fontWeight={400} style={{ lineHeight: 22 }}>
-            Solde{" "}
-          </AppText>
-          <Text style={styles.soldeNumberText}>741.00$</Text>
-          <AppText
-            fontSize={14}
-            fontWeight={400}
-            style={{ lineHeight: 17, textAlign: "center", width: "100%" }}
-          >
-            Vous pouvez recharger ou transférer vos crédits ici
-          </AppText>
-          <View>
-            <Image
-              style={styles.Logo}
-              source={require("./../assets/portemoney.png")}
-            />
-          </View>
-        </View>
-        <View style={styles.buttonsView}>
-          <AppButton
-            testID="wallet-screen-btn-recharge-test-id"
-            title="Recharger"
-            textColor={themeColors.TextColor}
+        Show notif
+      </AppText>
 
-            style={styles.buttonRecharger}
-            onPress={() => navigation.navigate("Recharge")}
-            fontSize={20}
-            fontWeigth={700}
-          />
-
-          <AppButton
-            testID="wallet-screen-btn-transfer-test-id"
-            title="Transferer"
-            textColor={themeColors.TextColor}
-            style={styles.buttonRecharger}
-            onPress={() => navigation.navigate("Transfer")}
-            fontSize={20}
-            fontWeigth={700}
-          />
+      <View style={styles.walletDetailsContainer}>
+        <View style={styles.walletMoneyContainer}>
+          <AppText fontWeight={700} fontSize={70} numberOfLines={1}>
+            {walletSold.toFixed(3)}
+          </AppText>
+          <AppText fontWeight={700} fontSize={30}>
+            DT
+          </AppText>
         </View>
+        <AppText style={styles.walletDescriptionTextStyle}>
+          Vous pouvez recharger ou transférer vos crédits ici
+        </AppText>
+      </View>
+
+      <View style={styles.buttonsContainer}>
+        <AppButton
+          withShadow={true}
+          width="49%"
+          title="Recharger"
+          onPress={handleReloadWalletClick}
+        />
+        <AppButton
+          withShadow={true}
+          width="49%"
+          title="Transférer"
+          onPress={handleSendFundsWalletClick}
+        />
       </View>
     </View>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    height: "100%",
-    width: "100%",
-  },
 
-  Logo: {
-    justifyContent: "center",
-    alignSelf: "center",
-    height: 180,
-    width: 180,
-    resizeMode: "contain",
+const styles = StyleSheet.create({
+  notifContainer: {
+    marginTop: 10,
   },
-  soldeViewWrapper: {
-    height: "90%",
-    width: "100%",
-    backgroundColor: "white",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  viewSolde: {
-    height: windowHeight * 0.4,
-    width: windowHeight * 0.7,
-    alignItems: "center",
-  },
-  soldeText: { fontSize: 18, fontWeight: "400" },
-  soldeNumberText: { fontSize: 70, fontWeight: "700", lineHeight: 85 },
-  messageText: { fontSize: 14, fontWeight: "400" },
-  buttonsView: {
-    height: windowHeight * 0.2,
-    width: windowHeight * 0.5,
-    marginTop: 100,
-    justifyContent: "space-around",
-  },
-  buttonRecharger: {
-    height: 52,
-    width: "100%",
-    backgroundColor: themeColors.yellowGold,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: themeColors.yellowGold,
-    alignSelf: "center",
-  },
-  buttonTransferer: {
-    height: 52,
-    width: "100%",
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: "#2D2D2D",
-  },
-  btnRechergerTransferer: { fontSize: 20, fontWeight: "700" },
-  walletWrapper: {
-    display: "flex",
+  walletMoneyContainer: {
     flexDirection: "row",
-    height: "10%",
-    width: "100%",
+    justifyContent: "center",
+    paddingHorizontal: 20,
+  },
+  walletDescriptionTextStyle: {
+    textAlign: "center",
+    marginTop: 10,
+  },
+  walletDetailsContainer: {
+    flex: 2,
+    justifyContent: "center",
+    alignItems: "center",
+    flexBasis: "52%",
+  },
+  buttonsContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    flex: 3,
   },
 });
+
+export default WalletScreen;

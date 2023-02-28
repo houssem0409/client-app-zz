@@ -1,41 +1,77 @@
 {
-  "Price": 23.5,
-  "doughPrice": 4,
-  "id": "63ef4316379e6304e062a832",
-  "name": "PZZ_4Season",
-  "size": "Medium",
-  "toppings": [
+  "id": "63f8dfe32802151198a739a9",
+  "orderNumber": "000012",
+  "Client": {
+    "FullName": "Houssem dalla",
+    "phoneNumber": "58621294",
+    "address": {
+      "name": "Aventura, Floride, États-Unis",
+      "latitude": 35.82560271678317,
+      "longtitude": 10.608394648879766
+    }
+  },
+  "Store": {
+    "name": "Pizza Store",
+    "phoneNumber": "55998877",
+    "address": {
+      "name": "sahloul 4 ",
+      "latitude": 69.25,
+      "longtitude": 70.25
+    }
+  },
+  "isPaid": false,
+  "deliveryFees": 3,
+  "totalCost": 73.5,
+  "Status": "notAssigned",
+  "CreationDate": "24/02/2023, 17:03",
+  "orderLine": [
     {
-      "id": "63ebb21913214a5a545c044f",
-      "portion": "50g",
-      "price": 2,
-      "quantity": 3,
-      "toppingName": "Munster",
-      "type": "cheese"
-    },
-    {
-      "id": "63ebb26513214a5a545c0450",
-      "portion": "50g",
-      "price": 1,
-      "quantity": 3,
-      "toppingName": "Tomato Sauce",
-      "type": "vegtables"
-    },
-    {
-      "id": "63ebb29f13214a5a545c0453",
-      "portion": "50g",
-      "price": 2,
-      "quantity": 3,
-      "toppingName": "Thon",
-      "type": "meat"
-    },
-    {
-      "id": "63ebb28e13214a5a545c0452",
-      "portion": "50g",
-      "price": 1.5,
-      "quantity": 3,
-      "toppingName": "Chawarma",
-      "type": "meat"
+      "id": "63f8dfe32802151198a739a9",
+      "orderNumber": "000012",
+      "product": [
+        {
+          "id": "63ef4316379e6304e062a832",
+          "toppings": [
+            {
+              "toppingName": "Munster",
+              "quantity": 3,
+              "id": "63ebb21913214a5a545c044f",
+              "type": "cheese",
+              "price": 2,
+              "portion": "50g"
+            },
+            {
+              "toppingName": "Tomato Sauce",
+              "quantity": 3,
+              "id": "63ebb26513214a5a545c0450",
+              "type": "vegtables",
+              "price": 1,
+              "portion": "50g"
+            },
+            {
+              "toppingName": "Thon",
+              "quantity": 3,
+              "id": "63ebb29f13214a5a545c0453",
+              "type": "meat",
+              "price": 2,
+              "portion": "50g"
+            },
+            {
+              "toppingName": "Chawarma",
+              "quantity": 3,
+              "id": "63ebb28e13214a5a545c0452",
+              "type": "meat",
+              "price": 1.5,
+              "portion": "50g"
+            }
+          ],
+          "name": "PZZ_4Season",
+          "size": "Medium",
+          "Price": 23.5,
+          "doughPrice": 4,
+          "quantity": 3
+        }
+      ]
     }
   ]
 }

@@ -3,3 +3,5 @@ export { default as loadingSlice } from "./loadingSlice";
 export { default as basketSlice} from "./basketSlice"
 export { default as locationSlice} from "./locationSlice"
 export { default as orderSlice} from "./orderSlice"
+export { default as walletSlice } from "./walletSlice";
+export { default as zzContacts } from "./zzContacts";

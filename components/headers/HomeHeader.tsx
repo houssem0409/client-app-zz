@@ -57,7 +57,7 @@ const HomeHeader = (props: any) => {
       >
         <IconCircle name="codepen-circle" size={20} color="black" />
         <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
-          {totalPriceInHeader(state)} 
+          {totalPriceInHeader(state)}
         </AppText>
       </View>
       {status == "Valid" ? (

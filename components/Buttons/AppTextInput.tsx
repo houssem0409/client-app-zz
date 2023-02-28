@@ -93,7 +93,7 @@ function AppTextInput(props: AppTextProps & Record<string, any>) {
       <TextInput
         testID={testID ?? "AppTextInput-test-id"}
         numberOfLines={numberofLines}
-        textAlignVertical={textAlignVertical}
+        textAlignVertical={textAlignVertical || "center"}
         placeholder={placeholder}
         style={[inputStyle]}
         onChangeText={onChangeText}
