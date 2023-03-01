@@ -109,7 +109,7 @@ export const CommandesScreen = ({ navigation }: any) => {
     const [allOrders , setAllOrders] = useState([])
     const isFocused = useIsFocused();
      const [onTheWayOrders , setOnTheWayOrders] = useState([])
-     const [HistoryOrders , setHistoryOrders] = useState([])
+     const [historyOrders , setHistoryOrders] = useState([])
 
      const getAllOwnOrder = async () => {
     const phone = await getFromSecureStorage("phoneNumber")
@@ -168,7 +168,7 @@ export const CommandesScreen = ({ navigation }: any) => {
           <View
             testID="commandes-screen-on-the-way-component-test-id"
           >
-            <ListCommandesOnTheWay data={dataOnTheWay}/>
+            <ListCommandesOnTheWay data={onTheWayOrders}/>
           </View>
 
           <View
@@ -182,7 +182,7 @@ export const CommandesScreen = ({ navigation }: any) => {
           <View
             testID="commandes-screen-historique-components-test-id"
           >
-            <ListCommandesHistorique data={data} />
+            <ListCommandesHistorique data={historyOrders} />
           </View>
       </View>
         </ScrollView>

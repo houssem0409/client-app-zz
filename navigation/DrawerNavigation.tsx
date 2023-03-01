@@ -27,13 +27,15 @@ import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
 import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
 import ChatScreen from "../screens/ChatScreen";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
-import { getUser } from "../services/User.service";
+import { getSolde, getUser } from "../services/User.service";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { QrCodeScanner } from "../screens/QrCodeScanner";
 import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
 
 import { SafeAreaView, StyleSheet, Linking } from "react-native";
+import { useSelector, useStore } from "react-redux";
 
+import { Store } from "redux";
 import {
   DrawerContentScrollView,
   DrawerItemList,
@@ -43,6 +45,7 @@ import { themeColors } from "../utils/Theme/Colors";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import RecieveFundsScreen from "../screens/RecieveFundsScreen";
 import SendFundsScreen from "../screens/SendFundsScreen";
+import TransactionsHistory from "../screens/TransactionsHistory";
 
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
@@ -129,6 +132,13 @@ function RootWallet() {
         component={SendFundsScreen}
         options={{ headerShown: false }}
       />
+       <StackInnerWallet.Screen
+        name="TransactionsHistoryScreen"
+        component={TransactionsHistory}
+        options={{ headerShown: false }}
+      />
+
+
     </StackInnerWallet.Navigator>
   );
 }
@@ -200,7 +210,32 @@ export function RootPanierCycle() {
 function DrawerNavigation({ navigation }: any) {
   const { setSellingType, sellingType, userData, setUserData } =
     React.useContext(TodoContext) as TodoContextType;
+    const store = useStore() as Store;
 
+   
+ 
+
+  const gettWalletSolde = async () => {
+    const publicKey = await getFromSecureStorage('publicKey')
+    getSolde({"publicKey" : publicKey}).then((response) => {
+        if(response.success){
+          const sold = response.content.sold
+          
+          try {
+            store.dispatch({
+              type: "walletSlice/setSolde",
+              payload: sold ,
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          }
+        }
+    }).catch(error => {
+      console.log(error.message);
+  })
+
+    }
+  
   const getUserData = () => {
     getUser().then((response) => {
       setUserData(response);
@@ -209,6 +244,7 @@ function DrawerNavigation({ navigation }: any) {
 
   React.useEffect(() => {
     getUserData();
+    gettWalletSolde()
   }, []);
 
   const CustomSidebarMenu = (props: any) => {

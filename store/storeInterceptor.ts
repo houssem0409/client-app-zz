@@ -4,7 +4,7 @@ export const injectStore = (_store: { store: object; persistor: object }) => {
   injectedStore = _store;
 };
 
-export const getInjectedStore = (): object | undefined => {
+export const getInjectedStore = (): any | undefined => {
   return injectedStore?.store;
 };
 

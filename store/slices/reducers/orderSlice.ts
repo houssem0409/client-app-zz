@@ -1,3 +1,7 @@
+import _ from "lodash";
+const equalsCheck = (a, b) => {
+  return JSON.stringify(a) === JSON.stringify(b);
+};
 const orderSlice = {
   initialState: {
     status: "",
@@ -81,10 +85,42 @@ const orderSlice = {
       }
     },
     add: (dataSet, action) => {
-      return {
-        ...dataSet,
-        product: [...dataSet.product, ...action.payload.pizza],
-      };
+      const { pizza, newQuantity } = action.payload;
+      console.log(pizza[0]);
+
+      // Check if the product already exists in the array
+      const existingProductIndex = dataSet.product.findIndex(
+        (p) =>
+          equalsCheck(p.toppings, action.payload.pizza[0].toppings) &&
+          p.name === action.payload.pizza[0].name &&
+          p.size === action.payload.pizza[0].size &&
+          p.doughPrice === action.payload.pizza[0].doughPrice
+      );
+
+      if (existingProductIndex !== -1) {
+        // If the product exists, update its quantity
+        const updatedProduct = {
+          ...dataSet.product[existingProductIndex],
+          quantity:
+            dataSet.product[existingProductIndex].quantity +
+            action.payload.pizza[0].quantity,
+        };
+
+        return {
+          ...dataSet,
+          product: [
+            ...dataSet.product.slice(0, existingProductIndex),
+            updatedProduct,
+            ...dataSet.product.slice(existingProductIndex + 1),
+          ],
+        };
+      } else {
+        // If the product doesn't exist, add it to the array
+        return {
+          ...dataSet,
+          product: [...dataSet.product, action.payload.pizza[0]],
+        };
+      }
     },
     delete: (dataSet, action) => {
       return {
@@ -104,24 +140,26 @@ const orderSlice = {
       };
     },
     updatePizzaQuantityDecrease: (dataSet, action) => {
-      const { productId, newQuantity } = action.payload;
+      const { productToFind, newQuantity } = action.payload;
+
       const updatedDataSet = dataSet.product.map((product) => {
-        if (product.id === productId) {
-          return { ...product, quantity: newQuantity };
+        if (_.isEqual(productToFind, product)) {
+          return { ...product, quantity: product.quantity - 1 };
         } else {
           return product;
         }
       });
+
       const filteredDataSet = updatedDataSet.filter(
         (prod) => prod.quantity > 0
       );
       return { ...dataSet, product: filteredDataSet };
     },
     updatePizzaQuantityIncrease: (dataSet, action) => {
-      const { productId, newQuantity } = action.payload;
+      const { productToFind, newQuantity } = action.payload;
       const updatedDataSet = dataSet.product.map((product) => {
-        if (product.id === productId) {
-          return { ...product, quantity: newQuantity };
+        if (_.isEqual(productToFind, product)) {
+          return { ...product, quantity: product.quantity + 1 };
         } else {
           return product;
         }

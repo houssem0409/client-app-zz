@@ -131,7 +131,7 @@ const ContactCards = ({
           styles.cardContainer,
 
           {
-            borderColor: themeColors.yellowGold,
+            backgroundColor: "#FFFBF6",
           },
         ]}
         onPress={handleContactSelected}
@@ -150,7 +150,7 @@ const ContactCards = ({
           {!editContactFromStore && !values.storeAddress.length && (
             <IconCard
               iconName="trash"
-              color={themeColors.btnGreen}
+              color="#B3B0AD"
               size={18}
               onPress={showDeletePopUp}
             />
@@ -159,7 +159,7 @@ const ContactCards = ({
             <Pressable onPress={editContact}>
               <IconCard
                 iconName={editContactFromStore ? "checkmark" : "create"}
-                color={themeColors.grayCancelBgBtn}
+                color="#B3B0AD"
                 size={18}
                 disabled
               />
@@ -175,13 +175,22 @@ export default ContactCards;
 
 const styles = StyleSheet.create({
   cardContainer: {
-    borderWidth: 2,
     marginVertical: 4,
-    borderRadius: 12,
+    borderRadius: 6,
     paddingVertical: 10,
     paddingHorizontal: 15,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    shadowColor: "#000",
+    
+    shadowOffset: {
+      width: -2, height: 4
+
+    },
+    shadowOpacity: 0.32,
+    shadowRadius: 6,
+    
+    elevation: 3,
   },
 });

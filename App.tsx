@@ -1,8 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
-import {
-  NavigationContainer,
-} from "@react-navigation/native";
+import { NavigationContainer } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
 import { createDrawerNavigator } from "@react-navigation/drawer";
@@ -33,38 +31,36 @@ import {
   Montserrat_700Bold_Italic,
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
-} from '@expo-google-fonts/montserrat';
+} from "@expo-google-fonts/montserrat";
+import { ToastProvider } from "react-native-toast-notifications";
+
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
+import CustomToast from "./components/custom-toast/CustomToast";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
 export default function App() {
   const appStore = defaultStore;
   const [accountStatusStatus, setaccountStatusStatus] =
-  React.useState<string>();
+    React.useState<string>();
   useEffect(() => {
     if (appStore) {
       injectStore(appStore);
     }
 
-    const publicKey = getFromSecureStorage("publicKey")
-    const privateKey = getFromSecureStorage("privateKey")
-    const token = getFromSecureStorage("token")
-    const accountStatus = getFromSecureStorage('accountStatus')
-
-
-
-
+    const publicKey = getFromSecureStorage("publicKey");
+    const privateKey = getFromSecureStorage("privateKey");
+    const token = getFromSecureStorage("token");
+    const accountStatus = getFromSecureStorage("accountStatus");
   }, [appStore]);
 
   React.useEffect(() => {
     const getInitialRoute = async () => {
       const data = await getFromSecureStorage("accountStatus");
       if (data == "Valid") {
-        
         setaccountStatusStatus("Valid");
-      }else{
-        setaccountStatusStatus('')
+      } else {
+        setaccountStatusStatus("");
       }
     };
 
@@ -91,24 +87,25 @@ export default function App() {
     Montserrat_900Black_Italic,
   });
 
- 
   if (!fontsLoaded) {
     return null;
   } else {
-  return (
-    <>
-      <StatusBar backgroundColor="white" />
-      <TodoProvider>
-      <Provider store={appStore.store}>
-        <PersistGate loading={null} persistor={appStore.persistor}>
-        <NavigationContainer>
-          <AppNavigator initialRoute={accountStatusStatus}  />
-        </NavigationContainer>
-        </PersistGate>
-        </Provider>
-      </TodoProvider>
-    </>
-  );
+    return (
+      <>
+          <StatusBar backgroundColor="white" />
+          <CustomToast />
+
+          <TodoProvider>
+            <Provider store={appStore.store}>
+              <PersistGate loading={null} persistor={appStore.persistor}>
+                <NavigationContainer>
+                  <AppNavigator initialRoute={accountStatusStatus} />
+                </NavigationContainer>
+              </PersistGate>
+            </Provider>
+          </TodoProvider>
+      </>
+    );
   }
 }
 

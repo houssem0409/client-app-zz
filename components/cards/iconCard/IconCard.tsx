@@ -49,7 +49,7 @@ const IconCard: React.FC<Props> = ({
         disabled={disabled}
         name={iconName}
         size={size}
-        color={color ?? themeColors.whiteColor}
+        color={color ?? themeColors.TextColor}
         onPress={onPress}
         onLongPress={onLongPress}
       />

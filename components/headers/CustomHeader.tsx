@@ -41,7 +41,7 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
         <IconCard
           testID="goBack-icon-customHeader-test-id"
           iconName="chevron-back"
-          color={themeColors.whiteColor}
+          color={themeColors.TextColor}
           size={26}
           onPress={() => navigation.goBack()}
         />
@@ -75,8 +75,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     height: 56,
     marginTop: Constants.statusBarHeight,
-    borderBottomLeftRadius: 16,
-    borderBottomRightRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },

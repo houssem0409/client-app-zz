@@ -24,7 +24,7 @@ const PanierItem = ({ prod }: any) => {
       setProductQuantity((productQuantity) => productQuantity - 1);
       store.dispatch({
         type: "orderSlice/updatePizzaQuantityDecrease",
-        payload: { productId: prod.id, newQuantity: quantity },
+        payload: { productToFind: prod, newQuantity: quantity },
       });
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
@@ -36,7 +36,7 @@ const PanierItem = ({ prod }: any) => {
       setProductQuantity((productQuantity) => productQuantity + 1);
       store.dispatch({
         type: "orderSlice/updatePizzaQuantityIncrease",
-        payload: { productId: prod.id, newQuantity: quantity },
+        payload: { productToFind: prod, newQuantity: quantity },
       });
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);

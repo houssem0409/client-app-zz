@@ -71,10 +71,10 @@ function RecieveFundsScreen(): React.ReactElement {
   const handleCreditCardPress = () => Linking.openURL("https://google.com");
 
   return (
-    <View style={{ flex: 1, backgroundColor: themeColors.grayBorderInput }}>
+    <View style={{ flex: 1, backgroundColor: themeColors.whiteColor }}>
 
      
-      <CustomHeader title="Recharger" />
+      <CustomHeader title="Recevoir des fonds" />
       <View style={styles.contentContainer}>
         <ScrollView
           showsHorizontalScrollIndicator={false}
@@ -125,12 +125,13 @@ function RecieveFundsScreen(): React.ReactElement {
         </ScrollView>
       </View>
       <View style={styles.buttonsContainer}>
+        <AppText fontWeight={400}>Ou vous pouvez recharger via</AppText>
         <TouchableOpacity
           testID="credit-card-touchable"
           style={[
             styles.creditCardContainer,
             {
-              backgroundColor: themeColors.yellowGold,
+              backgroundColor: themeColors.grayCancelBgBtn,
             },
           ]}
           onPress={handleCreditCardPress}

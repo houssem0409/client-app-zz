@@ -36,6 +36,8 @@ const HomeHeader = (props: any) => {
     getStatus();
   }, []);
   const state = useSelector((state: any) => state.entities.basketSlice.product);
+  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+
 
   return (
     <View style={styles.container}>
@@ -72,6 +74,8 @@ const HomeHeader = (props: any) => {
               height: "100%",
               alignItems: "flex-end",
               justifyContent: "center",
+              marginRight : 5
+
             }}
           >
             <IconMoney
@@ -93,7 +97,7 @@ const HomeHeader = (props: any) => {
               fontWeight={700}
               style={styles.WalletTotalText}
             >
-              4.700 Dt
+              {sold} Dt
             </AppText>
           </View>
         </Pressable>
@@ -148,7 +152,7 @@ const styles = StyleSheet.create({
     width: "33%",
   },
   connect: {
-    isplay: "flex",
+    display: "flex",
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",

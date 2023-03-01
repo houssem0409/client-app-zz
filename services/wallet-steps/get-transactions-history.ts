@@ -5,7 +5,6 @@ import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorag
 import { getInjectedStore } from "../../store/storeInterceptor";
 
 type Args = {
-  t: TFunction;
   page: number;
   callback: (data: any) => void;
 };
@@ -80,11 +79,11 @@ async function getTransactionsHistory(args: Args): Promise<void> {
 
     global?.toast?.hideAll();
 
-    global?.toast?.show(args.t("Connection Error"), {
+    global?.toast?.show("Connection Error", {
       type: "notification",
       data: {
         type: "error",
-        description: args.t("Check internet or try again later."),
+        description: "Check internet or try again later.",
         showCurrencyNextToTitle: false,
       },
     });

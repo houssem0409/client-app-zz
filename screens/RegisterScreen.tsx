@@ -141,9 +141,7 @@ function RegisterScreen() {
   }, [setListAddresses]);
   return (
     <View style={{ flex: 1 }}>
-      <AppText>
-        Go back
-      </AppText>
+         
       <View testID="Register-screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
           <View>

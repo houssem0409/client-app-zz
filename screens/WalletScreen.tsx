@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Dimensions, StyleSheet, View } from "react-native";
+import { Dimensions, Image, StyleSheet, View } from "react-native";
 
 import { NavigationContext } from "@react-navigation/native";
 
@@ -62,7 +62,7 @@ const WalletScreen = () => {
     <View
       style={{
         flex: 1,
-        backgroundColor: themeColors.grayBorderInput,
+        backgroundColor: themeColors.whiteColor,
       }}
     >
       <CustomHeader
@@ -75,9 +75,9 @@ const WalletScreen = () => {
       />
       <AppText
         onPress={handleShowNotifClick}
-        style={{ textAlign: "center", marginTop: 50 }}
+        style={{ textAlign: "center", marginTop: "25%" }}
       >
-        Show notif
+        Solde
       </AppText>
 
       <View style={styles.walletDetailsContainer}>
@@ -93,19 +93,36 @@ const WalletScreen = () => {
           Vous pouvez recharger ou transférer vos crédits ici
         </AppText>
       </View>
+      <View style={{height : "20%" , width : "60%" , alignSelf : "center" , marginTop : 30}}>
+      <Image
+          style={{ height: "100%", width: "100%", resizeMode: "contain" }}
+          source={require("./../assets/wallet-img.png")}
+        />
+       </View>
 
       <View style={styles.buttonsContainer}>
         <AppButton
+         color={themeColors.yellowGold}
+         textColor={themeColors.TextColor}
+         fontSize={20}
+         fontWeigth={700}
+         style={styles.button}
+         width="49%"
           withShadow={true}
-          width="49%"
           title="Recharger"
           onPress={handleReloadWalletClick}
         />
         <AppButton
-          withShadow={true}
-          width="49%"
+           color={themeColors.yellowGold}
+           textColor={themeColors.TextColor}
+           fontSize={20}
+           fontWeigth={700}
+           width="49%"
+            withShadow={true}
           title="Transférer"
           onPress={handleSendFundsWalletClick}
+          style={styles.button}
+
         />
       </View>
     </View>
@@ -126,17 +143,27 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   walletDetailsContainer: {
-    flex: 2,
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    flexBasis: "52%",
   },
   buttonsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
+    justifyContent : "center",
     paddingHorizontal: 20,
     flex: 3,
+  },
+  button: {
+    justifyContent: "center",
+    backgroundColor: themeColors.yellowGold,
+    height: 40,
+    width: "90%",
+    alignSelf: "center",
+    borderStyle: "solid",
+    borderRadius: 5,
+    color: "black",
+    marginTop : 10,
+    alignItems: "center",
   },
 });
 

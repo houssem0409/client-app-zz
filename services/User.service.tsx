@@ -187,5 +187,25 @@ export const getPizzaBySize = (name : string , size : string) => {
     });
 };
 
+export const getSolde = (data : any) => {
+  return fetch(`http://192.168.1.56:3001/wallet/sold`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      // Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify(data),
+  })
+    .then((response) => {
+      return response.json();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+
+
 
 

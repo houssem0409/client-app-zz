@@ -48,7 +48,7 @@ function AppTextInputSpecial({
           styles.input,
           style,
           {
-            backgroundColor: themeColors.grayBorderInput,
+            backgroundColor: themeColors.whiteColor,
             color: themeColors.TextColor,
           },
         ]}
@@ -67,7 +67,7 @@ function AppTextInputSpecial({
           testID="AppTextInput-icon-test-id"
           style={styles.iconStyle}
           iconName={iconDetails?.iconName}
-          color={themeColors.primaryColor}
+          color={themeColors.TextColor}
           size={22}
           onPress={iconDetails?.onIconPress}
         />

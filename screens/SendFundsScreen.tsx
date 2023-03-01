@@ -94,7 +94,7 @@ function SendFundsScreen({
 
   return (
     <View style={{ backgroundColor: themeColors.whiteColor, flex: 1 }}>
-      <CustomHeader title="Transférer" />
+      <CustomHeader title="Envoyez de l'argent" />
       <Screen>
         <Formik
           validationSchema={sendFundsValidationSchema()}
@@ -204,9 +204,7 @@ function SendFundsScreen({
                               keyboardType="number-pad"
                               value={values?.fundsToTransfer}
                               onChangeText={handleChange("fundsToTransfer")}
-                              placeholderTextColor={
-                                themeColors.profileInputBgColor
-                              }
+                              placeholderTextColor="#928F92"
                             />
 
                             <AppText
@@ -215,7 +213,7 @@ function SendFundsScreen({
                               color={
                                 values?.fundsToTransfer?.length
                                   ? themeColors.TextColor
-                                  : themeColors.yellowGold
+                                  : "#928F92"
                               }
                             >
                               {" DT"}
@@ -255,9 +253,11 @@ function SendFundsScreen({
                           placeholder="Code du récepteur"
                           value={values?.storeAddress}
                           onChangeText={handleChange("storeAddress")}
-                          inputStyle={[
+                          style={[
                             {
                               paddingRight: 50,
+                              
+                              
                             },
                             values.storeAddress &&
                               values.storeAddress.length &&
@@ -269,8 +269,11 @@ function SendFundsScreen({
                                 borderBottomRightRadius: 0,
                               },
                             values.storeAddress &&
-                              values.storeAddress.length && {
+                              values.storeAddress.length ? {
                                 borderColor: themeColors.TextColor,
+                                borderWidth: 1,
+                              }: {
+                                borderColor: themeColors.grayBorderInput,
                                 borderWidth: 1,
                               },
                           ]}
@@ -302,7 +305,7 @@ function SendFundsScreen({
                               style={[
                                 styles.addContactContainer,
                                 {
-                                  backgroundColor: themeColors.TextColor,
+                                  backgroundColor: themeColors.grayCancelBgBtn,
                                 },
                               ]}
                             >
@@ -320,14 +323,14 @@ function SendFundsScreen({
                                     onChangeText={handleChange("contactName")}
                                     placeholderTextColor={
                                       contactEditName
-                                        ? themeColors.cancelOrder
+                                        ? "#928F92"
                                         : themeColors.whiteColor
                                     }
                                     editable={contactEditName}
                                     style={[
                                       styles.addContactTextInput,
                                       {
-                                        color: themeColors.whiteColor,
+                                        color: themeColors.TextColor,
                                       },
                                     ]}
                                   />
@@ -375,8 +378,9 @@ function SendFundsScreen({
                 <View style={styles.buttonContainer}>
                   <AppButton
                     withShadow={true}
-                    style={styles.submitButtonStyle}
+                    style={styles.button}
                     title="Transférer"
+                    textColor={themeColors.whiteColor}
                     onPress={handleSubmit}
                   />
                 </View>
@@ -455,6 +459,18 @@ const styles = StyleSheet.create({
   },
   addContactTextStyle: {
     marginLeft: 5,
+  },
+  button: {
+    justifyContent: "center",
+    backgroundColor: themeColors.btnGreen,
+    height: 40,
+    width: "90%",
+    alignSelf: "center",
+    borderStyle: "solid",
+    borderRadius: 5,
+    color: "black",
+    marginTop : 10,
+    alignItems: "center",
   },
 });
 
