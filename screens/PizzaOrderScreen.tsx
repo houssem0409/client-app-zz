@@ -122,7 +122,7 @@ export const PizzaOrderScreen = () => {
             testID="Pizza-order-screen-header-test-id"
             style={styles.header}
           >
-            <HomeHeader testId="Header" props={pizzaPriceSize} />
+            <HomeHeader testId="Header" showTotal={true} />
           </View>
           <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
             <HomeHead

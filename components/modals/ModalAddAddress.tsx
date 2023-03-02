@@ -8,6 +8,7 @@ import AppText from "../Buttons/AppText";
 import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+// import Geocoder from 'react-native-geocoding';
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -22,13 +23,25 @@ const ModalAddAddress = ({
 
 
   useEffect(() => {}, []);
-
+  // Geocoder.init('AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4');
   const [region, setRegion] = useState({
     latitude: 35.825603,
     longitude: 10.608395,
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
   });
+
+  const handleSelect = async (data, details) => {
+    // const lat = details.geometry.location.lat;
+    // const lng = details.geometry.location.lng;
+    // // setLocation({ latitude: lat, longitude: lng });
+    // setRegion({
+    //   latitude: lat,
+    //   longitude: lng,
+    //   latitudeDelta: 0.0922,
+    //   longitudeDelta: 0.0421,
+    // });
+  };
 
   const submitAddress = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -203,6 +216,7 @@ const ModalAddAddress = ({
                 onPress={(data, details = null) => {
                   // 'details' is provided when fetchDetails = true
                   console.log(data, details);
+                  handleSelect (data , details)
                   setAddress(data.description);
                 }}
                 query={{
@@ -218,6 +232,8 @@ const ModalAddAddress = ({
                 ref={mapRef}
                 region={region}
                 onRegionChangeComplete={(newRegion) => {
+                  console.log("newRegion ===>" , newRegion );
+                  
                   setRegion(newRegion);
                   mapRef.current.animateToRegion(newRegion, 500);
                 }}

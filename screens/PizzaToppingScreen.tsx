@@ -54,7 +54,7 @@ export const PizzaToppingScreen = () => {
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "100%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
-            <HomeHeader props={pizzaPriceSize}  />
+            <HomeHeader showTotal={true} />
           </View>
           <View testID="Pizza-topping-head-test-id" style={styles.head}>
             <HomeHead

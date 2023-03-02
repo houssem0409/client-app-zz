@@ -7,13 +7,14 @@ import {
   Text,
   Pressable,
   PanResponder,
+  Image,
 } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 // import SVGImg from "./../assets/pizza.svg";
-import MapView from "react-native-maps";
+import MapView, { Marker } from "react-native-maps";
 import ModalStore from "../components/modals/ModalStore";
 import IconCircle from "react-native-vector-icons/FontAwesome";
 import { useWindowDimensions } from "react-native-web";
@@ -24,34 +25,53 @@ import { useCallback, useMemo } from "react";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { ScrollView, FlatList } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
+import { getAllStores } from "../services/Store.service";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
+const customIcon = require("./../assets/basilic/basilic_1.png");
 
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const isFocused = useIsFocused();
-
+  const [storeList, setStoreList] = useState([]);
+  const [error, setError] = useState(false);
+  const [success, setSuccess] = useState(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
 
   const handleSheetChanges = useCallback((index: number) => {
-    console.log("handleSheetChanges", index);
   }, []);
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
- 
-  
+
+  const doGetAllStores = () => {
+    getAllStores()
+      .then((response) => {
+        if (response.success) {
+          setStoreList(response.content);
+          setSuccess(true);
+        } else {
+          setError(true);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   useEffect(() => {
-      
-  }, [isFocused])
+    doGetAllStores();
+  }, [isFocused]);
+  const customIcon = require("./../assets/basilic/basilic_1.png");
+
+  const markerIcon = Image.resolveAssetSource(customIcon);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
           <View testID="Pizza-store-header-test-id" style={styles.header}>
-            <HomeHeader props={pizzaPriceSize} />
+            <HomeHeader showTotal={false} />
           </View>
           <View testID="Pizza-store-head-test-id" style={styles.head}>
             <HomeHead
@@ -63,7 +83,34 @@ export const PizzaStoreScreen = () => {
             testID="Pizza-store-mapView-test-id"
             style={{ height: "90%", width: "100%" }}
           >
-            <MapView style={styles.map} />
+            <MapView
+              style={styles.map}
+              initialRegion={{
+                latitude: 35.82143,
+                longitude: 10.634422,
+                latitudeDelta: 0.0922,
+                longitudeDelta: 0.0421,
+                              }}
+            >
+              {storeList.map((store, index) => (
+                <Marker
+                  key={index}
+                  coordinate={{
+                    latitude: store.adresses.latitude,
+                    longitude: store.adresses.longtitude,
+                  }}
+                  title={store.name}
+                  description={store.adresses.name}
+                  pinColor="green"
+                  style={{ height: 20, width: 20 }}
+                >
+                  <Image
+                    source={require("./../assets/BackgroundImage.png")}
+                    style={{ height: 35, width: 35, resizeMode: "contain" }}
+                  />
+                </Marker>
+              ))}
+            </MapView>
           </View>
         </View>
       </View>
@@ -88,7 +135,7 @@ export const PizzaStoreScreen = () => {
         onChange={handleSheetChanges}
       >
         <ScrollView showsVerticalScrollIndicator={false}>
-          {ListStore?.map((currentStore: Store, index: any) => (
+          {storeList?.map((currentStore: Store, index: any) => (
             <View testID="Stores-container-test-id" key={index}>
               <CardStore currentStore={currentStore} />
             </View>

@@ -80,7 +80,7 @@ export const PizzaDefaultScreen = () => {
       >
         <View style={{ height: "100%", width: "100%" }}>
           <View testID="Pizza-default-header-test-id" style={styles.header}>
-            <HomeHeader props={pizzaPriceSize} />
+            <HomeHeader showTotal={false} />
           </View>
           <View testID="Pizza-default-head-test-id" style={styles.head}>
             <HomeHead

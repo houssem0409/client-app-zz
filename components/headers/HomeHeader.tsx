@@ -16,7 +16,7 @@ import {
   totalPriceInHeader,
 } from "../../utils";
 
-const HomeHeader = (props: any) => {
+const HomeHeader = ({showTotal}: any) => {
   const { setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
@@ -48,7 +48,8 @@ const HomeHeader = (props: any) => {
       >
         <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
       </Pressable>
-
+     {showTotal ? 
+     
       <View
         style={[
           sellingType == "delivery"
@@ -62,6 +63,9 @@ const HomeHeader = (props: any) => {
           {totalPriceInHeader(state)}
         </AppText>
       </View>
+      :
+      (<></>)
+    }
       {status == "Valid" ? (
         <Pressable
           testID="btn-wallet-test-id"

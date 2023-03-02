@@ -22,6 +22,7 @@ import { isAuthenticated, totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
+import HomeHeader from "../components/headers/HomeHeader";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -130,7 +131,7 @@ export const PanierScreen = ({ navigation }: any) => {
     <View style={{ flex: 1, backgroundColor: "white" }}>
       <View testID="PanierScreen-container-test-id" style={styles.container}>
         <View testID="panier-header-test-id" style={styles.header}>
-          <PannierHeader props={pizzaPriceSize} />
+          <HomeHeader showTotal={false} />
         </View>
         <View testID="head-test-id" style={styles.head}>
           <HomeHead

@@ -6,6 +6,7 @@ import AppText from "../components/Buttons/AppText";
 import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
 
 import Facture from "../components/Facture";
+import HomeHeader from "../components/headers/HomeHeader";
 import PannierHeader from "../components/headers/PannierHeader";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
@@ -29,7 +30,7 @@ export const OrderAcceptedScreen = () => {
     >
       <View testID="screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <PannierHeader />
+          <HomeHeader showTotal={false} />
         </View>
         <View style={styles.OrderAcceptedWrapper}>
           <OrderAcceptedCard />

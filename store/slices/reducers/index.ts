@@ -5,3 +5,4 @@ export { default as locationSlice} from "./locationSlice"
 export { default as orderSlice} from "./orderSlice"
 export { default as walletSlice } from "./walletSlice";
 export { default as zzContacts } from "./zzContacts";
+export { default as storeSlice } from "./storeSlice";

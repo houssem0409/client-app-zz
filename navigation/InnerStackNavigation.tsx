@@ -1,4 +1,5 @@
 import { createStackNavigator } from "@react-navigation/stack";
+import React from "react";
 import ChatScreen from "../screens/ChatScreen";
 import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
 import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
@@ -15,6 +16,7 @@ import { RechargeScreen } from "../screens/RechargeScreen";
 import { TransferScreen } from "../screens/TransferScreen";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import  WalletScreen  from "../screens/WalletScreen";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const StackInnerPanier = createStackNavigator();
 const StackInner = createStackNavigator();
@@ -67,8 +69,11 @@ export function Root() {
   
   export function RootPizzaCycle() {
     
+  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+  React.useContext(TodoContext) as TodoContextType;
+    
     return (
-      <StackInnerHome.Navigator initialRouteName="Home">
+      <StackInnerHome.Navigator  initialRouteName={ sellingType == "delivery" ?  "Home" : "PizzaStore"}>
         <StackInnerHome.Screen
           name="Home"
           component={PizzaDefaultScreen}

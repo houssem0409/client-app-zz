@@ -2,14 +2,30 @@ import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Pressable, View , StyleSheet } from "react-native"
 import AppText from "../Buttons/AppText";
+import { useSelector, useStore } from "react-redux";
 
+import { Store } from "redux";
 
 import IconStore from "react-native-vector-icons/FontAwesome5";
 const CardStore = ({currentStore} : any) => {
     const navigation: any = React.useContext(NavigationContext);
 
+    const store = useStore() as Store;
+
+    const doChooseStore = () => {
+      try {
+        store.dispatch({
+          type: "storeSlice/setStore",
+          payload: { currentStore: currentStore },
+        });
+        navigation.navigate('Home')
+      } catch (error) {
+        console.log("errorrrr ------------------------------------", error);
+      }
+    }
+
     return(
-        <Pressable testID="store-Card-test-id" onPress={() => navigation.navigate('Home') }>
+        <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
         <View style={styles.storeWrapper}>
           <View style={{ width: "20%", margin: 15 }}>
             <View style={styles.BigCircle}></View>
@@ -23,7 +39,7 @@ const CardStore = ({currentStore} : any) => {
               {currentStore.name}
             </AppText>
             <AppText testID="store-address-test-id" fontSize={13} fontWeight={400}>
-              {currentStore.address}
+              {currentStore.adresses.name}
             </AppText>
           </View>
         </View>

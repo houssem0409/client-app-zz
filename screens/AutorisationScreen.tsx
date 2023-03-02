@@ -20,11 +20,13 @@ function AutorisationScreen() {
    
   async function getLocation() {
     
+    
     let { status } = await Location.requestForegroundPermissionsAsync();
+    
     if (status !== 'granted') {
       console.log('Permission to access location was denied');
     }
-     
+    
     const location = await Location.getCurrentPositionAsync({});
     
     setStateLocation(location);

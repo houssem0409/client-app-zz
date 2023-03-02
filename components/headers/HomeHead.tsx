@@ -12,6 +12,7 @@ import AppSwitch from "../Buttons/AppSwitchButton";
 import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { useSelector } from "react-redux";
 
 const HomeHead = ({ setModelHiddenAddress }: any) => {
   const navigation: any = React.useContext(NavigationContext);
@@ -46,6 +47,8 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
         console.log(error.message);
       });
   };
+
+  const store = useSelector((state: Storage) => state.entities.storeSlice.store);
   useEffect(() => {
     if (isAuthenticated) {
       doGetProfileInfo().then(() => {});
@@ -55,6 +58,10 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
       );
     }
   }, []);
+
+  function isObjEmpty (obj) {
+    return Object.keys(obj).length === 0;
+}
 
   return (
     <View
@@ -90,16 +97,30 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
           <AppText fontSize={10} fontWeight={700} style={styles.title}>
             {sellingType == "delivery" ? delivery : pickup}
           </AppText>
-          {isAuthenticated ? (
-            <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              {selectedAddress?.name}
-            </AppText>
-          ) : (
-            <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              Veillez autoriser la localisation ou entrez l'addresse de
-              livraison
-            </AppText>
-          )}
+          {sellingType == "delivery" ? 
+
+            isAuthenticated ? (
+              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+                {selectedAddress?.name}
+              </AppText>
+            ) : (
+              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+                Veillez autoriser la localisation ou entrez l'addresse de
+                livraison
+              </AppText>
+            )
+          : 
+            !isObjEmpty(store) ? (
+              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+                {store?.name} {' '}
+                {store?.adresses?.name}
+              </AppText>
+            ) : (
+              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+                Veillez selectionnez un store !
+              </AppText>
+            )
+          }
         </View>
       </View>
       <View style={styles.editView}>

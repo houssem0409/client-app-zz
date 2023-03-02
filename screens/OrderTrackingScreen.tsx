@@ -8,6 +8,7 @@ import AppButton from "../components/Buttons/AppButton";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
+import HomeHeader from "../components/headers/HomeHeader";
 
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
@@ -24,7 +25,7 @@ export const OrderTrackingScreen = () => {
     <View style={{ flex: 1, backgroundColor: "white" }}>
       <View testID="order-tracking-container-test-id" style={styles.container}>
         <View testID="header-test-id" style={styles.header}>
-          <PannierHeader />
+          <HomeHeader showTotal={false} />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
           <OrderStatusWrapperCard />
