@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable, Text } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -13,6 +13,7 @@ import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
+import { array } from "yup";
 
 const HomeHead = ({ setModelHiddenAddress }: any) => {
   const navigation: any = React.useContext(NavigationContext);
@@ -28,7 +29,25 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     React.useContext(TodoContext) as TodoContextType;
   const delivery = "Delivery";
   const pickup = "Pickup";
+  const location = useSelector(
+    (state: any) => state.entities.locationSlice.user
+  );
+  const getAddressFromApi = async (latitude: any, longitude: any) => {
+    try {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
+      );
+      const result = await response.json();
 
+      setSelectedAddress({
+        name: result.results[0].formatted_address.substring(1, 45),
+        latitude: latitude,
+        longtitude: longitude,
+      });
+    } catch (error) {
+      console.log("error get address from map ", error);
+    }
+  };
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
 
@@ -36,32 +55,46 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
       .then((response) => {
         if (response.success) {
           setProfileInfo(response.content.client);
-          setSelectedAddress(
-            response.content.client.adresses?.find(
-              (addrs) => addrs.isSelected == true
-            )
-          );
+          if (response.content.client.adresses) {
+            setSelectedAddress(
+              response.content.client.adresses?.find(
+                (addrs) => addrs.isSelected == true
+              )
+            );
+          } else if (location.latitude !== "" && location.longitude !== "") {
+            getAddressFromApi(location.latitude, location.longtitude);
+
+            setSelectedAddress([]);
+          }
         }
       })
       .catch((error) => {
-        console.log(error.message);
+        console.log(error);
       });
   };
 
-  const store = useSelector((state: Storage) => state.entities.storeSlice.store);
+  const store = useSelector(
+    (state: Storage) => state.entities.storeSlice.store
+  );
+
+  const pencilEditClick = () => {
+    if (sellingType == "delivery") {
+      setModelHiddenAddress(true);
+    } else {
+      navigation.navigate("PizzaStore");
+    }
+  };
   useEffect(() => {
     if (isAuthenticated) {
-      doGetProfileInfo().then(() => {});
-
-      setSelectedAddress(
-        profileInfo.adresses.find((addr) => addr.isSelected == true)
-      );
+      doGetProfileInfo();
     }
   }, []);
 
-  function isObjEmpty (obj) {
+  function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
-}
+  }
+
+  console.log("selectedAddress", selectedAddress);
 
   return (
     <View
@@ -97,37 +130,67 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
           <AppText fontSize={10} fontWeight={700} style={styles.title}>
             {sellingType == "delivery" ? delivery : pickup}
           </AppText>
-          {sellingType == "delivery" ? 
-
-            isAuthenticated ? (
+          {sellingType == "delivery" ? (
+            isAuthenticated && typeof selectedAddress?.name !== "undefined" ? (
               <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
                 {selectedAddress?.name}
               </AppText>
             ) : (
-              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-                Veillez autoriser la localisation ou entrez l'addresse de
-                livraison
-              </AppText>
+              <View
+                style={{
+                  flexDirection: "row",
+                  width: "100%",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <AppText
+                  fontSize={10}
+                  fontWeight={400}
+                  style={styles.paragraphe}
+                >
+                  Veillez autoriser la localisation ou entrez l'addresse de
+                  livraison
+                </AppText>
+                <Pressable
+                  style={{
+                    width: 60,
+                    height: 30,
+                    backgroundColor: "pink",
+                    justifyContent: "center",
+                    borderRadius: 16,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 10,
+                      fontWeight: "700",
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                    }}
+                  >
+                    Autorisé
+                  </Text>
+                </Pressable>
+              </View>
             )
-          : 
-            !isObjEmpty(store) ? (
-              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-                {store?.name} {' '}
-                {store?.adresses?.name}
-              </AppText>
-            ) : (
-              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-                Veillez selectionnez un store !
-              </AppText>
-            )
-          }
+          ) : !isObjEmpty(store) ? (
+            <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+              {store?.name} {store?.adresses?.name}
+            </AppText>
+          ) : (
+            <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+              Veillez selectionnez un store !
+            </AppText>
+          )}
         </View>
       </View>
       <View style={styles.editView}>
         <Pressable
           testID="edit-btn-test-id"
           style={styles.pencilView}
-          onPress={() => setModelHiddenAddress(true)}
+          onPress={() => pencilEditClick()}
         >
           <IconPencil name="edit-3" size={22} />
         </Pressable>
@@ -155,7 +218,7 @@ const styles = StyleSheet.create({
   },
   addressView: {
     height: "80%",
-    width: "45%",
+    width: "55%",
     display: "flex",
     flexDirection: "row",
     alignSelf: "center",
@@ -192,6 +255,7 @@ const styles = StyleSheet.create({
   paragraphe: {
     fontSize: 10,
     fontWeight: "400",
+    width: "78%",
   },
   textView: {
     justifyContent: "center",

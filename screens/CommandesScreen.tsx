@@ -102,31 +102,34 @@ export const dataOnTheWay = [
     },
     total: "16.200",
   },
-
 ];
 
 export const CommandesScreen = ({ navigation }: any) => {
-    const [allOrders , setAllOrders] = useState([])
-    const isFocused = useIsFocused();
-     const [onTheWayOrders , setOnTheWayOrders] = useState([])
-     const [historyOrders , setHistoryOrders] = useState([])
+  const [allOrders, setAllOrders] = useState([]);
+  const isFocused = useIsFocused();
+  const [onTheWayOrders, setOnTheWayOrders] = useState([]);
+  const [historyOrders, setHistoryOrders] = useState([]);
 
-     const getAllOwnOrder = async () => {
-    const phone = await getFromSecureStorage("phoneNumber")
+  const getAllOwnOrder = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
     getOrders(phone).then((response) => {
-      if(response.success){
-        setAllOrders(response.content)
-        setHistoryOrders(response.content.filter((order : any) => order.Status == "delivered"))
-        setOnTheWayOrders(response.content.filter((order : any) => order.Status == "notAssigned"))
-        
+      console.log("response ====>",response.content.length);
+      
+      if (response.success) {
+        // setAllOrders(response.content);
+        setHistoryOrders(
+          response.content.filter((order: any) => order?.Status == "delivered")
+        );
+        setOnTheWayOrders(
+          response.content.filter((order: any) => order?.Status == "notAssigned")
+        );
       }
-
-    })
-  }
+    });
+  };
 
   useEffect(() => {
-      getAllOwnOrder()
-  }, [isFocused] )
+    getAllOwnOrder();
+  }, [isFocused]);
 
   return (
     <View testID="container-commandes-test-id" style={styles.container}>
@@ -144,13 +147,13 @@ export const CommandesScreen = ({ navigation }: any) => {
         <Icon name="left" size={20} color="black" />
       </Pressable>
       <ScrollView>
-      <View
-        style={{
-          height: "100%",
-          width: "100%",
-        }}
-      >
-          <View testID="commandes-screen-on-the-way-head-test-id" >
+        <View
+          style={{
+            height: "100%",
+            width: "100%",
+          }}
+        >
+          <View testID="commandes-screen-on-the-way-head-test-id">
             <AppText
               fontSize={22}
               fontWeight={700}
@@ -165,10 +168,8 @@ export const CommandesScreen = ({ navigation }: any) => {
             </View>
           </View>
 
-          <View
-            testID="commandes-screen-on-the-way-component-test-id"
-          >
-            <ListCommandesOnTheWay data={onTheWayOrders}/>
+          <View testID="commandes-screen-on-the-way-component-test-id">
+            <ListCommandesOnTheWay data={onTheWayOrders} />
           </View>
 
           <View
@@ -179,13 +180,11 @@ export const CommandesScreen = ({ navigation }: any) => {
               Historique
             </AppText>
           </View>
-          <View
-            testID="commandes-screen-historique-components-test-id"
-          >
+          <View testID="commandes-screen-historique-components-test-id">
             <ListCommandesHistorique data={historyOrders} />
           </View>
-      </View>
-        </ScrollView>
+        </View>
+      </ScrollView>
     </View>
   );
 };
@@ -196,7 +195,6 @@ const styles = StyleSheet.create({
     height: "100%",
   },
   HistoriqueText: {
-
     fontSize: 12,
     fontWeight: "400",
     alignSelf: "center",

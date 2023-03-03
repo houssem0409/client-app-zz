@@ -3,8 +3,13 @@ import { Text, StyleSheet, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
-import { pizzaComposition } from "../utils";
+import { pizzaComposition, totalPrice, totalPriceInHeader } from "../utils";
 const CardCommande = ({ onTheWay, order }: any) => {
+  console.log("order",order);
+  const timestamp = "2023-03-03T15:36:39.686Z";
+  const date = new Date(order?.updatedAt);
+  const formattedDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+  console.log(formattedDate);
   return (
     <View
       testID="container"
@@ -24,20 +29,13 @@ const CardCommande = ({ onTheWay, order }: any) => {
       <View style={styles.dateView}>
         <AppText
           testID="order-day-test-id"
-          fontSize={18}
-          fontWeight={700}
+          fontSize={14}
+          fontWeight={400}
           style={styles.highSizeText}
         >
-          {order?.day}
+         {formattedDate}
         </AppText>
-        <AppText
-          testID="order-mounth-test-id"
-          fontSize={18}
-          fontWeight={700}
-          style={styles.highSizeText}
-        >
-          {order?.month}
-        </AppText>
+     
       </View>
       <View style={{ width: 150 }}>
         <AppText
@@ -54,7 +52,7 @@ const CardCommande = ({ onTheWay, order }: any) => {
           fontSize={12}
           style={styles.smallText}
         >
-          {pizzaComposition(order)}
+          {totalPriceInHeader(order?.orderLine)}
         </AppText>
         <AppText fontWeight={400} fontSize={12} style={styles.smallText}>
           N452 Rue Cote d'Azure -
@@ -81,9 +79,9 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "space-evenly",
     alignItems: "center",
-    marginBottom : 10
+    marginBottom: 10,
   },
-  dateView: { height: "100%", justifyContent: "flex-start", marginTop: 32 },
+  dateView: { height: "100%", justifyContent: "flex-start", marginTop: 32 , width : "25%" },
   viewSolde: { height: "100%", justifyContent: "flex-start", marginTop: 35 },
   highSizeText: {
     fontSize: 18,

@@ -5,7 +5,6 @@ import { themeColors } from "../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
-import PannierHeader from "../components/headers/PannierHeader";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
@@ -20,6 +19,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
 import { isAuthenticated, totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
+import Geocoder from "react-native-geocoding";
 
 import { Store } from "redux";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -54,6 +54,12 @@ export const PanierScreen = ({ navigation }: any) => {
   const [successOrder, setSuccessOrder] = useState(false);
 
   const state = useSelector((state: any) => state.entities.orderSlice.product);
+  const currentStore = useSelector(
+    (state: any) => state.entities.storeSlice.store
+  );
+  console.log("currentSore ==>", currentStore);
+  const location = useSelector((state: any) => state.entities.locationSlice.user);
+  Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
@@ -63,69 +69,143 @@ export const PanierScreen = ({ navigation }: any) => {
       .then((response) => {
         if (response.success) {
           setProfileInfo(response.content.client);
-          setSelectedAddress(
-            response.content.client.adresses?.find(
-              (addrs) => addrs.isSelected == true
-            )
-          );
+          if (response.content.client.adresses) {
+            setSelectedAddress(
+              response.content.client.adresses?.find(
+                (addrs) => addrs.isSelected == true
+              )
+            );
+          } else if(location.latitude !== "" && location.longitude !== "") {
+            getAddressFromApi(location.latitude , location.longtitude)
+            
+            setSelectedAddress([]);
+          }else{
+            global?.toast?.show("Error has occured !", {
+              type: "notification",
+              data: {
+                type: "error",
+                description: "please autorise your location",
+                showCurrencyNextToTitle: false,
+              },
+            });
+          }
         }
       })
       .catch((error) => {
         console.log(error);
       });
   };
+  console.log("selected address )===>", selectedAddress);
+  const getAddressFromApi = async (latitude: any, longitude: any) => {
+    try {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
+      );
+      const result = await response.json();
 
+      setSelectedAddress({name : result.results[0].formatted_address.substring(1, 45) , latitude : latitude , longtitude : longitude});
+     
+    } catch (error) {
+      console.log("error get address from map ", error);
+    }
+  };
   const doAddOrder = () => {
-    addOrder({
-      order: {
-        Client: {
-          FullName: profileInfo?.FullName,
-          phoneNumber: profileInfo.phoneNumber,
-          address: {
-            name: selectedAddress?.name,
-            latitude: selectedAddress?.latitude,
-            longtitude: selectedAddress?.longtitude,
+    console.log("selling type  ====> ", sellingType);
+     console.log(profileInfo?.FullName);
+     
+    if (sellingType == "delivery") {
+      addOrder({
+        order: {
+          Client: {
+            FullName: typeof profileInfo?.FullName != "undefined" ? profileInfo?.FullName : "client"  ,
+            phoneNumber: profileInfo.phoneNumber,
+            address: {
+              name: selectedAddress?.name,
+              latitude: selectedAddress?.latitude,
+              longtitude: selectedAddress?.longtitude,
+            },
           },
+          Store: {
+            name: "Pizza Store",
+          },
+          OrderType: "delivery",
+          deliveryFees: 3,
+          totalCost: totalPrice(state),
+          Status: "NOTASSIGNED",
         },
-        Store: {
-          name: "Pizza Store",
-        },
-        deliveryFees: 3,
-        totalCost: totalPrice(state),
-        Status: "NOTASSIGNED",
-      },
 
-      orderLine: { product: state },
-    })
-      .then((response) => {
-        if (response?.success) {
-          setSuccessOrder(true);
-          try {
-            store.dispatch({
-              type: "orderSlice/delete",
-              payload: { selectedPiza: {} },
-            });
-          } catch (error) {
-            console.log("errorrrr ------------------------------------", error);
-          }
-          navigation.navigate("ValidPayement");
-        }
+        orderLine: { product: state },
       })
-      .catch((error) => {
-        console.log(error);
-      });
+        .then((response) => {
+          if (response?.success) {
+            setSuccessOrder(true);
+            try {
+              store.dispatch({
+                type: "orderSlice/delete",
+                payload: { selectedPiza: {} },
+              });
+            } catch (error) {
+              console.log(
+                "errorrrr ------------------------------------",
+                error
+              );
+            }
+            navigation.navigate("ValidPayement");
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    } else {
+      addOrder({
+        order: {
+          Client: {
+            FullName: typeof profileInfo?.FullName != "undefined" ? profileInfo?.FullName : "client"  ,
+            phoneNumber: profileInfo.phoneNumber,
+            address: {
+              name: selectedAddress?.name,
+              latitude: selectedAddress?.latitude,
+              longtitude: selectedAddress?.longtitude,
+            },
+          },
+          Store: {
+            name: currentStore.name,
+          },
+          OrderType: "pickup",
+          deliveryFees: 3,
+          totalCost: totalPrice(state),
+          Status: "NOTASSIGNED",
+        },
+
+        orderLine: { product: state },
+      })
+        .then((response) => {
+          if (response?.success) {
+            setSuccessOrder(true);
+            try {
+              store.dispatch({
+                type: "orderSlice/delete",
+                payload: { selectedPiza: {} },
+              });
+            } catch (error) {
+              console.log(
+                "errorrrr ------------------------------------",
+                error
+              );
+            }
+            navigation.navigate("ValidPayement");
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
   };
 
   useEffect(() => {
     setProductListState(state);
     doGetProfileInfo();
-    if (isAuthenticated) {
-      doGetProfileInfo().then(() => {});
-
-      setSelectedAddress(
-        profileInfo.adresses.find((addr) => addr.isSelected == true)
-      );
-    }
+   
   }, [isFocused]);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>

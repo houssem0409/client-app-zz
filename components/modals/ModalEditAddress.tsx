@@ -57,7 +57,13 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
     const data = await getFromSecureStorage("phoneNumber");
     getAddresses(data).then((response) => {
       if (response.success) {
-        setListAddresses(response.content.addresses);
+        if(response.content.addresse){
+
+          setListAddresses(response.content.addresses);
+        }else{
+          setListAddresses([]);
+          
+        }
       }
     }).catch(error => {
       console.log(error);
@@ -123,12 +129,15 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
           </Pressable>
         </View>
         <View style={[styles.container]}>
-          <ListAddress
-            data={listAddresses}
-            setModelHiddenAddAddress={setModelHiddenAddAddress}
-            doDeleteAddress={doDeleteAddress}
-            doUpdateStatusAddress={doUpdateStatusAddress}
-          />
+
+            <ListAddress
+              data={listAddresses}
+              setModelHiddenAddAddress={setModelHiddenAddAddress}
+              doDeleteAddress={doDeleteAddress}
+              doUpdateStatusAddress={doUpdateStatusAddress}
+            />
+
+         
         </View>
       </View>
       <View>

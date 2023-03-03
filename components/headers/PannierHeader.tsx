@@ -1,138 +1,138 @@
-import React from "react";
-import { Text, StyleSheet, View, Pressable, Image } from "react-native";
+// import React from "react";
+// import { Text, StyleSheet, View, Pressable, Image } from "react-native";
 
-import Icon from "react-native-vector-icons/Entypo";
-import IconCircle from "react-native-vector-icons/AntDesign";
-import IconMoney from "react-native-vector-icons/FontAwesome5";
-import { themeColors } from "../../utils/Theme/Colors";
-import { NavigationContext } from "@react-navigation/native";
-import AppText from "../Buttons/AppText";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { useSelector } from "react-redux";
-import { OnepizzaZZPriceCaluculate, totalPrice, totalPriceInHeader } from "../../utils";
+// import Icon from "react-native-vector-icons/Entypo";
+// import IconCircle from "react-native-vector-icons/AntDesign";
+// import IconMoney from "react-native-vector-icons/FontAwesome5";
+// import { themeColors } from "../../utils/Theme/Colors";
+// import { NavigationContext } from "@react-navigation/native";
+// import AppText from "../Buttons/AppText";
+// import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+// import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+// import { useSelector } from "react-redux";
+// import { OnepizzaZZPriceCaluculate, totalPrice, totalPriceInHeader } from "../../utils";
 
-const PanierHeader = (props: any) => {
-  const { setSellingType, sellingType } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
-  const navigation: any = React.useContext(NavigationContext);
-  const [status, setStatus] = React.useState("");
+// const PanierHeader = (props: any) => {
+//   const { setSellingType, sellingType } = React.useContext(
+//     TodoContext
+//   ) as TodoContextType;
+//   const navigation: any = React.useContext(NavigationContext);
+//   const [status, setStatus] = React.useState("");
 
-  const getStatus = async () => {
-    const data = await getFromSecureStorage("accountStatus");
-    const token = await getFromSecureStorage("token");
-    if (data == "Valid") {
-      setStatus("Valid");
-    } else {
-      setStatus("");
-    }
-  };
-  React.useEffect(() => {
-    getStatus();
-  }, []);
+//   const getStatus = async () => {
+//     const data = await getFromSecureStorage("accountStatus");
+//     const token = await getFromSecureStorage("token");
+//     if (data == "Valid") {
+//       setStatus("Valid");
+//     } else {
+//       setStatus("");
+//     }
+//   };
+//   React.useEffect(() => {
+//     getStatus();
+//   }, []);
 
-  const state = useSelector((state: any) => state.entities.basketSlice.product);
+//   const state = useSelector((state: any) => state.entities.basketSlice.product);
 
-  return (
-    <View style={styles.container}>
-      <Pressable
-        testID="open-drawer-test-id"
-        onPress={() => navigation.openDrawer()}
-        style={{ alignItems: "center", justifyContent: "center", width: "30%" }}
-      >
-        <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
-      </Pressable>
+//   return (
+//     <View style={styles.container}>
+//       <Pressable
+//         testID="open-drawer-test-id"
+//         onPress={() => navigation.openDrawer()}
+//         style={{ alignItems: "center", justifyContent: "center", width: "30%" }}
+//       >
+//         <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
+//       </Pressable>
 
      
-      {status == "Valid" ? (
-        <Pressable
-          testID="btn-wallet-test-id"
-          style={styles.card}
-          onPress={() => navigation.navigate("RootWallet")}
-        >
-          <View style={{width : "50%", height : "100%"  ,alignItems : "flex-end" , justifyContent : "center"}}>
+//       {status == "Valid" ? (
+//         <Pressable
+//           testID="btn-wallet-test-id"
+//           style={styles.card}
+//           onPress={() => navigation.navigate("RootWallet")}
+//         >
+//           <View style={{width : "50%", height : "100%"  ,alignItems : "flex-end" , justifyContent : "center"}}>
 
-          <IconMoney name="money-check" size={20} color="black" style={{justifyContent : "flex-end"  }}  />
-          </View>
-          <View style={{width : "50%"  , justifyContent : "flex-start" , alignItems : "flex-start"}}>
+//           <IconMoney name="money-check" size={20} color="black" style={{justifyContent : "flex-end"  }}  />
+//           </View>
+//           <View style={{width : "50%"  , justifyContent : "flex-start" , alignItems : "flex-start"}}>
 
-          <AppText
-            fontSize={10}
-            fontWeight={700}
-            style={styles.WalletTotalText}
-          >
-            4.700 Dt
-          </AppText>
-          </View>
+//           <AppText
+//             fontSize={10}
+//             fontWeight={700}
+//             style={styles.WalletTotalText}
+//           >
+//             4.700 Dt
+//           </AppText>
+//           </View>
 
-        </Pressable>
-      ) : (
-        <Pressable
-          style={styles.connect}
-          onPress={() => navigation.navigate("Login")}
-        >
-          <Image
-            style={{ height: "50%", width: "50%", resizeMode: "contain" }}
-            source={require("./../../assets/connect.png")}
-          />
-          <AppText
-            color={themeColors.cancelOrder}
-            fontSize={12}
-            fontWeight={700}
-          >
-            Connect
-          </AppText>
-        </Pressable>
-      )}
-    </View>
-  );
-};
+//         </Pressable>
+//       ) : (
+//         <Pressable
+//           style={styles.connect}
+//           onPress={() => navigation.navigate("Login")}
+//         >
+//           <Image
+//             style={{ height: "50%", width: "50%", resizeMode: "contain" }}
+//             source={require("./../../assets/connect.png")}
+//           />
+//           <AppText
+//             color={themeColors.cancelOrder}
+//             fontSize={12}
+//             fontWeight={700}
+//           >
+//             Connect
+//           </AppText>
+//         </Pressable>
+//       )}
+//     </View>
+//   );
+// };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    height: "100%",
-    width: "100%",
-    padding: 5,
-    marginTop: 10,
-  },
-  total: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    alignItems: "center",
-    height: 33,
-    width: 119,
-    borderRadius: 8,
-  },
-  card: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    alignItems: "center",
-    height: 33,
-    width: "33%",
-  },
-  connect: {
-    isplay: "flex",
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    alignItems: "center",
-    height: 33,
-    width: "25%",
-  },
-  totalText: {
-    fontSize: 14,
-    lineHeight: 16,
-    marginLeft: 3,
-  },
-  WalletTotalText: {
-    fontSize: 10,
-    lineHeight: 16,
-  },
-});
-export default PanierHeader;
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     alignItems: "center",
+//     height: "100%",
+//     width: "100%",
+//     padding: 5,
+//     marginTop: 10,
+//   },
+//   total: {
+//     display: "flex",
+//     flexDirection: "row",
+//     justifyContent: "space-around",
+//     alignItems: "center",
+//     height: 33,
+//     width: 119,
+//     borderRadius: 8,
+//   },
+//   card: {
+//     display: "flex",
+//     flexDirection: "row",
+//     justifyContent: "flex-end",
+//     alignItems: "center",
+//     height: 33,
+//     width: "33%",
+//   },
+//   connect: {
+//     isplay: "flex",
+//     flexDirection: "row",
+//     justifyContent: "flex-end",
+//     alignItems: "center",
+//     height: 33,
+//     width: "25%",
+//   },
+//   totalText: {
+//     fontSize: 14,
+//     lineHeight: 16,
+//     marginLeft: 3,
+//   },
+//   WalletTotalText: {
+//     fontSize: 10,
+//     lineHeight: 16,
+//   },
+// });
+// export default PanierHeader;

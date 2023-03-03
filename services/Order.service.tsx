@@ -20,8 +20,9 @@ export const addOrder = (data: any) => {
       });
   };
 
-
   export const getOrders = (phoneNumber: any) => {
+    console.log("/Orders/Client/{phoneNumber}", phoneNumber);
+    
     return fetch(`http://192.168.1.56:3001/Orders/Client/${phoneNumber}`, {
       method: "GET",
       headers: {
@@ -29,7 +30,7 @@ export const addOrder = (data: any) => {
         "Content-Type": "application/json",
       },
     })
-      .then((response) => {
+      .then((response) => {        
         return response.json();
       })
       .catch((err) => {

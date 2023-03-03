@@ -8,7 +8,9 @@ import AppText from "../Buttons/AppText";
 import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-// import Geocoder from 'react-native-geocoding';
+import Geocoder from "react-native-geocoding";
+import { Icon } from "react-native-vector-icons/Icon";
+import IconClose from "react-native-vector-icons/AntDesign";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -21,9 +23,7 @@ const ModalAddAddress = ({
   const mapRef = useRef(null);
   const ref = useRef<any>();
 
-
-  useEffect(() => {}, []);
-  // Geocoder.init('AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4');
+  Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const [region, setRegion] = useState({
     latitude: 35.825603,
     longitude: 10.608395,
@@ -32,15 +32,25 @@ const ModalAddAddress = ({
   });
 
   const handleSelect = async (data, details) => {
+    Geocoder.from(data.description)
+      .then((response) => {
+        const { lat, lng } = response.results[0].geometry.location;
+        console.log(`Latitude: ${lat}, Longitude: ${lng}`);
+        setRegion({
+          latitude: lat,
+          longitude: lng,
+          latitudeDelta: 0.0922,
+          longitudeDelta: 0.0421,
+        });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+    // console.log("details geo ====> " , details);
     // const lat = details.geometry.location.lat;
     // const lng = details.geometry.location.lng;
-    // // setLocation({ latitude: lat, longitude: lng });
-    // setRegion({
-    //   latitude: lat,
-    //   longitude: lng,
-    //   latitudeDelta: 0.0922,
-    //   longitudeDelta: 0.0421,
-    // });
+
+    // setLocation({ latitude: lat, longitude: lng });
   };
 
   const submitAddress = async () => {
@@ -56,16 +66,18 @@ const ModalAddAddress = ({
             longtitude: region.longitude,
           },
         ],
-      }).then((response) => {
-        if (response.success) {
-          setShowSuccess(true);
-          setListAddresses(response?.content?.address);
-        } else {
-          setShowError(true);
-        }
-      }).catch(error => {
-        console.log(error);
-    })
+      })
+        .then((response) => {
+          if (response.success) {
+            setShowSuccess(true);
+            setListAddresses(response?.content?.address);
+          } else {
+            setShowError(true);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     } else {
       addAddress({
         phoneNumber: phone,
@@ -77,22 +89,23 @@ const ModalAddAddress = ({
             longtitude: region.longitude,
           },
         ],
-      }).then((response) => {
-        if (response.success) {
-          setShowSuccess(true);
+      })
+        .then((response) => {
+          if (response.success) {
+            setShowSuccess(true);
 
-          setListAddresses(response?.content?.address);
-        } else {
-          setShowError(true);
-        }
-      }).catch(error => {
-        console.log(error);
-    })
+            setListAddresses(response?.content?.address);
+          } else {
+            setShowError(true);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     }
   };
 
   const getAddressFromApi = async (latitude: any, longitude: any) => {
-
     try {
       const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
@@ -115,18 +128,21 @@ const ModalAddAddress = ({
         typeof state.latitude == "number" &&
         typeof state.longtitude == "number"
       ) {
-        setRegion({
-          latitude: state.latitude,
-          longitude: state.longtitude,
-          latitudeDelta: 0.0922,
-          longitudeDelta: 0.0421,
-        });
+        // setRegion({
+        //   latitude: state.latitude,
+        //   longitude: state.longtitude,
+        //   latitudeDelta: 0.0922,
+        //   longitudeDelta: 0.0421,
+        // });
         getAddressFromApi(state.latitude, state.longtitude);
       }
     }
 
     return;
   }, []);
+  const handleClearInput = () => {
+    ref.current?.clear();
+  };
 
   useEffect(() => {
     if (showSuccess) {
@@ -183,47 +199,56 @@ const ModalAddAddress = ({
             testID="container-add-address-test-id"
             style={styles.modalWrapper}
           >
-            <Text style={styles.addressText}>Address </Text>
             <View
               style={{
                 height: "100%",
                 width: "90%",
                 alignSelf: "center",
                 position: "absolute",
-                justifyContent: "center",
+                justifyContent: "flex-start",
                 zIndex: 2,
-                marginTop: 35,
               }}
             >
-              <GooglePlacesAutocomplete
-                ref={ref}
-                styles={{
-                  textInputContainer: {
-                    borderWidth: 2,
-                    borderRadius: 6,
-                    borderColor: "#A5A5A5",
-                  },
-                  textInput: {
-                    height: 38,
-                    color: "#5d5d5d",
-                    fontSize: 16,
-                  },
-                  predefinedPlacesDescription: {
-                    color: "#1faadb",
-                  },
+              <Text style={styles.addressText}>Address </Text>
+              <View
+                style={{
+                  flexDirection: "row",
+                  borderWidth: 2,
+                  borderRadius: 6,
+                  borderColor: "#A5A5A5",
                 }}
-                placeholder="Search"
-                onPress={(data, details = null) => {
-                  // 'details' is provided when fetchDetails = true
-                  console.log(data, details);
-                  handleSelect (data , details)
-                  setAddress(data.description);
-                }}
-                query={{
-                  key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
-                  language: "fr",
-                }}
-              />
+              >
+                <GooglePlacesAutocomplete
+                  ref={ref}
+                  styles={{
+                    textInput: {
+                      height: 38,
+                      color: "#5d5d5d",
+                      fontSize: 16,
+                    },
+                    predefinedPlacesDescription: {
+                      color: "#1faadb",
+                    },
+                  }}
+                  placeholder="Search"
+                  onPress={(data, details = null) => {
+                    // 'details' is provided when fetchDetails = true
+                    console.log("data , details ====>", data, details);
+                    handleSelect(data, details);
+                    setAddress(data.description);
+                  }}
+                  query={{
+                    key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
+                    language: "fr",
+                  }}
+                />
+                <IconClose
+                  name="close"
+                  size={18}
+                  style={{ alignSelf: "flex-start" , marginTop : 12 }}
+                  onPress={() => handleClearInput()}
+                />
+              </View>
             </View>
 
             <View style={styles.mapWrapper}>
@@ -232,8 +257,8 @@ const ModalAddAddress = ({
                 ref={mapRef}
                 region={region}
                 onRegionChangeComplete={(newRegion) => {
-                  console.log("newRegion ===>" , newRegion );
-                  
+                  console.log("newRegion ===>", newRegion);
+
                   setRegion(newRegion);
                   mapRef.current.animateToRegion(newRegion, 500);
                 }}
@@ -273,7 +298,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 16,
     backgroundColor: "pink",
-    marginTop: 60,
+    marginTop: 90,
   },
   modalWrapper: { height: "50%", width: "100%" },
   addressText: {
