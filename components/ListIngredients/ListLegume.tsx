@@ -1,10 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 
 import LegumeCard from "../ingredients/LegumeCard";
-import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
 import {
-  getIngrediants,
   getListIngrediant,
 } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
@@ -12,15 +10,12 @@ import Topping from "../../utils/interfaces/Topping";
 
 const ListLegume = ({
   setClickedCheese,
-  clickedCheese,
-  ingrediantList,
-  setIngrediantList,
+  clickedCheese
+
 }: any) => {
-  const [pizzaQuantity, setPizzaQuantity] = useState(1);
   const [listVegtables, setListVegtables] = useState<Topping[]>([]);
   const [myQuantity, setMyQuantity] = useState(0);
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
-  const scrollView = useRef();
 
   const doGetListCheese = () => {
     getListIngrediant("vegtables").then((response) => {

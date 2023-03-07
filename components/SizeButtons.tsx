@@ -1,7 +1,7 @@
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
-const SizeButtons = ({ selectedPiza, sellingType, handlePizzaSize , pizzaPriceSize }: any) => {
+const SizeButtons = ({ sellingType, handlePizzaSize , pizzaPriceSize }: any) => {
   return (
     <View testID="container-test-id" style={styles.sizesView}>
       <Pressable

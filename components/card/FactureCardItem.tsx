@@ -25,11 +25,11 @@ const FactureCardItem = ({ pizza }: any) => {
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
           Topping :
         </AppText>
-        {pizza.ingrediant.map((ing: Ingrediant, index: any) => (
+        {  pizza.ingrediant.length > 0 ? pizza.ingrediant.map((ing: Ingrediant, index: any) => (
           <View testID="list-ingrediants-test-id" key={index}>
             <IngrediantFactureItem ing={ing} />
           </View>
-        ))}
+        )) : <></>}
         <View
           style={{
             display: "flex",

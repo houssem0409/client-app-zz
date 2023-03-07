@@ -11,9 +11,9 @@ export const RechargeScreen = ({ navigation }: any) => {
   const onShare = async () => {
     try {
       const result = await Share.share({
-        message: "Runner App",
+        message: "Client App",
         url: "https://github.com/",
-        title: "Runner App",
+        title: "Client App",
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {

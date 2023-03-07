@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Formik } from "formik";
 import Icon from "react-native-vector-icons/AntDesign";

@@ -9,14 +9,12 @@ import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
 import { loginValidationSchema } from "../../utils/Validation";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { ScrollView } from "react-native-gesture-handler";
 
 const ProfileForm = () => {
   const navigation: any = React.useContext(NavigationContext);
    const [phone , setPhone] = useState<string>("")
   const getPhoneNumber = async () => {
     const data = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token")
     if (data) {
       if( (typeof parseInt(data)) == "number")
       setPhone(data)

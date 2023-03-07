@@ -14,7 +14,6 @@ import CustomHeader from "../components/headers/CustomHeader";
 
 
 
-import { Store } from "redux";
 import { useSelector } from "react-redux";
 
 import { BlurView } from "@react-native-community/blur";

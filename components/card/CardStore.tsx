@@ -2,7 +2,7 @@ import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Pressable, View , StyleSheet } from "react-native"
 import AppText from "../Buttons/AppText";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 

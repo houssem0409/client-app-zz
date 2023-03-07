@@ -1,18 +1,11 @@
 import {
-  Modal,
-  Pressable,
-  Text,
-  TextInput,
   View,
   StyleSheet,
 } from "react-native";
-import { themeColors } from "../../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/Entypo";
-import IconAnt from "react-native-vector-icons/AntDesign";
+
 import AppText from "../Buttons/AppText";
 import IconClose from "react-native-vector-icons/AntDesign"
-import { useEffect } from "react";
 const ModalNotification = ({ message, title , setShowSuccess } : any) => {
 
   

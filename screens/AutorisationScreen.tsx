@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-} from "react-native-reanimated";
 import * as Location from 'expo-location';
 import { useStore } from "react-redux";
 import { Store } from "redux";
@@ -27,7 +23,7 @@ function AutorisationScreen() {
       console.log('Permission to access location was denied');
     }
     
-    const location = await Location.getCurrentPositionAsync({});
+    const location = await Location.getLastKnownPositionAsync({});
     
     setStateLocation(location);
     try {

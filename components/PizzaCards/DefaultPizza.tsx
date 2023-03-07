@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { StyleSheet, View, Image } from "react-native";
-import { log } from "react-native-reanimated";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGImg from "./../assets/pizza.svg";
 import { getpizzaImage } from "../../utils";

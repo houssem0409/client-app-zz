@@ -10,12 +10,14 @@ import { Product } from "../utils/mock/PizzaClientDataList";
 import { totalPrice } from "../utils";
 
 const Facture = ({
-  setModalHidden,
-  modalhidden,
-  state,
-  setState,
-  setPrepare,
+  order,
+  setModalHidden
 }: any) => {
+
+  console.log("order and order line",order?.order?.newOrderline?.product);
+  console.log("new order ===>" ,order?.order?.newOrder?.totalCost );
+  
+  
   return (
     <View style={[styles.container]}>
       <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
@@ -110,7 +112,7 @@ const Facture = ({
           Total
         </AppText>
         <AppText testID="total-test-id" fontSize={18} fontWeight={700}>
-          {totalPrice(invoice.panier.product)}.000
+          {order?.order?.newOrder?.totalCost} DT
         </AppText>
       </View>
       <View

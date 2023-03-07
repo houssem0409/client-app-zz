@@ -14,11 +14,10 @@ import { BarCodeScanner } from "expo-barcode-scanner";
 
 import IconCard from "../cards/iconCard/IconCard";
 
-import { ThemeColors } from "../../utils/themes/theme";
-import useTheme from "../../utils/hooks/useTheme";
-import AppText from "../app-components/AppText";
 import AnimatedLottieView from "lottie-react-native";
 import { useTranslation } from "react-i18next";
+import { themeColors } from "../../utils/Theme/Colors";
+import AppText from "../Buttons/AppText";
 
 const { height: phoneHeigth, width: phoneWidth } = Dimensions.get("window");
 
@@ -26,9 +25,7 @@ export default function OrderQrCodeScanner({
   setScanQrForPickUp,
   onPickUpSucess,
   scanQrForPickUp,
-  setShowInvoiceBottomSheet,
 }) {
-  const theme: ThemeColors = useTheme();
 
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
@@ -45,12 +42,7 @@ export default function OrderQrCodeScanner({
     setScanned(true);
   };
 
-  // if (hasPermission === null) {
-  //   return <Text>Requesting for Camera Permission</Text>;
-  // }
-  // if (hasPermission === false) {
-  //   return <Text>No Access to Camera</Text>;
-  // }
+
 
   const navigation = React.useContext(NavigationContext);
 
@@ -75,7 +67,7 @@ export default function OrderQrCodeScanner({
       style={[
         styles.container,
         {
-          backgroundColor: theme.defaultBackgroundColor,
+          backgroundColor: themeColors.whiteColor,
         },
       ]}
     >
@@ -83,12 +75,12 @@ export default function OrderQrCodeScanner({
         <IconCard
           style={styles.backIconStyle}
           iconName="chevron-back"
-          color={theme.standardIconColor}
+          color={themeColors.TextColor}
           size={26}
           onPress={handleBackIconPress}
         />
         <AppText fontSize={16} fontWeight={700}>
-          {t("Veuillez scanner le code QR du commande")}
+          Veuillez scanner le code QR du commande
         </AppText>
       </View>
 
@@ -98,7 +90,7 @@ export default function OrderQrCodeScanner({
             style={[
               styles.midContentContainer,
               {
-                backgroundColor: theme.screenBackgroundColor,
+                backgroundColor: themeColors.whiteColor,
               },
             ]}
           >
@@ -106,7 +98,7 @@ export default function OrderQrCodeScanner({
               style={[
                 styles.qrSquareContainer,
                 {
-                  borderColor: theme.dividerColor,
+                  borderColor: themeColors.whiteColor,
                 },
               ]}
             />
@@ -115,7 +107,7 @@ export default function OrderQrCodeScanner({
               style={[
                 styles.cameraContainer,
                 {
-                  backgroundColor: theme.defaultBackgroundColor,
+                  backgroundColor: themeColors.TextColor,
                 },
               ]}
             />
@@ -126,7 +118,7 @@ export default function OrderQrCodeScanner({
           style={[
             styles.midContentContainer,
             {
-              backgroundColor: theme.screenBackgroundColor,
+              backgroundColor: themeColors.profileInputBgColor,
               justifyContent: "center",
               alignItems: "center",
             },

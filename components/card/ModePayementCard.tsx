@@ -1,28 +1,59 @@
-import Checkbox from "expo-checkbox";
 import AppText from "../Buttons/AppText";
-import React from "react";
-import {
-  StyleSheet,
-  View,
-  Pressable,
-  
-} from "react-native";
+import React, { useEffect, useState } from "react";
+import { StyleSheet, View, Pressable } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
+import { useSelector } from "react-redux";
+import { totalPrice } from "../../utils";
 
+const ModePayementCard = ({setModePayement , modePayement}) => {
+  const [totalCoast, setTotalCoast] = useState<number>(0);
 
-const ModePayementCard = () => {
+  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+
+  const state = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
+  useEffect(() => {
+    if (state.length > 0) {
+      setTotalCoast(totalPrice(state));
+    }
+  }, []);
+
   return (
     <>
-      <Pressable style={styles.payerLivraisonWrapper} testID="payer-test-btn-id">
-        <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
+      <Pressable
+        style={styles.payerLivraisonWrapper}
+        testID="payer-test-btn-id"
+      >
+        <Pressable
+          style={[
+            modePayement
+              ? { backgroundColor: "#1CC87E" }
+              : { backgroundColor: "white" },
+            styles.checkbox,
+          ]}
+          onPress={() => setModePayement(true)}
+        />
         <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
           Payer à la livraison
         </AppText>
       </Pressable>
-      <Pressable style={styles.payerWalletWrapper} testID="payer-wallet-btn-test-id">
-        <Checkbox value={false} color="#757575" style={styles.checkbox} />
+      <Pressable
+        style={styles.payerWalletWrapper}
+        testID="payer-wallet-btn-test-id"
+      >
+        <Pressable
+          disabled={sold < totalCoast ? true : false}
+          style={[
+            modePayement
+              ? { backgroundColor: "white" }
+              : { backgroundColor: "#1CC87E" },
+            styles.checkbox,
+          ]}
+          onPress={() => setModePayement(false)}
+        />
         <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
           Payer avec votre wallet
         </AppText>
@@ -32,32 +63,36 @@ const ModePayementCard = () => {
           </AppText>
         </Pressable>
       </Pressable>
-      <View
-        testID="soldeInsuffissant-test-id"
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          marginHorizontal: 60,
-          marginTop: 5,
-        }}
-      >
-        <IconExclamation
-          name="exclamationcircle"
-          color={themeColors.InsufissantSoldeColor}
-          size={14}
-        />
-        <AppText
-          fontSize={12}
-          fontWeight={700}
+      {sold < totalCoast ? (
+        <View
+          testID="soldeInsuffissant-test-id"
           style={{
-            color: themeColors.cancelOrder,
-            marginLeft: 8,
+            display: "flex",
+            flexDirection: "row",
+            marginHorizontal: 60,
+            marginTop: 5,
           }}
-          color={themeColors.cancelOrder}
         >
-          Solde insuffisant
-        </AppText>
-      </View>
+          <IconExclamation
+            name="exclamationcircle"
+            color={themeColors.InsufissantSoldeColor}
+            size={14}
+          />
+          <AppText
+            fontSize={12}
+            fontWeight={700}
+            style={{
+              color: themeColors.cancelOrder,
+              marginLeft: 8,
+            }}
+            color={themeColors.cancelOrder}
+          >
+            Solde insuffisant
+          </AppText>
+        </View>
+      ) : (
+        <></>
+      )}
     </>
   );
 };
@@ -66,7 +101,6 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 15,
-    backgroundColor: " #1CC87E",
     marginRight: 20,
     marginLeft: 10,
     borderWidth: 2,

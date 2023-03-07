@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   StyleSheet,
-  TouchableOpacity,
   View,
   Modal,
   Text,
   Pressable,
-  PanResponder,
   Image,
 } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
@@ -15,10 +13,7 @@ import { Dimensions } from "react-native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 // import SVGImg from "./../assets/pizza.svg";
 import MapView, { Marker } from "react-native-maps";
-import ModalStore from "../components/modals/ModalStore";
 import IconCircle from "react-native-vector-icons/FontAwesome";
-import { useWindowDimensions } from "react-native-web";
-import { ListStore } from "../utils/mock/IngrediantFakeData";
 import CardStore from "../components/card/CardStore";
 import { Store } from "../utils/mock/PizzaClientDataList";
 import { useCallback, useMemo } from "react";
@@ -27,8 +22,7 @@ import { ScrollView, FlatList } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../services/Store.service";
 const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
-const customIcon = require("./../assets/basilic/basilic_1.png");
+
 
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -62,9 +56,7 @@ export const PizzaStoreScreen = () => {
   useEffect(() => {
     doGetAllStores();
   }, [isFocused]);
-  const customIcon = require("./../assets/basilic/basilic_1.png");
 
-  const markerIcon = Image.resolveAssetSource(customIcon);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>

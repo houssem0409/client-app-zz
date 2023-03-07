@@ -1,19 +1,11 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  Pressable,
-  Modal,
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import ListCheese from "../components/ListIngredients/ListCheese";
 import { Dimensions } from "react-native";
 import ListLegume from "../components/ListIngredients/ListLegume";
 import PizzaComposition from "../components/PizzaCards/PizzaComposition";
-import DefaultPizza from "../components/PizzaCards/DefaultPizza";
 import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
@@ -30,10 +22,8 @@ const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = () => {
   const [state, setState] = useState("Topping");
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [clickedCheese, setClickedCheese] = useState();
   const [ingrediantType, setIngrediantType] = useState("légumes");
-  const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
 
@@ -43,12 +33,7 @@ export const PizzaToppingScreen = () => {
   const [ingrediantList, setIngrediantList] =
     useState<IngrediantStocked[]>(listIngrediants);
 
-     const stateStore = useSelector((state : any) => state.entities.basketSlice)
-     
-    useEffect(() => {
-
-
-    }, [])
+  useEffect(() => {}, []);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>

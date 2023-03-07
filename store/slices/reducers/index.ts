@@ -6,3 +6,5 @@ export { default as orderSlice} from "./orderSlice"
 export { default as walletSlice } from "./walletSlice";
 export { default as zzContacts } from "./zzContacts";
 export { default as storeSlice } from "./storeSlice";
+export { default as favoriteSlice } from "./favoriteSlice";
+export { default as invoiceSlice } from "./invoiceSlice";

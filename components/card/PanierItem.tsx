@@ -1,14 +1,12 @@
 import { View, StyleSheet } from "react-native";
 import {
-  OnepizzaPriceCaluculate,
   OnepizzaZZPriceCaluculate,
-  pizzaComposition,
   pizzaCompositionData,
 } from "../../utils";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
-import { useSelector, useStore } from "react-redux";
+import {  useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useEffect, useState } from "react";

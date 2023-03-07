@@ -1,6 +1,6 @@
 import React from "react";
 
-import { FlatList, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import ContactCards from "./ContactCards";
 
@@ -8,7 +8,6 @@ import { useSelector } from "react-redux";
 
 import ContactsDataTypes  from "../../utils/interfaces/ContactsDataTypes";
 import { useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import AppText from "../Buttons/AppText";
 
 type ContactListProps = {};

@@ -32,14 +32,14 @@ const ListAddress = ({
       <View style={{ height: "55%", marginTop: 5 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View testID="data-count-test-id">
-            {data.map(
+            {data?.length > 0 ? data.map(
               (add, index) =>
                 add.isSelected && (
                   <View key={index}>
                     <SelectedAddressCard add={add} />
                   </View>
                 )
-            )}
+            ) : (<></>)}
             <View style={{ marginTop: 15 }}>
               <AppText
                 fontSize={14}
@@ -48,7 +48,7 @@ const ListAddress = ({
               >
                 other address
               </AppText>
-              {data.map(
+              {data?.length > 0 ? data.map(
                 (addr, index) =>
                   addr.isSelected == false && (
                     <View key={index}>
@@ -59,7 +59,7 @@ const ListAddress = ({
                       />
                     </View>
                   )
-              )}
+              ) : <></>}
             </View>
           </View>
         </ScrollView>

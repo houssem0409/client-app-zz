@@ -3,7 +3,7 @@ import { API } from "../config/baseApi";
 export const addOrder = (data: any) => {
   
     console.log(data)
-    return fetch(`http://192.168.1.56:3001/Order/create`, {
+    return fetch(`http://192.168.1.57:3001/Order/create`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -23,7 +23,7 @@ export const addOrder = (data: any) => {
   export const getOrders = (phoneNumber: any) => {
     console.log("/Orders/Client/{phoneNumber}", phoneNumber);
     
-    return fetch(`http://192.168.1.56:3001/Orders/Client/${phoneNumber}`, {
+    return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}`, {
       method: "GET",
       headers: {
         Accept: "application/json",

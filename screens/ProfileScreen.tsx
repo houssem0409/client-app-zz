@@ -1,20 +1,16 @@
-import React, { useContext, useEffect, useState } from "react";
-import { StyleSheet, Text, View, Pressable } from "react-native";
+import React, { useEffect, useState } from "react";
+import { StyleSheet, View, Pressable } from "react-native";
 import IconPencil from "react-native-vector-icons/Feather";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { ScrollView, TextInput } from "react-native-gesture-handler";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import { user } from "../utils/mock/IngrediantFakeData";
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { object } from "yup";
 import { useIsFocused } from "@react-navigation/native";
 
 export const ProfileScreen = ({ navigation }: any) => {
-  const [address, setAddress] = useState(user.address[0].address);
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",

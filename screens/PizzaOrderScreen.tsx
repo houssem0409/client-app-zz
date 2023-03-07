@@ -2,16 +2,12 @@ import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   Text,
-  TextInput,
-  TouchableOpacity,
   View,
   Pressable,
   Modal,
   KeyboardAvoidingView,
-  ScrollView,
 } from "react-native";
 import Icon from "react-native-vector-icons/Entypo";
-import IconAnt from "react-native-vector-icons/AntDesign";
 
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -21,19 +17,15 @@ import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import AppText from "../components/Buttons/AppText";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import SaveAsFavoriteCard from "../components/modals/SaveAsFavoriteCard";
 import QuantityCard from "../components/card/QuantityCard";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { getPizzaBySize } from "../services/User.service";
-import { defaultEqualityCheck } from "reselect";
 import { number, string } from "yup";
 export const PizzaOrderScreen = () => {
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
@@ -80,7 +72,7 @@ export const PizzaOrderScreen = () => {
       } else {
         console.log("custum");
         const objCopy = { ...state[0] };
-        objCopy.name = "custum";
+        objCopy.name = "PZZ_Custum";
 
         try {
           store.dispatch({
@@ -259,6 +251,7 @@ export const PizzaOrderScreen = () => {
           animationType="fade"
         >
           <SaveAsFavoriteCard
+            pizza={state}
             sellingType={sellingType}
             modalsavehidden={modalsavehidden}
             setModalSaveHidden={setModalSaveHidden}

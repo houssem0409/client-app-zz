@@ -1,7 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { StyleSheet, View } from "react-native";
-import PannierHeader from "../components/headers/PannierHeader";
 
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";

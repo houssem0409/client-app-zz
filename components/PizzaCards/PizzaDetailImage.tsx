@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { StyleSheet, View, Image } from "react-native";
-import { log } from "react-native-reanimated";
 import { getpizzaImage } from "../../utils";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGImg from "./../assets/pizza.svg";
 
-const PizzaDetailImage = ({ modalhidden, pizzaName, selectedPizza }: any) => {
+const PizzaDetailImage = ({ selectedPizza }: any) => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 

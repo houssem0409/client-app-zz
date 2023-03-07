@@ -17,7 +17,6 @@ import CustomHeader from "../components/headers/CustomHeader";
 
 
 
-import { useTranslation } from "react-i18next";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import QRCode from "react-native-qrcode-svg";
 import { themeColors } from "../utils/Theme/Colors";

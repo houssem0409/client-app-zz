@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
-import CardCommande from "../components/CardCommande";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import ListCommandesHistorique from "../components/ListCommandesHistorique";
@@ -9,100 +8,8 @@ import ListCommandesOnTheWay from "../components/ListCommandesOnTheWay";
 import { getOrders } from "../services/Order.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
-const onTheWayOrder = {
-  day: "05",
-  month: "Déc",
-  order: {
-    pizzaSize: "28",
-    quantity: 2,
-    ingrediants: ["thon", "peppreoni", "scalope"],
-  },
-  total: "16.200",
-};
-export const data = [
-  {
-    day: "26",
-    month: "Nov",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-  {
-    day: "18",
-    month: "oct",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-  {
-    day: "10",
-    month: "sept",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-  {
-    day: "10",
-    month: "sept",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-  {
-    day: "10",
-    month: "sept",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-  {
-    day: "10",
-    month: "sept",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-];
-export const dataOnTheWay = [
-  {
-    day: "26",
-    month: "Nov",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-  {
-    day: "18",
-    month: "oct",
-    order: {
-      pizzaSize: "28",
-      quantity: 2,
-      ingrediants: ["thon", "peppreoni", "scalope"],
-    },
-    total: "16.200",
-  },
-];
+
+
 
 export const CommandesScreen = ({ navigation }: any) => {
   const [allOrders, setAllOrders] = useState([]);

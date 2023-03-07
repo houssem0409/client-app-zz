@@ -6,7 +6,6 @@ import { Formik, FormikValues } from "formik";
 
 import { getInjectedStore } from "../store/storeInterceptor";
 
-import { useTranslation } from "react-i18next";
 
 import CustomHeader from "../components/headers/CustomHeader";
 import Screen from "../components/Buttons/Screen";
@@ -19,7 +18,6 @@ import PublicKeyQrCodeScanner from "../components/qr-code-scanner/PublicKeyQrCod
 
 import ContactList from "../components/contacts/ContactList";
 
-import font from "../config/font";
 
 import sendFunds from "../services/wallet-steps/send-funds";
 
@@ -28,7 +26,6 @@ import sendFundsValidationSchema from "../utils/Validation/sendFundsValidationSc
 import ContactsDataTypes from "../utils/interfaces/ContactsDataTypes";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
-import AppTextInput from "../components/Buttons/AppTextInput";
 import AppButton from "../components/Buttons/AppButton";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector } from "react-redux";
@@ -436,7 +433,7 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   buttonContainer: {
-    flex: 0,
+    height : "10%"
   },
   addContactContainer: {
     paddingVertical: 7,

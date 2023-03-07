@@ -7,7 +7,6 @@ import {
   Pressable,
   ScrollView,
   Text,
-  TouchableOpacity,
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Icon from "react-native-vector-icons/AntDesign";
@@ -15,14 +14,10 @@ import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
 import ModalNotification from "../components/modals/ModalNotification";
-import DefaultPizza from "../components/PizzaCards/DefaultPizza";
-import ProfileEditForm from "../components/Profile/ProfileEditForm";
-import SizeButtons from "../components/SizeButtons";
+
 import {
   addInfoProfile,
-  deleteAddress,
   getAddresses,
-  updateAddress,
 } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";

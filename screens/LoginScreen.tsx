@@ -1,11 +1,10 @@
 import { Formik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import { View, StyleSheet, ImageBackground } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
 import LoginForm from "../components/Profile/LoginForm";
-import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 
 function LoginScreen() {
   const [showError, setShowError] = useState<boolean>(false);

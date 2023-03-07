@@ -1,31 +1,16 @@
-// Custom Navigation Drawer / Sidebar with Image and Icon in Menu Options
-// https://aboutreact.com/custom-navigation-drawer-sidebar-with-image-and-icon-in-menu-options/
-
 import React from "react";
-import {
-  SafeAreaView,
-  View,
-  StyleSheet,
-  Image,
-  Text,
-  Linking,
-} from "react-native";
+import { SafeAreaView, StyleSheet, Image } from "react-native";
 
 import {
   DrawerContentScrollView,
   DrawerItemList,
   DrawerItem,
 } from "@react-navigation/drawer";
-import { themeColors } from "../utils/Theme/Colors";
 import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
 
-
 const CustomSidebarMenu = (props: any) => {
-
-
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      {/*Top Large Image */}
       <Image
         source={require("./../assets/PizzaFactoryLogo.png")}
         style={styles.Logo}
@@ -33,17 +18,15 @@ const CustomSidebarMenu = (props: any) => {
       <DrawerContentScrollView {...props}>
         <DrawerItemList {...props} />
         <DrawerItem
-       
-        label="Déconnexion"
-        allowFontScaling={true}
-        onPress={() => {
-          deleteFromSecureStorage("token");
-          deleteFromSecureStorage("publicKey");
-          deleteFromSecureStorage("privateKey");
-          deleteFromSecureStorage("accountStatus");
-        }}
-      
-      />
+          label="Déconnexion"
+          allowFontScaling={true}
+          onPress={() => {
+            deleteFromSecureStorage("token");
+            deleteFromSecureStorage("publicKey");
+            deleteFromSecureStorage("privateKey");
+            deleteFromSecureStorage("accountStatus");
+          }}
+        />
       </DrawerContentScrollView>
     </SafeAreaView>
   );

@@ -1,13 +1,13 @@
 import { NavigationContext } from "@react-navigation/native";
-import React, { useState, useEffect } from "react";
-import { StyleSheet, TouchableOpacity, View, Image, Modal } from "react-native";
+import React, { useState } from "react";
+import { StyleSheet, View, Image, Modal } from "react-native";
+import { useSelector } from "react-redux";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
 
 import Facture from "../components/Facture";
 import HomeHeader from "../components/headers/HomeHeader";
-import PannierHeader from "../components/headers/PannierHeader";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
@@ -22,7 +22,7 @@ export const OrderAcceptedScreen = () => {
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
-
+  const state = useSelector((state : any) => state.entities.invoiceSlice.product)
   return (
     <View
       testID="OrderAccepted-container-test-id"
@@ -67,6 +67,7 @@ export const OrderAcceptedScreen = () => {
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
             <Facture
+              order={state}
               setModalHidden={setModalHidden}
               modalhidden={modalhidden}
             />

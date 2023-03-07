@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";

@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, StyleSheet, View, Pressable, Image } from "react-native";
+import { StyleSheet, View, Pressable, Image } from "react-native";
 
 import Icon from "react-native-vector-icons/Entypo";
 import IconCircle from "react-native-vector-icons/AntDesign";
@@ -11,8 +11,6 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
 import {
-  OnepizzaZZPriceCaluculate,
-  totalPrice,
   totalPriceInHeader,
 } from "../../utils";
 

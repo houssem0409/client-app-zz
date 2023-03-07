@@ -9,7 +9,7 @@ import { FlatListExtra } from "flatlist-extra";
 
 
 const IngrediantsComposition = () => {
-  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
+  const { setSellingType, sellingType } =
     React.useContext(TodoContext) as TodoContextType;
 
   const [toppings, setToppings] = useState([]);

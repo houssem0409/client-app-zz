@@ -6,8 +6,6 @@ import { ToastProvider } from "react-native-toast-notifications";
 
 import { BlurView } from "@react-native-community/blur";
 
-import Toast from "react-native-toast-notifications";
-
 import IconCard from "../../components/cards/iconCard/IconCard";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../../components/Buttons/AppText";

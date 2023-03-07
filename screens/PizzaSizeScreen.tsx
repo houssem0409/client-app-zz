@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, TouchableOpacity, View, Image, Modal } from "react-native";
+import { StyleSheet, View, Image, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
@@ -15,7 +15,6 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 
 import SizeButtons from "../components/SizeButtons";
-import Pizza from "../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../services/User.service";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }) => {

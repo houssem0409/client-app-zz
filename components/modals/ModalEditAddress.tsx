@@ -35,7 +35,6 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
 
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
-  const navigation: any = React.useContext(NavigationContext);
   const [phone, setPhone] = useState<string>("");
   const [showSuccess, setShowSuccess] = useState<Boolean>(false);
   const [showError, setShowError] = useState<Boolean>(false);
@@ -56,8 +55,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
   const getListAddress = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     getAddresses(data).then((response) => {
+
       if (response.success) {
-        if(response.content.addresse){
+        if(response.content.addresses){
 
           setListAddresses(response.content.addresses);
         }else{

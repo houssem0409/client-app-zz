@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, TouchableOpacity, View, Modal } from "react-native";
+import { StyleSheet, View, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
 import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { themeColors } from "../utils/Theme/Colors";
-import AppButton from "../components/Buttons/AppButton";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import { getPizzaCatalogue } from "../services/User.service";
 import ModalFavorite from "../components/modals/ModalFavorite";
@@ -17,7 +15,6 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 export const PizzaDefaultScreen = () => {
   const [state, setState] = useState("size");
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [modalhidden, setModalHidden] = useState(false);
   const [prepare, setPrepare] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);

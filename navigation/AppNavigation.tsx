@@ -7,39 +7,16 @@ import ConfirmCode from "../components/ConfirmCode";
 import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
-import { Image, TouchableOpacity, View } from "react-native";
 import TabNavigation from "./TabNavigation";
 
-const AppNavigator = ({initialRoute} : any) => {
-  const NavigationDrawerStructure = (props: any) => {
-    //Structure for the navigatin Drawer
-    const toggleDrawer = () => {
-      //Props to open/close the drawer
-      props.navigationProps.toggleDrawer();
-    };
-    return (
-      <View style={{ flexDirection: "row", backgroundColor: "green" }}>
-        <TouchableOpacity onPress={toggleDrawer}>
-          {/*Donute Button Image */}
-          <Image
-            source={{
-              uri: "https://raw.githubusercontent.com/AboutReact/sampleresource/master/drawerWhite.png",
-            }}
-            style={{ width: 25, height: 25, marginLeft: 5 }}
-          />
-        </TouchableOpacity>
-      </View>
-    );
-  };
-
+const AppNavigator = ({ initialRoute }: any) => {
   return (
-    <Stack.Navigator 
-    initialRouteName={
-      initialRoute && initialRoute?.toUpperCase() === "VALID"
-        ? "Autorisation"
-        : "Login"
-    }
-    
+    <Stack.Navigator
+      initialRouteName={
+        initialRoute && initialRoute?.toUpperCase() === "VALID"
+          ? "Autorisation"
+          : "Login"
+      }
     >
       <Stack.Screen
         name="Login"
@@ -76,12 +53,11 @@ const AppNavigator = ({initialRoute} : any) => {
         component={DrawerNavigation}
         options={{ headerShown: false }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="TabNavigation"
         component={TabNavigation}
         options={{ headerShown: false }}
       />
-      
     </Stack.Navigator>
   );
 };

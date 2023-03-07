@@ -14,9 +14,7 @@ import { BarCodeScanner } from "expo-barcode-scanner";
 
 import IconCard from "../cards/iconCard/IconCard";
 
-
 import AnimatedLottieView from "lottie-react-native";
-import { useTranslation } from "react-i18next";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
@@ -26,7 +24,6 @@ export default function PublicKeyQrCodeScanner({
   setShowQrScanner,
   setPublicKey,
 }) {
-
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
   const [receiverPublicKey, setRecieverPublicKey] = useState();
@@ -46,16 +43,9 @@ export default function PublicKeyQrCodeScanner({
     console.log("Data from QR code scanner", recieverPublicKey);
   };
 
-  // if (hasPermission === null) {
-  //   return <Text>Requesting for Camera Permission</Text>;
-  // }
-  // if (hasPermission === false) {
-  //   return <Text>No Access to Camera</Text>;
-  // }
 
   const navigation = React.useContext(NavigationContext);
 
-  const { t } = useTranslation();
 
   const handleBackIconPress = () => {
     if (!setShowQrScanner) return;

@@ -3,22 +3,13 @@ import {
   Text,
   StyleSheet,
   View,
-  TextInput,
   Pressable,
 } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import MapView from "react-native-maps";
 
-const UselessTextInput = (props: any) => {
-  return (
-    <TextInput
-      {...props} // Inherit any props passed to it; e.g., multiline, numberOfLines below
-      editable
-      maxLength={40}
-    />
-  );
-};
+
 const ModalPosition = ({
   setModelHiddenAddress,
  

@@ -13,7 +13,10 @@ import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { array } from "yup";
+
+import * as Location from "expo-location";
+import { useStore } from "react-redux";
+import { Store } from "redux";
 
 const HomeHead = ({ setModelHiddenAddress }: any) => {
   const navigation: any = React.useContext(NavigationContext);
@@ -25,6 +28,8 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
   });
   const [selectedAddress, setSelectedAddress] = useState<any>([]);
 
+  const [locationState, setStateLocation] = useState<any>(null);
+  const store = useStore() as Store;
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
   const delivery = "Delivery";
@@ -32,6 +37,8 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
   const location = useSelector(
     (state: any) => state.entities.locationSlice.user
   );
+  console.log(location);
+  
   const getAddressFromApi = async (latitude: any, longitude: any) => {
     try {
       const response = await fetch(
@@ -73,7 +80,32 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
       });
   };
 
-  const store = useSelector(
+  async function getLocation() {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+
+    if (status !== "granted") {
+      console.log("Permission to access location was denied");
+    }
+    console.log("loca");
+    
+    const location = await Location.getLastKnownPositionAsync({});
+    console.log(location);
+    
+    setStateLocation(location);
+    try {
+      store.dispatch({
+        type: "locationSlice/setLocation",
+        payload: {
+          latitude: locationState.coords.latitude,
+          longtitude: locationState.coords.longitude,
+        },
+      });
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  }
+
+  const storelist = useSelector(
     (state: Storage) => state.entities.storeSlice.store
   );
 
@@ -88,12 +120,16 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     if (isAuthenticated) {
       doGetProfileInfo();
     }
+    if(location?.latitude != ""){
+      getAddressFromApi(location?.latitude , location?.longtitude)
+    }
   }, []);
 
   function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
   }
 
+  
   console.log("selectedAddress", selectedAddress);
 
   return (
@@ -135,49 +171,69 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
               <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
                 {selectedAddress?.name}
               </AppText>
+            ) : location.latitude != "" ? (
+              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
+              {selectedAddress?.name}
+            </AppText>
             ) : (
               <View
+              style={{
+                flexDirection: "row",
+                width: "100%",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <AppText
+                fontSize={10}
+                fontWeight={400}
+                style={styles.paragraphe}
+              >
+                Veillez{" "}
+                <AppText
+                  fontSize={10}
+                  fontWeight={700}
+                  style={styles.paragraphe}
+                >
+                  autoriser la localisation
+                </AppText>{" "}
+                ou{" "}
+                <AppText
+                  fontSize={10}
+                  fontWeight={700}
+                  style={styles.paragraphe}
+                >
+                  entrez l'addresse
+                </AppText>{" "}
+                de livraison
+              </AppText>
+              <Pressable
                 style={{
-                  flexDirection: "row",
-                  width: "100%",
+                  width: 60,
+                  height: 30,
+                  backgroundColor: "pink",
                   justifyContent: "center",
-                  alignItems: "center",
+                  borderRadius: 16,
                 }}
+                onPress={() => getLocation()}
               >
                 <AppText
                   fontSize={10}
-                  fontWeight={400}
-                  style={styles.paragraphe}
-                >
-                  Veillez autoriser la localisation ou entrez l'addresse de
-                  livraison
-                </AppText>
-                <Pressable
+                  fontWeight={700}
                   style={{
-                    width: 60,
-                    height: 30,
-                    backgroundColor: "pink",
+                    alignSelf: "center",
                     justifyContent: "center",
-                    borderRadius: 16,
+                    textAlign: "center",
                   }}
                 >
-                  <Text
-                    style={{
-                      fontSize: 10,
-                      fontWeight: "700",
-                      alignSelf: "center",
-                      justifyContent: "center",
-                      textAlign: "center",
-                    }}
-                  >
-                    Autorisé
-                  </Text>
-                </Pressable>
-              </View>
+                  Autoriser
+                </AppText>
+              </Pressable>
+            </View>
             )
-          ) : !isObjEmpty(store) ? (
+          ) : !isObjEmpty(storelist) ? (
             <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              {store?.name} {store?.adresses?.name}
+              {storelist?.name} {storelist?.adresses?.name}
             </AppText>
           ) : (
             <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>

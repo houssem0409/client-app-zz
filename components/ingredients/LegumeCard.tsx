@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
 
 import { Dimensions } from "react-native";
@@ -8,7 +8,7 @@ const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 const LegumeCard = ({ props, clickedCheese , myQuantity , setClickedCheese}: any) => {

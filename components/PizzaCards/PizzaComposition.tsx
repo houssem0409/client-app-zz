@@ -7,14 +7,10 @@ import Ingredients from "./AnimatedIngrediants/Ingredients";
 
 const PizzaComposition = () => {
 
-  const [toppings , setToppings] = useState([])
   const state = useSelector((state: any) => state.entities.basketSlice.product);
 
   useEffect(() => {
-    if(state.length > 0){
-
-      setToppings(state[0].toppings)
-    }
+   
   }, [])
   
   return (
@@ -26,7 +22,7 @@ const PizzaComposition = () => {
         style={{ height: "100%", width: "100%", resizeMode: "contain" }}
         source={require("./../../assets/pizzaTopping.png")}
       />
-      {state.length > 0 &&
+      {state.length > 0 ?
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Munster" &&
@@ -37,9 +33,9 @@ const PizzaComposition = () => {
                 assets={assets.cheese}
               />
             )
-        )}
+        ) : <></>}
 
-      {state.length > 0 &&
+      {state.length > 0 ?
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Bleu d'Auvergne" &&
@@ -50,9 +46,9 @@ const PizzaComposition = () => {
                 assets={assets.cheese}
               />
             )
-        )}
+        ) : <></>}
 
-      {state.length > 0 &&
+      {state.length > 0 ?
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Thon" &&
@@ -63,8 +59,8 @@ const PizzaComposition = () => {
                 assets={assets.tuna}
               />
             )
-        )}
-      {state.length > 0 &&
+        ) : <></>}
+      {state.length > 0 ?
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Basilic" &&
@@ -75,8 +71,8 @@ const PizzaComposition = () => {
                 assets={assets.basilic}
               />
             )
-        )}
-      {state.length > 0 &&
+        ) : <></>}
+      {state.length > 0 ?
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Pepperoni" &&
@@ -87,7 +83,7 @@ const PizzaComposition = () => {
                 assets={assets.pepperoni}
               />
             )
-        )}
+        ) : <></>}
     </View>
   );
 };

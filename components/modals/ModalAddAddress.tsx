@@ -46,11 +46,7 @@ const ModalAddAddress = ({
       .catch((error) => {
         console.log(error);
       });
-    // console.log("details geo ====> " , details);
-    // const lat = details.geometry.location.lat;
-    // const lng = details.geometry.location.lng;
-
-    // setLocation({ latitude: lat, longitude: lng });
+ 
   };
 
   const submitAddress = async () => {

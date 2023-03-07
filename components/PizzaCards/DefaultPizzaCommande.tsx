@@ -1,25 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Text, StyleSheet, View, Pressable, Modal } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
-import DefaultPizza from "./DefaultPizza";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
-import { isAuthenticated, pizzaCompositionData, totalPrice } from "../../utils";
+import {pizzaCompositionData } from "../../utils";
 import { getPizzaBySize, getProfileInfo } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 
-import { addOrder } from "../../services/Order.service";
 import ModalNotification from "../modals/ModalNotification";
 const DefaultPizzaCommande = ({
   setModalHidden,
-  setState,
-  setPrepare,
   myQuantity,
   dosetMyQuantity,
   setPizzaSize,
@@ -29,9 +24,6 @@ const DefaultPizzaCommande = ({
   setSelectedPizza,
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
-  const [payement, setPayement] = useState(true);
-  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
 
   const store = useStore() as Store;
 
@@ -116,10 +108,7 @@ const DefaultPizzaCommande = ({
   useEffect(() => {
     setPizzaSize("Medium");
   }, []);
-  // useEffect(() => {
-  //   setPizzaSize("Medium");
-  //   personaliserAction()
-  // }, []);
+
 
   return (
     <Modal

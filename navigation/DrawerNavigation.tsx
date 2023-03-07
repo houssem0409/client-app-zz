@@ -7,8 +7,6 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 
 import { CommandesScreen } from "../screens/CommandesScreen";
-// Import Custom Sidebar
-import CustomSidebarMenu from "./CustomSidebarMenu";
 import TabNavigation from "./TabNavigation";
 import { ProfileScreen } from "../screens/ProfileScreen";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
@@ -32,8 +30,8 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { QrCodeScanner } from "../screens/QrCodeScanner";
 import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
 
-import { SafeAreaView, StyleSheet, Linking } from "react-native";
-import { useSelector, useStore } from "react-redux";
+import { SafeAreaView, StyleSheet } from "react-native";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import {
@@ -55,27 +53,6 @@ const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 const StackInnerPanier = createStackNavigator();
 
-const NavigationDrawerStructure = (props: any) => {
-  //Structure for the navigatin Drawer
-  const toggleDrawer = () => {
-    //Props to open/close the drawer
-    props.navigationProps.toggleDrawer();
-  };
-
-  return (
-    <View style={{ flexDirection: "row", backgroundColor: "green" }}>
-      <TouchableOpacity onPress={toggleDrawer}>
-        {/*Donute Button Image */}
-        <Image
-          source={{
-            uri: "https://raw.githubusercontent.com/AboutReact/sampleresource/master/drawerWhite.png",
-          }}
-          style={{ width: 25, height: 25, marginLeft: 5 }}
-        />
-      </TouchableOpacity>
-    </View>
-  );
-};
 
 export function Root() {
   return (
@@ -314,19 +291,6 @@ function DrawerNavigation({ navigation }: any) {
         options={{ drawerLabel: "Commandes" }}
         component={CommandesScreen}
       />
-      {/*
-      <Drawer.Screen
-        name="Panier"
-        options={{ drawerLabel: "Panier" }}
-        component={TabPanierNavigation}
-        initialParams={{ initialRouteName }}
-      />
-
-      <Drawer.Screen
-        name="Root"
-        options={{ drawerLabel: "Compte" }}
-        component={TabAccountNav}
-      /> */}
       <Drawer.Screen
         name="RootWallet"
         options={{ drawerLabel: "Wallet" }}

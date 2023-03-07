@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal, TouchableOpacity } from "react-native";
+import { StyleSheet, View, Modal } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
 
 import { Dimensions } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { Ingrediant, Panier, Product } from "../utils/mock/PizzaClientDataList";
+import { Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
@@ -17,7 +17,7 @@ import { addOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
-import { isAuthenticated, totalPrice } from "../utils";
+import { totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
 
@@ -29,6 +29,8 @@ export const PanierScreen = ({ navigation }: any) => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
   const [payement, setPayement] = useState(true);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
+  const [modePayement, setModePayement] = useState<boolean>(true);
+
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
@@ -58,7 +60,9 @@ export const PanierScreen = ({ navigation }: any) => {
     (state: any) => state.entities.storeSlice.store
   );
   console.log("currentSore ==>", currentStore);
-  const location = useSelector((state: any) => state.entities.locationSlice.user);
+  const location = useSelector(
+    (state: any) => state.entities.locationSlice.user
+  );
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
   const isFocused = useIsFocused();
@@ -72,14 +76,14 @@ export const PanierScreen = ({ navigation }: any) => {
           if (response.content.client.adresses) {
             setSelectedAddress(
               response.content.client.adresses?.find(
-                (addrs) => addrs.isSelected == true
+                (addrs: any) => addrs.isSelected == true
               )
             );
-          } else if(location.latitude !== "" && location.longitude !== "") {
-            getAddressFromApi(location.latitude , location.longtitude)
-            
+          } else if (location.latitude !== "" && location.longitude !== "") {
+            getAddressFromApi(location.latitude, location.longtitude);
+
             setSelectedAddress([]);
-          }else{
+          } else {
             global?.toast?.show("Error has occured !", {
               type: "notification",
               data: {
@@ -103,21 +107,27 @@ export const PanierScreen = ({ navigation }: any) => {
       );
       const result = await response.json();
 
-      setSelectedAddress({name : result.results[0].formatted_address.substring(1, 45) , latitude : latitude , longtitude : longitude});
-     
+      setSelectedAddress({
+        name: result.results[0].formatted_address.substring(1, 45),
+        latitude: latitude,
+        longtitude: longitude,
+      });
     } catch (error) {
       console.log("error get address from map ", error);
     }
   };
   const doAddOrder = () => {
     console.log("selling type  ====> ", sellingType);
-     console.log(profileInfo?.FullName);
-     
+    console.log(profileInfo?.FullName);
+
     if (sellingType == "delivery") {
       addOrder({
         order: {
           Client: {
-            FullName: typeof profileInfo?.FullName != "undefined" ? profileInfo?.FullName : "client"  ,
+            FullName:
+              typeof profileInfo?.FullName != "undefined"
+                ? profileInfo?.FullName
+                : "client",
             phoneNumber: profileInfo.phoneNumber,
             address: {
               name: selectedAddress?.name,
@@ -138,7 +148,21 @@ export const PanierScreen = ({ navigation }: any) => {
       })
         .then((response) => {
           if (response?.success) {
+            console.log("response ===>" , response.content);
+            const order = response?.content
+            
             setSuccessOrder(true);
+            try {
+              store.dispatch({
+                type: "invoiceSlice/setInvoice",
+                payload: { order },
+              });
+            } catch (error) {
+              console.log(
+                "errorrrr ------------------------------------",
+                error
+              );
+            }
             try {
               store.dispatch({
                 type: "orderSlice/delete",
@@ -160,7 +184,10 @@ export const PanierScreen = ({ navigation }: any) => {
       addOrder({
         order: {
           Client: {
-            FullName: typeof profileInfo?.FullName != "undefined" ? profileInfo?.FullName : "client"  ,
+            FullName:
+              typeof profileInfo?.FullName != "undefined"
+                ? profileInfo?.FullName
+                : "client",
             phoneNumber: profileInfo.phoneNumber,
             address: {
               name: selectedAddress?.name,
@@ -180,8 +207,23 @@ export const PanierScreen = ({ navigation }: any) => {
         orderLine: { product: state },
       })
         .then((response) => {
+          console.log("response 2 ===>" , response.content);
+          const order = response?.content
+
           if (response?.success) {
             setSuccessOrder(true);
+
+            try {
+              store.dispatch({
+                type: "invoiceSlice/setInvoice",
+                payload: { order },
+              });
+            } catch (error) {
+              console.log(
+                "errorrrr ------------------------------------",
+                error
+              );
+            }
             try {
               store.dispatch({
                 type: "orderSlice/delete",
@@ -205,7 +247,6 @@ export const PanierScreen = ({ navigation }: any) => {
   useEffect(() => {
     setProductListState(state);
     doGetProfileInfo();
-   
   }, [isFocused]);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -234,7 +275,10 @@ export const PanierScreen = ({ navigation }: any) => {
           <PanierContentCard ProductListState={state} />
         </View>
         <View testID="modePayement-test-id" style={{ height: "24%" }}>
-          <ModePayementCard />
+          <ModePayementCard
+            setModePayement={setModePayement}
+            modePayement={modePayement}
+          />
         </View>
         <View
           testID="btn-next-test-id"

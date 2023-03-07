@@ -1,28 +1,19 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Text,
   View,
   StyleSheet,
-  Image,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
-  Keyboard,
-  Modal,
+  Image
 } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { postPhoneNumber } from "../../services/User.service";
-import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
 import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
-import AppTextInput from "../Buttons/AppTextInput";
-import ModalNotification from "../modals/ModalNotification";
 
 const LoginForm = ({ setShowLoading, showLoading }: any) => {
   const [showError, setShowError] = useState<boolean>(false);
@@ -81,26 +72,13 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
     );
   };
 
-  // useEffect(() => {
-  //   setShowError(false);
-  //   setShowSuccess(false);
-  //   if (showSuccess) {
-  //     navigation.navigate("VerficationCode", {});
-  //   }
-  //   return () => {
-  //     setShowError(false);
-  //     setShowSuccess(false);
-  //   };
-  // }, [showSuccess]);
+
   return (
     <View>
       <View style={{ height: 700 }}>
         <Spinner
-          //visibility of Overlay Loading Spinner
           visible={showLoading}
-          //Text with the Spinner
           textContent={"Loading..."}
-          //Text style of the Spinner Text
           textStyle={styles.spinnerTextStyle}
         />
         <View style={styles.header}>

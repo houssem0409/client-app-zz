@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet, Button, View } from "react-native";
+import { SafeAreaView, Text, StyleSheet, View } from "react-native";
 import {
   CodeField,
   Cursor,

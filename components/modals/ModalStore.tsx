@@ -1,31 +1,20 @@
 import React, { useRef, useState } from "react";
 import {
   StyleSheet,
-  TouchableOpacity,
-  View,
-  Modal,
-  Text,
-  Pressable,
-  PanResponder,
+  View
 } from "react-native";
-import { Dimensions } from "react-native";
 // import SVGImg from "./../assets/pizza.svg";
-import MapView from "react-native-maps";
-import IconCircle from "react-native-vector-icons/FontAwesome";
-import { useWindowDimensions } from "react-native-web";
 import { useCallback, useMemo } from "react";
-import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import BottomSheet from "@gorhom/bottom-sheet";
 import {
   ScrollView,
-  FlatList
 } from 'react-native-gesture-handler';
 import { NavigationContext } from "@react-navigation/native";
 import { ListStore } from "../../utils/mock/IngrediantFakeData";
 import CardStore from "../card/CardStore";
 import { Store } from "../../utils/mock/PizzaClientDataList";
 
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
+
 
 const ModalStore = () => {
   const navigation: any = React.useContext(NavigationContext);

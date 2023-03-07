@@ -7,7 +7,6 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 
 export const RechargeAccountOtherScreen = ({ navigation }: any) => {
-  const [startCamera, setStartCamera] = React.useState(false);
 
   return (
     <>

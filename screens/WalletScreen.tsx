@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Dimensions, Image, StyleSheet, View } from "react-native";
+import {  Image, StyleSheet, View } from "react-native";
 
 import { NavigationContext } from "@react-navigation/native";
 
@@ -11,7 +11,6 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 
-const { height: phoneHeigth, width: phoneWidth } = Dimensions.get("window");
 
 const WalletScreen = () => {
   const navigation = React.useContext(NavigationContext);

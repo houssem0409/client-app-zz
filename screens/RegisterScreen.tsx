@@ -52,36 +52,42 @@ function RegisterScreen() {
 
   const getListAddress = async () => {
     const data = await getFromSecureStorage("phoneNumber");
-    getAddresses(data).then((response) => {
-      if (response.success) {
-        setListAddresses(response.content.addresses);
-      }
-    }).catch(error => {
-      console.log(error.message);
-  })
+    getAddresses(data)
+      .then((response) => {
+        if (response.success) {
+          setListAddresses(response.content.addresses);
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
   const doDeleteAddress = async (id: any) => {
     const phone = await getFromSecureStorage("phoneNumber");
-    deleteAddress(id, phone).then((response) => {
-      if (response.success) {
-        setShowDeleteSuccess(true);
-        setListAddresses(response.content.address);
-      }
-    }).catch(error => {
-      console.log(error.message);
-  })
+    deleteAddress(id, phone)
+      .then((response) => {
+        if (response.success) {
+          setShowDeleteSuccess(true);
+          setListAddresses(response.content.address);
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
 
   const doUpdateStatusAddress = async (id) => {
     const phone = await getFromSecureStorage("phoneNumber");
 
-    updateAddress(id, { phoneNumber: phone }).then((response) => {
-      if (response.success) {
-        setListAddresses(response.content.address);
-      }
-    }).catch(error => {
-      console.log(error.message);
-  })
+    updateAddress(id, { phoneNumber: phone })
+      .then((response) => {
+        if (response.success) {
+          setListAddresses(response.content.address);
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
   const successMessage = (message: any) => {
     return (
@@ -126,13 +132,15 @@ function RegisterScreen() {
     );
   };
   const doAddProfileInfo = (data: any) => {
-    addInfoProfile(data).then((response) => {
-      if (response.success) {
-        setShowSuccess(true);
-      }
-    }).catch(error => {
-      console.log(error.message);
-  })
+    addInfoProfile(data)
+      .then((response) => {
+        if (response.success) {
+          setShowSuccess(true);
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
 
   useEffect(() => {
@@ -141,7 +149,6 @@ function RegisterScreen() {
   }, [setListAddresses]);
   return (
     <View style={{ flex: 1 }}>
-         
       <View testID="Register-screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
           <View>
@@ -196,6 +203,7 @@ function RegisterScreen() {
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
+                        <AppText fontWeight={400} fontSize={12} style={styles.textDsec}>FullName</AppText>
                         <AppTextInput
                           testID="input-fullname-test-id"
                           textAlignVertical="center"
@@ -218,6 +226,7 @@ function RegisterScreen() {
                             {errors.fullName}
                           </Text>
                         )}
+                        <AppText fontWeight={400} fontSize={12}  style={styles.textDsec}>Email</AppText>
 
                         <AppTextInput
                           testID="email-test-id"
@@ -241,8 +250,6 @@ function RegisterScreen() {
                             {errors.email}
                           </Text>
                         )}
-
-                     
                       </ScrollView>
                     </View>
 
@@ -268,7 +275,6 @@ function RegisterScreen() {
           </View>
         </View>
       </View>
-  
     </View>
   );
 }
@@ -326,9 +332,16 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     borderWidth: 2,
     alignSelf: "center",
-    marginTop: 10,
     padding: 5,
     borderColor: "#A5A5A5",
+  },
+  textDsec: {
+    height: 30,
+    width: "75%",
+    alignSelf: "center",
+    marginTop: 10,
+    padding: 5,
+    lineHeight : 24
   },
   submitadresse: {
     fontSize: 20,

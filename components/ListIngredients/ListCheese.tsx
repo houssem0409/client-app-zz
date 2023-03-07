@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 
 import CheeseCard from "../ingredients/CheeseCard";
-import { Ingrediant } from "../../utils/mock/PizzaClientDataList";
 import {
-  getIngrediants,
   getListIngrediant,
 } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
@@ -12,9 +10,8 @@ import Topping from "../../utils/interfaces/Topping";
 
 const ListCheese = ({
   setClickedCheese,
-  clickedCheese,
-  ingrediantList,
-  setIngrediantList,
+  clickedCheese
+ 
 }: any) => {
   const [pizzaQuantity, setPizzaQuantity] = useState(1);
   const [listCheese, setListCheese] = useState<Topping[]>([]);
