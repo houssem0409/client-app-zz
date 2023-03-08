@@ -10,8 +10,9 @@ const favoriteSlice = {
               product: [...dataSet.product, action.payload.pizza],
             };
           },
-      unsetLoading: (dataSet, action) => {
-        return { ...dataSet, loading: false };
+        delete: (dataSet, action) => {
+          const product = dataSet.product.filter((product, i) => i !== action.payload.index);
+          return { ...dataSet, product };
       },
     },
   };

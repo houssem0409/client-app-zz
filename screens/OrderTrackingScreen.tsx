@@ -1,5 +1,5 @@
 import { NavigationContext } from "@react-navigation/native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
@@ -8,7 +8,11 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
 import HomeHeader from "../components/headers/HomeHeader";
+import socket from "../utils/socket/socket";
+import { getOrderById } from "../services/Order.service";
+import { useSelector, useStore } from "react-redux";
 
+import { Store } from "redux";
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
   const {
@@ -19,6 +23,56 @@ export const OrderTrackingScreen = () => {
     selectedTab,
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
+  const [orderStatus, setOrderStatus] = useState<string>("notAssigned");
+  const state = useSelector(
+    (state: Storage) => state.entities.invoiceSlice.product.order
+  );
+  const store = useStore() as Store;
+
+
+  const doGetOrderById = () => {
+    getOrderById(state.Order.id).then((response) => {
+      if(response.success){
+        
+        const order = { Order : response.content.order , orderLine : response.content.orderLine }
+        try {
+          store.dispatch({
+            type: "invoiceSlice/setInvoice",
+            payload: { order },
+          });
+        } catch (error) {
+          console.log(
+            "errorrrr ------------------------------------",
+            error
+          );
+        }
+      }
+    })
+  }
+
+  useEffect(() => {
+    doGetOrderById()
+    socket.on("OrderStatusHistoryUpdate", (data) => {
+      console.log("data",data);
+      
+      // if (data.id == state.Order.id) {
+      //   console.log(data);
+        
+      //   const order = { Order :  data , orderLine : state?.orderLine }
+      //   try {
+      //     store.dispatch({
+      //       type: "invoiceSlice/setInvoice",
+      //       payload: { order },
+      //     });
+      //   } catch (error) {
+      //     console.log(
+      //       "errorrrr ------------------------------------",
+      //       error
+      //     );
+      //   }
+      // }
+    });
+  }, []);
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -27,17 +81,22 @@ export const OrderTrackingScreen = () => {
           <HomeHeader showTotal={false} />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
-          <OrderStatusWrapperCard />
+          <OrderStatusWrapperCard orderStatus={orderStatus}/>
         </View>
 
-        <View testID="contact-wrapped-card-test-id" style={styles.ContactWrapper}>
+        <View
+          testID="contact-wrapped-card-test-id"
+          style={styles.ContactWrapper}
+        >
           <ContactWrapperCard />
         </View>
-        <View testID="btn-cancel-wrapper-test-id" style={styles.CancelOrderWrapper}>
+        <View
+          testID="btn-cancel-wrapper-test-id"
+          style={styles.CancelOrderWrapper}
+        >
           <AppButton
             style={styles.CancelOrderBtn}
             title="Annuler l'ordre"
-            
             fontSize={18}
             fontWeigth={700}
             textColor={themeColors.cancelOrder}

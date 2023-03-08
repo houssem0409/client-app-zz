@@ -1,60 +1,65 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
-import * as Location from 'expo-location';
+import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-
+import socket from "../utils/socket/socket";
 
 function AutorisationScreen() {
   const navigation: any = React.useContext(NavigationContext);
   const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;
-   
+
   async function getLocation() {
-    
-    
     let { status } = await Location.requestForegroundPermissionsAsync();
-    
-    if (status !== 'granted') {
-      console.log('Permission to access location was denied');
+
+    if (status !== "granted") {
+      console.log("Permission to access location was denied");
     }
-    
+
     const location = await Location.getLastKnownPositionAsync({});
-    
+
     setStateLocation(location);
     try {
-      
       store.dispatch({
         type: "locationSlice/setLocation",
-        payload: { latitude: locationState.coords.latitude, longtitude: locationState.coords.longitude },
+        payload: {
+          latitude: locationState.coords.latitude,
+          longtitude: locationState.coords.longitude,
+        },
       });
     } catch (error) {
-      console.log("error redux store",error)
+      console.log("error redux store", error);
     }
   }
+  useEffect(() =>{
+    console.log(socket.id);
+    
+  } , [] )
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
-        <View style={{flexDirection : "row" , justifyContent : "space-between"}}>
-
-        <View>
-          <Image
-            style={styles.Logo}
-            source={require("./../assets/PizzaFactoryLogo.png")}
-          />
-        </View>
-        <View style={{height : "100%" , width : "100%" , justifyContent : "center" }}>
-        <Pressable style={{height : "15%" , width : "30%"  , alignSelf : "center"}} onPress={() => navigation.navigate('Register')}>
-          <Text style={{alignSelf : 'center'}}>Passer</Text>
-        </Pressable>
-        </View>
-      
-          
-        
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <View>
+            <Image
+              style={styles.Logo}
+              source={require("./../assets/PizzaFactoryLogo.png")}
+            />
+          </View>
+          <View
+            style={{ height: "100%", width: "100%", justifyContent: "center" }}
+          >
+            <Pressable
+              style={{ height: "15%", width: "30%", alignSelf: "center" }}
+              onPress={() => navigation.navigate("Register")}
+            >
+              <Text style={{ alignSelf: "center" }}>Passer</Text>
+            </Pressable>
+          </View>
         </View>
       </View>
       <View testID="body-test-id" style={styles.boddy}>
@@ -139,7 +144,7 @@ const styles = StyleSheet.create({
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
-    borderColor : themeColors.btnGreen,
+    borderColor: themeColors.btnGreen,
     height: 40,
     width: "70%",
     alignSelf: "center",

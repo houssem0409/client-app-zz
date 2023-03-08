@@ -1,11 +1,28 @@
 import { NavigationContext } from "@react-navigation/native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-const OrderStatusWrapperCard = () => {
+const OrderStatusWrapperCard = ({ orderStatus }: any) => {
   const navigation: any = React.useContext(NavigationContext);
+  const state = useSelector(
+    (state: Storage) => state.entities.invoiceSlice.product.order
+  );
+  const [deliveryTime , setDeliveryTime] = useState<any>("")
+  const [beingPrepared , setBeingPrepared] = useState<any>("")
+
+  console.log("updatedAt ===>",state?.Order?.updatedAt.split("T")[1].substring(0,5));
+  console.log("updatedAt ===>",state?.Order?.id);
+
+  useEffect(() => {
+      if(state?.Order?.Status == "delivered"){
+        setDeliveryTime(state?.Order?.updatedAt.split("T")[1].substring(0,5))
+      }else if(state?.Order?.Status == "beingPrepared"){
+        setBeingPrepared(state?.Order?.updatedAt.split("T")[1].substring(0,5))
+      }
+  }, [state?.Order?.updatedAt])
   return (
     <View>
       <View testID="orderTrackingTitle" style={styles.OrderTrackingView}>
@@ -21,7 +38,8 @@ const OrderStatusWrapperCard = () => {
         <View testID="status1" style={styles.OrderStatusLine}>
           <View style={styles.OrderStatusTimeCircleWrapper}>
             <View style={styles.OrderStatusCircleActive}></View>
-            <Text style={styles.OrderStatusActiveTimeText}>12:30</Text>
+
+            <Text style={styles.OrderStatusActiveTimeText}>{state?.Order?.createdAt.split("T")[1].substring(0,5)}</Text>
           </View>
           <View>
             <AppText
@@ -35,8 +53,18 @@ const OrderStatusWrapperCard = () => {
         </View>
         <View testID="status2" style={styles.OrderStatusLine}>
           <View style={styles.OrderStatusTimeCircleWrapper}>
-            <View style={styles.OrderStatusInactiveCircle}></View>
-            <Text style={styles.OrderStatusActiveTimeText}></Text>
+            {state?.Order?.Status != "notAssigned" ? (
+              <View style={styles.OrderStatusCircleActive}></View>
+            ) : (
+              <View style={styles.OrderStatusInactiveCircle}></View>
+            )}
+             {state?.Order?.Status != "notAssigned" ? (
+            <Text style={styles.OrderStatusActiveTimeText}>{deliveryTime}</Text>
+             ): 
+             (
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+
+             )}
           </View>
           <AppText fontSize={16} fontWeight={400}>
             Order is Accepted
@@ -44,8 +72,16 @@ const OrderStatusWrapperCard = () => {
         </View>
         <View testID="status3" style={styles.OrderStatusLine}>
           <View style={styles.OrderStatusTimeCircleWrapper}>
-            <View style={styles.OrderStatusInactiveCircle}></View>
-            <Text style={styles.OrderStatusActiveTimeText}></Text>
+          {state?.Order?.Status != "notAssigned" &&  state?.Order?.Status != "delivered" ? (
+              <View style={styles.OrderStatusCircleActive}></View>
+            ) : (
+              <View style={styles.OrderStatusInactiveCircle}></View>
+            )}
+              {state?.Order?.Status != "notAssigned" &&  state?.Order?.Status != "delivered" ? (
+            <Text style={styles.OrderStatusActiveTimeText}>{beingPrepared}</Text>
+            ) : (
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>

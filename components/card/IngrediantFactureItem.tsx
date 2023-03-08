@@ -12,10 +12,10 @@ const IngrediantFactureItem = ({ ing }: any) => {
       }}
     >
       <AppText testID="count-name-test-id" fontSize={18} fontWeight={400}>
-        {ing.count} X {ing.name}
+        {ing?.quantity} X {ing?.toppingName}
       </AppText>
       <AppText testID="price-test-id" fontSize={20} fontWeight={400}>
-        {ing.price}000
+        {ing?.price}000
       </AppText>
     </View>
   );

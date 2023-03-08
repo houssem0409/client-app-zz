@@ -1,22 +1,29 @@
 import React from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  Pressable,
-  ScrollView,
-} from "react-native";
+import { Text, StyleSheet, View, Pressable, ScrollView } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconClose from "react-native-vector-icons/AntDesign";
-import { useSelector } from "react-redux";
-import {  pizzaCompositionData } from "../../utils";
+import { pizzaCompositionData } from "../../utils";
+import { useSelector, useStore } from "react-redux";
 
+import { Store } from "redux";
 const ModalFavorite = ({ setModelHiddenAddress }: any) => {
   const state = useSelector(
     (state: Storage) => state.entities.favoriteSlice.product
   );
+  const store = useStore() as Store;
 
+  const removeFromFavorite = (prod) => {
+    try {
+
+      store.dispatch({
+        type: "favoriteSlice/delete",
+        payload: { index: state.indexOf(prod) },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
   return (
     <View
       testID="ModalbackgroundTouch"
@@ -40,9 +47,14 @@ const ModalFavorite = ({ setModelHiddenAddress }: any) => {
                     >
                       <View style={{ width: "90%", flexDirection: "row" }}>
                         <Icon name="star" size={18} />
-                        <Text style={styles.textPizzaTitle}>myPizza1</Text>
+                        <Text style={styles.textPizzaTitle}>
+                          {prod?.description}
+                        </Text>
                       </View>
-                      <Pressable style={{ width: "10%" }}>
+                      <Pressable
+                        style={{ width: "10%" }}
+                        onPress={() => removeFromFavorite(prod)}
+                      >
                         <IconClose name="closecircleo" size={22} />
                       </Pressable>
                     </View>

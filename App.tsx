@@ -36,6 +36,7 @@ import { ToastProvider } from "react-native-toast-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
+import { onSocketConnect } from "./utils/socket/socketEvents";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
@@ -47,6 +48,8 @@ export default function App() {
     if (appStore) {
       injectStore(appStore);
     }
+
+
 
     const publicKey = getFromSecureStorage("publicKey");
     const privateKey = getFromSecureStorage("privateKey");

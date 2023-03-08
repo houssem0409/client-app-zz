@@ -10,6 +10,7 @@ import {
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { verifCode } from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
+import { onSocketConnect } from "../utils/socket/socketEvents";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 
@@ -72,38 +73,39 @@ const ConfirmCode = ({ phoneNumber }: any) => {
     );
   };
 
-
   useEffect(() => {
     const confirmedCode = () => {
       setShowLoading(false);
       if (value.length > 5) {
         setShowLoading(true);
 
-        verifCode({ otp: value, phoneNumber: phoneNumber }).then((response) => {
-          console.log("response ========>",response);
-          
-          if (response.status == 200) {
-            setShowSuccess(true);
-            saveToSecureStorage("phoneNumber", phoneNumber);
-            saveToSecureStorage("publicKey", response.content.publicKey);
-            saveToSecureStorage("privateKey", response.content.privateKey);
-            saveToSecureStorage("token", response.content.token);
-            saveToSecureStorage(
-              "accountStatus",
-              response.content.AccountStatus
-            );
+        verifCode({ otp: value, phoneNumber: phoneNumber })
+          .then((response) => {
+            if (response.status == 200) {
+              onSocketConnect();
+
+              setShowSuccess(true);
+              saveToSecureStorage("phoneNumber", phoneNumber);
+              saveToSecureStorage("publicKey", response.content.publicKey);
+              saveToSecureStorage("privateKey", response.content.privateKey);
+              saveToSecureStorage("token", response.content.token);
+              saveToSecureStorage(
+                "accountStatus",
+                response.content.AccountStatus
+              );
+              setValue("");
+              navigation.navigate("Autorisation");
+            } else {
+              setShowError(true);
+              console.log("confirm code error", response.message);
+              setValue("");
+            }
+            setShowLoading(false);
             setValue("");
-            navigation.navigate("Autorisation");
-          } else {
-            setShowError(true);
-            console.log("confirm code error", response.message);
-            setValue("");
-          }
-          setShowLoading(false);
-          setValue("");
-        }).catch(error => {
-          console.log(error.message);
-      })
+          })
+          .catch((error) => {
+            console.log(error.message);
+          });
       }
     };
     confirmedCode();

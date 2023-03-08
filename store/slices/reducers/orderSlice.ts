@@ -86,7 +86,6 @@ const orderSlice = {
     },
     add: (dataSet, action) => {
       const { pizza, newQuantity } = action.payload;
-      console.log(pizza[0]);
 
       // Check if the product already exists in the array
       const existingProductIndex = dataSet.product.findIndex(

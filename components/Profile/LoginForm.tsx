@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { postPhoneNumber } from "../../services/User.service";
+import { onSocketConnect } from "../../utils/socket/socketEvents";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
@@ -99,10 +100,10 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
             console.log(values);
             startLoading();
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
-              .then((response) => {
+              .then( (response) => {
                 if (response.success) {
                   setShowSuccess(true);
-                  navigation.navigate("VerficationCode", {
+                   navigation.navigate("VerficationCode", {
                     phoneNumber: values.phoneNumber,
                   });
                 } else {

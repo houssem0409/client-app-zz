@@ -9,8 +9,6 @@ import { getOrders } from "../services/Order.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 
-
-
 export const CommandesScreen = ({ navigation }: any) => {
   const [allOrders, setAllOrders] = useState([]);
   const isFocused = useIsFocused();
@@ -20,15 +18,15 @@ export const CommandesScreen = ({ navigation }: any) => {
   const getAllOwnOrder = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     getOrders(phone).then((response) => {
-      console.log("response ====>",response.content.length);
-      
+
       if (response.success) {
-        // setAllOrders(response.content);
         setHistoryOrders(
           response.content.filter((order: any) => order?.Status == "delivered")
         );
         setOnTheWayOrders(
-          response.content.filter((order: any) => order?.Status == "notAssigned")
+          response.content.filter(
+            (order: any) => order?.Status == "notAssigned"
+          )
         );
       }
     });
@@ -53,7 +51,7 @@ export const CommandesScreen = ({ navigation }: any) => {
       >
         <Icon name="left" size={20} color="black" />
       </Pressable>
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{
             height: "100%",

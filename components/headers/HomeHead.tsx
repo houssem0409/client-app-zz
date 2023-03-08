@@ -37,7 +37,6 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
   const location = useSelector(
     (state: any) => state.entities.locationSlice.user
   );
-  console.log(location);
   
   const getAddressFromApi = async (latitude: any, longitude: any) => {
     try {
@@ -86,18 +85,17 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     if (status !== "granted") {
       console.log("Permission to access location was denied");
     }
-    console.log("loca");
     
     const location = await Location.getLastKnownPositionAsync({});
-    console.log(location);
+    console.log("location ==>" , location);
     
     setStateLocation(location);
     try {
       store.dispatch({
         type: "locationSlice/setLocation",
         payload: {
-          latitude: locationState.coords.latitude,
-          longtitude: locationState.coords.longitude,
+          latitude: location.coords.latitude,
+          longtitude: location.coords.longitude,
         },
       });
     } catch (error) {
@@ -130,7 +128,6 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
   }
 
   
-  console.log("selectedAddress", selectedAddress);
 
   return (
     <View

@@ -253,7 +253,6 @@ const ModalAddAddress = ({
                 ref={mapRef}
                 region={region}
                 onRegionChangeComplete={(newRegion) => {
-                  console.log("newRegion ===>", newRegion);
 
                   setRegion(newRegion);
                   mapRef.current.animateToRegion(newRegion, 500);

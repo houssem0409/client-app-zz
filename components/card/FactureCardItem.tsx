@@ -4,10 +4,11 @@ import AppText from "../Buttons/AppText";
 import IngrediantFactureItem from "./IngrediantFactureItem";
 
 const FactureCardItem = ({ pizza }: any) => {
+
   return (
     <View style={{ paddingTop: 30 }}>
       <View style={{ flexDirection: "row", marginLeft: 5 }}>
-        {pizza.quantity > 1 ? (
+        {pizza?.quantity > 1 ? (
           <Text
             testID="quantity-test-id"
             style={{ justifyContent: "center", alignSelf: "center" }}
@@ -18,19 +19,31 @@ const FactureCardItem = ({ pizza }: any) => {
           <></>
         )}
         <AppText fontSize={18} fontWeight={400} style={{ marginLeft: 10 }}>
-          Pizza 28 cm
+          Pizza {pizza?.name.substring(4)}{" "}{pizza?.size}
         </AppText>
       </View>
       <View testID="detail-content-test-id" style={{ marginTop: 10 }}>
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
+            prix de base
+          </AppText>
+          <AppText fontSize={14} fontWeight={700} style={{ marginRight: 20 }}>
+            {pizza?.doughPrice}000
+          </AppText>
+        </View>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
           Topping :
         </AppText>
-        {  pizza.ingrediant.length > 0 ? pizza.ingrediant.map((ing: Ingrediant, index: any) => (
-          <View testID="list-ingrediants-test-id" key={index}>
-            <IngrediantFactureItem ing={ing} />
-          </View>
-        )) : <></>}
-        <View
+        {pizza?.toppings.length > 0 ? (
+          pizza?.toppings.map((ing: any, index: any) => (
+            <View testID="list-ingrediants-test-id" key={index}>
+              <IngrediantFactureItem ing={ing} />
+            </View>
+          ))
+        ) : (
+          <></>
+        )}
+        {/* <View
           style={{
             display: "flex",
             flexDirection: "row",
@@ -44,9 +57,9 @@ const FactureCardItem = ({ pizza }: any) => {
           <AppText fontSize={20} fontWeight={400}>
             2500
           </AppText>
-        </View>
+        </View> */}
       </View>
-      <View testID="extra-topping-test-id" style={{ marginTop: 10 }}>
+      {/* <View testID="extra-topping-test-id" style={{ marginTop: 10 }}>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
           Extra Topping :
         </AppText>
@@ -73,7 +86,7 @@ const FactureCardItem = ({ pizza }: any) => {
             marginHorizontal: 20,
           }}
         ></View>
-      </View>
+      </View> */}
     </View>
   );
 };

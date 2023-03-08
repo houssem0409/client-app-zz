@@ -9,15 +9,8 @@ import { invoice } from "../utils/mock/IngrediantFakeData";
 import { Product } from "../utils/mock/PizzaClientDataList";
 import { totalPrice } from "../utils";
 
-const Facture = ({
-  order,
-  setModalHidden
-}: any) => {
+const Facture = ({ order, setModalHidden }: any) => {
 
-  console.log("order and order line",order?.order?.newOrderline?.product);
-  console.log("new order ===>" ,order?.order?.newOrder?.totalCost );
-  
-  
   return (
     <View style={[styles.container]}>
       <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
@@ -63,7 +56,7 @@ const Facture = ({
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={{ height: "60%" }}>
             <View testID="container-products-test-id">
-              {invoice?.panier?.product?.map((pizza: Product, index) => (
+              {order?.order?.Orderline?.product?.map((pizza: any, index) => (
                 <View testID="container-product-test-id" key={index}>
                   <FactureCardItem pizza={pizza} />
                 </View>
@@ -112,7 +105,7 @@ const Facture = ({
           Total
         </AppText>
         <AppText testID="total-test-id" fontSize={18} fontWeight={700}>
-          {order?.order?.newOrder?.totalCost} DT
+          {order?.order?.Order?.totalCost} DT
         </AppText>
       </View>
       <View

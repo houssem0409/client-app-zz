@@ -26,21 +26,18 @@ const SaveAsFavoriteCard = ({
   const [InputState, setInputState] = useState<string>("");
   const [inputError, setInputError] = useState<boolean>(false);
   const [compositionSaved, setCompositionSaved] = useState(false);
-  console.log(InputState);
 
   const doSaveAsFavorite = () => {
-    console.log("pizza", pizza);
 
     if (InputState == "") {
       setInputError(true);
       return;
     }
     try {
-      console.log(InputState);
 
-      const objCopy = { ...pizza };
+      const objCopy = { ...pizza[0] };
       objCopy.description = InputState;
-
+     
       store.dispatch({
         type: "favoriteSlice/add",
         payload: { pizza: objCopy },

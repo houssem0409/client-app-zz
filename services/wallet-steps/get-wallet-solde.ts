@@ -17,7 +17,6 @@ type RequestBody = {
 };
 
 async function getWalletSolde(): Promise<void> {
-  console.log("yesss");
   
   try {
     getInjectedStore()?.dispatch({

@@ -1,101 +1,84 @@
 import { NavigationContext } from "@react-navigation/native";
 import React from "react";
-import { Image, Pressable, Text, View , StyleSheet } from "react-native"
+import { Image, Pressable, Text, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
-import AppText from "../Buttons/AppText"
+import AppText from "../Buttons/AppText";
 
+const OrderAcceptedCard = ({ order }: any) => {
 
-
-
-const OrderAcceptedCard = () => {
-    const navigation: any = React.useContext(NavigationContext);
-    return(
-        <View testID="OrderAccepted-test-id">
-        <View
-          style={styles.OrderAcceptedTitleWrapper}
-        >
-          <View
-            style={styles.OrderAcceptedCircle}
-          ></View>
-          <AppText fontSize={22} fontWeight={700}>
-            Order Accepted
-          </AppText>
-        </View>
-        <View
-          style={styles.OrderAcceptedAddress}
-        >
-          <AppText
-           fontSize={16} fontWeight={700}
-          >
-            Delivery Address
-          </AppText>
-          <AppText
-            fontSize={16} fontWeight={400}
-          >
-            Rue Yasser Arafet - 74221 Sahloul 4000{" "}
-          </AppText>
-        </View>
-
-        <Pressable
-          testID="btn-track-order-test-id"
-          style={styles.OrderAcceptedButtonTrack}
-          onPress={() => navigation.navigate('OrderTracking')}
-        >
-          <Text style={styles.TrackOrderText}>Track Order</Text>
-          <View style={styles.TrackOrderImageWrapper}>
-            <Image
-              style={styles.TrackOrderImage}
-              source={require("./../../assets/tracking.png")}
-            />
-          </View>
-        </Pressable>
+  const navigation: any = React.useContext(NavigationContext);
+  return (
+    <View testID="OrderAccepted-test-id">
+      <View style={styles.OrderAcceptedTitleWrapper}>
+        <View style={styles.OrderAcceptedCircle}></View>
+        <AppText fontSize={22} fontWeight={700}>
+          Order Accepted
+        </AppText>
       </View>
-    )
-}
+      <View style={styles.OrderAcceptedAddress}>
+        <AppText fontSize={16} fontWeight={700}>
+          Delivery Address
+        </AppText>
+        <AppText fontSize={16} fontWeight={400}>
+          {order?.order?.Order?.Client?.address?.name}{" "}
+        </AppText>
+      </View>
 
+      <Pressable
+        testID="btn-track-order-test-id"
+        style={styles.OrderAcceptedButtonTrack}
+        onPress={() => navigation.navigate("OrderTracking")}
+      >
+        <Text style={styles.TrackOrderText}>Track Order</Text>
+        <View style={styles.TrackOrderImageWrapper}>
+          <Image
+            style={styles.TrackOrderImage}
+            source={require("./../../assets/tracking.png")}
+          />
+        </View>
+      </Pressable>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
+  OrderAcceptedTitleWrapper: {
+    display: "flex",
+    flexDirection: "row",
+    marginLeft: "7%",
+    marginTop: 10,
+  },
+  OrderAcceptedCircle: {
+    height: 24,
+    width: 24,
+    backgroundColor: themeColors.OrderGreenCircle,
+    borderRadius: 12,
+    margin: 5,
+  },
+  OrderAcceptedAddress: {
+    height: "30%",
+    width: "100%",
+    justifyContent: "center",
+    paddingLeft: 30,
+  },
+  OrderAcceptedButtonTrack: {
+    height: "30%",
+    width: "90%",
+    backgroundColor: "#F6FFF7",
+    alignSelf: "center",
+    marginTop: 40,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: "black",
+    justifyContent: "space-between",
+    alignItems: "center",
+    display: "flex",
+    flexDirection: "row",
+    paddingLeft: 40,
+  },
+  TrackOrderText: { fontSize: 20, fontWeight: "700" },
+  TrackOrderImageWrapper: { height: 60, width: 60 },
+  TrackOrderImage: { height: "100%", width: "100%", resizeMode: "contain" },
+});
 
- 
-   
-    OrderAcceptedTitleWrapper : {
-      display: "flex",
-      flexDirection: "row",
-      marginLeft: "7%",
-      marginTop: 10,
-    },
-    OrderAcceptedCircle : {
-      height: 24,
-      width: 24,
-      backgroundColor: themeColors.OrderGreenCircle,
-      borderRadius: 12,
-      margin: 5,
-    },
-    OrderAcceptedAddress : {
-      height: "30%",
-      width: "100%",
-      justifyContent: "center",
-      paddingLeft: 30,
-    },
-    OrderAcceptedButtonTrack : {
-      height: "30%",
-      width: "90%",
-      backgroundColor: "#F6FFF7",
-      alignSelf: "center",
-      marginTop: 40,
-      borderRadius: 6,
-      borderWidth: 2,
-      borderColor: "black",
-      justifyContent: "space-between",
-      alignItems: "center",
-      display: "flex",
-      flexDirection: "row",
-      paddingLeft: 40,
-    },
-    TrackOrderText : { fontSize: 20, fontWeight: "700" },
-    TrackOrderImageWrapper : { height: 60, width: 60 },
-    TrackOrderImage : { height: "100%", width: "100%", resizeMode: "contain" },
-
-  });
-
-  export default OrderAcceptedCard
+export default OrderAcceptedCard;

@@ -23,6 +23,7 @@ export const OrderAcceptedScreen = () => {
   } = React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
   const state = useSelector((state : any) => state.entities.invoiceSlice.product)
+  
   return (
     <View
       testID="OrderAccepted-container-test-id"
@@ -33,7 +34,7 @@ export const OrderAcceptedScreen = () => {
           <HomeHeader showTotal={false} />
         </View>
         <View style={styles.OrderAcceptedWrapper}>
-          <OrderAcceptedCard />
+          <OrderAcceptedCard order={state}/>
         </View>
 
         <View style={styles.ImageQRcodeWrapper}>

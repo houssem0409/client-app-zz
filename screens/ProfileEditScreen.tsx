@@ -102,7 +102,6 @@ export const ProfileEditScreen = () => {
   const doAddProfileInfo = (data: any) => {
     addInfoProfile(data)
       .then((response) => {
-        console.log(response.success);
         if (response.success) {
           setShowSuccess(true);
         }

@@ -44,6 +44,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import RecieveFundsScreen from "../screens/RecieveFundsScreen";
 import SendFundsScreen from "../screens/SendFundsScreen";
 import TransactionsHistory from "../screens/TransactionsHistory";
+import { onSocketDisconnect } from "../utils/socket/socketEvents";
 
 const StackInner = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
@@ -258,6 +259,7 @@ function DrawerNavigation({ navigation }: any) {
                 deleteFromSecureStorage("publicKey");
                 deleteFromSecureStorage("privateKey");
                 deleteFromSecureStorage("accountStatus");
+                onSocketDisconnect()
                 navigation.navigate("Login");
               }}
             />

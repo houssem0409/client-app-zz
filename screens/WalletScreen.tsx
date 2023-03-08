@@ -18,7 +18,6 @@ const WalletScreen = () => {
   const walletSold = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
-  console.log("solde wallet ===  >", walletSold);
 
   const [showNotification, setshowNotification] =
     React.useState<boolean>(false);

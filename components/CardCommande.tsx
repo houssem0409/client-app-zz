@@ -1,12 +1,16 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
-import {
-  pizzaCompositionData,
-} from "../utils";
-const CardCommande = ({ onTheWay, order }: any) => {
-  const date = new Date(order?.updatedAt);
+import { pizzaCompositionData } from "../utils";
+import { useStore } from "react-redux";
+
+import { Store } from "redux";
+import { NavigationContext } from "@react-navigation/native";
+const CardCommande = ({ onTheWay, orderr }: any) => {
+  const date = new Date(orderr?.updatedAt);
+  const navigation: any = React.useContext(NavigationContext);
+
   const formattedDate = `${date.getDate()}/${
     date.getMonth() + 1
   }/${date.getFullYear()}`;
@@ -24,18 +28,31 @@ const CardCommande = ({ onTheWay, order }: any) => {
     "November",
     "December",
   ];
+  const store = useStore() as Store;
 
   const dateStr = formattedDate;
   const [day, monthNum, year] = dateStr.split("/");
 
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
-  const minutes = Math.floor(order?.estimatedDeliverytime / 60);
-  console.log(order?.estimatedDeliverytime % 60);
+  const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
 
-  const remainingSeconds = order?.estimatedDeliverytime % 60;
+  const trackOrder = () => {
+    try {
+      const order = { Order: orderr, Orderline: orderr.orderLine[0] };
+      store.dispatch({
+        type: "invoiceSlice/setInvoice",
+        payload: { order },
+      });
+      navigation.navigate("OrderAccepted");
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
+
+  const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
-    <View
+    <Pressable
       testID="container"
       style={[
         onTheWay
@@ -53,6 +70,7 @@ const CardCommande = ({ onTheWay, order }: any) => {
             },
         styles.wrapperViewContain,
       ]}
+      onPress={() => trackOrder()}
     >
       <View
         testID="container"
@@ -93,7 +111,7 @@ const CardCommande = ({ onTheWay, order }: any) => {
         </View>
 
         <View style={{ width: 150 }}>
-          {order?.orderLine[0]?.product.map((prod: any, index: any) => (
+          {orderr?.orderLine[0]?.product.map((prod: any, index: any) => (
             <View key={index} style={{ marginTop: 15 }}>
               <AppText
                 testID="order-quantity-test-id"
@@ -114,12 +132,12 @@ const CardCommande = ({ onTheWay, order }: any) => {
             </View>
           ))}
           <AppText fontWeight={400} fontSize={12} style={styles.smallText}>
-            {order?.Client?.address?.name}
+            {orderr?.Client?.address?.name}
           </AppText>
         </View>
         <View style={styles.viewSolde}>
           <AppText fontWeight={700} fontSize={18} style={styles.highSizeText}>
-            {order?.totalCost} DT
+            {orderr?.totalCost} DT
           </AppText>
         </View>
       </View>
@@ -149,10 +167,10 @@ const CardCommande = ({ onTheWay, order }: any) => {
           {remainingSeconds.toString().substring(0, 4)} Sec
         </AppText>
         <AppText fontSize={10} fontWeight={400} style={{ textAlign: "right" }}>
-          {order?.Status}
+          {orderr?.Status}
         </AppText>
       </View>
-    </View>
+    </Pressable>
   );
 };
 

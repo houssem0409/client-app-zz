@@ -58,19 +58,15 @@ export const PizzaOrderScreen = () => {
   const doAddProductToBasket = () => {
     if (state.length > 0) {
       if (equalsCheck(pizza.toppings, state[0].toppings)) {
-        console.log("not custum");
-
         try {
           store.dispatch({
             type: "orderSlice/add",
             payload: { pizza: state },
           });
-          
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
         }
       } else {
-        console.log("custum");
         const objCopy = { ...state[0] };
         objCopy.name = "PZZ_Custum";
 

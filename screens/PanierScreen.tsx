@@ -59,7 +59,6 @@ export const PanierScreen = ({ navigation }: any) => {
   const currentStore = useSelector(
     (state: any) => state.entities.storeSlice.store
   );
-  console.log("currentSore ==>", currentStore);
   const location = useSelector(
     (state: any) => state.entities.locationSlice.user
   );
@@ -99,7 +98,6 @@ export const PanierScreen = ({ navigation }: any) => {
         console.log(error);
       });
   };
-  console.log("selected address )===>", selectedAddress);
   const getAddressFromApi = async (latitude: any, longitude: any) => {
     try {
       const response = await fetch(
@@ -117,130 +115,129 @@ export const PanierScreen = ({ navigation }: any) => {
     }
   };
   const doAddOrder = () => {
-    console.log("selling type  ====> ", sellingType);
-    console.log(profileInfo?.FullName);
-
-    if (sellingType == "delivery") {
-      addOrder({
-        order: {
-          Client: {
-            FullName:
-              typeof profileInfo?.FullName != "undefined"
-                ? profileInfo?.FullName
-                : "client",
-            phoneNumber: profileInfo.phoneNumber,
-            address: {
-              name: selectedAddress?.name,
-              latitude: selectedAddress?.latitude,
-              longtitude: selectedAddress?.longtitude,
+    if (state.length > 0) {
+      if (sellingType == "delivery") {
+        addOrder({
+          order: {
+            Client: {
+              FullName:
+                typeof profileInfo?.FullName != "undefined"
+                  ? profileInfo?.FullName
+                  : "client",
+              phoneNumber: profileInfo.phoneNumber,
+              address: {
+                name: selectedAddress?.name,
+                latitude: selectedAddress?.latitude,
+                longtitude: selectedAddress?.longtitude,
+              },
             },
+            Store: {
+              name: "Pizza Store",
+            },
+            OrderType: "delivery",
+            deliveryFees: 3,
+            totalCost: totalPrice(state),
+            Status: "NOTASSIGNED",
           },
-          Store: {
-            name: "Pizza Store",
-          },
-          OrderType: "delivery",
-          deliveryFees: 3,
-          totalCost: totalPrice(state),
-          Status: "NOTASSIGNED",
-        },
 
-        orderLine: { product: state },
-      })
-        .then((response) => {
-          if (response?.success) {
-            console.log("response ===>" , response.content);
-            const order = response?.content
-            
-            setSuccessOrder(true);
-            try {
-              store.dispatch({
-                type: "invoiceSlice/setInvoice",
-                payload: { order },
-              });
-            } catch (error) {
-              console.log(
-                "errorrrr ------------------------------------",
-                error
-              );
-            }
-            try {
-              store.dispatch({
-                type: "orderSlice/delete",
-                payload: { selectedPiza: {} },
-              });
-            } catch (error) {
-              console.log(
-                "errorrrr ------------------------------------",
-                error
-              );
-            }
-            navigation.navigate("ValidPayement");
-          }
+          orderLine: { product: state },
         })
-        .catch((error) => {
-          console.log(error);
-        });
+          .then((response) => {
+            if (response?.success) {
+              const order = response?.content;
+
+              setSuccessOrder(true);
+              try {
+                store.dispatch({
+                  type: "invoiceSlice/setInvoice",
+                  payload: { order },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              try {
+                store.dispatch({
+                  type: "orderSlice/delete",
+                  payload: { selectedPiza: {} },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              navigation.navigate("ValidPayement");
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+      } else {
+        addOrder({
+          order: {
+            Client: {
+              FullName:
+                typeof profileInfo?.FullName != "undefined"
+                  ? profileInfo?.FullName
+                  : "client",
+              phoneNumber: profileInfo.phoneNumber,
+              address: {
+                name: selectedAddress?.name,
+                latitude: selectedAddress?.latitude,
+                longtitude: selectedAddress?.longtitude,
+              },
+            },
+            Store: {
+              name: currentStore.name,
+            },
+            OrderType: "pickup",
+            deliveryFees: 3,
+            totalCost: totalPrice(state),
+            Status: "NOTASSIGNED",
+          },
+
+          orderLine: { product: state },
+        })
+          .then((response) => {
+            const order = response?.content;
+
+            if (response?.success) {
+              setSuccessOrder(true);
+
+              try {
+                store.dispatch({
+                  type: "invoiceSlice/setInvoice",
+                  payload: { order },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              try {
+                store.dispatch({
+                  type: "orderSlice/delete",
+                  payload: { selectedPiza: {} },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              navigation.navigate("ValidPayement");
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+      }
     } else {
-      addOrder({
-        order: {
-          Client: {
-            FullName:
-              typeof profileInfo?.FullName != "undefined"
-                ? profileInfo?.FullName
-                : "client",
-            phoneNumber: profileInfo.phoneNumber,
-            address: {
-              name: selectedAddress?.name,
-              latitude: selectedAddress?.latitude,
-              longtitude: selectedAddress?.longtitude,
-            },
-          },
-          Store: {
-            name: currentStore.name,
-          },
-          OrderType: "pickup",
-          deliveryFees: 3,
-          totalCost: totalPrice(state),
-          Status: "NOTASSIGNED",
-        },
-
-        orderLine: { product: state },
-      })
-        .then((response) => {
-          console.log("response 2 ===>" , response.content);
-          const order = response?.content
-
-          if (response?.success) {
-            setSuccessOrder(true);
-
-            try {
-              store.dispatch({
-                type: "invoiceSlice/setInvoice",
-                payload: { order },
-              });
-            } catch (error) {
-              console.log(
-                "errorrrr ------------------------------------",
-                error
-              );
-            }
-            try {
-              store.dispatch({
-                type: "orderSlice/delete",
-                payload: { selectedPiza: {} },
-              });
-            } catch (error) {
-              console.log(
-                "errorrrr ------------------------------------",
-                error
-              );
-            }
-            navigation.navigate("ValidPayement");
-          }
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+      return;
     }
   };
 
