@@ -5,6 +5,7 @@ import { View, StyleSheet, ImageBackground } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
 import LoginForm from "../components/Profile/LoginForm";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 function LoginScreen() {
   const [showError, setShowError] = useState<boolean>(false);
@@ -12,29 +13,34 @@ function LoginScreen() {
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
 
-  
-
   return (
-    <ImageBackground
-    resizeMode="cover"
-    style={{
-      flex: 1,
-      justifyContent: "center",
-    }}
-    source={require("./../assets/BackgroundImage.png")}
-    >
-
-    <View testID="loginContainer-test-id" style={styles.container}>
-      <View testID="loginForm-test-id" style={{ height: "92%" }}>
-        <LoginForm setShowLoading={setShowLoading} showLoading={showLoading} />
-      </View>
-      <View style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }} />
-      <View testID="terms-policy-test-id" style={styles.policy}>
-        <AppText>Terms of use</AppText>
-        <AppText>Privacy Policy</AppText>
-      </View>
-    </View>
-    </ImageBackground>
+    <KeyboardAwareScrollView contentContainerStyle={{justifyContent : "flex-end"}} >
+      <ImageBackground
+        resizeMode="cover"
+        style={{
+          justifyContent: "center",
+          flex : 1
+      
+        }}
+        source={require("./../assets/BackgroundImage.png")}
+      >
+        <View testID="loginContainer-test-id" style={styles.container}>
+          <View testID="loginForm-test-id" style={{ flex : 7 }}>
+            <LoginForm
+              setShowLoading={setShowLoading}
+              showLoading={showLoading}
+            />
+          </View>
+          <View
+            style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }}
+          />
+          <View testID="terms-policy-test-id" style={styles.policy}>
+            <AppText>Terms of use</AppText>
+            <AppText>Privacy Policy</AppText>
+          </View>
+        </View>
+      </ImageBackground>
+    </KeyboardAwareScrollView>
   );
 }
 
@@ -44,11 +50,11 @@ const styles = StyleSheet.create({
   },
 
   policy: {
-    height: "8%",
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",
     alignItems: "center",
+    flex : 1
   },
 });
 export default LoginScreen;

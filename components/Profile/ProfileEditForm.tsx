@@ -10,7 +10,11 @@ import { infoProfileValidationSchema } from "../../utils/Validation";
 import { ScrollView } from "react-native-gesture-handler";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
-const ProfileEditForm = () => {
+const ProfileEditForm = ({route}) => {
+  const {profileInfo}= route.params;
+  console.log("ddddddddddd",profileInfo);
+  
+
   return (
     <View testID="Profile-edit-screen-form-test-id" style={styles.container}>
       <View style={styles.formwrapper}>

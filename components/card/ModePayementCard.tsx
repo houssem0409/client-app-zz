@@ -6,8 +6,11 @@ import IconExclamation from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
+import { NavigationContext } from "@react-navigation/native";
 
 const ModePayementCard = ({setModePayement , modePayement}) => {
+  const navigation: any = React.useContext(NavigationContext);
+
   const [totalCoast, setTotalCoast] = useState<number>(0);
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
@@ -57,7 +60,7 @@ const ModePayementCard = ({setModePayement , modePayement}) => {
         <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
           Payer avec votre wallet
         </AppText>
-        <Pressable style={styles.Rechargebtn} testID="recharger-btn-test-id">
+        <Pressable style={styles.Rechargebtn} testID="recharger-btn-test-id" onPress={() => navigation.navigate('RootWallet')}>
           <AppText fontSize={11} fontWeight={700} style={{ lineHeight: 13 }}>
             Recharger
           </AppText>

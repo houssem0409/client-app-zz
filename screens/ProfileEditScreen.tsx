@@ -1,13 +1,7 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Pressable,
-  ScrollView,
-  Text,
-} from "react-native";
+import { StyleSheet, View, Pressable, ScrollView, Text } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Icon from "react-native-vector-icons/AntDesign";
 import AppButton from "../components/Buttons/AppButton";
@@ -15,16 +9,13 @@ import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
 import ModalNotification from "../components/modals/ModalNotification";
 
-import {
-  addInfoProfile,
-  getAddresses,
-} from "../services/User.service";
+import { addInfoProfile, getAddresses } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { infoProfileValidationSchema } from "../utils/Validation";
 
-export const ProfileEditScreen = () => {
+export const ProfileEditScreen = ({ route }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const [listAddresses, setListAddresses] = useState([]);
   const [phone, setPhone] = useState("");
@@ -33,7 +24,8 @@ export const ProfileEditScreen = () => {
   const [showError, setShowError] = useState(false);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
   const [showDeleteError, setShowDeleteError] = useState(false);
-
+  const { profileInfo } = route.params;
+  console.log("ddddddddddd", route.params);
   const getPhoneNumber = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -149,10 +141,20 @@ export const ProfileEditScreen = () => {
             }}
           >
             {showSuccess && (
-              <ModalNotification
-                message=""
-                title="profile updated successfuly !"
-              />
+              <View
+                style={{
+                  position: "absolute",
+                  height: 90,
+                  width: "100%",
+                  bottom: 180,
+                }}
+              >
+                <ModalNotification
+                  message=""
+                  title="profile updated successfuly !"
+                  setShowSuccess={setShowSuccess}
+                />
+              </View>
             )}
           </View>
           <View style={styles.formwrapper}>
@@ -163,10 +165,13 @@ export const ProfileEditScreen = () => {
             <Formik
               validationSchema={infoProfileValidationSchema}
               validateOnMount
-              initialValues={{
-                fullName: "",
-                email: "",
-              }}
+              initialValues={
+                 
+                  {
+                      fullName: route.params.FullName ? route.params.FullName : "",
+                      email:  route.params.Email ? route.params.Email : "",
+                    }
+              }
               onSubmit={async (values) => {
                 console.log(values);
 
@@ -183,14 +188,20 @@ export const ProfileEditScreen = () => {
                 handleBlur,
                 handleSubmit,
                 values,
-                errors,
+                errors ,
                 touched,
-              }) => (
+              } : any) => (
                 <KeyboardAwareScrollView>
                   <View style={styles.viewform}>
-                    <View style={{ height: "80%", paddingBottom: 10  }}>
+                    <View style={{ height: "80%", paddingBottom: 10 }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
-                        <View style={{ width: "75%", alignSelf: "center" , marginBottom : 10 }}>
+                        <View
+                          style={{
+                            width: "75%",
+                            alignSelf: "center",
+                            marginBottom: 10,
+                          }}
+                        >
                           <AppText
                             fontSize={12}
                             fontWeight={400}
@@ -218,7 +229,7 @@ export const ProfileEditScreen = () => {
                                 width: "70%",
                               }}
                             >
-                              {errors.fullName}
+                              {errors?.fullName}
                             </Text>
                           )}
                         </View>
@@ -230,7 +241,9 @@ export const ProfileEditScreen = () => {
                           >
                             Téléphone
                           </AppText>
-                            <AppText style={{height : 40 }}>+216 98 00 00 00</AppText>
+                          <AppText style={{ height: 40 }}>
+                            +216 {route.params.phoneNumber}
+                          </AppText>
                         </View>
                         <View style={{ width: "75%", alignSelf: "center" }}>
                           <AppText

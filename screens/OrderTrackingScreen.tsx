@@ -28,51 +28,8 @@ export const OrderTrackingScreen = () => {
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
   const store = useStore() as Store;
+  const [statusArray , setStatusArray] = useState([])
 
-
-  const doGetOrderById = () => {
-    getOrderById(state.Order.id).then((response) => {
-      if(response.success){
-        
-        const order = { Order : response.content.order , orderLine : response.content.orderLine }
-        try {
-          store.dispatch({
-            type: "invoiceSlice/setInvoice",
-            payload: { order },
-          });
-        } catch (error) {
-          console.log(
-            "errorrrr ------------------------------------",
-            error
-          );
-        }
-      }
-    })
-  }
-
-  useEffect(() => {
-    doGetOrderById()
-    socket.on("OrderStatusHistoryUpdate", (data) => {
-      console.log("data",data);
-      
-      // if (data.id == state.Order.id) {
-      //   console.log(data);
-        
-      //   const order = { Order :  data , orderLine : state?.orderLine }
-      //   try {
-      //     store.dispatch({
-      //       type: "invoiceSlice/setInvoice",
-      //       payload: { order },
-      //     });
-      //   } catch (error) {
-      //     console.log(
-      //       "errorrrr ------------------------------------",
-      //       error
-      //     );
-      //   }
-      // }
-    });
-  }, []);
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -81,7 +38,7 @@ export const OrderTrackingScreen = () => {
           <HomeHeader showTotal={false} />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
-          <OrderStatusWrapperCard orderStatus={orderStatus}/>
+          <OrderStatusWrapperCard orderStatus={orderStatus} />
         </View>
 
         <View

@@ -21,7 +21,7 @@ export const CommandesScreen = ({ navigation }: any) => {
 
       if (response.success) {
         setHistoryOrders(
-          response.content.filter((order: any) => order?.Status == "delivered")
+          response.content.filter((order: any) => order?.Status != "notAssigned")
         );
         setOnTheWayOrders(
           response.content.filter(

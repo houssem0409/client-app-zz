@@ -1,22 +1,9 @@
-import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
+import { FlatList, Pressable, Text, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Icon from "react-native-vector-icons/Entypo";
 import { useState } from "react";
-const DATA = [
-  {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
-    title: "Start",
-  },
-  {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
-    title: "PZZ_Margherita",
-  },
-  {
-    id: "bd7acbea-c1b1-46c2-aed5-3ad53abb255a",
-    title: "PZZ_Margherita",
-  },
-];
+
 
 const DefaultPizzaList = ({
   setModalHidden,

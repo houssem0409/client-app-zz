@@ -49,3 +49,19 @@ export const getOrderById = (id: any) => {
       console.log(err);
     });
 };
+
+export const getOrderHistoryById = (id: any) => {
+  return fetch(`http://192.168.1.57:3001/OrderStatusHistory/${id}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+  })
+    .then((response) => {
+      return response.json();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};

@@ -60,7 +60,7 @@ export const ProfileScreen = ({ navigation }: any) => {
           </AppText>
           <Pressable
             testID="Profile-screen-btn-edit-test-id"
-            onPress={() => navigation.navigate("ProfileEdit")}
+            onPress={() => navigation.navigate("ProfileEdit" , profileInfo)}
           >
             <IconPencil name="edit-3" size={22} />
           </Pressable>

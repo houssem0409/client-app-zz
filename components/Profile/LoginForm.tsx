@@ -142,18 +142,7 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
                     handleChange("phoneNumber")(value);
                   }}
                 />
-                {errors.phoneNumber && touched && (
-                  <Text
-                    style={{
-                      fontSize: 10,
-                      color: "red",
-                      alignSelf: "center",
-                      width: "70%",
-                    }}
-                  >
-                    {errors.phoneNumber}
-                  </Text>
-                )}
+               
               </View>
               <View style={styles.footer}>
                 <View style={{ alignSelf: "center" }}>

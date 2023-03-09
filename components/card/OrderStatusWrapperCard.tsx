@@ -1,28 +1,117 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
-import { useSelector } from "react-redux";
+import { useSelector, useStore } from "react-redux";
+import { Store } from "redux";
+import {
+  getOrderById,
+  getOrderHistoryById,
+} from "../../services/Order.service";
+import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
 const OrderStatusWrapperCard = ({ orderStatus }: any) => {
   const navigation: any = React.useContext(NavigationContext);
+
+  const [deliveryStatus, setDeliveryStatus] = useState<any>({
+    date: "",
+    status: "",
+  });
+  const [pickUpStatus, setPickUpStatus] = useState<any>({
+    date: "",
+    status: "",
+  });
+
+  const [beingPrepared, setBeingPrepared] = useState<any>({});
+  const [pickedUp, setPickedUp] = useState<any>({});
+
+  // console.log("updatedAt ===>",state?.Order?.updatedAt.split("T")[1].substring(0,5));
+  // console.log("updatedAt ===>",state?.Order?.id);
+
+  // useEffect(() => {
+  //     if(state?.Order?.Status == "delivered"){
+  //       setDeliveryTime(state?.Order?.updatedAt.split("T")[1].substring(0,5))
+  //     }else if(state?.Order?.Status == "beingPrepared"){
+  //       setBeingPrepared(state?.Order?.updatedAt.split("T")[1].substring(0,5))
+  //     }
+  // }, [state?.Order?.updatedAt])
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
-  const [deliveryTime , setDeliveryTime] = useState<any>("")
-  const [beingPrepared , setBeingPrepared] = useState<any>("")
+  const store = useStore() as Store;
+  const [statusArray, setStatusArray] = useState([]);
 
-  console.log("updatedAt ===>",state?.Order?.updatedAt.split("T")[1].substring(0,5));
-  console.log("updatedAt ===>",state?.Order?.id);
+  const doGetOrderHistoryById = () => {
+    getOrderHistoryById(state.Order.id).then((response) => {
+      if (response.success) {
+        setStatusArray(response.content.order.status);
+        if (
+          response.content.order.status.find(
+            (status) => status.status == "delivered"
+          ) != "undefined"
+        ) {
+          setDeliveryStatus(
+            response.content.order.status.find(
+              (status) => status.status == "delivered"
+            )
+          );
+        }
+        if (
+          response.content.order.status.find(
+            (status) => status.status == "pickUp"
+          ) != "undefined"
+        ) {
+          setPickUpStatus(
+            response.content.order.status.find(
+              (status) => status.status == "pickUp"
+            )
+          );
+        }
+      }
+    });
+  };
+  console.log(
+    "ffff",
+    statusArray.find((status) => status.status == "delivered")
+  );
 
   useEffect(() => {
-      if(state?.Order?.Status == "delivered"){
-        setDeliveryTime(state?.Order?.updatedAt.split("T")[1].substring(0,5))
-      }else if(state?.Order?.Status == "beingPrepared"){
-        setBeingPrepared(state?.Order?.updatedAt.split("T")[1].substring(0,5))
+    doGetOrderHistoryById();
+    socket.on("OrderStatusHistoryUpdate", (data) => {
+      console.log("data", data);
+      if (data.orderId == state.Order.id) {
+        setStatusArray(data?.status);
+        console.log(
+          "filter ===>",
+          data?.status.find((status) => status.status == "pickedUp")
+        );
+
+        if (
+          data?.status.find((status) => status.status == "delivered") !=
+          "undefined"
+        ) {
+          setDeliveryStatus(
+            data?.status.find((status) => status.status == "delivered")
+          );
+        }
+        if (
+          data?.status.find((status) => status.status == "pickUp") !=
+          "undefined"
+        ) {
+          setPickUpStatus(
+            data?.status.find((status) => status.status == "pickUp")
+          );
+        }
+        statusArray.find((status) => status.status == "pickUp");
       }
-  }, [state?.Order?.updatedAt])
+    });
+  }, [setDeliveryStatus , setPickUpStatus]);
+  console.log(statusArray);
+  console.log("pick ===>", pickUpStatus);
+  console.log("delivery  ===>", deliveryStatus);
+
+
   return (
     <View>
       <View testID="orderTrackingTitle" style={styles.OrderTrackingView}>
@@ -39,7 +128,9 @@ const OrderStatusWrapperCard = ({ orderStatus }: any) => {
           <View style={styles.OrderStatusTimeCircleWrapper}>
             <View style={styles.OrderStatusCircleActive}></View>
 
-            <Text style={styles.OrderStatusActiveTimeText}>{state?.Order?.createdAt.split("T")[1].substring(0,5)}</Text>
+            <Text style={styles.OrderStatusActiveTimeText}>
+              {state?.Order?.createdAt.split("T")[1].substring(0, 5)}
+            </Text>
           </View>
           <View>
             <AppText
@@ -53,18 +144,18 @@ const OrderStatusWrapperCard = ({ orderStatus }: any) => {
         </View>
         <View testID="status2" style={styles.OrderStatusLine}>
           <View style={styles.OrderStatusTimeCircleWrapper}>
-            {state?.Order?.Status != "notAssigned" ? (
+            {deliveryStatus != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
               <View style={styles.OrderStatusInactiveCircle}></View>
             )}
-             {state?.Order?.Status != "notAssigned" ? (
-            <Text style={styles.OrderStatusActiveTimeText}>{deliveryTime}</Text>
-             ): 
-             (
+            {deliveryStatus?.status != "" ? (
+              <Text style={styles.OrderStatusActiveTimeText}>
+                {deliveryStatus?.date.split("T")[1].substring(0, 5)}
+              </Text>
+            ) : (
               <Text style={styles.OrderStatusActiveTimeText}></Text>
-
-             )}
+            )}
           </View>
           <AppText fontSize={16} fontWeight={400}>
             Order is Accepted
@@ -72,16 +163,18 @@ const OrderStatusWrapperCard = ({ orderStatus }: any) => {
         </View>
         <View testID="status3" style={styles.OrderStatusLine}>
           <View style={styles.OrderStatusTimeCircleWrapper}>
-          {state?.Order?.Status != "notAssigned" &&  state?.Order?.Status != "delivered" ? (
+            {pickUpStatus != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
               <View style={styles.OrderStatusInactiveCircle}></View>
             )}
-              {state?.Order?.Status != "notAssigned" &&  state?.Order?.Status != "delivered" ? (
-            <Text style={styles.OrderStatusActiveTimeText}>{beingPrepared}</Text>
+            {pickUpStatus?.status != "" ? (
+              <Text style={styles.OrderStatusActiveTimeText}>
+                {pickUpStatus?.date.split("T")[1].substring(0, 5)}
+              </Text>
             ) : (
               <Text style={styles.OrderStatusActiveTimeText}></Text>
-              )}
+            )}
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>

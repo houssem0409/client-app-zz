@@ -6,7 +6,7 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
-import {pizzaCompositionData } from "../../utils";
+import { pizzaCompositionData } from "../../utils";
 import { getPizzaBySize, getProfileInfo } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
@@ -34,6 +34,7 @@ const DefaultPizzaCommande = ({
   const doAddOrder = () => {
     if (typeof selectedPizza == "object") {
       selectedPizza.quantity = myQuantity;
+      setSelectedPizza(selectedPizza);
       try {
         store.dispatch({
           type: "basketSlice/add",
@@ -108,7 +109,6 @@ const DefaultPizzaCommande = ({
   useEffect(() => {
     setPizzaSize("Medium");
   }, []);
-
 
   return (
     <Modal

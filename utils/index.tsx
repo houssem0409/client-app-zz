@@ -31,6 +31,7 @@ export function totalPrice(ProductListState: Product[]) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
       });
+      
       totalPizza = totalPizza * prod?.quantity;
     }
     total = total + totalPizza
@@ -58,6 +59,7 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   prod?.toppings.map((ing: any) => {
     total = total + ing?.price * ing?.quantity;
   });
+  
   return  total;
 }
 export function pizzaComposition(prod: Product) {

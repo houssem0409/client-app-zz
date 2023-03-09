@@ -57,7 +57,7 @@ const PanierContentCard = ({ ProductListState }: any) => {
           Total
         </AppText>
         <AppText fontWeight={700} fontSize={16} testID="totalvalue">
-          {totalPrice(ProductListState)} DT
+          {totalPrice(ProductListState).toString().substring(0,5)} DT
         </AppText>
       </View>
     </>
