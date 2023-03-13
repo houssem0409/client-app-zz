@@ -1,19 +1,14 @@
 import React from "react";
-import {
-  Text,
-  StyleSheet,
-  View,
-  Pressable,
-} from "react-native";
+import { Text, StyleSheet, View, Pressable } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import MapView from "react-native-maps";
 
+interface props {
+  setModelHiddenAddress: (args: boolean) => void;
+}
 
-const ModalPosition = ({
-  setModelHiddenAddress,
- 
-}: any) => {
+const ModalPosition = ({ setModelHiddenAddress }: props) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (
     <View style={[styles.container]}>
@@ -23,7 +18,12 @@ const ModalPosition = ({
         </Pressable>
       </View>
       <View>
-        <Text testID="position-text-test-id" style={{ marginLeft: 10, marginBottom: 10 }}>Position</Text>
+        <Text
+          testID="position-text-test-id"
+          style={{ marginLeft: 10, marginBottom: 10 }}
+        >
+          Position
+        </Text>
         <View testID="map-wrapper-test-id" style={styles.mapWrapper}>
           <MapView style={styles.map} />
         </View>

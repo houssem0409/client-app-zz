@@ -1,7 +1,7 @@
 interface Topping {
     id : string,
     portion : string,
-    Price : number,
+    price : number,
     quantity : number,
     toppingName : string,
     type : string

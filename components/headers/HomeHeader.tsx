@@ -19,11 +19,11 @@ const HomeHeader = ({showTotal}: any) => {
     TodoContext
   ) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
-  const [status, setStatus] = React.useState("");
+  const [status, setStatus] = React.useState<string>("");
 
   const getStatus = async () => {
-    const data = await getFromSecureStorage("accountStatus");
-    const token = await getFromSecureStorage("token");
+    const data : string = await getFromSecureStorage("accountStatus");
+    const token : string = await getFromSecureStorage("token");
     if (data == "Valid") {
       setStatus("Valid");
     } else {
@@ -33,7 +33,7 @@ const HomeHeader = ({showTotal}: any) => {
   React.useEffect(() => {
     getStatus();
   }, []);
-  const state = useSelector((state: any) => state.entities.basketSlice.product);
+  const state = useSelector((state: Storage) => state.entities.basketSlice.product);
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
 

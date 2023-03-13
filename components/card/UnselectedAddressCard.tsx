@@ -2,11 +2,19 @@ import { Pressable, View, StyleSheet, Text } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import Icon from "react-native-vector-icons/AntDesign";
+import Address from "../../utils/interfaces/Address";
+
+interface props {
+  addr : Address,
+  doDeleteAddress: (args : string) => void,
+  doUpdateStatusAddress: (args : string) => void
+}
+
 const UnselectedAddressCard = ({
   addr,
   doDeleteAddress,
   doUpdateStatusAddress,
-}: any) => {
+}: props) => {
   return (
     <Pressable
       style={styles.container}

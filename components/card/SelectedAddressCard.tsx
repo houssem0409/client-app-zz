@@ -1,8 +1,13 @@
 import { Pressable, View, StyleSheet } from "react-native";
+import Address from "../../utils/interfaces/Address";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-const SelectedAddressCard = ({ add }: any) => {
+interface CAddress {
+  add : Address
+}
+
+const SelectedAddressCard = ({ add }: CAddress) => {
   return (
     <View>
       <AppText

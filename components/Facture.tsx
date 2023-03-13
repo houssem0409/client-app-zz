@@ -8,9 +8,84 @@ import FactureCardItem from "./card/FactureCardItem";
 import { invoice } from "../utils/mock/IngrediantFakeData";
 import { Product } from "../utils/mock/PizzaClientDataList";
 import { totalPrice } from "../utils";
+import Pizza from "../utils/interfaces/Pizza";
 
-const Facture = ({ order, setModalHidden }: any) => {
+interface CStore {
+  currentStore: {
+    id: string;
+    phoneNumber: string;
+    name: string;
+    adresses: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    };
+  };
+}
+interface COrder {
+  order: {
+    id: string;
+    orderNumber: string;
+    deliveredBy: string;
+    Client: {
+      FullName: string;
+      phoneNumber: string;
+      address: {
+        name: string;
+        latitude: number;
+        longtitude: number;
+      };
+    };
+    Store: CStore;
+    isPaid: boolean;
+    deliveryFees: number;
+    totalCost: number;
+    Status: string;
+    createdAt: string;
+    updatedAt: string;
+    Orderline: {
+      id: string;
+      orderNumber: string;
+      product: [Pizza];
+    };
+    Order: {
+      id: string;
+      orderNumber: string;
+      deliveredBy: string;
+      Client: {
+        FullName: string;
+        phoneNumber: string;
+        address: {
+          name: string;
+          latitude: number;
+          longtitude: number;
+        };
+      };
+      Store: CStore;
+      isPaid: boolean;
+      deliveryFees: number;
+      totalCost: number;
+      Status: string;
+      createdAt: string;
+      updatedAt: string;
+      Orderline: {
+        id: string;
+        orderNumber: string;
+        product: [Pizza];
+      };
+      OrderType: any;
+      estimatedDeliverytime: number;
+    };
+    OrderType: any;
+    estimatedDeliverytime: number;
+  };
+}
+interface props {
+  order: COrder;
+  setModalHidden: (args: boolean) => void;
+}
 
+const Facture = ({ order, setModalHidden }: props) => {
   return (
     <View style={[styles.container]}>
       <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
@@ -56,7 +131,7 @@ const Facture = ({ order, setModalHidden }: any) => {
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={{ height: "60%" }}>
             <View testID="container-products-test-id">
-              {order?.order?.Orderline?.product?.map((pizza: any, index) => (
+              {order?.order?.Orderline?.product?.map((pizza: Pizza, index) => (
                 <View testID="container-product-test-id" key={index}>
                   <FactureCardItem pizza={pizza} />
                 </View>

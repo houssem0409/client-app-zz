@@ -14,7 +14,7 @@ const ProfileForm = () => {
   const navigation: any = React.useContext(NavigationContext);
    const [phone , setPhone] = useState<string>("")
   const getPhoneNumber = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
+    const data : string = await getFromSecureStorage("phoneNumber");
     if (data) {
       if( (typeof parseInt(data)) == "number")
       setPhone(data)

@@ -1,11 +1,17 @@
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
+interface props {
+  sellingType: string;
+  setIngrediantType: (args : string) => void
+  ingrediantType : string  
+}
+
 const SelectedIngrediantButtons = ({
   sellingType,
   setIngrediantType,
   ingrediantType,
-}: any) => {
+}: props) => {
   return (
     <View testID="container-test-id" style={styles.pressablesContainer}>
       <Pressable

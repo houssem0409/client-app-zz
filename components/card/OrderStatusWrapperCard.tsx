@@ -11,31 +11,32 @@ import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-const OrderStatusWrapperCard = ({ orderStatus }: any) => {
+interface CStatus {
+  date: string;
+  status: string;
+}
+
+const OrderStatusWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);
 
-  const [deliveryStatus, setDeliveryStatus] = useState<any>({
+  const [deliveryStatus, setDeliveryStatus] = useState<CStatus>({
     date: "",
     status: "",
   });
-  const [pickUpStatus, setPickUpStatus] = useState<any>({
+  const [pickUpStatus, setPickUpStatus] = useState<CStatus>({
     date: "",
     status: "",
   });
 
-  const [beingPrepared, setBeingPrepared] = useState<any>({});
-  const [pickedUp, setPickedUp] = useState<any>({});
+  const [beingPrepared, setBeingPrepared] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+  const [pickedUp, setPickedUp] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
-  // console.log("updatedAt ===>",state?.Order?.updatedAt.split("T")[1].substring(0,5));
-  // console.log("updatedAt ===>",state?.Order?.id);
-
-  // useEffect(() => {
-  //     if(state?.Order?.Status == "delivered"){
-  //       setDeliveryTime(state?.Order?.updatedAt.split("T")[1].substring(0,5))
-  //     }else if(state?.Order?.Status == "beingPrepared"){
-  //       setBeingPrepared(state?.Order?.updatedAt.split("T")[1].substring(0,5))
-  //     }
-  // }, [state?.Order?.updatedAt])
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -71,10 +72,6 @@ const OrderStatusWrapperCard = ({ orderStatus }: any) => {
       }
     });
   };
-  console.log(
-    "ffff",
-    statusArray.find((status) => status.status == "delivered")
-  );
 
   useEffect(() => {
     doGetOrderHistoryById();
@@ -106,11 +103,10 @@ const OrderStatusWrapperCard = ({ orderStatus }: any) => {
         statusArray.find((status) => status.status == "pickUp");
       }
     });
-  }, [setDeliveryStatus , setPickUpStatus]);
+  }, [setDeliveryStatus, setPickUpStatus]);
   console.log(statusArray);
   console.log("pick ===>", pickUpStatus);
   console.log("delivery  ===>", deliveryStatus);
-
 
   return (
     <View>

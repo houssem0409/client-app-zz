@@ -16,9 +16,17 @@ import { Store } from "redux";
 import { useState } from "react";
 import Checkbox from "expo-checkbox";
 import AppText from "../Buttons/AppText";
+import Pizza from "../../utils/interfaces/Pizza";
+
+interface props {
+  setModalSaveHidden: (arg: boolean) => void;
+  sellingType: string;
+  pizza : Pizza
+}
+
+
 const SaveAsFavoriteCard = ({
   setModalSaveHidden,
-  modalsavehidden,
   sellingType,
   pizza,
 }: any) => {

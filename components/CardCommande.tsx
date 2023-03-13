@@ -7,7 +7,56 @@ import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { NavigationContext } from "@react-navigation/native";
-const CardCommande = ({ onTheWay, orderr }: any) => {
+import Pizza from "../utils/interfaces/Pizza";
+
+interface CStore {
+  currentStore: {
+    id: string;
+    phoneNumber: string;
+    name: string;
+    adresses: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    };
+  };
+}
+interface order {
+  id: string;
+  orderNumber: string;
+  deliveredBy: string;
+  Client: {
+    FullName: string;
+    phoneNumber: string;
+    address: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    };
+  };
+  Store: CStore;
+  isPaid: boolean;
+  deliveryFees: number;
+  totalCost: number;
+  Status: string;
+  createdAt: string;
+  updatedAt: string;
+  orderLine: [
+    {
+      id: string;
+      orderNumber: string;
+      product: [Pizza];
+    }
+  ];
+  OrderType: any;
+  estimatedDeliverytime: number;
+}
+interface props {
+  onTheWay: boolean;
+  orderr: order;
+}
+
+const CardCommande = ({ onTheWay, orderr }: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
 

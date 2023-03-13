@@ -4,14 +4,21 @@ import AppText from "./Buttons/AppText";
 import PlusIcon from "react-native-vector-icons/AntDesign";
 import SelectedAddressCard from "./card/SelectedAddressCard";
 import UnselectedAddressCard from "./card/UnselectedAddressCard";
+import Address from "../utils/interfaces/Address";
+
+interface props {
+  data: Address[];
+  setModelHiddenAddAddress: (args: boolean) => void;
+  doDeleteAddress: (args: string) => void;
+  doUpdateStatusAddress: (args: string) => void;
+}
 
 const ListAddress = ({
   data,
   setModelHiddenAddAddress,
   doDeleteAddress,
   doUpdateStatusAddress,
-}: any) => {
-
+}: props) => {
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
       <View style={{ flexDirection: "row" }}>
@@ -32,14 +39,18 @@ const ListAddress = ({
       <View style={{ height: "55%", marginTop: 5 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View testID="data-count-test-id">
-            {data?.length > 0 ? data.map(
-              (add, index) =>
-                add.isSelected && (
-                  <View key={index}>
-                    <SelectedAddressCard add={add} />
-                  </View>
-                )
-            ) : (<></>)}
+            {data?.length > 0 ? (
+              data.map(
+                (add, index) =>
+                  add.isSelected && (
+                    <View key={index}>
+                      <SelectedAddressCard add={add} />
+                    </View>
+                  )
+              )
+            ) : (
+              <></>
+            )}
             <View style={{ marginTop: 15 }}>
               <AppText
                 fontSize={14}
@@ -48,18 +59,22 @@ const ListAddress = ({
               >
                 other address
               </AppText>
-              {data?.length > 0 ? data.map(
-                (addr, index) =>
-                  addr.isSelected == false && (
-                    <View key={index}>
-                      <UnselectedAddressCard
-                        addr={addr}
-                        doDeleteAddress={doDeleteAddress}
-                        doUpdateStatusAddress={doUpdateStatusAddress}
-                      />
-                    </View>
-                  )
-              ) : <></>}
+              {data?.length > 0 ? (
+                data.map(
+                  (addr, index) =>
+                    addr.isSelected == false && (
+                      <View key={index}>
+                        <UnselectedAddressCard
+                          addr={addr}
+                          doDeleteAddress={doDeleteAddress}
+                          doUpdateStatusAddress={doUpdateStatusAddress}
+                        />
+                      </View>
+                    )
+                )
+              ) : (
+                <></>
+              )}
             </View>
           </View>
         </ScrollView>

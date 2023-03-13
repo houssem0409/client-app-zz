@@ -17,7 +17,7 @@ const ModalAddAddress = ({
   setListAddresses,
   listAddresses,
 }) => {
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState<string>("");
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const mapRef = useRef(null);
@@ -46,7 +46,6 @@ const ModalAddAddress = ({
       .catch((error) => {
         console.log(error);
       });
- 
   };
 
   const submitAddress = async () => {
@@ -124,12 +123,6 @@ const ModalAddAddress = ({
         typeof state.latitude == "number" &&
         typeof state.longtitude == "number"
       ) {
-        // setRegion({
-        //   latitude: state.latitude,
-        //   longitude: state.longtitude,
-        //   latitudeDelta: 0.0922,
-        //   longitudeDelta: 0.0421,
-        // });
         getAddressFromApi(state.latitude, state.longtitude);
       }
     }
@@ -176,7 +169,6 @@ const ModalAddAddress = ({
     >
       {showSuccess && (
         <ModalNotification
-          message=""
           title="address addded successfuly ! "
           setShowSuccess={setShowSuccess}
         />
@@ -241,7 +233,7 @@ const ModalAddAddress = ({
                 <IconClose
                   name="close"
                   size={18}
-                  style={{ alignSelf: "flex-start" , marginTop : 12 }}
+                  style={{ alignSelf: "flex-start", marginTop: 12 }}
                   onPress={() => handleClearInput()}
                 />
               </View>
@@ -253,7 +245,6 @@ const ModalAddAddress = ({
                 ref={mapRef}
                 region={region}
                 onRegionChangeComplete={(newRegion) => {
-
                   setRegion(newRegion);
                   mapRef.current.animateToRegion(newRegion, 500);
                 }}

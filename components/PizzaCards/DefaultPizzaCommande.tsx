@@ -13,6 +13,17 @@ import { Store } from "redux";
 import { useIsFocused } from "@react-navigation/native";
 
 import ModalNotification from "../modals/ModalNotification";
+import Pizza from "../../utils/interfaces/Pizza";
+interface props {
+  setModalHidden: (args: boolean) => void;
+  myQuantity: number;
+  dosetMyQuantity: (args: number) => void;
+  setPizzaSize: (args: string) => void;
+  pizzaSize: string;
+  modalhidden: boolean;
+  selectedPizza: any;
+  setSelectedPizza: (args: any) => void;
+}
 const DefaultPizzaCommande = ({
   setModalHidden,
   myQuantity,
@@ -22,12 +33,12 @@ const DefaultPizzaCommande = ({
   modalhidden,
   selectedPizza,
   setSelectedPizza,
-}: any) => {
+}: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
 
-  const [showSuccess, setShowSuccess] = useState(false);
+  const [showSuccess, setShowSuccess] = useState<boolean>(false);
 
   const isFocused = useIsFocused();
 
@@ -123,7 +134,6 @@ const DefaultPizzaCommande = ({
       >
         {showSuccess && (
           <ModalNotification
-            message=""
             title="order passed successfuly :D ! "
             setShowSuccess={setShowSuccess}
           />

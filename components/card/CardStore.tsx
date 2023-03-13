@@ -7,7 +7,19 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 
 import IconStore from "react-native-vector-icons/FontAwesome5";
-const CardStore = ({currentStore} : any) => {
+interface CStore {
+  currentStore :{
+    id: string,
+    phoneNumber: string,
+    name: string,
+    adresses: {
+      name: string,
+      latitude: number,
+      longtitude: number
+    }
+  }
+}
+const CardStore = ({currentStore} : CStore) => {
     const navigation: any = React.useContext(NavigationContext);
 
     const store = useStore() as Store;

@@ -6,12 +6,20 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+
+interface props {
+  sellingType: string
+  setState: (args : string ) => void;
+  state : string;
+  setModalFavoriteHidden: (args : boolean) => void;
+}
+
 const SizeToppingBar = ({
   sellingType,
   setState,
   state,
   setModalFavoriteHidden,
-}: any) => {
+}: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
 

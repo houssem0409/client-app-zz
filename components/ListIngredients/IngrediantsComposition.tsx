@@ -1,23 +1,25 @@
-import React, { useEffect, useState  } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, StyleSheet, View, FlatList } from "react-native";
 import { useSelector } from "react-redux";
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from "@react-navigation/native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import { FlatListExtra } from "flatlist-extra";
-
+import Topping from "../../utils/interfaces/Topping";
 
 const IngrediantsComposition = () => {
-  const { setSellingType, sellingType } =
-    React.useContext(TodoContext) as TodoContextType;
+  const { setSellingType, sellingType } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
 
-  const [toppings, setToppings] = useState([]);
-  const state = useSelector((state: any) => state.entities.basketSlice.product);
+  const [toppings, setToppings] = useState<Topping[]>([]);
+  const state = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    
     if (state.length > 0) {
       setToppings(state[0].toppings);
     }

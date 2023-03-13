@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Text } from "react-native";
+import { StyleSheet, View, Pressable, Text, Modal } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -17,28 +17,38 @@ import { useSelector } from "react-redux";
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import Address from "../../utils/interfaces/Address";
+import SaveAsFavoriteCard from "../modals/SaveAsFavoriteCard";
+import ModalSwitch from "../modals/ModalSwitch";
 
-const HomeHead = ({ setModelHiddenAddress }: any) => {
+interface props {
+  setModelHiddenAddress: (args: boolean) => void;
+  setModalSwitch: (args: boolean) => void;
+}
+
+interface address {
+  name: string;
+  isSelected: boolean;
+  latitude: number;
+  longtitude: number;
+  id?: string;
+}
+
+const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-  const [profileInfo, setProfileInfo] = useState({
-    FullName: "",
-    phoneNumber: "",
-    Email: "",
-    adresses: [],
-  });
-  const [selectedAddress, setSelectedAddress] = useState<any>([]);
 
-  const [locationState, setStateLocation] = useState<any>(null);
+  const [selectedAddress, setSelectedAddress] = useState<address>();
+  const [locationState, setStateLocation] = useState(null);
   const store = useStore() as Store;
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
-  const delivery = "Delivery";
-  const pickup = "Pickup";
+  const delivery: string = "Delivery";
+  const pickup: string = "Pickup";
   const location = useSelector(
     (state: any) => state.entities.locationSlice.user
   );
-  
-  const getAddressFromApi = async (latitude: any, longitude: any) => {
+
+  const getAddressFromApi = async (latitude: number, longitude: number) => {
     try {
       const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
@@ -49,6 +59,7 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
         name: result.results[0].formatted_address.substring(1, 45),
         latitude: latitude,
         longtitude: longitude,
+        isSelected: true,
       });
     } catch (error) {
       console.log("error get address from map ", error);
@@ -60,17 +71,14 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     getProfileInfo(phone)
       .then((response) => {
         if (response.success) {
-          setProfileInfo(response.content.client);
           if (response.content.client.adresses) {
             setSelectedAddress(
               response.content.client.adresses?.find(
-                (addrs) => addrs.isSelected == true
+                (addrs: address) => addrs.isSelected == true
               )
             );
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
-
-            setSelectedAddress([]);
           }
         }
       })
@@ -85,10 +93,10 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     if (status !== "granted") {
       console.log("Permission to access location was denied");
     }
-    
+
     const location = await Location.getLastKnownPositionAsync({});
-    console.log("location ==>" , location);
-    
+    console.log("location ==>", location);
+
     setStateLocation(location);
     try {
       store.dispatch({
@@ -107,6 +115,10 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     (state: Storage) => state.entities.storeSlice.store
   );
 
+  const orderState = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
+
   const pencilEditClick = () => {
     if (sellingType == "delivery") {
       setModelHiddenAddress(true);
@@ -118,8 +130,8 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     if (isAuthenticated) {
       doGetProfileInfo();
     }
-    if(location?.latitude != ""){
-      getAddressFromApi(location?.latitude , location?.longtitude)
+    if (location?.latitude != "") {
+      getAddressFromApi(location?.latitude, location?.longtitude);
     }
   }, []);
 
@@ -127,6 +139,23 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
     return Object.keys(obj).length === 0;
   }
 
+  const togglePickupDelivery = () => {
+    if (orderState.length > 0) {
+      setModalSwitch(true);
+      // setToggleValue((current) => !toggleValue);
+    } else {
+      setToggleValue((current) => !toggleValue);
+      if (!toggleValue) {
+        navigation.navigate("PizzaStore");
+        setSellingType("pickup");
+      } else {
+        navigation.navigate("Home");
+        setSellingType("delivery");
+      }
+    }
+  };
+
+  console.log(sellingType);
   
 
   return (
@@ -143,19 +172,7 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
         testID="btn-switch-wrapper-test-id"
         style={{ justifyContent: "center" }}
       >
-        <AppSwitch
-          onPress={() => {
-            setToggleValue((current) => !toggleValue);
-            if (!toggleValue) {
-              navigation.navigate("PizzaStore");
-              setSellingType("pickup");
-            } else {
-              navigation.navigate("Home");
-              setSellingType("delivery");
-            }
-          }}
-          state={toggleValue}
-        />
+        <AppSwitch onPress={() => togglePickupDelivery()} state={toggleValue} />
       </View>
       <View style={styles.addressView}>
         <View style={styles.verticaleLine}></View>
@@ -170,63 +187,63 @@ const HomeHead = ({ setModelHiddenAddress }: any) => {
               </AppText>
             ) : location.latitude != "" ? (
               <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              {selectedAddress?.name}
-            </AppText>
+                {selectedAddress?.name}
+              </AppText>
             ) : (
               <View
-              style={{
-                flexDirection: "row",
-                width: "100%",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <AppText
-                fontSize={10}
-                fontWeight={400}
-                style={styles.paragraphe}
-              >
-                Veillez{" "}
-                <AppText
-                  fontSize={10}
-                  fontWeight={700}
-                  style={styles.paragraphe}
-                >
-                  autoriser la localisation
-                </AppText>{" "}
-                ou{" "}
-                <AppText
-                  fontSize={10}
-                  fontWeight={700}
-                  style={styles.paragraphe}
-                >
-                  entrez l'addresse
-                </AppText>{" "}
-                de livraison
-              </AppText>
-              <Pressable
                 style={{
-                  width: 60,
-                  height: 30,
-                  backgroundColor: "pink",
+                  flexDirection: "row",
+                  width: "100%",
                   justifyContent: "center",
-                  borderRadius: 16,
+                  alignItems: "center",
                 }}
-                onPress={() => getLocation()}
               >
                 <AppText
                   fontSize={10}
-                  fontWeight={700}
-                  style={{
-                    alignSelf: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                  }}
+                  fontWeight={400}
+                  style={styles.paragraphe}
                 >
-                  Autoriser
+                  Veillez{" "}
+                  <AppText
+                    fontSize={10}
+                    fontWeight={700}
+                    style={styles.paragraphe}
+                  >
+                    autoriser la localisation
+                  </AppText>{" "}
+                  ou{" "}
+                  <AppText
+                    fontSize={10}
+                    fontWeight={700}
+                    style={styles.paragraphe}
+                  >
+                    entrez l'addresse
+                  </AppText>{" "}
+                  de livraison
                 </AppText>
-              </Pressable>
-            </View>
+                <Pressable
+                  style={{
+                    width: 60,
+                    height: 30,
+                    backgroundColor: "pink",
+                    justifyContent: "center",
+                    borderRadius: 16,
+                  }}
+                  onPress={() => getLocation()}
+                >
+                  <AppText
+                    fontSize={10}
+                    fontWeight={700}
+                    style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                    }}
+                  >
+                    Autoriser
+                  </AppText>
+                </Pressable>
+              </View>
             )
           ) : !isObjEmpty(storelist) ? (
             <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>

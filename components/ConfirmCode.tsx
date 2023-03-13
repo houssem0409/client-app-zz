@@ -16,7 +16,11 @@ import AppText from "./Buttons/AppText";
 
 const CELL_COUNT = 6;
 
-const ConfirmCode = ({ phoneNumber }: any) => {
+interface props {
+  phoneNumber: string;
+}
+
+const ConfirmCode = ({ phoneNumber }: props) => {
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const [value, setValue] = useState("");

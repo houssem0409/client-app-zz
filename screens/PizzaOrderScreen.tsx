@@ -25,11 +25,14 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { getPizzaBySize } from "../services/User.service";
 import { number, string } from "yup";
+import ModalSwitch from "../components/modals/ModalSwitch";
 export const PizzaOrderScreen = () => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
+  const [modalSwitch, setModalSwitch] = useState(false);
+
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,
@@ -113,10 +116,9 @@ export const PizzaOrderScreen = () => {
             <HomeHeader testId="Header" showTotal={true} />
           </View>
           <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
-            <HomeHead
-              testId="Head"
+          <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
+              setModalSwitch={setModalSwitch}
             />
           </View>
           <View
@@ -263,8 +265,12 @@ export const PizzaOrderScreen = () => {
         >
           <ModalEditAddress
             setModelHiddenAddress={setModelHiddenAddress}
-            modelHiddenAddress={modelHiddenAddress}
           />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal visible={modalSwitch} transparent={true} animationType="fade">
+          <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
     </KeyboardAvoidingView>

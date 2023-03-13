@@ -23,10 +23,10 @@ export function totalPriceInHeader(ProductListState: Product[]) {
     return "0.000"
   }
 }
-export function totalPrice(ProductListState: Product[]) {
+export function totalPrice(ProductListState: Pizza[]) {
   let total: number = 0;
-  ProductListState.map((prod: any) => {
-    let totalPizza: any = prod.doughPrice;
+  ProductListState.map((prod: Pizza) => {
+    let totalPizza: number = prod.doughPrice;
     if (prod?.toppings) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
@@ -62,7 +62,7 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   
   return  total;
 }
-export function pizzaComposition(prod: Product) {
+export function pizzaComposition(prod: Product) : string {
   if (prod.ingrediant) {
     const textCompo = prod?.ingrediant.reduce((acc, val) => {
       if (val) {
@@ -74,7 +74,7 @@ export function pizzaComposition(prod: Product) {
   return "No Ingredients";
 }
 
-export function pizzaCompositionOrder(prod: Pizza[]) {
+export function pizzaCompositionOrder(prod: Pizza[])  {
   prod.map((p) => {
 
     if (p.toppings.length > 0) {

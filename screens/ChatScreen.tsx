@@ -153,7 +153,6 @@ function ChatScreen({ navigation }: any) {
           >
             <ModalPosition
               setModelHiddenAddress={setModalPositionHidden}
-              modelHiddenAddress={modalPositionHidden}
             />
           </TouchableOpacity>
         </Modal>

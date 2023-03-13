@@ -2,37 +2,32 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 
 import LegumeCard from "../ingredients/LegumeCard";
-import {
-  getListIngrediant,
-} from "../../services/Ingrediant.service";
+import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 
-const ListLegume = ({
-  setClickedCheese,
-  clickedCheese
-
-}: any) => {
+const ListLegume = ({ setClickedCheese, clickedCheese }: any) => {
   const [listVegtables, setListVegtables] = useState<Topping[]>([]);
-  const [myQuantity, setMyQuantity] = useState(0);
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
 
   const doGetListCheese = () => {
-    getListIngrediant("vegtables").then((response) => {
-      if (response.success) {
-        response.content.map((vegtable : Topping) => {
-          vegtable.quantity = 0;
-        });
-        setListVegtables(response.content);
-      }
-      getQuantityFromStore(state, response.content);
-    }).catch(error => {
-      console.log(error.message);
-  })
+    getListIngrediant("vegtables")
+      .then((response) => {
+        if (response.success) {
+          response.content.map((vegtable: Topping) => {
+            vegtable.quantity = 0;
+          });
+          setListVegtables(response.content);
+        }
+        getQuantityFromStore(state, response.content);
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
   const state = useSelector((state) => state);
 
-  const getQuantityFromStore = (state : any, listVegtables : Topping[]) => {
+  const getQuantityFromStore = (state: any, listVegtables: Topping[]) => {
     if (state.entities.basketSlice.product.length > 0) {
       const currentToppings = state.entities.basketSlice.product[0].toppings;
 
@@ -50,7 +45,7 @@ const ListLegume = ({
 
   useEffect(() => {
     doGetListCheese();
-  }, []);
+  }, [state]);
 
   return (
     <ScrollView
@@ -74,9 +69,6 @@ const ListLegume = ({
                   key={index}
                   props={c}
                   clickedCheese={clickedCheese}
-                  myQuantity={myQuantity}
-                  setMyQuantity={setMyQuantity}
-                  getQuantityFromStore={getQuantityFromStore}
                   setClickedCheese={setClickedCheese}
                 />
               </Pressable>

@@ -8,7 +8,13 @@ import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
 import { NavigationContext } from "@react-navigation/native";
 
-const ModePayementCard = ({setModePayement , modePayement}) => {
+interface props {
+  setModePayement: (arg: boolean) => void;
+  modePayement: boolean;
+
+}
+
+const ModePayementCard = ({setModePayement , modePayement} : props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const [totalCoast, setTotalCoast] = useState<number>(0);

@@ -150,7 +150,6 @@ export const ProfileEditScreen = ({ route }: any) => {
                 }}
               >
                 <ModalNotification
-                  message=""
                   title="profile updated successfuly !"
                   setShowSuccess={setShowSuccess}
                 />

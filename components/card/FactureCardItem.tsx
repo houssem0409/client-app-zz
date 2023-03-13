@@ -1,8 +1,15 @@
 import { Text, View } from "react-native";
+import Pizza from "../../utils/interfaces/Pizza";
+import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 import IngrediantFactureItem from "./IngrediantFactureItem";
 
-const FactureCardItem = ({ pizza }: any) => {
+interface CPizza {
+  pizza : Pizza
+
+}
+
+const FactureCardItem = ({ pizza }: CPizza) => {
   return (
     <View style={{ paddingTop: 30 }}>
       <View style={{ flexDirection: "row", marginLeft: 5 }}>

@@ -1,11 +1,62 @@
 import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Image, Pressable, Text, View, StyleSheet } from "react-native";
+import { string } from "yup";
+import Pizza from "../../utils/interfaces/Pizza";
+import { Store } from "../../utils/mock/PizzaClientDataList";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-const OrderAcceptedCard = ({ order }: any) => {
+interface CStore {
+  id: string;
+  phoneNumber: string;
+  name: string;
+  adresses: {
+    name: string;
+    latitude: number;
+    longtitude: number;
+  };
+}
+interface COrder {
+  order: {
+    order : {
 
+    
+    Order: {
+      id: string;
+      orderNumber: string;
+      deliveredBy: string;
+      Client: {
+        FullName: string;
+        phoneNumber: string;
+        address: {
+          name: string;
+          latitude: number;
+          longtitude: number;
+        };
+      };
+      Store: CStore;
+      isPaid: boolean;
+      deliveryFees: number;
+      totalCost: number;
+      Status: string;
+      createdAt: string;
+      updatedAt: string;
+      orderLine: [
+        {
+          id: string;
+          orderNumber: string;
+          product: [Pizza];
+        }
+      ];
+      OrderType: any;
+      estimatedDeliverytime: number;
+    };
+  }
+}
+}
+
+const OrderAcceptedCard = ({ order }: COrder) => {
   const navigation: any = React.useContext(NavigationContext);
   return (
     <View testID="OrderAccepted-test-id">

@@ -9,7 +9,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import socket from "../utils/socket/socket";
 
-function AutorisationScreen() {
+function AutorisationScreen() : React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;

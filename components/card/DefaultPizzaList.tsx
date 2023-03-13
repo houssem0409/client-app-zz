@@ -3,16 +3,24 @@ import { themeColors } from "../../utils/Theme/Colors";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Icon from "react-native-vector-icons/Entypo";
 import { useState } from "react";
+import Pizza from "../../utils/interfaces/Pizza";
 
+interface props {
+  setModalHidden: (arg: boolean) => void;
+  sellingType: string;
+  setSelectedPizza: (arg: any) => void;
+  catalogue: Pizza[];
+  setModalFavoriteHidden: (arg: boolean) => void;
+}
 
 const DefaultPizzaList = ({
   setModalHidden,
   sellingType,
   setSelectedPizza,
   catalogue,
-  setModalFavoriteHidden
-}: any) => {
-  const [hideTextFavoris, setHideTextFavoris] = useState(false);
+  setModalFavoriteHidden,
+}: props) => {
+  const [hideTextFavoris, setHideTextFavoris] = useState<boolean>(false);
   const renderItem = ({ item }: any) => {
     return (
       <View style={{ width: "80%", margin: 5 }}>

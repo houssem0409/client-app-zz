@@ -13,6 +13,7 @@ import Pizza from "../utils/interfaces/Pizza";
 import { useIsFocused } from "@react-navigation/native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import ModalSwitch from "../components/modals/ModalSwitch";
 export const PizzaDefaultScreen = () => {
   const [state, setState] = useState("size");
   const [modalhidden, setModalHidden] = useState(false);
@@ -26,6 +27,8 @@ export const PizzaDefaultScreen = () => {
   const [selectedPizza, setSelectedPizza] = useState({ title: "Start" });
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+  const [modalSwitch, setModalSwitch] = useState(false);
+
 
   const doGetPizzaCatalogue = () => {
     getPizzaCatalogue()
@@ -82,7 +85,7 @@ export const PizzaDefaultScreen = () => {
           <View testID="Pizza-default-head-test-id" style={styles.head}>
             <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
+              setModalSwitch={setModalSwitch}
             />
           </View>
 
@@ -109,9 +112,6 @@ export const PizzaDefaultScreen = () => {
         <DefaultPizzaCommande
           setModalHidden={setModalHidden}
           modalhidden={modalhidden}
-          state={state}
-          setState={setState}
-          setPrepare={setPrepare}
           setPizzaSize={setPizzaSize}
           dosetMyQuantity={dosetMyQuantity}
           myQuantity={myQuantity}
@@ -129,7 +129,6 @@ export const PizzaDefaultScreen = () => {
         >
           <ModalEditAddress
             setModelHiddenAddress={setModelHiddenAddress}
-            modelHiddenAddress={modelHiddenAddress}
           />
         </Modal>
       </View>
@@ -142,8 +141,12 @@ export const PizzaDefaultScreen = () => {
         >
           <ModalFavorite
             setModelHiddenAddress={setModalFavoriteHidden}
-            modelHiddenAddress={modalFavoriteHidden}
           />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal visible={modalSwitch} transparent={true} animationType="fade">
+          <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
     </View>

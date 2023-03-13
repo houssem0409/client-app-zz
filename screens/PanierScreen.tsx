@@ -254,7 +254,6 @@ export const PanierScreen = ({ navigation }: any) => {
         <View testID="head-test-id" style={styles.head}>
           <HomeHead
             setModelHiddenAddress={setModelHiddenAddress}
-            modelHiddenAddress={modelHiddenAddress}
           />
         </View>
         <View testID="title-test-id" style={styles.orderTitle}>
@@ -307,7 +306,6 @@ export const PanierScreen = ({ navigation }: any) => {
         >
           <ModalEditAddress
             setModelHiddenAddress={setModelHiddenAddress}
-            modelHiddenAddress={modelHiddenAddress}
           />
         </Modal>
       </View>

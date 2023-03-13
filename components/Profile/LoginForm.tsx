@@ -16,7 +16,12 @@ import AppButton from "../Buttons/AppButton";
 import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
 
-const LoginForm = ({ setShowLoading, showLoading }: any) => {
+interface props {
+  setShowLoading : (args : boolean) => void;
+ showLoading: boolean
+}
+
+const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);

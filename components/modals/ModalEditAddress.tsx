@@ -31,7 +31,11 @@ import ModalAddAddress from "./ModalAddAddress";
 import ModalNotification from "./ModalNotification";
 import Address from "../../utils/interfaces/Address";
 
-const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
+interface props {
+  setModelHiddenAddress : (args : boolean) => void
+}
+
+const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
 
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
@@ -43,8 +47,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
   const [modelHidenAddAddress, setModelHiddenAddAddress] = useState(false);
 
   const getPhoneNumber = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
+    const data: string = await getFromSecureStorage("phoneNumber");
+    const token: string = await getFromSecureStorage("token");
     if (data) {
       if (typeof parseInt(data) == "number") setPhone(data);
     } else {
@@ -53,44 +57,47 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
   };
 
   const getListAddress = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    getAddresses(data).then((response) => {
-
-      if (response.success) {
-        if(response.content.addresses){
-
-          setListAddresses(response.content.addresses);
-        }else{
-          setListAddresses([]);
-          
+    const data: string = await getFromSecureStorage("phoneNumber");
+    getAddresses(data)
+      .then((response) => {
+        if (response.success) {
+          if (response.content.addresses) {
+            setListAddresses(response.content.addresses);
+          } else {
+            setListAddresses([]);
+          }
         }
-      }
-    }).catch(error => {
-      console.log(error);
-  })
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
   const doDeleteAddress = async (id: string) => {
     const phone = await getFromSecureStorage("phoneNumber");
-    deleteAddress(id, phone).then((response) => {
-      if (response.success) {
-        setShowDeleteSuccess(true);
-        setListAddresses(response.content.address);
-      }
-    }).catch(error => {
-      console.log(error.message);
-  })
+    deleteAddress(id, phone)
+      .then((response) => {
+        if (response.success) {
+          setShowDeleteSuccess(true);
+          setListAddresses(response.content.address);
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
 
   const doUpdateStatusAddress = async (id: string) => {
     const phone = await getFromSecureStorage("phoneNumber");
 
-    updateAddress(id, { phoneNumber: phone }).then((response) => {
-      if (response.success) {
-        setListAddresses(response.content.address);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
+    updateAddress(id, { phoneNumber: phone })
+      .then((response) => {
+        if (response.success) {
+          setListAddresses(response.content.address);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   useEffect(() => {
@@ -110,14 +117,12 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
     >
       {showSuccess && (
         <ModalNotification
-          message=""
           title="address added successfulyy"
           setShowSuccess={setShowSuccess}
         />
       )}
       {showDeleteSuccess && (
         <ModalNotification
-          message=""
           title="address deleted successfulyy"
           setShowSuccess={setShowDeleteSuccess}
         />
@@ -129,15 +134,12 @@ const ModalEditAddress = ({ setModelHiddenAddress }: any) => {
           </Pressable>
         </View>
         <View style={[styles.container]}>
-
-            <ListAddress
-              data={listAddresses}
-              setModelHiddenAddAddress={setModelHiddenAddAddress}
-              doDeleteAddress={doDeleteAddress}
-              doUpdateStatusAddress={doUpdateStatusAddress}
-            />
-
-         
+          <ListAddress
+            data={listAddresses}
+            setModelHiddenAddAddress={setModelHiddenAddAddress}
+            doDeleteAddress={doDeleteAddress}
+            doUpdateStatusAddress={doUpdateStatusAddress}
+          />
         </View>
       </View>
       <View>

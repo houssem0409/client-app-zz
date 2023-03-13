@@ -12,7 +12,15 @@ import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
 import { log } from "react-native-reanimated";
 import { getIngrediantImage } from "../../utils";
-const CheeseCard = ({ props, clickedCheese, setClickedCheese }: any) => {
+import Topping from "../../utils/interfaces/Topping";
+
+interface CProps {
+  setClickedCheese: (arg: Topping) => void;
+  props: Topping;
+  clickedCheese: Topping;
+}
+
+const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   const store = useStore() as Store;
 
   const doDecrease = () => {
@@ -41,7 +49,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: any) => {
     }
   };
 
-  useEffect(() => {}, []);
+  useEffect(() => {}, [props]);
   return (
     <View>
       <View testID="container" style={styles.container}>

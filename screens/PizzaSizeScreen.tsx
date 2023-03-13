@@ -16,6 +16,7 @@ import { Store } from "redux";
 
 import SizeButtons from "../components/SizeButtons";
 import { getPizzaBySize } from "../services/User.service";
+import ModalSwitch from "../components/modals/ModalSwitch";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }) => {
   const [state, setState] = useState("size");
@@ -27,6 +28,8 @@ export const PizzaSizeScreen = ({ route }) => {
   const [selectedPizza, setSelectedPizza] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+  const [modalSwitch, setModalSwitch] = useState(false);
+
   const store = useStore() as Store;
 
   const pizzaArray = useSelector(
@@ -125,10 +128,9 @@ export const PizzaSizeScreen = ({ route }) => {
             <HomeHeader testId="Header" showTotal={true}  />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
-            <HomeHead
-              testId="Head"
+          <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
+              setModalSwitch={setModalSwitch}
             />
           </View>
           <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
@@ -159,7 +161,6 @@ export const PizzaSizeScreen = ({ route }) => {
                 pizzaPriceSize={pizzaPriceSize}
                 sellingType={sellingType}
                 handlePizzaSize={handlePizzaSize}
-                selectedPizza={selectedPizza}
               />
             </View>
 
@@ -199,7 +200,6 @@ export const PizzaSizeScreen = ({ route }) => {
         >
           <ModalEditAddress
             setModelHiddenAddress={setModelHiddenAddress}
-            modelHiddenAddress={modelHiddenAddress}
           />
         </Modal>
       </View>
@@ -212,8 +212,12 @@ export const PizzaSizeScreen = ({ route }) => {
         >
           <ModalFavorite
             setModelHiddenAddress={setModalFavoriteHidden}
-            modelHiddenAddress={modalFavoriteHidden}
           />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal visible={modalSwitch} transparent={true} animationType="fade">
+          <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
     </View>

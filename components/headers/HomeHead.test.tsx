@@ -17,12 +17,18 @@ describe("HomeHead", () => {
   });
   const mockSetModalHidden = jest.fn()
     it("renders same snapShot", async () => {
-        const tree = render(<HomeHead  />);
+        const tree = render(<HomeHead setModelHiddenAddress={function (args: boolean): void {
+          throw new Error("Function not implemented.");
+        } } setModalSwitch={function (args: boolean): void {
+          throw new Error("Function not implemented.");
+        } }  />);
         await waitFor(() => expect(tree).toMatchSnapshot());
       });
 
       it("Show modal Address ", async () => {
-        const {getByTestId} = render(<HomeHead setModelHiddenAddress={mockSetModalHidden} />);
+        const {getByTestId} = render(<HomeHead setModelHiddenAddress={mockSetModalHidden} setModalSwitch={function (args: boolean): void {
+          throw new Error("Function not implemented.");
+        } } />);
         
         const wrapper = getByTestId("edit-btn-test-id")
         fireEvent.press(wrapper)

@@ -6,6 +6,7 @@ import Toggle from "react-native-toggle-element";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconBox from "react-native-vector-icons/Octicons";
 import IconDeliveryMode from "react-native-vector-icons/FontAwesome5";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 type AppSwitchProps = {
   onPress?: () => void;
@@ -14,17 +15,30 @@ type AppSwitchProps = {
   switchHeight?: number;
 };
 
+
 const AppSwitch: React.FC<AppSwitchProps> = ({
   onPress = () => {},
   state,
   switchWidth = 25,
   switchHeight = 12,
 }) => {
+  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+React.useContext(TodoContext) as TodoContextType;
+console.log("toggle +++++ ",toggleValue);
+ 
   return (
-    <View style={[ state ? { backgroundColor : themeColors.fifthColor} : {backgroundColor : themeColors.whiteColor},styles.wrapperView ]} testID="Toggle-test-id">
+    <View
+      style={[
+        toggleValue
+          ? { backgroundColor: themeColors.fifthColor }
+          : { backgroundColor: themeColors.whiteColor },
+        styles.wrapperView,
+      ]}
+      testID="Toggle-test-id"
+    >
       <Toggle
-      leftTitle="O"
-        value={state}
+        leftTitle="O"
+        value={false}
         onPress={onPress}
         trackBar={{
           width: 80,

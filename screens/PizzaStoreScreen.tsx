@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Modal,
-  Text,
-  Pressable,
-  Image,
-} from "react-native";
+import { StyleSheet, View, Modal, Text, Pressable, Image } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
@@ -21,20 +14,30 @@ import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { ScrollView, FlatList } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../services/Store.service";
+import ModalSwitch from "../components/modals/ModalSwitch";
 const windowWidth = Dimensions.get("window").width;
 
-
+interface CStore {
+  id: string;
+  phoneNumber: string;
+  name: string;
+  adresses: {
+    name: string;
+    latitude: number;
+    longtitude: number;
+  };
+}
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
-  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
+  const [modelHiddenAddress, setModelHiddenAddress] = useState<boolean>(false);
   const isFocused = useIsFocused();
-  const [storeList, setStoreList] = useState([]);
-  const [error, setError] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [storeList, setStoreList] = useState<CStore[]>([]);
+  const [error, setError] = useState<boolean>(false);
+  const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const [modalSwitch, setModalSwitch] = useState(false);
 
-  const handleSheetChanges = useCallback((index: number) => {
-  }, []);
+  const handleSheetChanges = useCallback((index: number) => {}, []);
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
@@ -57,7 +60,6 @@ export const PizzaStoreScreen = () => {
     doGetAllStores();
   }, [isFocused]);
 
-
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
@@ -66,9 +68,9 @@ export const PizzaStoreScreen = () => {
             <HomeHeader showTotal={false} />
           </View>
           <View testID="Pizza-store-head-test-id" style={styles.head}>
-            <HomeHead
+          <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
-              modelHiddenAddress={modelHiddenAddress}
+              setModalSwitch={setModalSwitch}
             />
           </View>
           <View
@@ -82,13 +84,13 @@ export const PizzaStoreScreen = () => {
                 longitude: 10.634422,
                 latitudeDelta: 0.0922,
                 longitudeDelta: 0.0421,
-                              }}
+              }}
             >
               {storeList.map((store, index) => (
                 <Marker
                   key={index}
                   coordinate={{
-                    latitude: store.adresses.latitude,
+                    latitude: store?.adresses.latitude,
                     longitude: store.adresses.longtitude,
                   }}
                   title={store.name}
@@ -113,10 +115,12 @@ export const PizzaStoreScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalEditAddress
-            setModelHiddenAddress={setModelHiddenAddress}
-            modelHiddenAddress={modelHiddenAddress}
-          />
+          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal visible={modalSwitch} transparent={true} animationType="fade">
+          <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
 
@@ -127,11 +131,15 @@ export const PizzaStoreScreen = () => {
         onChange={handleSheetChanges}
       >
         <ScrollView showsVerticalScrollIndicator={false}>
-          {storeList?.map((currentStore: Store, index: any) => (
-            <View testID="Stores-container-test-id" key={index}>
-              <CardStore currentStore={currentStore} />
-            </View>
-          ))}
+          {storeList.length > 0 ? (
+            storeList?.map((currentStore: CStore, index: any) => (
+              <View testID="Stores-container-test-id" key={index}>
+                <CardStore currentStore={currentStore} />
+              </View>
+            ))
+          ) : (
+            <></>
+          )}
         </ScrollView>
       </BottomSheet>
 

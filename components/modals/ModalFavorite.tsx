@@ -7,7 +7,11 @@ import { pizzaCompositionData } from "../../utils";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
-const ModalFavorite = ({ setModelHiddenAddress }: any) => {
+interface props {
+  setModelHiddenAddress : (args : boolean) => void
+}
+
+const ModalFavorite = ({ setModelHiddenAddress }: props) => {
   const state = useSelector(
     (state: Storage) => state.entities.favoriteSlice.product
   );

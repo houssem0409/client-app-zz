@@ -70,7 +70,6 @@ export const OrderAcceptedScreen = () => {
             <Facture
               order={state}
               setModalHidden={setModalHidden}
-              modalhidden={modalhidden}
             />
           </View>
         </Modal>

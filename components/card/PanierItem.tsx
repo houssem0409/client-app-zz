@@ -10,8 +10,13 @@ import {  useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useEffect, useState } from "react";
+import Pizza from "../../utils/interfaces/Pizza";
 
-const PanierItem = ({ prod }: any) => {
+interface CProd {
+  prod : Pizza
+}
+
+const PanierItem = ({ prod }: CProd) => {
   const [productQuantity, setProductQuantity] = useState<number>();
 
   const store = useStore() as Store;

@@ -5,10 +5,16 @@ import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
 import AppTextInput from "./Buttons/AppTextInput";
 
-const AddAddress = ({ setIsAddAddress }: any) => {
+interface props {
+  setIsAddAddress: (args: boolean) => void;
+}
+
+const AddAddress = ({ setIsAddAddress }: props) => {
   const mapRef = useRef(null);
 
-  const state = useSelector((state: any) => state?.entities.locationSlice.user);
+  const state = useSelector(
+    (state: Storage) => state?.entities.locationSlice.user
+  );
   const [region, setRegion] = useState({
     latitude: 35.825603,
     longitude: 10.608395,

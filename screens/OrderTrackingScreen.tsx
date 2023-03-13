@@ -8,28 +8,11 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
 import HomeHeader from "../components/headers/HomeHeader";
-import socket from "../utils/socket/socket";
-import { getOrderById } from "../services/Order.service";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
-  const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
-    selectedTab,
-    setSelectedTab,
-  } = React.useContext(TodoContext) as TodoContextType;
-  const [orderStatus, setOrderStatus] = useState<string>("notAssigned");
-  const state = useSelector(
-    (state: Storage) => state.entities.invoiceSlice.product.order
-  );
-  const store = useStore() as Store;
-  const [statusArray , setStatusArray] = useState([])
-
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -38,7 +21,7 @@ export const OrderTrackingScreen = () => {
           <HomeHeader showTotal={false} />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
-          <OrderStatusWrapperCard orderStatus={orderStatus} />
+          <OrderStatusWrapperCard />
         </View>
 
         <View

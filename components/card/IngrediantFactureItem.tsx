@@ -1,7 +1,11 @@
 import { View } from "react-native";
+import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 
-const IngrediantFactureItem = ({ ing }: any) => {
+interface CIng {
+  ing : Topping
+}
+const IngrediantFactureItem = ({ ing }: CIng) => {
   return (
     <View
       style={{

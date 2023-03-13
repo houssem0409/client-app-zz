@@ -1,10 +1,15 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { getpizzaImage } from "../../utils";
+import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGImg from "./../assets/pizza.svg";
 
-const PizzaDetailImage = ({ selectedPizza }: any) => {
+interface props {
+  selectedPizza : Pizza
+}
+
+const PizzaDetailImage = ({ selectedPizza }: props) => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 

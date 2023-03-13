@@ -7,11 +7,16 @@ import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useEffect } from "react";
+interface props {
+  setMyQuantity: (arg: number) => void;
+  sellingType: string;
+  myQuantity : number
 
-const QuantityCard = ( {setMyQuantity , myQuantity , sellingType}) => {
+}
+const QuantityCard = ( {setMyQuantity , myQuantity , sellingType} : props) => {
   const store = useStore() as Store;
 
-  const state = useSelector((state : any) => state.entities.basketSlice.product)
+  const state = useSelector((state : Storage) => state.entities.basketSlice.product)
 
 
 
