@@ -156,7 +156,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
 
   console.log(sellingType);
-  
 
   return (
     <View

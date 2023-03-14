@@ -11,15 +11,17 @@ import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorag
 import Geocoder from "react-native-geocoding";
 import { Icon } from "react-native-vector-icons/Icon";
 import IconClose from "react-native-vector-icons/AntDesign";
+import Spinner from "react-native-loading-spinner-overlay/lib";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
   listAddresses,
 }) => {
-  const [address, setAddress] = useState<string>("");
+  const [address, setAddress] = useState("");
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
   const mapRef = useRef(null);
   const ref = useRef<any>();
 
@@ -32,10 +34,11 @@ const ModalAddAddress = ({
   });
 
   const handleSelect = async (data, details) => {
+    setLoading(true);
     Geocoder.from(data.description)
       .then((response) => {
         const { lat, lng } = response.results[0].geometry.location;
-        console.log(`Latitude: ${lat}, Longitude: ${lng}`);
+        // console.log(`Latitude: ${lat}, Longitude: ${lng}`);
         setRegion({
           latitude: lat,
           longitude: lng,
@@ -45,11 +48,16 @@ const ModalAddAddress = ({
       })
       .catch((error) => {
         console.log(error);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   const submitAddress = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+
     if (listAddresses.length > 0) {
       addAddress({
         phoneNumber: phone,
@@ -61,7 +69,7 @@ const ModalAddAddress = ({
             longtitude: region.longitude,
           },
         ],
-      })
+      } , token)
         .then((response) => {
           if (response.success) {
             setShowSuccess(true);
@@ -74,6 +82,8 @@ const ModalAddAddress = ({
           console.log(error);
         });
     } else {
+      const token = await getFromSecureStorage("token");
+
       addAddress({
         phoneNumber: phone,
         adresses: [
@@ -84,7 +94,7 @@ const ModalAddAddress = ({
             longtitude: region.longitude,
           },
         ],
-      })
+      } , token)
         .then((response) => {
           if (response.success) {
             setShowSuccess(true);
@@ -99,36 +109,47 @@ const ModalAddAddress = ({
         });
     }
   };
+  const getAddressFromApi = () => {
+    setLoading(true);
+    return fetch(
+      `https://maps.googleapis.com/maps/api/geocode/json?latlng=${region.latitude},${region.longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`,
+      {
+        method: "GET",
+      }
+    )
+      .then((response) => {
+        const result = response.json();
 
-  const getAddressFromApi = async (latitude: any, longitude: any) => {
-    try {
-      const response = await fetch(
-        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
-      );
-      const result = await response.json();
-
-      setAddress(result.results[0].formatted_address.substring(1, 45));
-      ref.current?.setAddressText(
-        result.results[0].formatted_address.substring(1, 45)
-      );
-    } catch (error) {
-      console.log("error get address from map ", error);
-    }
+        return result;
+      })
+      .catch((err) => {
+        return err;
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
+
   const state = useSelector((state: any) => state?.entities.locationSlice.user);
 
   useEffect(() => {
-    if (state.latitude && state.longtitude) {
-      if (
-        typeof state.latitude == "number" &&
-        typeof state.longtitude == "number"
-      ) {
-        getAddressFromApi(state.latitude, state.longtitude);
-      }
-    }
+    getAddressFromApi()
+      .then((result) => {
+        if (result) {
+          setAddress(result.results[0].formatted_address.substring(1, 45));
+          ref.current?.setAddressText(
+            result.results[0].formatted_address.substring(1, 45)
+          );
+        }
+      })
+      .catch((error) => {
+        console.log("====================================");
+        console.log(error);
+        console.log("====================================");
+      });
 
     return;
-  }, []);
+  }, [region]);
   const handleClearInput = () => {
     ref.current?.clear();
   };
@@ -167,6 +188,11 @@ const ModalAddAddress = ({
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
+      <Spinner
+        visible={loading}
+        textContent={"Loading..."}
+        textStyle={styles.spinnerTextStyle}
+      />
       {showSuccess && (
         <ModalNotification
           title="address addded successfuly ! "
@@ -189,8 +215,7 @@ const ModalAddAddress = ({
           >
             <View
               style={{
-                height: "100%",
-                width: "90%",
+                width: "100%",
                 alignSelf: "center",
                 position: "absolute",
                 justifyContent: "flex-start",
@@ -232,7 +257,7 @@ const ModalAddAddress = ({
                 />
                 <IconClose
                   name="close"
-                  size={18}
+                  size={14}
                   style={{ alignSelf: "flex-start", marginTop: 12 }}
                   onPress={() => handleClearInput()}
                 />
@@ -342,6 +367,9 @@ const styles = StyleSheet.create({
     borderColor: themeColors.TextColor,
     backgroundColor: "white",
     padding: 10,
+  },
+  spinnerTextStyle: {
+    color: "#FFF",
   },
 });
 

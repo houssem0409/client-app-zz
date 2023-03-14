@@ -16,7 +16,7 @@ interface CProd {
   prod : Pizza
 }
 
-const PanierItem = ({ prod }: CProd) => {
+const PanierItem = ({ prod }: any) => {
   const [productQuantity, setProductQuantity] = useState<number>();
 
   const store = useStore() as Store;

@@ -45,13 +45,14 @@ export const verifCode = (data: object) => {
       console.log(err);
     });
 };
-export const getAddresses = (phoneNumber: any) => {
+export const getAddresses = (phoneNumber: any , token : any) => {
   return fetch(`http://192.168.1.57:3001/Client/${phoneNumber}/Adresses`, {
     method: "GET",
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json', 
       "Content-Type": "application/json",
-    },
+      Authorization: `Bearer ${token}`
+  },
   })
     .then((response) => {
       
@@ -62,13 +63,14 @@ export const getAddresses = (phoneNumber: any) => {
     });
 };
 
-export const addAddress = (data: object) => {
+export const addAddress = (data: object , token : any) => {
   return fetch(`http://192.168.1.57:3001/Client/Adress`, {
     method: "POST",
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json', 
       "Content-Type": "application/json",
-    },
+      Authorization: `Bearer ${token}`
+  },
     body: JSON.stringify(data),
   })
     .then((response) => {
@@ -79,13 +81,13 @@ export const addAddress = (data: object) => {
     });
 };
 
-export const deleteAddress = (id: string, phone: string) => {
+export const deleteAddress = (id: string, phone: string , token : any) => {
   return fetch(`http://192.168.1.57:3001/Client/Adress/${phone}/${id}`, {
     method: "DELETE",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`
     },
   })
     .then((response) => {
@@ -97,13 +99,13 @@ export const deleteAddress = (id: string, phone: string) => {
 };
 
 
-export const updateAddress = (id: string, phone: object) => {
+export const updateAddress = (id: string, phone: object , token : any) => {
   return fetch(`http://192.168.1.57:3001/Client/Adresses/${id}`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`
     },
     body: JSON.stringify(phone),
   })
@@ -115,14 +117,14 @@ export const updateAddress = (id: string, phone: object) => {
     });
 };
 
-export const addInfoProfile = (data: object) => {
+export const addInfoProfile = (data: object , token : any) => {
   console.log(data)
   return fetch(`http://192.168.1.57:3001/Client/Profile`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`
     },
     body: JSON.stringify(data),
   })
@@ -186,13 +188,13 @@ export const getPizzaBySize = (name : string , size : string) => {
     });
 };
 
-export const getSolde = (data : any) => {
+export const getSolde = (data : any , token : any) => {
   return fetch(`http://192.168.1.57:3001/wallet/sold`, {
     method: "POST",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`
     },
     body: JSON.stringify(data),
   })

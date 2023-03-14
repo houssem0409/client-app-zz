@@ -38,7 +38,9 @@ export const ProfileEditScreen = ({ route }: any) => {
 
   const getListAddress = async () => {
     const data = await getFromSecureStorage("phoneNumber");
-    getAddresses(data)
+    const token = await getFromSecureStorage("token");
+
+    getAddresses(data , token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.addresses);
@@ -91,8 +93,10 @@ export const ProfileEditScreen = ({ route }: any) => {
       </View>
     );
   };
-  const doAddProfileInfo = (data: any) => {
-    addInfoProfile(data)
+  const doAddProfileInfo = async (data: any) => {
+    const token = await getFromSecureStorage("token");
+
+    addInfoProfile(data , token)
       .then((response) => {
         if (response.success) {
           setShowSuccess(true);

@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 
 import Toggle from "react-native-toggle-element";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -15,7 +15,6 @@ type AppSwitchProps = {
   switchHeight?: number;
 };
 
-
 const AppSwitch: React.FC<AppSwitchProps> = ({
   onPress = () => {},
   state,
@@ -23,42 +22,72 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
   switchHeight = 12,
 }) => {
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
-React.useContext(TodoContext) as TodoContextType;
-console.log("toggle +++++ ",toggleValue);
- 
+    React.useContext(TodoContext) as TodoContextType;
+  console.log("toggle +++++ ", toggleValue);
+
+  const [isEnabled, setIsEnabled] = useState(false);
+  const toggleSwitch = () => setIsEnabled((previousState) => !previousState);
+
   return (
-    <View
-      style={[
-        toggleValue
-          ? { backgroundColor: themeColors.fifthColor }
-          : { backgroundColor: themeColors.whiteColor },
-        styles.wrapperView,
-      ]}
-      testID="Toggle-test-id"
-    >
-      <Toggle
-        leftTitle="O"
-        value={false}
-        onPress={onPress}
-        trackBar={{
-          width: 80,
-          height: 40,
-          radius: 25,
-          activeBackgroundColor: themeColors.whiteColor,
-          inActiveBackgroundColor: themeColors.fifthColor,
-        }}
-        thumbButton={{
-          width: 40,
-          height: 40,
-          radius: 30,
-          activeBackgroundColor: themeColors.pickupBtn,
-          inActiveBackgroundColor: themeColors.tertiary,
-        }}
-        leftComponent={<IconDeliveryMode name="pizza-slice" size={18} />}
-        rightComponent={
-          <IconBox name="inbox" size={22} style={{ alignSelf: "center" }} />
-        }
-      />
+    <View>
+      <Pressable
+        style={[
+          toggleValue
+            ? { backgroundColor: themeColors.fifthColor }
+            : { backgroundColor: themeColors.whiteColor },
+          styles.wrapperView,
+        ]}
+        testID="Toggle-test-id"
+      >
+        <Switch
+          style={[
+            toggleValue ? { marginRight: 0 } : { marginLeft: 0 },
+            { transform: [{ scaleX: 2.2 }, { scaleY: 2 }] },
+          ]}
+          trackColor={{
+            false: themeColors.tertiary,
+            true: themeColors.whiteColor,
+          }}
+          thumbColor={
+            toggleValue ? themeColors.pickupBtn : themeColors.fifthColor
+          }
+          ios_backgroundColor="#3e3e3e"
+          onValueChange={onPress}
+          value={toggleValue}
+        />
+      </Pressable>
+      <View
+        style={[
+          !toggleValue
+            ? { paddingLeft: "35%" }
+            : { paddingLeft: "55%" },
+          {
+            position: "absolute",
+            alignSelf: "flex-start",
+            justifyContent: "flex-start",
+            width: "50%",
+            paddingTop: 3,
+          },
+        ]}
+      >
+        <IconDeliveryMode name="pizza-slice" size={18} />
+      </View>
+      <View
+        style={[
+        !toggleValue
+            ? { paddingRight: "45%" }
+            : { paddingRight: "15%" },
+          {
+            position: "absolute",
+            alignSelf: "flex-end",
+            justifyContent: "flex-end",
+            width: "50%",
+            paddingTop: 3,
+          },
+        ]}
+      >
+        <IconBox name="inbox" size={18} style={{ alignSelf: "center" }} />
+      </View>
     </View>
   );
 };
@@ -71,10 +100,10 @@ const styles = StyleSheet.create({
   wrapperView: {
     display: "flex",
     flexDirection: "row",
-    width: 84,
     justifyContent: "space-between",
     alignSelf: "center",
     borderRadius: 50,
+    marginHorizontal: 25,
   },
 });
 

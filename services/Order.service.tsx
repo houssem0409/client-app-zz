@@ -1,12 +1,12 @@
 import { API } from "../config/baseApi";
 
-export const addOrder = (data: any) => {
+export const addOrder = (data: any, token: any) => {
   return fetch(`http://192.168.1.57:3001/Order/create`, {
     method: "POST",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(data),
   })
@@ -18,12 +18,13 @@ export const addOrder = (data: any) => {
     });
 };
 
-export const getOrders = (phoneNumber: any) => {
+export const getOrders = (phoneNumber: any, token: any) => {
   return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
   })
     .then((response) => {
@@ -34,12 +35,14 @@ export const getOrders = (phoneNumber: any) => {
     });
 };
 
-export const getOrderById = (id: any) => {
+export const getOrderById = (id: any , token : any) => {
   return fetch(`http://192.168.1.57:3001/Order/${id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+
     },
   })
     .then((response) => {
@@ -50,12 +53,14 @@ export const getOrderById = (id: any) => {
     });
 };
 
-export const getOrderHistoryById = (id: any) => {
+export const getOrderHistoryById = (id: any , token : any) => {
   return fetch(`http://192.168.1.57:3001/OrderStatusHistory/${id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+
     },
   })
     .then((response) => {

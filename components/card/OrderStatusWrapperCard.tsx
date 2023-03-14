@@ -1,4 +1,5 @@
 import { NavigationContext } from "@react-navigation/native";
+import { toUpper } from "lodash";
 import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
 import { useSelector, useStore } from "react-redux";
@@ -7,6 +8,7 @@ import {
   getOrderById,
   getOrderHistoryById,
 } from "../../services/Order.service";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
@@ -43,29 +45,30 @@ const OrderStatusWrapperCard = () => {
   const store = useStore() as Store;
   const [statusArray, setStatusArray] = useState([]);
 
-  const doGetOrderHistoryById = () => {
-    getOrderHistoryById(state.Order.id).then((response) => {
+  const doGetOrderHistoryById = async () => {
+    const token = await getFromSecureStorage('token')
+    getOrderHistoryById(state.Order.id , token).then((response) => {
       if (response.success) {
         setStatusArray(response.content.order.status);
         if (
           response.content.order.status.find(
-            (status) => status.status == "delivered"
+            (status) => toUpper(status.status) == "DELIVERED"
           ) != "undefined"
         ) {
           setDeliveryStatus(
             response.content.order.status.find(
-              (status) => status.status == "delivered"
+              (status) => toUpper(status.status) == "DELIVERED"
             )
           );
         }
         if (
           response.content.order.status.find(
-            (status) => status.status == "pickUp"
+            (status) => toUpper(status.status) == "PICKUP"
           ) != "undefined"
         ) {
           setPickUpStatus(
             response.content.order.status.find(
-              (status) => status.status == "pickUp"
+              (status) => toUpper(status.status) == "PICKUP"
             )
           );
         }
@@ -79,28 +82,24 @@ const OrderStatusWrapperCard = () => {
       console.log("data", data);
       if (data.orderId == state.Order.id) {
         setStatusArray(data?.status);
-        console.log(
-          "filter ===>",
-          data?.status.find((status) => status.status == "pickedUp")
-        );
 
         if (
-          data?.status.find((status) => status.status == "delivered") !=
-          "undefined"
+          data?.status.find(
+            (status) => toUpper(status.status) == "DELIVERED"
+          ) != "undefined"
         ) {
           setDeliveryStatus(
-            data?.status.find((status) => status.status == "delivered")
+            data?.status.find((status) => toUpper(status.status) == "DELIVERED")
           );
         }
         if (
-          data?.status.find((status) => status.status == "pickUp") !=
+          data?.status.find((status) => toUpper(status.status) == "PICKUP") !=
           "undefined"
         ) {
           setPickUpStatus(
-            data?.status.find((status) => status.status == "pickUp")
+            data?.status.find((status) => toUpper(status.status) == "PICKUP")
           );
         }
-        statusArray.find((status) => status.status == "pickUp");
       }
     });
   }, [setDeliveryStatus, setPickUpStatus]);

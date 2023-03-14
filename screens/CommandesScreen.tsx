@@ -17,7 +17,9 @@ export const CommandesScreen = ({ navigation }: any) => {
 
   const getAllOwnOrder = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
-    getOrders(phone).then((response) => {
+    const token = await getFromSecureStorage("token");
+
+    getOrders(phone , token).then((response) => {
 
       if (response.success) {
         setHistoryOrders(

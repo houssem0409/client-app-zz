@@ -51,4 +51,11 @@ export const assets = {
     require("./../assets/pepperoni/pepperoni_4.png"),
     require("./../assets/pepperoni/pepperoni_5.png"),
   ],
+  pepper : [
+    require("./../assets/pepper/pepper_1.png"),
+    require("./../assets/pepper/pepper_2.png"),
+    require("./../assets/pepper/pepper_3.png"),
+    require("./../assets/pepper/pepper_4.png"),
+    require("./../assets/pepper/pepper_5.png"),
+  ]
 };

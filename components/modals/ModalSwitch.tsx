@@ -35,8 +35,7 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
   const store = useStore() as Store;
 
   const doDisAgree = () => {
-    console.log("toggle value", toggleValue);
-    
+    setToggleValue(toggleValue)
     setModalSwitch(false);
   };
 

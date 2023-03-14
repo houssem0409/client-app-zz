@@ -195,7 +195,8 @@ function DrawerNavigation({ navigation }: any) {
 
   const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage('publicKey')
-    getSolde({"publicKey" : publicKey}).then((response) => {
+    const token = await getFromSecureStorage('token')
+    getSolde({"publicKey" : publicKey}, token).then((response) => {
         if(response.success){
           const sold = response.content.sold
           

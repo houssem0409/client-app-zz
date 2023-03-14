@@ -23,6 +23,7 @@ import Geocoder from "react-native-geocoding";
 
 import { Store } from "redux";
 import HomeHeader from "../components/headers/HomeHeader";
+import ModalSwitch from "../components/modals/ModalSwitch";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -54,6 +55,7 @@ export const PanierScreen = ({ navigation }: any) => {
   );
   const [pizzaPrice, setPizzaPrice] = useState();
   const [successOrder, setSuccessOrder] = useState(false);
+  const [modalSwitch, setModalSwitch] = useState(false);
 
   const state = useSelector((state: any) => state.entities.orderSlice.product);
   const currentStore = useSelector(
@@ -63,6 +65,8 @@ export const PanierScreen = ({ navigation }: any) => {
     (state: any) => state.entities.locationSlice.user
   );
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
+
+  console.log("modal switch ===>", modalSwitch);
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
@@ -114,9 +118,11 @@ export const PanierScreen = ({ navigation }: any) => {
       console.log("error get address from map ", error);
     }
   };
-  const doAddOrder = () => {
+  const doAddOrder = async () => {
     if (state.length > 0) {
       if (sellingType == "delivery") {
+        const token = await getFromSecureStorage("token")
+
         addOrder({
           order: {
             Client: {
@@ -141,7 +147,7 @@ export const PanierScreen = ({ navigation }: any) => {
           },
 
           orderLine: { product: state },
-        })
+        }, token)
           .then((response) => {
             if (response?.success) {
               const order = response?.content;
@@ -176,6 +182,7 @@ export const PanierScreen = ({ navigation }: any) => {
             console.log(error);
           });
       } else {
+        const token = await getFromSecureStorage("token")
         addOrder({
           order: {
             Client: {
@@ -194,13 +201,13 @@ export const PanierScreen = ({ navigation }: any) => {
               name: currentStore.name,
             },
             OrderType: "pickup",
-            deliveryFees: 3,
+            deliveryFees: 0,
             totalCost: totalPrice(state),
             Status: "NOTASSIGNED",
           },
 
           orderLine: { product: state },
-        })
+        } , token)
           .then((response) => {
             const order = response?.content;
 
@@ -254,6 +261,7 @@ export const PanierScreen = ({ navigation }: any) => {
         <View testID="head-test-id" style={styles.head}>
           <HomeHead
             setModelHiddenAddress={setModelHiddenAddress}
+            setModalSwitch={setModalSwitch}
           />
         </View>
         <View testID="title-test-id" style={styles.orderTitle}>
@@ -304,9 +312,17 @@ export const PanierScreen = ({ navigation }: any) => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalEditAddress
-            setModelHiddenAddress={setModelHiddenAddress}
-          />
+          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={modalSwitch}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
     </View>

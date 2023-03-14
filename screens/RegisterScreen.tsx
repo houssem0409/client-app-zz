@@ -52,7 +52,8 @@ function RegisterScreen() {
 
   const getListAddress = async () => {
     const data = await getFromSecureStorage("phoneNumber");
-    getAddresses(data)
+    const token = await getFromSecureStorage("token");
+    getAddresses(data , token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.addresses);
@@ -64,7 +65,8 @@ function RegisterScreen() {
   };
   const doDeleteAddress = async (id: any) => {
     const phone = await getFromSecureStorage("phoneNumber");
-    deleteAddress(id, phone)
+    const token = await getFromSecureStorage("token");
+    deleteAddress(id, phone , token)
       .then((response) => {
         if (response.success) {
           setShowDeleteSuccess(true);
@@ -78,8 +80,10 @@ function RegisterScreen() {
 
   const doUpdateStatusAddress = async (id) => {
     const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
 
-    updateAddress(id, { phoneNumber: phone })
+
+    updateAddress(id, { phoneNumber: phone } , token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.address);
@@ -131,8 +135,10 @@ function RegisterScreen() {
       </View>
     );
   };
-  const doAddProfileInfo = (data: any) => {
-    addInfoProfile(data)
+  const doAddProfileInfo = async (data: any) => {
+    const token = await getFromSecureStorage("token");
+
+    addInfoProfile(data , token)
       .then((response) => {
         if (response.success) {
           setShowSuccess(true);

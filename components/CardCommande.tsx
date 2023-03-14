@@ -93,9 +93,14 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
         type: "invoiceSlice/setInvoice",
         payload: { order },
       });
-      navigation.navigate("OrderAccepted");
+      // navigation.navigate("OrderAccepted");
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
+    } finally{
+      navigation.navigate("RootTabPanierCycleHome", {
+        screen: "OrderAccepted",
+      });
+
     }
   };
 

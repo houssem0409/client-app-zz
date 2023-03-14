@@ -58,7 +58,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
 
   const getListAddress = async () => {
     const data: string = await getFromSecureStorage("phoneNumber");
-    getAddresses(data)
+    const token: any = await getFromSecureStorage("token");
+
+    getAddresses(data , token)
       .then((response) => {
         if (response.success) {
           if (response.content.addresses) {
@@ -74,7 +76,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   };
   const doDeleteAddress = async (id: string) => {
     const phone = await getFromSecureStorage("phoneNumber");
-    deleteAddress(id, phone)
+    const token = await getFromSecureStorage("token");
+
+    deleteAddress(id, phone , token)
       .then((response) => {
         if (response.success) {
           setShowDeleteSuccess(true);
@@ -88,8 +92,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
 
   const doUpdateStatusAddress = async (id: string) => {
     const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
 
-    updateAddress(id, { phoneNumber: phone })
+    updateAddress(id, { phoneNumber: phone } , token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.address);

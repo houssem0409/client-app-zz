@@ -3,12 +3,20 @@ import { Product } from "../../utils/mock/PizzaClientDataList";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-import {
-  totalPrice,
-} from "../../utils";
+import { totalPrice, totalPricePickup } from "../../utils";
 import PanierItem from "./PanierItem";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import React from "react";
 
 const PanierContentCard = ({ ProductListState }: any) => {
+  const {
+    setSellingType,
+    sellingType,
+    userData,
+    setUserData,
+    selectedTab,
+    setSelectedTab,
+  } = React.useContext(TodoContext) as TodoContextType;
   return (
     <>
       <ScrollView
@@ -26,19 +34,28 @@ const PanierContentCard = ({ ProductListState }: any) => {
           <></>
         )}
       </ScrollView>
-      <View style={styles.deliveryView} testID="delivery-test-id">
-        <AppText fontSize={16} fontWeight={400} color={themeColors.validPayement} style={styles.deliveryText}>
-          Delivery{" "}
-        </AppText>
-        <AppText
-          fontSize={16}
-          fontWeight={700}
-          style={styles.deliveryPriceText}
-          color={themeColors.validPayement}
-        >
-          3 dt
-        </AppText>
-      </View>
+      {sellingType == "delivery" ? (
+        <View style={styles.deliveryView} testID="delivery-test-id">
+          <AppText
+            fontSize={16}
+            fontWeight={400}
+            color={themeColors.validPayement}
+            style={styles.deliveryText}
+          >
+            Delivery{" "}
+          </AppText>
+          <AppText
+            fontSize={16}
+            fontWeight={700}
+            style={styles.deliveryPriceText}
+            color={themeColors.validPayement}
+          >
+            3 dt
+          </AppText>
+        </View>
+      ) : (
+        <></>
+      )}
       <View
         style={{
           height: 0,
@@ -57,7 +74,12 @@ const PanierContentCard = ({ ProductListState }: any) => {
           Total
         </AppText>
         <AppText fontWeight={700} fontSize={16} testID="totalvalue">
-          {totalPrice(ProductListState).toString().substring(0,5)} DT
+          {sellingType == "delivery"
+            ? totalPrice(ProductListState).toString().substring(0, 5)
+            : totalPricePickup(ProductListState)
+                .toString()
+                .substring(0, 5)}{" "}
+          DT
         </AppText>
       </View>
     </>

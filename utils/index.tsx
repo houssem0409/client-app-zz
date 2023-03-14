@@ -2,10 +2,8 @@ import Pizza from "./interfaces/Pizza";
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 
-
 export function totalPriceInHeader(ProductListState: Product[]) {
-  if(ProductListState?.length > 0){
-
+  if (ProductListState?.length > 0) {
     let total: number = 0;
     ProductListState.map((prod: any) => {
       let totalPizza: any = prod.doughPrice;
@@ -15,12 +13,12 @@ export function totalPriceInHeader(ProductListState: Product[]) {
         });
         totalPizza = totalPizza * prod?.quantity;
       }
-      total = total + totalPizza
+      total = total + totalPizza;
     });
-  
+
     return `${total}`;
-  }else{
-    return "0.000"
+  } else {
+    return "0.000";
   }
 }
 export function totalPrice(ProductListState: Pizza[]) {
@@ -31,15 +29,31 @@ export function totalPrice(ProductListState: Pizza[]) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
       });
-      
+
       totalPizza = totalPizza * prod?.quantity;
     }
-    total = total + totalPizza
+    total = total + totalPizza;
   });
 
   return total + 3;
 }
 
+export function totalPricePickup(ProductListState: Pizza[]) {
+  let total: number = 0;
+  ProductListState.map((prod: Pizza) => {
+    let totalPizza: number = prod.doughPrice;
+    if (prod?.toppings) {
+      prod?.toppings?.map((ing: any) => {
+        totalPizza = totalPizza + ing?.price * ing?.quantity;
+      });
+
+      totalPizza = totalPizza * prod?.quantity;
+    }
+    total = total + totalPizza;
+  });
+
+  return total;
+}
 export function OnepizzaPriceCaluculate(prod: Product) {
   if (!prod.ingrediant) {
     return 0;
@@ -51,7 +65,6 @@ export function OnepizzaPriceCaluculate(prod: Product) {
   return total;
 }
 export function OnepizzaZZPriceCaluculate(prod: any) {
-  
   if (!prod?.toppings) {
     return prod.quantity * prod?.doughPrice;
   }
@@ -59,10 +72,10 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   prod?.toppings.map((ing: any) => {
     total = total + ing?.price * ing?.quantity;
   });
-  
-  return  total;
+
+  return total;
 }
-export function pizzaComposition(prod: Product) : string {
+export function pizzaComposition(prod: Product): string {
   if (prod.ingrediant) {
     const textCompo = prod?.ingrediant.reduce((acc, val) => {
       if (val) {
@@ -74,9 +87,8 @@ export function pizzaComposition(prod: Product) : string {
   return "No Ingredients";
 }
 
-export function pizzaCompositionOrder(prod: Pizza[])  {
+export function pizzaCompositionOrder(prod: Pizza[]) {
   prod.map((p) => {
-
     if (p.toppings.length > 0) {
       const textCompo = p?.toppings.reduce((acc, val) => {
         if (val) {
@@ -86,7 +98,7 @@ export function pizzaCompositionOrder(prod: Pizza[])  {
       return textCompo;
     }
     return "No Ingredients";
-  })
+  });
 }
 
 export function pizzaCompositionData(prod: any) {
@@ -125,7 +137,7 @@ export const getpizzaImage = (pizzaName: any) => {
 export const getIngrediantImage = (ingrediantName: any) => {
   switch (ingrediantName) {
     case "Basilic":
-      return require("./../assets/Basillic.png");
+      return require("./../assets/basilicModel.png");
     case "Carotte":
       return require("./../assets/Carotte.png");
     case "Poulpe":
@@ -152,6 +164,10 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/Cordon.png");
     case "Scalope panée":
       return require("./../assets/Panée.png");
+    case "Onion":
+      return require("./../assets/onion.png");
+    case "Bleu d'Auvergne":
+      return require("./../assets/bleudauvergne.png");
     default:
       return require("./../assets/Basillic.png");
   }
