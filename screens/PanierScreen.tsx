@@ -71,9 +71,12 @@ export const PanierScreen = ({ navigation }: any) => {
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
-
-    getProfileInfo(phone)
+    const token = await getFromSecureStorage("token")
+    
+    getProfileInfo(phone , token)
       .then((response) => {
+        console.log('res ==>' , response);
+        
         if (response.success) {
           setProfileInfo(response.content.client);
           if (response.content.client.adresses) {
@@ -119,36 +122,40 @@ export const PanierScreen = ({ navigation }: any) => {
     }
   };
   const doAddOrder = async () => {
+    console.log("adding ...");
+    
     if (state.length > 0) {
       if (sellingType == "delivery") {
-        const token = await getFromSecureStorage("token")
-
-        addOrder({
-          order: {
-            Client: {
-              FullName:
-                typeof profileInfo?.FullName != "undefined"
-                  ? profileInfo?.FullName
-                  : "client",
-              phoneNumber: profileInfo.phoneNumber,
-              address: {
-                name: selectedAddress?.name,
-                latitude: selectedAddress?.latitude,
-                longtitude: selectedAddress?.longtitude,
+        const token = await getFromSecureStorage("token");
+         
+        addOrder(
+          {
+            order: {
+              Client: {
+                FullName : "client",
+                phoneNumber: profileInfo.phoneNumber,
+                address: {
+                  name: selectedAddress?.name,
+                  latitude: selectedAddress?.latitude,
+                  longtitude: selectedAddress?.longtitude,
+                },
               },
+              Store: {
+                name: "Pizza Store",
+              },
+              OrderType: "delivery",
+              deliveryFees: 3,
+              totalCost: totalPrice(state),
+              Status: "NOTASSIGNED",
             },
-            Store: {
-              name: "Pizza Store",
-            },
-            OrderType: "delivery",
-            deliveryFees: 3,
-            totalCost: totalPrice(state),
-            Status: "NOTASSIGNED",
-          },
 
-          orderLine: { product: state },
-        }, token)
+            orderLine: { product: state },
+          },
+          token
+        )
           .then((response) => {
+            console.log("response" , response);
+            
             if (response?.success) {
               const order = response?.content;
 
@@ -182,32 +189,35 @@ export const PanierScreen = ({ navigation }: any) => {
             console.log(error);
           });
       } else {
-        const token = await getFromSecureStorage("token")
-        addOrder({
-          order: {
-            Client: {
-              FullName:
-                typeof profileInfo?.FullName != "undefined"
-                  ? profileInfo?.FullName
-                  : "client",
-              phoneNumber: profileInfo.phoneNumber,
-              address: {
-                name: selectedAddress?.name,
-                latitude: selectedAddress?.latitude,
-                longtitude: selectedAddress?.longtitude,
+        const token = await getFromSecureStorage("token");
+        addOrder(
+          {
+            order: {
+              Client: {
+                FullName:
+                  typeof profileInfo?.FullName != "undefined"
+                    ? profileInfo?.FullName
+                    : "client",
+                phoneNumber: profileInfo.phoneNumber,
+                address: {
+                  name: selectedAddress?.name,
+                  latitude: selectedAddress?.latitude,
+                  longtitude: selectedAddress?.longtitude,
+                },
               },
+              Store: {
+                name: currentStore.name,
+              },
+              OrderType: "pickup",
+              deliveryFees: 0,
+              totalCost: totalPrice(state),
+              Status: "NOTASSIGNED",
             },
-            Store: {
-              name: currentStore.name,
-            },
-            OrderType: "pickup",
-            deliveryFees: 0,
-            totalCost: totalPrice(state),
-            Status: "NOTASSIGNED",
-          },
 
-          orderLine: { product: state },
-        } , token)
+            orderLine: { product: state },
+          },
+          token
+        )
           .then((response) => {
             const order = response?.content;
 

@@ -18,14 +18,17 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
-  id: string;
-  phoneNumber: string;
-  name: string;
-  adresses: {
+  store : {
+
+    id: string;
+    phoneNumber: string;
     name: string;
-    latitude: number;
-    longtitude: number;
-  };
+    adresses: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    }
+  }
 }
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -41,6 +44,8 @@ export const PizzaStoreScreen = () => {
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
+   
+   
 
   const doGetAllStores = () => {
     getAllStores()
@@ -59,6 +64,8 @@ export const PizzaStoreScreen = () => {
   useEffect(() => {
     doGetAllStores();
   }, [isFocused]);
+  console.log("store list ===>" , storeList);
+  
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -86,15 +93,16 @@ export const PizzaStoreScreen = () => {
                 longitudeDelta: 0.0421,
               }}
             >
-              {storeList.map((store, index) => (
+              {storeList.length > 0 ?
+              storeList.map((store, index) => (
                 <Marker
                   key={index}
                   coordinate={{
-                    latitude: store?.adresses.latitude,
-                    longitude: store.adresses.longtitude,
+                    latitude: store?.store?.adresses.latitude,
+                    longitude: store?.store?.adresses?.longtitude,
                   }}
-                  title={store.name}
-                  description={store.adresses.name}
+                  title={store?.store?.name}
+                  description={store?.store?.adresses?.name}
                   pinColor="green"
                   style={{ height: 20, width: 20 }}
                 >
@@ -103,7 +111,7 @@ export const PizzaStoreScreen = () => {
                     style={{ height: 35, width: 35, resizeMode: "contain" }}
                   />
                 </Marker>
-              ))}
+              )): (<></>)}
             </MapView>
           </View>
         </View>
@@ -132,7 +140,7 @@ export const PizzaStoreScreen = () => {
       >
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (
-            storeList?.map((currentStore: CStore, index: any) => (
+            storeList?.map((currentStore: any, index: any) => (
               <View testID="Stores-container-test-id" key={index}>
                 <CardStore currentStore={currentStore} />
               </View>

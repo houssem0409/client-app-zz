@@ -67,8 +67,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
 
-    getProfileInfo(phone)
+    getProfileInfo(phone , token)
       .then((response) => {
         if (response.success) {
           if (response.content.client.adresses) {

@@ -194,6 +194,16 @@ const DefaultPizzaCommande = ({
                 testID="S-btn-test-id"
                 hitSlop={20}
                 onPress={() => doGetSmallType()}
+                style={[
+                  pizzaSize == "Small" && { backgroundColor: themeColors.yellowGold },
+                  {
+                    height: "100%",
+                    width: "30%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: 30,
+                  },
+                ]}
               >
                 <Text style={styles.smlText}>S</Text>
               </Pressable>
@@ -201,6 +211,16 @@ const DefaultPizzaCommande = ({
                 testID="M-btn-test-id"
                 hitSlop={20}
                 onPress={() => doGetMediumType()}
+                style={[
+                  pizzaSize == "Medium" && { backgroundColor: themeColors.yellowGold },
+                  {
+                    height: "100%",
+                    width: "30%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: 30,
+                  },
+                ]}
               >
                 <Text style={styles.smlText}>M</Text>
               </Pressable>
@@ -208,6 +228,16 @@ const DefaultPizzaCommande = ({
                 testID="L-btn-test-id"
                 hitSlop={20}
                 onPress={() => doGetLargeType()}
+                style={[
+                  pizzaSize == "Large" && { backgroundColor: themeColors.yellowGold },
+                  {
+                    height: "100%",
+                    width: "30%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: 30,
+                  },
+                ]}
               >
                 <Text style={styles.smlText}>L</Text>
               </Pressable>
@@ -218,16 +248,6 @@ const DefaultPizzaCommande = ({
             >
               <Text style={styles.personaliserText}>Personaliser</Text>
             </Pressable>
-            <View
-              style={[
-                pizzaSize == "Small" && { marginLeft: 10 },
-                pizzaSize == "Medium" && { marginLeft: 57 },
-                pizzaSize == "Large" && { marginLeft: 100 },
-                styles.sizeSelector,
-              ]}
-            >
-              <Text style={styles.smlText}>{pizzaSize?.substring(0, 1)}</Text>
-            </View>
           </View>
           <View style={styles.priceView}>
             <Text style={styles.priceText}>{selectedPizza.Price} DT</Text>
@@ -350,8 +370,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginTop: 10,
+    paddingHorizontal : 25
   },
-  priceText: { fontWeight: "700", fontSize: 24, marginLeft: 25 },
+  priceText: { fontWeight: "700", fontSize: 24 },
   commanderBtn: {
     height: 48,
     width: 202,

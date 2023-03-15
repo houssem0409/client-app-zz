@@ -136,13 +136,15 @@ export const addInfoProfile = (data: object , token : any) => {
     });
 };
 
-export const getProfileInfo = (phoneNumber: string) => {
+export const getProfileInfo = (phoneNumber: string , token : any ) => {
+  console.log("token , " , token);
+  
   return fetch(`http://192.168.1.57:3001/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`
     },
   })
     .then((response) => {

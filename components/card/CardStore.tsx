@@ -8,7 +8,7 @@ import { Store } from "redux";
 
 import IconStore from "react-native-vector-icons/FontAwesome5";
 interface CStore {
-  currentStore :{
+  store :{
     id: string,
     phoneNumber: string,
     name: string,
@@ -19,7 +19,7 @@ interface CStore {
     }
   }
 }
-const CardStore = ({currentStore} : CStore) => {
+const CardStore = ({currentStore} : any) => {
     const navigation: any = React.useContext(NavigationContext);
 
     const store = useStore() as Store;
@@ -48,10 +48,10 @@ const CardStore = ({currentStore} : CStore) => {
           </View>
           <View style={{ justifyContent: "center" }}>
             <AppText testID="store-name-test-id" fontSize={13} fontWeight={700}>
-              {currentStore.name}
+              {currentStore?.store?.name}
             </AppText>
             <AppText testID="store-address-test-id" fontSize={13} fontWeight={400}>
-              {currentStore.adresses.name}
+              {currentStore?.store?.adresses.name}
             </AppText>
           </View>
         </View>

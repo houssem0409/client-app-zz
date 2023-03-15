@@ -21,7 +21,9 @@ export const ProfileScreen = ({ navigation }: any) => {
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
-    getProfileInfo(phone).then((response) => {
+    const token = await getFromSecureStorage("token");
+
+    getProfileInfo(phone , token).then((response) => {
       if (response.success) {
         setProfileInfo(response.content.client);
       }

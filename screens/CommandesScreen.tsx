@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable, Text } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import ListCommandesHistorique from "../components/ListCommandesHistorique";
 import ListCommandesOnTheWay from "../components/ListCommandesOnTheWay";
-import { getOrders } from "../services/Order.service";
+import {
+  getOrderDeliveredByLimit,
+  getOrderNotAssignedByLimit,
+  getOrders,
+} from "../services/Order.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 
@@ -14,28 +18,46 @@ export const CommandesScreen = ({ navigation }: any) => {
   const isFocused = useIsFocused();
   const [onTheWayOrders, setOnTheWayOrders] = useState([]);
   const [historyOrders, setHistoryOrders] = useState([]);
-
-  const getAllOwnOrder = async () => {
+  const [loading, setLoading] = useState(false);
+  const getAllNotAsseignedOrder = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getOrders(phone , token).then((response) => {
+    getOrderNotAssignedByLimit(phone, 50, 1, token)
+      .then((response) => {
+        if (response.success) {
+          setOnTheWayOrders((onTheWayOrders) => response.content.orders);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .finally(() => {
+        setLoading(true);
+      });
+  };
 
-      if (response.success) {
-        setHistoryOrders(
-          response.content.filter((order: any) => order?.Status != "notAssigned")
-        );
-        setOnTheWayOrders(
-          response.content.filter(
-            (order: any) => order?.Status == "notAssigned"
-          )
-        );
-      }
-    });
+  const getAllDeliveredOrder = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+
+    getOrderDeliveredByLimit(phone, 50, 1, token)
+      .then((response) => {
+        if (response.success) {
+          setHistoryOrders((historyOrders) => response.content.orders);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .finally(() => {
+        setLoading(true);
+      });
   };
 
   useEffect(() => {
-    getAllOwnOrder();
+    getAllNotAsseignedOrder();
+    getAllDeliveredOrder();
   }, [isFocused]);
 
   return (
@@ -75,9 +97,22 @@ export const CommandesScreen = ({ navigation }: any) => {
             </View>
           </View>
 
-          <View testID="commandes-screen-on-the-way-component-test-id">
-            <ListCommandesOnTheWay data={onTheWayOrders} />
-          </View>
+          {onTheWayOrders.length > 0 ? (
+            <View testID="commandes-screen-on-the-way-component-test-id">
+              <ListCommandesOnTheWay data={onTheWayOrders} />
+            </View>
+          ) : (
+            <View
+              style={{
+                height: 100,
+                width: "100%",
+                alignSelf: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Text style={{ textAlign: "center" }}>No data found </Text>
+            </View>
+          )}
 
           <View
             testID="commandes-screen-historique-head-test-id"
@@ -87,9 +122,22 @@ export const CommandesScreen = ({ navigation }: any) => {
               Historique
             </AppText>
           </View>
-          <View testID="commandes-screen-historique-components-test-id">
-            <ListCommandesHistorique data={historyOrders} />
-          </View>
+          {historyOrders.length > 0 ? (
+            <View testID="commandes-screen-historique-components-test-id">
+              <ListCommandesHistorique data={historyOrders} />
+            </View>
+          ) : (
+            <View
+              style={{
+                height: 100,
+                width: "100%",
+                alignSelf: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Text style={{ textAlign: "center" }}>No data found </Text>
+            </View>
+          )}
         </View>
       </ScrollView>
     </View>
