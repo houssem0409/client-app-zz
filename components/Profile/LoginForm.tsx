@@ -1,12 +1,7 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useState } from "react";
-import {
-  Text,
-  View,
-  StyleSheet,
-  Image
-} from "react-native";
+import { Text, View, StyleSheet, Image } from "react-native";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { postPhoneNumber } from "../../services/User.service";
 import { onSocketConnect } from "../../utils/socket/socketEvents";
@@ -15,10 +10,12 @@ import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
 import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
+import ModalNotification from "../modals/ModalNotification";
+import ModalNotificationError from "../modals/ModalNotificationError";
 
 interface props {
-  setShowLoading : (args : boolean) => void;
- showLoading: boolean
+  setShowLoading: (args: boolean) => void;
+  showLoading: boolean;
 }
 
 const LoginForm = ({ setShowLoading, showLoading }: props) => {
@@ -78,7 +75,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
     );
   };
 
-
   return (
     <View>
       <View style={{ height: 700 }}>
@@ -103,21 +99,28 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
           }}
           onSubmit={(values) => {
             console.log(values);
-            startLoading();
+            setShowLoading(true);
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
-              .then( (response) => {
+              .then((response) => {
+                
                 if (response.success) {
+                  setShowLoading(false);
                   setShowSuccess(true);
-                   navigation.navigate("VerficationCode", {
+                  navigation.navigate("VerficationCode", {
                     phoneNumber: values.phoneNumber,
                   });
                 } else {
+                  setShowLoading(false);
+
                   setShowError(true);
                   console.log(response);
                 }
               })
               .catch((error) => {
                 setShowError(true);
+              })
+              .finally(() => {
+                setShowLoading(false);
               });
           }}
         >
@@ -130,11 +133,18 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             touched,
           }) => (
             <>
-              {!showError && !showSuccess ? (
-                <View style={{ height: "5%" }}></View>
+              {showSuccess ? (
+                <ModalNotification
+                  title="Authenticated successfuly"
+                  setShowSuccess={setShowSuccess}
+                />
               ) : null}
-              {showSuccess ? successMessage(values.phoneNumber) : null}
-              {showError ? errorMessage(values.phoneNumber) : null}
+              {showError ? (
+                <ModalNotificationError
+                  title="Error Occured while connecting !"
+                  setShowError={setShowError}
+                />
+              ) : null}
               <View style={styles.content}>
                 <AppPhoneNumberInput
                   onSubmitEditing={handleSubmit}
@@ -147,7 +157,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     handleChange("phoneNumber")(value);
                   }}
                 />
-               
               </View>
               <View style={styles.footer}>
                 <View style={{ alignSelf: "center" }}>

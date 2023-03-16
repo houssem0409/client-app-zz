@@ -55,22 +55,22 @@ const Tab = createBottomTabNavigator();
 const StackInnerPanier = createStackNavigator();
 
 
-export function Root() {
-  return (
-    <StackInner.Navigator initialRouteName="Profile">
-      <StackInner.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInner.Screen
-        name="ProfileEdit"
-        component={ProfileEditScreen}
-        options={{ headerShown: false }}
-      />
-    </StackInner.Navigator>
-  );
-}
+// export function Root() {
+//   return (
+//     <StackInner.Navigator initialRouteName="Profile">
+//       <StackInner.Screen
+//         name="Profile"
+//         component={ProfileScreen}
+//         options={{ headerShown: false }}
+//       />
+//       <StackInner.Screen
+//         name="ProfileEdit"
+//         component={ProfileEditScreen}
+//         options={{ headerShown: false }}
+//       />
+//     </StackInner.Navigator>
+//   );
+// }
 
 function RootWallet() {
   return (
@@ -122,68 +122,6 @@ function RootWallet() {
 }
 
 
-export function RootPizzaCycle() {
-  return (
-    <StackInnerHome.Navigator initialRouteName="Home">
-      <StackInnerHome.Screen
-        name="Home"
-        component={PizzaDefaultScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaSize"
-        component={PizzaSizeScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaTopping"
-        component={PizzaToppingScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaOrder"
-        component={PizzaOrderScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerHome.Screen
-        name="PizzaStore"
-        component={PizzaStoreScreen}
-        options={{ headerShown: false }}
-      />
-    </StackInnerHome.Navigator>
-  );
-}
-export function RootPanierCycle() {
-  return (
-    <StackInnerPanier.Navigator initialRouteName="PanierHome">
-      <StackInnerPanier.Screen
-        name="PanierHome"
-        component={PanierScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="ValidPayement"
-        component={ValidPayementScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="OrderAccepted"
-        component={OrderAcceptedScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="OrderTracking"
-        component={OrderTrackingScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="Chat"
-        component={ChatScreen}
-        options={{ headerShown: false }}
-      />
-    </StackInnerPanier.Navigator>
-  );
-}
 
 function DrawerNavigation({ navigation }: any) {
   const { setSellingType, sellingType, userData, setUserData } =

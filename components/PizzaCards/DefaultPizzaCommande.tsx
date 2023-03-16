@@ -14,6 +14,7 @@ import { useIsFocused } from "@react-navigation/native";
 
 import ModalNotification from "../modals/ModalNotification";
 import Pizza from "../../utils/interfaces/Pizza";
+import { object } from "yup";
 interface props {
   setModalHidden: (args: boolean) => void;
   myQuantity: number;
@@ -44,15 +45,15 @@ const DefaultPizzaCommande = ({
 
   const doAddOrder = () => {
     if (typeof selectedPizza == "object") {
-      selectedPizza.quantity = myQuantity;
-      setSelectedPizza(selectedPizza);
+      const objCopy = { ...selectedPizza };
+      objCopy.quantity = myQuantity;
       try {
         store.dispatch({
           type: "basketSlice/add",
-          payload: { selectedPizza },
+          payload: { selectedPizza: objCopy },
         });
         setModalHidden(false);
-        navigation.navigate("PizzaOrder", selectedPizza);
+        navigation.navigate("PizzaOrder");
       } catch (error) {
         console.log("error redux store", error);
       }
@@ -102,15 +103,15 @@ const DefaultPizzaCommande = ({
   };
   const personaliserAction = () => {
     if (typeof selectedPizza == "object") {
-      selectedPizza.quantity = myQuantity;
-      setSelectedPizza(selectedPizza);
+      const objCopy = { ...selectedPizza };
+      objCopy.quantity = myQuantity;
       try {
         store.dispatch({
           type: "basketSlice/add",
-          payload: { selectedPizza },
+          payload: { selectedPizza: objCopy },
         });
         setModalHidden(false);
-        navigation.navigate("PizzaSize", selectedPizza);
+        navigation.navigate("PizzaSize");
       } catch (error) {
         console.log("error redux store", error);
       }
@@ -157,6 +158,7 @@ const DefaultPizzaCommande = ({
             </AppText>
             <View style={styles.ViewPizzaQuantity}>
               <AppButton
+                disabled={myQuantity == 1 ? true : false}
                 testID="minus-btn-test-id"
                 onPress={() => dosetMyQuantity(myQuantity - 1)}
                 title={"-"}
@@ -195,7 +197,9 @@ const DefaultPizzaCommande = ({
                 hitSlop={20}
                 onPress={() => doGetSmallType()}
                 style={[
-                  pizzaSize == "Small" && { backgroundColor: themeColors.yellowGold },
+                  pizzaSize == "Small" && {
+                    backgroundColor: themeColors.yellowGold,
+                  },
                   {
                     height: "100%",
                     width: "30%",
@@ -212,7 +216,9 @@ const DefaultPizzaCommande = ({
                 hitSlop={20}
                 onPress={() => doGetMediumType()}
                 style={[
-                  pizzaSize == "Medium" && { backgroundColor: themeColors.yellowGold },
+                  pizzaSize == "Medium" && {
+                    backgroundColor: themeColors.yellowGold,
+                  },
                   {
                     height: "100%",
                     width: "30%",
@@ -229,7 +235,9 @@ const DefaultPizzaCommande = ({
                 hitSlop={20}
                 onPress={() => doGetLargeType()}
                 style={[
-                  pizzaSize == "Large" && { backgroundColor: themeColors.yellowGold },
+                  pizzaSize == "Large" && {
+                    backgroundColor: themeColors.yellowGold,
+                  },
                   {
                     height: "100%",
                     width: "30%",
@@ -244,14 +252,14 @@ const DefaultPizzaCommande = ({
             </Pressable>
             <Pressable
               style={styles.personaliserBtn}
-              onPress={() => personaliserAction()}
+              onPress={personaliserAction}
             >
               <Text style={styles.personaliserText}>Personaliser</Text>
             </Pressable>
           </View>
           <View style={styles.priceView}>
             <Text style={styles.priceText}>{selectedPizza.Price} DT</Text>
-            <Pressable style={styles.commanderBtn} onPress={() => doAddOrder()}>
+            <Pressable style={styles.commanderBtn} onPress={doAddOrder}>
               <Text style={styles.commanderText}>Commander</Text>
             </Pressable>
           </View>
@@ -370,7 +378,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginTop: 10,
-    paddingHorizontal : 25
+    paddingHorizontal: 25,
   },
   priceText: { fontWeight: "700", fontSize: 24 },
   commanderBtn: {

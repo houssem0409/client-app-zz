@@ -39,7 +39,6 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
     setModalSwitch(false);
   };
 
-  console.log("sellingh ==>",sellingType);
   
   const doAggree = () => {
     setToggleValue((current) => !toggleValue);

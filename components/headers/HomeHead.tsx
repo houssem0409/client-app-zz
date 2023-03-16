@@ -96,7 +96,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     }
 
     const location = await Location.getLastKnownPositionAsync({});
-    console.log("location ==>", location);
 
     setStateLocation(location);
     try {
@@ -247,7 +246,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             )
           ) : !isObjEmpty(storelist) ? (
             <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              {storelist?.name} {storelist?.adresses?.name}
+              {storelist?.store?.name} {storelist?.store?.adresses?.name}
             </AppText>
           ) : (
             <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>

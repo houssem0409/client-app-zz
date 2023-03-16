@@ -1,7 +1,7 @@
 const basketSlice = {
   initialState: {
     status: "",
-    product: [{ selectedPizza: {} }],
+    product: [],
   },
   reducers: {
     increaseQuantity: (dataSet, action) => {
@@ -95,16 +95,15 @@ const basketSlice = {
     reset: (dataSet, action) => {
       return {
         ...dataSet,
-          product: [
-            {
-              ...dataSet.product[0],
-              toppings: []
-            },
-            ...dataSet.product.slice(1)
-          ]
-        }
-      }
-    ,
+        product: [
+          {
+            ...dataSet.product[0],
+            toppings: [],
+          },
+          ...dataSet.product.slice(1),
+        ],
+      };
+    },
     updatePizza: (dataSet, action) => {
       const { currentPizza, newPizza } = action.payload;
       const existingProductIndex = dataSet.product.findIndex(
@@ -116,39 +115,30 @@ const basketSlice = {
         product: [newPizza],
       };
     },
-    updateProductQuantityIncrease : (dataSet, action) => {
-          const { newQuantity } = action.payload;
-          const newProduct = {
-            ...dataSet.product[0],
-            quantity: newQuantity
-          };
-          const newProductList = [
-            newProduct,
-            ...dataSet.product.slice(1)
-          ];
-          return {
-            ...dataSet,
-            product: [newProduct],
-          };
-    
-    },
-    updateProductQuantityDecrease : (dataSet, action) => {
+    updateProductQuantityIncrease: (dataSet, action) => {
       const { newQuantity } = action.payload;
       const newProduct = {
         ...dataSet.product[0],
-        quantity: newQuantity
+        quantity: newQuantity,
       };
-      const newProductList = [
-        newProduct,
-        ...dataSet.product.slice(1)
-      ];
+      const newProductList = [newProduct, ...dataSet.product.slice(1)];
       return {
         ...dataSet,
         product: [newProduct],
       };
-
-},
-
+    },
+    updateProductQuantityDecrease: (dataSet, action) => {
+      const { newQuantity } = action.payload;
+      const newProduct = {
+        ...dataSet.product[0],
+        quantity: newQuantity,
+      };
+      const newProductList = [newProduct, ...dataSet.product.slice(1)];
+      return {
+        ...dataSet,
+        product: [newProduct],
+      };
+    },
 
     unsetLoading: (dataSet, action) => {
       return { ...dataSet, loading: false };

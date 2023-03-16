@@ -16,7 +16,7 @@ import { user } from "../utils/mock/IngrediantFakeData";
 import { addOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { getProfileInfo } from "../services/User.service";
+import { getProfileInfo, getSolde } from "../services/User.service";
 import { totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
@@ -24,6 +24,10 @@ import Geocoder from "react-native-geocoding";
 import { Store } from "redux";
 import HomeHeader from "../components/headers/HomeHeader";
 import ModalSwitch from "../components/modals/ModalSwitch";
+import { transferToStore } from "../services/Store.service";
+import ModalNotification from "../components/modals/ModalNotification";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
+import getWalletSolde from "../services/wallet-steps/get-wallet-solde";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -31,7 +35,8 @@ export const PanierScreen = ({ navigation }: any) => {
   const [payement, setPayement] = useState(true);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modePayement, setModePayement] = useState<boolean>(true);
-
+  const [successTransfer, setSuccessTransfer] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
@@ -56,6 +61,8 @@ export const PanierScreen = ({ navigation }: any) => {
   const [pizzaPrice, setPizzaPrice] = useState();
   const [successOrder, setSuccessOrder] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [errorState, setErrorState] = useState(false);
 
   const state = useSelector((state: any) => state.entities.orderSlice.product);
   const currentStore = useSelector(
@@ -71,12 +78,11 @@ export const PanierScreen = ({ navigation }: any) => {
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token")
-    
-    getProfileInfo(phone , token)
+    const token = await getFromSecureStorage("token");
+    getProfileInfo(phone, token)
       .then((response) => {
-        console.log('res ==>' , response);
-        
+        console.log("res ==>", response);
+
         if (response.success) {
           setProfileInfo(response.content.client);
           if (response.content.client.adresses) {
@@ -121,18 +127,25 @@ export const PanierScreen = ({ navigation }: any) => {
       console.log("error get address from map ", error);
     }
   };
-  const doAddOrder = async () => {
-    console.log("adding ...");
-    
+
+  const OrderWithWallet = async () => {
+    console.log("yess ");
+
     if (state.length > 0) {
+      console.log("elements exist ");
+
       if (sellingType == "delivery") {
+        console.log("delivery yess");
+
         const token = await getFromSecureStorage("token");
-         
+
         addOrder(
           {
             order: {
               Client: {
-                FullName : "client",
+                FullName: profileInfo.phoneNumber
+                  ? profileInfo.phoneNumber
+                  : "client",
                 phoneNumber: profileInfo.phoneNumber,
                 address: {
                   name: selectedAddress?.name,
@@ -141,12 +154,13 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: "Pizza Store",
+                name: "store khzema",
               },
               OrderType: "delivery",
               deliveryFees: 3,
               totalCost: totalPrice(state),
               Status: "NOTASSIGNED",
+              isPaid: true,
             },
 
             orderLine: { product: state },
@@ -154,8 +168,160 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
-            console.log("response" , response);
-            
+            console.log("response", response);
+            if (!response?.success) {
+              setErrorMessage(response?.message);
+              return;
+            }
+            if (response?.success) {
+              const order = response?.content;
+
+              setSuccessOrder(true);
+              try {
+                store.dispatch({
+                  type: "invoiceSlice/setInvoice",
+                  payload: { order },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              try {
+                store.dispatch({
+                  type: "orderSlice/delete",
+                  payload: { selectedPiza: {} },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              navigation.navigate("ValidPayement");
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+      } else {
+        console.log("pick up yess");
+
+        const token = await getFromSecureStorage("token");
+        addOrder(
+          {
+            order: {
+              Client: {
+                FullName:
+                  typeof profileInfo?.FullName != "undefined"
+                    ? profileInfo?.FullName
+                    : "client",
+                phoneNumber: profileInfo.phoneNumber,
+                address: {
+                  name: selectedAddress?.name,
+                  latitude: selectedAddress?.latitude,
+                  longtitude: selectedAddress?.longtitude,
+                },
+              },
+              Store: {
+                name: "store khzema",
+              },
+              OrderType: "pickup",
+              deliveryFees: 0,
+              totalCost: totalPrice(state),
+              Status: "NOTASSIGNED",
+              isPaid: true,
+            },
+
+            orderLine: { product: state },
+          },
+          token
+        )
+          .then((response) => {
+            const order = response?.content;
+            console.log("response ------------>", response);
+
+            if (!response?.success) {
+              setErrorMessage(response?.message);
+              return;
+            }
+            if (response?.success) {
+              setSuccessOrder(true);
+
+              try {
+                store.dispatch({
+                  type: "invoiceSlice/setInvoice",
+                  payload: { order },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              try {
+                store.dispatch({
+                  type: "orderSlice/delete",
+                  payload: { selectedPiza: {} },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              navigation.navigate("ValidPayement");
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+      }
+    } else {
+      return;
+    }
+  };
+
+  const orderWithoutWallet = async () => {
+    if (state.length > 0) {
+      if (sellingType == "delivery") {
+        const token = await getFromSecureStorage("token");
+
+        addOrder(
+          {
+            order: {
+              Client: {
+                FullName: profileInfo.phoneNumber
+                  ? profileInfo.phoneNumber
+                  : "client",
+                phoneNumber: profileInfo.phoneNumber,
+                address: {
+                  name: selectedAddress?.name,
+                  latitude: selectedAddress?.latitude,
+                  longtitude: selectedAddress?.longtitude,
+                },
+              },
+              Store: {
+                name: "store khzema",
+              },
+              OrderType: "delivery",
+              deliveryFees: 3,
+              totalCost: totalPrice(state),
+              Status: "NOTASSIGNED",
+              isPaid: false,
+            },
+
+            orderLine: { product: state },
+          },
+          token
+        )
+          .then((response) => {
+            if (response.error) {
+              setErrorState(true);
+              setErrorMessage("Please login to pass order !");
+            }
+
             if (response?.success) {
               const order = response?.content;
 
@@ -206,12 +372,13 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: currentStore.name,
+                name: currentStore?.store?.name,
               },
               OrderType: "pickup",
               deliveryFees: 0,
               totalCost: totalPrice(state),
               Status: "NOTASSIGNED",
+              isPaid: false,
             },
 
             orderLine: { product: state },
@@ -220,7 +387,10 @@ export const PanierScreen = ({ navigation }: any) => {
         )
           .then((response) => {
             const order = response?.content;
-
+            if (!response?.success) {
+              setErrorMessage(response?.message);
+              return;
+            }
             if (response?.success) {
               setSuccessOrder(true);
 
@@ -258,13 +428,82 @@ export const PanierScreen = ({ navigation }: any) => {
     }
   };
 
+  const transferMoney = async () => {
+    if (!modePayement) {
+      const publicKey = await getFromSecureStorage("publicKey");
+      const privateKey = await getFromSecureStorage("privateKey");
+      const amount = totalPrice(state);
+      const reciverPublicKey = currentStore.publicKey;
+
+      transferToStore({
+        senderPublicKey: publicKey,
+        senderPrivateKey: privateKey,
+        receiverPublicKey: reciverPublicKey,
+        amount: amount,
+      })
+        .then((response) => {
+          if (!response.success) {
+            setErrorState(true);
+            setErrorMessage("Error while sending Money ");
+            return;
+          } else {
+            console.log("hello");
+
+            OrderWithWallet();
+            setSuccessTransfer(true);
+            setSuccessMessage(response.message);
+          }
+        })
+        .catch((error) => {
+          console.log("catch tarnsfer money error", error);
+        });
+    } else {
+      orderWithoutWallet();
+    }
+  };
+  const gettWalletSolde = async () => {
+    const publicKey = await getFromSecureStorage("publicKey");
+    const token = await getFromSecureStorage("token");
+    getSolde({ publicKey: publicKey }, token)
+      .then((response) => {
+        if (response.success) {
+          const sold = response.content.sold;
+
+          try {
+            store.dispatch({
+              type: "walletSlice/setSolde",
+              payload: sold,
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
+  };
   useEffect(() => {
+    gettWalletSolde();
     setProductListState(state);
     doGetProfileInfo();
   }, [isFocused]);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       <View testID="PanierScreen-container-test-id" style={styles.container}>
+        {successTransfer ? (
+          <ModalNotification
+            title={successMessage}
+            setShowSuccess={setSuccessTransfer}
+          />
+        ) : null}
+        {errorState ? (
+          <ModalNotificationError
+            title={errorMessage}
+            setShowError={setErrorState}
+          />
+        ) : null}
+
         <View testID="panier-header-test-id" style={styles.header}>
           <HomeHeader showTotal={false} />
         </View>
@@ -303,7 +542,7 @@ export const PanierScreen = ({ navigation }: any) => {
           }}
         >
           <AppButton
-            onPress={() => doAddOrder()}
+            onPress={() => transferMoney()}
             title={"Suivant"}
             color={themeColors.primaryColor}
             textColor={themeColors.whiteColor}

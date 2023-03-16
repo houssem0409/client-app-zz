@@ -38,7 +38,6 @@ const ModalAddAddress = ({
     Geocoder.from(data.description)
       .then((response) => {
         const { lat, lng } = response.results[0].geometry.location;
-        // console.log(`Latitude: ${lat}, Longitude: ${lng}`);
         setRegion({
           latitude: lat,
           longitude: lng,
@@ -245,8 +244,6 @@ const ModalAddAddress = ({
                   }}
                   placeholder="Search"
                   onPress={(data, details = null) => {
-                    // 'details' is provided when fetchDetails = true
-                    console.log("data , details ====>", data, details);
                     handleSelect(data, details);
                     setAddress(data.description);
                   }}

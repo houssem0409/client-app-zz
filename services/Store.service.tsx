@@ -17,5 +17,23 @@ export const getAllStores = () => {
       });
   };
   
+  export const transferToStore = (data) => {
+    return fetch(`http://192.168.1.57:3001/wallet/transfer`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        // Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify(data),
+    })
+      .then((response) => {
+        return response.json();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+  
   
   

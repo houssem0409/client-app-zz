@@ -14,19 +14,20 @@ function LoginScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
+    <ImageBackground
+      resizeMode="cover"
+      style={{
+        justifyContent: "center",
+        flex: 1,
+        height : "100%"
+      }}
+      source={require("./../assets/BackgroundImage.png")}
+    >
     <KeyboardAwareScrollView
       contentContainerStyle={{ justifyContent: "flex-end" }}
     >
-      <ImageBackground
-        resizeMode="cover"
-        style={{
-          justifyContent: "center",
-          flex: 1,
-        }}
-        source={require("./../assets/BackgroundImage.png")}
-      >
         <View testID="loginContainer-test-id" style={styles.container}>
-          <View testID="loginForm-test-id" style={{ flex: 7 }}>
+          <View testID="loginForm-test-id" style={{ flex: 8}}>
             <LoginForm
               setShowLoading={setShowLoading}
               showLoading={showLoading}
@@ -40,8 +41,8 @@ function LoginScreen(): React.ReactElement {
             <AppText>Privacy Policy</AppText>
           </View>
         </View>
-      </ImageBackground>
     </KeyboardAwareScrollView>
+      </ImageBackground>
   );
 }
 

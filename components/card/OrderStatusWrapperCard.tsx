@@ -79,7 +79,6 @@ const OrderStatusWrapperCard = () => {
   useEffect(() => {
     doGetOrderHistoryById();
     socket.on("OrderStatusHistoryUpdate", (data) => {
-      console.log("data", data);
       if (data.orderId == state.Order.id) {
         setStatusArray(data?.status);
 
@@ -103,9 +102,7 @@ const OrderStatusWrapperCard = () => {
       }
     });
   }, [setDeliveryStatus, setPickUpStatus]);
-  console.log(statusArray);
-  console.log("pick ===>", pickUpStatus);
-  console.log("delivery  ===>", deliveryStatus);
+
 
   return (
     <View>

@@ -28,7 +28,7 @@ const ModePayementCard = ({setModePayement , modePayement} : props) => {
     if (state.length > 0) {
       setTotalCoast(totalPrice(state));
     }
-  }, []);
+  }, [state]);
 
   return (
     <>
