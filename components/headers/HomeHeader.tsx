@@ -99,7 +99,7 @@ const HomeHeader = ({showTotal}: any) => {
               fontWeight={700}
               style={styles.WalletTotalText}
             >
-              {sold} Dt
+              {sold.toString().substring(0,6)} Dt
             </AppText>
           </View>
         </Pressable>

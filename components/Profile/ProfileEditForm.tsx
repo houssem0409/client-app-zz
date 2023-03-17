@@ -12,7 +12,6 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view
 
 const ProfileEditForm = ({route}) => {
   const {profileInfo}= route.params;
-  console.log("ddddddddddd",profileInfo);
   
 
   return (

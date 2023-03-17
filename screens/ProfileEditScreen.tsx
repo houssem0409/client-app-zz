@@ -25,7 +25,6 @@ export const ProfileEditScreen = ({ route }: any) => {
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
   const [showDeleteError, setShowDeleteError] = useState(false);
   const { profileInfo } = route.params;
-  console.log("ddddddddddd", route.params);
   const getPhoneNumber = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");

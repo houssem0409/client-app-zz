@@ -232,7 +232,7 @@ const DefaultPizzaCommande = ({
               </Pressable>
               <Pressable
                 testID="L-btn-test-id"
-                hitSlop={20}
+                hitSlop={10}
                 onPress={() => doGetLargeType()}
                 style={[
                   pizzaSize == "Large" && {
@@ -240,7 +240,7 @@ const DefaultPizzaCommande = ({
                   },
                   {
                     height: "100%",
-                    width: "30%",
+                    width: "33%",
                     alignItems: "center",
                     justifyContent: "center",
                     borderRadius: 30,

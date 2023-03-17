@@ -1,9 +1,8 @@
 import { API } from "../config/baseApi";
 
 export const addOrder = (data: any, token: any) => {
-  console.log("token ===>",token);
   
-  return fetch(`http://192.168.1.57:3001/Order/create`, {
+  return fetch(`http://192.168.1.46:3001/Order/create`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -21,7 +20,7 @@ export const addOrder = (data: any, token: any) => {
 };
 
 export const getOrders = (phoneNumber: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}`, {
+  return fetch(`http://192.168.1.46:3001/Orders/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -38,7 +37,7 @@ export const getOrders = (phoneNumber: any, token: any) => {
 };
 
 export const getOrderById = (id: any , token : any) => {
-  return fetch(`http://192.168.1.57:3001/Order/${id}`, {
+  return fetch(`http://192.168.1.46:3001/Order/${id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -56,7 +55,7 @@ export const getOrderById = (id: any , token : any) => {
 };
 
 export const getOrderHistoryById = (id: any , token : any) => {
-  return fetch(`http://192.168.1.57:3001/OrderStatusHistory/${id}`, {
+  return fetch(`http://192.168.1.46:3001/OrderStatusHistory/${id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -74,9 +73,9 @@ export const getOrderHistoryById = (id: any , token : any) => {
 };
 
 export const getOrderByLimit = (phoneNumber: any , limit : any , page : any , token : any) => {
-  console.log("page , " , page , limit);
+
   
-  return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}/${limit}/${page}`, {
+  return fetch(`http://192.168.1.46:3001/Orders/Client/${phoneNumber}/${limit}/${page}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -94,9 +93,8 @@ export const getOrderByLimit = (phoneNumber: any , limit : any , page : any , to
 };
 
 export const getOrderDeliveredByLimit = (phoneNumber: any , limit : any , page : any , token : any) => {
-  console.log("page , " , page , limit);
   
-  return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}/delivered/${limit}/${page}`, {
+  return fetch(`http://192.168.1.46:3001/Orders/Client/${phoneNumber}/history/${limit}/${page}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -114,9 +112,8 @@ export const getOrderDeliveredByLimit = (phoneNumber: any , limit : any , page :
 };
 
 export const getOrderNotAssignedByLimit = (phoneNumber: any , limit : any , page : any , token : any) => {
-  console.log("page not assigned, " , page , limit);
   
-  return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}/notassigned/${limit}/${page}`, {
+  return fetch(`http://192.168.1.46:3001/Orders/Client/${phoneNumber}/onTheWay/${limit}/${page}`, {
     method: "GET",
     headers: {
       Accept: "application/json",

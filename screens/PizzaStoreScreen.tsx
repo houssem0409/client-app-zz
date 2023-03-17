@@ -64,7 +64,6 @@ export const PizzaStoreScreen = () => {
   useEffect(() => {
     doGetAllStores();
   }, [isFocused]);
-  console.log("store list ===>" , storeList);
   
 
   return (

@@ -23,7 +23,6 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
 }) => {
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
-  console.log("toggle +++++ ", toggleValue);
 
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled((previousState) => !previousState);

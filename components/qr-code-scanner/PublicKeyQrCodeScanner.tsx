@@ -26,7 +26,7 @@ export default function PublicKeyQrCodeScanner({
 }) {
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
-  const [receiverPublicKey, setRecieverPublicKey] = useState();
+  const [receiverPublicKey, setRecieverPublicKey] = useState<string>();
 
   const getCameraPermission = async () => {
     const { status } = await BarCodeScanner.requestPermissionsAsync();
@@ -34,13 +34,12 @@ export default function PublicKeyQrCodeScanner({
   };
 
   const handleBarCodeScanned = ({ type, data }) => {
-    const recieverPublicKey = JSON.parse(data).publicKey;
     if (!data && !data.length) {
       return;
     }
     setScanned(true);
-    setRecieverPublicKey(recieverPublicKey);
-    console.log("Data from QR code scanner", recieverPublicKey);
+    setRecieverPublicKey(`${data}`);
+    console.log("Data from QR code scanner", `${data}`);
   };
 
 

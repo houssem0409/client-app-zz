@@ -8,6 +8,7 @@ import {
   getOrderById,
   getOrderHistoryById,
 } from "../../services/Order.service";
+import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -38,6 +39,10 @@ const OrderStatusWrapperCard = () => {
     date: "",
     status: "",
   });
+  const [delivered, setDelivered] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
@@ -46,29 +51,64 @@ const OrderStatusWrapperCard = () => {
   const [statusArray, setStatusArray] = useState([]);
 
   const doGetOrderHistoryById = async () => {
-    const token = await getFromSecureStorage('token')
-    getOrderHistoryById(state.Order.id , token).then((response) => {
+    const token = await getFromSecureStorage("token");
+    getOrderHistoryById(state.Order.id, token).then((response) => {
       if (response.success) {
+        console.log("response )=====>",response);
+        
         setStatusArray(response.content.order.status);
         if (
           response.content.order.status.find(
-            (status) => toUpper(status.status) == "DELIVERED"
+            (status) => toUpper(status.status) ==  toUpper(OrderStatus.ACCEPETED)
           ) != "undefined"
         ) {
           setDeliveryStatus(
             response.content.order.status.find(
-              (status) => toUpper(status.status) == "DELIVERED"
+              (status) => toUpper(status.status) ==  toUpper(OrderStatus.ACCEPETED)
             )
           );
         }
         if (
           response.content.order.status.find(
-            (status) => toUpper(status.status) == "PICKUP"
+            (status) => toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
           ) != "undefined"
         ) {
           setPickUpStatus(
             response.content.order.status.find(
-              (status) => toUpper(status.status) == "PICKUP"
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.NOTASSIGNED)
+            )
+          );
+        }
+        if (
+          response.content.order.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
+          ) != "undefined"
+        ) {
+          setBeingPrepared(
+            response.content.order.status.find(
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.ASSIGNED)
+            )
+          );
+        }
+        if (
+          response.content.order.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
+          ) != "undefined"
+        ) {
+          setPickedUp(
+            response.content.order.status.find(
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.PICKED)
+            )
+          );
+        }
+        if (
+          response.content.order.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
+          ) != "undefined"
+        ) {
+          setDelivered(
+            response.content.order.status.find(
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.DELIVERED)
             )
           );
         }
@@ -80,29 +120,72 @@ const OrderStatusWrapperCard = () => {
     doGetOrderHistoryById();
     socket.on("OrderStatusHistoryUpdate", (data) => {
       if (data.orderId == state.Order.id) {
+        console.log(data?.status);
+
         setStatusArray(data?.status);
 
         if (
           data?.status.find(
-            (status) => toUpper(status.status) == "DELIVERED"
+            (status) => toUpper(status?.status) == toUpper(OrderStatus.ACCEPETED)
           ) != "undefined"
         ) {
           setDeliveryStatus(
-            data?.status.find((status) => toUpper(status.status) == "DELIVERED")
+            data?.status.find(
+              (status) => toUpper(status.status) == toUpper(OrderStatus.ACCEPETED)
+            )
           );
         }
         if (
-          data?.status.find((status) => toUpper(status.status) == "PICKUP") !=
-          "undefined"
+          data?.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
+          ) != "undefined"
         ) {
           setPickUpStatus(
-            data?.status.find((status) => toUpper(status.status) == "PICKUP")
+            data?.status.find(
+              (status) => toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
+            )
+          );
+        }
+        if (
+          data?.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
+          ) != "undefined"
+        ) {
+          setBeingPrepared(
+            data?.status.find(
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.ASSIGNED)
+            )
+          );
+        }
+        if (
+          data?.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
+          ) != "undefined"
+        ) {
+          setPickedUp(
+            data?.status.find(
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.PICKED)
+            )
+          );
+        }
+        if (
+          data?.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
+          ) != "undefined"
+        ) {
+          setDelivered(
+            data?.status.find(
+              (status) => toUpper(status.status) ==toUpper(OrderStatus.DELIVERED)
+            )
           );
         }
       }
     });
   }, [setDeliveryStatus, setPickUpStatus]);
 
+  console.log("delivery status ===>" , deliveryStatus);
+  console.log("delivery status  ddddd ===>" , pickUpStatus);
+  
 
   return (
     <View>
@@ -117,25 +200,7 @@ const OrderStatusWrapperCard = () => {
       </View>
       <View style={styles.OrderStatusView}>
         <View testID="status1" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            <View style={styles.OrderStatusCircleActive}></View>
-
-            <Text style={styles.OrderStatusActiveTimeText}>
-              {state?.Order?.createdAt.split("T")[1].substring(0, 5)}
-            </Text>
-          </View>
-          <View>
-            <AppText
-              fontSize={16}
-              fontWeight={700}
-              style={styles.OrderStatusActiveDescription}
-            >
-              Order Placed
-            </AppText>
-          </View>
-        </View>
-        <View testID="status2" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
+        <View style={styles.OrderStatusTimeCircleWrapper}>
             {deliveryStatus != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -149,12 +214,18 @@ const OrderStatusWrapperCard = () => {
               <Text style={styles.OrderStatusActiveTimeText}></Text>
             )}
           </View>
-          <AppText fontSize={16} fontWeight={400}>
-            Order is Accepted
-          </AppText>
+          <View>
+            <AppText
+              fontSize={16}
+              fontWeight={700}
+              style={styles.OrderStatusActiveDescription}
+            >
+              Order Placed
+            </AppText>
+          </View>
         </View>
-        <View testID="status3" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
+        <View testID="status2" style={styles.OrderStatusLine}>
+        <View style={styles.OrderStatusTimeCircleWrapper}>
             {pickUpStatus != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -168,6 +239,25 @@ const OrderStatusWrapperCard = () => {
               <Text style={styles.OrderStatusActiveTimeText}></Text>
             )}
           </View>
+          <AppText fontSize={16} fontWeight={400}>
+            Order is Accepted
+          </AppText>
+        </View>
+        <View testID="status3" style={styles.OrderStatusLine}>
+          <View style={styles.OrderStatusTimeCircleWrapper}>
+            {beingPrepared != undefined ? (
+              <View style={styles.OrderStatusCircleActive}></View>
+            ) : (
+              <View style={styles.OrderStatusInactiveCircle}></View>
+            )}
+            {beingPrepared?.status != "" ? (
+              <Text style={styles.OrderStatusActiveTimeText}>
+                {beingPrepared?.date.split("T")[1].substring(0, 5)}
+              </Text>
+            ) : (
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+            )}
+          </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
               Order is being prepared
@@ -175,9 +265,19 @@ const OrderStatusWrapperCard = () => {
           </View>
         </View>
         <View testID="status4" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            <View style={styles.OrderStatusInactiveCircle}></View>
-            <Text style={styles.OrderStatusActiveTimeText}></Text>
+        <View style={styles.OrderStatusTimeCircleWrapper}>
+            {pickedUp != undefined ? (
+              <View style={styles.OrderStatusCircleActive}></View>
+            ) : (
+              <View style={styles.OrderStatusInactiveCircle}></View>
+            )}
+            {pickedUp?.status != "" ? (
+              <Text style={styles.OrderStatusActiveTimeText}>
+                {pickedUp?.date.split("T")[1].substring(0, 5)}
+              </Text>
+            ) : (
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+            )}
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
@@ -186,9 +286,19 @@ const OrderStatusWrapperCard = () => {
           </View>
         </View>
         <View testID="status5" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            <View style={styles.OrderStatusInactiveCircle}></View>
-            <Text style={styles.OrderStatusActiveTimeText}></Text>
+        <View style={styles.OrderStatusTimeCircleWrapper}>
+            {delivered != undefined ? (
+              <View style={styles.OrderStatusCircleActive}></View>
+            ) : (
+              <View style={styles.OrderStatusInactiveCircle}></View>
+            )}
+            {delivered?.status != "" ? (
+              <Text style={styles.OrderStatusActiveTimeText}>
+                {delivered?.date.split("T")[1].substring(0, 5)}
+              </Text>
+            ) : (
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+            )}
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
@@ -196,6 +306,7 @@ const OrderStatusWrapperCard = () => {
             </AppText>
           </View>
         </View>
+        
       </View>
     </View>
   );

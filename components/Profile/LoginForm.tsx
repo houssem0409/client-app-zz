@@ -12,6 +12,7 @@ import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
 import ModalNotification from "../modals/ModalNotification";
 import ModalNotificationError from "../modals/ModalNotificationError";
+import { useWindowDimensions } from "react-native";
 
 interface props {
   setShowLoading: (args: boolean) => void;
@@ -22,62 +23,11 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
-
-  const startLoading = () => {
-    setShowLoading(true);
-    setTimeout(() => {
-      setShowLoading(false);
-    }, 3000);
-  };
-
-  const successMessage = (phonenumber: string) => {
-    return (
-      <View
-        style={{
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          phone number +216
-          <Text style={{ color: themeColors.validPayement }}>
-            {phonenumber}
-          </Text>
-          Registered succesfuly
-        </AppText>
-      </View>
-    );
-  };
-  const errorMessage = (phonenumber: string) => {
-    return (
-      <View
-        style={{
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          phone number +216
-          <Text style={{ color: themeColors.cancelOrder }}>{phonenumber}</Text>
-          unable to be registered
-        </AppText>
-      </View>
-    );
-  };
+  const {height, width} = useWindowDimensions();
 
   return (
     <View>
-      <View style={{ height: 700 }}>
+      <View style={{ height: height - height/16 }}>
         <Spinner
           visible={showLoading}
           textContent={"Loading..."}
@@ -102,7 +52,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             setShowLoading(true);
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
-                
                 if (response.success) {
                   setShowLoading(false);
                   setShowSuccess(true);

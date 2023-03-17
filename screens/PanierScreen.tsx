@@ -20,7 +20,7 @@ import { getProfileInfo, getSolde } from "../services/User.service";
 import { totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
-
+import { defaultStore } from "../utils/mock/IngrediantFakeData";
 import { Store } from "redux";
 import HomeHeader from "../components/headers/HomeHeader";
 import ModalSwitch from "../components/modals/ModalSwitch";
@@ -81,8 +81,6 @@ export const PanierScreen = ({ navigation }: any) => {
     const token = await getFromSecureStorage("token");
     getProfileInfo(phone, token)
       .then((response) => {
-        console.log("res ==>", response);
-
         if (response.success) {
           setProfileInfo(response.content.client);
           if (response.content.client.adresses) {
@@ -129,14 +127,8 @@ export const PanierScreen = ({ navigation }: any) => {
   };
 
   const OrderWithWallet = async () => {
-    console.log("yess ");
-
     if (state.length > 0) {
-      console.log("elements exist ");
-
       if (sellingType == "delivery") {
-        console.log("delivery yess");
-
         const token = await getFromSecureStorage("token");
 
         addOrder(
@@ -154,7 +146,7 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: "store khzema",
+                name: defaultStore?.store?.name,
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -168,7 +160,6 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
-            console.log("response", response);
             if (!response?.success) {
               setErrorMessage(response?.message);
               return;
@@ -199,15 +190,13 @@ export const PanierScreen = ({ navigation }: any) => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement");
+              navigation.navigate("ValidPayement", modePayement);
             }
           })
           .catch((error) => {
             console.log(error);
           });
       } else {
-        console.log("pick up yess");
-
         const token = await getFromSecureStorage("token");
         addOrder(
           {
@@ -225,7 +214,7 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: "store khzema",
+                name: defaultStore?.store?.name,
               },
               OrderType: "pickup",
               deliveryFees: 0,
@@ -240,7 +229,6 @@ export const PanierScreen = ({ navigation }: any) => {
         )
           .then((response) => {
             const order = response?.content;
-            console.log("response ------------>", response);
 
             if (!response?.success) {
               setErrorMessage(response?.message);
@@ -271,7 +259,7 @@ export const PanierScreen = ({ navigation }: any) => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement");
+              navigation.navigate("ValidPayement", modePayement);
             }
           })
           .catch((error) => {
@@ -284,6 +272,8 @@ export const PanierScreen = ({ navigation }: any) => {
   };
 
   const orderWithoutWallet = async () => {
+    console.log("yess");
+    
     if (state.length > 0) {
       if (sellingType == "delivery") {
         const token = await getFromSecureStorage("token");
@@ -317,9 +307,10 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
-            if (response.error) {
+            if (!response.success) {
               setErrorState(true);
-              setErrorMessage("Please login to pass order !");
+              setErrorMessage("You couldn't pass order !");
+              return
             }
 
             if (response?.success) {
@@ -348,7 +339,7 @@ export const PanierScreen = ({ navigation }: any) => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement");
+              navigation.navigate("ValidPayement", modePayement);
             }
           })
           .catch((error) => {
@@ -416,7 +407,7 @@ export const PanierScreen = ({ navigation }: any) => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement");
+              navigation.navigate("ValidPayement", modePayement);
             }
           })
           .catch((error) => {
@@ -433,7 +424,7 @@ export const PanierScreen = ({ navigation }: any) => {
       const publicKey = await getFromSecureStorage("publicKey");
       const privateKey = await getFromSecureStorage("privateKey");
       const amount = totalPrice(state);
-      const reciverPublicKey = currentStore.publicKey;
+      const reciverPublicKey = defaultStore?.publicKey;
 
       transferToStore({
         senderPublicKey: publicKey,

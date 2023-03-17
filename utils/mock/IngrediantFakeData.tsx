@@ -216,7 +216,6 @@ export const address2: Address = {
   longtitude: 12,
 };
 
-
 export const product1: Product = {
   productId: "145222022",
   price: 8,
@@ -251,11 +250,11 @@ export const store4: Store = {
   name: "sahloul 4",
   address: "Rue yesser aarafet 4000 - Sahloul4",
 };
-export const ListStore: Store[] = [store1, store2 , store3 , store4];
+export const ListStore: Store[] = [store1, store2, store3, store4];
 export const invoice: Invoice = {
   invoiceId: "1455522",
   date: "01/01/2023",
-  panier : panier,
+  panier: panier,
 };
 export const user: User = {
   userId: "14125257",
@@ -265,4 +264,19 @@ export const user: User = {
   email: "killian@gmail.com",
   address: [address1, address2],
   panier: panier,
+};
+
+export const defaultStore = {
+  publicKey:
+    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8NCnpEROmDrDWn4/bxEUS+4VEjfUGhSI4Q7XZNfdN7+xoM+pjW4HnQWBX2frwuzPars9F0ENAQlp+9F0zOSo3QCrSguPqMhW0+zStzCDVRuxIPOI3HglcDlcnTNzLm0wMDm1veLQD8J2GuaVN31PbniXRNBWzsn7fkrrJ/YIWVojkf5XmpVbqICA38ddb+fLHhMYYf0/LFCMsbpePdzqd2GN8IlXJcawFmfK286kkXraidQa2cMD62oDP6DbeAFsO+JQiTKVgxGagQH25xyqrROiFtmLv/HYkTwdY6BfmVsW1HxKMu8BgofI4zcds6K0i3X/Etxpq2pexudSheABxQIDAQAB",
+  store: {
+    adresses: {
+      latitude: 35.833013,
+      longtitude: 10.603472,
+      name: "sahloul 4 ",
+    },
+    id: "641453464b105f2bdc5cffc7",
+    name: "store khzema",
+    phoneNumber: "94407369",
+  },
 };

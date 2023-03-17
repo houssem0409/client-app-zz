@@ -5,8 +5,12 @@ import Icon from "react-native-vector-icons/AntDesign";
 import AppText from "../components/Buttons/AppText";
 import { themeColors } from "../utils/Theme/Colors";
 
-export const ValidPayementScreen = () => {
+export const ValidPayementScreen = ({ route }) => {
   const navigation: any = React.useContext(NavigationContext);
+
+  const mode = route?.params;
+  console.log("mode ===>", mode);
+
   useEffect(() => {
     const timer: ReturnType<typeof setTimeout> = setTimeout(() => {
       navigation.navigate("OrderAccepted");
@@ -18,7 +22,7 @@ export const ValidPayementScreen = () => {
   }, []);
   return (
     <View
-    testID="ValidPayement-container-test-id"
+      testID="ValidPayement-container-test-id"
       style={{
         height: "100%",
         width: "100%",
@@ -27,12 +31,17 @@ export const ValidPayementScreen = () => {
       }}
     >
       <Icon name="checkcircle" size={68} color={themeColors.validPayement} />
-      <AppText fontSize={18} fontWeight={700}>
-        Payement effectué
-      </AppText>
-      <AppText fontSize={24} fontWeight={700}>
-        avec succès
-      </AppText>
+      {mode ? (
+        <AppText fontSize={18} fontWeight={700}>
+          Order Placed successfuly 
+        </AppText>
+      ) : (
+        <AppText fontSize={18} fontWeight={700}>
+          Payement effectué avec succès
+
+        </AppText>
+      )}
+      
     </View>
   );
 };

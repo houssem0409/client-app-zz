@@ -218,7 +218,7 @@ export const PizzaOrderScreen = () => {
                 myQuantity={myQuantity}
               />
               <AppButton
-                onPress={() => doAddProductToBasket()}
+                onPress={doAddProductToBasket}
                 title={"Ajouter à mon panier"}
                 color={themeColors.primaryColor}
                 textColor={themeColors.whiteColor}
