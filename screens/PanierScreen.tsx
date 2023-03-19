@@ -17,14 +17,14 @@ import { addOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
-import { totalPrice } from "../utils";
+import { distance, totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
 import { defaultStore } from "../utils/mock/IngrediantFakeData";
 import { Store } from "redux";
 import HomeHeader from "../components/headers/HomeHeader";
 import ModalSwitch from "../components/modals/ModalSwitch";
-import { transferToStore } from "../services/Store.service";
+import { getAllStores, transferToStore } from "../services/Store.service";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import getWalletSolde from "../services/wallet-steps/get-wallet-solde";
@@ -63,7 +63,7 @@ export const PanierScreen = ({ navigation }: any) => {
   const [modalSwitch, setModalSwitch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [errorState, setErrorState] = useState(false);
-
+  const [shortestLoaction, setShortestLoaction] = useState<any>();
   const state = useSelector((state: any) => state.entities.orderSlice.product);
   const currentStore = useSelector(
     (state: any) => state.entities.storeSlice.store
@@ -146,7 +146,7 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: defaultStore?.store?.name,
+                name: shortestLoaction?.store?.name,
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -273,7 +273,7 @@ export const PanierScreen = ({ navigation }: any) => {
 
   const orderWithoutWallet = async () => {
     console.log("yess");
-    
+
     if (state.length > 0) {
       if (sellingType == "delivery") {
         const token = await getFromSecureStorage("token");
@@ -293,7 +293,7 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: "store khzema",
+                name: shortestLoaction.store.name,
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -310,7 +310,7 @@ export const PanierScreen = ({ navigation }: any) => {
             if (!response.success) {
               setErrorState(true);
               setErrorMessage("You couldn't pass order !");
-              return
+              return;
             }
 
             if (response?.success) {
@@ -474,10 +474,52 @@ export const PanierScreen = ({ navigation }: any) => {
         console.log(error.message);
       });
   };
+  const stateLocation = useSelector(
+    (state: Storage) => state.entities.locationSlice
+  );
+
+  function getTheNearestStore() {
+    let shortestDistance = Infinity;
+    let closestLocation = null;
+    getAllStores().then((response) => {
+      if (!response.success) {
+        setErrorState(true);
+        setErrorMessage("Connexion Error !");
+        return;
+      }
+      if (response.success) {
+        response.content.forEach((location: any) => {
+          const d = distance(
+            30.55,
+            10.84,
+            location.store.adresses.latitude,
+            location.store.adresses.longtitude
+          );
+          console.log("====================================");
+          console.log("d ==>", d);
+          console.log("====================================");
+          if (d < shortestDistance) {
+            shortestDistance = d;
+            closestLocation = location;
+            console.log("====================================");
+            console.log("close", closestLocation);
+            console.log("====================================");
+          }
+        });
+        setShortestLoaction(closestLocation);
+      }
+    });
+  }
+
+  console.log("====================================");
+  console.log("loc ===>", shortestLoaction);
+  console.log("====================================");
+
   useEffect(() => {
     gettWalletSolde();
     setProductListState(state);
     doGetProfileInfo();
+    getTheNearestStore();
   }, [isFocused]);
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -507,9 +549,6 @@ export const PanierScreen = ({ navigation }: any) => {
         <View testID="title-test-id" style={styles.orderTitle}>
           <AppText fontSize={22} fontWeight={700}>
             Panier
-          </AppText>
-          <AppText fontSize={14} fontWeight={400}>
-            Order id {panierState.panierId}
           </AppText>
         </View>
         <View

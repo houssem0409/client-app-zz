@@ -47,7 +47,12 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const location = useSelector(
     (state: any) => state.entities.locationSlice.user
   );
-
+  const addressStore = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
+  console.log("====================================");
+  console.log("address srore ===>", addressStore);
+  console.log("====================================");
   const getAddressFromApi = async (latitude: number, longitude: number) => {
     try {
       const response = await fetch(
@@ -69,15 +74,24 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getProfileInfo(phone , token)
+    getProfileInfo(phone, token)
       .then((response) => {
         if (response.success) {
           if (response.content.client.adresses) {
-            setSelectedAddress(
-              response.content.client.adresses?.find(
-                (addrs: address) => addrs.isSelected == true
-              )
+            const selected = response.content.client.adresses?.find(
+              (addrs: address) => addrs.isSelected == true
             );
+            setSelectedAddress(selected);
+            try {
+              store.dispatch({
+                type: "addressSlice/setAddress",
+                payload: {
+                  selected,
+                },
+              });
+            } catch (error) {
+              console.log("error redux store", error);
+            }
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
           }
@@ -180,9 +194,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             {sellingType == "delivery" ? delivery : pickup}
           </AppText>
           {sellingType == "delivery" ? (
-            isAuthenticated && typeof selectedAddress?.name !== "undefined" ? (
+            isAuthenticated && addressStore?.name !== "" ? (
               <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-                {selectedAddress?.name}
+                {addressStore?.name}
               </AppText>
             ) : location.latitude != "" ? (
               <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>

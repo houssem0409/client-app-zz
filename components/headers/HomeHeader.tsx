@@ -10,11 +10,9 @@ import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import {
-  totalPriceInHeader,
-} from "../../utils";
+import { totalPriceInHeader } from "../../utils";
 
-const HomeHeader = ({showTotal}: any) => {
+const HomeHeader = ({ showTotal }: any) => {
   const { setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
@@ -22,8 +20,8 @@ const HomeHeader = ({showTotal}: any) => {
   const [status, setStatus] = React.useState<string>("");
 
   const getStatus = async () => {
-    const data : string = await getFromSecureStorage("accountStatus");
-    const token : string = await getFromSecureStorage("token");
+    const data: string = await getFromSecureStorage("accountStatus");
+    const token: string = await getFromSecureStorage("token");
     if (data == "Valid") {
       setStatus("Valid");
     } else {
@@ -33,94 +31,99 @@ const HomeHeader = ({showTotal}: any) => {
   React.useEffect(() => {
     getStatus();
   }, []);
-  const state = useSelector((state: Storage) => state.entities.basketSlice.product);
+  const state = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
-
   return (
-    <View style={styles.container}>
-      <Pressable
-        testID="open-drawer-test-id"
-        onPress={() => navigation.openDrawer()}
-        style={{ alignItems: "center", justifyContent: "center", width: "30%" }}
-      >
-        <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
-      </Pressable>
-     {showTotal ? 
-     
-      <View
-        style={[
-          sellingType == "delivery"
-            ? { backgroundColor: themeColors.yellowGold }
-            : { backgroundColor: themeColors.pickupBtn },
-          styles.total,
-        ]}
-      >
-        <IconCircle name="codepen-circle" size={20} color="black" />
-        <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
-          {totalPriceInHeader(state).substring(0,6)} DT
-        </AppText>
-      </View>
-      :
-      (<></>)
-    }
-      {status == "Valid" ? (
+    <View style={{ width: "90%", height: "100%", alignSelf: "center" }}>
+      <View style={styles.container}>
         <Pressable
-          testID="btn-wallet-test-id"
-          style={styles.card}
-          onPress={() => navigation.navigate("RootWallet")}
+          testID="open-drawer-test-id"
+          onPress={() => navigation.openDrawer()}
+          style={{
+            alignItems: "center",
+            justifyContent: "center",
+            width: "30%",
+          }}
         >
+          <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
+        </Pressable>
+        {showTotal ? (
           <View
-            style={{
-              width: "50%",
-              height: "100%",
-              alignItems: "flex-end",
-              justifyContent: "center",
-              marginRight : 5
-
-            }}
+            style={[
+              sellingType == "delivery"
+                ? { backgroundColor: themeColors.yellowGold }
+                : { backgroundColor: themeColors.pickupBtn },
+              styles.total,
+            ]}
           >
-            <IconMoney
-              name="money-check"
-              size={20}
-              color="black"
-              style={{ justifyContent: "flex-end" }}
-            />
-          </View>
-          <View
-            style={{
-              width: "50%",
-              justifyContent: "flex-start",
-              alignItems: "flex-start",
-            }}
-          >
-            <AppText
-              fontSize={10}
-              fontWeight={700}
-              style={styles.WalletTotalText}
-            >
-              {sold.toString().substring(0,6)} Dt
+            <IconCircle name="codepen-circle" size={20} color="black" />
+            <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
+              {totalPriceInHeader(state).substring(0, 6)} DT
             </AppText>
           </View>
-        </Pressable>
-      ) : (
-        <Pressable
-          style={styles.connect}
-          onPress={() => navigation.navigate("Login")}
-        >
-          <Image
-            style={{ height: "50%", width: "50%", resizeMode: "contain" }}
-            source={require("./../../assets/connect.png")}
-          />
-          <AppText
-            color={themeColors.cancelOrder}
-            fontSize={12}
-            fontWeight={700}
+        ) : (
+          <></>
+        )}
+        {status == "Valid" ? (
+          <Pressable
+            testID="btn-wallet-test-id"
+            style={styles.card}
+            onPress={() => navigation.navigate("RootWallet")}
           >
-            Connect
-          </AppText>
-        </Pressable>
-      )}
+            <View
+              style={{
+                width: "50%",
+                height: "100%",
+                alignItems: "flex-end",
+                justifyContent: "center",
+                marginRight: 5,
+              }}
+            >
+              <IconMoney
+                name="money-check"
+                size={20}
+                color="black"
+                style={{ justifyContent: "flex-end" }}
+              />
+            </View>
+            <View
+              style={{
+                width: "50%",
+                justifyContent: "flex-start",
+                alignItems: "flex-start",
+              }}
+            >
+              <AppText
+                fontSize={10}
+                fontWeight={700}
+                style={styles.WalletTotalText}
+              >
+                {sold.toString().substring(0, 6)} Dt
+              </AppText>
+            </View>
+          </Pressable>
+        ) : (
+          <Pressable
+            style={styles.connect}
+            onPress={() => navigation.navigate("Login")}
+          >
+            <Image
+              style={{ height: "50%", width: "50%", resizeMode: "contain" }}
+              source={require("./../../assets/connect.png")}
+            />
+            <AppText
+              color={themeColors.cancelOrder}
+              fontSize={12}
+              fontWeight={700}
+            >
+              Connect
+            </AppText>
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 };
@@ -135,6 +138,7 @@ const styles = StyleSheet.create({
     width: "100%",
     padding: 5,
     marginTop: 10,
+    alignSelf: "center",
   },
   total: {
     display: "flex",
@@ -151,7 +155,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     alignItems: "center",
     height: 33,
-    width: "33%",
+    width: "20%",
   },
   connect: {
     display: "flex",

@@ -53,7 +53,7 @@ function RegisterScreen() {
   const getListAddress = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-    getAddresses(data , token)
+    getAddresses(data, token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.addresses);
@@ -66,7 +66,7 @@ function RegisterScreen() {
   const doDeleteAddress = async (id: any) => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-    deleteAddress(id, phone , token)
+    deleteAddress(id, phone, token)
       .then((response) => {
         if (response.success) {
           setShowDeleteSuccess(true);
@@ -82,8 +82,7 @@ function RegisterScreen() {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-
-    updateAddress(id, { phoneNumber: phone } , token)
+    updateAddress(id, { phoneNumber: phone }, token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.address);
@@ -138,7 +137,7 @@ function RegisterScreen() {
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
 
-    addInfoProfile(data , token)
+    addInfoProfile(data, token)
       .then((response) => {
         if (response.success) {
           setShowSuccess(true);
@@ -157,18 +156,26 @@ function RegisterScreen() {
     <View style={{ flex: 1 }}>
       <View testID="Register-screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <View>
+          <View style={{ height: "100%", width: "50%" }}>
             <Image
               style={styles.Logo}
               source={require("./../assets/PizzaFactoryLogo.png")}
             />
           </View>
-          <Pressable
-            style={styles.textview}
-            onPress={() => navigation.navigate("DrawerNavigation")}
+          <View
+            style={{
+              height: "100%",
+              width: "50%",
+              justifyContent: "center",
+            }}
           >
-            <Text style={styles.text}>Passer</Text>
-          </Pressable>
+            <Pressable
+              style={{ height: 80, width: "30%", alignSelf: "flex-end" }}
+              onPress={() => navigation.navigate("DrawerNavigation")}
+            >
+              <Text style={{ alignSelf: "center" }}>Passer</Text>
+            </Pressable>
+          </View>
         </View>
         {showSuccess && successMessage("Profile Infos Added successfuly")}
         {showDeleteSuccess && successMessage("address deleted successfuly")}
@@ -205,11 +212,19 @@ function RegisterScreen() {
                 errors,
                 touched,
               }) => (
-                <KeyboardAwareScrollView>
+                <KeyboardAwareScrollView
+                  contentContainerStyle={{ height: "100%" }}
+                >
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
-                        <AppText fontWeight={400} fontSize={12} style={styles.textDsec}>FullName</AppText>
+                        <AppText
+                          fontWeight={400}
+                          fontSize={12}
+                          style={styles.textDsec}
+                        >
+                          FullName
+                        </AppText>
                         <AppTextInput
                           testID="input-fullname-test-id"
                           textAlignVertical="center"
@@ -232,7 +247,13 @@ function RegisterScreen() {
                             {errors.fullName}
                           </Text>
                         )}
-                        <AppText fontWeight={400} fontSize={12}  style={styles.textDsec}>Email</AppText>
+                        <AppText
+                          fontWeight={400}
+                          fontSize={12}
+                          style={styles.textDsec}
+                        >
+                          Email
+                        </AppText>
 
                         <AppTextInput
                           testID="email-test-id"
@@ -260,7 +281,12 @@ function RegisterScreen() {
                     </View>
 
                     <View
-                      style={{ height: "20%", width: "100%", marginTop: "10%" }}
+                      style={{
+                        height: "20%",
+                        width: "100%",
+                        marginTop: "10%",
+                        justifyContent: "center",
+                      }}
                     >
                       <AppButton
                         testID="submit-button-test-id"
@@ -304,7 +330,7 @@ const styles = StyleSheet.create({
   },
   Logo: {
     justifyContent: "center",
-    alignSelf: "center",
+    alignSelf: "flex-start",
     height: 80,
     width: 80,
     resizeMode: "contain",
@@ -347,7 +373,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
-    lineHeight : 24
+    lineHeight: 24,
   },
   submitadresse: {
     fontSize: 20,

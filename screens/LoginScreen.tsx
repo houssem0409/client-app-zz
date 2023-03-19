@@ -19,15 +19,18 @@ function LoginScreen(): React.ReactElement {
       style={{
         justifyContent: "center",
         flex: 1,
-        height : "100%"
+        height: "100%",
       }}
       source={require("./../assets/BackgroundImage.png")}
     >
-    <KeyboardAwareScrollView
-      contentContainerStyle={{ justifyContent: "flex-end" }}
-    >
+      <KeyboardAwareScrollView
+        contentContainerStyle={{
+          justifyContent: "flex-end",
+          flex: 1,
+        }}
+      >
         <View testID="loginContainer-test-id" style={styles.container}>
-          <View testID="loginForm-test-id" style={{ flex: 8}}>
+          <View testID="loginForm-test-id" style={{ height: "95%" }}>
             <LoginForm
               setShowLoading={setShowLoading}
               showLoading={showLoading}
@@ -41,8 +44,8 @@ function LoginScreen(): React.ReactElement {
             <AppText>Privacy Policy</AppText>
           </View>
         </View>
-    </KeyboardAwareScrollView>
-      </ImageBackground>
+      </KeyboardAwareScrollView>
+    </ImageBackground>
   );
 }
 
@@ -56,7 +59,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-evenly",
     alignItems: "center",
-    flex: 1,
+    height: "5%",
   },
 });
 export default LoginScreen;

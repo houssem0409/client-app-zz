@@ -11,10 +11,9 @@ import { NavigationContext } from "@react-navigation/native";
 interface props {
   setModePayement: (arg: boolean) => void;
   modePayement: boolean;
-
 }
 
-const ModePayementCard = ({setModePayement , modePayement} : props) => {
+const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const [totalCoast, setTotalCoast] = useState<number>(0);
@@ -36,37 +35,50 @@ const ModePayementCard = ({setModePayement , modePayement} : props) => {
         style={styles.payerLivraisonWrapper}
         testID="payer-test-btn-id"
       >
-        <Pressable
-          style={[
-            modePayement
-              ? { backgroundColor: "#1CC87E" }
-              : { backgroundColor: "white" },
-            styles.checkbox,
-          ]}
-          onPress={() => setModePayement(true)}
-        />
-        <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
-          Payer à la livraison
-        </AppText>
+        <View style={{ width: "10%" }}>
+          <Pressable
+            style={[
+              modePayement
+                ? { backgroundColor: "#1CC87E" }
+                : { backgroundColor: "white" },
+              styles.checkbox,
+            ]}
+            onPress={() => setModePayement(true)}
+          />
+        </View>
+        <View style={{ width: "55%", padding: 10 }}>
+          <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
+            Payer à la livraison
+          </AppText>
+        </View>
       </Pressable>
       <Pressable
         style={styles.payerWalletWrapper}
         testID="payer-wallet-btn-test-id"
       >
+        <View style={{ width: "10%" }}>
+          <Pressable
+            disabled={sold < totalCoast ? true : false}
+            style={[
+              modePayement
+                ? { backgroundColor: "white" }
+                : { backgroundColor: "#1CC87E" },
+              styles.checkbox,
+            ]}
+            onPress={() => setModePayement(false)}
+          />
+        </View>
+        <View style={{ width: "55%", padding: 10 }}>
+          <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
+            Payer avec votre wallet
+          </AppText>
+        </View>
+
         <Pressable
-          disabled={sold < totalCoast ? true : false}
-          style={[
-            modePayement
-              ? { backgroundColor: "white" }
-              : { backgroundColor: "#1CC87E" },
-            styles.checkbox,
-          ]}
-          onPress={() => setModePayement(false)}
-        />
-        <AppText fontSize={14} fontWeight={700} style={styles.textPayer}>
-          Payer avec votre wallet
-        </AppText>
-        <Pressable style={styles.Rechargebtn} testID="recharger-btn-test-id" onPress={() => navigation.navigate('RootWallet')}>
+          style={styles.Rechargebtn}
+          testID="recharger-btn-test-id"
+          onPress={() => navigation.navigate("RootWallet")}
+        >
           <AppText fontSize={11} fontWeight={700} style={{ lineHeight: 13 }}>
             Recharger
           </AppText>
@@ -146,7 +158,7 @@ const styles = StyleSheet.create({
   },
   Rechargebtn: {
     height: 27,
-    width: 83,
+    width: "20%",
     backgroundColor: themeColors.whiteColor,
     borderRadius: 6,
     borderStyle: "solid",

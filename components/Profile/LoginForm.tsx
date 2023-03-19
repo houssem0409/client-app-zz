@@ -23,11 +23,11 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
-  const {height, width} = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
 
   return (
     <View>
-      <View style={{ height: height - height/16 }}>
+      <View style={{ height: height - height / 16 }}>
         <Spinner
           visible={showLoading}
           textContent={"Loading..."}
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FDFDFD",
     borderRadius: 5,
     borderWidth: 1,
-    height: 60,
+    height: "50%",
     width: "70%",
     alignSelf: "center",
     padding: 5,

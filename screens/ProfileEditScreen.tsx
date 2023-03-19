@@ -39,7 +39,7 @@ export const ProfileEditScreen = ({ route }: any) => {
     const data = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getAddresses(data , token)
+    getAddresses(data, token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.addresses);
@@ -95,7 +95,7 @@ export const ProfileEditScreen = ({ route }: any) => {
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
 
-    addInfoProfile(data , token)
+    addInfoProfile(data, token)
       .then((response) => {
         if (response.success) {
           setShowSuccess(true);
@@ -167,13 +167,10 @@ export const ProfileEditScreen = ({ route }: any) => {
             <Formik
               validationSchema={infoProfileValidationSchema}
               validateOnMount
-              initialValues={
-                 
-                  {
-                      fullName: route.params.FullName ? route.params.FullName : "",
-                      email:  route.params.Email ? route.params.Email : "",
-                    }
-              }
+              initialValues={{
+                fullName: route.params.FullName ? route.params.FullName : "",
+                email: route.params.Email ? route.params.Email : "",
+              }}
               onSubmit={async (values) => {
                 console.log(values);
 
@@ -190,10 +187,12 @@ export const ProfileEditScreen = ({ route }: any) => {
                 handleBlur,
                 handleSubmit,
                 values,
-                errors ,
+                errors,
                 touched,
-              } : any) => (
-                <KeyboardAwareScrollView>
+              }: any) => (
+                <KeyboardAwareScrollView
+                  contentContainerStyle={{ height: "100%" }}
+                >
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
                       <ScrollView showsVerticalScrollIndicator={false}>

@@ -30,13 +30,15 @@ import { NavigationContext } from "@react-navigation/native";
 import ModalAddAddress from "./ModalAddAddress";
 import ModalNotification from "./ModalNotification";
 import Address from "../../utils/interfaces/Address";
-
+import { useStore } from "react-redux";
+import { Store } from "redux";
 interface props {
-  setModelHiddenAddress : (args : boolean) => void
+  setModelHiddenAddress: (args: boolean) => void;
 }
 
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
+  const store = useStore() as Store;
 
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const [phone, setPhone] = useState<string>("");
@@ -60,7 +62,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     const data: string = await getFromSecureStorage("phoneNumber");
     const token: any = await getFromSecureStorage("token");
 
-    getAddresses(data , token)
+    getAddresses(data, token)
       .then((response) => {
         if (response.success) {
           if (response.content.addresses) {
@@ -78,7 +80,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    deleteAddress(id, phone , token)
+    deleteAddress(id, phone, token)
       .then((response) => {
         if (response.success) {
           setShowDeleteSuccess(true);
@@ -94,10 +96,24 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    updateAddress(id, { phoneNumber: phone } , token)
+    updateAddress(id, { phoneNumber: phone }, token)
       .then((response) => {
         if (response.success) {
           setListAddresses(response.content.address);
+          const selected = response.content.address?.find(
+            (addrs: any) => addrs.isSelected == true
+          );
+
+          try {
+            store.dispatch({
+              type: "addressSlice/setAddress",
+              payload: {
+                selected,
+              },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
         }
       })
       .catch((error) => {

@@ -9,7 +9,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import socket from "../utils/socket/socket";
 
-function AutorisationScreen() : React.ReactElement {
+function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;
@@ -36,25 +36,28 @@ function AutorisationScreen() : React.ReactElement {
       console.log("error redux store", error);
     }
   }
-  useEffect(() =>{
+  useEffect(() => {
     console.log(socket.id);
-    
-  } , [] )
+  }, []);
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <View>
+          <View style={{ height: "100%", width: "50%" }}>
             <Image
               style={styles.Logo}
               source={require("./../assets/PizzaFactoryLogo.png")}
             />
           </View>
           <View
-            style={{ height: "100%", width: "100%", justifyContent: "center" }}
+            style={{
+              height: "100%",
+              width: "50%",
+              justifyContent: "center",
+            }}
           >
             <Pressable
-              style={{ height: "15%", width: "30%", alignSelf: "center" }}
+              style={{ height: 80, width: "30%", alignSelf: "flex-end" }}
               onPress={() => navigation.navigate("Register")}
             >
               <Text style={{ alignSelf: "center" }}>Passer</Text>
@@ -107,7 +110,7 @@ const styles = StyleSheet.create({
   },
   Logo: {
     justifyContent: "center",
-    alignSelf: "center",
+    alignSelf: "flex-start",
     height: 80,
     width: 80,
     resizeMode: "contain",

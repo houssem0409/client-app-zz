@@ -147,11 +147,12 @@ const styles = StyleSheet.create({
   deliveryView: {
     display: "flex",
     flexDirection: "row",
-    width: "75%",
     justifyContent: "space-between",
     paddingLeft: 15,
     paddingRight: 50,
     paddingTop: 8,
+    width: "80%",
+    alignSelf: "center",
   },
   deliveryText: {
     fontSize: 16,
@@ -167,6 +168,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 25,
     paddingTop: 10,
+    width: "80%",
+    alignSelf: "center",
   },
   TotalText: {
     fontSize: 16,

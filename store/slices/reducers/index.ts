@@ -8,3 +8,4 @@ export { default as zzContacts } from "./zzContacts";
 export { default as storeSlice } from "./storeSlice";
 export { default as favoriteSlice } from "./favoriteSlice";
 export { default as invoiceSlice } from "./invoiceSlice";
+export { default as addressSlice } from "./addressSlice";
