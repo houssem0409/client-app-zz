@@ -1,19 +1,16 @@
 import { View, StyleSheet } from "react-native";
-import {
-  OnepizzaZZPriceCaluculate,
-  pizzaCompositionData,
-} from "../../utils";
+import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
-import {  useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useEffect, useState } from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 
 interface CProd {
-  prod : Pizza
+  prod: Pizza;
 }
 
 const PanierItem = ({ prod }: any) => {
@@ -52,13 +49,13 @@ const PanierItem = ({ prod }: any) => {
 
   return (
     <View style={styles.pizzaDescription}>
-      <View style={{ width: "60%" }}>
+      <View style={{ width: "60%", alignItems: "center" }}>
         <View
           style={{
             display: "flex",
             flexDirection: "row",
             width: "70%",
-            justifyContent: "center",
+            justifyContent: "flex-start",
           }}
         >
           <AppText
@@ -77,21 +74,10 @@ const PanierItem = ({ prod }: any) => {
         </View>
         <View
           style={{
-            marginLeft: 10,
             width: "70%",
-            justifyContent: "center",
           }}
         >
-          <AppText
-            fontSize={12}
-            fontWeight={400}
-            style={{
-              width: "100%",
-              alignSelf: "flex-start",
-              marginLeft: 15,
-            }}
-            testID="pizzaComposition"
-          >
+          <AppText fontSize={12} fontWeight={400} testID="pizzaComposition">
             {pizzaCompositionData(prod)}
           </AppText>
         </View>
@@ -159,7 +145,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     marginTop: 20,
-    width: "100%",
+    width: "95%",
   },
   quantityView: {
     display: "flex",

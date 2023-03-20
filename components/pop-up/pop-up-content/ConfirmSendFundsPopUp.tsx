@@ -1,10 +1,13 @@
-import { StyleSheet, Dimensions, View } from "react-native";
+import { StyleSheet, Dimensions, View, Pressable } from "react-native";
 import React from "react";
-import ContactsDataTypes  from "../../../utils/interfaces/ContactsDataTypes";
+import ContactsDataTypes from "../../../utils/interfaces/ContactsDataTypes";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import AppText from "../../Buttons/AppText";
 import AppTextInput from "../../Buttons/AppTextInput";
+import sendFunds from "../../../services/wallet-steps/send-funds";
+import { themeColors } from "../../../utils/Theme/Colors";
+import { NavigationContext } from "@react-navigation/native";
 
 type ConfirmSendFundsPopUpProps = {
   values: {
@@ -15,6 +18,7 @@ type ConfirmSendFundsPopUpProps = {
   contactsFromSelector: ContactsDataTypes[];
   handleChange: (arg: string) => void;
   recieverName: string;
+  hideConfirmPopUp : () => void;
 };
 
 const { width: phoneWidth } = Dimensions.get("window");
@@ -23,6 +27,8 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
   const walletSold: number = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
+  const navigation = React.useContext(NavigationContext);
+
 
   return (
     <>
@@ -55,7 +61,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
         </View>
         {props?.recieverName && props?.recieverName.length && (
           <AppText style={styles.textCenterStyle} fontSize={16}>
-            
             au
           </AppText>
         )}
@@ -127,6 +132,49 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
         value={props.values.note}
         inputStyle={styles.appTextInputStyle}
       />
+      <View
+        style={{
+          height: "40%",
+          width: "100%",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Pressable
+          onPress={() =>  sendFunds({
+            note: props.values.note,
+            navigation,
+            receiverPublicKey: props.values.storeAddress,
+            amount: parseFloat(props.values.fundsToTransfer),
+          })}
+          style={{
+            height: "50%",
+            width: "30%",
+            backgroundColor: themeColors.yellowGold,
+            justifyContent: "center",
+            borderRadius : 6
+          }}
+        >
+          <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+            Accepter
+          </AppText>
+        </Pressable>
+        <Pressable
+        onPress={props.hideConfirmPopUp}
+          style={{
+            height: "50%",
+            width: "30%",
+            backgroundColor: "#F0F0F0",
+            justifyContent: "center",
+            
+          }}
+        >
+          <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+            Refuser
+          </AppText>
+        </Pressable>
+      </View>
     </>
   );
 };

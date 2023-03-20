@@ -281,7 +281,7 @@ const OrderStatusWrapperCard = () => {
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
-              Ready to delivery
+              Ready
             </AppText>
           </View>
         </View>
@@ -302,7 +302,28 @@ const OrderStatusWrapperCard = () => {
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
-              Picked up by the delivery agent
+              Picked
+            </AppText>
+          </View>
+        </View>
+        <View testID="status5" style={styles.OrderStatusLine}>
+        <View style={styles.OrderStatusTimeCircleWrapper}>
+            {delivered != undefined ? (
+              <View style={styles.OrderStatusCircleActive}></View>
+            ) : (
+              <View style={styles.OrderStatusInactiveCircle}></View>
+            )}
+            {delivered?.status != "" ? (
+              <Text style={styles.OrderStatusActiveTimeText}>
+                {delivered?.date.split("T")[1].substring(0, 5)}
+              </Text>
+            ) : (
+              <Text style={styles.OrderStatusActiveTimeText}></Text>
+            )}
+          </View>
+          <View>
+            <AppText fontSize={16} fontWeight={400}>
+              Delivered
             </AppText>
           </View>
         </View>

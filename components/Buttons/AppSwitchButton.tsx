@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Switch, Text, View } from "react-native";
 
 import Toggle from "react-native-toggle-element";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -69,7 +69,8 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
           },
         ]}
       >
-        <IconDeliveryMode name="pizza-slice" size={18} />
+        {/* <IconDeliveryMode name="pizza-slice" size={18} /> */}
+        <Image source={require("./../../assets/Icon-delivery.png")}/>
       </View>
       <View
         style={[

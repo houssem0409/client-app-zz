@@ -3,12 +3,12 @@ import { Text, StyleSheet, View, Pressable, ScrollView } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconClose from "react-native-vector-icons/AntDesign";
-import { pizzaCompositionData } from "../../utils";
+import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 interface props {
-  setModelHiddenAddress : (args : boolean) => void
+  setModelHiddenAddress: (args: boolean) => void;
 }
 
 const ModalFavorite = ({ setModelHiddenAddress }: props) => {
@@ -19,7 +19,6 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
 
   const removeFromFavorite = (prod) => {
     try {
-
       store.dispatch({
         type: "favoriteSlice/delete",
         payload: { index: state.indexOf(prod) },
@@ -66,13 +65,24 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                       testID="pizza-description-test-id"
                       style={styles.PizzaDetailsView}
                     >
-                      <View>
+                      <View style={{width : "85%"}}>
                         <Text style={styles.pizzaQuantity}>
                           {prod?.quantity} X {prod.name} {prod.size}
                         </Text>
                         <Text>{pizzaCompositionData(prod)}</Text>
                       </View>
-                      <Text style={styles.pizzaPrice}>16.200</Text>
+                      <View
+                        style={{
+                          width: "45%",
+                          height: "100%",
+                          alignItems: "center",
+                          padding: 5,
+                        }}
+                      >
+                        <Text style={styles.pizzaPrice}>
+                          {OnepizzaZZPriceCaluculate(prod).toFixed(2)} DT
+                        </Text>
+                      </View>
                     </View>
                   </Pressable>
                 </View>
@@ -128,7 +138,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginLeft: 8,
   },
-  textPizzaTitle: { fontSize: 18, fontWeight: "500" },
+  textPizzaTitle: { fontSize: 18, fontWeight: "500", marginLeft: 5 },
   PizzaDetailsView: {
     display: "flex",
     flexDirection: "row",
@@ -137,6 +147,6 @@ const styles = StyleSheet.create({
     width: "80%",
   },
   pizzaQuantity: { fontWeight: "700", fontSize: 18 },
-  pizzaPrice: { fontWeight: "700", fontSize: 18 },
+  pizzaPrice: { fontWeight: "700", fontSize: 16 },
 });
 export default ModalFavorite;

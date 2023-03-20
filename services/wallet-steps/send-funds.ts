@@ -32,6 +32,7 @@ type RequestBody = {
 };
 
 async function sendFunds(args: Args): Promise<void> {
+  
   try {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/setLoading",

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal } from "react-native";
+import { StyleSheet, View, Modal, Pressable } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
 
@@ -28,6 +28,8 @@ import { getAllStores, transferToStore } from "../services/Store.service";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import getWalletSolde from "../services/wallet-steps/get-wallet-solde";
+import LottieView from "lottie-react-native";
+
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 export const PanierScreen = ({ navigation }: any) => {
@@ -540,48 +542,82 @@ export const PanierScreen = ({ navigation }: any) => {
         <View testID="panier-header-test-id" style={styles.header}>
           <HomeHeader showTotal={false} />
         </View>
-        <View testID="head-test-id" style={styles.head}>
-          <HomeHead
-            setModelHiddenAddress={setModelHiddenAddress}
-            setModalSwitch={setModalSwitch}
-          />
-        </View>
+
         <View testID="title-test-id" style={styles.orderTitle}>
           <AppText fontSize={22} fontWeight={700}>
             Panier
           </AppText>
         </View>
-        <View
-          testID="panier-card-test-id"
-          style={{ height: "32%", width: "100%" }}
-        >
-          <PanierContentCard ProductListState={state} />
-        </View>
-        <View testID="modePayement-test-id" style={{ height: "24%" }}>
-          <ModePayementCard
-            setModePayement={setModePayement}
-            modePayement={modePayement}
-          />
-        </View>
-        <View
-          testID="btn-next-test-id"
-          style={{
-            height: "8%",
-            justifyContent: "space-evenly",
-            marginTop: 20,
-          }}
-        >
-          <AppButton
-            onPress={() => transferMoney()}
-            title={"Suivant"}
-            color={themeColors.primaryColor}
-            textColor={themeColors.whiteColor}
-            fontSize={20}
-            fontWeigth={700}
-            style={styles.nextbtn}
-            width="49%"
-          />
-        </View>
+        {state.length > 0 ? (
+          <View style={{ width: "95%", alignSelf: "center" }}>
+            <View
+              testID="panier-card-test-id"
+              style={{ height: "50%", width: "100%" }}
+            >
+              <PanierContentCard ProductListState={state} />
+            </View>
+            <View testID="modePayement-test-id" style={{ height: "24%" }}>
+              <ModePayementCard
+                setModePayement={setModePayement}
+                modePayement={modePayement}
+              />
+            </View>
+            <View
+              testID="btn-next-test-id"
+              style={{
+                height: "8%",
+                justifyContent: "space-evenly",
+                marginTop: 20,
+              }}
+            >
+              <AppButton
+                onPress={() => transferMoney()}
+                title={"Suivant"}
+                color={themeColors.primaryColor}
+                textColor={themeColors.whiteColor}
+                fontSize={20}
+                fontWeigth={700}
+                style={styles.nextbtn}
+                width="49%"
+              />
+            </View>
+          </View>
+        ) : (
+          <View style={{ height: "100%", width: "100%" }}>
+            <AppText style={{ alignSelf: "center" }} fontSize={18}>
+              Votre panier est vide{" "}
+            </AppText>
+            <View
+              style={{
+                height: "40%",
+                width: "100%",
+                justifyContent: "center",
+                alignSelf: "center",
+                alignItems: "center",
+              }}
+            >
+              <LottieView
+                source={require("./../assets/lottie-animations/Animation-boo.json")}
+                autoPlay
+                loop
+                style={{ alignSelf: "center" }}
+              />
+            </View>
+            <AppButton
+              testID="submit-button-test-id"
+              onPress={() => navigation.navigate("RootPizzaCycle", {
+                screen: "Home",
+              })}
+              title={"Commander"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth="700"
+              style={styles.commandercontainer}
+              width="49%"
+            />
+          </View>
+        )}
       </View>
 
       <View testID="modal-test-id">
@@ -637,5 +673,15 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 2,
     borderColor: themeColors.btnGreen,
+  },
+  commandercontainer: {
+    height: 50,
+    width: "40%",
+    borderRadius: 5,
+    padding: 5,
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
+    backgroundColor: themeColors.yellowGold,
   },
 });

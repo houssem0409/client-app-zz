@@ -13,6 +13,9 @@ import AppText from "../Buttons/AppText";
 import ModalNotification from "../modals/ModalNotification";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
+// import { ENV_MODE, PHONE_NUMBER } from "@env";
+import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
+import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
 
 interface props {
   setShowLoading: (args: boolean) => void;
@@ -47,12 +50,20 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
           initialValues={{
             phoneNumber: "",
           }}
-          onSubmit={(values) => {
+          onSubmit={async (values) => {
             console.log(values);
             setShowLoading(true);
+            // if(ENV_MODE == "dev"){
+            //   await saveToSecureStorage(
+            //     SecureStorageVariablesEnum.PHONE_NUMBER,
+            //     PHONE_NUMBER
+            //   );
+            // }
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
                 if (response.success) {
+                  console.log("***********",response);
+                  
                   setShowLoading(false);
                   setShowSuccess(true);
                   navigation.navigate("VerficationCode", {
@@ -173,7 +184,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FDFDFD",
     borderRadius: 5,
     borderWidth: 1,
-    height: "50%",
+    height: "35%",
     width: "70%",
     alignSelf: "center",
     padding: 5,

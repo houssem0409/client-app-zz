@@ -68,6 +68,7 @@ const HomeHeader = ({ showTotal }: any) => {
           <></>
         )}
         {status == "Valid" ? (
+          <View style={{width : "30%" , height : "100%" , justifyContent : "center"  }}>
           <Pressable
             testID="btn-wallet-test-id"
             style={styles.card}
@@ -75,7 +76,7 @@ const HomeHeader = ({ showTotal }: any) => {
           >
             <View
               style={{
-                width: "50%",
+                width: "30%",
                 height: "100%",
                 alignItems: "flex-end",
                 justifyContent: "center",
@@ -86,14 +87,14 @@ const HomeHeader = ({ showTotal }: any) => {
                 name="money-check"
                 size={20}
                 color="black"
-                style={{ justifyContent: "flex-end" }}
+                style={{ justifyContent: "center", alignSelf: "flex-end" }}
               />
             </View>
             <View
               style={{
                 width: "50%",
-                justifyContent: "flex-start",
-                alignItems: "flex-start",
+                alignItems: "flex-end",
+                justifyContent: "center",
               }}
             >
               <AppText
@@ -105,6 +106,8 @@ const HomeHeader = ({ showTotal }: any) => {
               </AppText>
             </View>
           </Pressable>
+            </View>
+            
         ) : (
           <Pressable
             style={styles.connect}
@@ -146,16 +149,16 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     alignItems: "center",
     height: 33,
-    width: 119,
+    width: "30%",
     borderRadius: 8,
   },
   card: {
     display: "flex",
     flexDirection: "row",
-    justifyContent: "flex-end",
     alignItems: "center",
     height: 33,
-    width: "20%",
+    width: "80%",
+    alignSelf : "flex-end"
   },
   connect: {
     display: "flex",
@@ -163,7 +166,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     alignItems: "center",
     height: 33,
-    width: "25%",
+    width: "30%",
   },
   totalText: {
     fontSize: 14,

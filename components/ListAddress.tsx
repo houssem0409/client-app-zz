@@ -36,7 +36,7 @@ const ListAddress = ({
           </AppText>
         </Pressable>
       </View>
-      <View style={{ height: "55%", marginTop: 5 }}>
+      <View style={{ height: "80%", marginTop: 5 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View testID="data-count-test-id">
             {data?.length > 0 ? (
@@ -79,16 +79,6 @@ const ListAddress = ({
           </View>
         </ScrollView>
       </View>
-      <Pressable style={styles.btnSavePressable}>
-        <AppText
-          fontSize={20}
-          fontWeight={700}
-          color={themeColors.whiteColor}
-          style={styles.btnSaveText}
-        >
-          Save
-        </AppText>
-      </Pressable>
     </View>
   );
 };

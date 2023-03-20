@@ -6,7 +6,6 @@ import { Formik, FormikValues } from "formik";
 
 import { getInjectedStore } from "../store/storeInterceptor";
 
-
 import CustomHeader from "../components/headers/CustomHeader";
 import Screen from "../components/Buttons/Screen";
 import IconCard from "../components/cards/iconCard/IconCard";
@@ -17,7 +16,6 @@ import ConfirmSendFundsPopUp from "../components/pop-up/pop-up-content/ConfirmSe
 import PublicKeyQrCodeScanner from "../components/qr-code-scanner/PublicKeyQrCodeScanner";
 
 import ContactList from "../components/contacts/ContactList";
-
 
 import sendFunds from "../services/wallet-steps/send-funds";
 
@@ -122,38 +120,47 @@ function SendFundsScreen({
                       iconName: "alert",
                       iconColor: themeColors.primaryColor,
                     }}
-                    buttonProps={{
-                      twoButtons: {
-                        leftButton: {
-                          title: "Non",
-                          onPress: hideConfirmPopUp,
-                          color: themeColors.secondaryColor,
-                          style: {
-                            borderColor: themeColors.TextColor,
-                            borderWidth: 1.5,
-                          },
-                          textColor: themeColors.yellowGold,
-                        },
-                        rightButton: {
-                          title: "Oui",
-                          onPress: () => {
-                            sendFunds({
-                              note: values.note,
-                              navigation,
-                              receiverPublicKey: values.storeAddress,
-                              amount: parseFloat(values.fundsToTransfer),
-                            });
-                          },
-                          color: themeColors.primaryColor,
-                        },
-                      },
-                    }}
+                    // buttonProps={{
+                    //   twoButtons: {
+                    //     leftButton: {
+                    //       title: "Refuser",
+                    //       onPress: hideConfirmPopUp,
+                    //       color: themeColors.yellowGold,
+                    //       style: {
+                    //         backgroundColor: "#F0F0F0",
+                    //         borderRadius : 4,
+                    //         width : "20%",
+                    //       },
+                    //       textColor: themeColors.TextColor,
+                          
+                    //     },
+                    //     rightButton: {
+                    //       title: "Accepter",
+                    //       onPress: () => {
+                    //         sendFunds({
+                    //           note: values.note,
+                    //           navigation,
+                    //           receiverPublicKey: values.storeAddress,
+                    //           amount: parseFloat(values.fundsToTransfer),
+                    //         });
+                    //       },
+                    //       style: {
+                    //         backgroundColor: themeColors.yellowGold,
+                    //         borderRadius : 4
+
+                    //       },
+                    //       color: themeColors.primaryColor,
+                    //       textColor: themeColors.TextColor,
+                    //     },
+                    //   },
+                    // }}
                     visible={true}
                     onClosePress={hideConfirmPopUp}
                     title="Attention !"
                   >
                     <ConfirmSendFundsPopUp
                       contactsFromSelector={contactsFromSelector}
+                      hideConfirmPopUp={hideConfirmPopUp}
                       handleChange={handleChange("note")}
                       values={values}
                       recieverName={
@@ -253,8 +260,6 @@ function SendFundsScreen({
                           style={[
                             {
                               paddingRight: 50,
-                              
-                              
                             },
                             values.storeAddress &&
                               values.storeAddress.length &&
@@ -265,14 +270,15 @@ function SendFundsScreen({
                               ) && {
                                 borderBottomRightRadius: 0,
                               },
-                            values.storeAddress &&
-                              values.storeAddress.length ? {
-                                borderColor: themeColors.TextColor,
-                                borderWidth: 1,
-                              }: {
-                                borderColor: themeColors.grayBorderInput,
-                                borderWidth: 1,
-                              },
+                            values.storeAddress && values.storeAddress.length
+                              ? {
+                                  borderColor: themeColors.TextColor,
+                                  borderWidth: 1,
+                                }
+                              : {
+                                  borderColor: themeColors.grayBorderInput,
+                                  borderWidth: 1,
+                                },
                           ]}
                           iconDetails={{
                             iconName:
@@ -433,7 +439,7 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   buttonContainer: {
-    height : "10%"
+    height: "10%",
   },
   addContactContainer: {
     paddingVertical: 7,
@@ -466,7 +472,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderRadius: 5,
     color: "black",
-    marginTop : 10,
+    marginTop: 10,
     alignItems: "center",
   },
 });

@@ -1,5 +1,5 @@
 export const getAllStores = () => {
-  return fetch(`http://192.168.1.6:3001/all/pizza-stores`, {
+  return fetch(`http://192.168.1.57:3001/all/pizza-stores`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -18,7 +18,7 @@ export const getAllStores = () => {
 export const transferToStore = (data) => {
   console.log("data ===>", data);
 
-  return fetch(`http://192.168.1.6:3001/wallet/transfer`, {
+  return fetch(`http://192.168.1.57:3001/wallet/transfer`, {
     method: "POST",
     headers: {
       Accept: "application/json",

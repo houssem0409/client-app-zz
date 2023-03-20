@@ -147,7 +147,7 @@ const DefaultPizzaCommande = ({
               setPizzaSize("Medium");
             }}
           >
-            <Icon name="close" />
+            <Icon name="close" size={18} />
           </Pressable>
           <View style={styles.defaultpizzawrapper}>
             <PizzaDetailImage selectedPizza={selectedPizza} />

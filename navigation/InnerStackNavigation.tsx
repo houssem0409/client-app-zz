@@ -1,5 +1,6 @@
+import { NavigationContext } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import React from "react";
+import React, { useEffect } from "react";
 import ChatScreen from "../screens/ChatScreen";
 import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
 import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
@@ -16,6 +17,7 @@ import { RechargeScreen } from "../screens/RechargeScreen";
 import { TransferScreen } from "../screens/TransferScreen";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const StackInnerPanier = createStackNavigator();
@@ -23,6 +25,22 @@ const StackInner = createStackNavigator();
 const StackInnerHome = createStackNavigator();
 
 export function Root() {
+
+  const navigation: any = React.useContext(NavigationContext);
+
+  const actionAccount = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    console.log("phone", phone);
+
+    phone == null
+      ? navigation.navigate("Login")
+      : navigation.navigate("RootTabHome", {
+          screen: "Profile",
+        });
+  };
+  useEffect(()=> {
+    actionAccount()
+  }, [])
   return (
     <StackInner.Navigator initialRouteName="Profile">
       <StackInner.Screen

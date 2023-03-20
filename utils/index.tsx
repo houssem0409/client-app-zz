@@ -175,10 +175,12 @@ export const getIngrediantImage = (ingrediantName: any) => {
 
 export const isAuthenticated = async () => {
   const phone = await getFromSecureStorage("phoneNumber");
-  if (typeof parseInt(phone) == "number") {
-    return phone;
-  } else {
+  console.log("fffgggg" , phone);
+  
+  if (phone == null) {
     return false;
+  } else {
+    return true;
   }
 };
 
