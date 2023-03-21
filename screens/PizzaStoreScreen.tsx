@@ -64,6 +64,8 @@ export const PizzaStoreScreen = () => {
   useEffect(() => {
     doGetAllStores();
   }, [isFocused]);
+
+
   
 
   return (
@@ -94,11 +96,12 @@ export const PizzaStoreScreen = () => {
             >
               {storeList.length > 0 ?
               storeList.map((store, index) => (
+                // <View></View>
                 <Marker
                   key={index}
                   coordinate={{
-                    latitude: store?.store?.adresses.latitude,
-                    longitude: store?.store?.adresses?.longtitude,
+                    latitude: store?.store?.adresses?.latitude == null ? 0 : store?.store?.adresses?.latitude ,
+                    longitude: store?.store?.adresses?.longtitude == null ? 0 : store?.store?.adresses?.longtitude,
                   }}
                   title={store?.store?.name}
                   description={store?.store?.adresses?.name}
@@ -140,6 +143,7 @@ export const PizzaStoreScreen = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (
             storeList?.map((currentStore: any, index: any) => (
+              // <View></View>
               <View testID="Stores-container-test-id" key={index}>
                 <CardStore currentStore={currentStore} />
               </View>

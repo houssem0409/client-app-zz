@@ -21,25 +21,25 @@ jest.mock("react-native-keyboard-aware-scroll-view", () => {
 
 describe("LoginScreen render", () => {
   it("renders same snapShot", () => {
-    const tree = render(<ProfileEditForm />);
+    const tree = render(<ProfileEditForm route={undefined} />);
     expect(tree).toMatchSnapshot();
   });
 
   it("should render the Full Name input ", () => {
-    const { getByTestId } = render(<ProfileEditForm />);
+    const { getByTestId } = render(<ProfileEditForm route={undefined} />);
     const input = getByTestId("input-fullname-test-id");
     expect(input).toBeTruthy();
   });
 
   it("should render the submit button component", () => {
-    const { getByTestId } = render(<ProfileEditForm />);
+    const { getByTestId } = render(<ProfileEditForm route={undefined} />);
     const submitButton = getByTestId("submit-button-test-id");
     expect(submitButton).toBeTruthy();
   });
 });
 describe('ProfileEditForm', () => {
     it('should display error messages for invalid input FullName', async () => {
-      const { getByPlaceholder , getByTestId } = render(<ProfileEditForm />);
+      const { getByPlaceholder , getByTestId } = render(<ProfileEditForm route={undefined} />);
       const fullNameInput = getByPlaceholder('Nom et Prénom');
       
       fireEvent(fullNameInput , "onBlur"  )
@@ -49,7 +49,7 @@ describe('ProfileEditForm', () => {
         ).toBeTruthy()      })
     });
     it('should display error messages for invalid input phone number', async () => {
-      const {  getByTestId } = render(<ProfileEditForm />);
+      const {  getByTestId } = render(<ProfileEditForm route={undefined} />);
       const phoneNumber = getByTestId('phone-test-id');
       
       fireEvent(phoneNumber , "onBlur"  )
@@ -59,7 +59,7 @@ describe('ProfileEditForm', () => {
         ).toBeTruthy()      })
     });
     it('should display error messages for invalid input email', async () => {
-      const {  getByTestId } = render(<ProfileEditForm />);
+      const {  getByTestId } = render(<ProfileEditForm route={undefined} />);
       const Email = getByTestId('email-test-id');
       
       fireEvent(Email , "onBlur"  )

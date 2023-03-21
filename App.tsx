@@ -37,6 +37,8 @@ import { ToastProvider } from "react-native-toast-notifications";
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { onSocketConnect } from "./utils/socket/socketEvents";
+import socket from "./utils/socket/socket";
+import saveToSecureStorage from "./utils/secure-storage/saveToSecureStorage";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
@@ -44,12 +46,12 @@ export default function App() {
   const appStore = defaultStore;
   const [accountStatusStatus, setaccountStatusStatus] =
     React.useState<string>();
+  const [token, setToken] = React.useState<string>();
+
   useEffect(() => {
     if (appStore) {
       injectStore(appStore);
     }
-
-
 
     const publicKey = getFromSecureStorage("publicKey");
     const privateKey = getFromSecureStorage("privateKey");
@@ -57,13 +59,36 @@ export default function App() {
     const accountStatus = getFromSecureStorage("accountStatus");
   }, [appStore]);
 
+  
+  const getMyPhone = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    return data;
+  };
   React.useEffect(() => {
+    socket.on("ClientUpdate", (data) => {
+      if (data) {
+        getMyPhone().then((res) => {
+          if (res != null) {
+            if (data?.phoneNumber == res) {
+              saveToSecureStorage("accountStatus", data?.Status);
+            }
+          }
+        });
+      }
+    });
+
     const getInitialRoute = async () => {
       const data = await getFromSecureStorage("accountStatus");
-      if (data == "Valid") {
+      const token = await getFromSecureStorage("token");
+
+      console.log("token ===> ", token);
+
+      if (data.toUpperCase() == "VALID" && token != null) {
         setaccountStatusStatus("Valid");
+        setToken(token);
       } else {
         setaccountStatusStatus("");
+        setToken("");
       }
     };
 
@@ -95,18 +120,21 @@ export default function App() {
   } else {
     return (
       <>
-          <StatusBar backgroundColor="white" />
-          <CustomToast />
+        <StatusBar backgroundColor="white" />
+        <CustomToast />
 
-          <TodoProvider>
-            <Provider store={appStore.store}>
-              <PersistGate loading={null} persistor={appStore.persistor}>
-                <NavigationContainer>
-                  <AppNavigator initialRoute={accountStatusStatus} />
-                </NavigationContainer>
-              </PersistGate>
-            </Provider>
-          </TodoProvider>
+        <TodoProvider>
+          <Provider store={appStore.store}>
+            <PersistGate loading={null} persistor={appStore.persistor}>
+              <NavigationContainer>
+                <AppNavigator
+                  initialRoute={accountStatusStatus}
+                  token={token}
+                />
+              </NavigationContainer>
+            </PersistGate>
+          </Provider>
+        </TodoProvider>
       </>
     );
   }

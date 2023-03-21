@@ -13,7 +13,7 @@ import AppText from "../Buttons/AppText";
 import ModalNotification from "../modals/ModalNotification";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
-// import { ENV_MODE, PHONE_NUMBER } from "@env";
+import { ENV_MODE, PHONE_NUMBER, PUBLIC_KEY, TOKEN } from "@env";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
 
@@ -27,6 +27,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
   const { height, width } = useWindowDimensions();
+
+  console.log(ENV_MODE);
 
   return (
     <View>
@@ -53,17 +55,29 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
           onSubmit={async (values) => {
             console.log(values);
             setShowLoading(true);
-            // if(ENV_MODE == "dev"){
-            //   await saveToSecureStorage(
-            //     SecureStorageVariablesEnum.PHONE_NUMBER,
-            //     PHONE_NUMBER
-            //   );
-            // }
+            if (ENV_MODE == "DEV") {
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.PHONE_NUMBER,
+                PHONE_NUMBER
+              );
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.PUBLIC_KEY,
+                PUBLIC_KEY
+              );
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.TOKEN,
+                TOKEN
+              );
+              await saveToSecureStorage("accountStatus", "Blocked");
+              setShowSuccess(true);
+              setShowLoading(false);
+              navigation.navigate("Autorisation");
+            }
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
                 if (response.success) {
-                  console.log("***********",response);
-                  
+                  console.log("***********", response);
+
                   setShowLoading(false);
                   setShowSuccess(true);
                   navigation.navigate("VerficationCode", {

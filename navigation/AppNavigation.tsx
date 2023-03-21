@@ -9,13 +9,16 @@ import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
 import TabNavigation from "./TabNavigation";
 
-const AppNavigator = ({ initialRoute }: any) => {
+const AppNavigator = ({ initialRoute , token }: any) => {
   return (
     <Stack.Navigator
       initialRouteName={
-        initialRoute && initialRoute?.toUpperCase() === "VALID"
+        initialRoute && initialRoute?.toUpperCase() === "VALID" && token != null
           ? "Autorisation"
-          : "Login"
+          : token != null &&  initialRoute?.toUpperCase() != "VALID" ? 
+          "DrawerNavigation"
+          :
+          "Login"
       }
     >
       <Stack.Screen

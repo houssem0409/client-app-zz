@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, View, Pressable, Image } from "react-native";
 
 import Icon from "react-native-vector-icons/Entypo";
@@ -11,6 +11,8 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
 import { totalPriceInHeader } from "../../utils";
+import socket from "../../utils/socket/socket";
+import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 
 const HomeHeader = ({ showTotal }: any) => {
   const { setSellingType, sellingType } = React.useContext(
@@ -18,23 +20,58 @@ const HomeHeader = ({ showTotal }: any) => {
   ) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
   const [status, setStatus] = React.useState<string>("");
+  const [myToken, setMyToken] = useState<any>("");
 
-  const getStatus = async () => {
-    const data: string = await getFromSecureStorage("accountStatus");
-    const token: string = await getFromSecureStorage("token");
-    if (data == "Valid") {
-      setStatus("Valid");
-    } else {
-      setStatus("");
-    }
+  const getStatusAccount = async () => {
+    const data: any = await getFromSecureStorage("accountStatus");
+
+    return data;
+  };
+  const gettokenAccount = async () => {
+    const data: any = await getFromSecureStorage("token");
+
+    return data;
+  };
+
+  const getMyPhone = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    return data;
   };
   React.useEffect(() => {
-    getStatus();
+    socket.on("ClientUpdate", (data) => {
+      if (data) {
+        getMyPhone().then((res) => {
+          if (res != null) {
+            if (data?.phoneNumber == res) {
+              saveToSecureStorage("accountStatus", data?.Status);
+              setStatus(data?.Status)
+            }
+          }
+        });
+      }
+    });
+    getStatusAccount().then((res) => {
+      if (res?.toUpperCase() == "VALID") {
+        setStatus("Valid");
+      } else if (res?.toUpperCase() == "BLOCKED") {
+        setStatus("Blocked");
+      } else {
+        setStatus("");
+      }
+    });
+    gettokenAccount().then((res) => {
+      if (res != null) {
+        setMyToken(res);
+      } else {
+        setMyToken("");
+      }
+    });
   }, []);
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+  console.log("status ===>", status);
 
   return (
     <View style={{ width: "90%", height: "100%", alignSelf: "center" }}>
@@ -50,7 +87,7 @@ const HomeHeader = ({ showTotal }: any) => {
         >
           <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
         </Pressable>
-        {showTotal ? (
+        {showTotal && status.toUpperCase() == "VALID" ? (
           <View
             style={[
               sellingType == "delivery"
@@ -64,50 +101,103 @@ const HomeHeader = ({ showTotal }: any) => {
               {totalPriceInHeader(state).substring(0, 6)} DT
             </AppText>
           </View>
+        ) : status.toUpperCase() == "BLOCKED" ? (
+          <View style={{ width: "45%" }}>
+            <AppText color="red" fontSize={10}>
+              Votre compte est bloquéee
+            </AppText>
+          </View>
         ) : (
           <></>
         )}
-        {status == "Valid" ? (
-          <View style={{width : "30%" , height : "100%" , justifyContent : "center"  }}>
-          <Pressable
-            testID="btn-wallet-test-id"
-            style={styles.card}
-            onPress={() => navigation.navigate("RootWallet")}
+        {status.toUpperCase() == "VALID" && myToken != "" ? (
+          <View
+            style={{ width: "30%", height: "100%", justifyContent: "center" }}
           >
-            <View
-              style={{
-                width: "30%",
-                height: "100%",
-                alignItems: "flex-end",
-                justifyContent: "center",
-                marginRight: 5,
-              }}
+            <Pressable
+              testID="btn-wallet-test-id"
+              style={styles.card}
+              onPress={() => navigation.navigate("RootWallet")}
             >
-              <IconMoney
-                name="money-check"
-                size={20}
-                color="black"
-                style={{ justifyContent: "center", alignSelf: "flex-end" }}
-              />
-            </View>
-            <View
-              style={{
-                width: "50%",
-                alignItems: "flex-end",
-                justifyContent: "center",
-              }}
-            >
-              <AppText
-                fontSize={10}
-                fontWeight={700}
-                style={styles.WalletTotalText}
+              <View
+                style={{
+                  width: "30%",
+                  height: "100%",
+                  alignItems: "flex-end",
+                  justifyContent: "center",
+                  marginRight: 5,
+                }}
               >
-                {sold.toString().substring(0, 6)} Dt
-              </AppText>
-            </View>
-          </Pressable>
-            </View>
-            
+                <IconMoney
+                  name="money-check"
+                  size={20}
+                  color="black"
+                  style={{ justifyContent: "center", alignSelf: "flex-end" }}
+                />
+              </View>
+              <View
+                style={{
+                  width: "50%",
+                  alignItems: "flex-end",
+                  justifyContent: "center",
+                }}
+              >
+                <AppText
+                  fontSize={10}
+                  fontWeight={700}
+                  style={styles.WalletTotalText}
+                >
+                  {sold.toString().substring(0, 6)} Dt
+                </AppText>
+              </View>
+            </Pressable>
+          </View>
+        ) : status.toUpperCase() == "BLOCKED" ? (
+          <View
+            style={{
+              width: "32%",
+              height: "100%",
+              justifyContent: "center",
+            }}
+          >
+            <Pressable
+              testID="btn-wallet-test-id"
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                height: 33,
+                width: "100%",
+                alignSelf: "flex-start",
+              }}
+              onPress={() => navigation.navigate("RootWallet")}
+            >
+              <View
+                style={{
+                  alignItems: "center",
+                  justifyContent: "space-around",
+                  flexDirection: "row",
+                  backgroundColor: "#C8C8C8",
+                  height: "70%",
+                  width: "85%",
+                  borderRadius: 10,
+                  padding: 2,
+                }}
+              >
+                <AppText
+                  fontSize={10}
+                  fontWeight={700}
+                  style={styles.WalletTotalText}
+                >
+                  Appeler nous
+                </AppText>
+                <IconMoney
+                  name="phone-square-alt"
+                  style={{ borderRadius: 10 }}
+                />
+              </View>
+            </Pressable>
+          </View>
         ) : (
           <Pressable
             style={styles.connect}
@@ -158,7 +248,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 33,
     width: "80%",
-    alignSelf : "flex-end"
+    alignSelf: "flex-end",
   },
   connect: {
     display: "flex",

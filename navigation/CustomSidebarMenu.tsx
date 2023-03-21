@@ -25,6 +25,8 @@ const CustomSidebarMenu = (props: any) => {
             deleteFromSecureStorage("publicKey");
             deleteFromSecureStorage("privateKey");
             deleteFromSecureStorage("accountStatus");
+            deleteFromSecureStorage("phoneNumber");
+
           }}
         />
       </DrawerContentScrollView>

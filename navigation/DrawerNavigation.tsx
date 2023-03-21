@@ -169,16 +169,18 @@ function DrawerNavigation({ navigation }: any) {
 
     const getStatus = async () => {
       const data = await getFromSecureStorage("accountStatus");
-      if (data == "Valid") {
-        
-        setStatus("Valid");
-      }else{
-        setStatus('')
-      }
+     return data
     };
 
     React.useEffect(() => {
-      getStatus();
+      getStatus().then((res) => {
+        if(res?.toUpperCase() == "VALID"){
+          setStatus("Valid")
+        }else if (res?.toUpperCase() == "BLOCKED"){
+          setStatus("Blocked")
+
+        }
+      })
     }, []);
     return (
       <SafeAreaView style={{ flex: 1 }}>
@@ -189,7 +191,7 @@ function DrawerNavigation({ navigation }: any) {
         />
         <DrawerContentScrollView {...props}>
           <DrawerItemList {...props} />
-          {status == "Valid" ? (
+          {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
             <DrawerItem
               label="Déconnexion"
               allowFontScaling={true}
@@ -198,6 +200,8 @@ function DrawerNavigation({ navigation }: any) {
                 deleteFromSecureStorage("publicKey");
                 deleteFromSecureStorage("privateKey");
                 deleteFromSecureStorage("accountStatus");
+                deleteFromSecureStorage("phoneNumber");
+
                 onSocketDisconnect()
                 navigation.navigate("Login");
               }}

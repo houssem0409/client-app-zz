@@ -67,6 +67,7 @@ export const PanierScreen = ({ navigation }: any) => {
   const [errorState, setErrorState] = useState(false);
   const [shortestLoaction, setShortestLoaction] = useState<any>();
   const state = useSelector((state: any) => state.entities.orderSlice.product);
+  const [accountStatus , setAccountStatus] = useState("")
   const currentStore = useSelector(
     (state: any) => state.entities.storeSlice.store
   );
@@ -76,6 +77,12 @@ export const PanierScreen = ({ navigation }: any) => {
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
   console.log("modal switch ===>", modalSwitch);
+
+
+  const getStatusAccount = async () =>{
+    const data = await getFromSecureStorage("accountStatus")
+    return data
+  }
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
@@ -518,6 +525,15 @@ export const PanierScreen = ({ navigation }: any) => {
   console.log("====================================");
 
   useEffect(() => {
+    getStatusAccount().then((res) => {
+      if(res.toUpperCase() == "VALID"){
+         setAccountStatus("VALID")
+      }else if (res.toUpperCase() == "BLOCKED"){
+        setAccountStatus('BLOCKED')
+      }else {
+        setAccountStatus('')
+      }
+    })
     gettWalletSolde();
     setProductListState(state);
     doGetProfileInfo();
@@ -548,7 +564,10 @@ export const PanierScreen = ({ navigation }: any) => {
             Panier
           </AppText>
         </View>
-        {state.length > 0 ? (
+        {
+          accountStatus.toUpperCase() == "VALID" ? 
+        
+        state.length > 0 ? (
           <View style={{ width: "95%", alignSelf: "center" }}>
             <View
               testID="panier-card-test-id"
@@ -616,6 +635,43 @@ export const PanierScreen = ({ navigation }: any) => {
               style={styles.commandercontainer}
               width="49%"
             />
+          </View>
+        ) : (
+          <View>
+             <View style={{ height: "100%", width: "100%" }}>
+            <AppText style={{ alignSelf: "center" }} fontSize={18}>
+              Votre compte est bloquéee{" "}
+            </AppText>
+            <View
+              style={{
+                height: "40%",
+                width: "100%",
+                justifyContent: "center",
+                alignSelf: "center",
+                alignItems: "center",
+              }}
+            >
+              <LottieView
+                source={require("./../assets/lottie-animations/blocked.json")}
+                autoPlay
+                loop
+                style={{ alignSelf: "center" }}
+              />
+            </View>
+            <AppButton
+              testID="submit-button-test-id"
+              onPress={() => navigation.navigate("RootPizzaCycle", {
+                screen: "Home",
+              })}
+              title={"Appeler nous"}
+              color={themeColors.primaryColor}
+              textColor={themeColors.TextColor}
+              fontSize={20}
+              fontWeigth="700"
+              style={styles.commandercontainer}
+              width="49%"
+            />
+          </View>
           </View>
         )}
       </View>
