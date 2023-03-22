@@ -59,9 +59,12 @@ export default function App() {
     const accountStatus = getFromSecureStorage("accountStatus");
   }, [appStore]);
 
-  
   const getMyPhone = async () => {
     const data = await getFromSecureStorage("phoneNumber");
+    return data;
+  };
+  const getMyStatus = async () => {
+    const data = await getFromSecureStorage("accountStatus");
     return data;
   };
   React.useEffect(() => {
@@ -71,6 +74,7 @@ export default function App() {
           if (res != null) {
             if (data?.phoneNumber == res) {
               saveToSecureStorage("accountStatus", data?.Status);
+              setaccountStatusStatus(data?.Status);
             }
           }
         });
@@ -81,15 +85,17 @@ export default function App() {
       const data = await getFromSecureStorage("accountStatus");
       const token = await getFromSecureStorage("token");
 
-      console.log("token ===> ", token);
-
-      if (data.toUpperCase() == "VALID" && token != null) {
-        setaccountStatusStatus("Valid");
-        setToken(token);
-      } else {
-        setaccountStatusStatus("");
-        setToken("");
-      }
+      getMyStatus().then((res) => {
+        if (res != null) {
+          if (res.toUpperCase() == "VALID") {
+            setaccountStatusStatus("Valid");
+            setToken(token);
+          } else if (res.toUpperCase() == "BLOCKED") {
+            setaccountStatusStatus("Blocked");
+            setToken("");
+          }
+        }
+      });
     };
 
     getInitialRoute();

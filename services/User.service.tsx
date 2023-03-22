@@ -1,7 +1,7 @@
 import { user } from "../utils/mock/IngrediantFakeData";
-
+import { API } from "../config/baseApi";
 export const getUser = () => {
-  return fetch(`http://192.168.1.57:3001`, {
+  return fetch(`${API}`, {
     method: "GET",
   })
     .then((response) => {
@@ -13,7 +13,7 @@ export const getUser = () => {
 };
 
 export const postPhoneNumber = (data: object) => {
-  return fetch(`http://192.168.1.57:3001/Client/sendOtpSms`, {
+  return fetch(`${API}/Client/sendOtpSms`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -30,7 +30,7 @@ export const postPhoneNumber = (data: object) => {
 };
 
 export const verifCode = (data: object) => {
-  return fetch(`http://192.168.1.57:3001/Client/validateOtp`, {
+  return fetch(`${API}/Client/validateOtp`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -46,7 +46,7 @@ export const verifCode = (data: object) => {
     });
 };
 export const getAddresses = (phoneNumber: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Client/${phoneNumber}/Adresses`, {
+  return fetch(`${API}/Client/${phoneNumber}/Adresses`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -63,7 +63,7 @@ export const getAddresses = (phoneNumber: any, token: any) => {
 };
 
 export const addAddress = (data: object, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Client/Adress`, {
+  return fetch(`${API}/Client/Adress`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -81,7 +81,7 @@ export const addAddress = (data: object, token: any) => {
 };
 
 export const deleteAddress = (id: string, phone: string, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Client/Adress/${phone}/${id}`, {
+  return fetch(`${API}/Client/Adress/${phone}/${id}`, {
     method: "DELETE",
     headers: {
       Accept: "application/json",
@@ -98,7 +98,7 @@ export const deleteAddress = (id: string, phone: string, token: any) => {
 };
 
 export const updateAddress = (id: string, phone: object, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Client/Adresses/${id}`, {
+  return fetch(`${API}/Client/Adresses/${id}`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",
@@ -117,7 +117,7 @@ export const updateAddress = (id: string, phone: object, token: any) => {
 
 export const addInfoProfile = (data: object, token: any) => {
   console.log(data);
-  return fetch(`http://192.168.1.57:3001/Client/Profile`, {
+  return fetch(`${API}/Client/Profile`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",
@@ -135,7 +135,7 @@ export const addInfoProfile = (data: object, token: any) => {
 };
 
 export const getProfileInfo = (phoneNumber: string, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Client/${phoneNumber}`, {
+  return fetch(`${API}/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -152,7 +152,10 @@ export const getProfileInfo = (phoneNumber: string, token: any) => {
 };
 
 export const getPizzaCatalogue = () => {
-  return fetch(`http://192.168.1.57:3001/Pizza/Catalogue`, {
+  console.log("====================================");
+  console.log(API);
+  console.log("====================================API");
+  return fetch(`${API}/Pizza/Catalogue`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -169,7 +172,7 @@ export const getPizzaCatalogue = () => {
 };
 
 export const getPizzaBySize = (name: string, size: string) => {
-  return fetch(`http://192.168.1.57:3001/Pizza/${name}/${size}`, {
+  return fetch(`${API}/Pizza/${name}/${size}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -186,7 +189,7 @@ export const getPizzaBySize = (name: string, size: string) => {
 };
 
 export const getSolde = (data: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/wallet/sold`, {
+  return fetch(`${API}/wallet/sold`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -204,7 +207,7 @@ export const getSolde = (data: any, token: any) => {
 };
 
 export const cancelOrderStatus = (data: any, token: any, id: any) => {
-  return fetch(`http://192.168.1.57:3001/Order/${id}/update-status`, {
+  return fetch(`${API}/Order/${id}/update-status`, {
     method: "PATCH",
     headers: {
       Accept: "application/json",

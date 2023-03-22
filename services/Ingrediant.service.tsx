@@ -14,7 +14,7 @@ export const getIngrediants = () => {
 };
 
 export const getListIngrediant = (type: any) => {
-  return fetch(`http://192.168.1.57:3001/toppings/${type}`, {
+  return fetch(`${API}/toppings/${type}`, {
     method: "GET",
     headers: {
       Accept: "application/json",

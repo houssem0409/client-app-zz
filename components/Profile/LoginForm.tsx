@@ -68,7 +68,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 SecureStorageVariablesEnum.TOKEN,
                 TOKEN
               );
-              await saveToSecureStorage("accountStatus", "Blocked");
+              await saveToSecureStorage("accountStatus", "Valid");
               setShowSuccess(true);
               setShowLoading(false);
               navigation.navigate("Autorisation");
@@ -159,6 +159,11 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             </>
           )}
         </Formik>
+      </View>
+      <View style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }} />
+      <View testID="terms-policy-test-id" style={styles.policy}>
+        <AppText>Terms of use</AppText>
+        <AppText>Privacy Policy</AppText>
       </View>
     </View>
   );

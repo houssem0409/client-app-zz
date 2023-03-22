@@ -1,7 +1,7 @@
 import { API } from "../config/baseApi";
 
 export const addOrder = (data: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Order/create`, {
+  return fetch(`${API}/Order/create`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -19,7 +19,7 @@ export const addOrder = (data: any, token: any) => {
 };
 
 export const getOrders = (phoneNumber: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Orders/Client/${phoneNumber}`, {
+  return fetch(`${API}/Orders/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -36,7 +36,7 @@ export const getOrders = (phoneNumber: any, token: any) => {
 };
 
 export const getOrderById = (id: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/Order/${id}`, {
+  return fetch(`${API}/Order/${id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -53,7 +53,7 @@ export const getOrderById = (id: any, token: any) => {
 };
 
 export const getOrderHistoryById = (id: any, token: any) => {
-  return fetch(`http://192.168.1.57:3001/OrderStatusHistory/${id}`, {
+  return fetch(`${API}/OrderStatusHistory/${id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -75,17 +75,14 @@ export const getOrderByLimit = (
   page: any,
   token: any
 ) => {
-  return fetch(
-    `http://192.168.1.57:3001/Orders/Client/${phoneNumber}/${limit}/${page}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  )
+  return fetch(`${API}/Orders/Client/${phoneNumber}/${limit}/${page}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  })
     .then((response) => {
       return response.json();
     })
@@ -100,17 +97,14 @@ export const getOrderDeliveredByLimit = (
   page: any,
   token: any
 ) => {
-  return fetch(
-    `http://192.168.1.57:3001/Orders/Client/${phoneNumber}/history/${limit}/${page}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  )
+  return fetch(`${API}/Orders/Client/${phoneNumber}/history/${limit}/${page}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  })
     .then((response) => {
       return response.json();
     })
@@ -126,7 +120,7 @@ export const getOrderNotAssignedByLimit = (
   token: any
 ) => {
   return fetch(
-    `http://192.168.1.57:3001/Orders/Client/${phoneNumber}/onTheWay/${limit}/${page}`,
+    `${API}/Orders/Client/${phoneNumber}/onTheWay/${limit}/${page}`,
     {
       method: "GET",
       headers: {

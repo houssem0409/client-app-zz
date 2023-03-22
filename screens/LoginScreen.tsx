@@ -36,13 +36,6 @@ function LoginScreen(): React.ReactElement {
               showLoading={showLoading}
             />
           </View>
-          <View
-            style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }}
-          />
-          <View testID="terms-policy-test-id" style={styles.policy}>
-            <AppText>Terms of use</AppText>
-            <AppText>Privacy Policy</AppText>
-          </View>
         </View>
       </KeyboardAwareScrollView>
     </ImageBackground>
@@ -60,6 +53,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-evenly",
     alignItems: "center",
     height: "5%",
+    bottom: 0,
   },
 });
 export default LoginScreen;
