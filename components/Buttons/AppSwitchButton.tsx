@@ -44,11 +44,11 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
             { transform: [{ scaleX: 2.2 }, { scaleY: 2 }] },
           ]}
           trackColor={{
-            false: themeColors.tertiary,
+            false: themeColors.fifthColor,
             true: themeColors.whiteColor,
           }}
           thumbColor={
-            toggleValue ? themeColors.pickupBtn : themeColors.fifthColor
+            toggleValue ? themeColors.pickupBtn : themeColors.tertiary
           }
           ios_backgroundColor="#3e3e3e"
           onValueChange={onPress}

@@ -13,7 +13,7 @@ import AppText from "../Buttons/AppText";
 import ModalNotification from "../modals/ModalNotification";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
-import { ENV_MODE, PHONE_NUMBER, PUBLIC_KEY, TOKEN } from "@env";
+import { ENV_MODE, PHONE_NUMBER, PRIVATE_KEY, PUBLIC_KEY, TOKEN , PRIVATE} from "@env";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
 
@@ -27,8 +27,9 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
   const { height, width } = useWindowDimensions();
+  const [errorMessage , setErrorMessage] = useState('')
 
-  console.log(ENV_MODE);
+  // console.log("priveta",PRIVATE);
 
   return (
     <View>
@@ -65,6 +66,10 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 PUBLIC_KEY
               );
               await saveToSecureStorage(
+                SecureStorageVariablesEnum.PRIVATE_KEY,
+                PRIVATE
+              );
+              await saveToSecureStorage(
                 SecureStorageVariablesEnum.TOKEN,
                 TOKEN
               );
@@ -87,6 +92,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   setShowLoading(false);
 
                   setShowError(true);
+                  setErrorMessage(response?.message)
                   console.log(response);
                 }
               })
@@ -115,7 +121,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               ) : null}
               {showError ? (
                 <ModalNotificationError
-                  title="Error Occured while connecting !"
+                  message={errorMessage}
+                  title='error'
                   setShowError={setShowError}
                 />
               ) : null}
@@ -203,7 +210,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FDFDFD",
     borderRadius: 5,
     borderWidth: 1,
-    height: "35%",
+    height: "40%",
     width: "70%",
     alignSelf: "center",
     padding: 5,

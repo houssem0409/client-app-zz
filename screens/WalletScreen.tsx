@@ -55,7 +55,17 @@ const WalletScreen = () => {
   };
 
   const handleHideNotifClick = () => setshowNotification(false);
-
+  function convertToShortNumber(num) {
+    if (num >= 1000 && num < 1000000) {
+      return (num / 1000).toFixed(3) + "k";
+    } else if (num >= 1000000 && num < 1000000000) {
+      return (num / 1000000).toFixed(1) + "m";
+    } else if (num >= 1000000000 && num < 1000000000000) {
+      return (num / 1000000000).toFixed(1) + "b";
+    } else {
+      return num.toString();
+    }
+  }
   return (
     <View
       style={{
@@ -81,7 +91,7 @@ const WalletScreen = () => {
       <View style={styles.walletDetailsContainer}>
         <View style={styles.walletMoneyContainer}>
           <AppText fontWeight={700} fontSize={70} numberOfLines={1}>
-            {walletSold.toFixed(3)}
+            {convertToShortNumber(walletSold)} 
           </AppText>
           <AppText fontWeight={700} fontSize={30}>
             DT

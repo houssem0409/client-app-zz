@@ -155,6 +155,7 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               Store: {
                 name: shortestLoaction?.store?.name,
+                phoneNumber : shortestLoaction?.store?.phoneNumber
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -222,7 +223,9 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: defaultStore?.store?.name,
+                name: currentStore?.store?.name,
+                phoneNumber: currentStore?.store?.phoneNumber
+                
               },
               OrderType: "pickup",
               deliveryFees: 0,
@@ -302,6 +305,7 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               Store: {
                 name: shortestLoaction.store.name,
+                phoneNumber : shortestLoaction.store.phoneNumber
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -316,8 +320,10 @@ export const PanierScreen = ({ navigation }: any) => {
         )
           .then((response) => {
             if (!response.success) {
+              console.log("response ===>" , response);
+              
               setErrorState(true);
-              setErrorMessage("You couldn't pass order !");
+              setErrorMessage(response.message);
               return;
             }
 
@@ -385,8 +391,12 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
+            console.log("response =================== 44444444", response);
+
             const order = response?.content;
             if (!response?.success) {
+              setErrorState(true);
+
               setErrorMessage(response?.message);
               return;
             }
@@ -432,8 +442,9 @@ export const PanierScreen = ({ navigation }: any) => {
       const publicKey = await getFromSecureStorage("publicKey");
       const privateKey = await getFromSecureStorage("privateKey");
       const amount = totalPrice(state);
-      const reciverPublicKey = defaultStore?.publicKey;
-
+      const reciverPublicKey = shortestLoaction?.publicKey;
+      console.log("shortestLoaction?.publicKey", privateKey);
+      
       transferToStore({
         senderPublicKey: publicKey,
         senderPrivateKey: privateKey,
@@ -446,8 +457,6 @@ export const PanierScreen = ({ navigation }: any) => {
             setErrorMessage("Error while sending Money ");
             return;
           } else {
-            console.log("hello");
-
             OrderWithWallet();
             setSuccessTransfer(true);
             setSuccessMessage(response.message);
@@ -557,7 +566,8 @@ export const PanierScreen = ({ navigation }: any) => {
         ) : null}
         {errorState ? (
           <ModalNotificationError
-            title={errorMessage}
+            title="error"
+            message={errorMessage}
             setShowError={setErrorState}
           />
         ) : null}
@@ -571,7 +581,8 @@ export const PanierScreen = ({ navigation }: any) => {
             Panier
           </AppText>
         </View>
-        {accountStatus.toUpperCase() == "VALID" ? (
+        {accountStatus.toUpperCase() == "VALID" ||
+        accountStatus.toUpperCase() == "" ? (
           state.length > 0 ? (
             <View style={{ width: "95%", alignSelf: "center" }}>
               <View

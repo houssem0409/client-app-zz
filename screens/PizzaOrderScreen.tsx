@@ -221,14 +221,15 @@ export const PizzaOrderScreen = () => {
                 onPress={doAddProductToBasket}
                 title={"Ajouter à mon panier"}
                 color={themeColors.primaryColor}
-                textColor={themeColors.whiteColor}
+                textColor={sellingType == "delivery" ? themeColors.TextColor : themeColors.whiteColor}
                 fontSize={20}
                 fontWeigth={700}
                 style={[
                   sellingType == "delivery"
                     ? {
-                        backgroundColor: themeColors.primaryRedColor,
-                        borderColor: themeColors.primaryRedColor,
+                        backgroundColor: themeColors.yellowGold,
+                        borderColor: themeColors.yellowGold,
+                        
                       }
                     : {
                         backgroundColor: themeColors.primaryRedColor,

@@ -32,7 +32,17 @@ const HomeHeader = ({ showTotal }: any) => {
 
     return data;
   };
-
+  function convertToShortNumber(num) {
+    if (num >= 1000 && num < 1000000) {
+      return (num / 1000).toFixed(1) + "k";
+    } else if (num >= 1000000 && num < 1000000000) {
+      return (num / 1000000).toFixed(1) + "m";
+    } else if (num >= 1000000000 && num < 1000000000000) {
+      return (num / 1000000000).toFixed(1) + "b";
+    } else {
+      return num.toString();
+    }
+  }
   const getMyPhone = async () => {
     const data = await getFromSecureStorage("phoneNumber");
     return data;
@@ -44,7 +54,7 @@ const HomeHeader = ({ showTotal }: any) => {
           if (res != null) {
             if (data?.phoneNumber == res) {
               saveToSecureStorage("accountStatus", data?.Status);
-              setStatus(data?.Status)
+              setStatus(data?.Status);
             }
           }
         });
@@ -147,7 +157,7 @@ const HomeHeader = ({ showTotal }: any) => {
                   fontWeight={700}
                   style={styles.WalletTotalText}
                 >
-                  {sold.toString().substring(0, 6)} Dt
+                  {convertToShortNumber(sold)} DT
                 </AppText>
               </View>
             </Pressable>

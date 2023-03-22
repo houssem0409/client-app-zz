@@ -24,8 +24,12 @@ export const postPhoneNumber = (data: object) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -41,8 +45,14 @@ export const verifCode = (data: object) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 export const getAddresses = (phoneNumber: any, token: any) => {
@@ -57,8 +67,13 @@ export const getAddresses = (phoneNumber: any, token: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -75,8 +90,13 @@ export const addAddress = (data: object, token: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -92,8 +112,13 @@ export const deleteAddress = (id: string, phone: string, token: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -110,8 +135,13 @@ export const updateAddress = (id: string, phone: object, token: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -128,9 +158,15 @@ export const addInfoProfile = (data: object, token: any) => {
   })
     .then((response) => {
       return response.json();
+      
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -146,8 +182,13 @@ export const getProfileInfo = (phoneNumber: string, token: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -166,8 +207,13 @@ export const getPizzaCatalogue = () => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -183,8 +229,13 @@ export const getPizzaBySize = (name: string, size: string) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -201,8 +252,13 @@ export const getSolde = (data: any, token: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -219,7 +275,12 @@ export const cancelOrderStatus = (data: any, token: any, id: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };

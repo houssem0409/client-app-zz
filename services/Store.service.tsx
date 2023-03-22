@@ -12,8 +12,13 @@ export const getAllStores = () => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };
 
@@ -32,7 +37,12 @@ export const transferToStore = (data) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };

@@ -25,7 +25,12 @@ export const getListIngrediant = (type: any) => {
     .then((response) => {
       return response.json();
     })
-    .catch((err) => {
-      console.log(err.message);
+    .catch((error) => {
+      console.log(error);
+      return {
+        success : false,
+        message : "problème de connexion ! "
+
+      }
     });
 };

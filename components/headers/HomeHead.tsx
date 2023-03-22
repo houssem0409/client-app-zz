@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
   paragraphe: {
     fontSize: 10,
     fontWeight: "400",
-    width: "78%",
+    width: "70%",
   },
   textView: {
     justifyContent: "center",

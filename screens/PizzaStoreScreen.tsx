@@ -18,8 +18,7 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
-  store : {
-
+  store: {
     id: string;
     phoneNumber: string;
     name: string;
@@ -27,8 +26,8 @@ interface CStore {
       name: string;
       latitude: number;
       longtitude: number;
-    }
-  }
+    };
+  };
 }
 export const PizzaStoreScreen = () => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
@@ -44,8 +43,6 @@ export const PizzaStoreScreen = () => {
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
-   
-   
 
   const doGetAllStores = () => {
     getAllStores()
@@ -65,8 +62,7 @@ export const PizzaStoreScreen = () => {
     doGetAllStores();
   }, [isFocused]);
 
-
-  
+  console.log("shotest loc", storeList[0]?.store?.adresses);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -76,7 +72,7 @@ export const PizzaStoreScreen = () => {
             <HomeHeader showTotal={false} />
           </View>
           <View testID="Pizza-store-head-test-id" style={styles.head}>
-          <HomeHead
+            <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
@@ -94,26 +90,33 @@ export const PizzaStoreScreen = () => {
                 longitudeDelta: 0.0421,
               }}
             >
-              {storeList.length > 0 ?
-              storeList.map((store, index) => (
-                // <View></View>
-                <Marker
-                  key={index}
-                  coordinate={{
-                    latitude: store?.store?.adresses?.latitude == null ? 0 : store?.store?.adresses?.latitude ,
-                    longitude: store?.store?.adresses?.longtitude == null ? 0 : store?.store?.adresses?.longtitude,
-                  }}
-                  title={store?.store?.name}
-                  description={store?.store?.adresses?.name}
-                  pinColor="green"
-                  style={{ height: 20, width: 20 }}
-                >
-                  <Image
-                    source={require("./../assets/BackgroundImage.png")}
-                    style={{ height: 35, width: 35, resizeMode: "contain" }}
-                  />
-                </Marker>
-              )): (<></>)}
+              {storeList.length > 0 ? (
+                storeList.map((store, index) => {
+                  // <View></View>
+                  console.log("store ======", store?.store?.adresses?.latitude);
+
+                  return (
+                    <Marker
+                      key={index}
+                      coordinate={{
+                        latitude: store?.store?.adresses?.latitude,
+                        longitude: store?.store?.adresses?.longtitude,
+                      }}
+                      title={store?.store?.name}
+                      description={store?.store?.adresses?.name}
+                      pinColor="green"
+                      style={{ height: 20, width: 20 }}
+                    >
+                      <Image
+                        source={require("./../assets/pin-store.png")}
+                        style={{ height: "100%" , width: "100%", resizeMode: "contain" }}
+                      />
+                    </Marker>
+                  );
+                })
+              ) : (
+                <></>
+              )}
             </MapView>
           </View>
         </View>
@@ -139,6 +142,7 @@ export const PizzaStoreScreen = () => {
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
+        style={{width : "95%" , alignSelf : "center"  , marginHorizontal : "2.5%"}}
       >
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (
