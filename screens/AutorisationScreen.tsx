@@ -57,7 +57,7 @@ function AutorisationScreen(): React.ReactElement {
             }}
           >
             <Pressable
-              style={{ height: 80, width: "30%", alignSelf: "flex-end" }}
+              style={{ height: 80, width: "30%", alignSelf: "flex-end", justifyContent : "center" }}
               onPress={() => navigation.navigate("Register")}
             >
               <Text style={{ alignSelf: "center" }}>Passer</Text>

@@ -30,10 +30,10 @@ const Ingredient = ({
   const height = dimension.height * INGREDIENT_SCALE;
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS);
 
-  const theta = (index * 2 * Math.PI ) / 70;
+  const theta = (index * 2 * Math.PI) / 40;
   const { x, y } = polar2Canvas(
     { radius, theta },
-    { x: PIZZA_SIZE / 7 - width, y: PIZZA_SIZE_HEIGHT / 6 }
+    { x: PIZZA_SIZE / 7 - width, y: PIZZA_SIZE_HEIGHT / 7 }
   );
   const side1 = Math.round(Math.random()) === 0 ? -1 : 1;
   const side2 = Math.round(Math.random()) === 0 ? -1 : 1;

@@ -68,9 +68,8 @@ export const OrderAcceptedScreen = () => {
       ) : null}
       {errorCancel ? (
         <ModalNotificationError
-          title={errorMessage}
-          setShowError={setErrorCancel}
-        />
+          title="error"
+          setShowError={setErrorCancel} message={errorMessage}        />
       ) : null}
 
       <View testID="screen-container-test-id" style={styles.container}>

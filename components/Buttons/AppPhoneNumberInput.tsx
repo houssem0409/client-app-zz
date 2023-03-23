@@ -81,7 +81,8 @@ function AppPhoneNumberInput({
         onSubmitEditing: onSubmitEditing,
       }}
       textInputStyle={{
-        fontSize: 16,
+        fontSize: 15,
+        lineHeight : 24,
         fontFamily: font[400],
         color: textInputColor.selected
           ? themeColors.TextColor

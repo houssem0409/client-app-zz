@@ -12,6 +12,7 @@ import Geocoder from "react-native-geocoding";
 import { Icon } from "react-native-vector-icons/Icon";
 import IconClose from "react-native-vector-icons/AntDesign";
 import Spinner from "react-native-loading-spinner-overlay/lib";
+import AppButton from "../Buttons/AppButton";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -58,17 +59,20 @@ const ModalAddAddress = ({
     const token = await getFromSecureStorage("token");
 
     if (listAddresses.length > 0) {
-      addAddress({
-        phoneNumber: phone,
-        adresses: [
-          {
-            name: address,
-            isSelected: false,
-            latitude: region.latitude,
-            longtitude: region.longitude,
-          },
-        ],
-      } , token)
+      addAddress(
+        {
+          phoneNumber: phone,
+          adresses: [
+            {
+              name: address,
+              isSelected: false,
+              latitude: region.latitude,
+              longtitude: region.longitude,
+            },
+          ],
+        },
+        token
+      )
         .then((response) => {
           if (response.success) {
             setShowSuccess(true);
@@ -83,17 +87,20 @@ const ModalAddAddress = ({
     } else {
       const token = await getFromSecureStorage("token");
 
-      addAddress({
-        phoneNumber: phone,
-        adresses: [
-          {
-            name: address,
-            isSelected: true,
-            latitude: region.latitude,
-            longtitude: region.longitude,
-          },
-        ],
-      } , token)
+      addAddress(
+        {
+          phoneNumber: phone,
+          adresses: [
+            {
+              name: address,
+              isSelected: true,
+              latitude: region.latitude,
+              longtitude: region.longitude,
+            },
+          ],
+        },
+        token
+      )
         .then((response) => {
           if (response.success) {
             setShowSuccess(true);
@@ -279,14 +286,23 @@ const ModalAddAddress = ({
                 />
               </MapView>
 
-              <Pressable
+              {/* <Pressable
                 testID="btn-save-add-address-test-id"
                 style={styles.btnSavePressable}
                 onPress={() => submitAddress()}
-              >
+                >
                 <Text style={styles.btnSaveText}>Save</Text>
-              </Pressable>
+              </Pressable> */}
             </View>
+            <AppButton
+              title="Sauvegarder"
+              style={styles.btnSavePressable}
+              fontSize={20}
+              fontWeigth={700}
+              textColor={themeColors.whiteColor}
+
+
+            />
           </View>
         </View>
       </View>
@@ -316,19 +332,17 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   btnSavePressable: {
-    height: 48,
-    width: "90%",
     alignSelf: "center",
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
     bottom: 0,
-
     borderRadius: 6,
     borderColor: themeColors.btnGreen,
     borderStyle: "solid",
     alignItems: "center",
     marginTop: 40,
     borderWidth: 2,
+    width : "100%",
   },
   btnSaveText: {
     fontSize: 20,

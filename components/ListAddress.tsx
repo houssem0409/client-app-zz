@@ -32,7 +32,7 @@ const ListAddress = ({
         >
           <PlusIcon name="plus" size={18} />
           <AppText fontSize={14} fontWeight={700}>
-            Add address
+            Ajouter
           </AppText>
         </Pressable>
       </View>
@@ -57,7 +57,7 @@ const ListAddress = ({
                 fontWeight={700}
                 color={themeColors.grayBorderInput}
               >
-                other address
+                autre adresses
               </AppText>
               {data?.length > 0 ? (
                 data.map(

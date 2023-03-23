@@ -15,7 +15,7 @@ const SelectedAddressCard = ({ add }: CAddress) => {
         fontWeight={700}
         color={themeColors.grayBorderInput}
       >
-        Selcted address
+        adresse sélectionné
       </AppText>
       <Pressable style={styles.container}>
         <View>

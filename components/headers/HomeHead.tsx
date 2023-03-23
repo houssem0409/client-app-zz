@@ -50,9 +50,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
-  console.log("====================================");
-  console.log("address srore ===>", addressStore);
-  console.log("====================================");
+
   const getAddressFromApi = async (latitude: number, longitude: number) => {
     try {
       const response = await fetch(

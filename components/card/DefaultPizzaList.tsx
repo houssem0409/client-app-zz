@@ -11,6 +11,7 @@ interface props {
   setSelectedPizza: (arg: any) => void;
   catalogue: Pizza[];
   setModalFavoriteHidden: (arg: boolean) => void;
+  setHideTextFavoris: (args: boolean) => void;
 }
 
 const DefaultPizzaList = ({
@@ -19,8 +20,8 @@ const DefaultPizzaList = ({
   setSelectedPizza,
   catalogue,
   setModalFavoriteHidden,
-}: props) => {
-  const [hideTextFavoris, setHideTextFavoris] = useState<boolean>(false);
+  setHideTextFavoris,
+}: any) => {
   const renderItem = ({ item }: any) => {
     return (
       <View style={{ width: "80%", margin: 5 }}>
@@ -88,65 +89,6 @@ const DefaultPizzaList = ({
             height: "90%",
           }}
         />
-      </View>
-      {!hideTextFavoris ? (
-        <View
-          style={{
-            height: 44,
-            width: "28%",
-            position: "absolute",
-            zIndex: 2,
-            justifyContent: "flex-end",
-            alignContent: "flex-end",
-            alignSelf: "flex-end",
-            bottom: 0,
-            paddingRight: 10,
-          }}
-        >
-          <View
-            style={{
-              width: "100%",
-              height: "100%",
-              backgroundColor: "#FFF5E1",
-              justifyContent: "center",
-              borderRadius: 40,
-              alignItems: "flex-start",
-              paddingLeft: 10,
-            }}
-          >
-            <Text>Favoris</Text>
-          </View>
-        </View>
-      ) : (
-        <></>
-      )}
-
-      <View
-        style={{
-          height: 44,
-          width: "12%",
-          position: "absolute",
-          zIndex: 3,
-          justifyContent: "flex-end",
-          alignContent: "flex-end",
-          alignSelf: "flex-end",
-          bottom: 0,
-          paddingRight: 10,
-        }}
-      >
-        <Pressable
-          style={{
-            width: "100%",
-            height: "100%",
-            backgroundColor: "#FEBF3F",
-            justifyContent: "center",
-            borderRadius: 40,
-            alignItems: "center",
-          }}
-          onPress={() => setModalFavoriteHidden(true)}
-        >
-          <Icon name="star" size={22} color="white" />
-        </Pressable>
       </View>
     </View>
   );

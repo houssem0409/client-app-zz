@@ -76,7 +76,6 @@ export default function TabNavigation() {
                   screen: "PanierHome",
                 })
               }
-              hitSlop={50}
             >
               <IconBasket name="shoppingcart" color="black" size={26} />
               <View

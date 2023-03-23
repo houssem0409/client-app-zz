@@ -118,7 +118,7 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
                 textAlign: "center",
               }}
             >
-              Are you sure to switch to {sellingType} ! you will lose your order
+              Are you sure to switch to {sellingType == "delivery" ? "pickup" : "delivery" } ! you will lose your order
             </AppText>
           </View>
           <View

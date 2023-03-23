@@ -1,10 +1,12 @@
 import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Image, Pressable, Text, View, StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
 import { string } from "yup";
 import Pizza from "../../utils/interfaces/Pizza";
 import { Store } from "../../utils/mock/PizzaClientDataList";
 import { themeColors } from "../../utils/Theme/Colors";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 
 interface CStore {
@@ -19,60 +21,83 @@ interface CStore {
 }
 interface COrder {
   order: {
-    order : {
-
-    
-    Order: {
-      id: string;
-      orderNumber: string;
-      deliveredBy: string;
-      Client: {
-        FullName: string;
-        phoneNumber: string;
-        address: {
-          name: string;
-          latitude: number;
-          longtitude: number;
+    order: {
+      Order: {
+        id: string;
+        orderNumber: string;
+        deliveredBy: string;
+        Client: {
+          FullName: string;
+          phoneNumber: string;
+          address: {
+            name: string;
+            latitude: number;
+            longtitude: number;
+          };
         };
+        Store: CStore;
+        isPaid: boolean;
+        deliveryFees: number;
+        totalCost: number;
+        Status: string;
+        createdAt: string;
+        updatedAt: string;
+        orderLine: [
+          {
+            id: string;
+            orderNumber: string;
+            product: [Pizza];
+          }
+        ];
+        OrderType: any;
+        estimatedDeliverytime: number;
       };
-      Store: CStore;
-      isPaid: boolean;
-      deliveryFees: number;
-      totalCost: number;
-      Status: string;
-      createdAt: string;
-      updatedAt: string;
-      orderLine: [
-        {
-          id: string;
-          orderNumber: string;
-          product: [Pizza];
-        }
-      ];
-      OrderType: any;
-      estimatedDeliverytime: number;
     };
-  }
-}
+  };
 }
 
-const OrderAcceptedCard = ({ order }: COrder) => {
+const OrderAcceptedCard = ({ order }: any) => {
   const navigation: any = React.useContext(NavigationContext);
+  const {
+    setSellingType,
+    sellingType,
+    userData,
+    setUserData,
+    selectedTab,
+    setSelectedTab,
+  } = React.useContext(TodoContext) as TodoContextType;
+  // const state = useSelector(
+  //   (state: any) => state.entities.invoiceSlice.product
+  // );
+
   return (
     <View testID="OrderAccepted-test-id">
       <View style={styles.OrderAcceptedTitleWrapper}>
         <View style={styles.OrderAcceptedCircle}></View>
         <AppText fontSize={22} fontWeight={700}>
-          Order Accepted
+          commande acceptée
         </AppText>
       </View>
       <View style={styles.OrderAcceptedAddress}>
-        <AppText fontSize={16} fontWeight={700}>
-          Delivery Address
-        </AppText>
-        <AppText fontSize={16} fontWeight={400}>
-          {order?.order?.Order?.Client?.address?.name}{" "}
-        </AppText>
+        {order?.order?.Order.OrderType == "delivery" ? (
+          <View>
+            <AppText fontSize={16} fontWeight={700}>
+              Adresse de livraison
+            </AppText>
+            <AppText fontSize={16} fontWeight={400}>
+              {order?.order?.Order?.Client?.address?.name}{" "}
+            </AppText>
+          </View>
+        ) : (
+          <View>
+            <AppText fontSize={16} fontWeight={700}>
+            Adresse de ramassage
+            </AppText>
+            <AppText fontSize={16} fontWeight={400}>
+              {order?.order?.Order?.Store?.address?.name}{" "}
+            </AppText>
+          </View>
+        )}
       </View>
 
       <Pressable
@@ -80,7 +105,7 @@ const OrderAcceptedCard = ({ order }: COrder) => {
         style={styles.OrderAcceptedButtonTrack}
         onPress={() => navigation.navigate("OrderTracking")}
       >
-        <Text style={styles.TrackOrderText}>Track Order</Text>
+        <Text style={styles.TrackOrderText}>Suivre la commande</Text>
         <View style={styles.TrackOrderImageWrapper}>
           <Image
             style={styles.TrackOrderImage}
