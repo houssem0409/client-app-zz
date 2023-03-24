@@ -80,6 +80,9 @@ const HomeHeader = ({ showTotal }: any) => {
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   console.log("status ===>", status);
 
@@ -97,7 +100,7 @@ const HomeHeader = ({ showTotal }: any) => {
         >
           <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
         </Pressable>
-        {showTotal && status.toUpperCase() == "VALID" ? (
+        {showTotal && stateStatus.toUpperCase() == "VALID" ? (
           <View
             style={[
               sellingType == "delivery"
@@ -111,7 +114,7 @@ const HomeHeader = ({ showTotal }: any) => {
               {totalPriceInHeader(state).substring(0, 6)} DT
             </AppText>
           </View>
-        ) : status.toUpperCase() == "BLOCKED" ? (
+        ) : stateStatus.toUpperCase() == "BLOCKED" ? (
           <View style={{ width: "45%" }}>
             <AppText color="red" fontSize={10}>
               Votre compte est bloquéee
@@ -120,7 +123,7 @@ const HomeHeader = ({ showTotal }: any) => {
         ) : (
           <></>
         )}
-        {status.toUpperCase() == "VALID" && myToken != "" ? (
+        {stateStatus.toUpperCase() == "VALID" && myToken != "" ? (
           <View
             style={{ width: "30%", height: "100%", justifyContent: "center" }}
           >
@@ -162,7 +165,7 @@ const HomeHeader = ({ showTotal }: any) => {
               </View>
             </Pressable>
           </View>
-        ) : status.toUpperCase() == "BLOCKED" ? (
+        ) : stateStatus.toUpperCase() == "BLOCKED" ? (
           <View
             style={{
               width: "32%",

@@ -29,6 +29,7 @@ import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import getWalletSolde from "../services/wallet-steps/get-wallet-solde";
 import LottieView from "lottie-react-native";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -155,7 +156,7 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               Store: {
                 name: shortestLoaction?.store?.name,
-                phoneNumber : shortestLoaction?.store?.phoneNumber
+                phoneNumber: shortestLoaction?.store?.phoneNumber,
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -224,8 +225,7 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               Store: {
                 name: currentStore?.store?.name,
-                phoneNumber: currentStore?.store?.phoneNumber
-                
+                phoneNumber: currentStore?.store?.phoneNumber,
               },
               OrderType: "pickup",
               deliveryFees: 0,
@@ -305,7 +305,7 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               Store: {
                 name: shortestLoaction.store.name,
-                phoneNumber : shortestLoaction.store.phoneNumber
+                phoneNumber: shortestLoaction.store.phoneNumber,
               },
               OrderType: "delivery",
               deliveryFees: 3,
@@ -320,8 +320,8 @@ export const PanierScreen = ({ navigation }: any) => {
         )
           .then((response) => {
             if (!response.success) {
-              console.log("response ===>" , response);
-              
+              console.log("response ===>", response);
+
               setErrorState(true);
               setErrorMessage(response.message);
               return;
@@ -444,7 +444,7 @@ export const PanierScreen = ({ navigation }: any) => {
       const amount = totalPrice(state);
       const reciverPublicKey = shortestLoaction?.publicKey;
       console.log("shortestLoaction?.publicKey", privateKey);
-      
+
       transferToStore({
         senderPublicKey: publicKey,
         senderPrivateKey: privateKey,
@@ -584,7 +584,23 @@ export const PanierScreen = ({ navigation }: any) => {
         {accountStatus.toUpperCase() == "VALID" ||
         accountStatus.toUpperCase() == "" ? (
           state.length > 0 ? (
-            <View style={{ width: "95%", alignSelf: "center" }}>
+            <View style={{ width: "100%", alignSelf: "center" }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  width: "85%",
+                  alignSelf: "center",
+                }}
+              >
+                <AppText fontSize={14} fontWeight={400}>
+                  {state?.length} Items
+                </AppText>
+
+                <AppText color="red" fontSize={14} fontWeight={400}>
+                  vider le panier
+                </AppText>
+              </View>
               <View
                 testID="panier-card-test-id"
                 style={{ height: "50%", width: "100%" }}
@@ -772,19 +788,19 @@ const styles = StyleSheet.create({
     height: "10%",
   },
   orderTitle: {
-    height: "10%",
+    height: "5%",
     justifyContent: "center",
     alignItems: "center",
   },
 
   nextbtn: {
-    height: 40,
-    width: "84%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
     backgroundColor: themeColors.btnGreen,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
-    borderRadius: 6,
+    borderRadius: 10,
     borderWidth: 2,
     borderColor: themeColors.btnGreen,
   },

@@ -1,3 +1,4 @@
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
@@ -161,7 +162,7 @@ export const ProfileEditScreen = ({ route }: any) => {
           </View>
           <View style={styles.formwrapper}>
             <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
-              Complétez votre profile
+              Informations de profile
             </AppText>
 
             <Formik
@@ -194,11 +195,11 @@ export const ProfileEditScreen = ({ route }: any) => {
                   contentContainerStyle={{ height: "100%" }}
                 >
                   <View style={styles.viewform}>
-                    <View style={{ height: "80%", paddingBottom: 10 }}>
+                    <View style={{ height: "90%", paddingBottom: 10 }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
                         <View
                           style={{
-                            width: "75%",
+                            width: "90%",
                             alignSelf: "center",
                             marginBottom: 10,
                           }}
@@ -227,14 +228,14 @@ export const ProfileEditScreen = ({ route }: any) => {
                                 fontSize: 10,
                                 color: "red",
                                 alignSelf: "center",
-                                width: "70%",
+                                width: "85%",
                               }}
                             >
                               {errors?.fullName}
                             </Text>
                           )}
                         </View>
-                        <View style={{ width: "75%", alignSelf: "center" }}>
+                        <View style={{ width: "90%", alignSelf: "center" }}>
                           <AppText
                             fontSize={12}
                             fontWeight={400}
@@ -246,7 +247,7 @@ export const ProfileEditScreen = ({ route }: any) => {
                             +216 {route.params.phoneNumber}
                           </AppText>
                         </View>
-                        <View style={{ width: "75%", alignSelf: "center" }}>
+                        <View style={{ width: "90%", alignSelf: "center" }}>
                           <AppText
                             fontSize={12}
                             fontWeight={400}
@@ -321,14 +322,14 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   textinput: {
-    height: 40,
+    height: WINDOW_HEIGHT * 0.08,
     width: "100%",
     borderStyle: "solid",
-    borderRadius: 5,
+    borderRadius: 10,
     borderWidth: 2,
     alignSelf: "center",
     marginTop: 10,
-    padding: 5,
+    padding: 10,
     borderColor: "#A5A5A5",
   },
   submitadresse: {
@@ -357,11 +358,11 @@ const styles = StyleSheet.create({
     height: 480,
   },
   sauvegardecontainer: {
-    height: "50%",
-    width: "75%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
     borderStyle: "solid",
     borderWidth: 2,
-    borderRadius: 5,
+    borderRadius: 10,
     padding: 5,
     justifyContent: "center",
     alignSelf: "center",

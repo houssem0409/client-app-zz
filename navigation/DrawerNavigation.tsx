@@ -10,7 +10,7 @@ import { CommandesScreen } from "../screens/CommandesScreen";
 import TabNavigation from "./TabNavigation";
 import { ProfileScreen } from "../screens/ProfileScreen";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
-import WalletScreen  from "../screens/WalletScreen";
+import WalletScreen from "../screens/WalletScreen";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { PanierScreen } from "../screens/PanierScreen";
 import { RechargeScreen } from "../screens/RechargeScreen";
@@ -31,7 +31,7 @@ import { QrCodeScanner } from "../screens/QrCodeScanner";
 import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
 
 import { SafeAreaView, StyleSheet } from "react-native";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import {
@@ -53,7 +53,6 @@ const StackInnerHome = createStackNavigator();
 const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 const StackInnerPanier = createStackNavigator();
-
 
 // export function Root() {
 //   return (
@@ -100,59 +99,53 @@ function RootWallet() {
         component={QrCodeScanner}
         options={{ headerShown: false }}
       />
-       <StackInnerWallet.Screen
+      <StackInnerWallet.Screen
         name="RecieveFundsScreen"
         component={RecieveFundsScreen}
         options={{ headerShown: false }}
       />
-       <StackInnerWallet.Screen
+      <StackInnerWallet.Screen
         name="SendFundsScreen"
         component={SendFundsScreen}
         options={{ headerShown: false }}
       />
-       <StackInnerWallet.Screen
+      <StackInnerWallet.Screen
         name="TransactionsHistoryScreen"
         component={TransactionsHistory}
         options={{ headerShown: false }}
       />
-
-
     </StackInnerWallet.Navigator>
   );
 }
 
-
-
 function DrawerNavigation({ navigation }: any) {
   const { setSellingType, sellingType, userData, setUserData } =
     React.useContext(TodoContext) as TodoContextType;
-    const store = useStore() as Store;
-
-   
- 
+  const store = useStore() as Store;
 
   const gettWalletSolde = async () => {
-    const publicKey = await getFromSecureStorage('publicKey')
-    const token = await getFromSecureStorage('token')
-    getSolde({"publicKey" : publicKey}, token).then((response) => {
-        if(response.success){
-          const sold = response.content.sold
-          
+    const publicKey = await getFromSecureStorage("publicKey");
+    const token = await getFromSecureStorage("token");
+    getSolde({ publicKey: publicKey }, token)
+      .then((response) => {
+        if (response.success) {
+          const sold = response.content.sold;
+
           try {
             store.dispatch({
               type: "walletSlice/setSolde",
-              payload: sold ,
+              payload: sold,
             });
           } catch (error) {
             console.log("errorrrr ------------------------------------", error);
           }
         }
-    }).catch(error => {
-      console.log(error.message);
-  })
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
+  };
 
-    }
-  
   const getUserData = () => {
     getUser().then((response) => {
       setUserData(response);
@@ -161,7 +154,7 @@ function DrawerNavigation({ navigation }: any) {
 
   React.useEffect(() => {
     getUserData();
-    gettWalletSolde()
+    gettWalletSolde();
   }, []);
 
   const CustomSidebarMenu = (props: any) => {
@@ -169,19 +162,40 @@ function DrawerNavigation({ navigation }: any) {
 
     const getStatus = async () => {
       const data = await getFromSecureStorage("accountStatus");
-     return data
+      return data;
     };
 
     React.useEffect(() => {
       getStatus().then((res) => {
-        if(res?.toUpperCase() == "VALID"){
-          setStatus("Valid")
-        }else if (res?.toUpperCase() == "BLOCKED"){
-          setStatus("Blocked")
-
+        if (res?.toUpperCase() == "VALID") {
+          setStatus("Valid");
+        } else if (res?.toUpperCase() == "BLOCKED") {
+          setStatus("Blocked");
         }
-      })
+      });
     }, []);
+    const disconnectClick = async () => {
+      await deleteFromSecureStorage("token");
+      await deleteFromSecureStorage("publicKey");
+      await deleteFromSecureStorage("privateKey");
+      await deleteFromSecureStorage("accountStatus");
+      await deleteFromSecureStorage("phoneNumber");
+      try {
+        store.dispatch({
+          type: "accountStatusSlice/setStatus",
+          payload: { status: "" },
+        });
+      } catch (error) {
+        console.log("errorrrr ------------------------------------", error);
+      }
+
+      onSocketDisconnect();
+      navigation.navigate("Login");
+    };
+
+    const stateStatus = useSelector(
+      (state: Storage) => state.entities.accountStatusSlice.status
+    );
     return (
       <SafeAreaView style={{ flex: 1 }}>
         {/*Top Large Image */}
@@ -191,20 +205,12 @@ function DrawerNavigation({ navigation }: any) {
         />
         <DrawerContentScrollView {...props}>
           <DrawerItemList {...props} />
-          {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
+          {stateStatus.toUpperCase() == "VALID" ||
+          stateStatus.toUpperCase() == "BLOCKED" ? (
             <DrawerItem
               label="Déconnexion"
               allowFontScaling={true}
-              onPress={() => {
-                deleteFromSecureStorage("token");
-                deleteFromSecureStorage("publicKey");
-                deleteFromSecureStorage("privateKey");
-                deleteFromSecureStorage("accountStatus");
-                deleteFromSecureStorage("phoneNumber");
-
-                onSocketDisconnect()
-                navigation.navigate("Login");
-              }}
+              onPress={() => disconnectClick()}
             />
           ) : (
             <DrawerItem
@@ -219,6 +225,22 @@ function DrawerNavigation({ navigation }: any) {
       </SafeAreaView>
     );
   };
+  const [status, setStatus] = React.useState("");
+
+  const getStatus = async () => {
+    const data = await getFromSecureStorage("accountStatus");
+    return data;
+  };
+
+  React.useEffect(() => {
+    getStatus().then((res) => {
+      if (res?.toUpperCase() == "VALID") {
+        setStatus("Valid");
+      } else if (res?.toUpperCase() == "BLOCKED") {
+        setStatus("Blocked");
+      }
+    });
+  }, []);
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
   return (
@@ -236,11 +258,13 @@ function DrawerNavigation({ navigation }: any) {
         options={{ drawerLabel: "Commandes" }}
         component={CommandesScreen}
       />
-      <Drawer.Screen
-        name="RootWallet"
-        options={{ drawerLabel: "Wallet" }}
-        component={RootWallet}
-      />
+      {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
+        <Drawer.Screen
+          name="RootWallet"
+          options={{ drawerLabel: "Wallet" }}
+          component={RootWallet}
+        />
+      ) : null}
     </Drawer.Navigator>
   );
 }

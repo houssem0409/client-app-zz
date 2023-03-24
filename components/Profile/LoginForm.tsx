@@ -13,10 +13,20 @@ import AppText from "../Buttons/AppText";
 import ModalNotification from "../modals/ModalNotification";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
-import { ENV_MODE, PHONE_NUMBER, PRIVATE_KEY, PUBLIC_KEY, TOKEN , PRIVATE} from "@env";
+import {
+  ENV_MODE,
+  PHONE_NUMBER,
+  PRIVATE_KEY,
+  PUBLIC_KEY,
+  TOKEN,
+  PRIVATE,
+} from "@env";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { useStore } from "react-redux";
 
+import { Store } from "redux";
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
@@ -27,7 +37,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
   const { height, width } = useWindowDimensions();
-  const [errorMessage , setErrorMessage] = useState('')
+  const [errorMessage, setErrorMessage] = useState("");
+  const store = useStore() as Store;
 
   // console.log("priveta",PRIVATE);
 
@@ -76,7 +87,19 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               await saveToSecureStorage("accountStatus", "Valid");
               setShowSuccess(true);
               setShowLoading(false);
+              try {
+                store.dispatch({
+                  type: "accountStatusSlice/setStatus",
+                  payload: { status: "Valid" },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
               navigation.navigate("Autorisation");
+              return;
             }
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
@@ -92,7 +115,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   setShowLoading(false);
 
                   setShowError(true);
-                  setErrorMessage(response?.message)
+                  setErrorMessage(response?.message);
                   console.log(response);
                 }
               })
@@ -122,7 +145,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               {showError ? (
                 <ModalNotificationError
                   message={errorMessage}
-                  title='error'
+                  title="error"
                   setShowError={setShowError}
                 />
               ) : null}
@@ -156,7 +179,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     title={"Start"}
                     color={themeColors.primaryRedColor}
                     textColor={themeColors.whiteColor}
-                    fontSize={20}
+                    fontSize={22}
                     fontWeigth={700}
                     style={styles.button}
                     width="49%"
@@ -211,7 +234,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     borderWidth: 1,
     height: "40%",
-    width: "70%",
+    width: "90%",
     alignSelf: "center",
     padding: 5,
     textAlign: "center",
@@ -232,8 +255,8 @@ const styles = StyleSheet.create({
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.primaryRedColor,
-    height: 40,
-    width: "70%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
     borderRadius: 5,

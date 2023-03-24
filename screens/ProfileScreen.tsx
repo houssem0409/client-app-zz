@@ -9,6 +9,7 @@ import { user } from "../utils/mock/IngrediantFakeData";
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 export const ProfileScreen = ({ navigation }: any) => {
   const [profileInfo, setProfileInfo] = useState({
@@ -23,13 +24,15 @@ export const ProfileScreen = ({ navigation }: any) => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getProfileInfo(phone , token).then((response) => {
-      if (response.success) {
-        setProfileInfo(response.content.client);
-      }
-    }).catch(error => {
-      console.log(error);
-  })
+    getProfileInfo(phone, token)
+      .then((response) => {
+        if (response.success) {
+          setProfileInfo(response.content.client);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
   useEffect(() => {
     doGetProfileInfo();
@@ -62,14 +65,16 @@ export const ProfileScreen = ({ navigation }: any) => {
           </AppText>
           <Pressable
             testID="Profile-screen-btn-edit-test-id"
-            onPress={() => navigation.navigate("ProfileEdit" , profileInfo)}
+            onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
           >
             <IconPencil name="edit-3" size={22} />
           </Pressable>
         </View>
         <ScrollView>
           <View style={styles.textView}>
-            <AppText fontSize={12} fontWeight={400}  style={styles.label}>username </AppText>
+            <AppText fontSize={12} fontWeight={400} style={styles.label}>
+              Nom et Prénom
+            </AppText>
             <AppText
               testID="Profile-screen-name-test-id"
               fontSize={16}
@@ -80,7 +85,9 @@ export const ProfileScreen = ({ navigation }: any) => {
             </AppText>
           </View>
           <View style={styles.textView}>
-          <AppText fontSize={12} fontWeight={400}  style={styles.label}>Téléphone </AppText>
+            <AppText fontSize={12} fontWeight={400} style={styles.label}>
+              Téléphone{" "}
+            </AppText>
 
             <AppText
               testID="Profile-screen-phone-test-id"
@@ -92,7 +99,9 @@ export const ProfileScreen = ({ navigation }: any) => {
             </AppText>
           </View>
           <View style={styles.textView}>
-          <AppText fontSize={12} fontWeight={400}  style={styles.label}>email </AppText>
+            <AppText fontSize={12} fontWeight={400} style={styles.label}>
+              Email{" "}
+            </AppText>
 
             <AppText
               testID="Profile-screen-email-test-id"
@@ -103,7 +112,6 @@ export const ProfileScreen = ({ navigation }: any) => {
               {profileInfo.Email}
             </AppText>
           </View>
-         
         </ScrollView>
       </View>
     </View>
@@ -130,8 +138,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   textView: {
-    height: 48,
-    width: "80%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
     backgroundColor: themeColors.profileInputBgColor,
     margin: 10,
     justifyContent: "center",
@@ -143,22 +151,7 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
     elevation: 20,
   },
-  textViewAddress: {
-    height: 116,
-    width: "80%",
-    backgroundColor: themeColors.profileInputBgColor,
-    margin: 5,
-    justifyContent: "space-between",
-    display: "flex",
-    flexDirection: "row",
-    paddingLeft: 20,
-    borderRadius: 6,
-    shadowColor: "rgba(0, 0, 0, 0.160784)",
-    shadowOffset: { width: -2, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-    elevation: 20,
-  },
+
   textViewWrapper: {
     height: "100%",
     justifyContent: "center",
@@ -183,8 +176,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "700",
   },
-  label : {
-    lineHeight : 24,
-
-  }
+  label: {
+    lineHeight: 24,
+  },
 });

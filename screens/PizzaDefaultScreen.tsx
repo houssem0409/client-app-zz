@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal } from "react-native";
+import { StyleSheet, View, Modal, Pressable, Text } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -13,7 +13,9 @@ import Pizza from "../utils/interfaces/Pizza";
 import { useIsFocused } from "@react-navigation/native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import Icon from "react-native-vector-icons/AntDesign";
 import ModalSwitch from "../components/modals/ModalSwitch";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 export const PizzaDefaultScreen = () => {
   const [state, setState] = useState("size");
   const [modalhidden, setModalHidden] = useState(false);
@@ -28,7 +30,7 @@ export const PizzaDefaultScreen = () => {
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
-
+  const [hideTextFavoris, setHideTextFavoris] = useState(false);
 
   const doGetPizzaCatalogue = () => {
     getPizzaCatalogue()
@@ -46,11 +48,9 @@ export const PizzaDefaultScreen = () => {
 
   const store = useStore() as Store;
 
-  const dosetMyQuantity = (quantity : any) => {
-    
-    setMyQuantity(quantity)
-
-  }
+  const dosetMyQuantity = (quantity: any) => {
+    setMyQuantity(quantity);
+  };
 
   const resetStore = () => {
     try {
@@ -67,10 +67,9 @@ export const PizzaDefaultScreen = () => {
     resetStore();
   }
   useEffect(() => {
-    setMyQuantity(1)
+    setMyQuantity(1);
     doGetPizzaCatalogue();
   }, [isFocused]);
-
 
   return (
     <View style={{ flex: 1 }}>
@@ -92,7 +91,7 @@ export const PizzaDefaultScreen = () => {
           <View
             testID="Pizza-default-list-test-id"
             style={{
-              height: "75%",
+              height: "90%",
               justifyContent: "center",
               width: "100%",
               alignSelf: "center",
@@ -104,7 +103,68 @@ export const PizzaDefaultScreen = () => {
               sellingType={sellingType}
               setSelectedPizza={setSelectedPizza}
               setModalFavoriteHidden={setModalFavoriteHidden}
+              setHideTextFavoris={setHideTextFavoris}
             />
+            {!hideTextFavoris ? (
+              <View
+                style={{
+                  height: WINDOW_HEIGHT * 0.06,
+                  width: "28%",
+                  position: "absolute",
+                  zIndex: 2,
+
+                  justifyContent: "center",
+                  alignContent: "flex-end",
+                  alignSelf: "flex-end",
+                  marginRight: 10,
+                  bottom: 120,
+                }}
+              >
+                <View
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    backgroundColor: "#FFF5E1",
+                    justifyContent: "center",
+                    borderRadius: 40,
+                    alignItems: "flex-start",
+                    paddingLeft: 10,
+                  }}
+                >
+                  <Text>Favoris</Text>
+                </View>
+              </View>
+            ) : (
+              <></>
+            )}
+
+            <View
+              style={{
+                height: WINDOW_HEIGHT * 0.06,
+                width: WINDOW_HEIGHT * 0.06,
+                position: "absolute",
+                zIndex: 3,
+                justifyContent: "center",
+                alignContent: "flex-end",
+                alignSelf: "flex-end",
+                marginRight: 10,
+                bottom: 120,
+              }}
+            >
+              <Pressable
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  backgroundColor: "#FEBF3F",
+                  justifyContent: "center",
+                  borderRadius: 40,
+                  alignItems: "center",
+                }}
+                onPress={() => setModalFavoriteHidden(true)}
+              >
+                <Icon name="star" size={22} color="white" />
+              </Pressable>
+            </View>
           </View>
         </View>
       </View>
@@ -127,9 +187,7 @@ export const PizzaDefaultScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalEditAddress
-            setModelHiddenAddress={setModelHiddenAddress}
-          />
+          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
         </Modal>
       </View>
       <View testID="Pizza-topping-favorite-modal-test-id">
@@ -139,9 +197,7 @@ export const PizzaDefaultScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalFavorite
-            setModelHiddenAddress={setModalFavoriteHidden}
-          />
+          <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
         </Modal>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">

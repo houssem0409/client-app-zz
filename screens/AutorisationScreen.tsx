@@ -8,6 +8,7 @@ import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import socket from "../utils/socket/socket";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -57,7 +58,12 @@ function AutorisationScreen(): React.ReactElement {
             }}
           >
             <Pressable
-              style={{ height: 80, width: "30%", alignSelf: "flex-end", justifyContent : "center" }}
+              style={{
+                height: 80,
+                width: "30%",
+                alignSelf: "flex-end",
+                justifyContent: "center",
+              }}
               onPress={() => navigation.navigate("Register")}
             >
               <Text style={{ alignSelf: "center" }}>Passer</Text>
@@ -148,8 +154,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
     borderColor: themeColors.btnGreen,
-    height: 40,
-    width: "70%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
     borderWidth: 2,

@@ -19,6 +19,7 @@ import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
 import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 import { useSelector } from "react-redux";
 import ModalSwitch from "../components/modals/ModalSwitch";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = () => {
@@ -44,7 +45,7 @@ export const PizzaToppingScreen = () => {
             <HomeHeader showTotal={true} />
           </View>
           <View testID="Pizza-topping-head-test-id" style={styles.head}>
-          <HomeHead
+            <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
@@ -142,9 +143,7 @@ export const PizzaToppingScreen = () => {
               animationType="fade"
               testID="ModalPicker"
             >
-              <ModalEditAddress
-                setModelHiddenAddress={setModelHiddenAddress}
-              />
+              <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
             </Modal>
           </TouchableOpacity>
         </Modal>
@@ -156,9 +155,7 @@ export const PizzaToppingScreen = () => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalFavorite
-            setModelHiddenAddress={setModalFavoriteHidden}
-          />
+          <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
         </Modal>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
@@ -259,7 +256,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   startBtn: {
-    height: 40,
+    height: WINDOW_HEIGHT * 0.07,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",

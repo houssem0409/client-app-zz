@@ -18,8 +18,8 @@ const PizzaComposition = () => {
       style={styles.viewImageTopping}
     >
       <Image
-        style={{ height: "100%", width: "100%", resizeMode: "contain" }}
-        source={require("./../../assets/pizzaTopping.png")}
+        style={[{ resizeMode: "contain" }, styles.pizza]}
+        source={require("./../../assets/Bread_1.png")}
       />
       {state.length > 0 ? (
         state[0].toppings.map(
@@ -131,8 +131,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   pizza: {
-    width: PIZZA_SIZE,
-    height: PIZZA_SIZE,
+    width: "100%",
+    height: "100%",
   },
   plate: {
     ...StyleSheet.absoluteFillObject,

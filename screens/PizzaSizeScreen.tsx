@@ -17,6 +17,7 @@ import { Store } from "redux";
 import SizeButtons from "../components/SizeButtons";
 import { getPizzaBySize } from "../services/User.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }) => {
   const [state, setState] = useState("size");
@@ -42,67 +43,71 @@ export const PizzaSizeScreen = ({ route }) => {
     if (value.size == "Small" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       setPizzaPriceSize(value);
-      getPizzaBySize(currentPizza.name, value.size).then((response) => {
-        if (response.success) {
-          const newPizza = response.content.pizzas;
-          try {
-            newPizza.quantity = currentPizza.quantity
+      getPizzaBySize(currentPizza.name, value.size)
+        .then((response) => {
+          if (response.success) {
+            const newPizza = response.content.pizzas;
+            try {
+              newPizza.quantity = currentPizza.quantity;
 
-            store.dispatch({
-              type: "basketSlice/updatePizza",
-              payload: { currentPizza, newPizza },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
+              store.dispatch({
+                type: "basketSlice/updatePizza",
+                payload: { currentPizza, newPizza },
+              });
+            } catch (error) {
+              console.log("error redux store", error);
+            }
           }
-        }
-      }).catch(error => {
-        console.log(error);
-    })
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     } else if (value.size == "Medium" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       setPizzaPriceSize(value);
-      getPizzaBySize(currentPizza.name, value.size).then((response) => {
-        if (response.success) {
-          const newPizza = response.content.pizzas;
-          try {
-            newPizza.quantity = currentPizza.quantity
+      getPizzaBySize(currentPizza.name, value.size)
+        .then((response) => {
+          if (response.success) {
+            const newPizza = response.content.pizzas;
+            try {
+              newPizza.quantity = currentPizza.quantity;
 
-            store.dispatch({
-              type: "basketSlice/updatePizza",
-              payload: { currentPizza, newPizza },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
+              store.dispatch({
+                type: "basketSlice/updatePizza",
+                payload: { currentPizza, newPizza },
+              });
+            } catch (error) {
+              console.log("error redux store", error);
+            }
           }
-        }
-      }).catch(error => {
-        console.log(error);
-    })
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     }
     if (value.size == "Large" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       setPizzaPriceSize(value);
-      getPizzaBySize(currentPizza.name, value.size).then((response) => {
-        if (response.success) {
-          const newPizza = response.content.pizzas;
-          try {
-            newPizza.quantity = currentPizza.quantity
-            store.dispatch({
-              type: "basketSlice/updatePizza",
-              payload: { currentPizza, newPizza },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
+      getPizzaBySize(currentPizza.name, value.size)
+        .then((response) => {
+          if (response.success) {
+            const newPizza = response.content.pizzas;
+            try {
+              newPizza.quantity = currentPizza.quantity;
+              store.dispatch({
+                type: "basketSlice/updatePizza",
+                payload: { currentPizza, newPizza },
+              });
+            } catch (error) {
+              console.log("error redux store", error);
+            }
           }
-        }
-      }).catch(error => {
-        console.log(error);
-    })
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     }
   };
-
-
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
@@ -119,16 +124,15 @@ export const PizzaSizeScreen = ({ route }) => {
     }
   }, []);
 
-
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-size-container-test-id" style={[styles.container]}>
         <View style={{ height: "100%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-            <HomeHeader testId="Header" showTotal={true}  />
+            <HomeHeader testId="Header" showTotal={true} />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
-          <HomeHead
+            <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
@@ -166,7 +170,7 @@ export const PizzaSizeScreen = ({ route }) => {
 
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
-              title={"start"}
+              title={"suivant"}
               textColor={
                 sellingType == "delivery"
                   ? themeColors.whiteColor
@@ -198,9 +202,7 @@ export const PizzaSizeScreen = ({ route }) => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalEditAddress
-            setModelHiddenAddress={setModelHiddenAddress}
-          />
+          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
         </Modal>
       </View>
       <View testID="Pizza-size-modalFavorite-test-id">
@@ -210,9 +212,7 @@ export const PizzaSizeScreen = ({ route }) => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalFavorite
-            setModelHiddenAddress={setModalFavoriteHidden}
-          />
+          <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
         </Modal>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
@@ -307,8 +307,8 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   startBtn: {
-    height: 40,
-    width: "85%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
     justifyContent: "center",
     alignSelf: "center",
     marginTop: 20,

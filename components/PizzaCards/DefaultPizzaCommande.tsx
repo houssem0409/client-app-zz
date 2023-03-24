@@ -128,7 +128,6 @@ const DefaultPizzaCommande = ({
 
   useEffect(() => {
     setPizzaSize("Medium");
-
   }, []);
 
   return (
@@ -150,8 +149,10 @@ const DefaultPizzaCommande = ({
               loop
               style={{ alignSelf: "center", width: "100%", height: "60%" }}
             />
-            <View style={{ justifyContent : "center" , alignSelf : "center"}}>
-              <AppText fontSize={18} style={{textAlign : "center"}}>Votre commande ajouter au panier</AppText>
+            <View style={{ justifyContent: "center", alignSelf: "center" }}>
+              <AppText fontSize={16} style={{ textAlign: "center" }}>
+                votre commande a été ajoutée au panier
+              </AppText>
             </View>
           </View>
         </View>

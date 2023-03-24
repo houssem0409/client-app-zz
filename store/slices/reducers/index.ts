@@ -9,3 +9,4 @@ export { default as storeSlice } from "./storeSlice";
 export { default as favoriteSlice } from "./favoriteSlice";
 export { default as invoiceSlice } from "./invoiceSlice";
 export { default as addressSlice } from "./addressSlice";
+export { default as accountStatusSlice } from "./accountStatusSlice";

@@ -1,6 +1,9 @@
 import React, { memo, useEffect, useState } from "react";
 import { View, Image } from "react-native";
-import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  withTiming,
+} from "react-native-reanimated";
 import { mix, polar2Canvas } from "react-native-redash";
 import {
   INGREDIENT_SCALE,
@@ -30,20 +33,24 @@ const Ingredient = ({
   const height = dimension.height * INGREDIENT_SCALE;
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS);
 
-  const theta = (index * 2 * Math.PI) / 40;
+  const theta = (index * 2 * Math.PI) / total;
   const { x, y } = polar2Canvas(
     { radius, theta },
-    { x: PIZZA_SIZE / 7 - width, y: PIZZA_SIZE_HEIGHT / 7 }
+    { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE / 2.5 - height / 3 }
   );
-  const side1 = Math.round(Math.random()) === 0 ? -1 : 1;
-  const side2 = Math.round(Math.random()) === 0 ? -1 : 1;
+
+  console.log("====================================");
+  console.log(x, y);
+  console.log("====================================");
+  const side1 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
+  const side2 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
   const style = useAnimatedStyle(() => ({
     opacity: mix(progress.value * 2, 0, 1),
     transform: [
       { translateX: x },
       { translateY: y },
-      { translateX: mix(progress.value, (side1 * PIZZA_SIZE) / 4, 0) },
-      { translateY: mix(progress.value, (side2 * PIZZA_SIZE_HEIGHT) / 3, 0) },
+      { translateX: mix(progress.value, (side1 * PIZZA_SIZE) / 2, 0) },
+      { translateY: mix(progress.value, (side2 * PIZZA_SIZE) / 2, 0) },
       { scale: mix(progress.value, 3, 1.4) },
     ],
   }));

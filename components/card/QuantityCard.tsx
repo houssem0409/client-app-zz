@@ -7,6 +7,7 @@ import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useEffect } from "react";
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 interface props {
   setMyQuantity: (arg: number) => void;
   sellingType: string;
@@ -30,8 +31,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
-  }
-
+  };
 
   const plusPress = () => {
     try {
@@ -45,7 +45,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
-  }
+  };
   useEffect(() => {
     if (state.length > 0) {
       setMyQuantity(state[0].quantity);
@@ -70,7 +70,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
         ]}
         width="49%"
       />
-      <AppText fontSize={18} fontWeight={700}>
+      <AppText fontSize={18} fontWeight={700} style={{ marginHorizontal: 10 }}>
         {myQuantity}
       </AppText>
       <AppButton
@@ -109,9 +109,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   moinsBtn: {
-    height: 22,
-    width: 22,
-    borderRadius: 10,
+    height: WINDOW_HEIGHT * 0.04,
+    width: WINDOW_HEIGHT * 0.04,
+    borderRadius: (10 * WINDOW_HEIGHT) / 600,
     alignItems: "center",
     justifyContent: "center",
   },

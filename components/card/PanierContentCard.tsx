@@ -18,7 +18,7 @@ const PanierContentCard = ({ ProductListState }: any) => {
     setSelectedTab,
   } = React.useContext(TodoContext) as TodoContextType;
   return (
-    <View style={{height : "100%"}}>
+    <View style={{ height: "100%" }}>
       <ScrollView
         testID="items-wrapper-id"
         showsVerticalScrollIndicator={false}

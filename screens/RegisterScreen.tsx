@@ -22,6 +22,7 @@ import Icon from "react-native-vector-icons/AntDesign";
 import { TextInput } from "react-native-gesture-handler";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import AddAddress from "../components/AddAddress";
+import { useWindowDimensions } from "react-native";
 import ModalAddAddress from "../components/modals/ModalAddAddress";
 import {
   addInfoProfile,
@@ -29,8 +30,11 @@ import {
   getAddresses,
   updateAddress,
 } from "../services/User.service";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 const data = [{ address: "dfgtgtdgtdg", selcted: true }];
+
 function RegisterScreen() {
+  const { height, width } = useWindowDimensions();
   const [listAddresses, setListAddresses] = useState([]);
   const navigation: any = React.useContext(NavigationContext);
   const [phone, setPhone] = useState("");
@@ -170,7 +174,12 @@ function RegisterScreen() {
             }}
           >
             <Pressable
-              style={{ height: 80, width: "30%", alignSelf: "flex-end" }}
+              style={{
+                height: 80,
+                width: "30%",
+                alignSelf: "flex-end",
+                justifyContent: "center",
+              }}
               onPress={() => navigation.navigate("DrawerNavigation")}
             >
               <Text style={{ alignSelf: "center" }}>Passer</Text>
@@ -220,10 +229,10 @@ function RegisterScreen() {
                       <ScrollView showsVerticalScrollIndicator={false}>
                         <AppText
                           fontWeight={400}
-                          fontSize={12}
+                          fontSize={14}
                           style={styles.textDsec}
                         >
-                          FullName
+                          Nom et Prénom
                         </AppText>
                         <AppTextInput
                           testID="input-fullname-test-id"
@@ -241,7 +250,7 @@ function RegisterScreen() {
                               fontSize: 10,
                               color: "red",
                               alignSelf: "center",
-                              width: "70%",
+                              width: "85%",
                             }}
                           >
                             {errors.fullName}
@@ -271,7 +280,7 @@ function RegisterScreen() {
                               fontSize: 10,
                               color: "red",
                               alignSelf: "center",
-                              width: "70%",
+                              width: "85%",
                             }}
                           >
                             {errors.email}
@@ -358,18 +367,18 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   textinput: {
-    height: 40,
-    width: "75%",
+    height: WINDOW_HEIGHT * 0.092,
+    width: "90%",
     borderStyle: "solid",
-    borderRadius: 5,
+    borderRadius: 10,
     borderWidth: 2,
     alignSelf: "center",
-    padding: 5,
+    padding: 10,
     borderColor: "#A5A5A5",
   },
   textDsec: {
-    height: 30,
-    width: "75%",
+    height: 35,
+    width: "90%",
     alignSelf: "center",
     marginTop: 10,
     padding: 5,
@@ -401,11 +410,11 @@ const styles = StyleSheet.create({
     height: 480,
   },
   sauvegardecontainer: {
-    height: "50%",
-    width: "75%",
+    height: WINDOW_HEIGHT * 0.092,
+    width: "90%",
     borderStyle: "solid",
     borderWidth: 2,
-    borderRadius: 5,
+    borderRadius: 10,
     padding: 5,
     justifyContent: "center",
     alignSelf: "center",

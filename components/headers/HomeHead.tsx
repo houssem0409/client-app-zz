@@ -166,6 +166,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       }
     }
   };
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
 
   console.log(sellingType);
 
@@ -192,7 +195,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             {sellingType == "delivery" ? delivery : pickup}
           </AppText>
           {sellingType == "delivery" ? (
-            isAuthenticated && addressStore?.name !== "" ? (
+            stateStatus !== "" && addressStore?.name !== "" ? (
               <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
                 {addressStore?.name}
               </AppText>
@@ -214,31 +217,22 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                   fontWeight={400}
                   style={styles.paragraphe}
                 >
-                  Veillez{" "}
                   <AppText
                     fontSize={10}
                     fontWeight={700}
                     style={styles.paragraphe}
                   >
-                    autoriser la localisation
+                    autoriser la localisation ?
                   </AppText>{" "}
-                  ou{" "}
-                  <AppText
-                    fontSize={10}
-                    fontWeight={700}
-                    style={styles.paragraphe}
-                  >
-                    entrez l'addresse
-                  </AppText>{" "}
-                  de livraison
                 </AppText>
                 <Pressable
                   style={{
-                    width: 60,
+                    width: 70,
                     height: 30,
                     backgroundColor: "pink",
                     justifyContent: "center",
                     borderRadius: 16,
+                    paddingHorizontal: 2,
                   }}
                   onPress={() => getLocation()}
                 >
@@ -251,7 +245,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                       textAlign: "center",
                     }}
                   >
-                    Autoriser
+                    OK
                   </AppText>
                 </Pressable>
               </View>
@@ -308,7 +302,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     width: "20%",
-    justifyContent: "space-evenly",
+    justifyContent: "center",
+    height: "100%",
   },
 
   pizzaView: {

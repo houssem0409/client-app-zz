@@ -1,18 +1,29 @@
 import { Formik } from "formik";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { View, StyleSheet, ImageBackground } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
 import LoginForm from "../components/Profile/LoginForm";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 
 function LoginScreen(): React.ReactElement {
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
-
+  const getPhone = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    return data;
+  };
+  useEffect(() => {
+    getPhone().then((response) => {
+      console.log("====================================");
+      console.log("response !!!", response);
+      console.log("====================================");
+    });
+  });
   return (
     <ImageBackground
       resizeMode="cover"

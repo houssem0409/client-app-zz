@@ -28,6 +28,7 @@ import { getPizzaBySize } from "../services/User.service";
 import { number, string } from "yup";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import AnimatedLottieView from "lottie-react-native";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 export const PizzaOrderScreen = () => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -76,7 +77,7 @@ export const PizzaOrderScreen = () => {
             type: "orderSlice/add",
             payload: { pizza: state },
           });
-          startAnimation()
+          startAnimation();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
         }
@@ -89,7 +90,7 @@ export const PizzaOrderScreen = () => {
             type: "orderSlice/add",
             payload: { pizza: [objCopy] },
           });
-          startAnimation()
+          startAnimation();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
         }
@@ -118,18 +119,18 @@ export const PizzaOrderScreen = () => {
     <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "100%" }}>
       {animation ? (
         <View style={[styles.container]}>
-              <View
-              testID="Pizza-order-screen-header-test-id"
-              style={styles.header}
-            >
-              <HomeHeader testId="Header" showTotal={true} />
-            </View>
-            <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
-              <HomeHead
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
-            </View>
+          <View
+            testID="Pizza-order-screen-header-test-id"
+            style={styles.header}
+          >
+            <HomeHeader testId="Header" showTotal={true} />
+          </View>
+          <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
+            <HomeHead
+              setModelHiddenAddress={setModelHiddenAddress}
+              setModalSwitch={setModalSwitch}
+            />
+          </View>
           <LottieView
             source={require("./../assets/lottie-animations/order-to-cart.json")}
             autoPlay
@@ -355,7 +356,7 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
   btnEdit: {
-    height: 33,
+    height: WINDOW_HEIGHT * 0.05,
     width: 106,
     borderRadius: 24,
     borderWidth: 0.6,
@@ -365,7 +366,7 @@ const styles = StyleSheet.create({
     borderColor: themeColors.quaternary,
   },
   btnsauvgarder: {
-    height: 33,
+    height: WINDOW_HEIGHT * 0.05,
     width: 215,
     borderRadius: 24,
     borderWidth: 0.6,
@@ -403,9 +404,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   addToBasketBtn: {
-    height: 50,
+    height: WINDOW_HEIGHT * 0.08,
     width: 263,
-    borderRadius: 6,
+    borderRadius: 10,
     borderStyle: "solid",
     borderWidth: 2,
     justifyContent: "center",
@@ -437,8 +438,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   startBtn: {
-    height: 40,
-    width: "70%",
+    height: WINDOW_HEIGHT * 0.05,
+    width: "90%",
     justifyContent: "center",
     backgroundColor: themeColors.primaryColor,
     alignSelf: "center",

@@ -40,6 +40,8 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [toggleValue, setToggleValue] = React.useState<boolean>(false);
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
+  const [currentStatus, setCurrentStatus] = React.useState<string>("");
+
   const [userData, setUserData] = React.useState<User>(user);
 
   return (

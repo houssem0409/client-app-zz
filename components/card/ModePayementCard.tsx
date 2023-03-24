@@ -7,6 +7,7 @@ import { themeColors } from "../../utils/Theme/Colors";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
 import { NavigationContext } from "@react-navigation/native";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -28,7 +29,20 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
       setTotalCoast(totalPrice(state));
     }
   }, [state]);
-
+  const getPhone = async () => {
+    const data = await getFromSecureStorage("phoneNumber");
+    return data;
+  };
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
+  const doRechargerBtnClick = () => {
+    if (stateStatus != "") {
+      navigation.navigate("RootWallet");
+    } else {
+      navigation.navigate("Login");
+    }
+  };
   return (
     <>
       <Pressable
@@ -77,7 +91,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
         <Pressable
           style={styles.Rechargebtn}
           testID="recharger-btn-test-id"
-          onPress={() => navigation.navigate("RootWallet")}
+          onPress={() => doRechargerBtnClick()}
         >
           <AppText fontSize={11} fontWeight={700} style={{ lineHeight: 13 }}>
             Recharger

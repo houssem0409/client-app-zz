@@ -1,10 +1,11 @@
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
 interface props {
   sellingType: string;
-  setIngrediantType: (args : string) => void
-  ingrediantType : string  
+  setIngrediantType: (args: string) => void;
+  ingrediantType: string;
 }
 
 const SelectedIngrediantButtons = ({
@@ -15,11 +16,11 @@ const SelectedIngrediantButtons = ({
   return (
     <View testID="container-test-id" style={styles.pressablesContainer}>
       <Pressable
-      testID="setLegume-btn-test-id"
+        testID="setLegume-btn-test-id"
         style={
           ingrediantType == "légumes"
             ? {
-                height: 40,
+                height: WINDOW_HEIGHT * 0.05,
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
@@ -31,7 +32,7 @@ const SelectedIngrediantButtons = ({
                 borderColor: "black",
               }
             : {
-                height: 40,
+                height: WINDOW_HEIGHT * 0.05,
                 width: 100,
                 alignSelf: "flex-start",
                 justifyContent: "center",
@@ -43,11 +44,11 @@ const SelectedIngrediantButtons = ({
         <Text style={styles.pressableText}>Légumes</Text>
       </Pressable>
       <Pressable
-      testID="setViande-btn-test-id"
+        testID="setViande-btn-test-id"
         style={
           ingrediantType == "viande"
             ? {
-                height: 40,
+                height: WINDOW_HEIGHT * 0.05,
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
@@ -59,7 +60,7 @@ const SelectedIngrediantButtons = ({
                 borderColor: "black",
               }
             : {
-                height: 40,
+                height: WINDOW_HEIGHT * 0.05,
                 width: 100,
                 alignSelf: "flex-start",
                 justifyContent: "center",
@@ -71,11 +72,11 @@ const SelectedIngrediantButtons = ({
         <Text style={styles.pressableText}>Viande</Text>
       </Pressable>
       <Pressable
-      testID="setCheese-btn-test-id"
+        testID="setCheese-btn-test-id"
         style={
           ingrediantType == "fromage"
             ? {
-                height: 40,
+                height: WINDOW_HEIGHT * 0.05,
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
@@ -87,7 +88,7 @@ const SelectedIngrediantButtons = ({
                 borderColor: "black",
               }
             : {
-                height: 40,
+                height: WINDOW_HEIGHT * 0.05,
                 width: 100,
                 alignSelf: "flex-start",
                 justifyContent: "center",
