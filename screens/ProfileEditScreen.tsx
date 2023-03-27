@@ -173,8 +173,6 @@ export const ProfileEditScreen = ({ route }: any) => {
                 email: route.params.Email ? route.params.Email : "",
               }}
               onSubmit={async (values) => {
-                console.log(values);
-
                 const phone = await getFromSecureStorage("phoneNumber");
                 doAddProfileInfo({
                   phoneNumber: phone,

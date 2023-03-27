@@ -26,10 +26,9 @@ export const postPhoneNumber = (data: object) => {
     })
     .catch((error) => {
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -47,12 +46,11 @@ export const verifCode = (data: object) => {
     })
     .catch((error) => {
       console.log(error);
-      
-      return {
-        success : false,
-        message : "problème de connexion ! "
 
-      }
+      return {
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 export const getAddresses = (phoneNumber: any, token: any) => {
@@ -70,10 +68,9 @@ export const getAddresses = (phoneNumber: any, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -93,10 +90,9 @@ export const addAddress = (data: object, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -115,10 +111,9 @@ export const deleteAddress = (id: string, phone: string, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -138,15 +133,13 @@ export const updateAddress = (id: string, phone: object, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
 export const addInfoProfile = (data: object, token: any) => {
-  console.log(data);
   return fetch(`${API}/Client/Profile`, {
     method: "PATCH",
     headers: {
@@ -158,15 +151,13 @@ export const addInfoProfile = (data: object, token: any) => {
   })
     .then((response) => {
       return response.json();
-      
     })
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -185,17 +176,13 @@ export const getProfileInfo = (phoneNumber: string, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
 export const getPizzaCatalogue = () => {
-  console.log("====================================");
-  console.log(API);
-  console.log("====================================API");
   return fetch(`${API}/Pizza/Catalogue`, {
     method: "GET",
     headers: {
@@ -210,10 +197,9 @@ export const getPizzaCatalogue = () => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -232,10 +218,9 @@ export const getPizzaBySize = (name: string, size: string) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -255,10 +240,9 @@ export const getSolde = (data: any, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -278,9 +262,8 @@ export const cancelOrderStatus = (data: any, token: any, id: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };

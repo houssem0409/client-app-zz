@@ -9,7 +9,6 @@ export const ValidPayementScreen = ({ route }) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const mode = route?.params;
-  console.log("mode ===>", mode);
 
   useEffect(() => {
     const timer: ReturnType<typeof setTimeout> = setTimeout(() => {
@@ -33,15 +32,13 @@ export const ValidPayementScreen = ({ route }) => {
       <Icon name="checkcircle" size={68} color={themeColors.validPayement} />
       {mode ? (
         <AppText fontSize={18} fontWeight={700}>
-          Order Placed successfuly 
+          Order Placed successfuly
         </AppText>
       ) : (
         <AppText fontSize={18} fontWeight={700}>
           Payement effectué avec succès
-
         </AppText>
       )}
-      
     </View>
   );
 };

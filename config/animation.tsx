@@ -2,10 +2,6 @@ import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { Dimensions } from "react-native";
 
 const { width, height } = Dimensions.get("window");
-console.log("====================================");
-console.log("width ===>", width);
-console.log("height ===>", height);
-console.log("====================================");
 
 export const PIZZA_SIZE = width / 2;
 export const PIZZA_SIZE_HEIGHT = height;

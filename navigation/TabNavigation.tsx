@@ -78,27 +78,31 @@ export default function TabNavigation() {
               }
             >
               <IconBasket name="shoppingcart" color="black" size={26} />
-              <View
-                style={{
-                  height: 12,
-                  width: 12,
-                  backgroundColor: "red",
-                  position: "absolute",
-                  alignSelf: "flex-end",
-                  borderRadius: 5,
-                }}
-              >
-                <Text
+              {state.length > 0 ? (
+                <View
                   style={{
-                    fontSize: 8,
-                    fontWeight: "700",
-                    alignSelf: "center",
-                    color: "white",
+                    height: 12,
+                    width: 12,
+                    backgroundColor: "red",
+                    position: "absolute",
+                    alignSelf: "flex-end",
+                    borderRadius: 5,
                   }}
                 >
-                  {state.length}
-                </Text>
-              </View>
+                  <Text
+                    style={{
+                      fontSize: 8,
+                      fontWeight: "700",
+                      alignSelf: "center",
+                      color: "white",
+                    }}
+                  >
+                    {state.length}
+                  </Text>
+                </View>
+              ) : (
+                <></>
+              )}
             </Pressable>
           ),
         }}
@@ -118,7 +122,12 @@ export default function TabNavigation() {
                   name="exclamationcircle"
                   size={14}
                   color="red"
-                  style={{ position: "absolute", zIndex: 2, marginLeft: 8 , backgroundColor : "white" }}
+                  style={{
+                    position: "absolute",
+                    zIndex: 2,
+                    marginLeft: 8,
+                    backgroundColor: "white",
+                  }}
                 />
               ) : (
                 <></>

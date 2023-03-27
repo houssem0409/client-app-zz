@@ -67,35 +67,7 @@ function RegisterScreen() {
         console.log(error.message);
       });
   };
-  const doDeleteAddress = async (id: any) => {
-    const phone = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-    deleteAddress(id, phone, token)
-      .then((response) => {
-        if (response.success) {
-          setShowDeleteSuccess(true);
-          setListAddresses(response.content.address);
-        }
-      })
-      .catch((error) => {
-        console.log(error.message);
-      });
-  };
 
-  const doUpdateStatusAddress = async (id) => {
-    const phone = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-
-    updateAddress(id, { phoneNumber: phone }, token)
-      .then((response) => {
-        if (response.success) {
-          setListAddresses(response.content.address);
-        }
-      })
-      .catch((error) => {
-        console.log(error.message);
-      });
-  };
   const successMessage = (message: any) => {
     return (
       <View
@@ -117,27 +89,7 @@ function RegisterScreen() {
       </View>
     );
   };
-  const errorMessage = () => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-          marginTop: 10,
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          unable to add address
-        </AppText>
-      </View>
-    );
-  };
+
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
 

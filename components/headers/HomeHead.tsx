@@ -170,8 +170,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
-  console.log(sellingType);
-
   return (
     <View
       testID="toggleWrapper-test-id"

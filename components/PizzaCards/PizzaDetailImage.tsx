@@ -1,25 +1,29 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
-import { getpizzaImage } from "../../utils";
+import { getpizzaImage, getpizzaImageDetail } from "../../utils";
 import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGImg from "./../assets/pizza.svg";
 
 interface props {
-  selectedPizza : Pizza
+  selectedPizza: Pizza;
 }
 
 const PizzaDetailImage = ({ selectedPizza }: props) => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 
-
   return (
     <View style={[styles.pizzaWrapper]}>
       <View style={styles.viewImageTopping}>
         <Image
-          style={{ height: "100%", width: "100%", resizeMode: "contain" }}
-          source={getpizzaImage(selectedPizza?.name)}
+          style={{
+            height: "100%",
+            width: "100%",
+            resizeMode: "cover",
+            borderRadius: 6,
+          }}
+          source={getpizzaImageDetail(selectedPizza?.name)}
         />
       </View>
     </View>
@@ -27,9 +31,10 @@ const PizzaDetailImage = ({ selectedPizza }: props) => {
 };
 const styles = StyleSheet.create({
   pizzaWrapper: {
-    width: "90%",
+    width: "100%",
     justifyContent: "center",
     alignSelf: "center",
+    borderRadius: 40,
   },
   viewImageTopping: {
     height: "100%",
@@ -37,6 +42,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
+    borderRadius: 40,
   },
 });
 export default PizzaDetailImage;

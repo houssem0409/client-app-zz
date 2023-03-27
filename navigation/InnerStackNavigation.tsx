@@ -25,12 +25,10 @@ const StackInner = createStackNavigator();
 const StackInnerHome = createStackNavigator();
 
 export function Root() {
-
   const navigation: any = React.useContext(NavigationContext);
 
   const actionAccount = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
-    console.log("phone", phone);
 
     phone == null
       ? navigation.navigate("Login")
@@ -38,9 +36,9 @@ export function Root() {
           screen: "Profile",
         });
   };
-  useEffect(()=> {
-    actionAccount()
-  }, [])
+  useEffect(() => {
+    actionAccount();
+  }, []);
   return (
     <StackInner.Navigator initialRouteName="Profile">
       <StackInner.Screen

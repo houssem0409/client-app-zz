@@ -39,9 +39,6 @@ const Ingredient = ({
     { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE / 2.5 - height / 3 }
   );
 
-  console.log("====================================");
-  console.log(x, y);
-  console.log("====================================");
   const side1 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
   const side2 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
   const style = useAnimatedStyle(() => ({

@@ -35,11 +35,10 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
   const store = useStore() as Store;
 
   const doDisAgree = () => {
-    setToggleValue(toggleValue)
+    setToggleValue(toggleValue);
     setModalSwitch(false);
   };
 
-  
   const doAggree = () => {
     setToggleValue((current) => !toggleValue);
     if (!toggleValue) {
@@ -51,6 +50,8 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
       } catch (error) {
         console.log("errorrrr ------------------------------------", error);
       } finally {
+        setModalSwitch(false);
+
         navigation.navigate("PizzaStore");
         setSellingType("pickup");
       }
@@ -63,6 +64,8 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
       } catch (error) {
         console.log("errorrrr ------------------------------------", error);
       } finally {
+        setModalSwitch(false);
+
         navigation.navigate("Home");
         setSellingType("delivery");
       }
@@ -118,7 +121,9 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
                 textAlign: "center",
               }}
             >
-              Are you sure to switch to {sellingType == "delivery" ? "pickup" : "delivery" } ! you will lose your order
+              Are you sure to switch to{" "}
+              {sellingType == "delivery" ? "pickup" : "delivery"} ! you will
+              lose your order
             </AppText>
           </View>
           <View

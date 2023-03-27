@@ -8,17 +8,38 @@ import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
 import TabNavigation from "./TabNavigation";
+import socket from "../utils/socket/socket";
+import { useSelector, useStore } from "react-redux";
 
-const AppNavigator = ({ initialRoute , token }: any) => {
+import { Store } from "redux";
+import { useState } from "react";
+const AppNavigator = ({ initialRoute, token }: any) => {
+  // const [status , setStatus] = useState("")
+  const store = useStore() as Store;
+
+  const status = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
+  socket.on("ClientUpdate", (data) => {
+    if (data) {
+      try {
+        store.dispatch({
+          type: "accountStatusSlice/setStatus",
+          payload: { status: data?.Status },
+        });
+      } catch (error) {
+        console.log("errorrrr ------------------------------------", error);
+      }
+    }
+  });
   return (
     <Stack.Navigator
       initialRouteName={
-        initialRoute && initialRoute?.toUpperCase() === "VALID" && token != null
+        initialRoute && status?.toUpperCase() === "VALID" && token != null
           ? "Autorisation"
-          : token != null &&  initialRoute?.toUpperCase() != "VALID" ? 
-          "DrawerNavigation"
-          :
-          "Login"
+          : token != null && status?.toUpperCase() != "VALID"
+          ? "DrawerNavigation"
+          : "Login"
       }
     >
       <Stack.Screen

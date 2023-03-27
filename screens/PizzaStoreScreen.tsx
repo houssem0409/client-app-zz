@@ -62,8 +62,6 @@ export const PizzaStoreScreen = () => {
     doGetAllStores();
   }, [isFocused]);
 
-  console.log("shotest loc", storeList[0]?.store?.adresses);
-
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
@@ -92,9 +90,6 @@ export const PizzaStoreScreen = () => {
             >
               {storeList.length > 0 ? (
                 storeList.map((store, index) => {
-                  // <View></View>
-                  console.log("store ======", store?.store?.adresses?.latitude);
-
                   return (
                     <Marker
                       key={index}
@@ -109,7 +104,11 @@ export const PizzaStoreScreen = () => {
                     >
                       <Image
                         source={require("./../assets/pin-store.png")}
-                        style={{ height: "100%" , width: "100%", resizeMode: "contain" }}
+                        style={{
+                          height: "100%",
+                          width: "100%",
+                          resizeMode: "contain",
+                        }}
                       />
                     </Marker>
                   );
@@ -142,7 +141,7 @@ export const PizzaStoreScreen = () => {
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
-        style={{width : "95%" , alignSelf : "center"  , marginHorizontal : "2.5%"}}
+        style={{ width: "95%", alignSelf: "center", marginHorizontal: "2.5%" }}
       >
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (

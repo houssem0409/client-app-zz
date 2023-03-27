@@ -149,9 +149,7 @@ const ModalAddAddress = ({
         }
       })
       .catch((error) => {
-        console.log("====================================");
         console.log(error);
-        console.log("====================================");
       });
 
     return;
@@ -300,8 +298,6 @@ const ModalAddAddress = ({
               fontSize={20}
               fontWeigth={700}
               textColor={themeColors.whiteColor}
-
-
             />
           </View>
         </View>
@@ -342,7 +338,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 40,
     borderWidth: 2,
-    width : "100%",
+    width: "100%",
   },
   btnSaveText: {
     fontSize: 20,

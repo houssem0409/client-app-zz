@@ -13,17 +13,8 @@ function LoginScreen(): React.ReactElement {
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
-  const getPhone = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    return data;
-  };
-  useEffect(() => {
-    getPhone().then((response) => {
-      console.log("====================================");
-      console.log("response !!!", response);
-      console.log("====================================");
-    });
-  });
+
+  useEffect(() => {}, []);
   return (
     <ImageBackground
       resizeMode="cover"

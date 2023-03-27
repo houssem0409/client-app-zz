@@ -65,7 +65,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             phoneNumber: "",
           }}
           onSubmit={async (values) => {
-            console.log(values);
             setShowLoading(true);
             if (ENV_MODE == "DEV") {
               await saveToSecureStorage(
@@ -104,8 +103,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
                 if (response.success) {
-                  console.log("***********", response);
-
                   setShowLoading(false);
                   setShowSuccess(true);
                   navigation.navigate("VerficationCode", {

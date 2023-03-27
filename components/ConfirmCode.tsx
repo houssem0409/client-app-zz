@@ -101,7 +101,6 @@ const ConfirmCode = ({ phoneNumber }: props) => {
               navigation.navigate("Autorisation");
             } else {
               setShowError(true);
-              console.log("confirm code error", response.message);
               setValue("");
             }
             setShowLoading(false);

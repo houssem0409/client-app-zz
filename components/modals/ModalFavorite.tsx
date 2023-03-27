@@ -7,6 +7,8 @@ import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
+import AppButton from "../Buttons/AppButton";
+import AppText from "../Buttons/AppText";
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
 }
@@ -65,7 +67,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                       testID="pizza-description-test-id"
                       style={styles.PizzaDetailsView}
                     >
-                      <View style={{width : "85%"}}>
+                      <View style={{ width: "85%" }}>
                         <Text style={styles.pizzaQuantity}>
                           {prod?.quantity} X {prod.name} {prod.size}
                         </Text>
@@ -88,7 +90,24 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                 </View>
               ))
             ) : (
-              <></>
+              <View
+                style={{
+                  alignSelf: "center",
+                  justifyContent: "center",
+                  height: 250,
+                }}
+              >
+                <AppText fontWeight={700} style={{ textAlign: "center" }}>
+                  la liste de favoris est vide !
+                </AppText>
+                <AppText
+                  fontSize={14}
+                  fontWeight={400}
+                  style={{ textAlign: "center" }}
+                >
+                  ajouter vos meilleurs compositions ici
+                </AppText>
+              </View>
             )}
           </ScrollView>
         </View>

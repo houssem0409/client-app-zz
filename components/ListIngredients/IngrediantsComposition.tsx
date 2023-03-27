@@ -7,7 +7,24 @@ import { themeColors } from "../../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import { FlatListExtra } from "flatlist-extra";
 import Topping from "../../utils/interfaces/Topping";
+const ITEM_WIDTH = 100;
+const ITEM_HEIGHT = 50;
+const ROW_HEIGHT = ITEM_HEIGHT + 10; // add some extra space for margin
 
+const renderItem = ({ item }) => (
+  <View
+    style={{
+      width: ITEM_WIDTH,
+      height: ITEM_HEIGHT,
+      margin: 5,
+      backgroundColor: "#eee",
+      justifyContent: "center",
+      alignItems: "center",
+    }}
+  >
+    <Text>{item.name}</Text>
+  </View>
+);
 const IngrediantsComposition = () => {
   const { setSellingType, sellingType } = React.useContext(
     TodoContext
@@ -25,9 +42,19 @@ const IngrediantsComposition = () => {
     }
   }, [isFocused]);
 
-  const renderItem = ({ item }: any) => {
-    return <Item item={item} />;
-  };
+  const renderItem = ({ item }: any) => (
+    <View
+      style={{
+        width: ITEM_WIDTH,
+        height: ITEM_HEIGHT,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Item item={item} />
+    </View>
+  );
+
   const Item = ({ item }: any) => {
     return (
       <View
@@ -60,7 +87,7 @@ const IngrediantsComposition = () => {
   return (
     <View
       style={{
-        width: "80%",
+        width: "70%",
         display: "flex",
         flexDirection: "row",
         justifyContent: "center",
@@ -68,13 +95,29 @@ const IngrediantsComposition = () => {
         alignSelf: "center",
       }}
     >
-      <FlatList
+      {/* <FlatList
         showsVerticalScrollIndicator={false}
         data={toppings}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         numColumns={3}
         columnWrapperStyle={{ flex: 1, justifyContent: "center" }}
+      /> */}
+      <FlatList
+        showsHorizontalScrollIndicator={false}
+        data={toppings}
+        horizontal={true}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ padding: 5 }}
+      />
+      <View style={{ height: ROW_HEIGHT }}></View>
+      <FlatList
+        data={toppings.slice(6)}
+        horizontal={true}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ padding: 5 }}
       />
     </View>
   );

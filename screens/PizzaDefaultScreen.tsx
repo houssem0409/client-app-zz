@@ -109,15 +109,15 @@ export const PizzaDefaultScreen = () => {
               <View
                 style={{
                   height: WINDOW_HEIGHT * 0.06,
-                  width: "28%",
+                  width: "35%",
                   position: "absolute",
                   zIndex: 2,
-
                   justifyContent: "center",
                   alignContent: "flex-end",
                   alignSelf: "flex-end",
                   marginRight: 10,
                   bottom: 120,
+                  right: 5,
                 }}
               >
                 <View
@@ -149,6 +149,7 @@ export const PizzaDefaultScreen = () => {
                 alignSelf: "flex-end",
                 marginRight: 10,
                 bottom: 120,
+                right: 5,
               }}
             >
               <Pressable

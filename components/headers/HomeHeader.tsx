@@ -84,7 +84,6 @@ const HomeHeader = ({ showTotal }: any) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
-  console.log("status ===>", status);
 
   return (
     <View style={{ width: "90%", height: "100%", alignSelf: "center" }}>

@@ -77,12 +77,14 @@ export const PanierScreen = ({ navigation }: any) => {
   );
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
-  console.log("modal switch ===>", modalSwitch);
-
   const getStatusAccount = async () => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
   };
+
+  const status = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
@@ -283,8 +285,6 @@ export const PanierScreen = ({ navigation }: any) => {
   };
 
   const orderWithoutWallet = async () => {
-    console.log("yess");
-
     if (state.length > 0) {
       if (sellingType == "delivery") {
         const token = await getFromSecureStorage("token");
@@ -320,8 +320,6 @@ export const PanierScreen = ({ navigation }: any) => {
         )
           .then((response) => {
             if (!response.success) {
-              console.log("response ===>", response);
-
               setErrorState(true);
               setErrorMessage(response.message);
               return;
@@ -391,8 +389,6 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
-            console.log("response =================== 44444444", response);
-
             const order = response?.content;
             if (!response?.success) {
               setErrorState(true);
@@ -443,7 +439,6 @@ export const PanierScreen = ({ navigation }: any) => {
       const privateKey = await getFromSecureStorage("privateKey");
       const amount = totalPrice(state);
       const reciverPublicKey = shortestLoaction?.publicKey;
-      console.log("shortestLoaction?.publicKey", privateKey);
 
       transferToStore({
         senderPublicKey: publicKey,
@@ -512,15 +507,10 @@ export const PanierScreen = ({ navigation }: any) => {
             location.store.adresses.latitude,
             location.store.adresses.longtitude
           );
-          console.log("====================================");
-          console.log("d ==>", d);
-          console.log("====================================");
+
           if (d < shortestDistance) {
             shortestDistance = d;
             closestLocation = location;
-            console.log("====================================");
-            console.log("close", closestLocation);
-            console.log("====================================");
           }
         });
         setShortestLoaction(closestLocation);
@@ -528,15 +518,8 @@ export const PanierScreen = ({ navigation }: any) => {
     });
   }
 
-  console.log("====================================");
-  console.log("loc ===>", shortestLoaction);
-  console.log("====================================");
-
   useEffect(() => {
     getStatusAccount().then((res) => {
-      console.log("====================================");
-      console.log(res);
-      console.log("====================================");
       if (res != null) {
         if (res.toUpperCase() == "VALID") {
           setAccountStatus("VALID");
@@ -552,9 +535,17 @@ export const PanierScreen = ({ navigation }: any) => {
     doGetProfileInfo();
     getTheNearestStore();
   }, [isFocused]);
-  console.log("====================================");
-  console.log(accountStatus);
-  console.log("====================================");
+
+  const viderPanier = () => {
+    try {
+      store.dispatch({
+        type: "orderSlice/delete",
+        payload: { selectedPiza: {} },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       <View testID="PanierScreen-container-test-id" style={styles.container}>
@@ -581,8 +572,7 @@ export const PanierScreen = ({ navigation }: any) => {
             Panier
           </AppText>
         </View>
-        {accountStatus.toUpperCase() == "VALID" ||
-        accountStatus.toUpperCase() == "" ? (
+        {status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
           state.length > 0 ? (
             <View style={{ width: "100%", alignSelf: "center" }}>
               <View
@@ -596,18 +586,25 @@ export const PanierScreen = ({ navigation }: any) => {
                 <AppText fontSize={14} fontWeight={400}>
                   {state?.length} Items
                 </AppText>
-
-                <AppText color="red" fontSize={14} fontWeight={400}>
-                  vider le panier
-                </AppText>
+                <Pressable onPress={viderPanier}>
+                  <AppText color="red" fontSize={14} fontWeight={400}>
+                    vider le panier
+                  </AppText>
+                </Pressable>
               </View>
               <View
                 testID="panier-card-test-id"
-                style={{ height: "50%", width: "100%" }}
+                style={{ height: "58%", width: "100%" }}
               >
                 <PanierContentCard ProductListState={state} />
               </View>
-              <View testID="modePayement-test-id" style={{ height: "24%" }}>
+              <View
+                testID="modePayement-test-id"
+                style={{
+                  height: "16%",
+                  justifyContent: "flex-end",
+                }}
+              >
                 <ModePayementCard
                   setModePayement={setModePayement}
                   modePayement={modePayement}
@@ -671,7 +668,7 @@ export const PanierScreen = ({ navigation }: any) => {
               />
             </View>
           )
-        ) : accountStatus.toUpperCase() == "BLOCKED" ? (
+        ) : status.toUpperCase() == "BLOCKED" ? (
           <View>
             <View style={{ height: "100%", width: "100%" }}>
               <AppText style={{ alignSelf: "center" }} fontSize={18}>

@@ -15,16 +15,13 @@ export const getAllStores = () => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
 export const transferToStore = (data) => {
-  console.log("data ===>", data);
-
   return fetch(`${API}/wallet/transfer`, {
     method: "POST",
     headers: {
@@ -40,9 +37,8 @@ export const transferToStore = (data) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };

@@ -225,22 +225,10 @@ function DrawerNavigation({ navigation }: any) {
       </SafeAreaView>
     );
   };
-  const [status, setStatus] = React.useState("");
 
-  const getStatus = async () => {
-    const data = await getFromSecureStorage("accountStatus");
-    return data;
-  };
-
-  React.useEffect(() => {
-    getStatus().then((res) => {
-      if (res?.toUpperCase() == "VALID") {
-        setStatus("Valid");
-      } else if (res?.toUpperCase() == "BLOCKED") {
-        setStatus("Blocked");
-      }
-    });
-  }, []);
+  const status = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   const Pannier = true;
   const initialRouteName = "RootPanierCycle";
   return (
@@ -253,11 +241,14 @@ function DrawerNavigation({ navigation }: any) {
         options={{ drawerLabel: "Acceuil" }}
         component={TabNavigation}
       />
-      <Drawer.Screen
-        name="Commandes"
-        options={{ drawerLabel: "Commandes" }}
-        component={CommandesScreen}
-      />
+      {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
+        <Drawer.Screen
+          name="Commandes"
+          options={{ drawerLabel: "Commandes" }}
+          component={CommandesScreen}
+        />
+      ) : null}
+
       {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
         <Drawer.Screen
           name="RootWallet"

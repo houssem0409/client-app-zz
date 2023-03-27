@@ -21,7 +21,7 @@ interface CStatus {
 
 const OrderStatusWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);
-  
+
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -30,7 +30,6 @@ const OrderStatusWrapperCard = () => {
     date: "",
     status: "",
   });
-
 
   const [confirmedStatus, setConfirmedStatus] = useState<CStatus>({
     date: "",
@@ -50,7 +49,6 @@ const OrderStatusWrapperCard = () => {
     status: "",
   });
 
-
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -61,17 +59,17 @@ const OrderStatusWrapperCard = () => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token).then((response) => {
       if (response.success) {
-        console.log("response )=====>",response);
-        
         setStatusArray(response.content.order.status);
         if (
           response.content.order.status.find(
-            (status) => toUpper(status.status) ==  toUpper(OrderStatus.NOTASSIGNED)
+            (status) =>
+              toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
           ) != "undefined"
         ) {
           setNotAssignedStatus(
             response.content.order.status.find(
-              (status) => toUpper(status.status) ==  toUpper(OrderStatus.NOTASSIGNED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
             )
           );
         }
@@ -82,7 +80,8 @@ const OrderStatusWrapperCard = () => {
         ) {
           setAssignedStatus(
             response.content.order.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.ASSIGNED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
             )
           );
         }
@@ -93,7 +92,8 @@ const OrderStatusWrapperCard = () => {
         ) {
           setConfirmedStatus(
             response.content.order.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.CONFIRMED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
             )
           );
         }
@@ -104,7 +104,7 @@ const OrderStatusWrapperCard = () => {
         ) {
           setRedayStatus(
             response.content.order.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.READY)
+              (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
             )
           );
         }
@@ -115,7 +115,7 @@ const OrderStatusWrapperCard = () => {
         ) {
           setPickedUp(
             response.content.order.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.PICKED)
+              (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
             )
           );
         }
@@ -126,7 +126,8 @@ const OrderStatusWrapperCard = () => {
         ) {
           setDelivered(
             response.content.order.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.DELIVERED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
             )
           );
         }
@@ -138,18 +139,18 @@ const OrderStatusWrapperCard = () => {
     doGetOrderHistoryById();
     socket.on("OrderStatusHistoryUpdate", (data) => {
       if (data.orderId == state.Order.id) {
-        console.log(data?.status);
-
         setStatusArray(data?.status);
 
         if (
           data?.status.find(
-            (status) => toUpper(status?.status) == toUpper(OrderStatus.NOTASSIGNED)
+            (status) =>
+              toUpper(status?.status) == toUpper(OrderStatus.NOTASSIGNED)
           ) != "undefined"
         ) {
           setNotAssignedStatus(
             data?.status.find(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
             )
           );
         }
@@ -160,7 +161,8 @@ const OrderStatusWrapperCard = () => {
         ) {
           setAssignedStatus(
             data?.status.find(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
             )
           );
         }
@@ -171,7 +173,8 @@ const OrderStatusWrapperCard = () => {
         ) {
           setConfirmedStatus(
             data?.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.CONFIRMED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
             )
           );
         }
@@ -182,7 +185,7 @@ const OrderStatusWrapperCard = () => {
         ) {
           setRedayStatus(
             data?.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.READY)
+              (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
             )
           );
         }
@@ -193,7 +196,7 @@ const OrderStatusWrapperCard = () => {
         ) {
           setPickedUp(
             data?.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.PICKED)
+              (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
             )
           );
         }
@@ -204,17 +207,14 @@ const OrderStatusWrapperCard = () => {
         ) {
           setDelivered(
             data?.status.find(
-              (status) => toUpper(status.status) ==toUpper(OrderStatus.DELIVERED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
             )
           );
         }
       }
     });
   }, []);
-
-  // console.log("delivery status ===>" , deliveryStatus);
-  // console.log("delivery status  ddddd ===>" , pickUpStatus);
-  
 
   return (
     <View>
@@ -229,7 +229,7 @@ const OrderStatusWrapperCard = () => {
       </View>
       <View style={styles.OrderStatusView}>
         <View testID="status1" style={styles.OrderStatusLine}>
-        <View style={styles.OrderStatusTimeCircleWrapper}>
+          <View style={styles.OrderStatusTimeCircleWrapper}>
             {notAssigned != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -254,7 +254,7 @@ const OrderStatusWrapperCard = () => {
           </View>
         </View>
         <View testID="status2" style={styles.OrderStatusLine}>
-        <View style={styles.OrderStatusTimeCircleWrapper}>
+          <View style={styles.OrderStatusTimeCircleWrapper}>
             {assigned != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -294,7 +294,7 @@ const OrderStatusWrapperCard = () => {
           </View>
         </View>
         <View testID="status4" style={styles.OrderStatusLine}>
-        <View style={styles.OrderStatusTimeCircleWrapper}>
+          <View style={styles.OrderStatusTimeCircleWrapper}>
             {readyStatus != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -315,7 +315,7 @@ const OrderStatusWrapperCard = () => {
           </View>
         </View>
         <View testID="status5" style={styles.OrderStatusLine}>
-        <View style={styles.OrderStatusTimeCircleWrapper}>
+          <View style={styles.OrderStatusTimeCircleWrapper}>
             {pickedUp != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -336,7 +336,7 @@ const OrderStatusWrapperCard = () => {
           </View>
         </View>
         <View testID="status5" style={styles.OrderStatusLine}>
-        <View style={styles.OrderStatusTimeCircleWrapper}>
+          <View style={styles.OrderStatusTimeCircleWrapper}>
             {delivered != undefined ? (
               <View style={styles.OrderStatusCircleActive}></View>
             ) : (
@@ -356,7 +356,6 @@ const OrderStatusWrapperCard = () => {
             </AppText>
           </View>
         </View>
-        
       </View>
     </View>
   );

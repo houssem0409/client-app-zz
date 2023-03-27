@@ -68,19 +68,6 @@ export default function App() {
     return data;
   };
   React.useEffect(() => {
-    socket.on("ClientUpdate", (data) => {
-      if (data) {
-        getMyPhone().then((res) => {
-          if (res != null) {
-            if (data?.phoneNumber == res) {
-              saveToSecureStorage("accountStatus", data?.Status);
-              setaccountStatusStatus(data?.Status);
-            }
-          }
-        });
-      }
-    });
-
     const getInitialRoute = async () => {
       const data = await getFromSecureStorage("accountStatus");
       const token = await getFromSecureStorage("token");

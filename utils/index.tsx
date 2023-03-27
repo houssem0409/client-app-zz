@@ -127,8 +127,28 @@ export const getpizzaImage = (pizzaName: any) => {
       return require("./../assets/mexican.png");
     case "PZZ_Pepperoni":
       return require("./../assets/pepperoni.png");
-    case "PZZ_Four_Seasons":
+    case "PZZ_4Season":
       return require("./../assets/four-season.png");
+    default:
+      return require("./../assets/tuna.png");
+  }
+};
+export const getpizzaImageDetail = (pizzaName: any) => {
+  switch (pizzaName) {
+    case "PZZ_Start":
+      return require("./../assets/pizzaTopping.png");
+    case "PZZ_Tuna":
+      return require("./../assets/pizza-details/tuna.png");
+    case "PZZ_Margherita":
+      return require("./../assets/pizza-details/margarita.png");
+    case "PZZ_Vegetarian":
+      return require("./../assets/pizza-details/veggie.png");
+    case "PZZ_Mexican":
+      return require("./../assets/pizza-details/mexican.png");
+    case "PZZ_Pepperoni":
+      return require("./../assets/pizza-details/pepperoni.png");
+    case "PZZ_4Season":
+      return require("./../assets/pizza-details/4seasons.png");
     default:
       return require("./../assets/tuna.png");
   }
@@ -175,8 +195,7 @@ export const getIngrediantImage = (ingrediantName: any) => {
 
 export const isAuthenticated = async () => {
   const phone = await getFromSecureStorage("phoneNumber");
-  console.log("fffgggg" , phone);
-  
+
   if (phone == null) {
     return false;
   } else {

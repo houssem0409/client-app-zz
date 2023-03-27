@@ -37,9 +37,7 @@ function AutorisationScreen(): React.ReactElement {
       console.log("error redux store", error);
     }
   }
-  useEffect(() => {
-    console.log(socket.id);
-  }, []);
+  useEffect(() => {}, []);
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>

@@ -55,7 +55,6 @@ const DefaultPizzaCommande = ({
   const doAddOrder = () => {
     const objCopy = { ...selectedPizza };
     objCopy.quantity = myQuantity;
-    console.log("objcopy ===>", objCopy);
 
     try {
       store.dispatch({
@@ -318,7 +317,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
   },
-  defaultpizzawrapper: { height: 100, width: "100%" },
+  defaultpizzawrapper: { height: "20%", width: "100%" },
   pizzaDetails: {
     display: "flex",
     flexDirection: "row",
