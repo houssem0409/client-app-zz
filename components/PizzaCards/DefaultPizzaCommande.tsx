@@ -162,7 +162,8 @@ const DefaultPizzaCommande = ({
         >
           {showSuccess && (
             <ModalNotification
-              title="order passed successfuly :D ! "
+              title="success"
+              message="order passed successfuly :D ! "
               setShowSuccess={setShowSuccess}
             />
           )}

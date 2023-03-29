@@ -181,6 +181,23 @@ function DrawerNavigation({ navigation }: any) {
       await deleteFromSecureStorage("accountStatus");
       await deleteFromSecureStorage("phoneNumber");
       try {
+        const selected = {
+          name: "",
+          isSelected: true,
+          latitude: 35.55,
+          longtitude: 10.11,
+          id: "",
+        };
+        store.dispatch({
+          type: "addressSlice/setAddress",
+          payload: {
+            selected,
+          },
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+      try {
         store.dispatch({
           type: "accountStatusSlice/setStatus",
           payload: { status: "" },

@@ -20,6 +20,7 @@ import { Store } from "redux";
 import Address from "../../utils/interfaces/Address";
 import SaveAsFavoriteCard from "../modals/SaveAsFavoriteCard";
 import ModalSwitch from "../modals/ModalSwitch";
+import { is } from "immer/dist/internal";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -75,7 +76,13 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     getProfileInfo(phone, token)
       .then((response) => {
         if (response.success) {
+          console.log("====================================");
+          console.log("response", response);
+          console.log("====================================");
           if (response.content.client.adresses) {
+            console.log("====================================");
+            console.log("response", response);
+            console.log("====================================");
             const selected = response.content.client.adresses?.find(
               (addrs: address) => addrs.isSelected == true
             );
@@ -139,9 +146,12 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     }
   };
   useEffect(() => {
-    if (isAuthenticated) {
-      doGetProfileInfo();
-    }
+    isAuthenticated().then((res) => {
+      if (res) {
+        doGetProfileInfo();
+      }
+    });
+
     if (location?.latitude != "") {
       getAddressFromApi(location?.latitude, location?.longtitude);
     }
@@ -169,6 +179,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
+  console.log("====================================");
+  console.log("fff", selectedAddress, location, addressStore);
+  console.log("====================================");
 
   return (
     <View
@@ -212,40 +225,42 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
               >
                 <AppText
                   fontSize={10}
-                  fontWeight={400}
-                  style={styles.paragraphe}
+                  fontWeight={700}
+                  style={[
+                    stateStatus != "" ? { width: "70%" } : { width: "100%" },
+                    styles.paragraphe,
+                  ]}
                 >
-                  <AppText
-                    fontSize={10}
-                    fontWeight={700}
-                    style={styles.paragraphe}
-                  >
-                    autoriser la localisation ?
-                  </AppText>{" "}
+                  autoriser la localisation ?
                 </AppText>
-                <Pressable
-                  style={{
-                    width: 70,
-                    height: 30,
-                    backgroundColor: "pink",
-                    justifyContent: "center",
-                    borderRadius: 16,
-                    paddingHorizontal: 2,
-                  }}
-                  onPress={() => getLocation()}
-                >
-                  <AppText
-                    fontSize={10}
-                    fontWeight={700}
+                {stateStatus != "" ? (
+                  <Pressable
                     style={{
-                      alignSelf: "center",
+                      width: "30%",
+                      height: "80%",
+                      backgroundColor: "pink",
                       justifyContent: "center",
-                      textAlign: "center",
+                      borderRadius: 16,
+                      paddingHorizontal: 2,
+                      alignSelf: "center",
                     }}
+                    onPress={() => getLocation()}
                   >
-                    OK
-                  </AppText>
-                </Pressable>
+                    <AppText
+                      fontSize={10}
+                      fontWeight={700}
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        textAlign: "center",
+                      }}
+                    >
+                      OK
+                    </AppText>
+                  </Pressable>
+                ) : (
+                  <></>
+                )}
               </View>
             )
           ) : !isObjEmpty(storelist) ? (
@@ -259,15 +274,51 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
           )}
         </View>
       </View>
-      <View style={styles.editView}>
-        <Pressable
-          testID="edit-btn-test-id"
-          style={styles.pencilView}
-          onPress={() => pencilEditClick()}
+      {stateStatus != "" ? (
+        <View style={styles.editView}>
+          <Pressable
+            testID="edit-btn-test-id"
+            style={styles.pencilView}
+            onPress={() => pencilEditClick()}
+          >
+            <IconPencil name="edit-3" size={22} />
+          </Pressable>
+        </View>
+      ) : (
+        <View
+          style={{
+            display: "flex",
+            width: "20%",
+            justifyContent: "center",
+            height: "100%",
+          }}
         >
-          <IconPencil name="edit-3" size={22} />
-        </Pressable>
-      </View>
+          <Pressable
+            style={{
+              width: "80%",
+              height: "50%",
+              backgroundColor: "pink",
+              justifyContent: "center",
+              borderRadius: 16,
+              paddingHorizontal: 2,
+              alignSelf: "center",
+            }}
+            onPress={() => getLocation()}
+          >
+            <AppText
+              fontSize={10}
+              fontWeight={700}
+              style={{
+                alignSelf: "center",
+                justifyContent: "center",
+                textAlign: "center",
+              }}
+            >
+              OK
+            </AppText>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 };
@@ -329,7 +380,6 @@ const styles = StyleSheet.create({
   paragraphe: {
     fontSize: 10,
     fontWeight: "400",
-    width: "70%",
   },
   textView: {
     justifyContent: "center",

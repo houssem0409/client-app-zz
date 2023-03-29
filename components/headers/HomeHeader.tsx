@@ -84,7 +84,9 @@ const HomeHeader = ({ showTotal }: any) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
-
+  console.log("====================================");
+  console.log("stateStatus", stateStatus);
+  console.log("====================================");
   return (
     <View style={{ width: "90%", height: "100%", alignSelf: "center" }}>
       <View style={styles.container}>
@@ -108,7 +110,14 @@ const HomeHeader = ({ showTotal }: any) => {
               styles.total,
             ]}
           >
-            <IconCircle name="codepen-circle" size={20} color="black" />
+            <Image
+              style={{
+                height: "80%",
+                width: "30%",
+                resizeMode: "contain",
+              }}
+              source={require("./../../assets/noun-pizza.png")}
+            />
             <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
               {totalPriceInHeader(state).substring(0, 6)} DT
             </AppText>
@@ -122,7 +131,7 @@ const HomeHeader = ({ showTotal }: any) => {
         ) : (
           <></>
         )}
-        {stateStatus.toUpperCase() == "VALID" && myToken != "" ? (
+        {stateStatus.toUpperCase() == "VALID" ? (
           <View
             style={{ width: "30%", height: "100%", justifyContent: "center" }}
           >
@@ -140,16 +149,18 @@ const HomeHeader = ({ showTotal }: any) => {
                   marginRight: 5,
                 }}
               >
-                <IconMoney
-                  name="money-check"
-                  size={20}
-                  color="black"
-                  style={{ justifyContent: "center", alignSelf: "flex-end" }}
+                <Image
+                  style={{
+                    height: "100%",
+                    width: "100%",
+                    resizeMode: "contain",
+                  }}
+                  source={require("./../../assets/noun-wallet-icon.png")}
                 />
               </View>
               <View
                 style={{
-                  width: "50%",
+                  width: "60%",
                   alignItems: "flex-end",
                   justifyContent: "center",
                 }}
@@ -159,7 +170,7 @@ const HomeHeader = ({ showTotal }: any) => {
                   fontWeight={700}
                   style={styles.WalletTotalText}
                 >
-                  {convertToShortNumber(sold)} DT
+                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)}
                 </AppText>
               </View>
             </Pressable>
@@ -259,7 +270,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: 33,
-    width: "80%",
+    width: "90%",
     alignSelf: "flex-end",
   },
   connect: {

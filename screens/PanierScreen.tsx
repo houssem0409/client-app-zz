@@ -40,6 +40,7 @@ export const PanierScreen = ({ navigation }: any) => {
   const [modePayement, setModePayement] = useState<boolean>(true);
   const [successTransfer, setSuccessTransfer] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [distanceToStore, setDistanceToStore] = useState(0);
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
@@ -136,8 +137,15 @@ export const PanierScreen = ({ navigation }: any) => {
       console.log("error get address from map ", error);
     }
   };
-
+  const statusUser = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   const OrderWithWallet = async () => {
+    if (statusUser == "") {
+      setErrorState(true);
+      setErrorMessage("vous devez connecter !");
+      return;
+    }
     if (state.length > 0) {
       if (sellingType == "delivery") {
         const token = await getFromSecureStorage("token");
@@ -161,8 +169,8 @@ export const PanierScreen = ({ navigation }: any) => {
                 phoneNumber: shortestLoaction?.store?.phoneNumber,
               },
               OrderType: "delivery",
-              deliveryFees: 3,
-              totalCost: totalPrice(state),
+              deliveryFees: distanceToStore > 7 ? 7 : 3,
+              totalCost: totalPrice(state).toFixed(3),
               Status: "NOTASSIGNED",
               isPaid: true,
             },
@@ -231,7 +239,7 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               OrderType: "pickup",
               deliveryFees: 0,
-              totalCost: totalPrice(state),
+              totalCost: totalPrice(state).toFixed(3),
               Status: "NOTASSIGNED",
               isPaid: true,
             },
@@ -283,8 +291,17 @@ export const PanierScreen = ({ navigation }: any) => {
       return;
     }
   };
+  console.log("====================================");
+  console.log("ccc", totalPrice(state).toFixed(3));
+  console.log("====================================");
 
   const orderWithoutWallet = async () => {
+    if (statusUser == "") {
+      setErrorState(true);
+      setErrorMessage("vous devez connecter !");
+      return;
+    }
+
     if (state.length > 0) {
       if (sellingType == "delivery") {
         const token = await getFromSecureStorage("token");
@@ -308,8 +325,8 @@ export const PanierScreen = ({ navigation }: any) => {
                 phoneNumber: shortestLoaction.store.phoneNumber,
               },
               OrderType: "delivery",
-              deliveryFees: 3,
-              totalCost: totalPrice(state),
+              deliveryFees: distanceToStore > 7 ? 7 : 3,
+              totalCost: totalPrice(state).toFixed(3),
               Status: "NOTASSIGNED",
               isPaid: false,
             },
@@ -359,6 +376,7 @@ export const PanierScreen = ({ navigation }: any) => {
           });
       } else {
         const token = await getFromSecureStorage("token");
+
         addOrder(
           {
             order: {
@@ -376,10 +394,11 @@ export const PanierScreen = ({ navigation }: any) => {
               },
               Store: {
                 name: currentStore?.store?.name,
+                phoneNumber: currentStore?.store?.phoneNumber,
               },
               OrderType: "pickup",
               deliveryFees: 0,
-              totalCost: totalPrice(state),
+              totalCost: totalPrice(state).toFixed(3),
               Status: "NOTASSIGNED",
               isPaid: false,
             },
@@ -389,6 +408,9 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
+            console.log("====================================");
+            console.log(response);
+            console.log("====================================");
             const order = response?.content;
             if (!response?.success) {
               setErrorState(true);
@@ -434,6 +456,11 @@ export const PanierScreen = ({ navigation }: any) => {
   };
 
   const transferMoney = async () => {
+    if (statusUser == "") {
+      setErrorState(true);
+      setErrorMessage("vous devez connecter !");
+      return;
+    }
     if (!modePayement) {
       const publicKey = await getFromSecureStorage("publicKey");
       const privateKey = await getFromSecureStorage("privateKey");
@@ -490,6 +517,9 @@ export const PanierScreen = ({ navigation }: any) => {
     (state: Storage) => state.entities.locationSlice
   );
 
+  const currentAddress = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
   function getTheNearestStore() {
     let shortestDistance = Infinity;
     let closestLocation = null;
@@ -501,22 +531,42 @@ export const PanierScreen = ({ navigation }: any) => {
       }
       if (response.success) {
         response.content.forEach((location: any) => {
-          const d = distance(
-            30.55,
-            10.84,
-            location.store.adresses.latitude,
-            location.store.adresses.longtitude
-          );
-
-          if (d < shortestDistance) {
-            shortestDistance = d;
-            closestLocation = location;
+          if (currentAddress.name != "") {
+            const d = distance(
+              currentAddress?.latitude,
+              currentAddress?.longtitude,
+              location.store?.adresses.latitude,
+              location.store?.adresses.longtitude
+            );
+            if (d < shortestDistance) {
+              shortestDistance = d;
+              closestLocation = location;
+            }
+          } else if (stateLocation.user.latitude != "") {
+            const d = distance(
+              stateLocation.user.latitude,
+              stateLocation.user.longtitude,
+              location.store.adresses.latitude,
+              location.store.adresses.longtitude
+            );
+            if (d < shortestDistance) {
+              shortestDistance = d;
+              closestLocation = location;
+            }
+          } else {
+            setErrorState(true);
+            setErrorMessage("activer localisation !");
+            return;
           }
         });
+        setDistanceToStore(shortestDistance);
         setShortestLoaction(closestLocation);
       }
     });
   }
+  console.log("====================================");
+  console.log("distanceToStore", distanceToStore);
+  console.log("====================================");
 
   useEffect(() => {
     getStatusAccount().then((res) => {
@@ -551,7 +601,8 @@ export const PanierScreen = ({ navigation }: any) => {
       <View testID="PanierScreen-container-test-id" style={styles.container}>
         {successTransfer ? (
           <ModalNotification
-            title={successMessage}
+            message={successMessage}
+            title="success"
             setShowSuccess={setSuccessTransfer}
           />
         ) : null}
@@ -596,7 +647,10 @@ export const PanierScreen = ({ navigation }: any) => {
                 testID="panier-card-test-id"
                 style={{ height: "58%", width: "100%" }}
               >
-                <PanierContentCard ProductListState={state} />
+                <PanierContentCard
+                  ProductListState={state}
+                  deliveryDistance={distanceToStore}
+                />
               </View>
               <View
                 testID="modePayement-test-id"

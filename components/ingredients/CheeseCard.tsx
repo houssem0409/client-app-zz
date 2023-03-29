@@ -84,7 +84,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               }}
             >
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
-                200 gr
+                {props?.portion} gr
               </Text>
               <Text
                 testID="cheese-price"
@@ -126,6 +126,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             }}
           >
             <AppButton
+              disabled={props.quantity == 0 ? true : false}
               testID="minusButton-test-id"
               onPress={() => doDecrease()}
               title={"-"}

@@ -52,33 +52,29 @@ export default function App() {
     if (appStore) {
       injectStore(appStore);
     }
-
-    const publicKey = getFromSecureStorage("publicKey");
-    const privateKey = getFromSecureStorage("privateKey");
-    const token = getFromSecureStorage("token");
-    const accountStatus = getFromSecureStorage("accountStatus");
   }, [appStore]);
 
-  const getMyPhone = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    return data;
-  };
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
   };
   React.useEffect(() => {
     const getInitialRoute = async () => {
-      const data = await getFromSecureStorage("accountStatus");
       const token = await getFromSecureStorage("token");
 
       getMyStatus().then((res) => {
+        console.log("====================================");
+        console.log("srtttt", res);
+        console.log("====================================");
         if (res != null) {
           if (res.toUpperCase() == "VALID") {
             setaccountStatusStatus("Valid");
             setToken(token);
           } else if (res.toUpperCase() == "BLOCKED") {
             setaccountStatusStatus("Blocked");
+            setToken(token);
+          } else {
+            setaccountStatusStatus("");
             setToken("");
           }
         }

@@ -11,11 +11,58 @@ import HomeHeader from "../components/headers/HomeHeader";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { cancelOrderStatus } from "../services/User.service";
+import { OrderStatus } from "../utils/interfaces/OrdersStatus";
+import ModalNotification from "../components/modals/ModalNotification";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
 export const OrderTrackingScreen = () => {
   const navigation: any = React.useContext(NavigationContext);
+  const [success, setSuccess] = useState(false);
+  const [errorCancel, setErrorCancel] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const state = useSelector(
+    (state: any) => state.entities.invoiceSlice.product
+  );
 
+  const cancelOrder = async () => {
+    const token = await getFromSecureStorage("token");
+
+    cancelOrderStatus(
+      { Status: OrderStatus.CANCELED },
+      token,
+      state?.order?.Order?.id
+    )
+      .then((response) => {
+        if (!response?.success) {
+          setErrorCancel(true);
+          setErrorMessage("error while canceling order");
+          return;
+        }
+        setSuccess(true);
+        setSuccessMessage("la commande est annulée");
+      })
+      .catch((error) => {
+        console.log("error catch cancelling", error);
+      });
+  };
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
+      {success ? (
+        <ModalNotification
+          title="success"
+          message={successMessage}
+          setShowSuccess={setSuccess}
+        />
+      ) : null}
+      {errorCancel ? (
+        <ModalNotificationError
+          title="error"
+          setShowError={setErrorCancel}
+          message={errorMessage}
+        />
+      ) : null}
       <View testID="order-tracking-container-test-id" style={styles.container}>
         <View testID="header-test-id" style={styles.header}>
           <HomeHeader showTotal={false} />
@@ -35,6 +82,7 @@ export const OrderTrackingScreen = () => {
           style={styles.CancelOrderWrapper}
         >
           <AppButton
+            onPress={cancelOrder}
             style={styles.CancelOrderBtn}
             title="Annuler l'ordre"
             fontSize={18}

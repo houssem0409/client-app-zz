@@ -28,6 +28,7 @@ import AppButton from "../components/Buttons/AppButton";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import AppTextInputSpecial from "../components/Buttons/AppTextInputSpecial";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 type SendFundsScreenProps = {
   editable: boolean;
@@ -132,7 +133,7 @@ function SendFundsScreen({
                     //         width : "20%",
                     //       },
                     //       textColor: themeColors.TextColor,
-                          
+
                     //     },
                     //     rightButton: {
                     //       title: "Accepter",
@@ -439,7 +440,7 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   buttonContainer: {
-    height: "10%",
+    height: "12%",
   },
   addContactContainer: {
     paddingVertical: 7,
@@ -466,13 +467,12 @@ const styles = StyleSheet.create({
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
-    height: 40,
-    width: "90%",
+    height: WINDOW_HEIGHT * 0.08,
+    width: "95%",
     alignSelf: "center",
     borderStyle: "solid",
     borderRadius: 5,
     color: "black",
-    marginTop: 10,
     alignItems: "center",
   },
 });

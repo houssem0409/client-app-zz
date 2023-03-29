@@ -111,14 +111,6 @@ const IngrediantsComposition = () => {
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ padding: 5 }}
       />
-      <View style={{ height: ROW_HEIGHT }}></View>
-      <FlatList
-        data={toppings.slice(6)}
-        horizontal={true}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ padding: 5 }}
-      />
     </View>
   );
 };

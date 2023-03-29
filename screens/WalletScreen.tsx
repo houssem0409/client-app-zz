@@ -1,6 +1,6 @@
 import React from "react";
 
-import {  Image, StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 
 import { NavigationContext } from "@react-navigation/native";
 
@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
-
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 const WalletScreen = () => {
   const navigation = React.useContext(NavigationContext);
@@ -83,7 +83,8 @@ const WalletScreen = () => {
       />
       <AppText
         onPress={handleShowNotifClick}
-        style={{ textAlign: "center", marginTop: "25%" }}
+        style={{ textAlign: "center", marginTop: "10%" }}
+        fontSize={18}
       >
         Solde
       </AppText>
@@ -91,7 +92,7 @@ const WalletScreen = () => {
       <View style={styles.walletDetailsContainer}>
         <View style={styles.walletMoneyContainer}>
           <AppText fontWeight={700} fontSize={70} numberOfLines={1}>
-            {convertToShortNumber(walletSold)} 
+            {convertToShortNumber(walletSold)}
           </AppText>
           <AppText fontWeight={700} fontSize={30}>
             DT
@@ -101,36 +102,42 @@ const WalletScreen = () => {
           Vous pouvez recharger ou transférer vos crédits ici
         </AppText>
       </View>
-      <View style={{height : "20%" , width : "60%" , alignSelf : "center" , marginTop : 30}}>
-      <Image
+      <View
+        style={{
+          height: "20%",
+          width: "60%",
+          alignSelf: "center",
+          marginTop: 30,
+        }}
+      >
+        <Image
           style={{ height: "100%", width: "100%", resizeMode: "contain" }}
           source={require("./../assets/wallet-img.png")}
         />
-       </View>
+      </View>
 
       <View style={styles.buttonsContainer}>
         <AppButton
-         color={themeColors.yellowGold}
-         textColor={themeColors.TextColor}
-         fontSize={20}
-         fontWeigth={700}
-         style={styles.button}
-         width="49%"
+          color={themeColors.yellowGold}
+          textColor={themeColors.TextColor}
+          fontSize={20}
+          fontWeigth={700}
+          style={styles.button}
+          width="49%"
           withShadow={true}
           title="Recharger"
           onPress={handleReloadWalletClick}
         />
         <AppButton
-           color={themeColors.yellowGold}
-           textColor={themeColors.TextColor}
-           fontSize={20}
-           fontWeigth={700}
-           width="49%"
-            withShadow={true}
+          color={themeColors.yellowGold}
+          textColor={themeColors.TextColor}
+          fontSize={20}
+          fontWeigth={700}
+          width="49%"
+          withShadow={true}
           title="Transférer"
           onPress={handleSendFundsWalletClick}
           style={styles.button}
-
         />
       </View>
     </View>
@@ -154,23 +161,23 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    marginTop: "15%",
   },
   buttonsContainer: {
     alignItems: "center",
-    justifyContent : "center",
-    paddingHorizontal: 20,
+    justifyContent: "center",
     flex: 3,
   },
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.yellowGold,
-    height: 40,
+    height: WINDOW_HEIGHT * 0.08,
     width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
     borderRadius: 5,
     color: "black",
-    marginTop : 10,
+    marginTop: 10,
     alignItems: "center",
   },
 });

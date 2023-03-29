@@ -16,20 +16,23 @@ interface CProps {
   props: Topping;
   clickedCheese: Topping;
 }
-const MainIngredientCard = ({ props, clickedCheese  , setClickedCheese}: CProps) => {
+const MainIngredientCard = ({
+  props,
+  clickedCheese,
+  setClickedCheese,
+}: CProps) => {
   const store = useStore() as Store;
-
 
   const doDecrease = () => {
     try {
-      clickedCheese.quantity = clickedCheese.quantity - 1
-      setClickedCheese(clickedCheese)
+      clickedCheese.quantity = clickedCheese.quantity - 1;
+      setClickedCheese(clickedCheese);
       store.dispatch({
         type: "basketSlice/decraseQuantity",
         payload: { name: clickedCheese },
       });
     } catch (error) {
-      console.log("errorrrr ------------------------------------",error);
+      console.log("errorrrr ------------------------------------", error);
     }
   };
 
@@ -80,7 +83,7 @@ const MainIngredientCard = ({ props, clickedCheese  , setClickedCheese}: CProps)
               }}
             >
               <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
-                200 gr
+                {props?.portion} gr
               </Text>
               <Text
                 testID="main-price"
@@ -93,7 +96,9 @@ const MainIngredientCard = ({ props, clickedCheese  , setClickedCheese}: CProps)
         </View>
         <View style={styles.wrapperVide}></View>
         <View style={styles.fixedQuantity}>
-          <Text style={{ color: themeColors.whiteColor }}>{props.quantity}</Text>
+          <Text style={{ color: themeColors.whiteColor }}>
+            {props.quantity}
+          </Text>
         </View>
         <View style={styles.circle}>
           <Image
@@ -119,6 +124,7 @@ const MainIngredientCard = ({ props, clickedCheese  , setClickedCheese}: CProps)
             }}
           >
             <AppButton
+              disabled={props.quantity == 0 ? true : false}
               testID="minusButton-test-id"
               onPress={() => doDecrease()}
               title={"-"}

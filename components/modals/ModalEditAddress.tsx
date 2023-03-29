@@ -138,13 +138,15 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     >
       {showSuccess && (
         <ModalNotification
-          title="address added successfulyy"
+          title="success"
+          message="address added successfulyy"
           setShowSuccess={setShowSuccess}
         />
       )}
       {showDeleteSuccess && (
         <ModalNotification
-          title="address deleted successfulyy"
+          title="success"
+          message="address deleted successfulyy"
           setShowSuccess={setShowDeleteSuccess}
         />
       )}

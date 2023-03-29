@@ -25,6 +25,7 @@ const DefaultPizza = ({ pizzaName }: props) => {
 };
 const styles = StyleSheet.create({
   pizzaWrapper: {
+    height: "100%",
     width: "100%",
     justifyContent: "center",
     alignSelf: "center",

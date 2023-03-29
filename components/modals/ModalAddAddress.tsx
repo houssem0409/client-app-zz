@@ -13,6 +13,7 @@ import { Icon } from "react-native-vector-icons/Icon";
 import IconClose from "react-native-vector-icons/AntDesign";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import AppButton from "../Buttons/AppButton";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -199,7 +200,8 @@ const ModalAddAddress = ({
       />
       {showSuccess && (
         <ModalNotification
-          title="address addded successfuly ! "
+          title="success"
+          message="address addded successfuly ! "
           setShowSuccess={setShowSuccess}
         />
       )}
@@ -239,7 +241,7 @@ const ModalAddAddress = ({
                   ref={ref}
                   styles={{
                     textInput: {
-                      height: 38,
+                      height: WINDOW_HEIGHT * 0.07,
                       color: "#5d5d5d",
                       fontSize: 16,
                     },
@@ -283,16 +285,9 @@ const ModalAddAddress = ({
                   }}
                 />
               </MapView>
-
-              {/* <Pressable
-                testID="btn-save-add-address-test-id"
-                style={styles.btnSavePressable}
-                onPress={() => submitAddress()}
-                >
-                <Text style={styles.btnSaveText}>Save</Text>
-              </Pressable> */}
             </View>
             <AppButton
+              onPress={() => submitAddress()}
               title="Sauvegarder"
               style={styles.btnSavePressable}
               fontSize={20}
@@ -318,7 +313,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 16,
     backgroundColor: "pink",
-    marginTop: 90,
+    marginTop: 100,
   },
   modalWrapper: { height: "50%", width: "100%" },
   addressText: {
@@ -339,6 +334,7 @@ const styles = StyleSheet.create({
     marginTop: 40,
     borderWidth: 2,
     width: "100%",
+    height: WINDOW_HEIGHT * 0.08,
   },
   btnSaveText: {
     fontSize: 20,

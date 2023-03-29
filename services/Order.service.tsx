@@ -14,12 +14,11 @@ export const addOrder = (data: any, token: any) => {
       return response.json();
     })
     .catch((error) => {
-      console.log("errroooooooooooo",error);
+      console.log("errroooooooooooo", error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -38,10 +37,9 @@ export const getOrders = (phoneNumber: any, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -60,10 +58,9 @@ export const getOrderById = (id: any, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -82,10 +79,9 @@ export const getOrderHistoryById = (id: any, token: any) => {
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -109,10 +105,9 @@ export const getOrderByLimit = (
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -136,10 +131,9 @@ export const getOrderDeliveredByLimit = (
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };
 
@@ -166,9 +160,8 @@ export const getOrderNotAssignedByLimit = (
     .catch((error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+      };
     });
 };

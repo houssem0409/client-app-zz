@@ -13,7 +13,9 @@ import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import { onSocketConnect } from "../utils/socket/socketEvents";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
+import { useStore } from "react-redux";
 
+import { Store } from "redux";
 const CELL_COUNT = 6;
 
 interface props {
@@ -30,6 +32,8 @@ const ConfirmCode = ({ phoneNumber }: props) => {
     value,
     setValue,
   });
+  const store = useStore() as Store;
+
   const navigation: any = React.useContext(NavigationContext);
 
   const successMessage = (phonenumber: string) => {
@@ -97,6 +101,17 @@ const ConfirmCode = ({ phoneNumber }: props) => {
                 "accountStatus",
                 response.content.AccountStatus
               );
+              try {
+                store.dispatch({
+                  type: "accountStatusSlice/setStatus",
+                  payload: { status: "Valid" },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
               setValue("");
               navigation.navigate("Autorisation");
             } else {

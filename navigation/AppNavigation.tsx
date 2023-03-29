@@ -28,16 +28,19 @@ const AppNavigator = ({ initialRoute, token }: any) => {
           payload: { status: data?.Status },
         });
       } catch (error) {
-        console.log("errorrrr ------------------------------------", error);
+        console.log("errorrrr ------", error);
       }
     }
   });
+  console.log("====================================");
+  console.log("hhhhhh", initialRoute);
+  console.log("====================================");
   return (
     <Stack.Navigator
       initialRouteName={
-        initialRoute && status?.toUpperCase() === "VALID" && token != null
-          ? "Autorisation"
-          : token != null && status?.toUpperCase() != "VALID"
+        initialRoute && initialRoute?.toUpperCase() === "VALID"
+          ? "DrawerNavigation"
+          : initialRoute && initialRoute?.toUpperCase() === "BLOCKED"
           ? "DrawerNavigation"
           : "Login"
       }

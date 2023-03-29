@@ -8,7 +8,7 @@ import PanierItem from "./PanierItem";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 
-const PanierContentCard = ({ ProductListState }: any) => {
+const PanierContentCard = ({ ProductListState, deliveryDistance }: any) => {
   const {
     setSellingType,
     sellingType,
@@ -50,7 +50,8 @@ const PanierContentCard = ({ ProductListState }: any) => {
             style={styles.deliveryPriceText}
             color={themeColors.validPayement}
           >
-            3 dt
+            {deliveryDistance > 7 ? 7 : 3}
+            dt
           </AppText>
         </View>
       ) : (
@@ -66,7 +67,7 @@ const PanierContentCard = ({ ProductListState }: any) => {
           borderColor: "#707070",
           borderWidth: 0.5,
           alignSelf: "center",
-          marginTop: 30,
+          marginTop: 10,
         }}
       ></View>
       <View style={styles.ViewTotal}>
@@ -148,9 +149,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingLeft: 15,
-    paddingRight: 50,
-    paddingTop: 8,
+    paddingHorizontal: 25,
+    paddingTop: 10,
     width: "80%",
     alignSelf: "center",
   },

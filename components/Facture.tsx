@@ -180,7 +180,7 @@ const Facture = ({ order, setModalHidden }: props) => {
           Total
         </AppText>
         <AppText testID="total-test-id" fontSize={18} fontWeight={700}>
-          {order?.order?.Order?.totalCost} DT
+          {order?.order?.Order?.totalCost.toFixed(3)} DT
         </AppText>
       </View>
       <View

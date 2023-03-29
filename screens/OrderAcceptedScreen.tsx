@@ -64,12 +64,18 @@ export const OrderAcceptedScreen = () => {
       style={{ flex: 1, backgroundColor: "white" }}
     >
       {success ? (
-        <ModalNotification title={successMessage} setShowSuccess={setSuccess} />
+        <ModalNotification
+          message={successMessage}
+          title="success"
+          setShowSuccess={setSuccess}
+        />
       ) : null}
       {errorCancel ? (
         <ModalNotificationError
           title="error"
-          setShowError={setErrorCancel} message={errorMessage}        />
+          setShowError={setErrorCancel}
+          message={errorMessage}
+        />
       ) : null}
 
       <View testID="screen-container-test-id" style={styles.container}>

@@ -40,8 +40,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
 
-  // console.log("priveta",PRIVATE);
-
   return (
     <View>
       <View style={{ height: height - height / 16 }}>
@@ -135,7 +133,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             <>
               {showSuccess ? (
                 <ModalNotification
-                  title="Authenticated successfuly"
+                  message="Authenticated successfuly"
+                  title="success"
                   setShowSuccess={setShowSuccess}
                 />
               ) : null}
@@ -188,9 +187,14 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
         </Formik>
       </View>
       <View style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }} />
-      <View testID="terms-policy-test-id" style={styles.policy}>
-        <AppText>Terms of use</AppText>
-        <AppText>Privacy Policy</AppText>
+      <View
+        testID="terms-policy-test-id"
+        style={{ justifyContent: "center", height: height / 16 }}
+      >
+        <View style={styles.policy}>
+          <AppText>Terms of use</AppText>
+          <AppText>Privacy Policy</AppText>
+        </View>
       </View>
     </View>
   );
@@ -261,11 +265,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   policy: {
-    height: 50,
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",
-    marginTop: 12,
   },
   ViewLogo: {
     justifyContent: "flex-end",
