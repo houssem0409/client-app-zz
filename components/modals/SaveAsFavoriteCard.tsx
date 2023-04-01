@@ -1,16 +1,8 @@
-import {
-  Modal,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-  StyleSheet,
-} from "react-native";
+import { Pressable, Text, TextInput, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/Entypo";
 import IconAnt from "react-native-vector-icons/AntDesign";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useState } from "react";
@@ -21,9 +13,8 @@ import Pizza from "../../utils/interfaces/Pizza";
 interface props {
   setModalSaveHidden: (arg: boolean) => void;
   sellingType: string;
-  pizza : Pizza
+  pizza: Pizza;
 }
-
 
 const SaveAsFavoriteCard = ({
   setModalSaveHidden,
@@ -36,16 +27,14 @@ const SaveAsFavoriteCard = ({
   const [compositionSaved, setCompositionSaved] = useState(false);
 
   const doSaveAsFavorite = () => {
-
     if (InputState == "") {
       setInputError(true);
       return;
     }
     try {
-
       const objCopy = { ...pizza[0] };
       objCopy.description = InputState;
-     
+
       store.dispatch({
         type: "favoriteSlice/add",
         payload: { pizza: objCopy },
@@ -56,7 +45,7 @@ const SaveAsFavoriteCard = ({
         setModalSaveHidden(false);
       }, 3000);
     } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+      console.log("errorrrr --------------", error);
     }
   };
   const showError = () => {

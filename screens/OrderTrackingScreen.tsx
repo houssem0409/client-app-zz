@@ -1,23 +1,19 @@
-import { NavigationContext } from "@react-navigation/native";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
 import HomeHeader from "../components/headers/HomeHeader";
-import { useSelector, useStore } from "react-redux";
+import { useSelector } from "react-redux";
 
-import { Store } from "redux";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { cancelOrderStatus } from "../services/User.service";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-export const OrderTrackingScreen = () => {
-  const navigation: any = React.useContext(NavigationContext);
+export const OrderTrackingScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState(false);
   const [errorCancel, setErrorCancel] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");

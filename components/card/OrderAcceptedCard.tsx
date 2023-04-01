@@ -1,12 +1,8 @@
 import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Image, Pressable, Text, View, StyleSheet } from "react-native";
-import { useSelector } from "react-redux";
-import { string } from "yup";
 import Pizza from "../../utils/interfaces/Pizza";
-import { Store } from "../../utils/mock/PizzaClientDataList";
 import { themeColors } from "../../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 
 interface CStore {
@@ -58,17 +54,6 @@ interface COrder {
 
 const OrderAcceptedCard = ({ order }: any) => {
   const navigation: any = React.useContext(NavigationContext);
-  const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
-    selectedTab,
-    setSelectedTab,
-  } = React.useContext(TodoContext) as TodoContextType;
-  // const state = useSelector(
-  //   (state: any) => state.entities.invoiceSlice.product
-  // );
 
   return (
     <View testID="OrderAccepted-test-id">
@@ -91,7 +76,7 @@ const OrderAcceptedCard = ({ order }: any) => {
         ) : (
           <View>
             <AppText fontSize={16} fontWeight={700}>
-            Adresse de ramassage
+              Adresse de ramassage
             </AppText>
             <AppText fontSize={16} fontWeight={400}>
               {order?.order?.Order?.Store?.address?.name}{" "}

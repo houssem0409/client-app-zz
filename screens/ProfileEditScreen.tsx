@@ -4,102 +4,43 @@ import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, ScrollView, Text } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import Spinner from "react-native-loading-spinner-overlay/lib";
 import Icon from "react-native-vector-icons/AntDesign";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
 import ModalNotification from "../components/modals/ModalNotification";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
 
 import { addInfoProfile, getAddresses } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { infoProfileValidationSchema } from "../utils/Validation";
 
-export const ProfileEditScreen = ({ route }: any) => {
+export const ProfileEditScreen = ({ route }: any): React.ReactElement => {
   const navigation: any = React.useContext(NavigationContext);
-  const [listAddresses, setListAddresses] = useState([]);
-  const [phone, setPhone] = useState("");
-  const [modalHiden, setModalHiden] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
-  const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
-  const [showDeleteError, setShowDeleteError] = useState(false);
-  const { profileInfo } = route.params;
-  const getPhoneNumber = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-    if (data) {
-      if (typeof parseInt(data) == "number") setPhone(data);
-    } else {
-      setPhone("");
-    }
-  };
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [successMessage, setSuccessMessage] = useState<string>("");
 
-  const getListAddress = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-
-    getAddresses(data, token)
-      .then((response) => {
-        if (response.success) {
-          setListAddresses(response.content.addresses);
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-
-  const successMessage = (message: any) => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-          marginTop: "22%",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          {message}
-        </AppText>
-      </View>
-    );
-  };
-  const errorMessage = () => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-          marginTop: 10,
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          unable to add address
-        </AppText>
-      </View>
-    );
-  };
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
+    setLoading(true);
 
     addInfoProfile(data, token)
       .then((response) => {
+        if (!response.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setShowSuccess(true);
+          setSuccessMessage(response?.message);
+          setLoading(false);
         }
       })
       .catch((error) => {
@@ -107,19 +48,16 @@ export const ProfileEditScreen = ({ route }: any) => {
       });
   };
 
-  useEffect(() => {
-    getPhoneNumber();
-    getListAddress();
-
-    if (showSuccess) {
-      setTimeout(() => {
-        setShowSuccess(false);
-      }, 3000);
-    }
-  }, [setListAddresses]);
+  useEffect(() => {}, []);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
+        <Spinner
+          visible={loading}
+          textContent={"Loading..."}
+          textStyle={styles.spinnerTextStyle}
+        />
+
         <Pressable
           testID="Profile-edit-screen-btn-goback-test-id"
           style={{
@@ -155,8 +93,24 @@ export const ProfileEditScreen = ({ route }: any) => {
               >
                 <ModalNotification
                   title="success"
-                  message="profile updated successfuly !"
+                  message={successMessage}
                   setShowSuccess={setShowSuccess}
+                />
+              </View>
+            )}
+            {showError && (
+              <View
+                style={{
+                  position: "absolute",
+                  height: 90,
+                  width: "100%",
+                  bottom: 180,
+                }}
+              >
+                <ModalNotificationError
+                  title="error"
+                  message={errorMessage}
+                  setShowError={setShowError}
                 />
               </View>
             )}
@@ -208,7 +162,7 @@ export const ProfileEditScreen = ({ route }: any) => {
                             fontWeight={400}
                             style={styles.label}
                           >
-                            username
+                            Nom et Prénom
                           </AppText>
 
                           <AppTextInput
@@ -270,7 +224,7 @@ export const ProfileEditScreen = ({ route }: any) => {
                                 fontSize: 10,
                                 color: "red",
                                 alignSelf: "center",
-                                width: "70%",
+                                width: "85%",
                               }}
                             >
                               {errors.email}
@@ -396,5 +350,8 @@ const styles = StyleSheet.create({
   },
   label: {
     lineHeight: 24,
+  },
+  spinnerTextStyle: {
+    color: "#FFF",
   },
 });

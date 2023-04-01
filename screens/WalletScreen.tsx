@@ -33,16 +33,6 @@ const WalletScreen = () => {
   };
 
   const handleShowNotifClick = () => {
-    // setshowNotification(true);
-    // toast.show(" + 24.22 ", {
-    //   type: "notification",
-    //   data: {
-    //     type: "success",
-    //     description: "Le recharger fait avec succès",
-    //     showCurrencyNextToTitle: true,
-    //   },
-    // });
-
     global?.toast.show(" - 24.22 ", {
       type: "notification",
 
@@ -54,7 +44,6 @@ const WalletScreen = () => {
     });
   };
 
-  const handleHideNotifClick = () => setshowNotification(false);
   function convertToShortNumber(num) {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(3) + "k";

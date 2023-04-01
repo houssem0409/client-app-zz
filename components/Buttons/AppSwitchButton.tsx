@@ -1,11 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 
 import { Image, Pressable, StyleSheet, Switch, Text, View } from "react-native";
 
-import Toggle from "react-native-toggle-element";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconBox from "react-native-vector-icons/Octicons";
-import IconDeliveryMode from "react-native-vector-icons/FontAwesome5";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 type AppSwitchProps = {
@@ -15,17 +13,8 @@ type AppSwitchProps = {
   switchHeight?: number;
 };
 
-const AppSwitch: React.FC<AppSwitchProps> = ({
-  onPress = () => {},
-  state,
-  switchWidth = 25,
-  switchHeight = 12,
-}) => {
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
-
-  const [isEnabled, setIsEnabled] = useState(false);
-  const toggleSwitch = () => setIsEnabled((previousState) => !previousState);
+const AppSwitch: React.FC<AppSwitchProps> = ({ onPress = () => {} }) => {
+  const { toggleValue } = React.useContext(TodoContext) as TodoContextType;
 
   return (
     <View>
@@ -57,9 +46,7 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
       </Pressable>
       <View
         style={[
-          !toggleValue
-            ? { paddingLeft: "35%" }
-            : { paddingLeft: "55%" },
+          !toggleValue ? { paddingLeft: "35%" } : { paddingLeft: "55%" },
           {
             position: "absolute",
             alignSelf: "flex-start",
@@ -69,14 +56,11 @@ const AppSwitch: React.FC<AppSwitchProps> = ({
           },
         ]}
       >
-        {/* <IconDeliveryMode name="pizza-slice" size={18} /> */}
-        <Image source={require("./../../assets/Icon-delivery.png")}/>
+        <Image source={require("./../../assets/Icon-delivery.png")} />
       </View>
       <View
         style={[
-        !toggleValue
-            ? { paddingRight: "45%" }
-            : { paddingRight: "15%" },
+          !toggleValue ? { paddingRight: "45%" } : { paddingRight: "15%" },
           {
             position: "absolute",
             alignSelf: "flex-end",

@@ -42,7 +42,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
 
   return (
     <View>
-      <View style={{ height: height - height / 16 }}>
+      <View style={{ height: height - (height * 5) / 100 }}>
         <Spinner
           visible={showLoading}
           textContent={"Loading..."}
@@ -189,7 +189,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
       <View style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }} />
       <View
         testID="terms-policy-test-id"
-        style={{ justifyContent: "center", height: height / 16 }}
+        style={{ justifyContent: "center", height: (height * 5) / 100 }}
       >
         <View style={styles.policy}>
           <AppText>Terms of use</AppText>

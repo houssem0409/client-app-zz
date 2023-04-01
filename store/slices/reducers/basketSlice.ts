@@ -52,10 +52,16 @@ const basketSlice = {
       if (existingToppingIndex !== -1) {
         // If the topping exists, update its quantity
         const updatedToppings = [...existingProduct.toppings];
-        updatedToppings[existingToppingIndex] = {
-          ...existingProduct.toppings[existingToppingIndex],
-          quantity: existingProduct.toppings[existingToppingIndex].quantity - 1,
-        };
+      
+        if(updatedToppings[existingToppingIndex].quantity == 1){
+          updatedToppings.splice(existingToppingIndex,1)
+        }else{
+          updatedToppings[existingToppingIndex] = {
+            ...existingProduct.toppings[existingToppingIndex],
+            quantity: existingProduct.toppings[existingToppingIndex].quantity - 1,
+          };
+        }
+      
         return {
           ...dataSet,
           product: [

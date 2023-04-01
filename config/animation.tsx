@@ -1,4 +1,3 @@
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { Dimensions } from "react-native";
 
 const { width, height } = Dimensions.get("window");

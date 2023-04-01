@@ -114,32 +114,6 @@ const PanierItem = ({ prod }: any) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    height: "90%",
-    width: "100%",
-  },
-
-  header: {
-    height: "12%",
-  },
-  head: {
-    height: "10%",
-  },
-  orderTitle: {
-    height: "10%",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  orderSummarytext: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
-  orderidText: {
-    fontSize: 14,
-    fontWeight: "400",
-  },
   pizzaDescription: {
     display: "flex",
     flexDirection: "row",
@@ -160,118 +134,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  textPizzaSize: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  textPizzaPrice: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
+
   pizzaQuatityText: {
     fontSize: 18,
     fontWeight: "700",
-  },
-  deliveryView: {
-    display: "flex",
-    flexDirection: "row",
-    width: "75%",
-    justifyContent: "space-between",
-    paddingLeft: 15,
-    paddingRight: 50,
-    paddingTop: 8,
-  },
-  deliveryText: {
-    fontSize: 16,
-    color: themeColors.validPayement,
-  },
-  deliveryPriceText: {
-    fontSize: 16,
-    color: themeColors.validPayement,
-  },
-  ViewTotal: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 25,
-    paddingTop: 10,
-  },
-  TotalText: {
-    fontSize: 16,
-    fontWeight: "400",
-    color: themeColors.TextColor,
-  },
-  TotalTextNumber: {
-    fontSize: 20,
-    color: themeColors.TextColor,
-  },
-  checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: 15,
-    backgroundColor: " #1CC87E",
-    marginRight: 20,
-    marginLeft: 10,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: "black",
-  },
-  payerLivraisonWrapper: {
-    height: 50,
-    width: "85%",
-    backgroundColor: themeColors.secondaryColor,
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    marginTop: "5%",
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: "black",
-  },
-  textPayer: {
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  payerWalletWrapper: {
-    height: 50,
-    width: "85%",
-    backgroundColor: "#F6F6F6",
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    marginTop: 5,
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: "black",
-  },
-  Rechargebtn: {
-    height: 27,
-    width: 83,
-    backgroundColor: themeColors.secondaryColor,
-    borderRadius: 6,
-    borderStyle: "solid",
-    borderColor: "#707070",
-    borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    marginLeft: "10%",
-  },
-  nextbtn: {
-    height: 40,
-    width: "84%",
-    backgroundColor: themeColors.primaryColor,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: "black",
-  },
-  textnextbtn: {
-    fontSize: 20,
-    lineHeight: 24,
   },
 });
 

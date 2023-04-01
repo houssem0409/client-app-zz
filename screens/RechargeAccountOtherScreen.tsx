@@ -6,8 +6,9 @@ import IconNext from "react-native-vector-icons/MaterialIcons";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 
-export const RechargeAccountOtherScreen = ({ navigation }: any) => {
-
+export const RechargeAccountOtherScreen = ({
+  navigation,
+}: any): React.ReactElement => {
   return (
     <>
       <View style={styles.container}>

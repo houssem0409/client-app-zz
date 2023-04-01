@@ -5,38 +5,44 @@ const fullNameRegExp = /^[a-zA-Z]+ [a-zA-Z]+$/;
 const loginValidationSchema = yup.object().shape({
   email: yup
     .string()
-    .email("Please enter valid email")
-    .required("Email Address is Required"),
+    .email("entrer un email valide")
+    .required("addresse mail est obligatoire "),
   fullName: yup
     .string()
-    .required("FullName is required")
-    .matches(fullNameRegExp, "ddddddddd")
-    .min(3, ({ min }) => `fullname must be at least ${min} characters`),
+    .required("le nom est obligatoire")
+    // .matches(fullNameRegExp, "svp entrer un nom valide")
+    .min(
+      3,
+      ({ min }) => `nom et prénom doit comporter au moins ${min} characters`
+    ),
   phonenumber: yup
     .string()
     .required("required")
-    .matches(phoneRegExp, "Phone number is not valid")
-    .min(8, "phone number too short")
-    .max(8, "phone number too long"),
+    .matches(phoneRegExp, "Numéro de téléphone n'est pas valide")
+    .min(8, "Numéro de téléphone est très court")
+    .max(8, "Numéro de téléphone est très long"),
 });
 const infoProfileValidationSchema = yup.object().shape({
   email: yup
     .string()
-    .email("Please enter valid email")
-    .required("Email Address is Required"),
+    .email("entrer un email valide")
+    .required("addresse mail est obligatoire "),
   fullName: yup
     .string()
-    .min(3, ({ min }) => `fullname must be at least ${min} characters`)
-    .required("FullName is required")
-    .matches(fullNameRegExp, "Please enter valid full name"),
+    .min(
+      3,
+      ({ min }) => `nom et prénom doit comporter au moins ${min} characters`
+    )
+    .required("le nom est obligatoire"),
+  // .matches(fullNameRegExp, "svp entrer un nom valide"),
 });
 const loginPhoneNumberValidation = yup.object().shape({
   phoneNumber: yup
     .string()
-    .required("  required(*)")
-    .matches(phoneRegExp, "Phone number is not valid")
-    .min(8, "phone number too short")
-    .max(8, "phone number too long"),
+    .required("le numéro de téléphone est obligatoire")
+    .matches(phoneRegExp, "Numéro de téléphone n'est pas valide")
+    .min(8, "Numéro de téléphone est très court")
+    .max(8, "Numéro de téléphone est très long"),
 });
 
 export {

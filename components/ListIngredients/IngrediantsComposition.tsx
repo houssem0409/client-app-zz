@@ -5,31 +5,12 @@ import { useIsFocused } from "@react-navigation/native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
-import { FlatListExtra } from "flatlist-extra";
 import Topping from "../../utils/interfaces/Topping";
-const ITEM_WIDTH = 100;
-const ITEM_HEIGHT = 50;
-const ROW_HEIGHT = ITEM_HEIGHT + 10; // add some extra space for margin
 
-const renderItem = ({ item }) => (
-  <View
-    style={{
-      width: ITEM_WIDTH,
-      height: ITEM_HEIGHT,
-      margin: 5,
-      backgroundColor: "#eee",
-      justifyContent: "center",
-      alignItems: "center",
-    }}
-  >
-    <Text>{item.name}</Text>
-  </View>
-);
+const ITEM_WIDTH = 150;
+
 const IngrediantsComposition = () => {
-  const { setSellingType, sellingType } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
-
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [toppings, setToppings] = useState<Topping[]>([]);
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
@@ -41,20 +22,16 @@ const IngrediantsComposition = () => {
       setToppings(state[0].toppings);
     }
   }, [isFocused]);
-
-  const renderItem = ({ item }: any) => (
-    <View
-      style={{
-        width: ITEM_WIDTH,
-        height: ITEM_HEIGHT,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Item item={item} />
-    </View>
-  );
-
+  const separatedData = [];
+  let rowData = [];
+  for (let i = 0; i < toppings.length; i++) {
+    if (i % 2 === 0 && i !== 0) {
+      separatedData.push(rowData);
+      rowData = [];
+    }
+    rowData.push(toppings[i]);
+  }
+  separatedData.push(rowData);
   const Item = ({ item }: any) => {
     return (
       <View
@@ -84,46 +61,53 @@ const IngrediantsComposition = () => {
       </View>
     );
   };
-  return (
-    <View
-      style={{
-        width: "70%",
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "center",
-        alignItems: "center",
-        alignSelf: "center",
-      }}
-    >
-      {/* <FlatList
-        showsVerticalScrollIndicator={false}
-        data={toppings}
-        renderItem={renderItem}
+  const renderRowItem = ({ item }) => (
+    <View style={[styles.item]}>
+      <Item item={item} />
+    </View>
+  );
+
+  const renderRow = ({ item }) => (
+    <View style={styles.row}>
+      <FlatList
+        data={item}
+        horizontal
+        renderItem={renderRowItem}
         keyExtractor={(item) => item.id}
-        numColumns={3}
-        columnWrapperStyle={{ flex: 1, justifyContent: "center" }}
-      /> */}
+      />
+    </View>
+  );
+
+  return (
+    <View style={styles.ingrediantComposition}>
       <FlatList
         showsHorizontalScrollIndicator={false}
-        data={toppings}
-        horizontal={true}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ padding: 5 }}
+        data={separatedData}
+        horizontal
+        renderItem={renderRow}
+        keyExtractor={(item, index) => index.toString()}
       />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    height: "100%",
-    width: "100%",
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
   },
   ingrediantComposition: {
     width: "100%",
-    height: "15%",
+    height: "100%",
     justifyContent: "flex-end",
   },
+  item: {
+    width: ITEM_WIDTH,
+    height: 40,
+    borderRadius: 4,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
+
 export default IngrediantsComposition;

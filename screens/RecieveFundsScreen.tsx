@@ -15,23 +15,18 @@ import IconCard from "../components/cards/iconCard/IconCard";
 
 import CustomHeader from "../components/headers/CustomHeader";
 
-
-
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import QRCode from "react-native-qrcode-svg";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 
 function RecieveFundsScreen(): React.ReactElement {
-
-
-
   const onShare = async () => {
     try {
       const result = await Share.share({
         message: "Runner App",
         url: "https://github.com/",
-        title: "Runner App",
+        title: "Client App",
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -71,8 +66,6 @@ function RecieveFundsScreen(): React.ReactElement {
 
   return (
     <View style={{ flex: 1, backgroundColor: themeColors.whiteColor }}>
-
-     
       <CustomHeader title="Recevoir des fonds" />
       <View style={styles.contentContainer}>
         <ScrollView
@@ -82,10 +75,8 @@ function RecieveFundsScreen(): React.ReactElement {
         >
           <View style={styles.titleTextContainer}>
             <AppText style={styles.textCenter}>
-              
-                Laissez le caissier scanner votre code QR après avoir payé au magasin
-              
-              .
+              Laissez le caissier scanner votre code QR après avoir payé au
+              magasin .
             </AppText>
             <AppText fontSize={12} style={styles.textCenter}>
               pour le prototype merci d'appuyer sur le code qr
@@ -100,9 +91,7 @@ function RecieveFundsScreen(): React.ReactElement {
               size={250}
               color={themeColors.TextColor}
               ecl="L"
-              backgroundColor={
-                themeColors.whiteColor
-              }
+              backgroundColor={themeColors.whiteColor}
             />
           </View>
           <Pressable

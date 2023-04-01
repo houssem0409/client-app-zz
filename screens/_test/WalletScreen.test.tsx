@@ -7,10 +7,9 @@ import {
 } from "react-native-testing-library";
 import AutorisationScreen from "../AutorisationScreen";
 import { CommandesScreen } from "../CommandesScreen";
-import { data } from "../CommandesScreen";
 import { ValidPayementScreen } from "../ValidPayementScreen";
 import { VerficationCodeScreen } from "../VerficationCodeScreen";
-import { WalletScreen } from "../WalletScreen";
+import WalletScreen from "../WalletScreen";
 afterEach(cleanup);
 describe("WalletScreen render ", () => {
   let mockNavigation: any;
@@ -23,9 +22,7 @@ describe("WalletScreen render ", () => {
     React.useContext = jest.fn(() => mockNavigation);
   });
   it("renders correctly", () => {
-    const { getByTestId } = render(
-      <WalletScreen navigation={mockNavigation} />
-    );
+    const { getByTestId } = render(<WalletScreen />);
 
     const container = getByTestId("Wallet-screen-container-test-id");
     const header = getByTestId("Wallet-screen-Solde-wrapper-test-id");
@@ -38,9 +35,7 @@ describe("WalletScreen render ", () => {
     expect(btnTransfer).toBeTruthy();
   });
   it("make sure that navigate to recharge screen when recharge button is pressed ", () => {
-    const { getByTestId } = render(
-      <WalletScreen navigation={mockNavigation} />
-    );
+    const { getByTestId } = render(<WalletScreen />);
 
     const btnRecharge = getByTestId("wallet-screen-btn-recharge-test-id");
 
@@ -48,9 +43,7 @@ describe("WalletScreen render ", () => {
     expect(mockNavigation.navigate).toBeCalledWith("Recharge");
   });
   it("make sure that navigate to transfer screen when recharge button is pressed ", () => {
-    const { getByTestId } = render(
-      <WalletScreen navigation={mockNavigation} />
-    );
+    const { getByTestId } = render(<WalletScreen />);
 
     const btnTransfer = getByTestId("wallet-screen-btn-transfer-test-id");
 

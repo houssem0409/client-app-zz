@@ -3,7 +3,6 @@ import { StyleSheet, View, Modal, Pressable, Text } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
-import { NavigationContext } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
@@ -16,33 +15,44 @@ import { Store } from "redux";
 import Icon from "react-native-vector-icons/AntDesign";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-export const PizzaDefaultScreen = () => {
-  const [state, setState] = useState("size");
+import Spinner from "react-native-loading-spinner-overlay/lib";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
+export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
-  const [prepare, setPrepare] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
-    React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [myQuantity, setMyQuantity] = useState(1);
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
-  const navigation: any = React.useContext(NavigationContext);
   const [selectedPizza, setSelectedPizza] = useState({ title: "Start" });
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
-  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const [modalSwitch, setModalSwitch] = useState(false);
-  const [hideTextFavoris, setHideTextFavoris] = useState(false);
+  const [modalFavoriteHidden, setModalFavoriteHidden] =
+    useState<boolean>(false);
+  const [modalSwitch, setModalSwitch] = useState<boolean>(false);
+  const [hideTextFavoris, setHideTextFavoris] = useState<boolean>(false);
+  const [showError, setShowError] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const doGetPizzaCatalogue = () => {
+    setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
         if (response.success) {
           setCatalogue(response.content.pizzas);
+          setLoading(false);
+        } else {
+          setShowError(true);
+          setErrorMessage(response.message);
+          setLoading(false);
         }
       })
       .catch((error) => {
-        console.log(error);
+        setShowError(true);
+        setErrorMessage(error);
+      })
+      .finally(() => {
+        setLoading(false);
       });
-    // resetStore();
   };
   const isFocused = useIsFocused();
 
@@ -63,10 +73,15 @@ export const PizzaDefaultScreen = () => {
     }
   };
 
-  if (isFocused == true) {
-    resetStore();
-  }
+  const doReset = () => {
+    if (isFocused == true) {
+      resetStore();
+    }
+  };
+
   useEffect(() => {
+    doReset();
+
     setMyQuantity(1);
     doGetPizzaCatalogue();
   }, [isFocused]);
@@ -77,6 +92,13 @@ export const PizzaDefaultScreen = () => {
         testID="Pizza-default-screen-container-test-id"
         style={[styles.container]}
       >
+        {showError ? (
+          <ModalNotificationError
+            title="error"
+            message={errorMessage}
+            setShowError={setShowError}
+          />
+        ) : null}
         <View style={{ height: "100%", width: "100%" }}>
           <View testID="Pizza-default-header-test-id" style={styles.header}>
             <HomeHeader showTotal={false} />
@@ -97,6 +119,11 @@ export const PizzaDefaultScreen = () => {
               alignSelf: "center",
             }}
           >
+            <Spinner
+              visible={loading}
+              textContent={"Loading..."}
+              textStyle={styles.spinnerTextStyle}
+            />
             <DefaultPizzaList
               catalogue={catalogue}
               setModalHidden={setModalHidden}
@@ -116,7 +143,7 @@ export const PizzaDefaultScreen = () => {
                   alignContent: "flex-end",
                   alignSelf: "flex-end",
                   marginRight: 10,
-                  bottom: 120,
+                  bottom: "20%",
                   right: 5,
                 }}
               >
@@ -148,7 +175,7 @@ export const PizzaDefaultScreen = () => {
                 alignContent: "flex-end",
                 alignSelf: "flex-end",
                 marginRight: 10,
-                bottom: 120,
+                bottom: "20%",
                 right: 5,
               }}
             >
@@ -221,6 +248,9 @@ const styles = StyleSheet.create({
   },
   head: {
     height: "10%",
+  },
+  spinnerTextStyle: {
+    color: "#FFF",
   },
   startBtn: {
     height: "90%",

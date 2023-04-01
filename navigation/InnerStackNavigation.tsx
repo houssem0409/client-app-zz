@@ -12,17 +12,19 @@ import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { PizzaToppingScreen } from "../screens/PizzaToppingScreen";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 import { ProfileScreen } from "../screens/ProfileScreen";
+import { QrCodeScanner } from "../screens/QrCodeScanner";
 import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScreen";
-import { RechargeScreen } from "../screens/RechargeScreen";
-import { TransferScreen } from "../screens/TransferScreen";
+import RecieveFundsScreen from "../screens/RecieveFundsScreen";
+import SendFundsScreen from "../screens/SendFundsScreen";
+import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const StackInnerPanier = createStackNavigator();
 const StackInner = createStackNavigator();
 const StackInnerHome = createStackNavigator();
+const StackInnerWallet = createStackNavigator();
 
 export function Root() {
   const navigation: any = React.useContext(NavigationContext);
@@ -115,5 +117,43 @@ export function RootPanierCycle() {
         options={{ headerShown: false }}
       />
     </StackInnerPanier.Navigator>
+  );
+}
+
+export function RootWallet() {
+  return (
+    <StackInnerWallet.Navigator initialRouteName="WalletHome">
+      <StackInnerWallet.Screen
+        name="WalletHome"
+        component={WalletScreen}
+        options={{ headerShown: false }}
+      />
+
+      <StackInnerWallet.Screen
+        name="RechargeAccountOther"
+        component={RechargeAccountOtherScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="QrCodeScanner"
+        component={QrCodeScanner}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="RecieveFundsScreen"
+        component={RecieveFundsScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="SendFundsScreen"
+        component={SendFundsScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerWallet.Screen
+        name="TransactionsHistoryScreen"
+        component={TransactionsHistory}
+        options={{ headerShown: false }}
+      />
+    </StackInnerWallet.Navigator>
   );
 }

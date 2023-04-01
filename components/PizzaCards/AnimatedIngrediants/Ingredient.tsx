@@ -1,16 +1,12 @@
 import React, { memo, useEffect, useState } from "react";
 import { View, Image } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  withTiming,
-} from "react-native-reanimated";
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import { mix, polar2Canvas } from "react-native-redash";
 import {
   INGREDIENT_SCALE,
   MIN_RADIUS,
   MAX_RADIUS,
   PIZZA_SIZE,
-  PIZZA_SIZE_HEIGHT,
 } from "../../../config/animation";
 
 interface IngredientProps {
@@ -36,7 +32,7 @@ const Ingredient = ({
   const theta = (index * 2 * Math.PI) / total;
   const { x, y } = polar2Canvas(
     { radius, theta },
-    { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE / 2.5 - height / 3 }
+    { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE / 2.4 - height / 3 }
   );
 
   const side1 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;

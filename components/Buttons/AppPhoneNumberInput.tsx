@@ -7,7 +7,6 @@ import PhoneInput from "react-native-phone-number-input";
 import font from "../../config/font";
 import { themeColors } from "../../utils/Theme/Colors";
 
-
 type AppPhoneNumberInputProps = {
   defaultValue: string;
   onChangeText: (phoneNumber: string) => void;
@@ -36,7 +35,6 @@ function AppPhoneNumberInput({
   const [textInputColor, updateTextInputColor] = React.useState({
     selected: false,
   });
-
 
   return (
     <PhoneInput
@@ -82,7 +80,7 @@ function AppPhoneNumberInput({
       }}
       textInputStyle={{
         fontSize: 15,
-        lineHeight : 24,
+        lineHeight: 24,
         fontFamily: font[400],
         color: textInputColor.selected
           ? themeColors.TextColor

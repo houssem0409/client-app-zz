@@ -17,12 +17,11 @@ import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
 import SizeToppingBar from "../components/SizeToppingBar";
 import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
 import { listIngrediants } from "../utils/mock/IngrediantFakeData";
-import { useSelector } from "react-redux";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 const windowHeight = Dimensions.get("window").height;
 
-export const PizzaToppingScreen = () => {
+export const PizzaToppingScreen = (): React.ReactElement => {
   const [state, setState] = useState("Topping");
   const [clickedCheese, setClickedCheese] = useState();
   const [ingrediantType, setIngrediantType] = useState("légumes");

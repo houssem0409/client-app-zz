@@ -9,17 +9,12 @@ import AutorisationScreen from "../screens/AutorisationScreen";
 import DrawerNavigation from "./DrawerNavigation";
 import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
-import { useState } from "react";
-const AppNavigator = ({ initialRoute, token }: any) => {
-  // const [status , setStatus] = useState("")
+const AppNavigator = ({ initialRoute }: any) => {
   const store = useStore() as Store;
 
-  const status = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
-  );
   socket.on("ClientUpdate", (data) => {
     if (data) {
       try {
@@ -32,9 +27,7 @@ const AppNavigator = ({ initialRoute, token }: any) => {
       }
     }
   });
-  console.log("====================================");
-  console.log("hhhhhh", initialRoute);
-  console.log("====================================");
+
   return (
     <Stack.Navigator
       initialRouteName={

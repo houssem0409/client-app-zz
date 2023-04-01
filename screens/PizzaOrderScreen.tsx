@@ -27,9 +27,8 @@ import { Store } from "redux";
 import { getPizzaBySize } from "../services/User.service";
 import { number, string } from "yup";
 import ModalSwitch from "../components/modals/ModalSwitch";
-import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-export const PizzaOrderScreen = () => {
+export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
@@ -45,14 +44,7 @@ export const PizzaOrderScreen = () => {
     size: string,
     toppings: [],
   });
-  const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
-    selectedTab,
-    setSelectedTab,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const state = useSelector((state: any) => state.entities.basketSlice.product);
@@ -453,7 +445,8 @@ const styles = StyleSheet.create({
   ingrediantComposition: {
     width: "100%",
     height: "15%",
-    justifyContent: "flex-end",
+    justifyContent: "center",
+    paddingVertical: 10,
   },
   pizzaWrapper: {
     width: "100%",

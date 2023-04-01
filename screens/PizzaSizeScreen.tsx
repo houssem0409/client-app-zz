@@ -18,8 +18,9 @@ import SizeButtons from "../components/SizeButtons";
 import { getPizzaBySize } from "../services/User.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
 const windowHeight = Dimensions.get("window").height;
-export const PizzaSizeScreen = ({ route }) => {
+export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({
     size: "Small",
@@ -30,22 +31,30 @@ export const PizzaSizeScreen = ({ route }) => {
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
+  const [showError, setShowError] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const store = useStore() as Store;
 
   const pizzaArray = useSelector(
     (state: any) => state.entities.basketSlice.product
   );
-  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
-    React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
 
   const handlePizzaSize = (value: any) => {
     if (value.size == "Small" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
-      setPizzaPriceSize(value);
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
-          if (response.success) {
+          if (!response?.success) {
+            setShowError(true);
+            setErrorMessage(response?.message);
+            return;
+          }
+          if (response?.success) {
+            setPizzaPriceSize(value);
+
             const newPizza = response.content.pizzas;
             try {
               newPizza.quantity = currentPizza.quantity;
@@ -64,10 +73,16 @@ export const PizzaSizeScreen = ({ route }) => {
         });
     } else if (value.size == "Medium" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
-      setPizzaPriceSize(value);
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
+          if (!response?.success) {
+            setShowError(true);
+            setErrorMessage(response?.message);
+            return;
+          }
           if (response.success) {
+            setPizzaPriceSize(value);
+
             const newPizza = response.content.pizzas;
             try {
               newPizza.quantity = currentPizza.quantity;
@@ -87,10 +102,16 @@ export const PizzaSizeScreen = ({ route }) => {
     }
     if (value.size == "Large" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
-      setPizzaPriceSize(value);
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
+          if (!response?.success) {
+            setShowError(true);
+            setErrorMessage(response?.message);
+            return;
+          }
           if (response.success) {
+            setPizzaPriceSize(value);
+
             const newPizza = response.content.pizzas;
             try {
               newPizza.quantity = currentPizza.quantity;
@@ -127,6 +148,13 @@ export const PizzaSizeScreen = ({ route }) => {
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-size-container-test-id" style={[styles.container]}>
+        {showError ? (
+          <ModalNotificationError
+            title="error"
+            message={errorMessage}
+            setShowError={setShowError}
+          />
+        ) : null}
         <View style={{ height: "100%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
             <HomeHeader testId="Header" showTotal={true} />

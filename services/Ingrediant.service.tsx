@@ -1,19 +1,12 @@
 import { API } from "../config/baseApi";
-import { listIngrediants } from "../utils/mock/IngrediantFakeData";
-
-export const getIngrediants = () => {
-  return fetch(`http://localhost:3001`, {
-    method: "GET",
-  })
-    .then((response) => {
-      return listIngrediants;
-    })
-    .catch((err) => {
-      return listIngrediants;
-    });
+type DataFromFetchType = {
+  success: boolean;
+  message: string;
+  status: number;
+  content: any;
 };
 
-export const getListIngrediant = (type: any) => {
+export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
   return fetch(`${API}/toppings/${type}`, {
     method: "GET",
     headers: {
@@ -22,15 +15,16 @@ export const getListIngrediant = (type: any) => {
       // Authorization: `Bearer ${token}`
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
-        success : false,
-        message : "problème de connexion ! "
-
-      }
+        success: false,
+        message: "problème de connexion ! ",
+        status: 500,
+        content: {},
+      };
     });
 };

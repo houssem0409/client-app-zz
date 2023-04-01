@@ -17,10 +17,6 @@ import { useSelector } from "react-redux";
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import Address from "../../utils/interfaces/Address";
-import SaveAsFavoriteCard from "../modals/SaveAsFavoriteCard";
-import ModalSwitch from "../modals/ModalSwitch";
-import { is } from "immer/dist/internal";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -39,7 +35,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const [selectedAddress, setSelectedAddress] = useState<address>();
-  const [locationState, setStateLocation] = useState(null);
   const store = useStore() as Store;
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
@@ -76,13 +71,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     getProfileInfo(phone, token)
       .then((response) => {
         if (response.success) {
-          console.log("====================================");
-          console.log("response", response);
-          console.log("====================================");
           if (response.content.client.adresses) {
-            console.log("====================================");
-            console.log("response", response);
-            console.log("====================================");
             const selected = response.content.client.adresses?.find(
               (addrs: address) => addrs.isSelected == true
             );
@@ -116,7 +105,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
     const location = await Location.getLastKnownPositionAsync({});
 
-    setStateLocation(location);
     try {
       store.dispatch({
         type: "locationSlice/setLocation",
@@ -179,9 +167,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
-  console.log("====================================");
-  console.log("fff", selectedAddress, location, addressStore);
-  console.log("====================================");
 
   return (
     <View
@@ -331,15 +316,7 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "space-around",
   },
-  wrapperView: {
-    backgroundColor: "#EEEEEE",
-    display: "flex",
-    flexDirection: "row",
-    width: 84,
-    justifyContent: "space-between",
-    alignSelf: "center",
-    borderRadius: 50,
-  },
+
   addressView: {
     height: "80%",
     width: "55%",

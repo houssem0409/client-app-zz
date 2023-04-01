@@ -8,10 +8,9 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import MapView, { Marker } from "react-native-maps";
 import IconCircle from "react-native-vector-icons/FontAwesome";
 import CardStore from "../components/card/CardStore";
-import { Store } from "../utils/mock/PizzaClientDataList";
 import { useCallback, useMemo } from "react";
-import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { ScrollView, FlatList } from "react-native-gesture-handler";
+import BottomSheet from "@gorhom/bottom-sheet";
+import { ScrollView } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../services/Store.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
@@ -29,8 +28,7 @@ interface CStore {
     };
   };
 }
-export const PizzaStoreScreen = () => {
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
+export const PizzaStoreScreen = (): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState<boolean>(false);
   const isFocused = useIsFocused();
   const [storeList, setStoreList] = useState<CStore[]>([]);
@@ -40,7 +38,6 @@ export const PizzaStoreScreen = () => {
   const [modalSwitch, setModalSwitch] = useState(false);
 
   const handleSheetChanges = useCallback((index: number) => {}, []);
-  const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["3%", "25%", "50%"], []);
 

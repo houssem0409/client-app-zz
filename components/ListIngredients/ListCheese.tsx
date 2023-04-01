@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 
 import CheeseCard from "../ingredients/CheeseCard";
@@ -7,7 +7,6 @@ import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 
 const ListCheese = ({ setClickedCheese, clickedCheese }: any) => {
-  const [listCheese, setListCheese] = useState<Topping[]>([]);
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
 
   const doGetListCheese = () => {
@@ -17,7 +16,6 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: any) => {
           response.content.map((cheese: Topping) => {
             cheese.quantity = 0;
           });
-          setListCheese(response.content);
         }
         getQuantityFromStore(state, response.content);
       })
@@ -57,7 +55,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: any) => {
       }}
     >
       <View style={styles.container}>
-        {listCheese?.length ? (
+        {newListCheese?.length ? (
           newListCheese?.map((c: Topping, index: any) => (
             <View key={index}>
               <Pressable

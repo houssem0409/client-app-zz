@@ -6,8 +6,6 @@ import IconExclamation from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
-import { NavigationContext } from "@react-navigation/native";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -15,8 +13,6 @@ interface props {
 }
 
 const ModePayementCard = ({ setModePayement, modePayement }: props) => {
-  const navigation: any = React.useContext(NavigationContext);
-
   const [totalCoast, setTotalCoast] = useState<number>(0);
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
@@ -29,20 +25,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
       setTotalCoast(totalPrice(state));
     }
   }, [state]);
-  const getPhone = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    return data;
-  };
-  const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
-  );
-  const doRechargerBtnClick = () => {
-    if (stateStatus != "") {
-      navigation.navigate("RootWallet");
-    } else {
-      navigation.navigate("Login");
-    }
-  };
+
   const cashPay = () => {
     setModePayement(true);
   };
@@ -54,6 +37,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
     <View>
       <View style={styles.container}>
         <Pressable
+          onPress={() => cashPay()}
           style={[
             modePayement
               ? {
@@ -66,19 +50,20 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             styles.cashContainer,
           ]}
         >
-          <Pressable style={styles.iconContainer} onPress={() => cashPay()}>
+          <View style={styles.iconContainer}>
             <Image
               style={{ height: "70%", width: "70%", resizeMode: "contain" }}
               source={require("./../../assets/give-money.png")}
             />
-          </Pressable>
-          <Pressable style={styles.textContainer}>
+          </View>
+          <View style={styles.textContainer}>
             <AppText fontWeight={700} fontSize={12} style={{ lineHeight: 16 }}>
               Payer à la livraison
             </AppText>
-          </Pressable>
+          </View>
         </Pressable>
         <Pressable
+          onPress={() => walletPay()}
           style={[
             !modePayement
               ? {
@@ -91,17 +76,17 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             styles.cashContainer,
           ]}
         >
-          <Pressable style={styles.iconContainer} onPress={() => walletPay()}>
+          <View style={styles.iconContainer}>
             <Image
-              style={{ height: "70%", width: "70%", resizeMode: "contain" }}
+              style={{ height: "60%", width: "60%", resizeMode: "contain" }}
               source={require("./../../assets/VectorWallet.png")}
             />
-          </Pressable>
-          <Pressable style={styles.textContainer}>
+          </View>
+          <View style={styles.textContainer}>
             <AppText fontWeight={700} fontSize={12} style={{ lineHeight: 16 }}>
               Payer par wallet
             </AppText>
-          </Pressable>
+          </View>
         </Pressable>
       </View>
       {sold < totalCoast ? (
@@ -166,56 +151,6 @@ const styles = StyleSheet.create({
     width: "50%",
     alignItems: "center",
     justifyContent: "center",
-  },
-  checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: 15,
-    marginRight: 20,
-    marginLeft: 10,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: "black",
-  },
-  payerLivraisonWrapper: {
-    height: 50,
-    width: "85%",
-    backgroundColor: themeColors.ingrediantCompositionColor,
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    marginTop: "5%",
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: themeColors.ingrediantCompositionColor,
-  },
-  textPayer: {
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  payerWalletWrapper: {
-    height: 50,
-    width: "85%",
-    backgroundColor: "#F6F6F6",
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    marginTop: 5,
-    borderRadius: 7,
-  },
-  Rechargebtn: {
-    height: 27,
-    width: "20%",
-    backgroundColor: themeColors.whiteColor,
-    borderRadius: 6,
-    borderStyle: "solid",
-    borderColor: "#707070",
-    borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    marginLeft: "10%",
   },
 });
 export default ModePayementCard;

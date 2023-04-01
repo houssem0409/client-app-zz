@@ -121,40 +121,6 @@ function SendFundsScreen({
                       iconName: "alert",
                       iconColor: themeColors.primaryColor,
                     }}
-                    // buttonProps={{
-                    //   twoButtons: {
-                    //     leftButton: {
-                    //       title: "Refuser",
-                    //       onPress: hideConfirmPopUp,
-                    //       color: themeColors.yellowGold,
-                    //       style: {
-                    //         backgroundColor: "#F0F0F0",
-                    //         borderRadius : 4,
-                    //         width : "20%",
-                    //       },
-                    //       textColor: themeColors.TextColor,
-
-                    //     },
-                    //     rightButton: {
-                    //       title: "Accepter",
-                    //       onPress: () => {
-                    //         sendFunds({
-                    //           note: values.note,
-                    //           navigation,
-                    //           receiverPublicKey: values.storeAddress,
-                    //           amount: parseFloat(values.fundsToTransfer),
-                    //         });
-                    //       },
-                    //       style: {
-                    //         backgroundColor: themeColors.yellowGold,
-                    //         borderRadius : 4
-
-                    //       },
-                    //       color: themeColors.primaryColor,
-                    //       textColor: themeColors.TextColor,
-                    //     },
-                    //   },
-                    // }}
                     visible={true}
                     onClosePress={hideConfirmPopUp}
                     title="Attention !"

@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Modal, Pressable } from "react-native";
-
 import { themeColors } from "../utils/Theme/Colors";
-
-import { Dimensions } from "react-native";
-import HomeHead from "../components/headers/HomeHead";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
@@ -20,22 +16,16 @@ import { getProfileInfo, getSolde } from "../services/User.service";
 import { distance, totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
-import { defaultStore } from "../utils/mock/IngrediantFakeData";
 import { Store } from "redux";
 import HomeHeader from "../components/headers/HomeHeader";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { getAllStores, transferToStore } from "../services/Store.service";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import getWalletSolde from "../services/wallet-steps/get-wallet-solde";
 import LottieView from "lottie-react-native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
-export const PanierScreen = ({ navigation }: any) => {
-  const [pizzaPriceSize, setPizzaPriceSize] = useState({ size: 20, price: 4 });
-  const [payement, setPayement] = useState(true);
+export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modePayement, setModePayement] = useState<boolean>(true);
   const [successTransfer, setSuccessTransfer] = useState(false);
@@ -50,19 +40,11 @@ export const PanierScreen = ({ navigation }: any) => {
   const [selectedAddress, setSelectedAddress] = useState<any>([]);
   const store = useStore() as Store;
 
-  const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
-    selectedTab,
-    setSelectedTab,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(user.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
     panierState.product
   );
-  const [pizzaPrice, setPizzaPrice] = useState();
   const [successOrder, setSuccessOrder] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -74,11 +56,11 @@ export const PanierScreen = ({ navigation }: any) => {
     (state: any) => state.entities.storeSlice.store
   );
   const location = useSelector(
-    (state: any) => state.entities.locationSlice.user
+    (state: Storage) => state.entities.locationSlice.user
   );
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
-  const getStatusAccount = async () => {
+  const getStatusAccount = async (): Promise<string> => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
   };
@@ -88,7 +70,8 @@ export const PanierScreen = ({ navigation }: any) => {
   );
 
   const isFocused = useIsFocused();
-  const doGetProfileInfo = async () => {
+
+  const doGetProfileInfo = async (): Promise<void> => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
     getProfileInfo(phone, token)
@@ -121,7 +104,10 @@ export const PanierScreen = ({ navigation }: any) => {
         console.log(error);
       });
   };
-  const getAddressFromApi = async (latitude: any, longitude: any) => {
+  const getAddressFromApi = async (
+    latitude: number,
+    longitude: number
+  ): Promise<void> => {
     try {
       const response = await fetch(
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
@@ -140,7 +126,7 @@ export const PanierScreen = ({ navigation }: any) => {
   const statusUser = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
-  const OrderWithWallet = async () => {
+  const OrderWithWallet = async (): Promise<void> => {
     if (statusUser == "") {
       setErrorState(true);
       setErrorMessage("vous devez connecter !");
@@ -181,6 +167,7 @@ export const PanierScreen = ({ navigation }: any) => {
         )
           .then((response) => {
             if (!response?.success) {
+              setErrorState(true);
               setErrorMessage(response?.message);
               return;
             }
@@ -252,6 +239,7 @@ export const PanierScreen = ({ navigation }: any) => {
             const order = response?.content;
 
             if (!response?.success) {
+              setErrorState(true);
               setErrorMessage(response?.message);
               return;
             }
@@ -291,11 +279,8 @@ export const PanierScreen = ({ navigation }: any) => {
       return;
     }
   };
-  console.log("====================================");
-  console.log("ccc", totalPrice(state).toFixed(3));
-  console.log("====================================");
 
-  const orderWithoutWallet = async () => {
+  const orderWithoutWallet = async (): Promise<void> => {
     if (statusUser == "") {
       setErrorState(true);
       setErrorMessage("vous devez connecter !");
@@ -321,8 +306,8 @@ export const PanierScreen = ({ navigation }: any) => {
                 },
               },
               Store: {
-                name: shortestLoaction.store.name,
-                phoneNumber: shortestLoaction.store.phoneNumber,
+                name: shortestLoaction?.store?.name,
+                phoneNumber: shortestLoaction?.store?.phoneNumber,
               },
               OrderType: "delivery",
               deliveryFees: distanceToStore > 7 ? 7 : 3,
@@ -336,9 +321,15 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
+            if (response.error) {
+              setErrorState(true);
+              setErrorMessage(response?.error?.message);
+              return;
+            }
+
             if (!response.success) {
               setErrorState(true);
-              setErrorMessage(response.message);
+              setErrorMessage(response?.message);
               return;
             }
 
@@ -408,13 +399,14 @@ export const PanierScreen = ({ navigation }: any) => {
           token
         )
           .then((response) => {
-            console.log("====================================");
-            console.log(response);
-            console.log("====================================");
             const order = response?.content;
+            if (response.error) {
+              setErrorState(true);
+              setErrorMessage(response?.error?.message);
+              return;
+            }
             if (!response?.success) {
               setErrorState(true);
-
               setErrorMessage(response?.message);
               return;
             }
@@ -455,7 +447,7 @@ export const PanierScreen = ({ navigation }: any) => {
     }
   };
 
-  const transferMoney = async () => {
+  const transferMoney = async (): Promise<void> => {
     if (statusUser == "") {
       setErrorState(true);
       setErrorMessage("vous devez connecter !");
@@ -466,17 +458,25 @@ export const PanierScreen = ({ navigation }: any) => {
       const privateKey = await getFromSecureStorage("privateKey");
       const amount = totalPrice(state);
       const reciverPublicKey = shortestLoaction?.publicKey;
-
-      transferToStore({
-        senderPublicKey: publicKey,
-        senderPrivateKey: privateKey,
-        receiverPublicKey: reciverPublicKey,
-        amount: amount,
-      })
+      const token = await getFromSecureStorage("token");
+      transferToStore(
+        {
+          senderPublicKey: publicKey,
+          senderPrivateKey: privateKey,
+          receiverPublicKey: reciverPublicKey,
+          amount: amount,
+        },
+        token
+      )
         .then((response) => {
+          if (response.error) {
+            setErrorState(true);
+            setErrorMessage(response?.error?.message);
+            return;
+          }
           if (!response.success) {
             setErrorState(true);
-            setErrorMessage("Error while sending Money ");
+            setErrorMessage(response?.message);
             return;
           } else {
             OrderWithWallet();
@@ -491,7 +491,7 @@ export const PanierScreen = ({ navigation }: any) => {
       orderWithoutWallet();
     }
   };
-  const gettWalletSolde = async () => {
+  const gettWalletSolde = async (): Promise<void> => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
     getSolde({ publicKey: publicKey }, token)
@@ -520,7 +520,7 @@ export const PanierScreen = ({ navigation }: any) => {
   const currentAddress = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
-  function getTheNearestStore() {
+  function getTheNearestStore(): void {
     let shortestDistance = Infinity;
     let closestLocation = null;
     getAllStores().then((response) => {
@@ -564,9 +564,6 @@ export const PanierScreen = ({ navigation }: any) => {
       }
     });
   }
-  console.log("====================================");
-  console.log("distanceToStore", distanceToStore);
-  console.log("====================================");
 
   useEffect(() => {
     getStatusAccount().then((res) => {
@@ -586,7 +583,7 @@ export const PanierScreen = ({ navigation }: any) => {
     getTheNearestStore();
   }, [isFocused]);
 
-  const viderPanier = () => {
+  const viderPanier = (): void => {
     try {
       store.dispatch({
         type: "orderSlice/delete",

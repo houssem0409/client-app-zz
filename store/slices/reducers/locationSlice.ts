@@ -10,9 +10,7 @@ const locationSlice = {
 
         return { ...dataSet, user: action.payload };
       },
-      unsetLoading: (dataSet, action) => {
-        return { ...dataSet, loading: false };
-      },
+  
     },
   };
   

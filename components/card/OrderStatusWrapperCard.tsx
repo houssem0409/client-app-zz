@@ -1,13 +1,8 @@
-import { NavigationContext } from "@react-navigation/native";
 import { toUpper } from "lodash";
 import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
-import { useSelector, useStore } from "react-redux";
-import { Store } from "redux";
-import {
-  getOrderById,
-  getOrderHistoryById,
-} from "../../services/Order.service";
+import { useSelector } from "react-redux";
+import { getOrderHistoryById } from "../../services/Order.service";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import socket from "../../utils/socket/socket";
@@ -20,8 +15,6 @@ interface CStatus {
 }
 
 const OrderStatusWrapperCard = () => {
-  const navigation: any = React.useContext(NavigationContext);
-
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -52,14 +45,11 @@ const OrderStatusWrapperCard = () => {
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
-  const store = useStore() as Store;
-  const [statusArray, setStatusArray] = useState([]);
 
   const doGetOrderHistoryById = async () => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token).then((response) => {
       if (response.success) {
-        setStatusArray(response.content.order.status);
         if (
           response.content.order.status.find(
             (status) =>
@@ -139,8 +129,6 @@ const OrderStatusWrapperCard = () => {
     doGetOrderHistoryById();
     socket.on("OrderStatusHistoryUpdate", (data) => {
       if (data.orderId == state.Order.id) {
-        setStatusArray(data?.status);
-
         if (
           data?.status.find(
             (status) =>

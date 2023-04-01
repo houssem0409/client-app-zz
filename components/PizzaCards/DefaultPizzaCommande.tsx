@@ -7,14 +7,12 @@ import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
 import { pizzaCompositionData } from "../../utils";
-import { getPizzaBySize, getProfileInfo } from "../../services/User.service";
+import { getPizzaBySize } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import { useIsFocused } from "@react-navigation/native";
 
 import ModalNotification from "../modals/ModalNotification";
-import Pizza from "../../utils/interfaces/Pizza";
-import { object } from "yup";
+
 import AnimatedLottieView from "lottie-react-native";
 interface props {
   setModalHidden: (args: boolean) => void;
@@ -41,8 +39,6 @@ const DefaultPizzaCommande = ({
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
-
-  const isFocused = useIsFocused();
 
   const startAnimation = () => {
     setAnimation(true);

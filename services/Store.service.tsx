@@ -1,6 +1,20 @@
 import { API } from "../config/baseApi";
 
-export const getAllStores = () => {
+type DataFromFetchType = {
+  success: boolean;
+  message: string;
+  status: number;
+  content: any;
+  error?: { message?: string };
+};
+
+type tranferProps = {
+  senderPublicKey: string;
+  senderPrivateKey: string;
+  receiverPublicKey: string;
+  amount: number;
+};
+export const getAllStores = (): Promise<DataFromFetchType> => {
   return fetch(`${API}/all/pizza-stores`, {
     method: "GET",
     headers: {
@@ -9,29 +23,34 @@ export const getAllStores = () => {
       // Authorization: `Bearer ${token}`
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
-export const transferToStore = (data) => {
+export const transferToStore = (
+  data: tranferProps,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/wallet/transfer`, {
     method: "POST",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(data),
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
     .catch((error) => {
@@ -39,6 +58,8 @@ export const transferToStore = (data) => {
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };

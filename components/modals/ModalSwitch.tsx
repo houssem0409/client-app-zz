@@ -1,20 +1,11 @@
-import {
-  Modal,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-  StyleSheet,
-} from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/Entypo";
 import IconAnt from "react-native-vector-icons/AntDesign";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
-import { useState } from "react";
-import Checkbox from "expo-checkbox";
+
 import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
@@ -48,10 +39,9 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
           payload: { selectedPiza: {} },
         });
       } catch (error) {
-        console.log("errorrrr ------------------------------------", error);
+        console.log("errorrrr --------", error);
       } finally {
         setModalSwitch(false);
-
         navigation.navigate("PizzaStore");
         setSellingType("pickup");
       }
@@ -62,10 +52,9 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
           payload: { selectedPiza: {} },
         });
       } catch (error) {
-        console.log("errorrrr ------------------------------------", error);
+        console.log("errorrrr -------------", error);
       } finally {
         setModalSwitch(false);
-
         navigation.navigate("Home");
         setSellingType("delivery");
       }
@@ -165,61 +154,5 @@ const ModalSwitch = ({ setModalSwitch }: any) => {
     </View>
   );
 };
-const styles = StyleSheet.create({
-  container: {
-    marginTop: 620,
-    width: "95%",
-    justifyContent: "flex-start",
-    alignSelf: "center",
-    height: 450,
-    borderTopEndRadius: 35,
-    borderTopStartRadius: 35,
-    borderStyle: "solid",
-    padding: 10,
-    backgroundColor: "white",
-    borderColor: "black",
-    borderWidth: 2,
-  },
-  storeWrapper: {
-    height: 100,
-    width: "100%",
-    flexDirection: "row",
-  },
-  BigCircle: {
-    height: 48,
-    width: 48,
-    backgroundColor: "#F6E0E0",
-    borderRadius: 28,
-    zIndex: 1,
-  },
-  SmallCircle: {
-    height: 29,
-    width: 29,
-    backgroundColor: "#F6E0E0",
-    borderRadius: 18,
-    marginLeft: 35,
-    position: "absolute",
-    marginTop: 30,
-    zIndex: 2,
-  },
-  StoreContainer: {
-    height: 45,
-    width: 45,
-    position: "absolute",
-    marginLeft: 20,
-    marginTop: 10,
-    zIndex: 3,
-  },
-  checkbox: {
-    width: 50,
-    height: 50,
-    borderRadius: 15,
-    backgroundColor: " #1CC87E",
-    marginRight: 20,
-    marginLeft: 10,
-    borderWidth: 2,
-    alignSelf: "center",
-  },
-});
 
 export default ModalSwitch;

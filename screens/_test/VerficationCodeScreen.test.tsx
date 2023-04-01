@@ -7,7 +7,6 @@ import {
 } from "react-native-testing-library";
 import AutorisationScreen from "../AutorisationScreen";
 import { CommandesScreen } from "../CommandesScreen";
-import { data } from "../CommandesScreen";
 import { ValidPayementScreen } from "../ValidPayementScreen";
 import { VerficationCodeScreen } from "../VerficationCodeScreen";
 afterEach(cleanup);
@@ -28,12 +27,10 @@ describe("VerficationCodeScreen render ", () => {
     const header = getByTestId("VerificationCode-header-test-id");
     const body = getByTestId("VerificationCode-body-test-id");
     const footer = getByTestId("VerificationCode-footer-test-id");
- 
 
     expect(container).toBeTruthy();
     expect(header).toBeTruthy();
     expect(body).toBeTruthy();
     expect(footer).toBeTruthy();
-
   });
 });

@@ -1,8 +1,6 @@
 import * as React from "react";
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import Icon from "react-native-vector-icons/MaterialCommunityIcons";
-import PizzaIcon from "react-native-vector-icons/FontAwesome5";
 
 import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
 import { themeColors } from "../utils/Theme/Colors";
@@ -14,7 +12,6 @@ import { Text } from "react-native";
 import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
 import { isAuthenticated } from "../utils";
-import { is } from "immer/dist/internal";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 const Tab = createBottomTabNavigator();
 

@@ -10,7 +10,6 @@ const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
 import AppButton from "../Buttons/AppButton";
-import { log } from "react-native-reanimated";
 import { getIngrediantImage } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
 
@@ -95,13 +94,19 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             </View>
           </View>
         </View>
-        <View style={styles.wrapperVide}></View>
-        <View style={styles.fixedQuantity}>
-          <Text style={{ color: themeColors.whiteColor }}>
-            {" "}
-            {props.quantity}
-          </Text>
+        <View style={styles.wrapperVide}>
+          {props.quantity > 0 ? (
+            <View style={styles.fixedQuantity}>
+              <Text style={{ color: themeColors.whiteColor }}>
+                {" "}
+                {props.quantity}
+              </Text>
+            </View>
+          ) : (
+            <></>
+          )}
         </View>
+
         <View style={styles.circle}>
           <Image
             style={{
@@ -187,23 +192,24 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   fixedQuantity: {
-    zIndex: 3,
+    zIndex: 1,
     position: "absolute",
-    height: 28,
-    width: 28,
+    height: windowHeight * 0.04,
+    width: windowHeight * 0.04,
     backgroundColor: "#159B7B",
     justifyContent: "center",
     borderBottomRightRadius: 30,
     borderTopLeftRadius: 5,
-    marginTop: 10,
+    marginTop: windowHeight * 0.015,
     alignItems: "center",
   },
   circle: {
-    height: windowHeight * 0.08,
+    height: windowHeight * 0.07,
     width: windowWidth * 0.12,
     justifyContent: "center",
     alignSelf: "center",
-    borderRadius: windowHeight * 0.035,
+    borderBottomLeftRadius: windowHeight * 0.035,
+    borderBottomRightRadius: windowHeight * 0.035,
     zIndex: 2,
   },
   moinsBtn: {

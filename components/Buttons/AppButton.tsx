@@ -23,7 +23,6 @@ interface AppButtonProps {
   disabled?: boolean;
   withShadow?: boolean;
   testID?: string;
-
 }
 
 const AppButton: React.FC<AppButtonProps> = ({
@@ -42,7 +41,7 @@ const AppButton: React.FC<AppButtonProps> = ({
 }) => {
   return (
     <TouchableOpacity
-    testID={testID ?? "AppButton-test"}
+      testID={testID ?? "AppButton-test"}
       disabled={disabled}
       style={style}
       onPress={onPress}
@@ -60,21 +59,5 @@ const AppButton: React.FC<AppButtonProps> = ({
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  button: {
-    borderRadius: 16,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingVertical: 10,
-    paddingHorizontal: 7,
-    height: "auto",
-    minHeight: 40,
-    maxWidth: "100%",
-  },
-  text: {
-    textTransform: "capitalize",
-  },
-});
 
 export default AppButton;

@@ -1,5 +1,5 @@
 import { NavigationContext } from "@react-navigation/native";
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import AppText from "../components/Buttons/AppText";

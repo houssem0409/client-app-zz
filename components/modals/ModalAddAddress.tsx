@@ -9,7 +9,6 @@ import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import Geocoder from "react-native-geocoding";
-import { Icon } from "react-native-vector-icons/Icon";
 import IconClose from "react-native-vector-icons/AntDesign";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import AppButton from "../Buttons/AppButton";
@@ -136,8 +135,6 @@ const ModalAddAddress = ({
         setLoading(false);
       });
   };
-
-  const state = useSelector((state: any) => state?.entities.locationSlice.user);
 
   useEffect(() => {
     getAddressFromApi()
@@ -336,11 +333,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: WINDOW_HEIGHT * 0.08,
   },
-  btnSaveText: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: themeColors.whiteColor,
-  },
+
   input: {
     height: 65,
     width: "90%",

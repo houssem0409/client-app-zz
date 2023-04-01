@@ -84,40 +84,6 @@ const ListAddress = ({
 };
 
 const styles = StyleSheet.create({
-  btnSavePressable: {
-    height: 48,
-    width: "90%",
-    alignSelf: "center",
-    justifyContent: "center",
-    backgroundColor: themeColors.btnGreen,
-    bottom: 0,
-
-    borderRadius: 6,
-    borderColor: themeColors.btnGreen,
-    borderStyle: "solid",
-    alignItems: "center",
-    marginTop: 40,
-    borderWidth: 2,
-  },
-  btnSaveText: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: themeColors.whiteColor,
-  },
-
-  highContainer: {
-    marginTop: "30%",
-    width: "98%",
-    justifyContent: "flex-start",
-    alignSelf: "center",
-    height: "95%",
-    borderRadius: 15,
-    borderStyle: "solid",
-    borderColor: themeColors.TextColor,
-    borderWidth: 2,
-    backgroundColor: "white",
-    padding: 10,
-  },
   addAddressBtn: {
     flexDirection: "row",
     width: "30%",

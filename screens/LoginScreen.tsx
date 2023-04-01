@@ -2,17 +2,11 @@ import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
 
 import { View, StyleSheet, ImageBackground } from "react-native";
-import AppText from "../components/Buttons/AppText";
-import { NavigationContext } from "@react-navigation/native";
 import LoginForm from "../components/Profile/LoginForm";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 
 function LoginScreen(): React.ReactElement {
-  const [showError, setShowError] = useState<boolean>(false);
-  const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const [showLoading, setShowLoading] = useState<boolean>(false);
-  const navigation: any = React.useContext(NavigationContext);
 
   useEffect(() => {}, []);
   return (
@@ -32,7 +26,7 @@ function LoginScreen(): React.ReactElement {
         }}
       >
         <View testID="loginContainer-test-id" style={styles.container}>
-          <View testID="loginForm-test-id" style={{ height: "95%" }}>
+          <View testID="loginForm-test-id" style={{ height: "100%" }}>
             <LoginForm
               setShowLoading={setShowLoading}
               showLoading={showLoading}

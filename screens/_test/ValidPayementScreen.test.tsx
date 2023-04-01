@@ -7,7 +7,6 @@ import {
 } from "react-native-testing-library";
 import AutorisationScreen from "../AutorisationScreen";
 import { CommandesScreen } from "../CommandesScreen";
-import { data } from "../CommandesScreen";
 import { ValidPayementScreen } from "../ValidPayementScreen";
 afterEach(cleanup);
 describe("ValidPayementScreen render ", () => {
@@ -21,12 +20,10 @@ describe("ValidPayementScreen render ", () => {
     React.useContext = jest.fn(() => mockNavigation);
   });
   it("renders correctly", () => {
-    const { getByTestId } = render(<ValidPayementScreen />);
+    const { getByTestId } = render(<ValidPayementScreen route={undefined} />);
 
     const container = getByTestId("ValidPayement-container-test-id");
- 
 
     expect(container).toBeTruthy();
-
   });
 });

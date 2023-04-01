@@ -22,7 +22,7 @@ const ModalNotificationError = ({ title, message, setShowError }: props) => {
           {title}
         </AppText>
         <AppText fontSize={14} color="black" style={styles.text}>
-          {message.substring(0, 25)}
+          {message}
         </AppText>
       </View>
       <IconClose
@@ -37,7 +37,6 @@ const styles = StyleSheet.create({
   container: {
     width: "70%",
     backgroundColor: "#FFF8EA",
-    height: 20,
     position: "absolute",
     zIndex: 2,
     justifyContent: "space-between",

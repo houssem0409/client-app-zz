@@ -91,12 +91,19 @@ const LegumeCard = ({
             </View>
           </View>
         </View>
-        <View style={styles.wrapperVide}></View>
-        <View style={styles.fixedQuantity}>
-          <Text style={{ color: themeColors.whiteColor }}>
-            {props.quantity}
-          </Text>
+        <View style={styles.wrapperVide}>
+          {props.quantity > 0 ? (
+            <View style={styles.fixedQuantity}>
+              <Text style={{ color: themeColors.whiteColor }}>
+                {" "}
+                {props.quantity}
+              </Text>
+            </View>
+          ) : (
+            <></>
+          )}
         </View>
+
         <View style={styles.circle}>
           <Image
             style={{
@@ -184,22 +191,21 @@ const styles = StyleSheet.create({
   circle: {
     height: windowHeight * 0.08,
     width: windowWidth * 0.12,
-    backgroundColor: "white",
     justifyContent: "center",
     alignSelf: "center",
     borderRadius: windowHeight * 0.035,
     zIndex: 2,
   },
   fixedQuantity: {
-    zIndex: 3,
+    zIndex: 1,
     position: "absolute",
-    height: 28,
-    width: 28,
+    height: windowHeight * 0.04,
+    width: windowHeight * 0.04,
     backgroundColor: "#159B7B",
     justifyContent: "center",
     borderBottomRightRadius: 30,
     borderTopLeftRadius: 5,
-    marginTop: 10,
+    marginTop: windowHeight * 0.015,
     alignItems: "center",
   },
   moinsBtn: {

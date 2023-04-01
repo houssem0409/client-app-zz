@@ -16,6 +16,8 @@ import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
+import ModalNotification from "./modals/ModalNotification";
+import ModalNotificationError from "./modals/ModalNotificationError";
 const CELL_COUNT = 6;
 
 interface props {
@@ -55,27 +57,6 @@ const ConfirmCode = ({ phoneNumber }: props) => {
             {phonenumber}
           </Text>
           Registered succesfuly
-        </AppText>
-      </View>
-    );
-  };
-  const errorMessage = (phonenumber: string) => {
-    return (
-      <View
-        style={{
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          phone number +216
-          <Text style={{ color: themeColors.cancelOrder }}>{phonenumber}</Text>
-          unable to be registered
         </AppText>
       </View>
     );
@@ -136,8 +117,20 @@ const ConfirmCode = ({ phoneNumber }: props) => {
         textContent={"Loading..."}
         textStyle={styles.spinnerTextStyle}
       />
-      {showSuccess ? successMessage(phoneNumber) : null}
-      {showError ? errorMessage(phoneNumber) : null}
+      {showSuccess ? (
+        <ModalNotification
+          title="success"
+          message="verification done"
+          setShowSuccess={setShowSuccess}
+        />
+      ) : null}
+      {showError ? (
+        <ModalNotificationError
+          title="error"
+          message="code de verification incorrect"
+          setShowError={setShowError}
+        />
+      ) : null}
       <CodeField
         ref={ref}
         {...props}

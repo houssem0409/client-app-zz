@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Text, StyleProp, TextStyle, View } from "react-native";
+import { Text, StyleProp, TextStyle } from "react-native";
 import font from "../../config/font";
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -24,32 +24,26 @@ function AppText({
 
   ...otherProps
 }: AppTextProps & Record<string, any>) {
-    
   return (
-
     <Text
-    testID={testID ?? "AppText-test-id"}
+      testID={testID ?? "AppText-test-id"}
       style={[
-        fontWeight == 700 ? {
-            fontFamily: font[700],
-
-        }:
-        {
-
-            fontFamily: font[400],
-        },
+        fontWeight == 700
+          ? {
+              fontFamily: font[700],
+            }
+          : {
+              fontFamily: font[400],
+            },
         {
           fontSize: fontSize,
           color: color ?? themeColors.TextColor,
-          
         },
-        style
-        ,
+        style,
         {
-          color : color
-        }
+          color: color,
+        },
       ]}
-       
       {...otherProps}
     >
       {children}

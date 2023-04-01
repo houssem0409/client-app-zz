@@ -6,7 +6,6 @@ import { useStore } from "react-redux";
 
 import { Store } from "redux";
 
-import IconStore from "react-native-vector-icons/FontAwesome5";
 interface CStore {
   store: {
     id: string;
@@ -49,7 +48,7 @@ const CardStore = ({ currentStore }: any) => {
             }}
           />
         </View>
-        <View style={{ justifyContent: "center" , width : "65%"  }}>
+        <View style={{ justifyContent: "center", width: "65%" }}>
           <AppText testID="store-name-test-id" fontSize={13} fontWeight={700}>
             {currentStore?.store?.name}
           </AppText>
@@ -93,31 +92,6 @@ const styles = StyleSheet.create({
     height: 100,
     width: "100%",
     flexDirection: "row",
-  },
-  BigCircle: {
-    height: 48,
-    width: 48,
-    backgroundColor: "#F6E0E0",
-    borderRadius: 28,
-    zIndex: 1,
-  },
-  SmallCircle: {
-    height: 29,
-    width: 29,
-    backgroundColor: "#F6E0E0",
-    borderRadius: 18,
-    marginLeft: 35,
-    position: "absolute",
-    marginTop: 30,
-    zIndex: 2,
-  },
-  StoreContainer: {
-    height: 45,
-    width: 45,
-    position: "absolute",
-    marginLeft: 20,
-    marginTop: 10,
-    zIndex: 3,
   },
 });
 export default CardStore;

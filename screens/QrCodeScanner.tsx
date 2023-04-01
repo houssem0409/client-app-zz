@@ -1,15 +1,11 @@
 import React, { useState, useEffect } from "react";
-
 import { Text, View, StyleSheet, Button, Pressable } from "react-native";
-
 import { NavigationContext } from "@react-navigation/native";
-
 import { BarCodeScanner } from "expo-barcode-scanner";
-
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 
-export const QrCodeScanner = () => {
+export const QrCodeScanner = (): React.ReactElement => {
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
 

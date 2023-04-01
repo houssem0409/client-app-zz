@@ -10,7 +10,10 @@ const ContactWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (
-    <View testID="Conatct-wrapper-container-test-id" style={{ width: "100%", alignSelf: "center", alignItems: "center" }}>
+    <View
+      testID="Conatct-wrapper-container-test-id"
+      style={{ width: "100%", alignSelf: "center", alignItems: "center" }}
+    >
       <Pressable style={styles.ContactDeliveryBtn}>
         <View style={{ width: "70%" }}>
           <Text style={styles.ContactText}>Contact the delivery agent</Text>

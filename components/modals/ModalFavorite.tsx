@@ -7,7 +7,6 @@ import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
-import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -26,7 +25,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
         payload: { index: state.indexOf(prod) },
       });
     } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+      console.log("errorrrr -------------", error);
     }
   };
   return (
@@ -128,18 +127,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     padding: 10,
   },
-  map: {
-    height: "100%",
-    width: "100%",
-    borderRadius: 16,
-  },
-  mapWrapper: {
-    height: "60%",
-    width: "90%",
-    alignSelf: "center",
-    borderRadius: 16,
-    backgroundColor: "pink",
-  },
+
   favoritePizzaWrapper: {
     width: "90%",
     alignSelf: "center",

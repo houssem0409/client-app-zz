@@ -11,32 +11,24 @@ import HomeHeader from "../components/headers/HomeHeader";
 import { cancelOrderStatus } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-export const OrderAcceptedScreen = () => {
+export const OrderAcceptedScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
-  const {
-    setSellingType,
-    sellingType,
-    userData,
-    setUserData,
-    selectedTab,
-    setSelectedTab,
-  } = React.useContext(TodoContext) as TodoContextType;
+
   const navigation: any = React.useContext(NavigationContext);
-  const [success, setSuccess] = useState(false);
-  const [errorCancel, setErrorCancel] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  const [success, setSuccess] = useState<boolean>(false);
+  const [errorCancel, setErrorCancel] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [successMessage, setSuccessMessage] = useState<string>("");
 
   const state = useSelector(
-    (state: any) => state.entities.invoiceSlice.product
+    (state: Storage) => state.entities.invoiceSlice.product
   );
 
-  const cancelOrder = async () => {
+  const cancelOrder = async (): Promise<void> => {
     const token = await getFromSecureStorage("token");
 
     cancelOrderStatus(

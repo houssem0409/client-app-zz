@@ -7,7 +7,6 @@ import AppText from "../components/Buttons/AppText";
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import socket from "../utils/socket/socket";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 function AutorisationScreen(): React.ReactElement {
@@ -15,7 +14,7 @@ function AutorisationScreen(): React.ReactElement {
   const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;
 
-  async function getLocation() {
+  async function getLocation(): Promise<void> {
     let { status } = await Location.requestForegroundPermissionsAsync();
 
     if (status !== "granted") {

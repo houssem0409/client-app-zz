@@ -1,8 +1,7 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
-import { getpizzaImage, getpizzaImageDetail } from "../../utils";
+import { getpizzaImageDetail } from "../../utils";
 import Pizza from "../../utils/interfaces/Pizza";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 // import SVGImg from "./../assets/pizza.svg";
 
 interface props {
@@ -10,9 +9,6 @@ interface props {
 }
 
 const PizzaDetailImage = ({ selectedPizza }: props) => {
-  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
-    React.useContext(TodoContext) as TodoContextType;
-
   return (
     <View style={[styles.pizzaWrapper]}>
       <View style={styles.viewImageTopping}>

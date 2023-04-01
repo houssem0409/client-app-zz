@@ -8,50 +8,71 @@ import ListCommandesOnTheWay from "../components/ListCommandesOnTheWay";
 import {
   getOrderDeliveredByLimit,
   getOrderNotAssignedByLimit,
-  getOrders,
 } from "../services/Order.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
+import Spinner from "react-native-loading-spinner-overlay/lib";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
 
-export const CommandesScreen = ({ navigation }: any) => {
-  const [allOrders, setAllOrders] = useState([]);
+export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   const isFocused = useIsFocused();
   const [onTheWayOrders, setOnTheWayOrders] = useState([]);
   const [historyOrders, setHistoryOrders] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const getAllNotAsseignedOrder = async () => {
+  const [showError, setShowError] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
+
+  const getAllNotAsseignedOrder = async (): Promise<void> => {
+    setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
     getOrderNotAssignedByLimit(phone, 50, 1, token)
       .then((response) => {
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setOnTheWayOrders((onTheWayOrders) => response.content.orders);
+          setLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
+        setShowError(true);
+        setErrorMessage(error);
       })
       .finally(() => {
-        setLoading(true);
+        setLoading(false);
       });
   };
 
-  const getAllDeliveredOrder = async () => {
+  const getAllDeliveredOrder = async (): Promise<void> => {
+    setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
     getOrderDeliveredByLimit(phone, 50, 1, token)
       .then((response) => {
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setHistoryOrders((historyOrders) => response.content.orders);
+          setLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
       })
       .finally(() => {
-        setLoading(true);
+        setLoading(false);
       });
   };
 
@@ -62,6 +83,18 @@ export const CommandesScreen = ({ navigation }: any) => {
 
   return (
     <View testID="container-commandes-test-id" style={styles.container}>
+      <Spinner
+        visible={loading}
+        textContent={"Loading..."}
+        textStyle={styles.spinnerTextStyle}
+      />
+      {showError ? (
+        <ModalNotificationError
+          title="error"
+          message={errorMessage}
+          setShowError={setShowError}
+        />
+      ) : null}
       <Pressable
         testID="commandes-screen-go-back-btn-test-id"
         style={{
@@ -153,5 +186,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "400",
     alignSelf: "center",
+  },
+  spinnerTextStyle: {
+    color: "#FFF",
   },
 });

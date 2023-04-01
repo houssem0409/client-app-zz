@@ -20,7 +20,6 @@ const Screen: React.FC<ScreenProps> = ({ children, style = {} }) => {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    // paddingTop: 10,
     marginHorizontal: 15,
   },
   view: {

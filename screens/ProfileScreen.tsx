@@ -5,33 +5,47 @@ import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
-import { user } from "../utils/mock/IngrediantFakeData";
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
+import Spinner from "react-native-loading-spinner-overlay/lib";
 
-export const ProfileScreen = ({ navigation }: any) => {
+export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
     Email: "",
     adresses: [],
   });
+  const [showError, setShowError] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-
+    setLoading(true);
     getProfileInfo(phone, token)
       .then((response) => {
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setProfileInfo(response.content.client);
+          setLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
   useEffect(() => {
@@ -40,6 +54,18 @@ export const ProfileScreen = ({ navigation }: any) => {
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
+        <Spinner
+          visible={loading}
+          textContent={"Loading..."}
+          textStyle={styles.spinnerTextStyle}
+        />
+        {showError ? (
+          <ModalNotificationError
+            title="error"
+            message={errorMessage}
+            setShowError={setShowError}
+          />
+        ) : null}
         <Pressable
           testID="Profile-screen-btn-goBack-test-id"
           style={{
@@ -178,5 +204,8 @@ const styles = StyleSheet.create({
   },
   label: {
     lineHeight: 24,
+  },
+  spinnerTextStyle: {
+    color: "#FFF",
   },
 });

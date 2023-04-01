@@ -7,7 +7,7 @@ import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { useEffect } from "react";
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 interface props {
   setMyQuantity: (arg: number) => void;
   sellingType: string;
@@ -70,7 +70,11 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
         ]}
         width="49%"
       />
-      <AppText fontSize={18} fontWeight={700} style={{ marginHorizontal: 10 }}>
+      <AppText
+        fontSize={18}
+        fontWeight={700}
+        style={{ marginHorizontal: "30%" }}
+      >
         {myQuantity}
       </AppText>
       <AppButton

@@ -9,9 +9,7 @@ const storeSlice = {
             store : currentStore 
         };
       },
-    //   unsetLoading: (dataSet, action) => {
-    //     return { ...dataSet, loading: false };
-    //   },
+ 
     },
   };
   

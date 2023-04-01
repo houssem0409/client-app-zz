@@ -1,23 +1,30 @@
 import { Pressable, Text, View, StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
 
-
-interface CPriceSize  {
-  size : string;
-  price : number
+interface CPriceSize {
+  size: string;
+  price: number;
 }
 
 interface props {
   sellingType: string;
   pizzaPriceSize: CPriceSize;
-  handlePizzaSize : (args : CPriceSize) => void
+  handlePizzaSize: (args: CPriceSize) => void;
 }
 
-const SizeButtons = ({ sellingType, handlePizzaSize , pizzaPriceSize }: props) => {
+const SizeButtons = ({
+  sellingType,
+  handlePizzaSize,
+  pizzaPriceSize,
+}: props) => {
+  const pizzaArray = useSelector(
+    (state: any) => state.entities.basketSlice.product
+  );
   return (
     <View testID="container-test-id" style={styles.sizesView}>
       <Pressable
-      testID="btn-pizza-size-20-test-id"
+        testID="btn-pizza-size-20-test-id"
         style={[
           sellingType == "delivery"
             ? pizzaPriceSize.size == "Small"
@@ -38,7 +45,7 @@ const SizeButtons = ({ sellingType, handlePizzaSize , pizzaPriceSize }: props) =
         <Text style={styles.textcm}>4 DT</Text>
       </Pressable>
       <Pressable
-      testID="btn-pizza-size-30-test-id"
+        testID="btn-pizza-size-30-test-id"
         style={[
           sellingType == "delivery"
             ? pizzaPriceSize.size == "Medium"
@@ -59,7 +66,7 @@ const SizeButtons = ({ sellingType, handlePizzaSize , pizzaPriceSize }: props) =
         <Text style={styles.textcm}>6 DT</Text>
       </Pressable>
       <Pressable
-      testID="btn-pizza-size-40-test-id"
+        testID="btn-pizza-size-40-test-id"
         style={[
           sellingType == "delivery"
             ? pizzaPriceSize.size == "Large"

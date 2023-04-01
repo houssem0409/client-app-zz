@@ -1,6 +1,15 @@
 import { API } from "../config/baseApi";
-
-export const addOrder = (data: any, token: any) => {
+type DataFromFetchType = {
+  success: boolean;
+  message: string;
+  status: number;
+  content: any;
+  error?: { message?: string };
+};
+export const addOrder = (
+  data: object,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/Order/create`, {
     method: "POST",
     headers: {
@@ -10,19 +19,24 @@ export const addOrder = (data: any, token: any) => {
     },
     body: JSON.stringify(data),
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log("errroooooooooooo", error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
-export const getOrders = (phoneNumber: any, token: any) => {
+export const getOrders = (
+  phoneNumber: string,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/Orders/Client/${phoneNumber}`, {
     method: "GET",
     headers: {
@@ -31,19 +45,24 @@ export const getOrders = (phoneNumber: any, token: any) => {
       Authorization: `Bearer ${token}`,
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
-export const getOrderById = (id: any, token: any) => {
+export const getOrderById = (
+  id: string,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/Order/${id}`, {
     method: "GET",
     headers: {
@@ -52,19 +71,24 @@ export const getOrderById = (id: any, token: any) => {
       Authorization: `Bearer ${token}`,
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
-export const getOrderHistoryById = (id: any, token: any) => {
+export const getOrderHistoryById = (
+  id: string,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/OrderStatusHistory/${id}`, {
     method: "GET",
     headers: {
@@ -73,24 +97,26 @@ export const getOrderHistoryById = (id: any, token: any) => {
       Authorization: `Bearer ${token}`,
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
 export const getOrderByLimit = (
-  phoneNumber: any,
-  limit: any,
-  page: any,
-  token: any
-) => {
+  phoneNumber: string,
+  limit: number,
+  page: number,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/Orders/Client/${phoneNumber}/${limit}/${page}`, {
     method: "GET",
     headers: {
@@ -99,24 +125,26 @@ export const getOrderByLimit = (
       Authorization: `Bearer ${token}`,
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
 export const getOrderDeliveredByLimit = (
-  phoneNumber: any,
-  limit: any,
-  page: any,
-  token: any
-) => {
+  phoneNumber: string,
+  limit: number,
+  page: number,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(`${API}/Orders/Client/${phoneNumber}/history/${limit}/${page}`, {
     method: "GET",
     headers: {
@@ -125,24 +153,26 @@ export const getOrderDeliveredByLimit = (
       Authorization: `Bearer ${token}`,
     },
   })
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };
 
 export const getOrderNotAssignedByLimit = (
-  phoneNumber: any,
-  limit: any,
-  page: any,
-  token: any
-) => {
+  phoneNumber: string,
+  limit: number,
+  page: number,
+  token: string
+): Promise<DataFromFetchType> => {
   return fetch(
     `${API}/Orders/Client/${phoneNumber}/onTheWay/${limit}/${page}`,
     {
@@ -154,14 +184,16 @@ export const getOrderNotAssignedByLimit = (
       },
     }
   )
-    .then((response) => {
+    .then((response: Response) => {
       return response.json();
     })
-    .catch((error) => {
+    .catch((error: Error) => {
       console.log(error);
       return {
         success: false,
         message: "problème de connexion ! ",
+        status: 500,
+        content: {},
       };
     });
 };

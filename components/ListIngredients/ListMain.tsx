@@ -7,7 +7,6 @@ import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 
 const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
-  const [listMeats, setListMeats] = useState<Topping[]>([]);
   const [newListMeats, setNewListMeats] = useState<Topping[]>([]);
 
   const doGetListCheese = () => {
@@ -17,7 +16,6 @@ const ListMain = ({ setClickedCheese, clickedCheese }: any) => {
           response.content.map((meat: Topping) => {
             meat.quantity = 0;
           });
-          setListMeats(response.content);
         }
         getQuantityFromStore(state, response.content);
       })

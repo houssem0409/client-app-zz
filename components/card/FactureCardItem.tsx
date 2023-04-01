@@ -1,12 +1,10 @@
 import { Text, View } from "react-native";
 import Pizza from "../../utils/interfaces/Pizza";
-import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 import IngrediantFactureItem from "./IngrediantFactureItem";
 
 interface CPizza {
-  pizza : Pizza
-
+  pizza: Pizza;
 }
 
 const FactureCardItem = ({ pizza }: CPizza) => {
@@ -48,9 +46,7 @@ const FactureCardItem = ({ pizza }: CPizza) => {
         ) : (
           <></>
         )}
-      
       </View>
-     
     </View>
   );
 };

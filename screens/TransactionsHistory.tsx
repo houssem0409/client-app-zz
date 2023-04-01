@@ -12,8 +12,6 @@ import Constants from "expo-constants";
 
 import CustomHeader from "../components/headers/CustomHeader";
 
-
-
 import { useSelector } from "react-redux";
 
 import { BlurView } from "@react-native-community/blur";
@@ -25,9 +23,6 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 
 const TransactionsHistory = (): JSX.Element => {
-
-
-
   const walletSold: number = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
@@ -68,7 +63,7 @@ const TransactionsHistory = (): JSX.Element => {
         { backgroundColor: themeColors.whiteColor },
       ]}
     >
-      <CustomHeader title="Historique de transactions"/>
+      <CustomHeader title="Historique de transactions" />
       <SafeAreaView
         style={[
           styles.container,

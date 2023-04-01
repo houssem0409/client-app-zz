@@ -23,7 +23,7 @@ const ModalNotification = ({ title, message, setShowSuccess }: props) => {
           {title}
         </AppText>
         <AppText fontSize={14} color="black" style={styles.text}>
-          {message.substring(0, 25)}
+          {message}
         </AppText>
       </View>
       <IconClose

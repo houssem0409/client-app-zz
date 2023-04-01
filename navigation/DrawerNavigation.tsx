@@ -1,126 +1,29 @@
 import "react-native-gesture-handler";
 
 import * as React from "react";
-import { View, TouchableOpacity, Image, Text } from "react-native";
+import { Image } from "react-native";
 
-import { createStackNavigator } from "@react-navigation/stack";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 
 import { CommandesScreen } from "../screens/CommandesScreen";
 import TabNavigation from "./TabNavigation";
-import { ProfileScreen } from "../screens/ProfileScreen";
-import { ProfileEditScreen } from "../screens/ProfileEditScreen";
-import WalletScreen from "../screens/WalletScreen";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { PanierScreen } from "../screens/PanierScreen";
-import { RechargeScreen } from "../screens/RechargeScreen";
-import { PizzaDefaultScreen } from "../screens/PizzaDefaultScreen";
-import { PizzaSizeScreen } from "../screens/PizzaSizeScreen";
-import { PizzaToppingScreen } from "../screens/PizzaToppingScreen";
-import { PizzaOrderScreen } from "../screens/PizzaOrderScreen";
-import { TransferScreen } from "../screens/TransferScreen";
-import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScreen";
-import { ValidPayementScreen } from "../screens/ValidPayementScreen";
-import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
-import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
-import ChatScreen from "../screens/ChatScreen";
-import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
-import { getSolde, getUser } from "../services/User.service";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { QrCodeScanner } from "../screens/QrCodeScanner";
+import { getSolde } from "../services/User.service";
 import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
-
 import { SafeAreaView, StyleSheet } from "react-native";
 import { useSelector, useStore } from "react-redux";
-
 import { Store } from "redux";
 import {
   DrawerContentScrollView,
   DrawerItemList,
   DrawerItem,
 } from "@react-navigation/drawer";
-import { themeColors } from "../utils/Theme/Colors";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import RecieveFundsScreen from "../screens/RecieveFundsScreen";
-import SendFundsScreen from "../screens/SendFundsScreen";
-import TransactionsHistory from "../screens/TransactionsHistory";
 import { onSocketDisconnect } from "../utils/socket/socketEvents";
-
-const StackInner = createStackNavigator();
-const StackInnerWallet = createStackNavigator();
-const StackInnerHome = createStackNavigator();
+import { RootWallet } from "./InnerStackNavigation";
 
 const Drawer = createDrawerNavigator();
-const Tab = createBottomTabNavigator();
-const StackInnerPanier = createStackNavigator();
-
-// export function Root() {
-//   return (
-//     <StackInner.Navigator initialRouteName="Profile">
-//       <StackInner.Screen
-//         name="Profile"
-//         component={ProfileScreen}
-//         options={{ headerShown: false }}
-//       />
-//       <StackInner.Screen
-//         name="ProfileEdit"
-//         component={ProfileEditScreen}
-//         options={{ headerShown: false }}
-//       />
-//     </StackInner.Navigator>
-//   );
-// }
-
-function RootWallet() {
-  return (
-    <StackInnerWallet.Navigator initialRouteName="WalletHome">
-      <StackInnerWallet.Screen
-        name="WalletHome"
-        component={WalletScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="Recharge"
-        component={RechargeScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="Transfer"
-        component={TransferScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="RechargeAccountOther"
-        component={RechargeAccountOtherScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="QrCodeScanner"
-        component={QrCodeScanner}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="RecieveFundsScreen"
-        component={RecieveFundsScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="SendFundsScreen"
-        component={SendFundsScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerWallet.Screen
-        name="TransactionsHistoryScreen"
-        component={TransactionsHistory}
-        options={{ headerShown: false }}
-      />
-    </StackInnerWallet.Navigator>
-  );
-}
 
 function DrawerNavigation({ navigation }: any) {
-  const { setSellingType, sellingType, userData, setUserData } =
-    React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
 
   const gettWalletSolde = async () => {
@@ -137,7 +40,7 @@ function DrawerNavigation({ navigation }: any) {
               payload: sold,
             });
           } catch (error) {
-            console.log("errorrrr ------------------------------------", error);
+            console.log("errorrrr --------------", error);
           }
         }
       })
@@ -146,34 +49,11 @@ function DrawerNavigation({ navigation }: any) {
       });
   };
 
-  const getUserData = () => {
-    getUser().then((response) => {
-      setUserData(response);
-    });
-  };
-
   React.useEffect(() => {
-    getUserData();
     gettWalletSolde();
   }, []);
 
   const CustomSidebarMenu = (props: any) => {
-    const [status, setStatus] = React.useState("");
-
-    const getStatus = async () => {
-      const data = await getFromSecureStorage("accountStatus");
-      return data;
-    };
-
-    React.useEffect(() => {
-      getStatus().then((res) => {
-        if (res?.toUpperCase() == "VALID") {
-          setStatus("Valid");
-        } else if (res?.toUpperCase() == "BLOCKED") {
-          setStatus("Blocked");
-        }
-      });
-    }, []);
     const disconnectClick = async () => {
       await deleteFromSecureStorage("token");
       await deleteFromSecureStorage("publicKey");
@@ -246,8 +126,7 @@ function DrawerNavigation({ navigation }: any) {
   const status = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
-  const Pannier = true;
-  const initialRouteName = "RootPanierCycle";
+
   return (
     <Drawer.Navigator
       screenOptions={{ headerShown: false }}

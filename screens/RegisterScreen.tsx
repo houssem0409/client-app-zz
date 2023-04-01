@@ -7,94 +7,36 @@ import {
   Text,
   Image,
   ScrollView,
-  TouchableOpacity,
   Pressable,
-  Modal,
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
-import ProfileForm from "../components/Profile/ProfileForm";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
-import Icon from "react-native-vector-icons/AntDesign";
-import { TextInput } from "react-native-gesture-handler";
+
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import AddAddress from "../components/AddAddress";
-import { useWindowDimensions } from "react-native";
-import ModalAddAddress from "../components/modals/ModalAddAddress";
-import {
-  addInfoProfile,
-  deleteAddress,
-  getAddresses,
-  updateAddress,
-} from "../services/User.service";
+import { addInfoProfile, getAddresses } from "../services/User.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
+import ModalNotification from "../components/modals/ModalNotification";
 const data = [{ address: "dfgtgtdgtdg", selcted: true }];
 
-function RegisterScreen() {
-  const { height, width } = useWindowDimensions();
-  const [listAddresses, setListAddresses] = useState([]);
+function RegisterScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
-  const [phone, setPhone] = useState("");
-  const [modalHiden, setModalHiden] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
-  const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
-  const [showDeleteError, setShowDeleteError] = useState(false);
-
-  const getPhoneNumber = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-    if (data) {
-      if (typeof parseInt(data) == "number") setPhone(data);
-    } else {
-      setPhone("");
-    }
-  };
-
-  const getListAddress = async () => {
-    const data = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-    getAddresses(data, token)
-      .then((response) => {
-        if (response.success) {
-          setListAddresses(response.content.addresses);
-        }
-      })
-      .catch((error) => {
-        console.log(error.message);
-      });
-  };
-
-  const successMessage = (message: any) => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-          marginTop: "22%",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          {message}
-        </AppText>
-      </View>
-    );
-  };
 
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
 
     addInfoProfile(data, token)
       .then((response) => {
+        if (!response.success) {
+          setShowError(true);
+          return;
+        }
         if (response.success) {
           setShowSuccess(true);
         }
@@ -104,10 +46,7 @@ function RegisterScreen() {
       });
   };
 
-  useEffect(() => {
-    getPhoneNumber();
-    getListAddress();
-  }, [setListAddresses]);
+  useEffect(() => {}, []);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Register-screen-container-test-id" style={styles.container}>
@@ -138,8 +77,20 @@ function RegisterScreen() {
             </Pressable>
           </View>
         </View>
-        {showSuccess && successMessage("Profile Infos Added successfuly")}
-        {showDeleteSuccess && successMessage("address deleted successfuly")}
+        {showSuccess && (
+          <ModalNotification
+            title="success"
+            message="profile est mis à jour avec success"
+            setShowSuccess={setShowSuccess}
+          />
+        )}
+        {showError && (
+          <ModalNotificationError
+            title="error"
+            message="oups probleme de mise à jour"
+            setShowError={setShowError}
+          />
+        )}
 
         <View style={styles.boddy}>
           <View style={styles.formwrapper}>

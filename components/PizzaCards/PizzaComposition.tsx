@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { useSelector } from "react-redux";
-import { assets, BREAD_PADDING, PIZZA_SIZE } from "../../config/animation";
+import { assets, BREAD_PADDING } from "../../config/animation";
 import Topping from "../../utils/interfaces/Topping";
 import Ingredients from "./AnimatedIngrediants/Ingredients";
 
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   },
   pizza: {
     width: "100%",
-    height: "100%",
+    height: "110%",
   },
   plate: {
     ...StyleSheet.absoluteFillObject,

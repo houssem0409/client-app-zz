@@ -3,7 +3,6 @@ import {
   View,
   StyleSheet,
   Text,
-  Image,
   Pressable,
   Modal,
   TouchableOpacity,
@@ -18,7 +17,6 @@ import { themeColors } from "../utils/Theme/Colors";
 
 function ChatScreen({ navigation }: any) {
   const [modalPositionHidden, setModalPositionHidden] = useState(false);
-  // const navigation : any = React.useContext(NavigationContext);
 
   return (
     <View style={{ flex: 1 }}>
@@ -151,9 +149,7 @@ function ChatScreen({ navigation }: any) {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-            <ModalPosition
-              setModelHiddenAddress={setModalPositionHidden}
-            />
+            <ModalPosition setModelHiddenAddress={setModalPositionHidden} />
           </TouchableOpacity>
         </Modal>
       </View>

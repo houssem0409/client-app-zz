@@ -1,13 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Text, StyleSheet, View, Image, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 import FactureCardItem from "./card/FactureCardItem";
-import { invoice } from "../utils/mock/IngrediantFakeData";
-import { Product } from "../utils/mock/PizzaClientDataList";
-import { totalPrice } from "../utils";
 import Pizza from "../utils/interfaces/Pizza";
 
 interface CStore {
@@ -213,30 +210,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     padding: 10,
   },
-  closebtn: {
-    height: 25,
-    width: 25,
-    backgroundColor: "yellow",
-    justifyContent: "center",
-    alignSelf: "flex-end",
-    borderRadius: 12,
-    alignItems: "center",
-  },
-  defaultpizzawrapper: { height: 100, width: "100%" },
-  pizzaDetails: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 10,
-    marginLeft: 20,
-  },
-  pizzaTitle: { fontSize: 16, fontWeight: "700" },
-  ViewPizzaQuantity: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    width: "30%",
-  },
+
   moinsBtn: {
     height: 20,
     width: 20,
@@ -249,84 +223,5 @@ const styles = StyleSheet.create({
     backgroundColor: themeColors.primaryColor,
     borderRadius: 10,
   },
-  moinsBtnText: {
-    justifyContent: "center",
-    alignSelf: "center",
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  plusBtnText: {
-    justifyContent: "center",
-    alignSelf: "center",
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  descriptionText: { fontSize: 12, fontWeight: "400" },
-  pizzaSelectSizePersonaliserView: {
-    height: 50,
-    width: "100%",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: 15,
-  },
-  smallMediumLargebtn: {
-    height: 34,
-    width: 117,
-    backgroundColor: "#FFF8EF",
-    marginLeft: 20,
-    borderRadius: 22,
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingLeft: 5,
-    paddingRight: 5,
-  },
-  smlText: { fontSize: 14, fontWeight: "700" },
-  sizeSelector: {
-    height: 37,
-    width: 37,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 22,
-    justifyContent: "center",
-    alignItems: "center",
-    position: "absolute",
-    borderColor: "#FBDEB9",
-    borderStyle: "solid",
-    borderWidth: 1,
-  },
-  personaliserBtn: {
-    height: 27,
-    width: 94,
-    backgroundColor: "#FFF8EF",
-    marginRight: 25,
-    borderRadius: 4,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  personaliserText: { fontSize: 11, fontWeight: "700" },
-  priceView: {
-    height: 60,
-    width: "100%",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 10,
-  },
-  priceText: { fontWeight: "700", fontSize: 24, marginLeft: 25 },
-  commanderBtn: {
-    height: 48,
-    width: 202,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 6,
-    borderWidth: 2,
-    borderStyle: "solid",
-    borderColor: "#2D2D2D",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  commanderText: { fontSize: 20, fontWeight: "700", lineHeight: 24 },
 });
 export default Facture;

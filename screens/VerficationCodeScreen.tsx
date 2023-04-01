@@ -1,12 +1,10 @@
 import React from "react";
-import { StyleSheet, Text, View, Image } from "react-native";
-import { log } from "react-native-reanimated";
+import { StyleSheet, View, Image } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import ConfirmCode from "../components/ConfirmCode";
 
-export const VerficationCodeScreen = ({ route, navigation }: any) => {
-
-  const {phoneNumber} = route.params;
+export const VerficationCodeScreen = ({ route }: any) => {
+  const { phoneNumber } = route.params;
   return (
     <View testID="VerificationCode-container-test-id" style={styles.container}>
       <View testID="VerificationCode-header-test-id" style={styles.header}>
