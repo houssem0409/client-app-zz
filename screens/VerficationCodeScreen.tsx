@@ -1,12 +1,30 @@
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import ConfirmCode from "../components/ConfirmCode";
+import ModalNotification from "../components/modals/ModalNotification";
+import ModalNotificationError from "../components/modals/ModalNotificationError";
 
 export const VerficationCodeScreen = ({ route }: any) => {
   const { phoneNumber } = route.params;
+  const [showError, setShowError] = useState<boolean>(false);
+  const [showSuccess, setShowSuccess] = useState<boolean>(false);
   return (
     <View testID="VerificationCode-container-test-id" style={styles.container}>
+       {showSuccess ? (
+        <ModalNotification
+          title="success"
+          message="verification done"
+          setShowSuccess={setShowSuccess}
+        />
+      ) : null}
+      {showError ? (
+        <ModalNotificationError
+          title="error"
+          message="code de verification incorrect"
+          setShowError={setShowError}
+        />
+      ) : null}
       <View testID="VerificationCode-header-test-id" style={styles.header}>
         <View style={styles.ViewLogo}>
           <Image
@@ -22,7 +40,7 @@ export const VerficationCodeScreen = ({ route }: any) => {
           </AppText>
         </View>
         <View style={styles.viewinput}>
-          <ConfirmCode phoneNumber={phoneNumber} />
+          <ConfirmCode phoneNumber={phoneNumber} setShowError={setShowError} setShowSuccess={setShowSuccess}/>
         </View>
       </View>
       <View testID="VerificationCode-footer-test-id" style={styles.footer}>

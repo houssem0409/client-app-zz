@@ -96,26 +96,42 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       });
   };
 
+  const  doGetLocation = () => {
+      getLocation().then((res) => {
+        console.log('res',res);
+        
+      if(res != null){
+
+        try {
+          store.dispatch({
+            type: "locationSlice/setLocation",
+            payload: {
+              latitude: res.coords.latitude,
+              longtitude: res.coords.longitude,
+            },
+          });
+        } catch (error) {
+          console.log("error redux store", error);
+        }
+      }
+      } )
+     
+  }
+
   async function getLocation() {
     let { status } = await Location.requestForegroundPermissionsAsync();
-
+   console.log(status);
+   
     if (status !== "granted") {
       console.log("Permission to access location was denied");
+      return
     }
-
+    console.log("tess");
+    
     const location = await Location.getLastKnownPositionAsync({});
-
-    try {
-      store.dispatch({
-        type: "locationSlice/setLocation",
-        payload: {
-          latitude: location.coords.latitude,
-          longtitude: location.coords.longitude,
-        },
-      });
-    } catch (error) {
-      console.log("error redux store", error);
-    }
+     console.log("location ===",location);
+     
+   return location
   }
 
   const storelist = useSelector(
@@ -229,7 +245,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                       paddingHorizontal: 2,
                       alignSelf: "center",
                     }}
-                    onPress={() => getLocation()}
+                    onPress={() => doGetLocation()}
                   >
                     <AppText
                       fontSize={10}
@@ -288,7 +304,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
               paddingHorizontal: 2,
               alignSelf: "center",
             }}
-            onPress={() => getLocation()}
+            onPress={() => doGetLocation()}
           >
             <AppText
               fontSize={10}

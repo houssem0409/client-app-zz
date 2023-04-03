@@ -84,6 +84,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
     setMyQuantity(1);
     doGetPizzaCatalogue();
+ 
   }, [isFocused]);
 
   return (

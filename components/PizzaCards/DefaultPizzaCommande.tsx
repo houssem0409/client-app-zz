@@ -123,6 +123,9 @@ const DefaultPizzaCommande = ({
 
   useEffect(() => {
     setPizzaSize("Medium");
+    return () => {
+      dosetMyQuantity(1)
+    }
   }, []);
 
   return (
@@ -169,6 +172,7 @@ const DefaultPizzaCommande = ({
               onPress={() => {
                 setModalHidden(false);
                 setPizzaSize("Medium");
+                dosetMyQuantity(1)
               }}
             >
               <Icon name="close" size={18} />

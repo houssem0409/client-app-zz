@@ -88,7 +88,7 @@ const HomeHeader = ({ showTotal }: any) => {
   console.log("stateStatus", stateStatus);
   console.log("====================================");
   return (
-    <View style={{ width: "90%", height: "100%", alignSelf: "center" }}>
+    <View style={{ width: "100%", height: "100%", alignSelf: "center" }}>
       <View style={styles.container}>
         <Pressable
           testID="open-drawer-test-id"
@@ -133,7 +133,7 @@ const HomeHeader = ({ showTotal }: any) => {
         )}
         {stateStatus.toUpperCase() == "VALID" ? (
           <View
-            style={{ width: "30%", height: "100%", justifyContent: "center" }}
+            style={{ width: "33%", height: "100%", justifyContent: "center" , alignSelf : "flex-end"  }}
           >
             <Pressable
               testID="btn-wallet-test-id"
@@ -145,7 +145,7 @@ const HomeHeader = ({ showTotal }: any) => {
                   width: "30%",
                   height: "100%",
                   alignItems: "flex-end",
-                  justifyContent: "center",
+                  justifyContent: "flex-end",
                   marginRight: 5,
                 }}
               >
@@ -160,13 +160,13 @@ const HomeHeader = ({ showTotal }: any) => {
               </View>
               <View
                 style={{
-                  width: "60%",
+                  width: "50%",
                   alignItems: "flex-end",
                   justifyContent: "center",
                 }}
               >
                 <AppText
-                  fontSize={10}
+                  fontSize={13}
                   fontWeight={700}
                   style={styles.WalletTotalText}
                 >
@@ -287,7 +287,6 @@ const styles = StyleSheet.create({
     marginLeft: 3,
   },
   WalletTotalText: {
-    fontSize: 10,
     lineHeight: 16,
   },
 });

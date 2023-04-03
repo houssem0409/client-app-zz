@@ -7,7 +7,7 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage"
 import Geocoder from "react-native-geocoding";
 import IconClose from "react-native-vector-icons/AntDesign";
 import Spinner from "react-native-loading-spinner-overlay/lib";
@@ -190,11 +190,8 @@ const ModalAddAddress = ({
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <Spinner
-        visible={loading}
-        textContent={"Loading..."}
-        textStyle={styles.spinnerTextStyle}
-      />
+    
+    
       {showSuccess && (
         <ModalNotification
           title="success"
@@ -226,6 +223,7 @@ const ModalAddAddress = ({
               }}
             >
               <Text style={styles.addressText}>Address </Text>
+              
               <View
                 style={{
                   flexDirection: "row",
@@ -259,7 +257,7 @@ const ModalAddAddress = ({
                 <IconClose
                   name="close"
                   size={14}
-                  style={{ alignSelf: "flex-start", marginTop: 12 }}
+                  style={{ alignSelf: "center" , marginRight : 5 }}
                   onPress={() => handleClearInput()}
                 />
               </View>
@@ -306,7 +304,7 @@ const styles = StyleSheet.create({
   },
   mapWrapper: {
     height: "90%",
-    width: "90%",
+    width: "100%",
     alignSelf: "center",
     borderRadius: 16,
     backgroundColor: "pink",

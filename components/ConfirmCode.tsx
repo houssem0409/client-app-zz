@@ -22,14 +22,16 @@ const CELL_COUNT = 6;
 
 interface props {
   phoneNumber: string;
+  setShowError : (args : boolean) => void
+  setShowSuccess : (args : boolean) => void
+
 }
 
-const ConfirmCode = ({ phoneNumber }: props) => {
-  const [showError, setShowError] = useState<boolean>(false);
-  const [showSuccess, setShowSuccess] = useState<boolean>(false);
+const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => {
+
+  const [showLoading, setShowLoading] = useState(false);
   const [value, setValue] = useState("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
-  const [showLoading, setShowLoading] = useState(false);
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value,
     setValue,
@@ -117,20 +119,7 @@ const ConfirmCode = ({ phoneNumber }: props) => {
         textContent={"Loading..."}
         textStyle={styles.spinnerTextStyle}
       />
-      {showSuccess ? (
-        <ModalNotification
-          title="success"
-          message="verification done"
-          setShowSuccess={setShowSuccess}
-        />
-      ) : null}
-      {showError ? (
-        <ModalNotificationError
-          title="error"
-          message="code de verification incorrect"
-          setShowError={setShowError}
-        />
-      ) : null}
+     
       <CodeField
         ref={ref}
         {...props}
