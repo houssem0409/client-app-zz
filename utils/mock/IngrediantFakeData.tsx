@@ -250,7 +250,22 @@ export const store4: Store = {
   name: "sahloul 4",
   address: "Rue yesser aarafet 4000 - Sahloul4",
 };
-export const ListStore: Store[] = [store1, store2, store3, store4];
+interface CStore {
+  
+  publicKey: string;
+  store: {
+    id: string;
+    phoneNumber: string;
+    name: string;
+    adresses: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    };
+  };
+}
+
+export const ListStore: CStore[] = [];
 export const invoice: Invoice = {
   invoiceId: "1455522",
   date: "01/01/2023",

@@ -11,28 +11,36 @@ import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
+import Topping from "../../utils/interfaces/Topping";
+
+interface Props {
+  props : Topping;
+  clickedCheese: Topping;
+  setClickedCheese : (args : Topping) => void
+}
+
 const LegumeCard = ({
   props,
   clickedCheese,
-  myQuantity,
   setClickedCheese,
-}: any) => {
+}: Props) => {
   const store = useStore() as Store;
 
-  const doDecrease = () => {
+
+  const doDecrease = () : void => {
     try {
       clickedCheese.quantity = clickedCheese.quantity - 1;
       setClickedCheese(clickedCheese);
       store.dispatch({
         type: "basketSlice/decraseQuantity",
-        payload: { name: clickedCheese, quantity: myQuantity - 1 },
+        payload: { name: clickedCheese },
       });
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
   };
 
-  const doIncrease = () => {
+  const doIncrease = () : void => {
     try {
       clickedCheese.quantity = clickedCheese.quantity + 1;
       setClickedCheese(clickedCheese);

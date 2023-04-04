@@ -5,16 +5,7 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-interface CStore {
-  id: string;
-  phoneNumber: string;
-  name: string;
-  adresses: {
-    name: string;
-    latitude: number;
-    longtitude: number;
-  };
-}
+
 interface COrder {
   order: {
     order: {
@@ -31,28 +22,36 @@ interface COrder {
             longtitude: number;
           };
         };
-        Store: CStore;
+        Store: {
+          id: string;
+          phoneNumber: string;
+          name: string;
+          address: {
+            name: string;
+            latitude: number;
+            longtitude: number;
+          };
+        };
         isPaid: boolean;
         deliveryFees: number;
         totalCost: number;
         Status: string;
         createdAt: string;
         updatedAt: string;
-        orderLine: [
-          {
-            id: string;
-            orderNumber: string;
-            product: [Pizza];
-          }
-        ];
-        OrderType: any;
+        Orderline: {
+          id: string;
+          orderNumber: string;
+          product: [Pizza];
+        };
+
+        OrderType: string;
         estimatedDeliverytime: number;
       };
     };
   };
 }
 
-const OrderAcceptedCard = ({ order }: any) => {
+const OrderAcceptedCard = ({ order }: COrder) => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (

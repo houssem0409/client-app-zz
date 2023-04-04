@@ -48,7 +48,7 @@ interface order {
       product: [Pizza];
     }
   ];
-  OrderType: any;
+  OrderType: string;
   estimatedDeliverytime: number;
 }
 interface props {
@@ -163,7 +163,7 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
         </View>
 
         <View style={{ width: 150 }}>
-          {orderr?.orderLine[0]?.product.map((prod: any, index: any) => (
+          {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => (
             <View key={index} style={{ marginTop: 15 }}>
               <AppText
                 testID="order-quantity-test-id"

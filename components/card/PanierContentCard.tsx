@@ -7,9 +7,16 @@ import { totalPrice, totalPricePickup } from "../../utils";
 import PanierItem from "./PanierItem";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
+import Pizza from "../../utils/interfaces/Pizza";
 
-const PanierContentCard = ({ ProductListState, deliveryDistance }: any) => {
+interface props {
+  ProductListState : Pizza[],
+  deliveryDistance: number
+}
+
+const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  
   return (
     <View style={{ height: "100%" }}>
       <ScrollView
@@ -18,7 +25,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: any) => {
         style={{ height: "18%" }}
       >
         {ProductListState.length ? (
-          ProductListState.map((prod: Product, index: any) => (
+          ProductListState?.map((prod: Pizza, index: any) => (
             <View key={index} testID="item-test">
               <PanierItem prod={prod} />
             </View>

@@ -3,9 +3,12 @@ import { themeColors } from "../../utils/Theme/Colors";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
 
+interface ItemProp {
+  item : Pizza
+}
 interface props {
   setModalHidden: (arg: boolean) => void;
-  setSelectedPizza: (arg: any) => void;
+  setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
   setHideTextFavoris: (args: boolean) => void;
 }
@@ -15,15 +18,16 @@ const DefaultPizzaList = ({
   setSelectedPizza,
   catalogue,
   setHideTextFavoris,
-}: any) => {
-  const renderItem = ({ item }: any) => {
+}: props) => {
+  const renderItem = ({ item }: ItemProp) => {
+    
     return (
       <View style={{ width: "80%", margin: 5 }}>
         <Item item={item} />
       </View>
     );
   };
-  const Item = ({ item }: any) => {
+  const Item = ({ item }: ItemProp) => {
     return (
       <Pressable
         style={{ width: "100%" }}
@@ -75,7 +79,7 @@ const DefaultPizzaList = ({
           showsVerticalScrollIndicator={false}
           data={catalogue}
           renderItem={renderItem}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item : Pizza) => item?.id}
           numColumns={2}
           columnWrapperStyle={{
             flex: 1,

@@ -22,13 +22,17 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import ModalNotification from "../components/modals/ModalNotification";
 const data = [{ address: "dfgtgtdgtdg", selcted: true }];
-
+interface dataProps {
+  phoneNumber: string,
+  FullName: string,
+  Email: string,
+}
 function RegisterScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
 
-  const doAddProfileInfo = async (data: any) => {
+  const doAddProfileInfo = async (data: dataProps) => {
     const token = await getFromSecureStorage("token");
 
     addInfoProfile(data, token)

@@ -36,9 +36,6 @@ import { ToastProvider } from "react-native-toast-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
-import { onSocketConnect } from "./utils/socket/socketEvents";
-import socket from "./utils/socket/socket";
-import saveToSecureStorage from "./utils/secure-storage/saveToSecureStorage";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
@@ -63,9 +60,7 @@ export default function App() {
       const token = await getFromSecureStorage("token");
 
       getMyStatus().then((res) => {
-        console.log("====================================");
-        console.log("srtttt", res);
-        console.log("====================================");
+      
         if (res != null) {
           if (res.toUpperCase() == "VALID") {
             setaccountStatusStatus("Valid");

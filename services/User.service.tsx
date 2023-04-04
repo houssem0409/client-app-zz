@@ -216,54 +216,6 @@ export const getProfileInfo = (
     });
 };
 
-export const getPizzaCatalogue = (): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Pizza/Catalogue`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
-    },
-  })
-    .then((response: Response) => {
-      return response.json();
-    })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
-};
-
-export const getPizzaBySize = (
-  name: string,
-  size: string
-): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Pizza/${name}/${size}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
-    },
-  })
-    .then((response: Response) => {
-      return response.json();
-    })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
-};
 
 export const getSolde = (
   data: object,
@@ -292,30 +244,3 @@ export const getSolde = (
     });
 };
 
-export const cancelOrderStatus = (
-  data: object,
-  token: string,
-  id: string
-): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Order/${id}/update-status`, {
-    method: "PATCH",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  })
-    .then((response: Response) => {
-      return response.json();
-    })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
-};

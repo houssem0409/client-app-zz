@@ -19,11 +19,12 @@ import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
 import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import Topping from "../utils/interfaces/Topping";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
   const [state, setState] = useState("Topping");
-  const [clickedCheese, setClickedCheese] = useState();
+  const [clickedCheese, setClickedCheese] = useState<Topping>();
   const [ingrediantType, setIngrediantType] = useState("légumes");
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
@@ -32,8 +33,6 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const navigation: any = React.useContext(NavigationContext);
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
-  const [ingrediantList, setIngrediantList] =
-    useState<IngrediantStocked[]>(listIngrediants);
 
   useEffect(() => {}, []);
   return (
@@ -74,16 +73,13 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                     <ListCheese
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
-                      setIngrediantList={setIngrediantList}
-                      ingrediantList={ingrediantList}
+                     
                     />
                   )}
                   {ingrediantType == "légumes" && (
                     <ListLegume
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
-                      setIngrediantList={setIngrediantList}
-                      ingrediantList={ingrediantList}
                     />
                   )}
 
@@ -91,8 +87,6 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                     <ListMain
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
-                      setIngrediantList={setIngrediantList}
-                      ingrediantList={ingrediantList}
                     />
                   )}
                 </View>

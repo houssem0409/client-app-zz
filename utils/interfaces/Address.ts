@@ -1,9 +1,9 @@
 interface Address {
-    id: string,
+    id?: string,
     name: string,
-    isSelected: boolean,
-    latitude : number,
-    longtitude : number,
+    isSelected?: boolean,
+    latitude? : number,
+    longtitude ?: number,
 
 }
 

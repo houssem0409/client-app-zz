@@ -7,13 +7,14 @@ import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
 import { pizzaCompositionData } from "../../utils";
-import { getPizzaBySize } from "../../services/User.service";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 
 import ModalNotification from "../modals/ModalNotification";
 
 import AnimatedLottieView from "lottie-react-native";
+import Pizza from "../../utils/interfaces/Pizza";
+import { getPizzaBySize } from "../../services/Pizza.service";
 interface props {
   setModalHidden: (args: boolean) => void;
   myQuantity: number;
@@ -21,8 +22,8 @@ interface props {
   setPizzaSize: (args: string) => void;
   pizzaSize: string;
   modalhidden: boolean;
-  selectedPizza: any;
-  setSelectedPizza: (args: any) => void;
+  selectedPizza: Pizza;
+  setSelectedPizza: (args: Pizza) => void;
 }
 const DefaultPizzaCommande = ({
   setModalHidden,
@@ -47,7 +48,7 @@ const DefaultPizzaCommande = ({
       setModalHidden(false);
     }, 3000);
   };
-
+    
   const doAddOrder = () => {
     const objCopy = { ...selectedPizza };
     objCopy.quantity = myQuantity;
@@ -65,7 +66,7 @@ const DefaultPizzaCommande = ({
 
   const doGetSmallType = () => {
     setPizzaSize("Small");
-    getPizzaBySize(selectedPizza.name, "Small")
+    getPizzaBySize(selectedPizza?.name, "Small")
       .then((response) => {
         if (response.success) {
           response.content.pizzas.quantity = 1;
@@ -79,7 +80,7 @@ const DefaultPizzaCommande = ({
   };
   const doGetMediumType = () => {
     setPizzaSize("Medium");
-    getPizzaBySize(selectedPizza.name, "Medium")
+    getPizzaBySize(selectedPizza?.name, "Medium")
       .then((response) => {
         if (response.success) {
           response.content.pizzas.quantity = 1;
@@ -93,7 +94,7 @@ const DefaultPizzaCommande = ({
   };
   const doGetLargeType = () => {
     setPizzaSize("Large");
-    getPizzaBySize(selectedPizza.name, "Large")
+    getPizzaBySize(selectedPizza?.name, "Large")
       .then((response) => {
         if (response.success) {
           response.content.pizzas.quantity = 1;
@@ -124,8 +125,8 @@ const DefaultPizzaCommande = ({
   useEffect(() => {
     setPizzaSize("Medium");
     return () => {
-      dosetMyQuantity(1)
-    }
+      dosetMyQuantity(1);
+    };
   }, []);
 
   return (
@@ -172,7 +173,7 @@ const DefaultPizzaCommande = ({
               onPress={() => {
                 setModalHidden(false);
                 setPizzaSize("Medium");
-                dosetMyQuantity(1)
+                dosetMyQuantity(1);
               }}
             >
               <Icon name="close" size={18} />
@@ -182,7 +183,7 @@ const DefaultPizzaCommande = ({
             </View>
             <View style={styles.pizzaDetails}>
               <AppText fontSize={16} fontWeight={700}>
-                Pizza {selectedPizza.name?.substring(4)}
+                Pizza {selectedPizza?.name?.substring(4)}
               </AppText>
               <View style={styles.ViewPizzaQuantity}>
                 <AppButton
@@ -286,7 +287,7 @@ const DefaultPizzaCommande = ({
               </Pressable>
             </View>
             <View style={styles.priceView}>
-              <Text style={styles.priceText}>{selectedPizza.Price} DT</Text>
+              <Text style={styles.priceText}>{selectedPizza?.Price} DT</Text>
               <Pressable style={styles.commanderBtn} onPress={doAddOrder}>
                 <Text style={styles.commanderText}>Commander</Text>
               </Pressable>

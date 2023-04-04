@@ -11,14 +11,14 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
+import { Props } from "react-native-confirmation-code-field/esm/CodeField";
 
 interface props {
-  setModalSaveHidden: (arg: boolean) => void;
-  sellingType: string;
-  pizza: Pizza;
+  setModalSwitch: (arg: boolean) => void;
+ 
 }
 
-const ModalSwitch = ({ setModalSwitch }: any) => {
+const ModalSwitch = ({ setModalSwitch }: props) => {
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);

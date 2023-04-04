@@ -42,7 +42,7 @@ interface order {
       product: [Pizza];
     }
   ];
-  OrderType: any;
+  OrderType: string;
   estimatedDeliverytime: number;
 }
 interface props {

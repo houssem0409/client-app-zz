@@ -8,17 +8,16 @@ import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
 
 import Facture from "../components/Facture";
 import HomeHeader from "../components/headers/HomeHeader";
-import { cancelOrderStatus } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
+import { cancelOrderStatus } from "../services/Order.service";
 export const OrderAcceptedScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
 
-  const navigation: any = React.useContext(NavigationContext);
   const [success, setSuccess] = useState<boolean>(false);
   const [errorCancel, setErrorCancel] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");

@@ -24,7 +24,21 @@ import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import LottieView from "lottie-react-native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-
+import Address from "../utils/interfaces/Address";
+interface CStore {
+    publicKey: string;
+    store: {
+      id: string;
+      phoneNumber: string;
+      name: string;
+      adresses: {
+        name: string;
+        latitude: number;
+        longtitude: number;
+      };
+    };
+  
+}
 export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modePayement, setModePayement] = useState<boolean>(true);
@@ -37,7 +51,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
-  const [selectedAddress, setSelectedAddress] = useState<any>([]);
+  const [selectedAddress, setSelectedAddress] = useState<Address>();
   const store = useStore() as Store;
 
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
@@ -49,11 +63,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [modalSwitch, setModalSwitch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [errorState, setErrorState] = useState(false);
-  const [shortestLoaction, setShortestLoaction] = useState<any>();
-  const state = useSelector((state: any) => state.entities.orderSlice.product);
+  const [shortestLoaction, setShortestLoaction] = useState<CStore>();
+  const state = useSelector((state: Storage) => state.entities.orderSlice.product);
   const [accountStatus, setAccountStatus] = useState("");
   const currentStore = useSelector(
-    (state: any) => state.entities.storeSlice.store
+    (state: Storage) => state.entities.storeSlice.store
   );
   const location = useSelector(
     (state: Storage) => state.entities.locationSlice.user
@@ -81,13 +95,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           if (response.content.client.adresses) {
             setSelectedAddress(
               response.content.client.adresses?.find(
-                (addrs: any) => addrs.isSelected == true
+                (addrs: Address) => addrs.isSelected == true
               )
             );
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
 
-            setSelectedAddress([]);
           } else {
             global?.toast?.show("Error has occured !", {
               type: "notification",

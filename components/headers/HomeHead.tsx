@@ -41,7 +41,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const delivery: string = "Delivery";
   const pickup: string = "Pickup";
   const location = useSelector(
-    (state: any) => state.entities.locationSlice.user
+    (state: Storage) => state.entities.locationSlice.user
   );
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
@@ -98,7 +98,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   const  doGetLocation = () => {
       getLocation().then((res) => {
-        console.log('res',res);
         
       if(res != null){
 
@@ -120,16 +119,13 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   async function getLocation() {
     let { status } = await Location.requestForegroundPermissionsAsync();
-   console.log(status);
    
     if (status !== "granted") {
       console.log("Permission to access location was denied");
       return
     }
-    console.log("tess");
     
     const location = await Location.getLastKnownPositionAsync({});
-     console.log("location ===",location);
      
    return location
   }

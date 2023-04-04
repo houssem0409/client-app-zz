@@ -8,6 +8,9 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import Topping from "../../utils/interfaces/Topping";
 
 const ITEM_WIDTH = 150;
+interface CTopping {
+ item : {id: string, portion: string, price: number, quantity: number, toppingName: string, type: string}
+}
 
 const IngrediantsComposition = () => {
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
@@ -32,7 +35,8 @@ const IngrediantsComposition = () => {
     rowData.push(toppings[i]);
   }
   separatedData.push(rowData);
-  const Item = ({ item }: any) => {
+  const Item = ({ item }: CTopping) => {
+    
     return (
       <View
         style={{

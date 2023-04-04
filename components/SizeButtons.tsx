@@ -18,9 +18,7 @@ const SizeButtons = ({
   handlePizzaSize,
   pizzaPriceSize,
 }: props) => {
-  const pizzaArray = useSelector(
-    (state: any) => state.entities.basketSlice.product
-  );
+
   return (
     <View testID="container-test-id" style={styles.sizesView}>
       <Pressable

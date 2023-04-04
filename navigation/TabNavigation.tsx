@@ -11,33 +11,20 @@ import IconSlider from "react-native-vector-icons/FontAwesome";
 import { Text } from "react-native";
 import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
-import { isAuthenticated } from "../utils";
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
-  const state = useSelector((state: any) => state.entities.orderSlice.product);
+  const state = useSelector((state: Storage) => state.entities.orderSlice.product);
   const navigation: any = React.useContext(NavigationContext);
   const [auth, setAuth] = React.useState<boolean>();
-  const actionAccount = async () => {
-    const phone = await getFromSecureStorage("phoneNumber");
-    console.log("phone", phone);
 
-    phone == null
-      ? navigation.navigate("Login")
-      : navigation.navigate("RootTabHome", {
-          screen: "Profile",
-        });
-  };
-  isAuthenticated().then((res) => {
-    console.log(res);
-  });
+
 
   React.useEffect(() => {
-    isAuthenticated().then((res) => {
-      res ? setAuth(true) : setAuth(false);
-    });
+    
   }, []);
+
+  
   return (
     <Tab.Navigator
       screenOptions={{

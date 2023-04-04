@@ -76,7 +76,7 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   return total;
 }
 export function pizzaComposition(prod: Product): string {
-  if (prod.ingrediant) {
+  if (prod?.ingrediant) {
     const textCompo = prod?.ingrediant.reduce((acc, val) => {
       if (val) {
         return acc + val.count + " X " + val.name + " ";
@@ -89,7 +89,7 @@ export function pizzaComposition(prod: Product): string {
 
 export function pizzaCompositionOrder(prod: Pizza[]) {
   prod.map((p) => {
-    if (p.toppings.length > 0) {
+    if (p?.toppings.length > 0) {
       const textCompo = p?.toppings.reduce((acc, val) => {
         if (val) {
           return acc + val.quantity + " X " + val.toppingName + " ";
@@ -102,7 +102,7 @@ export function pizzaCompositionOrder(prod: Pizza[]) {
 }
 
 export function pizzaCompositionData(prod: any) {
-  if (prod.toppings) {
+  if (prod?.toppings) {
     const textCompo = prod?.toppings.reduce((acc, val) => {
       if (val) {
         return acc + val.quantity + " X " + val.toppingName + " ";

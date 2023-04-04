@@ -9,17 +9,17 @@ import HomeHeader from "../components/headers/HomeHeader";
 import { useSelector } from "react-redux";
 
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { cancelOrderStatus } from "../services/User.service";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
+import { cancelOrderStatus } from "../services/Order.service";
 export const OrderTrackingScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState(false);
   const [errorCancel, setErrorCancel] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const state = useSelector(
-    (state: any) => state.entities.invoiceSlice.product
+    (state: Storage) => state.entities.invoiceSlice.product
   );
 
   const cancelOrder = async () => {

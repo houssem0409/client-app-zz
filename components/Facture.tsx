@@ -70,10 +70,10 @@ interface COrder {
         orderNumber: string;
         product: [Pizza];
       };
-      OrderType: any;
+      OrderType: string;
       estimatedDeliverytime: number;
     };
-    OrderType: any;
+    OrderType: string;
     estimatedDeliverytime: number;
   };
 }

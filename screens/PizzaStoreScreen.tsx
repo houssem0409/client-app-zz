@@ -17,6 +17,7 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
+  publicKey : string;
   store: {
     id: string;
     phoneNumber: string;
@@ -142,8 +143,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       >
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (
-            storeList?.map((currentStore: any, index: any) => (
-              // <View></View>
+            storeList?.map((currentStore: CStore, index: any) => (
               <View testID="Stores-container-test-id" key={index}>
                 <CardStore currentStore={currentStore} />
               </View>

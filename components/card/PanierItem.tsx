@@ -13,7 +13,7 @@ interface CProd {
   prod: Pizza;
 }
 
-const PanierItem = ({ prod }: any) => {
+const PanierItem = ({ prod }: CProd) => {
   const [productQuantity, setProductQuantity] = useState<number>();
 
   const store = useStore() as Store;
@@ -69,7 +69,7 @@ const PanierItem = ({ prod }: any) => {
             1.
           </AppText>
           <AppText fontWeight={700} fontSize={18}>
-            Pizza 28 cm
+            Pizza {prod?.name.substring(4)}
           </AppText>
         </View>
         <View

@@ -33,8 +33,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const getListAddress = async () => {
-    const phone: string = await getFromSecureStorage("phoneNumber");
-    const token: any = await getFromSecureStorage("token");
+    const phone: string | null = await getFromSecureStorage("phoneNumber");
+    const token: string | null = await getFromSecureStorage("token");
     setLoading(true);
     getAddresses(phone, token)
       .then((response) => {
@@ -95,7 +95,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
         if (response.success) {
           setListAddresses(response.content.address);
           const selected = response.content.address?.find(
-            (addrs: any) => addrs.isSelected == true
+            (addrs: Address) => addrs.isSelected == true
           );
 
           try {

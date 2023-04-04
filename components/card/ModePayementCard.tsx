@@ -6,6 +6,8 @@ import IconExclamation from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
+import AppButton from "../Buttons/AppButton";
+import { NavigationContext } from "@react-navigation/native";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -14,6 +16,7 @@ interface props {
 
 const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   const [totalCoast, setTotalCoast] = useState<number>(0);
+  const navigation: any = React.useContext(NavigationContext);
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
@@ -35,6 +38,36 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
 
   return (
     <View>
+            {sold < totalCoast ? (
+        <View
+          testID="soldeInsuffissant-test-id"
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignSelf: "flex-end",
+            marginRight: 40,
+          }}
+        >
+          <IconExclamation
+            name="exclamationcircle"
+            color={themeColors.InsufissantSoldeColor}
+            size={14}
+          />
+          <AppText
+            fontSize={12}
+            fontWeight={700}
+            style={{
+              color: themeColors.cancelOrder,
+              marginLeft: 8,
+            }}
+            color={themeColors.cancelOrder}
+          >
+            Solde insuffisant
+          </AppText>
+        </View>
+      ) : (
+        <></>
+      )}
       <View style={styles.container}>
         <Pressable
           onPress={() => cashPay()}
@@ -78,47 +111,41 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
         >
           <View style={styles.iconContainer}>
             <Image
-              style={{ height: "60%", width: "60%", resizeMode: "contain" }}
+              style={{ height: "60%", width: "40%", resizeMode: "contain" }}
               source={require("./../../assets/VectorWallet.png")}
             />
           </View>
           <View style={styles.textContainer}>
-            <AppText fontWeight={700} fontSize={12} style={{ lineHeight: 16 }}>
-              Payer par wallet
-            </AppText>
+            {sold > totalCoast ? (
+              <AppText
+                fontWeight={700}
+                fontSize={12}
+                style={{ lineHeight: 16 , width : "70%" }}
+              >
+                Payer par wallet
+              </AppText>
+            ) : (
+              <AppButton
+              onPress={() => navigation.navigate("RootWallet", {
+                screen: "RecieveFundsScreen",
+              })}
+                title="Recharger"
+                style={{
+                  width: "80%",
+                  height: "60%",
+                  backgroundColor: themeColors.yellowGold,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  borderRadius: 6,
+                }}
+                fontSize={11}
+                fontWeigth={700}
+              />
+            )}
           </View>
         </Pressable>
       </View>
-      {sold < totalCoast ? (
-        <View
-          testID="soldeInsuffissant-test-id"
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignSelf: "flex-end",
-            marginRight: 40,
-          }}
-        >
-          <IconExclamation
-            name="exclamationcircle"
-            color={themeColors.InsufissantSoldeColor}
-            size={14}
-          />
-          <AppText
-            fontSize={12}
-            fontWeight={700}
-            style={{
-              color: themeColors.cancelOrder,
-              marginLeft: 8,
-            }}
-            color={themeColors.cancelOrder}
-          >
-            Solde insuffisant
-          </AppText>
-        </View>
-      ) : (
-        <></>
-      )}
+
     </View>
   );
 };
@@ -142,13 +169,13 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     height: "100%",
-    width: "50%",
+    width: "40%",
     alignItems: "center",
     justifyContent: "center",
   },
   textContainer: {
     height: "100%",
-    width: "50%",
+    width: "60%",
     alignItems: "center",
     justifyContent: "center",
   },

@@ -17,13 +17,31 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
 
-export const ProfileEditScreen = ({ route }: any): React.ReactElement => {
+interface routeProp {
+  route: {
+    key: string;
+    name: string;
+    params: {
+      Email: string;
+      FullName: string;
+      Status:  string;
+      adresses: [[Object], [Object], [Object], [Object]];
+      id: string;
+      phoneNumber: string;
+      token: string;
+    };
+    path: undefined;
+  };
+}
+
+export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const navigation: any = React.useContext(NavigationContext);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
+
 
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
@@ -48,7 +66,9 @@ export const ProfileEditScreen = ({ route }: any): React.ReactElement => {
       });
   };
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+ 
+  }, []);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
@@ -143,7 +163,7 @@ export const ProfileEditScreen = ({ route }: any): React.ReactElement => {
                 values,
                 errors,
                 touched,
-              }: any) => (
+              }) => (
                 <KeyboardAwareScrollView
                   contentContainerStyle={{ height: "100%" }}
                 >
@@ -227,7 +247,7 @@ export const ProfileEditScreen = ({ route }: any): React.ReactElement => {
                                 width: "85%",
                               }}
                             >
-                              {errors.email}
+                              {errors?.email}
                             </Text>
                           )}
                         </View>

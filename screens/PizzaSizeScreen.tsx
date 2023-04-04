@@ -15,10 +15,10 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 
 import SizeButtons from "../components/SizeButtons";
-import { getPizzaBySize } from "../services/User.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
+import { getPizzaBySize } from "../services/Pizza.service";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const [state, setState] = useState("size");
@@ -38,7 +38,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const store = useStore() as Store;
 
   const pizzaArray = useSelector(
-    (state: any) => state.entities.basketSlice.product
+    (state: Storage) => state.entities.basketSlice.product
   );
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
 
@@ -157,7 +157,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         ) : null}
         <View style={{ height: "100%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-            <HomeHeader testId="Header" showTotal={true} />
+            <HomeHeader  showTotal={true} />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead

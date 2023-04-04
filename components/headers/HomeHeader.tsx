@@ -13,26 +13,28 @@ import { useSelector } from "react-redux";
 import { totalPriceInHeader } from "../../utils";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
-
-const HomeHeader = ({ showTotal }: any) => {
+interface props {
+  showTotal : boolean
+}
+const HomeHeader = ({ showTotal }: props) => {
   const { setSellingType, sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
   const [status, setStatus] = React.useState<string>("");
-  const [myToken, setMyToken] = useState<any>("");
+  const [myToken, setMyToken] = useState<string>("");
 
   const getStatusAccount = async () => {
-    const data: any = await getFromSecureStorage("accountStatus");
+    const data: string | null = await getFromSecureStorage("accountStatus");
 
     return data;
   };
   const gettokenAccount = async () => {
-    const data: any = await getFromSecureStorage("token");
+    const data: string | null = await getFromSecureStorage("token");
 
     return data;
   };
-  function convertToShortNumber(num) {
+  function convertToShortNumber(num : number) : string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";
     } else if (num >= 1000000 && num < 1000000000) {
@@ -43,7 +45,7 @@ const HomeHeader = ({ showTotal }: any) => {
       return num.toString();
     }
   }
-  const getMyPhone = async () => {
+  const getMyPhone = async () :Promise<string | null> => {
     const data = await getFromSecureStorage("phoneNumber");
     return data;
   };
@@ -60,7 +62,7 @@ const HomeHeader = ({ showTotal }: any) => {
         });
       }
     });
-    getStatusAccount().then((res) => {
+    getStatusAccount().then((res : string | null) => {
       if (res?.toUpperCase() == "VALID") {
         setStatus("Valid");
       } else if (res?.toUpperCase() == "BLOCKED") {
@@ -69,7 +71,7 @@ const HomeHeader = ({ showTotal }: any) => {
         setStatus("");
       }
     });
-    gettokenAccount().then((res) => {
+    gettokenAccount().then((res : string | null) => {
       if (res != null) {
         setMyToken(res);
       } else {
@@ -84,9 +86,7 @@ const HomeHeader = ({ showTotal }: any) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
-  console.log("====================================");
-  console.log("stateStatus", stateStatus);
-  console.log("====================================");
+
   return (
     <View style={{ width: "100%", height: "100%", alignSelf: "center" }}>
       <View style={styles.container}>
@@ -160,9 +160,8 @@ const HomeHeader = ({ showTotal }: any) => {
               </View>
               <View
                 style={{
-                  width: "50%",
                   alignItems: "flex-end",
-                  justifyContent: "center",
+                  justifyContent: "flex-start",
                 }}
               >
                 <AppText
@@ -170,7 +169,7 @@ const HomeHeader = ({ showTotal }: any) => {
                   fontWeight={700}
                   style={styles.WalletTotalText}
                 >
-                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)}
+                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)} DT
                 </AppText>
               </View>
             </Pressable>
@@ -288,6 +287,7 @@ const styles = StyleSheet.create({
   },
   WalletTotalText: {
     lineHeight: 16,
+    alignSelf : "flex-start"
   },
 });
 export default HomeHeader;

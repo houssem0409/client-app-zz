@@ -7,18 +7,21 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 
 interface CStore {
-  store: {
-    id: string;
-    phoneNumber: string;
-    name: string;
-    adresses: {
+  currentStore: {
+    publicKey: string;
+    store: {
+      id: string;
+      phoneNumber: string;
       name: string;
-      latitude: number;
-      longtitude: number;
+      adresses: {
+        name: string;
+        latitude: number;
+        longtitude: number;
+      };
     };
   };
 }
-const CardStore = ({ currentStore }: any) => {
+const CardStore = ({ currentStore }: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;

@@ -20,7 +20,7 @@ const SaveAsFavoriteCard = ({
   setModalSaveHidden,
   sellingType,
   pizza,
-}: any) => {
+}: props) => {
   const store = useStore() as Store;
   const [InputState, setInputState] = useState<string>("");
   const [inputError, setInputError] = useState<boolean>(false);

@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 import Pizza from "../../utils/interfaces/Pizza";
+import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 import IngrediantFactureItem from "./IngrediantFactureItem";
 
@@ -38,7 +39,7 @@ const FactureCardItem = ({ pizza }: CPizza) => {
           Topping :
         </AppText>
         {pizza?.toppings.length > 0 ? (
-          pizza?.toppings.map((ing: any, index: any) => (
+          pizza?.toppings.map((ing: Topping, index: any) => (
             <View testID="list-ingrediants-test-id" key={index}>
               <IngrediantFactureItem ing={ing} />
             </View>

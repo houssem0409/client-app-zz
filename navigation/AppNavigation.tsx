@@ -12,7 +12,11 @@ import socket from "../utils/socket/socket";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
-const AppNavigator = ({ initialRoute }: any) => {
+interface prop {
+  initialRoute : string
+  token : string
+}
+const AppNavigator = ({ initialRoute , token }: prop) => {
   const store = useStore() as Store;
 
   socket.on("ClientUpdate", (data) => {

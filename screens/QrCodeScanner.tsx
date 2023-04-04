@@ -16,7 +16,7 @@ export const QrCodeScanner = (): React.ReactElement => {
     })();
   }, []);
 
-  const handleBarCodeScanned = ({ type, data }: any) => {
+  const handleBarCodeScanned = () => {
     setScanned(true);
   };
 

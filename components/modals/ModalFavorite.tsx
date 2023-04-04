@@ -8,6 +8,8 @@ import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
+import Pizza from "../../utils/interfaces/Pizza";
+
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
 }
@@ -42,7 +44,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
         <View style={{ height: "70%", marginTop: 5 }}>
           <ScrollView showsVerticalScrollIndicator={false}>
             {state.length > 0 ? (
-              state.map((prod: any, index: any) => (
+              state.map((prod: Pizza, index: any) => (
                 <View key={index} style={{ marginBottom: 10 }}>
                   <Pressable style={styles.favoritePizzaWrapper}>
                     <View

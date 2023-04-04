@@ -5,8 +5,12 @@ import LegumeCard from "../ingredients/LegumeCard";
 import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
-
-const ListLegume = ({ setClickedCheese, clickedCheese }: any) => {
+import Pizza from "../../utils/interfaces/Pizza";
+interface CProps {
+  setClickedCheese: (arg: Topping) => void;
+  clickedCheese: Topping;
+}
+const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
 
   const doGetListCheese = () => {
@@ -23,11 +27,13 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: any) => {
         console.log(error.message);
       });
   };
-  const state = useSelector((state) => state);
+  const state = useSelector(
+    (state: Storage) => state?.entities?.basketSlice?.product
+  );
 
-  const getQuantityFromStore = (state: any, listVegtables: Topping[]) => {
-    if (state.entities.basketSlice.product.length > 0) {
-      const currentToppings = state.entities.basketSlice.product[0].toppings;
+  const getQuantityFromStore = (state: Pizza[], listVegtables: Topping[]) : void => {
+    if (state.length > 0) {
+      const currentToppings = state[0].toppings;
 
       for (let i = 0; i < listVegtables.length; i++) {
         for (let j = 0; j < currentToppings.length; j++) {

@@ -6,7 +6,6 @@ import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande"
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
-import { getPizzaCatalogue } from "../services/User.service";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
 import { useIsFocused } from "@react-navigation/native";
@@ -17,13 +16,14 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
+import { getPizzaCatalogue } from "../services/Pizza.service";
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [myQuantity, setMyQuantity] = useState(1);
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
-  const [selectedPizza, setSelectedPizza] = useState({ title: "Start" });
+  const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] =
     useState<boolean>(false);
@@ -58,7 +58,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   const store = useStore() as Store;
 
-  const dosetMyQuantity = (quantity: any) => {
+  const dosetMyQuantity = (quantity: number) => {
     setMyQuantity(quantity);
   };
 
@@ -128,9 +128,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             <DefaultPizzaList
               catalogue={catalogue}
               setModalHidden={setModalHidden}
-              sellingType={sellingType}
               setSelectedPizza={setSelectedPizza}
-              setModalFavoriteHidden={setModalFavoriteHidden}
               setHideTextFavoris={setHideTextFavoris}
             />
             {!hideTextFavoris ? (

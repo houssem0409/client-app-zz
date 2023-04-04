@@ -24,10 +24,11 @@ import QuantityCard from "../components/card/QuantityCard";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
-import { getPizzaBySize } from "../services/User.service";
 import { number, string } from "yup";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import Pizza from "../utils/interfaces/Pizza";
+import { getPizzaBySize } from "../services/Pizza.service";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -47,7 +48,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
-  const state = useSelector((state: any) => state.entities.basketSlice.product);
+  const state = useSelector((state: Storage) => state.entities.basketSlice.product);
 
   const equalsCheck = (a, b) => {
     return JSON.stringify(a) === JSON.stringify(b);
@@ -115,7 +116,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             testID="Pizza-order-screen-header-test-id"
             style={styles.header}
           >
-            <HomeHeader testId="Header" showTotal={true} />
+            <HomeHeader  showTotal={true} />
           </View>
           <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
             <HomeHead
@@ -140,7 +141,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
               testID="Pizza-order-screen-header-test-id"
               style={styles.header}
             >
-              <HomeHeader testId="Header" showTotal={true} />
+              <HomeHeader  showTotal={true} />
             </View>
             <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
               <HomeHead
@@ -284,7 +285,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           <SaveAsFavoriteCard
             pizza={state}
             sellingType={sellingType}
-            modalsavehidden={modalsavehidden}
             setModalSaveHidden={setModalSaveHidden}
           />
         </Modal>
