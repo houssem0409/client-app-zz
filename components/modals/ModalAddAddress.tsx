@@ -222,7 +222,7 @@ const ModalAddAddress = ({
                 zIndex: 2,
               }}
             >
-              <Text style={styles.addressText}>Address </Text>
+              <Text style={styles.addressText}>Adresse </Text>
               
               <View
                 style={{

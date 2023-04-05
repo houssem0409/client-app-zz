@@ -24,7 +24,7 @@ export default function TabNavigation() {
     
   }, []);
 
-  
+  const stateAccount = useSelector((state : Storage) => state.entities.accountStatusSlice.status)
   return (
     <Tab.Navigator
       screenOptions={{
@@ -101,7 +101,7 @@ export default function TabNavigation() {
 
           tabBarIcon: ({ color, size }) => (
             <Pressable>
-              {!auth ? (
+              {stateAccount == "" ? (
                 <IconBasket
                   name="exclamationcircle"
                   size={14}

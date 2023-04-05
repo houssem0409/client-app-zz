@@ -249,11 +249,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   startBtn: {
-    height: WINDOW_HEIGHT * 0.07,
+    height: WINDOW_HEIGHT * 0.08,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
-    marginTop: 20,
+    marginTop: 10,
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,

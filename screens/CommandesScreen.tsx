@@ -13,6 +13,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
+import AnimatedLottieView from "lottie-react-native";
 
 export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -83,11 +84,6 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
 
   return (
     <View testID="container-commandes-test-id" style={styles.container}>
-      <Spinner
-        visible={loading}
-        textContent={"Loading..."}
-        textStyle={styles.spinnerTextStyle}
-      />
       {showError ? (
         <ModalNotificationError
           title="error"
@@ -108,6 +104,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
       >
         <Icon name="left" size={20} color="black" />
       </Pressable>
+
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{
@@ -123,52 +120,63 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
             >
               Commandes
             </AppText>
-            <View style={styles.HistoriqueText}>
-              <AppText fontSize={12} fontWeight={400}>
-                on the way
-              </AppText>
-            </View>
           </View>
-
-          {onTheWayOrders.length > 0 ? (
-            <View testID="commandes-screen-on-the-way-component-test-id">
-              <ListCommandesOnTheWay data={onTheWayOrders} />
-            </View>
+          {loading ? (
+            <AnimatedLottieView
+              source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{ alignSelf: "center", width: "100%", height: "60%" , justifyContent : "center" }}
+            />
           ) : (
-            <View
-              style={{
-                height: 100,
-                width: "100%",
-                alignSelf: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Text style={{ textAlign: "center" }}>No data found </Text>
-            </View>
-          )}
+            <View>
+              <View style={styles.HistoriqueText}>
+                <AppText fontSize={12} fontWeight={400}>
+                  on the way
+                </AppText>
+              </View>
 
-          <View
-            testID="commandes-screen-historique-head-test-id"
-            style={styles.HistoriqueText}
-          >
-            <AppText fontSize={12} fontWeight={400}>
-              Historique
-            </AppText>
-          </View>
-          {historyOrders.length > 0 ? (
-            <View testID="commandes-screen-historique-components-test-id">
-              <ListCommandesHistorique data={historyOrders} />
-            </View>
-          ) : (
-            <View
-              style={{
-                height: 100,
-                width: "100%",
-                alignSelf: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Text style={{ textAlign: "center" }}>No data found </Text>
+              {onTheWayOrders.length > 0 ? (
+                <View testID="commandes-screen-on-the-way-component-test-id">
+                  <ListCommandesOnTheWay data={onTheWayOrders} />
+                </View>
+              ) : (
+                <View
+                  style={{
+                    height: 100,
+                    width: "100%",
+                    alignSelf: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Text style={{ textAlign: "center" }}>No data found </Text>
+                </View>
+              )}
+
+              <View
+                testID="commandes-screen-historique-head-test-id"
+                style={styles.HistoriqueText}
+              >
+                <AppText fontSize={12} fontWeight={400}>
+                  Historique
+                </AppText>
+              </View>
+              {historyOrders.length > 0 ? (
+                <View testID="commandes-screen-historique-components-test-id">
+                  <ListCommandesHistorique data={historyOrders} />
+                </View>
+              ) : (
+                <View
+                  style={{
+                    height: 100,
+                    width: "100%",
+                    alignSelf: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Text style={{ textAlign: "center" }}>No data found </Text>
+                </View>
+              )}
             </View>
           )}
         </View>
@@ -181,6 +189,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
     height: "100%",
+    width: "100%",
   },
   HistoriqueText: {
     fontSize: 12,

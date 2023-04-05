@@ -5,10 +5,20 @@ import { Pressable, Text, View, StyleSheet } from "react-native";
 import IconPhone from "react-native-vector-icons/Feather";
 import IconMessage from "react-native-vector-icons/MaterialCommunityIcons";
 import { themeColors } from "../../utils/Theme/Colors";
+import { Linking } from "react-native";
+
+
 
 const ContactWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);
-
+  const phoneNumber = "58621294";
+  const message = "Hello pizzaie"
+  const handleCall = () => {
+    Linking.openURL(`tel:${phoneNumber}`);
+  };
+  const handleMessaging = () => {
+    Linking.openURL(`sms:${phoneNumber}&body=${message}`);
+  };
   return (
     <View
       testID="Conatct-wrapper-container-test-id"
@@ -19,8 +29,11 @@ const ContactWrapperCard = () => {
           <Text style={styles.ContactText}>Contact the delivery agent</Text>
         </View>
         <View style={styles.IconsWrapper}>
-          <IconPhone name="phone" size={24} />
-          <Pressable onPress={() => navigation.navigate("Chat")}>
+          <Pressable onPress={() => handleCall()}>
+            <IconPhone name="phone" size={24} />
+          </Pressable>
+
+          <Pressable onPress={() => handleMessaging()}>
             <IconMessage name="message-text-outline" size={24} />
           </Pressable>
         </View>
@@ -30,8 +43,11 @@ const ContactWrapperCard = () => {
           <Text style={styles.ContactText}>Contact us</Text>
         </View>
         <View style={styles.IconsWrapper}>
-          <IconPhone name="phone" size={24} />
-          <Pressable onPress={() => navigation.navigate("Chat")}>
+          <Pressable onPress={() => handleCall()}>
+            <IconPhone name="phone" size={24} />
+          </Pressable>
+
+          <Pressable onPress={() => handleMessaging()}>
             <IconMessage name="message-text-outline" size={24} />
           </Pressable>
         </View>

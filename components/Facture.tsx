@@ -105,7 +105,7 @@ const Facture = ({ order, setModalHidden }: props) => {
           fontWeight={700}
           style={{ fontSize: 22, fontWeight: "700" }}
         >
-          Facture n°1
+          Facture n°{order?.order?.Order.orderNumber}
         </AppText>
         <Pressable
           style={{

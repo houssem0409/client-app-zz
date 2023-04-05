@@ -111,7 +111,7 @@ function DrawerNavigation({ navigation }: any) {
             />
           ) : (
             <DrawerItem
-              label="Connect"
+              label="Connecter"
               allowFontScaling={true}
               onPress={() => {
                 navigation.navigate("Login");

@@ -15,7 +15,6 @@ import { Props } from "react-native-confirmation-code-field/esm/CodeField";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
- 
 }
 
 const ModalSwitch = ({ setModalSwitch }: props) => {
@@ -110,9 +109,9 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
                 textAlign: "center",
               }}
             >
-              Are you sure to switch to{" "}
-              {sellingType == "delivery" ? "pickup" : "delivery"} ! you will
-              lose your order
+              Êtes-vous sûr de passer en{" "}
+              {sellingType == "delivery" ? "pickup" : "delivery"} !vous perdrez
+              votre commande
             </AppText>
           </View>
           <View
@@ -133,7 +132,7 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
               }}
               onPress={() => doDisAgree()}
             >
-              <AppText>No</AppText>
+              <AppText>Non</AppText>
             </Pressable>
             <Pressable
               style={{
@@ -146,7 +145,7 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
               }}
               onPress={() => doAggree()}
             >
-              <AppText>Yes</AppText>
+              <AppText>Oui</AppText>
             </Pressable>
           </View>
         </View>

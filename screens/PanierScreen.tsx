@@ -25,19 +25,19 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import LottieView from "lottie-react-native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Address from "../utils/interfaces/Address";
+import ModalNotificationHorsZone from "../components/modals/ModalNotificationHorsZone";
 interface CStore {
-    publicKey: string;
-    store: {
-      id: string;
-      phoneNumber: string;
+  publicKey: string;
+  store: {
+    id: string;
+    phoneNumber: string;
+    name: string;
+    adresses: {
       name: string;
-      adresses: {
-        name: string;
-        latitude: number;
-        longtitude: number;
-      };
+      latitude: number;
+      longtitude: number;
     };
-  
+  };
 }
 export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
@@ -64,8 +64,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState("");
   const [errorState, setErrorState] = useState(false);
   const [shortestLoaction, setShortestLoaction] = useState<CStore>();
-  const state = useSelector((state: Storage) => state.entities.orderSlice.product);
+  const state = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
   const [accountStatus, setAccountStatus] = useState("");
+  const [errorZone, setErrorZone] = useState(false);
   const currentStore = useSelector(
     (state: Storage) => state.entities.storeSlice.store
   );
@@ -85,6 +88,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
   const isFocused = useIsFocused();
 
+  console.log(distanceToStore);
+
   const doGetProfileInfo = async (): Promise<void> => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -100,7 +105,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             );
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
-
           } else {
             global?.toast?.show("Error has occured !", {
               type: "notification",
@@ -147,14 +151,18 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
     if (state.length > 0) {
       if (sellingType == "delivery") {
+        if (distanceToStore > 14) {
+          setErrorZone(true);
+          return;
+        }
         const token = await getFromSecureStorage("token");
 
         addOrder(
           {
             order: {
               Client: {
-                FullName: profileInfo.phoneNumber
-                  ? profileInfo.phoneNumber
+                FullName: profileInfo.FullName
+                  ? profileInfo.FullName
                   : "client",
                 phoneNumber: profileInfo.phoneNumber,
                 address: {
@@ -302,6 +310,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
     if (state.length > 0) {
       if (sellingType == "delivery") {
+        if (distanceToStore > 14) {
+          setErrorZone(true);
+          return;
+        }
         const token = await getFromSecureStorage("token");
 
         addOrder(
@@ -466,12 +478,39 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       setErrorMessage("vous devez connecter !");
       return;
     }
+    if (sellingType == "pickup") {
+      if (
+        !Boolean(currentStore?.store?.phoneNumber) ||
+        !Boolean(currentStore?.publicKey) ||
+        !Boolean(profileInfo.phoneNumber)
+      ) {
+        setErrorState(true);
+        setErrorMessage("manque store or profile info!");
+        return;
+      }
+    }
+
     if (!modePayement) {
       const publicKey = await getFromSecureStorage("publicKey");
       const privateKey = await getFromSecureStorage("privateKey");
       const amount = totalPrice(state);
       const reciverPublicKey = shortestLoaction?.publicKey;
       const token = await getFromSecureStorage("token");
+      if (
+        !Boolean(shortestLoaction.publicKey) ||
+        !Boolean(shortestLoaction.store.phoneNumber) ||
+        !Boolean(profileInfo.FullName)
+      ) {
+        setErrorState(true);
+        setErrorMessage("manque store or profile info!");
+        return;
+      }
+      if (
+       sellingType == "delivery" && distanceToStore > 14
+      ) {
+        setErrorZone(true);
+        return;
+      }
       transferToStore(
         {
           senderPublicKey: publicKey,
@@ -501,6 +540,15 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           console.log("catch tarnsfer money error", error);
         });
     } else {
+      if (
+        !Boolean(shortestLoaction.publicKey) ||
+        !Boolean(shortestLoaction.store.phoneNumber) ||
+        !Boolean(profileInfo.phoneNumber)
+      ) {
+        setErrorState(true);
+        setErrorMessage("manque store or profile info!");
+        return;
+      }
       orderWithoutWallet();
     }
   };
@@ -829,6 +877,16 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           testID="ModalPicker"
         >
           <ModalSwitch setModalSwitch={setModalSwitch} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={errorZone}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHorsZone setShowModal={setErrorZone} />
         </Modal>
       </View>
     </View>

@@ -169,7 +169,7 @@ const HomeHeader = ({ showTotal }: props) => {
                   fontWeight={700}
                   style={styles.WalletTotalText}
                 >
-                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)} DT
+                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)} 
                 </AppText>
               </View>
             </Pressable>
@@ -234,7 +234,7 @@ const HomeHeader = ({ showTotal }: props) => {
               fontSize={12}
               fontWeight={700}
             >
-              Connect
+              Connecter
             </AppText>
           </Pressable>
         )}

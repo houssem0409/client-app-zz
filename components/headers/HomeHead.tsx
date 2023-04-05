@@ -96,11 +96,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       });
   };
 
-  const  doGetLocation = () => {
-      getLocation().then((res) => {
-        
-      if(res != null){
-
+  const doGetLocation = () => {
+    getLocation().then((res) => {
+      if (res != null) {
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
@@ -113,21 +111,20 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
           console.log("error redux store", error);
         }
       }
-      } )
-     
-  }
+    });
+  };
 
   async function getLocation() {
     let { status } = await Location.requestForegroundPermissionsAsync();
-   
+
     if (status !== "granted") {
       console.log("Permission to access location was denied");
-      return
+      return;
     }
-    
+
     const location = await Location.getLastKnownPositionAsync({});
-     
-   return location
+
+    return location;
   }
 
   const storelist = useSelector(
@@ -271,7 +268,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
           )}
         </View>
       </View>
-      {stateStatus != "" ? (
+      {Boolean(stateStatus) ? (
         <View style={styles.editView}>
           <Pressable
             testID="edit-btn-test-id"
@@ -281,7 +278,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             <IconPencil name="edit-3" size={22} />
           </Pressable>
         </View>
-      ) : (
+      ) : !Boolean(location?.latitude) && sellingType == "delivery" ? (
         <View
           style={{
             display: "flex",
@@ -315,6 +312,15 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             </AppText>
           </Pressable>
         </View>
+      ) : (
+        <View
+          style={{
+            display: "flex",
+            width: "20%",
+            justifyContent: "center",
+            height: "100%",
+          }}
+        ></View>
       )}
     </View>
   );

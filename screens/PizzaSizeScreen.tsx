@@ -157,7 +157,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         ) : null}
         <View style={{ height: "100%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-            <HomeHeader  showTotal={true} />
+            <HomeHeader showTotal={true} />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead
@@ -173,19 +173,28 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               sellingType={sellingType}
             />
             <View style={styles.viewImage}>
-              <Image
-                style={
+              <View
+                style={[
                   pizzaPriceSize.size == "Small"
-                    ? { height: "74%", width: "70%" }
+                    ? { height: windowHeight * 0.2, width: windowHeight * 0.2 }
                     : pizzaPriceSize.size == "Medium"
-                    ? { height: "83%", width: "80%" }
+                    ? {height: windowHeight * 0.25, width: windowHeight * 0.25 }
                     : pizzaPriceSize.size == "Large" && {
-                        height: "98%",
-                        width: "95%",
-                      }
-                }
-                source={require("./../assets/pizza-model.png")}
-              />
+                      height: windowHeight * 0.32,
+                      width: windowHeight * 0.32
+                      },
+                  {
+                    justifyContent: "center",
+                    alignItems: "center",
+                    alignSelf: "center",
+                  },
+                ]}
+              >
+                <Image
+                  style={{ height: "100%", width: "100%" }}
+                  source={require("./../assets/pizza-model.png")}
+                />
+              </View>
             </View>
 
             <View style={styles.sizebtnView}>

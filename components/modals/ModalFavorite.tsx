@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   },
 
   favoritePizzaWrapper: {
-    width: "90%",
+    width: "100%",
     alignSelf: "center",
     backgroundColor: themeColors.favoriteCardColor,
     justifyContent: "space-evenly",

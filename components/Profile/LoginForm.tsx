@@ -39,7 +39,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-
+ console.log(ENV_MODE);
+ 
   return (
     <View>
       <View style={{ height: height - (height * 5) / 100 }}>
@@ -166,13 +167,13 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     color={themeColors.DiscoverTextColor}
                     onPress={() => navigation.navigate("DrawerNavigation")}
                   >
-                    Discover as guest
+                    Découvrir
                   </AppText>
                 </View>
                 <View style={styles.btnStart}>
                   <AppButton
                     onPress={() => handleSubmit()}
-                    title={"Start"}
+                    title={"Commencer"}
                     color={themeColors.primaryRedColor}
                     textColor={themeColors.whiteColor}
                     fontSize={22}
@@ -192,8 +193,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
         style={{ justifyContent: "center", height: (height * 5) / 100 }}
       >
         <View style={styles.policy}>
-          <AppText>Terms of use</AppText>
-          <AppText>Privacy Policy</AppText>
+          <AppText fontSize={12}>Conditions d'utilisation</AppText>
+          <AppText fontSize={12}>politique de confidentialité</AppText>
         </View>
       </View>
     </View>
