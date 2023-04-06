@@ -8,12 +8,47 @@ import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { getProfileInfo } from "../services/User.service";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;
+  const [profileInfo, setProfileInfo] = useState({
+    FullName: "",
+    phoneNumber: "",
+    Email: "",
+    adresses: [],
+  });
+  const [showError, setShowError] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
+  const doGetProfileInfo = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    setLoading(true);
+    getProfileInfo(phone, token)
+      .then((response) => {
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
+        if (response.success) {
+          setProfileInfo(response.content.client);
+          setLoading(false);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
   async function getLocation(): Promise<void> {
     let { status } = await Location.requestForegroundPermissionsAsync();
 
@@ -36,7 +71,16 @@ function AutorisationScreen(): React.ReactElement {
       console.log("error redux store", error);
     }
   }
-  useEffect(() => {}, []);
+  const passerClick = () => {
+    if(Boolean(profileInfo.Email)){
+      navigation.navigate("DrawerNavigation")  
+    }else{
+      navigation.navigate("Register")
+    }
+  }
+  useEffect(() => {
+    doGetProfileInfo()
+  }, []);
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
@@ -61,7 +105,7 @@ function AutorisationScreen(): React.ReactElement {
                 alignSelf: "flex-end",
                 justifyContent: "center",
               }}
-              onPress={() => navigation.navigate("Register")}
+              onPress={() => passerClick()}
             >
               <Text style={{ alignSelf: "center" }}>Passer</Text>
             </Pressable>

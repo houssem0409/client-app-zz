@@ -39,7 +39,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
- console.log(ENV_MODE);
  
   return (
     <View>

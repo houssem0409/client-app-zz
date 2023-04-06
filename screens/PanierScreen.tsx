@@ -234,7 +234,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   typeof profileInfo?.FullName != "undefined"
                     ? profileInfo?.FullName
                     : "client",
-                phoneNumber: profileInfo.phoneNumber,
+                phoneNumber: profileInfo?.phoneNumber,
                 address: {
                   name: selectedAddress?.name,
                   latitude: selectedAddress?.latitude,
@@ -505,9 +505,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         setErrorMessage("manque store or profile info!");
         return;
       }
-      if (
-       sellingType == "delivery" && distanceToStore > 14
-      ) {
+      if (sellingType == "delivery" && distanceToStore > 14) {
         setErrorZone(true);
         return;
       }
