@@ -168,7 +168,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                   contentContainerStyle={{ height: "100%" }}
                 >
                   <View style={styles.viewform}>
-                    <View style={{ height: "90%", paddingBottom: 10 }}>
+                    <View style={{ height: "60%", paddingBottom: 10  }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
                         <View
                           style={{
@@ -255,7 +255,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                     </View>
 
                     <View
-                      style={{ height: "20%", width: "100%", marginTop: "10%" }}
+                      style={{ height: "20%", width: "100%" , justifyContent : "center" }}
                     >
                       <AppButton
                         testID="submit-button-test-id"
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
   },
   viewform: {
     display: "flex",
-    height: 480,
+    height: "100%",
   },
   sauvegardecontainer: {
     height: WINDOW_HEIGHT * 0.08,

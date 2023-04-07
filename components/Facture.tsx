@@ -198,7 +198,7 @@ const Facture = ({ order, setModalHidden }: props) => {
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "30%",
+    marginTop: "35%",
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",

@@ -106,14 +106,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
           } else {
-            global?.toast?.show("Error has occured !", {
-              type: "notification",
-              data: {
-                type: "error",
-                description: "please autorise your location",
-                showCurrencyNextToTitle: false,
-              },
-            });
+            setErrorState(true);
+            setErrorMessage("autoriser la localisation");
+            return
           }
         }
       })
@@ -499,7 +494,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       if (
         !Boolean(shortestLoaction.publicKey) ||
         !Boolean(shortestLoaction.store.phoneNumber) ||
-        !Boolean(profileInfo.FullName)
+        !Boolean(profileInfo.phoneNumber)
       ) {
         setErrorState(true);
         setErrorMessage("manque store or profile info!");
