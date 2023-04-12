@@ -29,13 +29,14 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Pizza from "../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../services/Pizza.service";
+import SizeToppingBar from "../components/SizeToppingBar";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalSwitch, setModalSwitch] = useState(false);
-
+  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,
@@ -110,6 +111,9 @@ export const PizzaOrderScreen = (): React.ReactElement => {
 
   return (
     <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "100%" }}>
+      <View style={{height : "100%" ,   flex: 1,
+    backgroundColor: "white",}}>
+
       {animation ? (
         <View style={[styles.container]}>
           <View
@@ -149,42 +153,12 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 setModalSwitch={setModalSwitch}
               />
             </View>
-            <View
-              testID="Pizza-order-screen-size-topping-test-id"
-              style={styles.sizetoppingview}
-            >
-              <View
-                style={[
-                  { width: "100%", justifyContent: "center" },
-                  styles.sizetopping,
-                ]}
-              >
-                <View
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "20%",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Text style={styles.sizeText}>Size</Text>
-
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                </View>
-                <Pressable
-                  onPress={() => navigation.navigate("PizzaTopping")}
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "20%",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Text style={styles.sizeText}>Topping</Text>
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                </Pressable>
-              </View>
-            </View>
+           
+             <SizeToppingBar
+              setModalFavoriteHidden={setModalFavoriteHidden}
+              state='order'
+              sellingType={sellingType}
+            />
             <View
               testID="Pizza-order-screen-ingrediants-composition-test-id"
               style={styles.ingrediantComposition}
@@ -247,14 +221,14 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 />
                 <AppButton
                   onPress={doAddProductToBasket}
-                  title={"Ajouter à mon panier"}
+                  title={"Ajouter au panier"}
                   color={themeColors.primaryColor}
                   textColor={
                     sellingType == "delivery"
                       ? themeColors.TextColor
                       : themeColors.whiteColor
                   }
-                  fontSize={20}
+                  fontSize={16}
                   fontWeigth={700}
                   style={[
                     sellingType == "delivery"
@@ -275,6 +249,8 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           </View>
         </View>
       )}
+        </View>
+
 
       <View testID="Pizza-order-screen-modal-saveFavorite-test-id">
         <Modal
@@ -309,12 +285,11 @@ export const PizzaOrderScreen = (): React.ReactElement => {
 };
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    height: "100%",
     backgroundColor: "white",
+    height: "90%",
   },
   header: {
-    height: "12%",
+    height: "8%",
   },
   head: {
     height: "10%",
@@ -322,7 +297,6 @@ const styles = StyleSheet.create({
   sizetoppingview: {
     display: "flex",
     flexDirection: "row",
-    height: "10%",
     width: "100%",
   },
   sizetopping: {
@@ -378,7 +352,8 @@ const styles = StyleSheet.create({
     width: "100%",
     display: "flex",
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    justifyContent: "space-between",
+    paddingHorizontal : 20
   },
   number: {
     height: 50,
@@ -397,7 +372,7 @@ const styles = StyleSheet.create({
   },
   addToBasketBtn: {
     height: WINDOW_HEIGHT * 0.08,
-    width: 263,
+    width: 183,
     borderRadius: 10,
     borderStyle: "solid",
     borderWidth: 2,

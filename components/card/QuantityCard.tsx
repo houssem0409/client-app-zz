@@ -64,8 +64,8 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
         fontWeigth={700}
         style={[
           sellingType == "delivery"
-            ? { backgroundColor: themeColors.yellowGold }
-            : { backgroundColor: themeColors.yellowGold },
+            ? { backgroundColor: "#F6F2DD" }
+            : { backgroundColor: "#F6F2DD" },
           styles.moinsBtn,
         ]}
         width="49%"
@@ -87,8 +87,8 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
         fontWeigth={700}
         style={[
           sellingType == "delivery"
-            ? { backgroundColor: themeColors.yellowGold }
-            : { backgroundColor: themeColors.yellowGold },
+          ? { backgroundColor: "#F6F2DD" }
+          : { backgroundColor: "#F6F2DD" },
           styles.moinsBtn,
         ]}
         width="49%"
@@ -113,8 +113,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   moinsBtn: {
-    height: 50,
-    width: 50,
+    height: 30,
+    width: 30,
     borderRadius: (10 * WINDOW_HEIGHT) / 600,
     alignItems: "center",
     justifyContent: "center",

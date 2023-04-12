@@ -17,6 +17,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaCatalogue } from "../services/Pizza.service";
+import { log } from "react-native-reanimated";
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
@@ -37,6 +38,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
+        console.log("respowe " , response);
+        
         if (response.success) {
           setCatalogue(response.content.pizzas);
           setLoading(false);
@@ -125,12 +128,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               textContent={"Loading..."}
               textStyle={styles.spinnerTextStyle}
             />
-            <DefaultPizzaList
-              catalogue={catalogue}
-              setModalHidden={setModalHidden}
-              setSelectedPizza={setSelectedPizza}
-              setHideTextFavoris={setHideTextFavoris}
-            />
+            <View style={{ width : "100%" , height : "7%" }}>
             {!hideTextFavoris ? (
               <View
                 style={{
@@ -140,9 +138,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   zIndex: 2,
                   justifyContent: "center",
                   alignContent: "flex-end",
-                  alignSelf: "flex-end",
+                  alignSelf: "center",
                   marginRight: 10,
-                  bottom: "20%",
                   right: 5,
                 }}
               >
@@ -174,7 +171,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 alignContent: "flex-end",
                 alignSelf: "flex-end",
                 marginRight: 10,
-                bottom: "20%",
                 right: 5,
               }}
             >
@@ -192,6 +188,15 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 <Icon name="star" size={22} color="white" />
               </Pressable>
             </View>
+
+            </View>
+            <DefaultPizzaList
+              catalogue={catalogue}
+              setModalHidden={setModalHidden}
+              setSelectedPizza={setSelectedPizza}
+              setHideTextFavoris={setHideTextFavoris}
+            />
+       
           </View>
         </View>
       </View>
@@ -238,15 +243,15 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    height: "100%",
+    height: "90%",
     backgroundColor: "white",
     width: "100%",
   },
   header: {
-    height: "12%",
+    height: "10%",
   },
   head: {
-    height: "10%",
+    height: "8%",
   },
   spinnerTextStyle: {
     color: "#FFF",

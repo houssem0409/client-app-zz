@@ -155,7 +155,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
             setShowError={setShowError}
           />
         ) : null}
-        <View style={{ height: "100%" }}>
+        <View style={{ height: "90%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
             <HomeHeader showTotal={true} />
           </View>
@@ -168,8 +168,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
           <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
-              setState={setState}
-              state={state}
+              state="size"
               sellingType={sellingType}
             />
             <View style={styles.viewImage}>
@@ -267,10 +266,10 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
   },
   header: {
-    height: "12%",
+    height: "8%",
   },
   head: {
-    height: "10%",
+    height: "8%",
   },
 
   sizetoppingview: {

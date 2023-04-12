@@ -21,12 +21,13 @@ const SelectedIngrediantButtons = ({
           ingrediantType == "légumes"
             ? {
                 height: WINDOW_HEIGHT * 0.05,
+                
                 width: 100,
                 backgroundColor:
                   sellingType == "delivery"
                     ? themeColors.yellowGold
                     : themeColors.yellowGold,
-                alignSelf: "flex-start",
+                alignSelf: "flex-end",
                 justifyContent: "center",
                 borderRadius: 6,
                 borderColor: "black",
@@ -34,7 +35,7 @@ const SelectedIngrediantButtons = ({
             : {
                 height: WINDOW_HEIGHT * 0.05,
                 width: 100,
-                alignSelf: "flex-start",
+                alignSelf: "flex-end",
                 justifyContent: "center",
                 borderRadius: 6,
               }
@@ -54,7 +55,7 @@ const SelectedIngrediantButtons = ({
                   sellingType == "delivery"
                     ? themeColors.yellowGold
                     : themeColors.yellowGold,
-                alignSelf: "flex-start",
+                alignSelf: "flex-end",
                 justifyContent: "center",
                 borderRadius: 6,
                 borderColor: "black",
@@ -62,7 +63,7 @@ const SelectedIngrediantButtons = ({
             : {
                 height: WINDOW_HEIGHT * 0.05,
                 width: 100,
-                alignSelf: "flex-start",
+                alignSelf: "flex-end",
                 justifyContent: "center",
                 borderRadius: 6,
               }
@@ -82,7 +83,7 @@ const SelectedIngrediantButtons = ({
                   sellingType == "delivery"
                     ? themeColors.yellowGold
                     : themeColors.yellowGold,
-                alignSelf: "flex-start",
+                alignSelf: "flex-end",
                 justifyContent: "center",
                 borderRadius: 6,
                 borderColor: "black",
@@ -90,7 +91,7 @@ const SelectedIngrediantButtons = ({
             : {
                 height: WINDOW_HEIGHT * 0.05,
                 width: 100,
-                alignSelf: "flex-start",
+                alignSelf: "flex-end",
                 justifyContent: "center",
                 borderRadius: 6,
               }
@@ -106,7 +107,6 @@ const styles = StyleSheet.create({
   pressablesContainer: {
     display: "flex",
     flexDirection: "row",
-    height: 100,
     width: "90%",
     justifyContent: "space-around",
     alignItems: "center",

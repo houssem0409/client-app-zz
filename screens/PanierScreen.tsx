@@ -492,9 +492,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       const reciverPublicKey = shortestLoaction?.publicKey;
       const token = await getFromSecureStorage("token");
       if (
-        !Boolean(shortestLoaction.publicKey) ||
-        !Boolean(shortestLoaction.store.phoneNumber) ||
-        !Boolean(profileInfo.phoneNumber)
+        !Boolean(shortestLoaction?.publicKey) ||
+        !Boolean(shortestLoaction?.store.phoneNumber) ||
+        !Boolean(profileInfo?.phoneNumber)
       ) {
         setErrorState(true);
         setErrorMessage("manque store or profile info!");
@@ -533,10 +533,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           console.log("catch tarnsfer money error", error);
         });
     } else {
+      console.log('hhh',shortestLoaction);
+      
       if (
-        !Boolean(shortestLoaction.publicKey) ||
-        !Boolean(shortestLoaction.store.phoneNumber) ||
-        !Boolean(profileInfo.phoneNumber)
+        !Boolean(shortestLoaction?.publicKey) ||
+        !Boolean(shortestLoaction?.store.phoneNumber) ||
+        !Boolean(profileInfo?.phoneNumber)
       ) {
         setErrorState(true);
         setErrorMessage("manque store or profile info!");

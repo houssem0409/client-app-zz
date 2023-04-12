@@ -14,24 +14,40 @@ import { NavigationContext } from "@react-navigation/native";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
-  const state = useSelector((state: Storage) => state.entities.orderSlice.product);
+  const state = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
   const navigation: any = React.useContext(NavigationContext);
   const [auth, setAuth] = React.useState<boolean>();
 
+  React.useEffect(() => {}, []);
 
-
-  React.useEffect(() => {
-    
-  }, []);
-
-  const stateAccount = useSelector((state : Storage) => state.entities.accountStatusSlice.status)
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   return (
     <Tab.Navigator
       screenOptions={{
+     
         headerShown: false,
-        tabBarActiveBackgroundColor: "#FFFBF6",
+        tabBarActiveBackgroundColor: "#FED98C",
         tabBarInactiveBackgroundColor: themeColors.whiteColor,
         tabBarActiveTintColor: themeColors.TextColor,
+        
+        
+
+        tabBarStyle: {
+          borderTopLeftRadius: 24,
+          borderTopRightRadius: 24,
+          borderLeftWidth: 0.2,
+          borderRightWidth: 0.2,
+          overflow: "hidden",
+          height : "8%",
+          width : "100%",
+          position : "absolute",
+          
+          
+        },
       }}
       initialRouteName="RootPizzaCycle"
     >

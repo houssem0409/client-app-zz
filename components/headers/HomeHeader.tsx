@@ -13,8 +13,9 @@ import { useSelector } from "react-redux";
 import { totalPriceInHeader } from "../../utils";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
+import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 interface props {
-  showTotal : boolean
+  showTotal: boolean;
 }
 const HomeHeader = ({ showTotal }: props) => {
   const { setSellingType, sellingType } = React.useContext(
@@ -34,7 +35,7 @@ const HomeHeader = ({ showTotal }: props) => {
 
     return data;
   };
-  function convertToShortNumber(num : number) : string {
+  function convertToShortNumber(num: number): string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";
     } else if (num >= 1000000 && num < 1000000000) {
@@ -45,7 +46,7 @@ const HomeHeader = ({ showTotal }: props) => {
       return num.toString();
     }
   }
-  const getMyPhone = async () :Promise<string | null> => {
+  const getMyPhone = async (): Promise<string | null> => {
     const data = await getFromSecureStorage("phoneNumber");
     return data;
   };
@@ -62,7 +63,7 @@ const HomeHeader = ({ showTotal }: props) => {
         });
       }
     });
-    getStatusAccount().then((res : string | null) => {
+    getStatusAccount().then((res: string | null) => {
       if (res?.toUpperCase() == "VALID") {
         setStatus("Valid");
       } else if (res?.toUpperCase() == "BLOCKED") {
@@ -71,7 +72,7 @@ const HomeHeader = ({ showTotal }: props) => {
         setStatus("");
       }
     });
-    gettokenAccount().then((res : string | null) => {
+    gettokenAccount().then((res: string | null) => {
       if (res != null) {
         setMyToken(res);
       } else {
@@ -88,7 +89,19 @@ const HomeHeader = ({ showTotal }: props) => {
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
   return (
-    <View style={{ width: "100%", height: "100%", alignSelf: "center" }}>
+    <View
+      style={[
+        sellingType == "delivery"
+          ? { backgroundColor: themeColors.quaternary }
+          : { backgroundColor: themeColors.headerPickupModeColor },
+        {
+          width: "100%",
+          height: "100%",
+          alignSelf: "center",
+          justifyContent: "center",
+        },
+      ]}
+    >
       <View style={styles.container}>
         <Pressable
           testID="open-drawer-test-id"
@@ -96,44 +109,29 @@ const HomeHeader = ({ showTotal }: props) => {
           style={{
             alignItems: "center",
             justifyContent: "center",
-            width: "30%",
+            width: 40,
+            height: 40,
+            backgroundColor: "white",
+            borderRadius: 80,
+            marginLeft : 10
           }}
         >
-          <Icon style={{ width: "100%" }} name="menu" size={28} color="black" />
+          <Icon
+            style={{ alignSelf: "center" }}
+            name="menu"
+            size={28}
+            color="black"
+          />
         </Pressable>
-        {showTotal && stateStatus.toUpperCase() == "VALID" ? (
-          <View
-            style={[
-              sellingType == "delivery"
-                ? { backgroundColor: themeColors.yellowGold }
-                : { backgroundColor: themeColors.pickupBtn },
-              styles.total,
-            ]}
-          >
-            <Image
-              style={{
-                height: "80%",
-                width: "30%",
-                resizeMode: "contain",
-              }}
-              source={require("./../../assets/noun-pizza.png")}
-            />
-            <AppText fontSize={14} fontWeight={700} style={styles.totalText}>
-              {totalPriceInHeader(state).substring(0, 6)} DT
-            </AppText>
-          </View>
-        ) : stateStatus.toUpperCase() == "BLOCKED" ? (
-          <View style={{ width: "45%" }}>
-            <AppText color="red" fontSize={10}>
-              Votre compte est bloquéee
-            </AppText>
-          </View>
-        ) : (
-          <></>
-        )}
+
         {stateStatus.toUpperCase() == "VALID" ? (
           <View
-            style={{ width: "33%", height: "100%", justifyContent: "center" , alignSelf : "flex-end"  }}
+            style={{
+              width: "33%",
+              height: "100%",
+              justifyContent: "center",
+              alignSelf: "flex-end",
+            }}
           >
             <Pressable
               testID="btn-wallet-test-id"
@@ -142,8 +140,24 @@ const HomeHeader = ({ showTotal }: props) => {
             >
               <View
                 style={{
+                  alignItems: "flex-end",
+                  justifyContent: "flex-start",
+                  flexDirection : "row"
+                }}
+              >
+                <AppText
+                  fontSize={13}
+                  fontWeight={700}
+                  style={styles.WalletTotalText}
+                >
+                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)}
+                </AppText>
+                <AppText fontSize={8} style={{justifyContent : "flex-start" , alignSelf : "flex-start"}}>DT</AppText>
+              </View>
+              <View
+                style={{
                   width: "30%",
-                  height: "100%",
+                  height: "50%",
                   alignItems: "flex-end",
                   justifyContent: "flex-end",
                   marginRight: 5,
@@ -157,20 +171,6 @@ const HomeHeader = ({ showTotal }: props) => {
                   }}
                   source={require("./../../assets/noun-wallet-icon.png")}
                 />
-              </View>
-              <View
-                style={{
-                  alignItems: "flex-end",
-                  justifyContent: "flex-start",
-                }}
-              >
-                <AppText
-                  fontSize={13}
-                  fontWeight={700}
-                  style={styles.WalletTotalText}
-                >
-                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)} 
-                </AppText>
               </View>
             </Pressable>
           </View>
@@ -206,6 +206,10 @@ const HomeHeader = ({ showTotal }: props) => {
                   padding: 2,
                 }}
               >
+                <IconMoney
+                  name="phone-square-alt"
+                  style={{ borderRadius: 10 }}
+                />
                 <AppText
                   fontSize={10}
                   fontWeight={700}
@@ -213,10 +217,6 @@ const HomeHeader = ({ showTotal }: props) => {
                 >
                   Appeler nous
                 </AppText>
-                <IconMoney
-                  name="phone-square-alt"
-                  style={{ borderRadius: 10 }}
-                />
               </View>
             </Pressable>
           </View>
@@ -225,10 +225,6 @@ const HomeHeader = ({ showTotal }: props) => {
             style={styles.connect}
             onPress={() => navigation.navigate("Login")}
           >
-            <Image
-              style={{ height: "50%", width: "50%", resizeMode: "contain" }}
-              source={require("./../../assets/connect.png")}
-            />
             <AppText
               color={themeColors.cancelOrder}
               fontSize={12}
@@ -236,6 +232,10 @@ const HomeHeader = ({ showTotal }: props) => {
             >
               Connecter
             </AppText>
+            <Image
+              style={{ height: "50%", width: "50%", resizeMode: "contain" }}
+              source={require("./../../assets/connect.png")}
+            />
           </Pressable>
         )}
       </View>
@@ -269,8 +269,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: 33,
-    width: "90%",
+    width: "80%",
     alignSelf: "flex-end",
+    backgroundColor : "white",
+    justifyContent : "center",
+    borderRadius : 80,
+    marginRight : 10
   },
   connect: {
     display: "flex",
@@ -287,7 +291,7 @@ const styles = StyleSheet.create({
   },
   WalletTotalText: {
     lineHeight: 16,
-    alignSelf : "flex-start"
+    alignSelf: "flex-start",
   },
 });
 export default HomeHeader;

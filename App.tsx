@@ -36,6 +36,7 @@ import { ToastProvider } from "react-native-toast-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
+import { themeColors } from "./utils/Theme/Colors";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
@@ -104,7 +105,6 @@ export default function App() {
   } else {
     return (
       <>
-        <StatusBar backgroundColor="white" />
         <CustomToast />
 
         <TodoProvider>

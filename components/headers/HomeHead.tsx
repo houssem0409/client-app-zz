@@ -1,9 +1,17 @@
-import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Text, Modal } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  Text,
+  Modal,
+  TouchableOpacity,
+  Image,
+} from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
-import IconPencil from "react-native-vector-icons/Feather";
+import LocationPin from "react-native-vector-icons/MaterialIcons";
 
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
@@ -13,6 +21,7 @@ import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
+import { Animated, Button } from "react-native";
 
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
@@ -38,6 +47,37 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const store = useStore() as Store;
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
+
+  const [isOn, setIsOn] = useState(false);
+  const translateX = new Animated.Value(!toggleValue ? 15 : -15);
+
+  console.log(toggleValue);
+  
+  const toggleSwitch = () => {
+    if (orderState.length > 0) {
+      setModalSwitch(true);
+      // setToggleValue((current) => !toggleValue);
+    } else {
+    setIsOn(!isOn);
+    Animated.spring(translateX, {
+      toValue: !toggleValue ? -25 : 25,
+      useNativeDriver: true,
+    }).start();
+    if (sellingType == "delivery") {
+      setSellingType("pickup");
+      setToggleValue(!toggleValue)
+      navigation.navigate("PizzaStore");
+
+
+    } else {
+      setSellingType("delivery");
+      setToggleValue(!toggleValue)
+      navigation.navigate("Home");
+
+
+    }
+  }
+  };
   const delivery: string = "Delivery";
   const pickup: string = "Pickup";
   const location = useSelector(
@@ -164,6 +204,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       // setToggleValue((current) => !toggleValue);
     } else {
       setToggleValue((current) => !toggleValue);
+   
       if (!toggleValue) {
         navigation.navigate("PizzaStore");
         setSellingType("pickup");
@@ -171,6 +212,11 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
         navigation.navigate("Home");
         setSellingType("delivery");
       }
+      setIsOn(!isOn);
+      Animated.spring(translateX, {
+        toValue: isOn ? -25 : 25,
+        useNativeDriver: true,
+      }).start();
     }
   };
   const stateStatus = useSelector(
@@ -189,12 +235,63 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     >
       <View
         testID="btn-switch-wrapper-test-id"
-        style={{ justifyContent: "center" }}
+        style={{ justifyContent: "center", height: "100%", width: "25%" }}
       >
-        <AppSwitch onPress={() => togglePickupDelivery()} state={toggleValue} />
+        <TouchableOpacity
+          style={{
+            height: 35,
+            width: "70%",
+            justifyContent: "center",
+            alignItems: "center",
+            alignSelf: "center",
+            flexDirection: "row",
+            backgroundColor: "white",
+            borderRadius: 18,
+          }}
+          onPress={toggleSwitch}
+        >
+          <Animated.View
+            style={[
+              sellingType == "delivery"
+                ? {
+                    backgroundColor: "#159B7B",
+                  }
+                : {
+                    backgroundColor: "red",
+                  },
+              styles.circle,
+              {
+                transform: [{ translateX }],
+                justifyContent: "center",
+                alignItems: "center",
+              },
+            ]}
+          >
+            {sellingType == "delivery" ? (
+              <Image
+                style={{
+                  height: "70%",
+                  width: "70%",
+                  resizeMode: "contain",
+                  alignItems: "center",
+                }}
+                source={require("./../../assets/DeliveryIcon.png")}
+              />
+            ) : (
+              <Image
+                style={{
+                  height: "70%",
+                  width: "70%",
+                  resizeMode: "contain",
+                  alignItems: "center",
+                }}
+                source={require("./../../assets/PickupIcon.png")}
+              />
+            )}
+          </Animated.View>
+        </TouchableOpacity>
       </View>
       <View style={styles.addressView}>
-        <View style={styles.verticaleLine}></View>
         <View style={styles.textView}>
           <AppText fontSize={10} fontWeight={700} style={styles.title}>
             {sellingType == "delivery" ? delivery : pickup}
@@ -275,7 +372,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             style={styles.pencilView}
             onPress={() => pencilEditClick()}
           >
-            <IconPencil name="edit-3" size={22} />
+            <LocationPin name="location-pin" size={22} />
           </Pressable>
         </View>
       ) : !Boolean(location?.latitude) && sellingType == "delivery" ? (
@@ -333,6 +430,11 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     justifyContent: "space-around",
+  },
+  circle: {
+    width: 35,
+    height: 35,
+    borderRadius: 18,
   },
 
   addressView: {

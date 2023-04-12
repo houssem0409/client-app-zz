@@ -24,10 +24,10 @@ const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
   const [state, setState] = useState("Topping");
+  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [clickedCheese, setClickedCheese] = useState<Topping>();
   const [ingrediantType, setIngrediantType] = useState("légumes");
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
 
   const navigation: any = React.useContext(NavigationContext);
@@ -38,7 +38,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
-        <View style={{ height: "100%" }}>
+        <View style={{ height: "95%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
             <HomeHeader showTotal={true} />
           </View>
@@ -51,8 +51,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
           <View style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
-              setState={setState}
-              state={state}
+              state='topping'
               sellingType={sellingType}
             />
 
@@ -67,13 +66,19 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               testID="Pizza-topping-ingrediants-settings-test-id"
               style={styles.ingrediantSetting}
             >
+              <View style={styles.selectIngredient}>
+                <SelectedIngrediantButtons
+                  sellingType={sellingType}
+                  setIngrediantType={setIngrediantType}
+                  ingrediantType={ingrediantType}
+                />
+              </View>
               <View style={styles.ingrediants}>
                 <View style={styles.ingredients}>
                   {ingrediantType == "fromage" && (
                     <ListCheese
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
-                     
                     />
                   )}
                   {ingrediantType == "légumes" && (
@@ -90,13 +95,6 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                     />
                   )}
                 </View>
-              </View>
-              <View style={styles.selectIngredient}>
-                <SelectedIngrediantButtons
-                  sellingType={sellingType}
-                  setIngrediantType={setIngrediantType}
-                  ingrediantType={ingrediantType}
-                />
               </View>
             </View>
 
@@ -166,10 +164,10 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
   },
   header: {
-    height: "12%",
+    height: "7%",
   },
   head: {
-    height: "10%",
+    height: "9%",
   },
 
   sizetoppingview: {
@@ -211,7 +209,7 @@ const styles = StyleSheet.create({
   selectIngredient: {
     display: "flex",
     flexDirection: "row",
-    height: "40%",
+    height: "20%",
     width: "100%",
     justifyContent: "center",
     alignContent: "center",
@@ -223,15 +221,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   ingrediantSetting: {
-    height: "32%",
+    height: "34%",
     width: "100%",
-    justifyContent: "space-between",
     alignItems: "flex-end",
+    justifyContent : "flex-end"
   },
   ingrediants: {
     justifyContent: "space-evenly",
     alignItems: "center",
-    height: "80%",
+    height: "75%",
     width: "100%",
   },
 
@@ -249,11 +247,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   startBtn: {
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.07,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
-    marginTop: 10,
+    marginTop: 5,
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,

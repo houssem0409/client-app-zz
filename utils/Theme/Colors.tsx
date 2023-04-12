@@ -80,7 +80,7 @@ export const themeColors: AppColors = {
   btnGreen : "#159B7B",
   whiteColor : "#FFFFFF",
   pickupBtn : "#FFBFBF",
-  headerPickupModeColor : "#FFECEC",
+  headerPickupModeColor : "#FFF5E0",
   pizzaBgColor : "#FFFBF6",
   primaryRedColor : "#CC4242",
   ingrediantCompositionColor : "#FFF0D2",

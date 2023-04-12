@@ -40,7 +40,7 @@ const DefaultPizzaList = ({
           style={[
             item?.name == "Start"
               ? { backgroundColor: "#F3F3F3" }
-              : { backgroundColor: themeColors.pizzaBgColor },
+              : { backgroundColor: "#F9F9F9" },
             {
               height: 140,
               width: "100%",
@@ -72,8 +72,8 @@ const DefaultPizzaList = ({
     }
   };
   return (
-    <View style={{ width: "100%", height: "100%" }}>
-      <View style={{ width: "100%", height: "95%", zIndex: 1 }}>
+    <View style={{ width: "100%", height: "90%" }}>
+      <View style={{ width: "100%", height: "80%", zIndex: 1 }}>
         <FlatList
           onScroll={handleScroll}
           showsVerticalScrollIndicator={false}
@@ -84,7 +84,7 @@ const DefaultPizzaList = ({
           columnWrapperStyle={{
             flex: 1,
             width: "58%",
-            height: "90%",
+            height: "100%",
           }}
         />
       </View>
