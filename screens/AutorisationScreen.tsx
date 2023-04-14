@@ -10,6 +10,7 @@ import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
+import Icon from "react-native-vector-icons/AntDesign";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -69,6 +70,8 @@ function AutorisationScreen(): React.ReactElement {
       });
     } catch (error) {
       console.log("error redux store", error);
+    } finally {
+      passerClick()
     }
   }
   const passerClick = () => {
@@ -85,11 +88,10 @@ function AutorisationScreen(): React.ReactElement {
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <View style={{ height: "100%", width: "50%" }}>
-            <Image
-              style={styles.Logo}
-              source={require("./../assets/PizzaFactoryLogo.png")}
-            />
+          <View style={{ height: "100%", width: "50%" , justifyContent : "center" }}>
+          <Pressable  onPress={() => navigation.goBack()}>
+          <Icon name="left" size={18} />
+        </Pressable>
           </View>
           <View
             style={{
@@ -112,6 +114,15 @@ function AutorisationScreen(): React.ReactElement {
           </View>
         </View>
       </View>
+      <View testID="body-test-id" style={{height : "15%" , width : "100%"}}>
+      <View style={styles.ViewLogo}>
+          <Image
+            style={styles.Logo}
+            source={require("./../assets/PizzaFactoryLogo.png")}
+          />
+        </View>
+        </View>
+
       <View testID="body-test-id" style={styles.boddy}>
         <View>
           <Image
@@ -120,10 +131,13 @@ function AutorisationScreen(): React.ReactElement {
           />
         </View>
         <View style={[styles.autorisationview]}>
-          <AppText fontSize={14} fontWeight={700}>
-            Allow ZZ to access your location
+          <AppText fontSize={18} fontWeight={700} style={{textAlign : "center"}}>
+          Autoriser Pizzaie à accéder à votre position ?
           </AppText>
-          <AppButton
+        
+        </View>
+        <View style={[styles.autorisationview]}>
+        <AppButton
             testID="autorisation-btn-test-id"
             title={"Autorisation"}
             color={themeColors.btnGreen}
@@ -147,9 +161,17 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
   header: {
-    height: "20%",
+    height: "10%",
     display: "flex",
     flexDirection: "row",
+    paddingHorizontal : 10
+  },
+  ViewLogo: {
+    justifyContent: "flex-end",
+    alignSelf: "center",
+    height : "100%",
+    width : "100%"
+   
   },
   boddy: {
     height: "75%",
@@ -157,9 +179,9 @@ const styles = StyleSheet.create({
   },
   Logo: {
     justifyContent: "center",
-    alignSelf: "flex-start",
-    height: 80,
-    width: 80,
+    alignSelf: "center",
+    height: "100%",
+    width: "60%",
     resizeMode: "contain",
     marginTop: 25,
     marginLeft: 10,
@@ -183,6 +205,7 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    height : "30%"
   },
   textButton: {
     color: "black",

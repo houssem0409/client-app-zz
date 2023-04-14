@@ -1,6 +1,7 @@
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "./Buttons/AppText";
 
 interface CPriceSize {
   size: string;
@@ -18,6 +19,7 @@ const SizeButtons = ({
   handlePizzaSize,
   pizzaPriceSize,
 }: props) => {
+  console.log(pizzaPriceSize, sellingType);
 
   return (
     <View testID="container-test-id" style={styles.sizesView}>
@@ -25,43 +27,126 @@ const SizeButtons = ({
         testID="btn-pizza-size-20-test-id"
         style={[
           sellingType == "delivery"
-            ? pizzaPriceSize.size == "Small"
+            ? pizzaPriceSize?.size == "Small"
               ? {
                   backgroundColor: themeColors.yellowGold,
                 }
-              : { backgroundColor: themeColors.unSelectedSizeColor }
-            : pizzaPriceSize.size == "Small"
+              : {
+                  backgroundColor: themeColors.unSelectedSizeColor,
+                  borderColor: "#FEBF3F",
+                  borderWidth: 1,
+                }
+            : pizzaPriceSize?.size == "Small"
             ? {
                 backgroundColor: themeColors.yellowGold,
               }
-            : { backgroundColor: themeColors.unSelectedSizeColor },
+            : {
+                backgroundColor: themeColors.unSelectedSizeColor,
+                borderColor: "#FEBF3F",
+                borderWidth: 1,
+              },
           styles.btnSize,
         ]}
         onPress={() => handlePizzaSize({ size: "Small", price: 4 })}
       >
-        <Text style={styles.textSize}>20 cm</Text>
-        <Text style={styles.textcm}>4 DT</Text>
+        <View
+          style={{
+            height: "50%",
+            width: "100%",
+            alignSelf: "center",
+            justifyContent: "flex-end",
+          }}
+        >
+          <AppText style={[{ alignSelf: "center" }, styles.textSize]}>
+            20 <AppText fontWeight={400}> cm</AppText>
+          </AppText>
+        </View>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            width: "100%",
+            paddingHorizontal: 7,
+          }}
+        >
+          <AppText
+            fontSize={12}
+            fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
+            style={{ textAlign: "left", lineHeight: 21 }}
+          >
+            Small
+          </AppText>
+          <AppText
+            fontSize={12}
+            fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
+            style={{ textAlign: "right", lineHeight: 21 }}
+          >
+            4 DT
+          </AppText>
+        </View>
       </Pressable>
       <Pressable
         testID="btn-pizza-size-30-test-id"
         style={[
           sellingType == "delivery"
-            ? pizzaPriceSize.size == "Medium"
+            ? pizzaPriceSize?.size == "Medium"
               ? {
                   backgroundColor: themeColors.yellowGold,
                 }
-              : { backgroundColor: themeColors.unSelectedSizeColor }
-            : pizzaPriceSize.size == "Medium"
+              : {
+                  backgroundColor: themeColors.unSelectedSizeColor,
+                  borderColor: "#FEBF3F",
+                  borderWidth: 1,
+                }
+            : pizzaPriceSize?.size == "Medium"
             ? {
                 backgroundColor: themeColors.yellowGold,
               }
-            : { backgroundColor: themeColors.unSelectedSizeColor },
+            : {
+                backgroundColor: themeColors.unSelectedSizeColor,
+                borderColor: "#FEBF3F",
+                borderWidth: 1,
+              },
           styles.btnSize,
         ]}
         onPress={() => handlePizzaSize({ size: "Medium", price: 6 })}
       >
-        <Text style={styles.textSize}>30 cm</Text>
-        <Text style={styles.textcm}>6 DT</Text>
+        <View
+          style={{
+            height: "50%",
+            width: "100%",
+            alignSelf: "center",
+            justifyContent: "flex-end",
+          }}
+        >
+          <AppText style={[{ alignSelf: "center" }, styles.textSize]}>
+            30 <AppText fontWeight={400}> cm</AppText>
+          </AppText>
+        </View>
+
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            width: "100%",
+            paddingHorizontal: 7,
+          }}
+        >
+          <AppText
+            fontSize={12}
+            fontWeight={pizzaPriceSize.size == "Medium" ? 700 : 400}
+            style={{ textAlign: "left", lineHeight: 21 }}
+          >
+            Medium
+          </AppText>
+          <AppText
+            fontSize={12}
+            fontWeight={pizzaPriceSize.size == "Medium" ? 700 : 400}
+            style={{ textAlign: "right", lineHeight: 21 }}
+          >
+            6 DT
+          </AppText>
+        </View>
       </Pressable>
       <Pressable
         testID="btn-pizza-size-40-test-id"
@@ -71,18 +156,60 @@ const SizeButtons = ({
               ? {
                   backgroundColor: themeColors.yellowGold,
                 }
-              : { backgroundColor: themeColors.unSelectedSizeColor }
+              : {
+                  backgroundColor: themeColors.unSelectedSizeColor,
+                  borderColor: "#FEBF3F",
+                  borderWidth: 1,
+                }
             : pizzaPriceSize.size == "Large"
             ? {
                 backgroundColor: themeColors.yellowGold,
               }
-            : { backgroundColor: themeColors.unSelectedSizeColor },
+            : {
+                backgroundColor: themeColors.unSelectedSizeColor,
+                borderColor: "#FEBF3F",
+                borderWidth: 1,
+              },
           styles.btnSize,
         ]}
         onPress={() => handlePizzaSize({ size: "Large", price: 8 })}
       >
-        <Text style={styles.textSize}>42 cm</Text>
-        <Text style={styles.textcm}>8 DT</Text>
+        <View
+          style={{
+            height: "50%",
+            width: "100%",
+            alignSelf: "center",
+            justifyContent: "flex-end",
+          }}
+        >
+          <AppText style={[{ alignSelf: "center" }, styles.textSize]}>
+            42 <AppText fontWeight={400}> cm</AppText>
+          </AppText>
+        </View>
+
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            width: "100%",
+            paddingHorizontal: 7,
+          }}
+        >
+          <AppText
+            fontSize={12}
+            fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
+            style={{ textAlign: "left", lineHeight: 21 }}
+          >
+            Large
+          </AppText>
+          <AppText
+            fontSize={12}
+            style={{ textAlign: "right", lineHeight: 21 }}
+            fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
+          >
+            8 DT
+          </AppText>
+        </View>
       </Pressable>
     </View>
   );
@@ -94,26 +221,26 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-evenly",
     alignItems: "center",
-    height: "80%",
+    height: "100%",
     width: "100%",
   },
   btnSize: {
-    height: 80,
-    width: 78,
-    justifyContent: "space-evenly",
+    height: 90,
+    width: "27%",
+    justifyContent: "space-between",
     alignItems: "center",
     borderRadius: 6,
-    borderColor: "#707070",
     borderStyle: "solid",
+    paddingVertical: 5,
   },
   textSize: {
-    fontSize: 19,
+    fontSize: 28,
     fontWeight: "700",
-    lineHeight: 23,
+    lineHeight: 42,
   },
   textcm: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "400",
     lineHeight: 17,
   },
 });

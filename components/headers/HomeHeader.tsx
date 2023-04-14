@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, View, Pressable, Image } from "react-native";
 
 import Icon from "react-native-vector-icons/Entypo";
-import IconCircle from "react-native-vector-icons/AntDesign";
+import IconPhone from "react-native-vector-icons/FontAwesome";
 import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
@@ -103,26 +103,42 @@ const HomeHeader = ({ showTotal }: props) => {
       ]}
     >
       <View style={styles.container}>
-        <Pressable
-          testID="open-drawer-test-id"
-          onPress={() => navigation.openDrawer()}
-          style={{
-            alignItems: "center",
-            justifyContent: "center",
-            width: 40,
-            height: 40,
-            backgroundColor: "white",
-            borderRadius: 80,
-            marginLeft : 10
-          }}
-        >
-          <Icon
-            style={{ alignSelf: "center" }}
-            name="menu"
-            size={28}
-            color="black"
-          />
-        </Pressable>
+        <View style={{ flexDirection: "row", justifyContent: "center" }}>
+          <Pressable
+            testID="open-drawer-test-id"
+            onPress={() => navigation.openDrawer()}
+            style={{
+              alignItems: "center",
+              justifyContent: "center",
+              width: 40,
+              height: 40,
+              backgroundColor: "white",
+              borderRadius: 80,
+              marginLeft: 10,
+            }}
+          >
+            <Icon
+              style={{ alignSelf: "center" }}
+              name="menu"
+              size={28}
+              color="black"
+            />
+          </Pressable>
+          {stateStatus.toUpperCase() == "BLOCKED" && (
+            <View
+              style={{ height: 40, justifyContent: "center", marginLeft: 5 }}
+            >
+              <AppText
+                fontSize={12}
+                fontWeight={700}
+                color="#CC4242"
+                style={{ lineHeight: 18, textAlign: "left" }}
+              >
+                Compte est bloquée
+              </AppText>
+            </View>
+          )}
+        </View>
 
         {stateStatus.toUpperCase() == "VALID" ? (
           <View
@@ -142,7 +158,7 @@ const HomeHeader = ({ showTotal }: props) => {
                 style={{
                   alignItems: "flex-end",
                   justifyContent: "flex-start",
-                  flexDirection : "row"
+                  flexDirection: "row",
                 }}
               >
                 <AppText
@@ -152,7 +168,15 @@ const HomeHeader = ({ showTotal }: props) => {
                 >
                   {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)}
                 </AppText>
-                <AppText fontSize={8} style={{justifyContent : "flex-start" , alignSelf : "flex-start"}}>DT</AppText>
+                <AppText
+                  fontSize={8}
+                  style={{
+                    justifyContent: "flex-start",
+                    alignSelf: "flex-start",
+                  }}
+                >
+                  DT
+                </AppText>
               </View>
               <View
                 style={{
@@ -177,7 +201,7 @@ const HomeHeader = ({ showTotal }: props) => {
         ) : stateStatus.toUpperCase() == "BLOCKED" ? (
           <View
             style={{
-              width: "32%",
+              width: "40%",
               height: "100%",
               justifyContent: "center",
             }}
@@ -188,35 +212,36 @@ const HomeHeader = ({ showTotal }: props) => {
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
-                height: 33,
+                height: 44,
                 width: "100%",
-                alignSelf: "flex-start",
+                alignSelf: "center",
               }}
-              onPress={() => navigation.navigate("RootWallet")}
             >
               <View
                 style={{
                   alignItems: "center",
                   justifyContent: "space-around",
                   flexDirection: "row",
-                  backgroundColor: "#C8C8C8",
+                  backgroundColor: "white",
                   height: "70%",
-                  width: "85%",
+                  width: "100%",
                   borderRadius: 10,
-                  padding: 2,
+                  padding: 5,
                 }}
               >
-                <IconMoney
-                  name="phone-square-alt"
+                <AppText
+                  fontSize={14}
+                  fontWeight={700}
+                  style={styles.contactus}
+                >
+                  Contactez-nous
+                </AppText>
+                <IconPhone
+                  name="phone"
+                  size={18}
+                  color="#159B7B"
                   style={{ borderRadius: 10 }}
                 />
-                <AppText
-                  fontSize={10}
-                  fontWeight={700}
-                  style={styles.WalletTotalText}
-                >
-                  Appeler nous
-                </AppText>
               </View>
             </Pressable>
           </View>
@@ -271,10 +296,10 @@ const styles = StyleSheet.create({
     height: 33,
     width: "80%",
     alignSelf: "flex-end",
-    backgroundColor : "white",
-    justifyContent : "center",
-    borderRadius : 80,
-    marginRight : 10
+    backgroundColor: "white",
+    justifyContent: "center",
+    borderRadius: 80,
+    marginRight: 10,
   },
   connect: {
     display: "flex",
@@ -291,7 +316,11 @@ const styles = StyleSheet.create({
   },
   WalletTotalText: {
     lineHeight: 16,
-    alignSelf: "flex-start",
+    alignSelf: "flex-end",
+  },
+  contactus: {
+    lineHeight: 21,
+    alignSelf: "center",
   },
 });
 export default HomeHeader;

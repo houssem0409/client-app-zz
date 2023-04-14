@@ -11,6 +11,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "./Buttons/AppText";
+import { totalPriceInHeader } from "../utils";
 
 interface props {
   sellingType: string;
@@ -92,7 +93,7 @@ console.log(price);
             )}
           </Pressable>
           {state == "topping" && (
-            <View
+            <Pressable
               style={{
                 height: 40,
                 width: 40,
@@ -103,13 +104,16 @@ console.log(price);
                 alignSelf: "flex-end",
                 justifyContent: "center",
               }}
+              onPress={() => resetStore()}
+
             >
               <ReToppingIcon
                 name="rotate-ccw"
                 size={20}
                 style={{ alignSelf: "center" }}
+                
               />
-            </View>
+            </Pressable>
           )}
         </View>
         <View style={{ flex: 2 }}>
@@ -124,11 +128,11 @@ console.log(price);
             <View
               style={{ height: "100%", width: "60%", justifyContent: "center" }}
             >
-              <AppText style={{ alignSelf: "flex-end" }}>Prix: {price[0]?.Price}</AppText>
+              <AppText style={{ alignSelf: "flex-end" }}>Prix: { totalPriceInHeader(price)}</AppText>
             </View>
             <AppText
               fontSize={10}
-              fontWeight={400}
+              fontWeight={700}
               style={{ alignSelf: "flex-start" }}
             >
               DT
@@ -155,7 +159,7 @@ console.log(price);
               }}
             >
               <AppText fontWeight={400}>
-                size : <AppText>S</AppText>
+                size : <AppText>{price[0]?.size.substring(0,1)}</AppText>
               </AppText>
               {state != "size" && (
                   <Icon name="check" size={16} color={themeColors.checkColor} />

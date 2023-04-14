@@ -20,6 +20,7 @@ import {
   PUBLIC_KEY,
   TOKEN,
   PRIVATE,
+  REACT_NATIVE_API,
 } from "@env";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
@@ -27,6 +28,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
+import { log } from "react-native-reanimated";
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
@@ -39,7 +41,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
- 
+  console.log(REACT_NATIVE_API);
+
   return (
     <View>
       <View style={{ height: height - (height * 5) / 100 }}>
@@ -146,12 +149,16 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 />
               ) : null}
               <View style={styles.content}>
+                <View style={{ alignSelf: "center" , marginBottom : 20}}>
+                  <AppText>Entrez votre numéro de téléphone</AppText>
+                </View>
+
                 <AppPhoneNumberInput
                   onSubmitEditing={handleSubmit}
                   returnKeyType="go"
                   style={[styles.textinput]}
                   defaultValue={values?.phoneNumber}
-                  placeholder="PhoneNumber"
+                  placeholder="Téléphone"
                   value={values?.phoneNumber}
                   onChangeText={(value: string) => {
                     handleChange("phoneNumber")(value);
@@ -166,7 +173,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     color={themeColors.DiscoverTextColor}
                     onPress={() => navigation.navigate("DrawerNavigation")}
                   >
-                    Découvrir
+                    Découvrir en invité
                   </AppText>
                 </View>
                 <View style={styles.btnStart}>
@@ -180,21 +187,47 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     style={styles.button}
                     width="49%"
                   />
+                  <View
+                    testID="terms-policy-test-id"
+                    style={{
+                      justifyContent: "center",
+                      height: (height * 5) / 100,
+                    }}
+                  >
+                    <View style={styles.policy}>
+                      <AppText fontWeight={700} color="#100D10" fontSize={10}>
+                        En vous connectant vous accepter nos{" "}
+                        <AppText fontSize={10} color="#239DE1">
+                          conditions
+                        </AppText>{" "}
+                        <AppText fontWeight={400} color="#100D10" fontSize={10}>
+                          ,
+                        </AppText>{" "}
+                        <AppText fontSize={10} color="#239DE1">
+                          Politique de{" "}
+                        </AppText>
+                      </AppText>
+                      <AppText
+                        fontSize={10}
+                        fontWeight={700}
+                        color="#239DE1"
+                        style={{ textAlign: "center" }}
+                      >
+                        confidentialité{" "}
+                        <AppText fontWeight={700} color="#100D10" fontSize={10}>
+                          et
+                        </AppText>{" "}
+                        <AppText fontWeight={700} color="#239DE1" fontSize={10}>
+                          utilisation de cookies
+                        </AppText>
+                      </AppText>
+                    </View>
+                  </View>
                 </View>
               </View>
             </>
           )}
         </Formik>
-      </View>
-      <View style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }} />
-      <View
-        testID="terms-policy-test-id"
-        style={{ justifyContent: "center", height: (height * 5) / 100 }}
-      >
-        <View style={styles.policy}>
-          <AppText fontSize={12}>Conditions d'utilisation</AppText>
-          <AppText fontSize={12}>politique de confidentialité</AppText>
-        </View>
       </View>
     </View>
   );
@@ -266,8 +299,8 @@ const styles = StyleSheet.create({
   },
   policy: {
     display: "flex",
-    flexDirection: "row",
     justifyContent: "space-evenly",
+    alignSelf: "center",
   },
   ViewLogo: {
     justifyContent: "flex-end",

@@ -2,9 +2,12 @@ import { FlatList, Pressable, Text, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
-
+import React from "react";
+import { NavigationContext } from "@react-navigation/native";
+import { useStore } from "react-redux";
+import { Store } from "redux";
 interface ItemProp {
-  item : Pizza
+  item: Pizza;
 }
 interface props {
   setModalHidden: (arg: boolean) => void;
@@ -19,8 +22,39 @@ const DefaultPizzaList = ({
   catalogue,
   setHideTextFavoris,
 }: props) => {
+  const navigation: any = React.useContext(NavigationContext);
+  const store = useStore() as Store;
+
+  const personaliserAction = (selectedPizza) => {
+    if (typeof selectedPizza == "object") {
+      
+      const objCopy = { ...selectedPizza };
+      objCopy.quantity = 1;
+      try {
+        store.dispatch({
+          type: "basketSlice/add",
+          payload: { selectedPizza: objCopy },
+        });
+        setModalHidden(false);
+        navigation.navigate("PizzaSize");
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+    }
+  };
+
+  const pizzaClick = (item : Pizza) => {
+    console.log(item);
+    if (item?.name == "PZZ_Start") {
+      personaliserAction(item);
+      return;
+    } else {
+      setModalHidden(true);
+      setSelectedPizza(item);
+    }
+  };
+
   const renderItem = ({ item }: ItemProp) => {
-    
     return (
       <View style={{ width: "80%", margin: 5 }}>
         <Item item={item} />
@@ -29,17 +63,11 @@ const DefaultPizzaList = ({
   };
   const Item = ({ item }: ItemProp) => {
     return (
-      <Pressable
-        style={{ width: "100%" }}
-        onPress={() => {
-          setModalHidden(true);
-          setSelectedPizza(item);
-        }}
-      >
+      <Pressable style={{ width: "100%" }} onPress={() => pizzaClick(item)}>
         <View
           style={[
-            item?.name == "Start"
-              ? { backgroundColor: "#F3F3F3" }
+            item?.name == "PZZ_Start"
+              ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
             {
               height: 140,
@@ -47,6 +75,16 @@ const DefaultPizzaList = ({
               borderRadius: 5,
               padding: 10,
               margin: 5,
+              shadowColor: "#000",
+    
+              shadowOffset: {
+                width: -2, height: 4
+          
+              },
+              shadowOpacity: 0.32,
+              shadowRadius: 6,
+              
+              elevation: 3,
             },
           ]}
         >
@@ -59,7 +97,7 @@ const DefaultPizzaList = ({
             textAlign: "center",
           }}
         >
-          Pizza {item?.name.substring(4)}
+          Pizza {item?.name == "PZZ_Start" ? "Personaliser" : item?.name.substring(4) }
         </Text>
       </Pressable>
     );
@@ -79,7 +117,7 @@ const DefaultPizzaList = ({
           showsVerticalScrollIndicator={false}
           data={catalogue}
           renderItem={renderItem}
-          keyExtractor={(item : Pizza) => item?.id}
+          keyExtractor={(item: Pizza) => item?.id}
           numColumns={2}
           columnWrapperStyle={{
             flex: 1,

@@ -205,7 +205,8 @@ const styles = StyleSheet.create({
   },
   circle: {
     height: windowHeight * 0.07,
-    width: windowWidth * 0.12,
+    width: windowHeight * 0.07,
+    backgroundColor : "white",
     justifyContent: "center",
     alignSelf: "center",
     borderBottomLeftRadius: windowHeight * 0.035,

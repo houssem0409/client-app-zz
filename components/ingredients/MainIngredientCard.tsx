@@ -192,11 +192,13 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   circle: {
-    height: windowHeight * 0.08,
-    width: windowWidth * 0.12,
+    height: windowHeight * 0.07,
+    width: windowHeight * 0.07,
+    backgroundColor : "white",
     justifyContent: "center",
     alignSelf: "center",
-    borderRadius: windowHeight * 0.035,
+    borderBottomLeftRadius: windowHeight * 0.035,
+    borderBottomRightRadius: windowHeight * 0.035,
     zIndex: 2,
   },
   fixedQuantity: {

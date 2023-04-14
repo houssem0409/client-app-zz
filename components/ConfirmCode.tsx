@@ -18,6 +18,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import ModalNotification from "./modals/ModalNotification";
 import ModalNotificationError from "./modals/ModalNotificationError";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 const CELL_COUNT = 6;
 
 interface props {
@@ -40,29 +41,7 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
 
   const navigation: any = React.useContext(NavigationContext);
 
-  const successMessage = (phonenumber: string) => {
-    return (
-      <View
-        style={{
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={700}>
-          phone number +216
-          <Text style={{ color: themeColors.validPayement }}>
-            {phonenumber}
-          </Text>
-          Registered succesfuly
-        </AppText>
-      </View>
-    );
-  };
+
 
   useEffect(() => {
     const confirmedCode = () => {
@@ -113,13 +92,19 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
   }, [value]);
 
   return (
+    <KeyboardAwareScrollView
+    contentContainerStyle={{
+      justifyContent: "center",
+      flex : 1
+    }}
+  >
     <SafeAreaView testID="ConfirmCode-test-id" style={styles.root}>
       <Spinner
         visible={showLoading}
         textContent={"Loading..."}
         textStyle={styles.spinnerTextStyle}
       />
-     
+     <AppText fontSize={16} fontWeight={700} style={{textAlign : "center"}}>Entrer le code de verification</AppText>
       <CodeField
         ref={ref}
         {...props}
@@ -140,11 +125,12 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
         )}
       />
     </SafeAreaView>
+    </KeyboardAwareScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  root: { flex: 1, padding: 20 },
+  root: { flex: 1, padding: 20   },
   codeFieldRoot: { marginTop: 20 },
   cell: {
     width: 45,

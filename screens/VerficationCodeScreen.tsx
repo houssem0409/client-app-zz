@@ -1,15 +1,21 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Image, Pressable } from "react-native";
 import AppText from "../components/Buttons/AppText";
 import ConfirmCode from "../components/ConfirmCode";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
+import Icon from "react-native-vector-icons/AntDesign";
+import { NavigationContext } from "@react-navigation/native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export const VerficationCodeScreen = ({ route }: any) => {
   const { phoneNumber } = route.params;
+  const navigation: any = React.useContext(NavigationContext);
+
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   return (
+
     <View testID="VerificationCode-container-test-id" style={styles.container}>
        {showSuccess ? (
         <ModalNotification
@@ -25,6 +31,9 @@ export const VerficationCodeScreen = ({ route }: any) => {
           setShowError={setShowError}
         />
       ) : null}
+         <Pressable style={styles.viewtext} onPress={() => navigation.goBack()}>
+          <Icon name="left" size={18} />
+        </Pressable>
       <View testID="VerificationCode-header-test-id" style={styles.header}>
         <View style={styles.ViewLogo}>
           <Image
@@ -34,26 +43,12 @@ export const VerficationCodeScreen = ({ route }: any) => {
         </View>
       </View>
       <View testID="VerificationCode-body-test-id" style={styles.boddy}>
-        <View style={styles.viewtext}>
-          <AppText fontSize={16} fontWeight={400}>
-            Entrer le code de vérification
-          </AppText>
-        </View>
+     
         <View style={styles.viewinput}>
           <ConfirmCode phoneNumber={phoneNumber} setShowError={setShowError} setShowSuccess={setShowSuccess}/>
         </View>
       </View>
-      <View testID="VerificationCode-footer-test-id" style={styles.footer}>
-        <View style={styles.viewpolicy}>
-          <View
-            style={{ borderBottomColor: "#A2A2A2", borderBottomWidth: 2 }}
-          />
-          <View style={styles.policy}>
-            <AppText>Terms of use</AppText>
-            <AppText>Privacy Policy</AppText>
-          </View>
-        </View>
-      </View>
+     
     </View>
   );
 };
@@ -65,11 +60,11 @@ const styles = StyleSheet.create({
   },
   header: {
     width: "100%",
-    height: "33%",
+    height: "25%",
   },
   boddy: {
     width: "100%",
-    height: "34%",
+    height: "60%",
   },
   footer: {
     width: "100%",
@@ -91,9 +86,10 @@ const styles = StyleSheet.create({
   },
   viewtext: {
     display: "flex",
-    height: "50%",
+    height: "10%",
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "flex-start",
+     marginLeft : 10
   },
   viewinput: {
     display: "flex",

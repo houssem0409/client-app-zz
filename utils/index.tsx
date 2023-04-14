@@ -116,7 +116,7 @@ export function pizzaCompositionData(prod: any) {
 export const getpizzaImage = (pizzaName: any) => {
   switch (pizzaName) {
     case "PZZ_Start":
-      return require("./../assets/pizzaTopping.png");
+      return require("./../assets/PZZ_Start.png");
     case "PZZ_Tuna":
       return require("./../assets/tuna.png");
     case "PZZ_Margherita":

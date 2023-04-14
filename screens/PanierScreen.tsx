@@ -889,9 +889,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 };
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: "#fff",
-    height: "100%",
+    height: "90%",
     width: "100%",
   },
 

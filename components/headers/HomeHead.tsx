@@ -26,6 +26,7 @@ import { Animated, Button } from "react-native";
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import Icon from "react-native-vector-icons/MaterialIcons";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -49,7 +50,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     React.useContext(TodoContext) as TodoContextType;
 
   const [isOn, setIsOn] = useState(false);
-  const translateX = new Animated.Value(!toggleValue ? 15 : -15);
+  const translateX = new Animated.Value(toggleValue ? 15 : -15);
 
   console.log(toggleValue);
   
@@ -60,7 +61,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     } else {
     setIsOn(!isOn);
     Animated.spring(translateX, {
-      toValue: !toggleValue ? -25 : 25,
+      toValue: !toggleValue ? -15 : 15,
       useNativeDriver: true,
     }).start();
     if (sellingType == "delivery") {
@@ -241,7 +242,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
           style={{
             height: 35,
             width: "70%",
-            justifyContent: "center",
+            justifyContent: "space-evenly",
             alignItems: "center",
             alignSelf: "center",
             flexDirection: "row",
@@ -264,20 +265,33 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 transform: [{ translateX }],
                 justifyContent: "center",
                 alignItems: "center",
+                position :"absolute",
+                marginLeft : 15
               },
             ]}
-          >
-            {sellingType == "delivery" ? (
-              <Image
+          />
+              {sellingType ==  "delivery" ? (
+                <Image
+                  style={{
+                    height: "40%",
+                    width: "40%",
+                    resizeMode: "contain",
+                    alignItems: "center",
+                  }}
+                  source={require("./../../assets/DeliveryIcon.png")}
+                />
+
+              ) : (
+                <Image
                 style={{
-                  height: "70%",
-                  width: "70%",
+                  height: "40%",
+                  width: "40%",
                   resizeMode: "contain",
                   alignItems: "center",
                 }}
-                source={require("./../../assets/DeliveryIcon.png")}
+                source={require("./../../assets/deliveryModeIcon.png")}
               />
-            ) : (
+              )}
               <Image
                 style={{
                   height: "70%",
@@ -287,8 +301,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 }}
                 source={require("./../../assets/PickupIcon.png")}
               />
-            )}
-          </Animated.View>
         </TouchableOpacity>
       </View>
       <View style={styles.addressView}>
@@ -407,6 +419,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             >
               OK
             </AppText>
+            
           </Pressable>
         </View>
       ) : (

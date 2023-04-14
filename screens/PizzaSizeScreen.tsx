@@ -19,6 +19,7 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaBySize } from "../services/Pizza.service";
+import AppText from "../components/Buttons/AppText";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const [state, setState] = useState("size");
@@ -171,28 +172,69 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               state="size"
               sellingType={sellingType}
             />
+            <View style={{ height: "7%", width: "100%" }}>
+              <AppText
+                fontWeight={400}
+                fontSize={14}
+                style={{ alignSelf: "center" }}
+              >
+                Choisisez la taille de la patte
+              </AppText>
+            </View>
             <View style={styles.viewImage}>
               <View
-                style={[
-                  pizzaPriceSize.size == "Small"
-                    ? { height: windowHeight * 0.2, width: windowHeight * 0.2 }
-                    : pizzaPriceSize.size == "Medium"
-                    ? {height: windowHeight * 0.25, width: windowHeight * 0.25 }
-                    : pizzaPriceSize.size == "Large" && {
-                      height: windowHeight * 0.32,
-                      width: windowHeight * 0.32
-                      },
-                  {
+                style={{
+                  justifyContent: "center",
+                  alignItems: "center",
+                  alignSelf: "center",
+                  height: windowHeight * 0.32,
+                  width: windowHeight * 0.32,
+                  borderWidth: 1,
+                  borderColor: "#DADADA",
+                  borderRadius: 120,
+                }}
+              >
+                <View
+                  style={{
+                    height: windowHeight * 0.25,
+                    width: windowHeight * 0.25,
+                    borderWidth: 1,
+                    borderColor: "#DADADA",
+                    borderRadius: 120,
                     justifyContent: "center",
                     alignItems: "center",
                     alignSelf: "center",
-                  },
-                ]}
-              >
-                <Image
-                  style={{ height: "100%", width: "100%" }}
-                  source={require("./../assets/pizza-model.png")}
-                />
+                  }}
+                >
+                  <View
+                    style={[
+                      pizzaPriceSize.size == "Small"
+                        ? {
+                            height: windowHeight * 0.2,
+                            width: windowHeight * 0.2,
+                          }
+                        : pizzaPriceSize.size == "Medium"
+                        ? {
+                            height: windowHeight * 0.25,
+                            width: windowHeight * 0.25,
+                          }
+                        : pizzaPriceSize.size == "Large" && {
+                            height: windowHeight * 0.32,
+                            width: windowHeight * 0.32,
+                          },
+                      {
+                        justifyContent: "center",
+                        alignItems: "center",
+                        alignSelf: "center",
+                      },
+                    ]}
+                  >
+                    <Image
+                      style={{ height: "100%", width: "100%" }}
+                      source={require("./../assets/Bread_1.png")}
+                    />
+                  </View>
+                </View>
               </View>
             </View>
 
@@ -206,13 +248,13 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
 
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
-              title={"suivant"}
+              title={"Continuer au Topping"}
               textColor={
                 sellingType == "delivery"
                   ? themeColors.whiteColor
                   : themeColors.whiteColor
               }
-              fontSize={20}
+              fontSize={16}
               fontWeigth={700}
               style={[
                 sellingType == "delivery"
@@ -299,7 +341,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
   },
   sizebtnView: {
-    height: "20%",
+    height: "18%",
     width: "100%",
     justifyContent: "space-between",
     alignItems: "flex-end",

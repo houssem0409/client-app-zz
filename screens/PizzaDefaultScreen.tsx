@@ -38,9 +38,18 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
-        console.log("respowe " , response);
-        
+        console.log("respowe ", response);
+
         if (response.success) {
+          const targetElement = "PZZ_Start";
+          const index = response.content.pizzas.findIndex(
+            (item) => item.name === targetElement
+          );
+
+          if (index > -1) {
+            const [removed] = response.content.pizzas.splice(index, 1);
+            response.content.pizzas.unshift(removed);
+          }
           setCatalogue(response.content.pizzas);
           setLoading(false);
         } else {
@@ -87,7 +96,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
     setMyQuantity(1);
     doGetPizzaCatalogue();
- 
   }, [isFocused]);
 
   return (
@@ -128,67 +136,66 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               textContent={"Loading..."}
               textStyle={styles.spinnerTextStyle}
             />
-            <View style={{ width : "100%" , height : "7%" }}>
-            {!hideTextFavoris ? (
+            <View style={{ width: "100%", height: "7%" }}>
+              {!hideTextFavoris ? (
+                <View
+                  style={{
+                    height: WINDOW_HEIGHT * 0.06,
+                    width: "35%",
+                    position: "absolute",
+                    zIndex: 2,
+                    justifyContent: "center",
+                    alignContent: "flex-end",
+                    alignSelf: "center",
+                    marginRight: 10,
+                    right: 5,
+                  }}
+                >
+                  <View
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      backgroundColor: "#FFF5E1",
+                      justifyContent: "center",
+                      borderRadius: 40,
+                      alignItems: "flex-start",
+                      paddingLeft: 10,
+                    }}
+                  >
+                    <Text>Favoris</Text>
+                  </View>
+                </View>
+              ) : (
+                <></>
+              )}
+
               <View
                 style={{
                   height: WINDOW_HEIGHT * 0.06,
-                  width: "35%",
+                  width: WINDOW_HEIGHT * 0.06,
                   position: "absolute",
-                  zIndex: 2,
+                  zIndex: 3,
                   justifyContent: "center",
                   alignContent: "flex-end",
-                  alignSelf: "center",
+                  alignSelf: "flex-end",
                   marginRight: 10,
                   right: 5,
                 }}
               >
-                <View
+                <Pressable
                   style={{
                     width: "100%",
                     height: "100%",
-                    backgroundColor: "#FFF5E1",
+                    backgroundColor: "#FEBF3F",
                     justifyContent: "center",
                     borderRadius: 40,
-                    alignItems: "flex-start",
-                    paddingLeft: 10,
+                    alignItems: "center",
                   }}
+                  onPress={() => setModalFavoriteHidden(true)}
                 >
-                  <Text>Favoris</Text>
-                </View>
+                  <Icon name="star" size={22} color="white" />
+                </Pressable>
               </View>
-            ) : (
-              <></>
-            )}
-
-            <View
-              style={{
-                height: WINDOW_HEIGHT * 0.06,
-                width: WINDOW_HEIGHT * 0.06,
-                position: "absolute",
-                zIndex: 3,
-                justifyContent: "center",
-                alignContent: "flex-end",
-                alignSelf: "flex-end",
-                marginRight: 10,
-                right: 5,
-              }}
-            >
-              <Pressable
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  backgroundColor: "#FEBF3F",
-                  justifyContent: "center",
-                  borderRadius: 40,
-                  alignItems: "center",
-                }}
-                onPress={() => setModalFavoriteHidden(true)}
-              >
-                <Icon name="star" size={22} color="white" />
-              </Pressable>
-            </View>
-
             </View>
             <DefaultPizzaList
               catalogue={catalogue}
@@ -196,7 +203,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               setSelectedPizza={setSelectedPizza}
               setHideTextFavoris={setHideTextFavoris}
             />
-       
           </View>
         </View>
       </View>
