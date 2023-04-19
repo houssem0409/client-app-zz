@@ -57,7 +57,7 @@ const SizeButtons = ({
             justifyContent: "flex-end",
           }}
         >
-          <AppText style={[{ alignSelf: "center" }, styles.textSize]}>
+          <AppText  fontWeight={700} fontSize={28} style={[{ alignSelf: "center" }, styles.textSize]}>
             20 <AppText fontWeight={400}> cm</AppText>
           </AppText>
         </View>
@@ -119,7 +119,7 @@ const SizeButtons = ({
             justifyContent: "flex-end",
           }}
         >
-          <AppText style={[{ alignSelf: "center" }, styles.textSize]}>
+          <AppText  fontWeight={700} fontSize={28} style={[{ alignSelf: "center" }, styles.textSize]}>
             30 <AppText fontWeight={400}> cm</AppText>
           </AppText>
         </View>
@@ -182,7 +182,7 @@ const SizeButtons = ({
             justifyContent: "flex-end",
           }}
         >
-          <AppText style={[{ alignSelf: "center" }, styles.textSize]}>
+          <AppText fontWeight={700} fontSize={28} style={[{ alignSelf: "center"  }, styles.textSize]}>
             42 <AppText fontWeight={400}> cm</AppText>
           </AppText>
         </View>
@@ -234,8 +234,6 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   textSize: {
-    fontSize: 28,
-    fontWeight: "700",
     lineHeight: 42,
   },
   textcm: {

@@ -206,7 +206,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           </View>
         </View>
       </View>
-      <View style={{ width: "100%" }} testID="Pizza-default-modal-test-id">
+      <Pressable style={{ width: "100%" }} testID="Pizza-default-modal-test-id">
         <DefaultPizzaCommande
           setModalHidden={setModalHidden}
           modalhidden={modalhidden}
@@ -217,7 +217,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           selectedPizza={selectedPizza}
           setSelectedPizza={setSelectedPizza}
         />
-      </View>
+      </Pressable>
       <View testID="Pizza-default-modal-edit-address-test-id">
         <Modal
           visible={modelHiddenAddress}

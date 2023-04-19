@@ -81,17 +81,20 @@ export default function TabNavigation() {
               {state.length > 0 ? (
                 <View
                   style={{
-                    height: 12,
-                    width: 12,
+                    height: 20,
+                    width: 20,
                     backgroundColor: "red",
                     position: "absolute",
                     alignSelf: "flex-end",
-                    borderRadius: 5,
+                    borderRadius: 50,
+                    left : -8,
+                    top : -8
+
                   }}
                 >
                   <Text
                     style={{
-                      fontSize: 8,
+                      fontSize: 13,
                       fontWeight: "700",
                       alignSelf: "center",
                       color: "white",

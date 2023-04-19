@@ -206,15 +206,7 @@ const OrderStatusWrapperCard = () => {
 
   return (
     <View>
-      <View testID="orderTrackingTitle" style={styles.OrderTrackingView}>
-        <AppText
-          fontSize={22}
-          fontWeight={700}
-          style={styles.OrderTrackingText}
-        >
-          Order Tracking
-        </AppText>
-      </View>
+   
       <View style={styles.OrderStatusView}>
         <View testID="status1" style={styles.OrderStatusLine}>
           <View style={styles.OrderStatusTimeCircleWrapper}>

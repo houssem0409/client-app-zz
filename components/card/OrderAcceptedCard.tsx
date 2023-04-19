@@ -58,9 +58,12 @@ const OrderAcceptedCard = ({ order }: COrder) => {
     <View testID="OrderAccepted-test-id">
       <View style={styles.OrderAcceptedTitleWrapper}>
         <View style={styles.OrderAcceptedCircle}></View>
-        <AppText fontSize={22} fontWeight={700}>
-          commande acceptée
+        <AppText fontSize={16} fontWeight={700} style={{height : 24}}>
+          commande placée
         </AppText>
+      </View>
+      <View style={{ marginLeft : "8%"}}>
+        <AppText fontSize={14} fontWeight={400} >Order N° {order?.order?.Order?.orderNumber}</AppText>
       </View>
       <View style={styles.OrderAcceptedAddress}>
         {order?.order?.Order.OrderType == "delivery" ? (
@@ -89,7 +92,7 @@ const OrderAcceptedCard = ({ order }: COrder) => {
         style={styles.OrderAcceptedButtonTrack}
         onPress={() => navigation.navigate("OrderTracking")}
       >
-        <Text style={styles.TrackOrderText}>Suivre la commande</Text>
+        <Text style={styles.TrackOrderText}>SuivI de commande</Text>
         <View style={styles.TrackOrderImageWrapper}>
           <Image
             style={styles.TrackOrderImage}
@@ -107,6 +110,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     marginLeft: "7%",
     marginTop: 10,
+    alignItems : "center"
   },
   OrderAcceptedCircle: {
     height: 24,
@@ -124,11 +128,10 @@ const styles = StyleSheet.create({
   OrderAcceptedButtonTrack: {
     height: "30%",
     width: "90%",
-    backgroundColor: "#F6FFF7",
+    backgroundColor: "#E1F2EE",
     alignSelf: "center",
     marginTop: 40,
     borderRadius: 6,
-    borderWidth: 2,
     borderColor: "black",
     justifyContent: "space-between",
     alignItems: "center",

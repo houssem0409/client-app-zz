@@ -28,13 +28,10 @@ function AppText({
     <Text
       testID={testID ?? "AppText-test-id"}
       style={[
-        fontWeight == 700
-          ? {
-              fontFamily: font[700],
+          {
+              fontFamily: font[fontWeight],
             }
-          : {
-              fontFamily: font[400],
-            },
+          ,
         {
           fontSize: fontSize,
           color: color ?? themeColors.TextColor,

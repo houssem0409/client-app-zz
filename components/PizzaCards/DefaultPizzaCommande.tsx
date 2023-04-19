@@ -115,7 +115,7 @@ const DefaultPizzaCommande = ({
           payload: { selectedPizza: objCopy },
         });
         setModalHidden(false);
-        navigation.navigate("PizzaSize");
+        navigation.navigate("PizzaTopping");
       } catch (error) {
         console.log("error redux store", error);
       }

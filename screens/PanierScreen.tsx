@@ -26,6 +26,8 @@ import LottieView from "lottie-react-native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Address from "../utils/interfaces/Address";
 import ModalNotificationHorsZone from "../components/modals/ModalNotificationHorsZone";
+import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
+import PanierHeader from "../components/headers/PanierHeader";
 interface CStore {
   publicKey: string;
   store: {
@@ -54,6 +56,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [selectedAddress, setSelectedAddress] = useState<Address>();
   const store = useStore() as Store;
 
+  const [validPayement , setValidPayement] = useState(false)
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(user.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
@@ -108,7 +111,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           } else {
             setErrorState(true);
             setErrorMessage("autoriser la localisation");
-            return
+            return;
           }
         }
       })
@@ -533,8 +536,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           console.log("catch tarnsfer money error", error);
         });
     } else {
-      console.log('hhh',shortestLoaction);
-      
+      console.log("hhh", shortestLoaction);
+
       if (
         !Boolean(shortestLoaction?.publicKey) ||
         !Boolean(shortestLoaction?.store.phoneNumber) ||
@@ -651,6 +654,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
+
       <View testID="PanierScreen-container-test-id" style={styles.container}>
         {successTransfer ? (
           <ModalNotification
@@ -668,14 +672,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         ) : null}
 
         <View testID="panier-header-test-id" style={styles.header}>
-          <HomeHeader showTotal={false} />
+          <PanierHeader title="Panier"  />
         </View>
 
-        <View testID="title-test-id" style={styles.orderTitle}>
-          <AppText fontSize={22} fontWeight={700}>
-            Panier
-          </AppText>
-        </View>
         {status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
           state.length > 0 ? (
             <View style={{ width: "100%", alignSelf: "center" }}>
@@ -683,22 +682,32 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 style={{
                   flexDirection: "row",
                   justifyContent: "space-between",
-                  width: "85%",
-                  alignSelf: "center",
+                  width: "87%",
+                  alignSelf: "flex-end",
+                  right : 20
                 }}
               >
                 <AppText fontSize={14} fontWeight={400}>
-                  {state?.length} Items
+                  {state?.length} Produits
                 </AppText>
-                <Pressable onPress={viderPanier}>
+                <Pressable
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+
+                    
+                  }}
+                  onPress={viderPanier}
+                >
                   <AppText color="red" fontSize={14} fontWeight={400}>
                     vider le panier
                   </AppText>
+                  <DeleteIcon name="delete" size={22} />
                 </Pressable>
               </View>
               <View
                 testID="panier-card-test-id"
-                style={{ height: "58%", width: "100%" }}
+                style={{ height: "60%", width: "100%" }}
               >
                 <PanierContentCard
                   ProductListState={state}
@@ -727,7 +736,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               >
                 <AppButton
                   onPress={() => transferMoney()}
-                  title={"Suivant"}
+                  title={"Passer la commande"}
                   color={themeColors.primaryColor}
                   textColor={themeColors.whiteColor}
                   fontSize={20}
@@ -896,6 +905,7 @@ const styles = StyleSheet.create({
 
   header: {
     height: "12%",
+    marginBottom: 20,
   },
   head: {
     height: "10%",

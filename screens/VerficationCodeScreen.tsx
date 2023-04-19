@@ -89,7 +89,8 @@ const styles = StyleSheet.create({
     height: "10%",
     justifyContent: "center",
     alignItems: "flex-start",
-     marginLeft : 10
+     marginLeft : 10 ,
+     backgroundColor : "white"
   },
   viewinput: {
     display: "flex",

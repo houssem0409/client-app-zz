@@ -13,6 +13,8 @@ import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { cancelOrderStatus } from "../services/Order.service";
+import PanierHeader from "../components/headers/PanierHeader";
+import AppText from "../components/Buttons/AppText";
 
 export const OrderTrackingScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState(false);
@@ -64,7 +66,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
       ) : null}
       <View testID="order-tracking-container-test-id" style={styles.container}>
         <View testID="header-test-id" style={styles.header}>
-          <HomeHeader showTotal={false} />
+          <PanierHeader title="Suivi de commande" />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
           <OrderStatusWrapperCard />
@@ -80,14 +82,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           testID="btn-cancel-wrapper-test-id"
           style={styles.CancelOrderWrapper}
         >
-          <AppButton
-            onPress={cancelOrder}
-            style={styles.CancelOrderBtn}
-            title="Annuler l'ordre"
-            fontSize={18}
-            fontWeigth={700}
-            textColor={themeColors.cancelOrder}
-          />
+          <AppText fontSize={14} fontWeight={500} color="#FF8686" style={{textAlign : "center"}}>Annuler la commande</AppText>
         </View>
       </View>
     </View>
@@ -102,12 +97,12 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   header: {
-    height: "12%",
-  },
-  head: {
     height: "10%",
   },
-  OrderStatusWrapper: { height: "50%", width: "100%" },
+  head: {
+    height: "9%",
+  },
+  OrderStatusWrapper: { height: "45%", width: "100%" },
   OrderTrackingView: {
     display: "flex",
     flexDirection: "row",
@@ -152,7 +147,7 @@ const styles = StyleSheet.create({
     borderColor: "#707070",
     borderStyle: "solid",
   },
-  CancelOrderWrapper: { height: "15%", width: "100%" },
+  CancelOrderWrapper: { height: "5%", width: "50%" , justifyContent : "center"  , alignSelf : "center" },
   CancelOrderBtn: {
     height: 55,
     width: "90%",
@@ -168,12 +163,12 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   ContactWrapper: {
-    height: "25%",
+    height: "30%",
     width: "100%",
-    alignSelf: "center",
+    alignSelf: "flex-end",
     borderRadius: 6,
-    justifyContent: "flex-start",
-    alignItems: "center",
+    justifyContent: "flex-end",
+    alignItems: "flex-end",
     display: "flex",
   },
   ContactDeliveryBtn: {

@@ -292,6 +292,8 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 source={require("./../../assets/deliveryModeIcon.png")}
               />
               )}
+                            {sellingType ==  "delivery" ? (
+
               <Image
                 style={{
                   height: "70%",
@@ -300,7 +302,19 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                   alignItems: "center",
                 }}
                 source={require("./../../assets/PickupIcon.png")}
+              />)
+              : 
+              (
+                <Image
+                style={{
+                  height: "70%",
+                  width: "70%",
+                  resizeMode: "contain",
+                  alignItems: "center",
+                }}
+                source={require("./../../assets/store-pickup-icon.png")}
               />
+              )}
         </TouchableOpacity>
       </View>
       <View style={styles.addressView}>

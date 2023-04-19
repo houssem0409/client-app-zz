@@ -10,15 +10,17 @@ import React from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 
 interface props {
-  ProductListState : Pizza[],
-  deliveryDistance: number
+  ProductListState: Pizza[];
+  deliveryDistance: number;
 }
 
 const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
-  
+
   return (
-    <View style={{ height: "100%" }}>
+    <View
+      style={{ height: "100%", justifyContent: "center", alignItems: "center" }}
+    >
       <ScrollView
         testID="items-wrapper-id"
         showsVerticalScrollIndicator={false}
@@ -60,7 +62,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
       <View
         style={{
           height: 0,
-          width: "90%",
+          width: "100%",
           backgroundColor: "#707070",
           borderRadius: 0.4,
           borderStyle: "solid",
@@ -91,9 +93,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingHorizontal: 25,
     paddingTop: 10,
-    width: "80%",
+    width: "85%",
     alignSelf: "center",
   },
   deliveryText: {
@@ -108,9 +109,9 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingHorizontal: 25,
+    paddingHorizontal: 10,
     paddingTop: 10,
-    width: "80%",
+    width: "90%",
     alignSelf: "center",
   },
   TotalText: {

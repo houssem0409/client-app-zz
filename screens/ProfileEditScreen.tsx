@@ -24,7 +24,7 @@ interface routeProp {
     params: {
       Email: string;
       FullName: string;
-      Status:  string;
+      Status: string;
       adresses: [[Object], [Object], [Object], [Object]];
       id: string;
       phoneNumber: string;
@@ -41,7 +41,6 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
-
 
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
@@ -66,9 +65,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       });
   };
 
-  useEffect(() => {
- 
-  }, []);
+  useEffect(() => {}, []);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
@@ -77,19 +74,55 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
           textContent={"Loading..."}
           textStyle={styles.spinnerTextStyle}
         />
-
-        <Pressable
-          testID="Profile-edit-screen-btn-goback-test-id"
+        <View
           style={{
-            height: "12%",
             width: "100%",
-            justifyContent: "flex-end",
-            marginLeft: 10,
+            height: 80,
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            paddingHorizontal: 5,
+            borderBottomColor: "#F3F3F3",
+            borderBottomWidth : 0.2
           }}
-          onPress={() => navigation.navigate("Profile")}
         >
-          <Icon name="left" size={20} color="black" />
-        </Pressable>
+          <Pressable
+            testID="Profile-screen-btn-goBack-test-id"
+            style={{
+              height: 60,
+              width: "100%",
+              justifyContent: "flex-end",
+              flex: 0.5,
+            }}
+            onPress={() => navigation.goBack()}
+          >
+            <Icon name="left" size={24} color="black" />
+          </Pressable>
+          <View
+            style={{
+              height: 60,
+              width: "100%",
+              justifyContent: "flex-end",
+              flex: 2,
+            }}
+          >
+            <AppText
+              fontSize={18}
+              style={{ lineHeight: 27, textAlign: "center" }}
+            >
+              Modifier le profile
+            </AppText>
+          </View>
+          <Pressable
+            style={{
+              height: 60,
+              width: "100%",
+              justifyContent: "flex-end",
+              flex: 0.5,
+            }}
+          ></Pressable>
+        </View>
+
         <View
           testID="Profile-edit-screen-form-test-id"
           style={styles.container}
@@ -136,10 +169,6 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
             )}
           </View>
           <View style={styles.formwrapper}>
-            <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
-              Informations de profile
-            </AppText>
-
             <Formik
               validationSchema={infoProfileValidationSchema}
               validateOnMount
@@ -168,7 +197,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                   contentContainerStyle={{ height: "100%" }}
                 >
                   <View style={styles.viewform}>
-                    <View style={{ height: "60%", paddingBottom: 10  }}>
+                    <View style={{ height: "50%", paddingBottom: 10 }}>
                       <ScrollView showsVerticalScrollIndicator={false}>
                         <View
                           style={{
@@ -255,15 +284,32 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                     </View>
 
                     <View
-                      style={{ height: "20%", width: "100%" , justifyContent : "center" }}
+                      style={{
+                        height: "20%",
+                        width: "100%",
+                        justifyContent: "space-evenly",
+                        flexDirection: "row",
+                        alignSelf: "center",
+                      }}
                     >
+                      <AppButton
+                        testID="submit-button-test-id"
+                        onPress={() => navigation.goBack()}
+                        title={"Annuler"}
+                        color={themeColors.primaryColor}
+                        textColor={themeColors.TextColor}
+                        fontSize={16}
+                        fontWeigth="700"
+                        style={styles.cancelcontainer}
+                        width="49%"
+                      />
                       <AppButton
                         testID="submit-button-test-id"
                         onPress={() => handleSubmit()}
                         title={"Sauvegarder"}
                         color={themeColors.primaryColor}
                         textColor={themeColors.whiteColor}
-                        fontSize={20}
+                        fontSize={16}
                         fontWeigth="700"
                         style={styles.sauvegardecontainer}
                         width="49%"
@@ -332,7 +378,7 @@ const styles = StyleSheet.create({
   },
   sauvegardecontainer: {
     height: WINDOW_HEIGHT * 0.08,
-    width: "90%",
+    width: "42.5%",
     borderStyle: "solid",
     borderWidth: 2,
     borderRadius: 10,
@@ -342,6 +388,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: themeColors.btnGreen,
     borderColor: themeColors.btnGreen,
+  },
+  cancelcontainer: {
+    height: WINDOW_HEIGHT * 0.08,
+    width: "42.5%",
+    borderStyle: "solid",
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 5,
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
+    backgroundColor: themeColors.whiteColor,
+    borderColor: themeColors.cancelOrder,
   },
   submitsauvgarde: {
     fontSize: 20,

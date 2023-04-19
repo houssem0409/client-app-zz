@@ -174,7 +174,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
             />
             <View style={{ height: "7%", width: "100%" }}>
               <AppText
-                fontWeight={400}
+                fontWeight={700}
                 fontSize={14}
                 style={{ alignSelf: "center" }}
               >

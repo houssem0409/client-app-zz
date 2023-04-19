@@ -139,7 +139,7 @@ function AutorisationScreen(): React.ReactElement {
         <View style={[styles.autorisationview]}>
         <AppButton
             testID="autorisation-btn-test-id"
-            title={"Autorisation"}
+            title={"Autoriser"}
             color={themeColors.btnGreen}
             textColor={themeColors.whiteColor}
             fontSize={20}

@@ -10,6 +10,7 @@ import socket from "../../utils/socket/socket";
 import { useSelector } from "react-redux";
 import { getOrderById } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import AppText from "../Buttons/AppText";
 
 const ContactWrapperCard = () => {
   const navigation: any = React.useContext(NavigationContext);
@@ -69,28 +70,26 @@ const ContactWrapperCard = () => {
   return (
     <View
       testID="Conatct-wrapper-container-test-id"
-      style={{ width: "100%", alignSelf: "center", alignItems: "center" }}
+      style={{ width: "100%", height : "100%" ,alignSelf: "center", alignItems: "flex-end" , justifyContent : "flex-end" }}
     >
-      <Pressable style={styles.ContactDeliveryBtn}>
+      <Pressable style={[ Boolean(deliveredByNumber) ? {backgroundColor : "#E1F2EE"} : {backgroundColor : "#E1F2EE" , opacity : 0.3},  styles.ContactDeliveryBtn]}>
         <View style={{ width: "70%" }}>
-          <Text style={styles.ContactText}>Contact the delivery agent</Text>
+          <AppText color="#000000"  fontSize={16} fontWeight={700} style={{lineHeight : 24}}>Contactez le livreur</AppText>
         </View>
         <View style={styles.IconsWrapper}>
           <Pressable
             disabled={Boolean(deliveredByNumber) ? false : true}
             onPress={() => handleCallDeliveryAgent()}
           >
-            <IconPhone name="phone" size={24} color={Boolean(deliveredByNumber) ? "green" : "black"} />
+            <IconPhone name="phone" size={24} color={Boolean(deliveredByNumber) ? "green" : "green"} />
           </Pressable>
 
-          <Pressable onPress={() => handleMessaging()}>
-            <IconMessage name="message-text-outline" size={24} />
-          </Pressable>
+          
         </View>
       </Pressable>
-      <Pressable style={styles.ContactDeliveryBtn}>
-        <View style={{ width: "70%" }}>
-          <Text style={styles.ContactText}>Contact us</Text>
+      <Pressable style={styles.ContactSupportBtn}>
+        <View style={{ width: "80%" }}>
+          <AppText color="#000000" fontSize={16} fontWeight={700} style={{lineHeight : 24}}>Contactez le support Pizzaïe</AppText>
         </View>
         <View style={styles.IconsWrapper}>
           <Pressable
@@ -100,9 +99,6 @@ const ContactWrapperCard = () => {
             <IconPhone name="phone" size={24} color="green" />
           </Pressable>
 
-          <Pressable onPress={() => handleMessaging()}>
-            <IconMessage name="message-text-outline" size={24} />
-          </Pressable>
         </View>
       </Pressable>
     </View>
@@ -113,7 +109,6 @@ const styles = StyleSheet.create({
   ContactDeliveryBtn: {
     height: "30%",
     width: "90%",
-    backgroundColor: themeColors.ingrediantCompositionColor,
     alignSelf: "center",
     borderRadius: 6,
     margin: 10,
@@ -123,13 +118,24 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     paddingLeft: 10,
   },
-  ContactText: { fontSize: 20, fontWeight: "700" },
-  IconsWrapper: {
-    height: "100%",
-    width: "30%",
-    justifyContent: "space-evenly",
+  ContactSupportBtn: {
+    height: "30%",
+    width: "90%",
+    alignSelf: "center",
+    backgroundColor : "#E1F2EE",
+    borderRadius: 6,
+    margin: 10,
+    justifyContent: "space-between",
+    alignItems: "center",
     display: "flex",
     flexDirection: "row",
+    paddingLeft: 10,
+  },
+  IconsWrapper: {
+    height: "100%",
+    width: "20%",
+    justifyContent: "center",
+ 
     alignItems: "center",
   },
 });

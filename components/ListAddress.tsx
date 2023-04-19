@@ -5,6 +5,9 @@ import PlusIcon from "react-native-vector-icons/AntDesign";
 import SelectedAddressCard from "./card/SelectedAddressCard";
 import UnselectedAddressCard from "./card/UnselectedAddressCard";
 import Address from "../utils/interfaces/Address";
+import { useState } from "react";
+import AppButton from "./Buttons/AppButton";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
   data: Address[];
@@ -19,24 +22,11 @@ const ListAddress = ({
   doDeleteAddress,
   doUpdateStatusAddress,
 }: props) => {
+  const [selectedAddress, setSelectedAddress] = useState<string>();
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
-      <View style={{ flexDirection: "row" }}>
-        <AppText fontSize={18} fontWeight={700} style={{ width: "70%" }}>
-          Address
-        </AppText>
-        <Pressable
-          testID="btn-list-address-test-id"
-          style={styles.addAddressBtn}
-          onPress={() => setModelHiddenAddAddress(true)}
-        >
-          <PlusIcon name="plus" size={18} />
-          <AppText fontSize={14} fontWeight={700}>
-            Ajouter
-          </AppText>
-        </Pressable>
-      </View>
-      <View style={{ height: "80%", marginTop: 5 }}>
+     
+      <View style={{ height: "70%", marginTop: 25 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View testID="data-count-test-id">
             {data?.length > 0 ? (
@@ -68,6 +58,8 @@ const ListAddress = ({
                           addr={addr}
                           doDeleteAddress={doDeleteAddress}
                           doUpdateStatusAddress={doUpdateStatusAddress}
+                          selectedAddress={selectedAddress}
+                          setSelectedAddress={setSelectedAddress}
                         />
                       </View>
                     )
@@ -79,6 +71,15 @@ const ListAddress = ({
           </View>
         </ScrollView>
       </View>
+      <AppButton
+        // onPress={() => submitAddress()}
+        onPress={() => setModelHiddenAddAddress(true)}
+        title="Ajouter une adresse"
+        style={styles.btnSavePressable}
+        fontSize={16}
+        fontWeigth={700}
+        textColor={themeColors.whiteColor}
+      />
     </View>
   );
 };
@@ -90,6 +91,20 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
+  },
+  btnSavePressable: {
+    alignSelf: "center",
+    justifyContent: "center",
+    backgroundColor: themeColors.btnGreen,
+    bottom: 0,
+    borderRadius: 9,
+    borderColor: themeColors.btnGreen,
+    borderStyle: "solid",
+    alignItems: "center",
+    marginTop: 10,
+    borderWidth: 2,
+    width: "100%",
+    height: WINDOW_HEIGHT * 0.08,
   },
 });
 export default ListAddress;

@@ -7,7 +7,7 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage"
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import Geocoder from "react-native-geocoding";
 import IconClose from "react-native-vector-icons/AntDesign";
 import Spinner from "react-native-loading-spinner-overlay/lib";
@@ -190,8 +190,6 @@ const ModalAddAddress = ({
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-    
-    
       {showSuccess && (
         <ModalNotification
           title="success"
@@ -202,10 +200,22 @@ const ModalAddAddress = ({
       {showError && errorMessage()}
 
       <View style={styles.highContainer}>
-        <View style={{ alignSelf: "flex-end", height: "5%" }}>
-          <Pressable onPress={() => setModelHiddenAddAddress(false)}>
-            <Text>Fermer</Text>
-          </Pressable>
+       
+        <View style={{  height: 40 }}>
+          <View
+            style={{
+              flex: 1,
+              width: "12%",
+              borderColor: "rgba(60, 60, 67, 0.3)",
+              borderWidth: 2,
+              height: 0,
+              alignSelf: "center",
+              marginBottom: 5,
+            }}
+          />
+          <View style={{ alignSelf: "center", height: 50 }}>
+            <AppText fontSize={18}>Ajouter une addresse</AppText>
+          </View>
         </View>
 
         <View style={[styles.container]}>
@@ -223,7 +233,7 @@ const ModalAddAddress = ({
               }}
             >
               <Text style={styles.addressText}>Adresse </Text>
-              
+
               <View
                 style={{
                   flexDirection: "row",
@@ -236,7 +246,7 @@ const ModalAddAddress = ({
                   ref={ref}
                   styles={{
                     textInput: {
-                      height: WINDOW_HEIGHT * 0.07,
+                      height: 40,
                       color: "#5d5d5d",
                       fontSize: 16,
                     },
@@ -254,12 +264,15 @@ const ModalAddAddress = ({
                     language: "fr",
                   }}
                 />
+                <View style={{height : 40 ,  width : 40 , justifyContent : "center" , position : "absolute" , zIndex : 4 , alignSelf : "flex-start" , right: 0  }}>
+
                 <IconClose
                   name="close"
-                  size={14}
-                  style={{ alignSelf: "center" , marginRight : 5 }}
+                  size={18}
+                  style={{ alignSelf: "center", marginRight: 5 }}
                   onPress={() => handleClearInput()}
                 />
+                </View>
               </View>
             </View>
 
@@ -281,14 +294,31 @@ const ModalAddAddress = ({
                 />
               </MapView>
             </View>
-            <AppButton
-              onPress={() => submitAddress()}
-              title="Sauvegarder"
-              style={styles.btnSavePressable}
-              fontSize={20}
-              fontWeigth={700}
-              textColor={themeColors.whiteColor}
-            />
+            <View
+              style={{
+                flexDirection: "row",
+                width: "100%",
+                justifyContent: "space-between",
+                alignSelf: "center",
+              }}
+            >
+              <AppButton
+                onPress={() => setModelHiddenAddAddress(false)}
+                title="Annuler"
+                style={styles.btnCancelPressable}
+                fontSize={16}
+                fontWeigth={700}
+                textColor={themeColors.TextColor}
+              />
+              <AppButton
+                onPress={() => submitAddress()}
+                title="Sauvegarder"
+                style={styles.btnSavePressable}
+                fontSize={16}
+                fontWeigth={700}
+                textColor={themeColors.whiteColor}
+              />
+            </View>
           </View>
         </View>
       </View>
@@ -310,7 +340,7 @@ const styles = StyleSheet.create({
     backgroundColor: "pink",
     marginTop: 100,
   },
-  modalWrapper: { height: "50%", width: "100%" },
+  modalWrapper: { height: "60%", width: "100%" },
   addressText: {
     fontSize: 18,
     fontWeight: "700",
@@ -322,13 +352,27 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
     bottom: 0,
-    borderRadius: 6,
+    borderRadius: 9,
     borderColor: themeColors.btnGreen,
     borderStyle: "solid",
     alignItems: "center",
-    marginTop: 40,
+    marginTop: 15,
     borderWidth: 2,
-    width: "100%",
+    width: "45%",
+    height: WINDOW_HEIGHT * 0.08,
+  },
+  btnCancelPressable: {
+    alignSelf: "center",
+    justifyContent: "center",
+    backgroundColor: themeColors.whiteColor,
+    bottom: 0,
+    borderRadius: 9,
+    borderColor: themeColors.cancelOrder,
+    borderStyle: "solid",
+    alignItems: "center",
+    marginTop: 15,
+    borderWidth: 1,
+    width: "45%",
     height: WINDOW_HEIGHT * 0.08,
   },
 

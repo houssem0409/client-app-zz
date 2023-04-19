@@ -15,6 +15,7 @@ import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { cancelOrderStatus } from "../services/Order.service";
+import PanierHeader from "../components/headers/PanierHeader";
 export const OrderAcceptedScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
 
@@ -71,7 +72,7 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
 
       <View testID="screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <HomeHeader showTotal={false} />
+          <PanierHeader title="Commande placée" />
         </View>
         <View style={styles.OrderAcceptedWrapper}>
           <OrderAcceptedCard order={state} />
@@ -130,10 +131,10 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   header: {
-    height: "12%",
+    height: "10%",
   },
   head: {
-    height: "10%",
+    height: "9%",
   },
   OrderAcceptedWrapper: { height: "40%", width: "100%" },
   OrderAcceptedTitleWrapper: {
@@ -186,17 +187,16 @@ const styles = StyleSheet.create({
   TrackOrderText: { fontSize: 20, fontWeight: "700" },
   TrackOrderImageWrapper: { height: 60, width: 60 },
   TrackOrderImage: { height: "100%", width: "100%", resizeMode: "contain" },
-  ImageQRcodeWrapper: { height: "30%", width: "100%" },
+  ImageQRcodeWrapper: { height: "25%", width: "100%" },
   ImageQRcode: { height: "100%", width: "100%", resizeMode: "contain" },
   FactureButton: {
     height: 48,
     width: "90%",
     alignSelf: "center",
     borderRadius: 6,
-    borderWidth: 2,
-    backgroundColor: themeColors.yellowGold,
-    borderColor: themeColors.yellowGold,
+    backgroundColor: "#E1F2EE",
     marginTop: 35,
+    marginBottom : 5,
     alignItems: "center",
     justifyContent: "center",
   },

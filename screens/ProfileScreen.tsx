@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
-import IconPencil from "react-native-vector-icons/Feather";
+import IconPencil from "react-native-vector-icons/FontAwesome";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 import { ScrollView } from "react-native-gesture-handler";
@@ -66,77 +66,134 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             setShowError={setShowError}
           />
         ) : null}
-        <Pressable
-          testID="Profile-screen-btn-goBack-test-id"
-          style={{
-            height: 60,
-            width: "100%",
-            justifyContent: "flex-end",
-          }}
-          onPress={() => navigation.goBack()}
-        >
-          <Icon name="left" size={20} color="black" />
-        </Pressable>
-
         <View
-          testID="Profile-screen-title-test-id"
-          style={styles.viewProfileInfo}
+          style={{
+            width: "100%",
+            height: "10%",
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            paddingHorizontal : 5
+          }}
         >
-          <AppText
-            fontSize={18}
-            fontWeight={700}
-            style={styles.textProfileInfo}
-          >
-            Informations de profile
-          </AppText>
           <Pressable
-            testID="Profile-screen-btn-edit-test-id"
-            onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
+            testID="Profile-screen-btn-goBack-test-id"
+            style={{
+              height: 60,
+              width: "100%",
+              justifyContent: "flex-end",
+              flex: 1,
+            }}
+            onPress={() => navigation.goBack()}
           >
-            <IconPencil name="edit-3" size={22} />
+            <Icon name="left" size={24} color="black" />
+          </Pressable>
+          <View
+            style={{
+              height: 60,
+              width: "100%",
+              justifyContent: "flex-end",
+              flex: 1,
+            }}
+          >
+            <AppText fontSize={18} style={{ lineHeight: 27 , alignSelf : "center"}}>
+              Profile
+            </AppText>
+          </View>
+          <Pressable
+            onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
+            style={{
+              height: 60,
+              width: "100%",
+              justifyContent: "flex-end",
+              flex: 1,
+            }}
+          >
+            <IconPencil
+              name="edit"
+              size={26}
+              color="black"
+              style={{ alignSelf: "flex-end" }}
+            />
           </Pressable>
         </View>
+        <View
+          style={{
+            width: "100%",
+            borderWidth: 0.2,
+            borderColor: "#F3F3F3",
+            marginBottom: 10,
+          }}
+        />
+
         <ScrollView>
           <View style={styles.textView}>
-            <AppText fontSize={12} fontWeight={400} style={styles.label}>
-              Nom et Prénom
-            </AppText>
-            <AppText
-              testID="Profile-screen-name-test-id"
-              fontSize={16}
-              fontWeight={700}
-              style={styles.textInfo}
-            >
-              {profileInfo.FullName}
-            </AppText>
+            <View style={{ height: "50%", backgroundColor: "white" }}>
+              <AppText
+                fontSize={16}
+                color="#000000"
+                fontWeight={400}
+                style={styles.label}
+              >
+                Nom et Prénom
+              </AppText>
+            </View>
+            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+              <AppText
+                testID="Profile-screen-name-test-id"
+                fontSize={14}
+                fontWeight={400}
+                style={styles.textInfo}
+              >
+                {profileInfo.FullName}
+              </AppText>
+            </View>
           </View>
           <View style={styles.textView}>
-            <AppText fontSize={12} fontWeight={400} style={styles.label}>
-              Téléphone{" "}
-            </AppText>
-
-            <AppText
-              testID="Profile-screen-phone-test-id"
-              fontSize={16}
-              fontWeight={700}
-              style={styles.textInfo}
-            >
-              +216 {profileInfo.phoneNumber}
-            </AppText>
+            <View style={{ height: "50%", backgroundColor: "white" }}>
+              <AppText
+                fontSize={16}
+                color="#000000"
+                fontWeight={400}
+                style={styles.label}
+              >
+                Téléphone{" "}
+              </AppText>
+            </View>
+            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+              <AppText
+                testID="Profile-screen-phone-test-id"
+                fontSize={14}
+                fontWeight={400}
+                style={styles.textInfo}
+              >
+                +216 {profileInfo?.phoneNumber.substring(0, 2)}{" "}
+                {profileInfo?.phoneNumber.substring(2, 5)}{" "}
+                {profileInfo?.phoneNumber.substring(5, 8)}
+              </AppText>
+            </View>
           </View>
           <View style={styles.textView}>
-            <AppText fontSize={12} fontWeight={400} style={styles.label}>
-              Email{" "}
-            </AppText>
-
-            <AppText
-              testID="Profile-screen-email-test-id"
-              fontSize={16}
-              fontWeight={700}
-              style={styles.textInfo}
-            >
-              {profileInfo.Email}
-            </AppText>
+            <View style={{ height: "50%", backgroundColor: "white" }}>
+              <AppText
+                fontSize={16}
+                color="#000000"
+                fontWeight={400}
+                style={styles.label}
+              >
+                Email{" "}
+              </AppText>
+            </View>
+            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+              <AppText
+                testID="Profile-screen-email-test-id"
+                fontSize={14}
+                fontWeight={400}
+                style={styles.textInfo}
+              >
+                {profileInfo.Email}
+              </AppText>
+            </View>
           </View>
         </ScrollView>
       </View>
@@ -148,7 +205,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
     height: "90%",
-    paddingLeft: 30,
+    paddingHorizontal: 5,
   },
   viewProfileInfo: {
     height: "15%",
@@ -165,17 +222,17 @@ const styles = StyleSheet.create({
   },
   textView: {
     height: WINDOW_HEIGHT * 0.08,
-    width: "90%",
-    backgroundColor: themeColors.profileInputBgColor,
+    width: "100%",
+    // // backgroundColor: themeColors.profileInputBgColor,
     margin: 10,
     justifyContent: "center",
-    paddingLeft: 20,
+    paddingHorizontal: 5,
     borderRadius: 6,
-    shadowColor: "rgba(0, 0, 0, 0.160784)",
-    shadowOffset: { width: -2, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 20,
+    // shadowColor: "rgba(0, 0, 0, 0.160784)",
+    // shadowOffset: { width: -2, height: 4 },
+    // shadowOpacity: 0.1,
+    // shadowRadius: 3,
+    // elevation: 20,
   },
 
   textViewWrapper: {
@@ -204,6 +261,7 @@ const styles = StyleSheet.create({
   },
   label: {
     lineHeight: 24,
+    color: "black",
   },
   spinnerTextStyle: {
     color: "#FFF",
