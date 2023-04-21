@@ -1,7 +1,15 @@
-import { Pressable, Text, TextInput, View, StyleSheet } from "react-native";
+import {
+  Pressable,
+  Text,
+  TextInput,
+  View,
+  StyleSheet,
+  ScrollView,
+  KeyboardAvoidingView,
+} from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import IconAnt from "react-native-vector-icons/AntDesign";
+import Icon from "react-native-vector-icons/Entypo";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -9,6 +17,8 @@ import { useState } from "react";
 import Checkbox from "expo-checkbox";
 import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
+import AppButton from "../Buttons/AppButton";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
   setModalSaveHidden: (arg: boolean) => void;
@@ -114,32 +124,41 @@ const SaveAsFavoriteCard = ({
               justifyContent: "space-evenly",
             }}
           >
-            <Pressable
-              testID="btn-close-modal-test-id"
-              hitSlop={20}
+            <View
               style={{
-                alignSelf: "flex-end",
-                height: 15,
-                width: 15,
-                marginRight: 5,
-                justifyContent: "flex-start",
-              }}
-              onPress={() => setModalSaveHidden(false)}
-            >
-              <IconAnt name="close" size={18} />
-            </Pressable>
-
-            <Text
-              style={{
+                flexDirection: "row",
                 alignSelf: "center",
-                fontSize: 16,
-                fontWeight: "400",
+                width: "50%",
+                justifyContent: "space-around",
               }}
             >
-              SauveGarder
-            </Text>
+              <View style={{ justifyContent: "center" }}>
+                <Icon name="save" size={18} />
+              </View>
+              <AppText
+                fontSize={18}
+                fontWeight={600}
+                style={{
+                  alignSelf: "center",
+                  fontSize: 16,
+                  fontWeight: "400",
+                  width: "70%",
+                }}
+              >
+                SauveGarder
+              </AppText>
+            </View>
+            <View style={{ alignSelf: "center", width: "90%" }}>
+              <AppText
+                fontWeight={400}
+                fontSize={14}
+                style={{ textAlign: "center" }}
+              >
+                Enregisterz cette pizza pour vos favoris
+              </AppText>
+            </View>
             <TextInput
-              placeholder="my Pizza1"
+              placeholder="Nom de la pizza"
               textAlign="left"
               style={{
                 padding: 10,
@@ -155,32 +174,32 @@ const SaveAsFavoriteCard = ({
               onChangeText={(text: any) => setInputState(text)}
             />
             {inputError ? showError() : <></>}
-            <Pressable
-              style={[
-                sellingType == "delivery"
-                  ? { backgroundColor: themeColors.yellowGold }
-                  : { backgroundColor: themeColors.yellowGold },
-                {
-                  width: 295,
-                  height: 48,
-                  borderRadius: 6,
-                  alignSelf: "center",
-                  justifyContent: "center",
-                },
-              ]}
-              onPress={() => doSaveAsFavorite()}
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-around",
+                width: "90%",
+                alignItems: "center",
+                alignSelf: "center",
+              }}
             >
-              <Text
-                style={{
-                  alignSelf: "center",
-                  fontSize: 20,
-                  fontWeight: "700",
-                  lineHeight: 24,
-                }}
-              >
-                Confirmer
-              </Text>
-            </Pressable>
+              <AppButton
+                onPress={() => setModalSaveHidden(false)}
+                title="Annuler"
+                style={styles.btnCancelPressable}
+                fontSize={16}
+                fontWeigth={700}
+                textColor={themeColors.TextColor}
+              />
+              <AppButton
+                onPress={() => doSaveAsFavorite()}
+                title="Sauvegarder"
+                style={styles.btnSavePressable}
+                fontSize={16}
+                fontWeigth={700}
+                textColor={themeColors.TextColor}
+              />
+            </View>
           </View>
         </View>
       )}
@@ -201,6 +220,34 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     borderColor: "black",
     borderWidth: 2,
+  },
+  btnSavePressable: {
+    alignSelf: "center",
+    justifyContent: "center",
+    backgroundColor: themeColors.yellowGold,
+    bottom: 0,
+    borderRadius: 9,
+    borderColor: themeColors.yellowGold,
+    borderStyle: "solid",
+    alignItems: "center",
+    marginTop: 15,
+    borderWidth: 2,
+    width: "45%",
+    height: WINDOW_HEIGHT * 0.065,
+  },
+  btnCancelPressable: {
+    alignSelf: "center",
+    justifyContent: "center",
+    backgroundColor: "#F0F0F0",
+    bottom: 0,
+    borderRadius: 9,
+    borderColor: "#F0F0F0",
+    borderStyle: "solid",
+    alignItems: "center",
+    marginTop: 15,
+    borderWidth: 2,
+    width: "45%",
+    height: WINDOW_HEIGHT * 0.065,
   },
   storeWrapper: {
     height: 100,

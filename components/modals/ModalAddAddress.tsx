@@ -83,7 +83,9 @@ const ModalAddAddress = ({
         })
         .catch((error) => {
           console.log(error);
-        });
+        }).finally(() => {
+          setModelHiddenAddAddress(false)
+        })
     } else {
       const token = await getFromSecureStorage("token");
 
@@ -112,7 +114,9 @@ const ModalAddAddress = ({
         })
         .catch((error) => {
           console.log(error);
-        });
+        }).finally(() => {
+          setModelHiddenAddAddress(false)
+        })
     }
   };
   const getAddressFromApi = () => {

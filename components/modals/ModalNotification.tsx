@@ -23,7 +23,7 @@ const ModalNotification = ({ title, message, setShowSuccess }: props) => {
           {title}
         </AppText>
         <AppText fontSize={14} color="black" style={styles.text}>
-          {message}
+          {message} 
         </AppText>
       </View>
       <IconClose
@@ -36,9 +36,8 @@ const ModalNotification = ({ title, message, setShowSuccess }: props) => {
 };
 const styles = StyleSheet.create({
   container: {
-    width: "70%",
+    width: "80%",
     backgroundColor: "#E1F2EE",
-    height: 20,
     position: "absolute",
     zIndex: 2,
     justifyContent: "space-evenly",

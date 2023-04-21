@@ -41,13 +41,24 @@ const CardStore = ({ currentStore }: CStore) => {
   return (
     <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
       <View style={styles.storeWrapper}>
-        <View style={{ width: "20%", margin: 15 }}>
+        <View
+          style={{
+            width: 50,
+            height: 50,
+            margin: 15,
+            backgroundColor: "#FEBF3F",
+            justifyContent: "center",
+            borderRadius: 500,
+            alignItems : "center"
+          }}
+        >
           <Image
-            source={require("./../../assets/pin-store.png")}
+            source={require("./../../assets/PickupIcon.png")}
             style={{
-              height: "100%",
-              width: "100%",
+              height: "50%",
+              width: "50%",
               resizeMode: "contain",
+              alignSelf: "center",
             }}
           />
         </View>
@@ -95,6 +106,7 @@ const styles = StyleSheet.create({
     height: 100,
     width: "100%",
     flexDirection: "row",
+    alignItems : "center"
   },
 });
 export default CardStore;

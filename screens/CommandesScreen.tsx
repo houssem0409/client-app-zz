@@ -14,6 +14,7 @@ import { useIsFocused } from "@react-navigation/native";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import AnimatedLottieView from "lottie-react-native";
+import PanierHeader from "../components/headers/PanierHeader";
 
 export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -91,20 +92,10 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           setShowError={setShowError}
         />
       ) : null}
-      <Pressable
-        testID="commandes-screen-go-back-btn-test-id"
-        style={{
-          height: "8%",
-          width: "100%",
-          justifyContent: "flex-end",
-          marginLeft: 10,
-          marginTop: 20,
-        }}
-        onPress={() => navigation.goBack()}
-      >
-        <Icon name="left" size={20} color="black" />
-      </Pressable>
+   <View style={{height : "10%"}}>
 
+    <PanierHeader title='Commandes'/>
+   </View>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{
@@ -112,15 +103,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
             width: "100%",
           }}
         >
-          <View testID="commandes-screen-on-the-way-head-test-id">
-            <AppText
-              fontSize={22}
-              fontWeight={700}
-              style={{ alignSelf: "center" }}
-            >
-              Commandes
-            </AppText>
-          </View>
+         
           {loading ? (
             <AnimatedLottieView
               source={require("./../assets/lottie-animations/LoadingAnimation.json")}

@@ -62,7 +62,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
       }}
     >
       <View style={styles.container}>
-        {newListCheese?.length ? (
+        {newListCheese?.length > 0 ? (
           newListCheese?.map((c: Topping, index: any) => (
             <View key={index}>
               <Pressable

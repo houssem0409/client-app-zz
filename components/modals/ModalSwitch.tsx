@@ -78,11 +78,11 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
       >
         <View
           style={{
-            height: 248,
-            width: 339,
+            height: 200,
+            width: 350,
             backgroundColor: "white",
             marginBottom: "70%",
-            borderRadius: 6,
+            borderRadius: 16,
             justifyContent: "space-evenly",
           }}
         >
@@ -95,8 +95,8 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
                 marginTop: 20,
               }}
             >
-              <IconAnt name="warning" size={16} />
-              Warning
+              <IconAnt name="warning" size={16} /> {"  "}
+              Attention
             </AppText>
           </View>
           <View style={{ flex: 1, width: "80%", alignSelf: "center" }}>
@@ -108,10 +108,12 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
                 marginTop: 20,
                 textAlign: "center",
               }}
+              fontSize={14}
+              fontWeight={400}
             >
               Êtes-vous sûr de passer en{" "}
-              {sellingType == "delivery" ? "pickup" : "delivery"} !vous perdrez
-              votre commande
+              {sellingType == "delivery" ? "pickup" : "delivery"} ?vous perdrez
+              votre commande!
             </AppText>
           </View>
           <View
@@ -123,8 +125,8 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
           >
             <Pressable
               style={{
-                width: "25%",
-                height: "50%",
+                width: "40%",
+                height: "60%",
                 backgroundColor: "#F0F0F0",
                 justifyContent: "center",
                 alignItems: "center",
@@ -132,12 +134,12 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
               }}
               onPress={() => doDisAgree()}
             >
-              <AppText>Non</AppText>
+              <AppText>Annuler</AppText>
             </Pressable>
             <Pressable
               style={{
-                width: "25%",
-                height: "50%",
+                width: "40%",
+                height: "60%",
                 backgroundColor: themeColors.yellowGold,
                 justifyContent: "center",
                 alignItems: "center",
@@ -145,7 +147,7 @@ const ModalSwitch = ({ setModalSwitch }: props) => {
               }}
               onPress={() => doAggree()}
             >
-              <AppText>Oui</AppText>
+              <AppText>Confirmer</AppText>
             </Pressable>
           </View>
         </View>

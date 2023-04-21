@@ -40,7 +40,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
 
   const handleSheetChanges = useCallback((index: number) => {}, []);
 
-  const snapPoints = useMemo(() => ["12%", "25%", "50%"], []);
+  const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
 
   const doGetAllStores = () => {
     getAllStores()
@@ -139,7 +139,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
-        style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.2%"  }}
+        style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.5%"  }}
       >
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (

@@ -62,7 +62,9 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       })
       .catch((error) => {
         console.log(error);
-      });
+      }).finally(() => {
+        navigation.goBack()
+      })
   };
 
   useEffect(() => {}, []);

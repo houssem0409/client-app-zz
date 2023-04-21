@@ -2,9 +2,10 @@ import React from "react";
 import { Text, StyleSheet, View, Pressable, ScrollView } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
-import IconClose from "react-native-vector-icons/AntDesign";
+import IconDelete from "react-native-vector-icons/MaterialCommunityIcons";
 import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
 import { useSelector, useStore } from "react-redux";
+import CloseIcon from "react-native-vector-icons/AntDesign";
 
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
@@ -36,10 +37,49 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
       <View style={[styles.container]}>
-        <View style={{ alignSelf: "flex-end", marginBottom: 15 }}>
-          <Pressable onPress={() => setModelHiddenAddress(false)}>
-            <Text>Fermer</Text>
-          </Pressable>
+        <View
+          style={{
+            width: "98%",
+            justifyContent: "flex-start",
+            alignSelf: "center",
+            height: "8%",
+            borderRadius: 15,
+            borderStyle: "solid",
+            borderColor: themeColors.TextColor,
+            backgroundColor: "white",
+            padding: 10,
+          }}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+            }}
+          >
+            <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
+            <View style={{ flex: 1, height: 0 }}>
+              <View
+                style={{
+                  flex: 1,
+                  width: "40%",
+                  borderColor: "rgba(60, 60, 67, 0.3)",
+                  borderWidth: 2,
+                  height: 0,
+                  alignSelf: "center",
+                  marginBottom: 5,
+                }}
+              />
+              <View style={{ alignSelf: "center", height: 50 }}>
+                <AppText fontSize={18}>Favoris</AppText>
+              </View>
+            </View>
+            <Pressable
+              style={{ flex: 1, alignItems: "flex-end" }}
+              onPress={() => setModelHiddenAddress(false)}
+            >
+              <CloseIcon name="close" size={24} />
+            </Pressable>
+          </View>
         </View>
         <View style={{ height: "70%", marginTop: 5 }}>
           <ScrollView showsVerticalScrollIndicator={false}>
@@ -51,24 +91,38 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                       testID="pizza-fav-title-test-id"
                       style={styles.PizzaTitle}
                     >
-                      <View style={{ width: "90%", flexDirection: "row" }}>
+                      <View style={{ width: "80%", flexDirection: "row" }}>
                         <Icon name="star" size={18} />
                         <Text style={styles.textPizzaTitle}>
                           {prod?.description}
                         </Text>
                       </View>
                       <Pressable
-                        style={{ width: "10%" }}
+                        style={{
+                          width: 30,
+                          height: 30,
+                          borderRadius: 500,
+                          backgroundColor: "white",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
                         onPress={() => removeFromFavorite(prod)}
                       >
-                        <IconClose name="closecircleo" size={22} />
+                        <IconDelete name="delete" size={22} />
                       </Pressable>
                     </View>
                     <View
                       testID="pizza-description-test-id"
                       style={styles.PizzaDetailsView}
                     >
-                      <View style={{ width: "85%" }}>
+                      <View
+                        style={{
+                          width: "85%",
+                          alignSelf: "flex-end",
+                          justifyContent: "flex-end",
+                          paddingLeft: 20,
+                        }}
+                      >
                         <Text style={styles.pizzaQuantity}>
                           {prod?.quantity} X {prod.name} {prod.size}
                         </Text>
@@ -106,7 +160,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                   fontWeight={400}
                   style={{ textAlign: "center" }}
                 >
-                  ajouter vos meilleurs compositions ici
+                  sauvegarder vos meilleurs compositions ici
                 </AppText>
               </View>
             )}
@@ -127,17 +181,17 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
     backgroundColor: "white",
-    padding: 10,
   },
 
   favoritePizzaWrapper: {
-    width: "100%",
+    width: "95%",
     alignSelf: "center",
     backgroundColor: themeColors.favoriteCardColor,
     justifyContent: "space-evenly",
     borderRadius: 9,
     borderColor: themeColors.primaryColor,
     borderWidth: 2,
+    marginHorizontal: 10,
   },
   PizzaTitle: {
     display: "flex",
@@ -145,7 +199,8 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "space-between",
     alignItems: "center",
-    marginLeft: 8,
+    marginHorizontal: 8,
+    paddingRight: 10,
   },
   textPizzaTitle: { fontSize: 18, fontWeight: "500", marginLeft: 5 },
   PizzaDetailsView: {

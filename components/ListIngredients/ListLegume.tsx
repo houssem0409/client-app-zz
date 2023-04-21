@@ -61,7 +61,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
       }}
     >
       <View style={styles.container}>
-        {newListVegtables ? (
+        {newListVegtables.length > 0 ? (
           newListVegtables?.map((c: Topping, index: any) => (
             <View key={index}>
               <Pressable

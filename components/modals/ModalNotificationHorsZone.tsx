@@ -5,9 +5,11 @@ import IconClose from "react-native-vector-icons/AntDesign";
 import { useEffect } from "react";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
+import AppButton from "../Buttons/AppButton";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
-    setShowModal: (args: boolean) => void;
+  setShowModal: (args: boolean) => void;
 }
 const ModalNotificationHorsZone = ({ setShowModal }: props) => {
   return (
@@ -28,15 +30,16 @@ const ModalNotificationHorsZone = ({ setShowModal }: props) => {
       >
         <View
           style={{
-            height: 208,
-            width: 339,
+            height: 182,
+            width: 376,
             backgroundColor: "white",
             marginBottom: "90%",
-            borderRadius: 6,
+            borderRadius: 16,
             justifyContent: "space-evenly",
+            
           }}
         >
-          <View style={{ flex: 0.5 }}>
+          <View style={{ flex: 1 }}>
             <AppText
               color="red"
               fontSize={16}
@@ -45,15 +48,15 @@ const ModalNotificationHorsZone = ({ setShowModal }: props) => {
                 marginTop: 20,
               }}
             >
-              <IconAnt name="warning" size={16} />
-              Warning
+              <IconAnt name="warning" size={16} style={{ marginRight: 5 }} />{"  "}
+              Attention!!
             </AppText>
           </View>
-          <View style={{ flex: 1, width: "60%", alignSelf: "center" }}>
+          <View style={{ flex: 1, width: "90%", alignSelf: "center" }}>
             <AppText
               color="black"
               fontWeight={400}
-              fontSize={16}
+              fontSize={14}
               style={{
                 alignSelf: "center",
                 justifyContent: "center",
@@ -67,22 +70,18 @@ const ModalNotificationHorsZone = ({ setShowModal }: props) => {
           <View
             style={{
               flex: 1,
-              flexDirection: "row",
-              justifyContent: "space-around",
+              justifyContent: "flex-start",
             }}
           >
-            <Pressable
-              style={{
-                width: "25%",
-                height: "50%",
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-              }}
-              onPress={() => setShowModal(false)}
-            >
-              <AppText>D'accord</AppText>
-            </Pressable>
+             <AppButton
+                onPress={() => setShowModal(false)}
+                title="Fermer"
+                style={styles.btnSavePressable}
+                fontSize={16}
+                fontWeigth={700}
+                textColor={themeColors.TextColor}
+              />
+           
           </View>
         </View>
       </View>
@@ -106,6 +105,19 @@ const styles = StyleSheet.create({
   },
   text: {
     color: "black",
+  },
+  btnSavePressable: {
+    alignSelf: "center",
+    justifyContent: "center",
+    backgroundColor: themeColors.yellowGold,
+    bottom: 0,
+    borderRadius: 9,
+    borderColor: themeColors.yellowGold,
+    borderStyle: "solid",
+    alignItems: "center",
+    borderWidth: 2,
+    width: "85%",
+    height: "80%",
   },
 });
 

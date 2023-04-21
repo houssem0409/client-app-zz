@@ -166,7 +166,7 @@ const HomeHeader = ({ showTotal }: props) => {
                   fontWeight={700}
                   style={styles.WalletTotalText}
                 >
-                  {sold == 0 ? "0.000 DT" : convertToShortNumber(sold)}
+                  {sold == 0 ? "0.000" : convertToShortNumber(sold)}
                 </AppText>
                 <AppText
                   fontSize={8}

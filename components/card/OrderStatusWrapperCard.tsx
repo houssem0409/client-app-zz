@@ -229,7 +229,7 @@ const OrderStatusWrapperCard = () => {
               fontWeight={700}
               style={styles.OrderStatusActiveDescription}
             >
-              Order Placed
+              Commande placée
             </AppText>
           </View>
         </View>
@@ -249,7 +249,7 @@ const OrderStatusWrapperCard = () => {
             )}
           </View>
           <AppText fontSize={16} fontWeight={400}>
-            Order is Accepted
+            La commande est acceptée
           </AppText>
         </View>
         <View testID="status3" style={styles.OrderStatusLine}>
@@ -269,7 +269,7 @@ const OrderStatusWrapperCard = () => {
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
-              Order is being prepared
+              En cours de préparation
             </AppText>
           </View>
         </View>
@@ -290,7 +290,7 @@ const OrderStatusWrapperCard = () => {
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
-              Ready
+            Prête à être livré
             </AppText>
           </View>
         </View>
@@ -311,7 +311,7 @@ const OrderStatusWrapperCard = () => {
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
-              Picked
+              Prise en charge par le livreur
             </AppText>
           </View>
         </View>
@@ -332,7 +332,7 @@ const OrderStatusWrapperCard = () => {
           </View>
           <View>
             <AppText fontSize={16} fontWeight={400}>
-              Delivered
+             La commande est livré
             </AppText>
           </View>
         </View>
