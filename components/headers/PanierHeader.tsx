@@ -5,10 +5,25 @@ import Icon from "react-native-vector-icons/AntDesign";
 import IconPhone from "react-native-vector-icons/FontAwesome";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 
 const PanierHeader = ({ title }: any) => {
   const navigation: any = React.useContext(NavigationContext);
-
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
+  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+  function convertToShortNumber(num: number): string {
+    if (num >= 1000 && num < 1000000) {
+      return (num / 1000).toFixed(1) + "k";
+    } else if (num >= 1000000 && num < 1000000000) {
+      return (num / 1000000).toFixed(1) + "m";
+    } else if (num >= 1000000000 && num < 1000000000000) {
+      return (num / 1000000000).toFixed(1) + "b";
+    } else {
+      return num.toString();
+    }
+  }
   return (
     <View
       style={{
@@ -32,7 +47,9 @@ const PanierHeader = ({ title }: any) => {
         }}
         onPress={() => {
           title == "Commande placée" &&
-          navigation.goBack();
+          navigation.navigate("Commandes", {
+            screen: "CommandeScreen",
+          });
 
           title == "Suivi de commande"  && navigation.goBack();
           title == "Panier" &&
@@ -56,7 +73,7 @@ const PanierHeader = ({ title }: any) => {
           {title}
         </AppText>
       </View>
-      {title == "Panier" ? (
+      {title == "Panier" && stateStatus.toUpperCase() != ""  ? (
         <Pressable
           style={{
             height: "100%",
@@ -82,7 +99,7 @@ const PanierHeader = ({ title }: any) => {
               <AppText
                 style={{ alignSelf: "center", justifyContent: "center" }}
               >
-                4,700
+                 {sold == 0 ? "0.000" : convertToShortNumber(sold)}
               </AppText>
             </View>
             <View style={{ height: "100%", width: "30%" }}>
