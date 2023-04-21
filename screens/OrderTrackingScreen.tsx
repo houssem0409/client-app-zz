@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
@@ -12,10 +12,13 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import { cancelOrderStatus } from "../services/Order.service";
+import { cancelOrderRefund, cancelOrderStatus } from "../services/Order.service";
 import PanierHeader from "../components/headers/PanierHeader";
 import AppText from "../components/Buttons/AppText";
-
+interface CStatus {
+  date: string;
+  status: string;
+}
 export const OrderTrackingScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState(false);
   const [errorCancel, setErrorCancel] = useState(false);
@@ -25,13 +28,15 @@ export const OrderTrackingScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.invoiceSlice.product
   );
 
-  
+  const [cancelled, setCancelled] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
   const cancelOrder = async () => {
     const token = await getFromSecureStorage("token");
 
-    cancelOrderStatus(
-      { Status: OrderStatus.CANCELED },
+    cancelOrderRefund(
       token,
       state?.order?.Order?.id
     )
@@ -48,6 +53,9 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         console.log("error catch cancelling", error);
       });
   };
+
+  console.log(Boolean(cancelled));
+
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {success ? (
@@ -69,7 +77,10 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           <PanierHeader title="Suivi de commande" />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
-          <OrderStatusWrapperCard />
+          <OrderStatusWrapperCard
+            cancelled={cancelled}
+            setCancelled={setCancelled}
+          />
         </View>
 
         <View
@@ -78,12 +89,25 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         >
           <ContactWrapperCard />
         </View>
-        <View
-          testID="btn-cancel-wrapper-test-id"
-          style={styles.CancelOrderWrapper}
-        >
-          <AppText fontSize={14} fontWeight={500} color="#FF8686" style={{textAlign : "center"}}>Annuler la commande</AppText>
-        </View>
+        {!Boolean(cancelled) ? (
+          <Pressable
+            onPress={cancelOrder}
+            disabled={Boolean(cancelled) ? true : false}
+            testID="btn-cancel-wrapper-test-id"
+            style={styles.CancelOrderWrapper}
+          >
+            <AppText
+              fontSize={14}
+              fontWeight={500}
+              color="#FF8686"
+              style={{ textAlign: "center" }}
+            >
+              Annuler la commande
+            </AppText>
+          </Pressable>
+        ) : (
+          <></>
+        )}
       </View>
     </View>
   );
@@ -147,7 +171,12 @@ const styles = StyleSheet.create({
     borderColor: "#707070",
     borderStyle: "solid",
   },
-  CancelOrderWrapper: { height: "5%", width: "50%" , justifyContent : "center"  , alignSelf : "center" },
+  CancelOrderWrapper: {
+    height: "5%",
+    width: "50%",
+    justifyContent: "center",
+    alignSelf: "center",
+  },
   CancelOrderBtn: {
     height: 55,
     width: "90%",

@@ -2,6 +2,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import React, { useEffect } from "react";
 import ChatScreen from "../screens/ChatScreen";
+import { CommandesScreen } from "../screens/CommandesScreen";
 import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
 import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
 import { PanierScreen } from "../screens/PanierScreen";
@@ -101,7 +102,7 @@ export function RootPanierCycle() {
         component={ValidPayementScreen}
         options={{ headerShown: false }}
       />
-      <StackInnerPanier.Screen
+      {/* <StackInnerPanier.Screen
         name="OrderAccepted"
         component={OrderAcceptedScreen}
         options={{ headerShown: false }}
@@ -115,7 +116,30 @@ export function RootPanierCycle() {
         name="Chat"
         component={ChatScreen}
         options={{ headerShown: false }}
+      /> */}
+    </StackInnerPanier.Navigator>
+  );
+}
+
+export function RootCommandeCycle() {
+  return (
+    <StackInnerPanier.Navigator initialRouteName="CommandeScreen">
+      <StackInnerPanier.Screen
+        name="CommandeScreen"
+        component={CommandesScreen}
+        options={{ headerShown: false }}
       />
+      <StackInnerPanier.Screen
+        name="AcceptedScreen"
+        component={OrderAcceptedScreen}
+        options={{ headerShown: false }}
+      />
+      <StackInnerPanier.Screen
+        name="TrackingScreen"
+        component={OrderTrackingScreen}
+        options={{ headerShown: false }}
+      />
+  
     </StackInnerPanier.Navigator>
   );
 }

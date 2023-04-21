@@ -14,7 +14,7 @@ interface CStatus {
   status: string;
 }
 
-const OrderStatusWrapperCard = () => {
+const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -42,6 +42,7 @@ const OrderStatusWrapperCard = () => {
     status: "",
   });
 
+
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -50,6 +51,20 @@ const OrderStatusWrapperCard = () => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token).then((response) => {
       if (response.success) {
+        console.log("ttttt", response.content.order.status);
+
+        if (
+          response.content.order.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.CANCELED)
+          ) != "undefined"
+        ) {
+          setCancelled(
+            response.content.order.status.find(
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
+            )
+          );
+        }
         if (
           response.content.order.status.find(
             (status) =>
@@ -131,6 +146,18 @@ const OrderStatusWrapperCard = () => {
       if (data.orderId == state.Order.id) {
         if (
           data?.status.find(
+            (status) => toUpper(status?.status) == toUpper(OrderStatus.CANCELED)
+          ) != "undefined"
+        ) {
+          setCancelled(
+            data?.status.find(
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
+            )
+          );
+        }
+        if (
+          data?.status.find(
             (status) =>
               toUpper(status?.status) == toUpper(OrderStatus.NOTASSIGNED)
           ) != "undefined"
@@ -206,137 +233,166 @@ const OrderStatusWrapperCard = () => {
 
   return (
     <View>
-   
-      <View style={styles.OrderStatusView}>
-        <View testID="status1" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            {notAssigned != undefined ? (
-              <View style={styles.OrderStatusCircleActive}></View>
-            ) : (
-              <View style={styles.OrderStatusInactiveCircle}></View>
-            )}
-            {notAssigned?.status != "" ? (
-              <Text style={styles.OrderStatusActiveTimeText}>
-                {notAssigned?.date.split("T")[1].substring(0, 5)}
-              </Text>
-            ) : (
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            )}
-          </View>
-          <View>
-            <AppText
-              fontSize={16}
-              fontWeight={700}
-              style={styles.OrderStatusActiveDescription}
-            >
-              Commande placée
-            </AppText>
+      {cancelled != undefined ? (
+        <View style={styles.OrderStatusView}>
+          <View testID="status1" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {cancelled != undefined ? (
+                <View style={styles.OrderStatusCancelCircle}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {notAssigned?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {cancelled?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
+            <View>
+              <AppText
+                fontSize={16}
+                fontWeight={700}
+                style={styles.OrderStatusActiveDescription}
+              >
+                La commande est annulée
+              </AppText>
+            </View>
           </View>
         </View>
-        <View testID="status2" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            {assigned != undefined ? (
-              <View style={styles.OrderStatusCircleActive}></View>
-            ) : (
-              <View style={styles.OrderStatusInactiveCircle}></View>
-            )}
-            {assigned?.status != "" ? (
-              <Text style={styles.OrderStatusActiveTimeText}>
-                {assigned?.date.split("T")[1].substring(0, 5)}
-              </Text>
-            ) : (
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            )}
+      ) : (
+        <View style={styles.OrderStatusView}>
+          <View testID="status1" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {notAssigned != undefined ? (
+                <View style={styles.OrderStatusCircleActive}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {notAssigned?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {notAssigned?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
+            <View>
+              <AppText
+                fontSize={16}
+                fontWeight={700}
+                style={styles.OrderStatusActiveDescription}
+              >
+                Commande placée
+              </AppText>
+            </View>
           </View>
-          <AppText fontSize={16} fontWeight={400}>
-            La commande est acceptée
-          </AppText>
-        </View>
-        <View testID="status3" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            {confirmedStatus != undefined ? (
-              <View style={styles.OrderStatusCircleActive}></View>
-            ) : (
-              <View style={styles.OrderStatusInactiveCircle}></View>
-            )}
-            {confirmedStatus?.status != "" ? (
-              <Text style={styles.OrderStatusActiveTimeText}>
-                {confirmedStatus?.date.split("T")[1].substring(0, 5)}
-              </Text>
-            ) : (
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            )}
-          </View>
-          <View>
+          <View testID="status2" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {assigned != undefined ? (
+                <View style={styles.OrderStatusCircleActive}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {assigned?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {assigned?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
             <AppText fontSize={16} fontWeight={400}>
-              En cours de préparation
+              La commande est acceptée
             </AppText>
           </View>
+          <View testID="status3" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {confirmedStatus != undefined ? (
+                <View style={styles.OrderStatusCircleActive}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {confirmedStatus?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {confirmedStatus?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
+            <View>
+              <AppText fontSize={16} fontWeight={400}>
+                En cours de préparation
+              </AppText>
+            </View>
+          </View>
+          <View testID="status4" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {readyStatus != undefined ? (
+                <View style={styles.OrderStatusCircleActive}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {readyStatus?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {readyStatus?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
+            <View>
+              <AppText fontSize={16} fontWeight={400}>
+                Prête à être livré
+              </AppText>
+            </View>
+          </View>
+          <View testID="status5" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {pickedUp != undefined ? (
+                <View style={styles.OrderStatusCircleActive}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {pickedUp?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {pickedUp?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
+            <View>
+              <AppText fontSize={16} fontWeight={400}>
+                Prise en charge par le livreur
+              </AppText>
+            </View>
+          </View>
+          <View testID="status5" style={styles.OrderStatusLine}>
+            <View style={styles.OrderStatusTimeCircleWrapper}>
+              {delivered != undefined ? (
+                <View style={styles.OrderStatusCircleActive}></View>
+              ) : (
+                <View style={styles.OrderStatusInactiveCircle}></View>
+              )}
+              {delivered?.status != "" ? (
+                <Text style={styles.OrderStatusActiveTimeText}>
+                  {delivered?.date.split("T")[1].substring(0, 5)}
+                </Text>
+              ) : (
+                <Text style={styles.OrderStatusActiveTimeText}></Text>
+              )}
+            </View>
+            <View>
+              <AppText fontSize={16} fontWeight={400}>
+                La commande est livré
+              </AppText>
+            </View>
+          </View>
         </View>
-        <View testID="status4" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            {readyStatus != undefined ? (
-              <View style={styles.OrderStatusCircleActive}></View>
-            ) : (
-              <View style={styles.OrderStatusInactiveCircle}></View>
-            )}
-            {readyStatus?.status != "" ? (
-              <Text style={styles.OrderStatusActiveTimeText}>
-                {readyStatus?.date.split("T")[1].substring(0, 5)}
-              </Text>
-            ) : (
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            )}
-          </View>
-          <View>
-            <AppText fontSize={16} fontWeight={400}>
-            Prête à être livré
-            </AppText>
-          </View>
-        </View>
-        <View testID="status5" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            {pickedUp != undefined ? (
-              <View style={styles.OrderStatusCircleActive}></View>
-            ) : (
-              <View style={styles.OrderStatusInactiveCircle}></View>
-            )}
-            {pickedUp?.status != "" ? (
-              <Text style={styles.OrderStatusActiveTimeText}>
-                {pickedUp?.date.split("T")[1].substring(0, 5)}
-              </Text>
-            ) : (
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            )}
-          </View>
-          <View>
-            <AppText fontSize={16} fontWeight={400}>
-              Prise en charge par le livreur
-            </AppText>
-          </View>
-        </View>
-        <View testID="status5" style={styles.OrderStatusLine}>
-          <View style={styles.OrderStatusTimeCircleWrapper}>
-            {delivered != undefined ? (
-              <View style={styles.OrderStatusCircleActive}></View>
-            ) : (
-              <View style={styles.OrderStatusInactiveCircle}></View>
-            )}
-            {delivered?.status != "" ? (
-              <Text style={styles.OrderStatusActiveTimeText}>
-                {delivered?.date.split("T")[1].substring(0, 5)}
-              </Text>
-            ) : (
-              <Text style={styles.OrderStatusActiveTimeText}></Text>
-            )}
-          </View>
-          <View>
-            <AppText fontSize={16} fontWeight={400}>
-             La commande est livré
-            </AppText>
-          </View>
-        </View>
-      </View>
+      )}
     </View>
   );
 };
@@ -385,6 +441,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#707070",
     borderStyle: "solid",
+  },
+  OrderStatusCancelCircle: {
+    height: 22,
+    width: 22,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#707070",
+    borderStyle: "solid",
+    backgroundColor: themeColors.cancelOrder,
   },
 });
 

@@ -32,9 +32,7 @@ const PanierHeader = ({ title }: any) => {
         }}
         onPress={() => {
           title == "Commande placée" &&
-            navigation.navigate("RootTabPanierCycleHome", {
-              screen: "PanierHome",
-            });
+          navigation.goBack();
 
           title == "Suivi de commande"  && navigation.goBack();
           title == "Panier" &&

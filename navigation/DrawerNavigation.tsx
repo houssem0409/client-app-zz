@@ -19,7 +19,7 @@ import {
 } from "@react-navigation/drawer";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { onSocketDisconnect } from "../utils/socket/socketEvents";
-import { RootWallet } from "./InnerStackNavigation";
+import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 
 const Drawer = createDrawerNavigator();
 
@@ -141,7 +141,7 @@ function DrawerNavigation({ navigation }: any) {
         <Drawer.Screen
           name="Commandes"
           options={{ drawerLabel: "Commandes" }}
-          component={CommandesScreen}
+          component={RootCommandeCycle}
         />
       ) : null}
 

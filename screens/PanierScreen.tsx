@@ -23,6 +23,8 @@ import { getAllStores, transferToStore } from "../services/Store.service";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import LottieView from "lottie-react-native";
+import Icon from "react-native-vector-icons/AntDesign";
+
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Address from "../utils/interfaces/Address";
 import ModalNotificationHorsZone from "../components/modals/ModalNotificationHorsZone";
@@ -53,6 +55,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
+  const [payementSuccess , setPayementSuccess] = useState<boolean>(false)
   const [selectedAddress, setSelectedAddress] = useState<Address>();
   const store = useStore() as Store;
 
@@ -216,7 +219,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement", modePayement);
+              finally{
+                setPayementSuccess(true)
+                setTimeout(() => {
+                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
+                } , 3000)
+                
+              }
             }
           })
           .catch((error) => {
@@ -287,7 +296,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement", modePayement);
+              finally{
+                setPayementSuccess(true)
+                setTimeout(() => {
+                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
+                } , 3000)
+              }
             }
           })
           .catch((error) => {
@@ -298,6 +312,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       return;
     }
   };
+
+  console.log(payementSuccess);
+  
 
   const orderWithoutWallet = async (): Promise<void> => {
     if (statusUser == "") {
@@ -382,7 +399,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement", modePayement);
+              finally{
+                setPayementSuccess(true)
+                setTimeout(() => {
+                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
+                } , 3000)
+              }
             }
           })
           .catch((error) => {
@@ -458,7 +480,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   error
                 );
               }
-              navigation.navigate("ValidPayement", modePayement);
+              finally{
+                setPayementSuccess(true)
+                setTimeout(() => {
+                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
+                } , 3000)
+              }
             }
           })
           .catch((error) => {
@@ -640,6 +667,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     setProductListState(state);
     doGetProfileInfo();
     getTheNearestStore();
+
+    return () => setPayementSuccess(false)
   }, [isFocused]);
 
   const viderPanier = (): void => {
@@ -653,6 +682,33 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   };
   return (
+    <View style={{ flex: 1, backgroundColor: "white" }}>
+     {payementSuccess ? 
+     (
+      <View
+      testID="ValidPayement-container-test-id"
+      style={{
+        height: "100%",
+        width: "100%",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Icon name="checkcircle" size={68} color={themeColors.validPayement} />
+      {modePayement ? (
+        <AppText fontSize={18} fontWeight={700}>
+          Order Placed successfuly
+        </AppText>
+      ) : (
+        <AppText fontSize={18} fontWeight={700}>
+          Payement effectué avec succès
+        </AppText>
+      )}
+    </View>
+
+     ): (
+
+
     <View style={{ flex: 1, backgroundColor: "white" }}>
 
       <View testID="PanierScreen-container-test-id" style={styles.container}>
@@ -893,6 +949,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           <ModalNotificationHorsZone setShowModal={setErrorZone} />
         </Modal>
       </View>
+    </View>
+     )}
     </View>
   );
 };

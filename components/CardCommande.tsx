@@ -96,9 +96,9 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
     } catch (error) {
       console.log("errorrrr ---------------", error);
     } finally {
-      navigation.navigate("RootTabPanierCycleHome", {
-        screen: "OrderAccepted",
-      });
+      navigation.navigate(
+      "AcceptedScreen"
+      );
     }
   };
 

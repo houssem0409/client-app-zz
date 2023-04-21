@@ -6,6 +6,12 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 import FactureCardItem from "./card/FactureCardItem";
 import Pizza from "../utils/interfaces/Pizza";
+import QRCode from "react-native-qrcode-svg";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import getInvoiceHtml from "../utils/getInvoiceHtml";
+import * as FileSystem from "expo-file-system";
+import { shareAsync } from "expo-sharing";
+import * as Print from "expo-print";
 
 interface CStore {
   currentStore: {
@@ -83,6 +89,31 @@ interface props {
 }
 
 const Facture = ({ order, setModalHidden }: props) => {
+   console.log(order?.order?.Order?.id);
+   console.log(order?.order?.Order?.isPaid);
+   
+  const printToFile = async () => {
+    const { uri } = await Print.printToFileAsync({
+      html: getInvoiceHtml(
+        order?.order?.Orderline?.product,
+        order?.order?.Order?.deliveryFees,
+        order?.order?.Order?.totalCost,
+        order?.order?.Order?.orderNumber,
+        order?.order?.Order?.id
+      ),
+    });
+
+    const pdfName = `${uri.slice(0, uri.lastIndexOf("/") + 1)}invoice_${
+      order?.order?.orderNumber
+    }.pdf`;
+
+    await FileSystem.moveAsync({
+      from: uri,
+      to: pdfName,
+    });
+
+    await shareAsync(pdfName, { UTI: ".pdf", mimeType: "application/pdf" });
+  };
   return (
     <View style={[styles.container]}>
       <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
@@ -116,7 +147,7 @@ const Facture = ({ order, setModalHidden }: props) => {
             alignItems: "center",
           }}
         >
-          <Pressable>
+          <Pressable onPress={() => printToFile()}>
             <AppText fontSize={12} style={{ marginRight: 5 }}>
               Télécharger
             </AppText>
@@ -146,7 +177,7 @@ const Facture = ({ order, setModalHidden }: props) => {
                 Livraison
               </AppText>
               <AppText fontSize={20} fontWeight={400}>
-                3000
+                {order?.order?.Order?.deliveryFees} 000
               </AppText>
             </View>
             <View
@@ -188,9 +219,12 @@ const Facture = ({ order, setModalHidden }: props) => {
           alignSelf: "center",
         }}
       >
-        <Image
-          style={{ height: "100%", width: "100%", resizeMode: "contain" }}
-          source={require("./../assets/QRcode.png")}
+        <QRCode
+          value={`${order?.order?.Order?.id}`}
+          size={WINDOW_HEIGHT * 0.22}
+          color="black"
+          ecl="L"
+          backgroundColor={themeColors.whiteColor}
         />
       </View>
     </View>

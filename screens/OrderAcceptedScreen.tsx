@@ -1,10 +1,11 @@
 import { NavigationContext } from "@react-navigation/native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image, Modal, Pressable } from "react-native";
 import { useSelector } from "react-redux";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
+import QRCode from "react-native-qrcode-svg";
 
 import Facture from "../components/Facture";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -14,8 +15,16 @@ import { themeColors } from "../utils/Theme/Colors";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import { cancelOrderStatus } from "../services/Order.service";
+import { cancelOrderRefund, cancelOrderStatus, getOrderHistoryById } from "../services/Order.service";
 import PanierHeader from "../components/headers/PanierHeader";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import socket from "../utils/socket/socket";
+import { toUpper } from "lodash";
+interface CStatus {
+  date: string;
+  status: string;
+}
+
 export const OrderAcceptedScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
 
@@ -28,15 +37,19 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.invoiceSlice.product
   );
 
+  console.log("state" , state);
+  
+
   const cancelOrder = async (): Promise<void> => {
     const token = await getFromSecureStorage("token");
 
-    cancelOrderStatus(
-      { Status: OrderStatus.CANCELED },
+    cancelOrderRefund(
       token,
       state?.order?.Order?.id
     )
       .then((response) => {
+        console.log(" hhhhhh",response);
+        
         if (!response?.success) {
           setErrorCancel(true);
           setErrorMessage("error while canceling order");
@@ -49,7 +62,59 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
         console.log("error catch cancelling", error);
       });
   };
+  const [cancelled, setCancelled] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
+
+  const stateOrder = useSelector(
+    (state: Storage) => state.entities.invoiceSlice.product.order
+  );
+
+  const doGetOrderHistoryById = async () => {
+    const token = await getFromSecureStorage("token");
+    getOrderHistoryById(stateOrder.Order.id, token).then((response) => {
+      if (response.success) {
+        console.log("ttttt", response.content.order.status);
+
+        if (
+          response.content.order.status.find(
+            (status) => toUpper(status.status) == toUpper(OrderStatus.CANCELED)
+          ) != "undefined"
+        ) {
+          setCancelled(
+            response.content.order.status.find(
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
+            )
+          );
+        }
+       
+      }
+    });
+  };
+
+  useEffect(() => {
+    doGetOrderHistoryById();
+    socket.on("OrderStatusHistoryUpdate", (data) => {
+      if (data.orderId == stateOrder.Order.id) {
+        if (
+          data?.status.find(
+            (status) => toUpper(status?.status) == toUpper(OrderStatus.CANCELED)
+          ) != "undefined"
+        ) {
+          setCancelled(
+            data?.status.find(
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
+            )
+          );
+        }
+        
+      }
+    });
+  }, []);
   return (
     <View
       testID="OrderAccepted-container-test-id"
@@ -79,10 +144,14 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
         </View>
 
         <View style={styles.ImageQRcodeWrapper}>
-          <Image
-            style={styles.ImageQRcode}
-            source={require("./../assets/QRcode.png")}
-          />
+        <QRCode
+          
+          value={`${state?.order?.Order?.id}`}
+          size={WINDOW_HEIGHT * 0.22}
+          color="black"
+          ecl="L"
+          backgroundColor={themeColors.whiteColor}
+        />
         </View>
         <AppButton
           testID="open-facture-test-id"
@@ -92,6 +161,7 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
           fontSize={20}
           fontWeigth={700}
         />
+        {!Boolean(cancelled) ? (
         <Pressable onPress={cancelOrder}>
           <AppText
             color={themeColors.cancelOrderText}
@@ -102,6 +172,10 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
             Annuler la commande
           </AppText>
         </Pressable>
+
+        ) : (
+          <></>
+        )}
       </View>
 
       <View testID="modal-test-id">
@@ -187,7 +261,7 @@ const styles = StyleSheet.create({
   TrackOrderText: { fontSize: 20, fontWeight: "700" },
   TrackOrderImageWrapper: { height: 60, width: 60 },
   TrackOrderImage: { height: "100%", width: "100%", resizeMode: "contain" },
-  ImageQRcodeWrapper: { height: "25%", width: "100%" },
+  ImageQRcodeWrapper: { height: "25%", width: "100%" , alignSelf : "center" , justifyContent : 'center' , alignItems : "center" },
   ImageQRcode: { height: "100%", width: "100%", resizeMode: "contain" },
   FactureButton: {
     height: 48,

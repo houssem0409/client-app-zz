@@ -1,7 +1,13 @@
 import { NavigationContext } from "@react-navigation/native";
-import React from "react";
+import { toUpper } from "lodash";
+import React, { useEffect, useState } from "react";
 import { Image, Pressable, Text, View, StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
+import { getOrderHistoryById } from "../../services/Order.service";
+import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import Pizza from "../../utils/interfaces/Pizza";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
@@ -54,6 +60,7 @@ interface COrder {
 const OrderAcceptedCard = ({ order }: COrder) => {
   const navigation: any = React.useContext(NavigationContext);
 
+
   return (
     <View testID="OrderAccepted-test-id">
       <View style={styles.OrderAcceptedTitleWrapper}>
@@ -90,7 +97,7 @@ const OrderAcceptedCard = ({ order }: COrder) => {
       <Pressable
         testID="btn-track-order-test-id"
         style={styles.OrderAcceptedButtonTrack}
-        onPress={() => navigation.navigate("OrderTracking")}
+        onPress={() => navigation.navigate("TrackingScreen")}
       >
         <Text style={styles.TrackOrderText}>SuivI de commande</Text>
         <View style={styles.TrackOrderImageWrapper}>

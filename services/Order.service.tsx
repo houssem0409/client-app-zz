@@ -225,3 +225,29 @@ export const cancelOrderStatus = (
       };
     });
 };
+
+export const cancelOrderRefund = (
+  token: string,
+  id: string
+): Promise<DataFromFetchType> => {
+  return fetch(`${API}/Wallet/${id}/refund`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  })
+    .then((response: Response) => {
+      return response.json();
+    })
+    .catch((error: Error) => {
+      console.log(error);
+      return {
+        success: false,
+        message: "problème de connexion ! ",
+        status: 500,
+        content: {},
+      };
+    });
+};

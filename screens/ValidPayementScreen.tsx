@@ -12,7 +12,7 @@ export const ValidPayementScreen = ({ route }) => {
 
   useEffect(() => {
     const timer: ReturnType<typeof setTimeout> = setTimeout(() => {
-      navigation.navigate("OrderAccepted");
+      navigation.navigate("Commandes" , {screen : "AcceptedScreen"});
     }, 3000);
 
     return () => {

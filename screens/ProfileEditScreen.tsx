@@ -1,5 +1,5 @@
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, ScrollView, Text } from "react-native";
@@ -41,6 +41,15 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
+   const [fullName , setFullName] = useState<string>("")
+   const [email , setEmail] = useState<string>("")
+
+
+  const [initialeValues , setInitialValues] = useState({
+    fullName: route.params.FullName,
+    email: route.params.Email,
+  })
+  const isFocused = useIsFocused();
 
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
@@ -62,12 +71,21 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       })
       .catch((error) => {
         console.log(error);
-      }).finally(() => {
-        navigation.goBack()
       })
+      .finally(() => {
+        navigation.goBack();
+      });
   };
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    console.log("tess");
+    console.log(route.params.FullName);
+    
+    setInitialValues({fullName : route?.params?.FullName , email : route?.params?.Email })
+
+  }, [route.params , isFocused , setInitialValues ]);
+  console.log("dddfff",fullName);
+  
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
@@ -85,7 +103,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
             justifyContent: "center",
             paddingHorizontal: 5,
             borderBottomColor: "#F3F3F3",
-            borderBottomWidth : 0.2
+            borderBottomWidth: 0.2,
           }}
         >
           <Pressable
@@ -174,10 +192,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
             <Formik
               validationSchema={infoProfileValidationSchema}
               validateOnMount
-              initialValues={{
-                fullName: route.params.FullName ? route.params.FullName : "",
-                email: route.params.Email ? route.params.Email : "",
-              }}
+              initialValues={initialeValues}
               onSubmit={async (values) => {
                 const phone = await getFromSecureStorage("phoneNumber");
                 doAddProfileInfo({
@@ -215,16 +230,35 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                           >
                             Nom et Prénom
                           </AppText>
-
-                          <AppTextInput
-                            testID="input-fullname-test-id"
-                            textAlignVertical="center"
-                            placeholder="Nom et Prénom"
-                            inputStyle={styles.textinput}
-                            onChangeText={handleChange("fullName")}
-                            onBlur={() => handleBlur("fullName")}
-                            value={values.fullName}
-                          />
+                          <View
+                            style={{
+                              flexDirection: "row",
+                              marginTop: 10,
+                              height: WINDOW_HEIGHT * 0.08,
+                              width: "100%",
+                              justifyContent: "space-between",
+                              borderStyle: "solid",
+                              alignItems: "center",
+                              borderRadius: 10,
+                              borderWidth: 1,
+                              alignSelf: "center",
+                              borderColor: "#F5F5F5",
+                              backgroundColor: "#FDFDFD",
+                            }}
+                          >
+                            <AppTextInput
+                              testID="input-fullname-test-id"
+                              textAlignVertical="center"
+                              placeholder="Nom et Prénom"
+                              inputStyle={styles.textinput}
+                              onChangeText={handleChange("fullName")}
+                              onBlur={() => handleBlur("fullName")}
+                              value={values.fullName}
+                            />
+                            <Pressable style={{ width: "10%" }} onPress={() => handleChange("fullName")("")}>
+                              <Icon name="close" size={18} />
+                            </Pressable>
+                          </View>
                           {errors.fullName && touched.fullName && (
                             <Text
                               testID="text-error-name-id"
@@ -259,15 +293,35 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                           >
                             Email
                           </AppText>
-                          <AppTextInput
-                            testID="email-test-id"
-                            textAlignVertical="center"
-                            placeholder="Email"
-                            inputStyle={styles.textinput}
-                            onChangeText={handleChange("email")}
-                            onBlur={() => handleBlur("email")}
-                            value={values.email}
-                          />
+                          <View
+                            style={{
+                              flexDirection: "row",
+                              marginTop: 10,
+                              height: WINDOW_HEIGHT * 0.08,
+                              width: "100%",
+                              justifyContent: "space-between",
+                              borderStyle: "solid",
+                              alignItems: "center",
+                              borderRadius: 10,
+                              borderWidth: 1,
+                              alignSelf: "center",
+                              borderColor: "#F5F5F5",
+                              backgroundColor: "#FDFDFD",
+                            }}
+                          >
+                            <AppTextInput
+                              testID="email-test-id"
+                              textAlignVertical="center"
+                              placeholder="Email"
+                              inputStyle={styles.textinput}
+                              onChangeText={handleChange("email")}
+                              onBlur={() => handleBlur("email")}
+                              value={values.email}
+                            />
+                            <Pressable style={{ width: "10%" }} onPress={() => handleChange("email")("")}>
+                              <Icon name="close" size={18} />
+                            </Pressable>
+                          </View>
                           {errors.email && touched.email && (
                             <Text
                               testID="text-error-email-id"
@@ -345,13 +399,8 @@ const styles = StyleSheet.create({
   textinput: {
     height: WINDOW_HEIGHT * 0.08,
     width: "100%",
-    borderStyle: "solid",
-    borderRadius: 10,
-    borderWidth: 2,
     alignSelf: "center",
-    marginTop: 10,
     padding: 10,
-    borderColor: "#A5A5A5",
   },
   submitadresse: {
     fontSize: 20,
