@@ -47,16 +47,18 @@ const PanierHeader = ({ title }: any) => {
         }}
         onPress={() => {
           title == "Commande placée" &&
-          navigation.navigate("Commandes", {
-            screen: "CommandeScreen",
-          });
+            navigation.navigate("Commandes", {
+              screen: "CommandeScreen",
+            });
 
-          title == "Suivi de commande"  && navigation.goBack();
+          title == "Suivi de commande" && navigation.goBack();
           title == "Panier" &&
             navigation.navigate("RootPizzaCycle", {
               screen: "Home",
             });
-            title == "Commandes" && navigation.goBack();
+          title == "Commandes" &&  navigation.navigate("RootPizzaCycle", {
+            screen: "Home",
+          });
         }}
       >
         <Icon name="left" size={24} color="black" />
@@ -73,7 +75,7 @@ const PanierHeader = ({ title }: any) => {
           {title}
         </AppText>
       </View>
-      {title == "Panier" && stateStatus.toUpperCase() != ""  ? (
+      {title == "Panier" && stateStatus.toUpperCase() != "" ? (
         <Pressable
           style={{
             height: "100%",
@@ -99,7 +101,7 @@ const PanierHeader = ({ title }: any) => {
               <AppText
                 style={{ alignSelf: "center", justifyContent: "center" }}
               >
-                 {sold == 0 ? "0.000" : convertToShortNumber(sold)}
+                {sold == 0 ? "0.000" : convertToShortNumber(sold)}
               </AppText>
             </View>
             <View style={{ height: "100%", width: "30%" }}>

@@ -19,7 +19,9 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
-
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
@@ -39,73 +41,73 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   return (
     <View>
       <View style={styles.container}>
-      {sold < totalCoast ? (
-      <Pressable
-      onPress={() => navigation.navigate('RootWallet')}
-      style={[
-        !modePayement
-          ? {
-              backgroundColor: "rgba(254, 191, 63, 0.5)",
-              borderWidth: 2,
-              borderStyle: "solid",
-            }
-          : { backgroundColor: "rgba(254, 191, 63, 0.5);" },
-        styles.cashContainer,
-      ]}
-    >
-      <View style={styles.textContainer}>
-     
-          <AppText
-            fontWeight={700}
-            fontSize={12}
-            style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
+        {sold < totalCoast ? (
+          <Pressable
+            onPress={() => {
+              stateStatus.toUpperCase() != ""
+                ? navigation.navigate("RootWallet")
+                : navigation.navigate("Login");
+            }}
+            style={[
+              !modePayement
+                ? {
+                    backgroundColor: "rgba(254, 191, 63, 0.5)",
+                    borderWidth: 2,
+                    borderStyle: "solid",
+                  }
+                : { backgroundColor: "rgba(254, 191, 63, 0.5);" },
+              styles.cashContainer,
+            ]}
           >
-            Recharger
-          </AppText>
-      
-      </View>
-      <View style={styles.iconContainer}>
-        <Image
-          style={{ height: "60%", width: "60%", resizeMode: "contain" }}
-          source={require("./../../assets/noun-wallet-icon.png")}
-        />
-      </View>
-    </Pressable>
-      ):
-      (
-        <Pressable
-        onPress={() => walletPay()}
-        style={[
-          !modePayement
-            ? {
-                backgroundColor: "#E1F2EE",
-                borderColor: "#159B7B",
-                borderWidth: 2,
-                borderStyle: "solid",
-              }
-            : { backgroundColor: "#E1F2EE" },
-          styles.cashContainer,
-        ]}
-      >
-        <View style={styles.textContainer}>
-            <AppText
-              fontWeight={700}
-              fontSize={12}
-              style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
-            >
-              Payer par wallet
-            </AppText>
-      
-        </View>
-        <View style={styles.iconContainer}>
-          <Image
-            style={{ height: "60%", width: "60%", resizeMode: "contain" }}
-            source={require("./../../assets/noun-wallet-icon.png")}
-          />
-        </View>
-      </Pressable>
-      )}
-  
+            <View style={styles.textContainer}>
+              <AppText
+                fontWeight={700}
+                fontSize={12}
+                style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
+              >
+                Recharger
+              </AppText>
+            </View>
+            <View style={styles.iconContainer}>
+              <Image
+                style={{ height: "60%", width: "60%", resizeMode: "contain" }}
+                source={require("./../../assets/noun-wallet-icon.png")}
+              />
+            </View>
+          </Pressable>
+        ) : (
+          <Pressable
+            onPress={() => walletPay()}
+            style={[
+              !modePayement
+                ? {
+                    backgroundColor: "#E1F2EE",
+                    borderColor: "#159B7B",
+                    borderWidth: 2,
+                    borderStyle: "solid",
+                  }
+                : { backgroundColor: "#E1F2EE" },
+              styles.cashContainer,
+            ]}
+          >
+            <View style={styles.textContainer}>
+              <AppText
+                fontWeight={700}
+                fontSize={12}
+                style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
+              >
+                Payer par wallet
+              </AppText>
+            </View>
+            <View style={styles.iconContainer}>
+              <Image
+                style={{ height: "60%", width: "60%", resizeMode: "contain" }}
+                source={require("./../../assets/noun-wallet-icon.png")}
+              />
+            </View>
+          </Pressable>
+        )}
+
         <Pressable
           onPress={() => cashPay()}
           style={[
@@ -121,7 +123,11 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
           ]}
         >
           <View style={styles.textContainer}>
-            <AppText fontWeight={700} fontSize={12} style={{ lineHeight: 16 , textAlign : "center" , width : "100%"}}>
+            <AppText
+              fontWeight={700}
+              fontSize={12}
+              style={{ lineHeight: 16, textAlign: "center", width: "100%" }}
+            >
               Payer à la livraison
             </AppText>
           </View>
