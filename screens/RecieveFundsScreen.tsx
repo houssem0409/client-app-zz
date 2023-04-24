@@ -53,7 +53,6 @@ function RecieveFundsScreen(): React.ReactElement {
     const getInitialRoute = async () => {
       const data = await getFromSecureStorage("publicKey");
       if (data) {
-        // console.log(JSON.parse(`{"publicKey": "${data}"}`));
         setPublicKey(`${data}`);
       }
     };

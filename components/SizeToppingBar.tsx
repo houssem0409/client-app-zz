@@ -17,15 +17,36 @@ interface props {
   sellingType: string;
   state: string;
   setModalFavoriteHidden: (args: boolean) => void;
+  screenName: string;
 }
 
 const SizeToppingBar = ({
   sellingType,
   state,
   setModalFavoriteHidden,
+  screenName,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
+
+  const goBackNav = () => {
+    
+
+
+    if(screenName == "PizzaOrder"){
+      navigation.navigate("RootPizzaCycle", { screen: "PizzaTopping" });
+    }else if(screenName == "PizzaTopping"){
+      navigation.navigate("RootPizzaCycle", { screen: "PizzaSize" });
+    }else if(screenName == "PizzaSize"){
+      navigation.navigate("RootPizzaCycle", { screen: "Home" });
+    }else{
+      null
+    }
+
+  
+  };
+
+  console.log(screenName);
 
   const resetStore = () => {
     try {
@@ -40,7 +61,7 @@ const SizeToppingBar = ({
   const price = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-console.log(price);
+  console.log(price);
 
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
@@ -66,7 +87,7 @@ console.log(price);
           ]}
         >
           <Pressable
-            onPress={() => navigation.goBack()}
+            onPress={goBackNav}
             style={{
               height: 40,
               width: 40,
@@ -105,13 +126,11 @@ console.log(price);
                 justifyContent: "center",
               }}
               onPress={() => resetStore()}
-
             >
               <ReToppingIcon
                 name="rotate-ccw"
                 size={20}
                 style={{ alignSelf: "center" }}
-                
               />
             </Pressable>
           )}
@@ -128,7 +147,9 @@ console.log(price);
             <View
               style={{ height: "100%", width: "60%", justifyContent: "center" }}
             >
-              <AppText style={{ alignSelf: "flex-end" }}>Prix: { totalPriceInHeader(price)}</AppText>
+              <AppText style={{ alignSelf: "flex-end" }}>
+                Prix: {totalPriceInHeader(price)}
+              </AppText>
             </View>
             <AppText
               fontSize={10}
@@ -159,11 +180,11 @@ console.log(price);
               }}
             >
               <AppText fontWeight={400}>
-                size : <AppText>{price[0]?.size.substring(0,1)}</AppText>
+                size : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
               </AppText>
               {state != "size" && (
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                )}
+                <Icon name="check" size={16} color={themeColors.checkColor} />
+              )}
             </View>
             <Pressable
               style={{
@@ -206,96 +227,6 @@ console.log(price);
           </Pressable>
         </View>
       </View>
-      {/* <View
-        style={{
-          height: "60%",
-          width: "25%",
-          alignSelf: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Pressable
-          style={{
-            height: 40,
-            width: 40,
-            backgroundColor: "#E1F2EE",
-            alignSelf: "center",
-            justifyContent: "center",
-            alignItems: "center",
-            borderRadius: 20,
-          }}
-          onPress={() => resetStore()}
-        >
-          <View
-            style={{
-              height: "50%",
-              width: "50%",
-              alignSelf: "center",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Image
-              style={{
-                height: "90%",
-                width: "90%",
-                resizeMode: "contain",
-                alignSelf: "center",
-              }}
-              source={require("./../assets/reset.png")}
-            />
-          </View>
-        </Pressable>
-      </View>
-      <View
-        style={[
-          { width: "75%", justifyContent: "space-evenly" },
-          styles.sizetopping,
-        ]}
-      >
-        <View style={{ display: "flex", flexDirection: "row" }}>
-          <Text
-            testID="size-text-click-test-id"
-            style={styles.sizeText}
-            onPress={() => {
-              setState("size");
-              navigation.navigate("PizzaSize");
-            }}
-          >
-            Size
-          </Text>
-          {state !== "size" && (
-            <Icon name="check" size={16} color={themeColors.checkColor} />
-          )}
-        </View>
-        <Text
-          style={[
-            state == "Topping"
-              ? {
-                  color: "black",
-                  fontSize: 12,
-                  lineHeight: 18,
-                  fontWeight: "700",
-                }
-              : { color: "#C1C1C1", fontWeight: "400" },
-            styles.toppingText,
-          ]}
-        >
-          Topping
-        </Text>
-        <Pressable
-          testID="btn-close-modal-test-id"
-          style={[
-            sellingType == "delivery"
-              ? { backgroundColor: themeColors.yellowGold }
-              : { backgroundColor: themeColors.yellowGold },
-            styles.iconWrapper,
-          ]}
-          onPress={() => setModalFavoriteHidden(true)}
-        >
-          <Icon name="star" size={22} color="white" />
-        </Pressable>
-      </View> */}
     </View>
   );
 };

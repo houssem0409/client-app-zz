@@ -171,6 +171,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               setModalFavoriteHidden={setModalFavoriteHidden}
               state="size"
               sellingType={sellingType}
+              screenName="PizzaSize"
             />
             <View style={{ height: "7%", width: "100%" }}>
               <AppText

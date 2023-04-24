@@ -102,6 +102,27 @@ function DrawerNavigation({ navigation }: any) {
         />
         <DrawerContentScrollView {...props}>
           <DrawerItemList {...props} />
+          <DrawerItem
+            label="Personnaliser"
+            allowFontScaling={true}
+            onPress={() => {
+              navigation.navigate("RootPizzaCycle", { screen: "PizzaSize" });
+            }}
+          />
+          <DrawerItem
+            label="Panier"
+            allowFontScaling={true}
+            onPress={() => {
+              navigation.navigate("Login");
+            }}
+          />
+              <DrawerItem
+            label="Compte"
+            allowFontScaling={true}
+            onPress={() => {
+              navigation.navigate("Login");
+            }}
+          />
           {stateStatus.toUpperCase() == "VALID" ||
           stateStatus.toUpperCase() == "BLOCKED" ? (
             <DrawerItem

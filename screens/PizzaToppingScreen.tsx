@@ -53,6 +53,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               setModalFavoriteHidden={setModalFavoriteHidden}
               state='topping'
               sellingType={sellingType}
+              screenName="PizzaTopping"
             />
 
             <View

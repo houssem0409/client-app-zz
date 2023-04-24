@@ -5,8 +5,8 @@ import {
   View,
   Pressable,
   Modal,
-  KeyboardAvoidingView,
   Animated,
+  KeyboardAvoidingView,
 } from "react-native";
 import Icon from "react-native-vector-icons/Entypo";
 import LottieView from "lottie-react-native";
@@ -61,7 +61,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.orderSlice.product
   );
 
-  console.log("ffff", productsOrder);
 
   const [position] = useState(new Animated.Value(0));
 
@@ -133,7 +132,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   }, []);
 
   return (
-    <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "100%" }}>
+    <KeyboardAvoidingView behavior="height" style={{ flex: 1 }}>
       <View style={{ height: "100%", flex: 1, backgroundColor: "white" }}>
         {animation ? (
           <View style={[styles.container]}>
@@ -183,6 +182,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   setModalFavoriteHidden={setModalFavoriteHidden}
                   state="order"
                   sellingType={sellingType}
+                  screenName="PizzaOrder"
                 />
                 <View
                   testID="Pizza-order-screen-ingrediants-composition-test-id"

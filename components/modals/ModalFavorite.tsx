@@ -10,6 +10,7 @@ import CloseIcon from "react-native-vector-icons/AntDesign";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
+import { NavigationContext } from "@react-navigation/native";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -19,6 +20,8 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
   const state = useSelector(
     (state: Storage) => state.entities.favoriteSlice.product
   );
+  const navigation: any = React.useContext(NavigationContext);
+
   const store = useStore() as Store;
 
   const removeFromFavorite = (prod) => {
@@ -29,6 +32,28 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
       });
     } catch (error) {
       console.log("errorrrr -------------", error);
+    }
+  };
+
+  const custum = (prod) => {
+    if (typeof prod == "object") {
+      try {
+        store.dispatch({
+          type: "basketSlice/delete",
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+      try {
+        store.dispatch({
+          type: "basketSlice/add",
+          payload: { selectedPizza: prod },
+        });
+        setModelHiddenAddress(false);
+        navigation.navigate("PizzaTopping");
+      } catch (error) {
+        console.log("error redux store", error);
+      }
     }
   };
   return (
@@ -85,8 +110,11 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
           <ScrollView showsVerticalScrollIndicator={false}>
             {state.length > 0 ? (
               state.map((prod: Pizza, index: any) => (
-                <View key={index} style={{ marginBottom: 10 }}>
-                  <Pressable style={styles.favoritePizzaWrapper}>
+                <Pressable key={index} style={{ marginBottom: 10 }}>
+                  <Pressable
+                    onPress={() => custum(prod)}
+                    style={styles.favoritePizzaWrapper}
+                  >
                     <View
                       testID="pizza-fav-title-test-id"
                       style={styles.PizzaTitle}
@@ -142,7 +170,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                       </View>
                     </View>
                   </Pressable>
-                </View>
+                </Pressable>
               ))
             ) : (
               <View

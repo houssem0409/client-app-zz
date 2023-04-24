@@ -41,7 +41,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-  console.log(REACT_NATIVE_API);
+  console.log(REACT_NATIVE_API , ENV_MODE);
 
   return (
     <View>
@@ -87,6 +87,17 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               await saveToSecureStorage("accountStatus", "Valid");
               setShowSuccess(true);
               setShowLoading(false);
+              try {
+                store.dispatch({
+                  type: "accountStatusSlice/setStatus",
+                  payload: { status: "Valid" },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
               try {
                 store.dispatch({
                   type: "accountStatusSlice/setStatus",

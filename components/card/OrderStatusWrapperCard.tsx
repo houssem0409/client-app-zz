@@ -43,6 +43,7 @@ const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
   });
 
 
+
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -51,7 +52,6 @@ const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token).then((response) => {
       if (response.success) {
-        console.log("ttttt", response.content.order.status);
 
         if (
           response.content.order.status.find(

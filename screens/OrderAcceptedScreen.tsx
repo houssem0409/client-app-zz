@@ -48,7 +48,6 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
       state?.order?.Order?.id
     )
       .then((response) => {
-        console.log(" hhhhhh",response);
         
         if (!response?.success) {
           setErrorCancel(true);
@@ -76,7 +75,6 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(stateOrder.Order.id, token).then((response) => {
       if (response.success) {
-        console.log("ttttt", response.content.order.status);
 
         if (
           response.content.order.status.find(

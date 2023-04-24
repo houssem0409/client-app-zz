@@ -66,31 +66,36 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             styles.wrapper,
           ]}
         >
-          <View style={{ height: 40, marginLeft: 5 }}>
-            <View>
-              <Text
-                testID="cheese-name"
-                style={{ fontWeight: "700", fontSize: 14 }}
+        <View style={{ height: 45, marginLeft: 5 }}>
+            <View style={{justifyContent : "center" }}>
+              <AppText
+                testID="legume-name"
+                style={{ fontWeight: "700", fontSize: 16 , lineHeight : 21 }}
+                fontSize={16}
+                fontWeight={700}
               >
                 {props?.toppingName}
-              </Text>
+              </AppText>
             </View>
             <View
               style={{
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
+                marginRight : 8,
               }}
             >
-              <Text style={{ fontWeight: "400", color: "black", fontSize: 10 }}>
-                {props?.portion} gr
-              </Text>
-              <Text
-                testID="cheese-price"
-                style={{ fontWeight: "700", fontSize: 14 }}
+              <AppText fontSize={14} fontWeight={400} style={{ fontWeight: "400", color: "black", fontSize: 14 , lineHeight : 21 }}>
+                {props?.portion}
+              </AppText>
+              <AppText
+                testID="legume-price"
+                fontSize={14}
+                fontWeight={700}
+                style={{ fontWeight: "700", fontSize: 14 , lineHeight : 21 }}
               >
                 {props?.price} dt
-              </Text>
+              </AppText>
             </View>
           </View>
         </View>
@@ -166,14 +171,14 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
 const styles = StyleSheet.create({
   container: {
     height: windowHeight * 0.24,
-    width: windowWidth * 0.3,
+    width: windowWidth * 0.35,
     marginLeft: 15,
     marginRight: 6,
     zIndex: 1,
   },
   wrapperVide: {
     height: windowHeight * 0.02,
-    width: windowWidth * 0.3,
+    width: windowWidth * 0.35,
     backgroundColor: "white",
     position: "absolute",
     zIndex: 2,
@@ -184,7 +189,7 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     height: windowHeight * 0.14,
-    width: windowWidth * 0.3,
+    width: windowWidth * 0.35,
     alignSelf: "center",
     position: "absolute",
     borderRadius: windowHeight * 0.02,

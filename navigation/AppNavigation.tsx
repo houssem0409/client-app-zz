@@ -12,11 +12,12 @@ import socket from "../utils/socket/socket";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
+import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 interface prop {
-  initialRoute : string
-  token : string
+  initialRoute: string;
+  token: string;
 }
-const AppNavigator = ({ initialRoute , token }: prop) => {
+const AppNavigator = ({ initialRoute, token }: prop) => {
   const store = useStore() as Store;
 
   socket.on("ClientUpdate", (data) => {
@@ -80,6 +81,11 @@ const AppNavigator = ({ initialRoute , token }: prop) => {
       <Stack.Screen
         name="TabNavigation"
         component={TabNavigation}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ProfileEdit"
+        component={ProfileEditScreen}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

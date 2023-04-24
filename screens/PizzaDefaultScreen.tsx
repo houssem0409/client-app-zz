@@ -38,7 +38,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
-        console.log("respowe ", response);
 
         if (response.success) {
           const targetElement = "PZZ_Start";

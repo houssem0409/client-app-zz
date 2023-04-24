@@ -563,7 +563,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           console.log("catch tarnsfer money error", error);
         });
     } else {
-      console.log("hhh", shortestLoaction);
 
       if (
         !Boolean(shortestLoaction?.publicKey) ||

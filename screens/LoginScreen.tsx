@@ -4,11 +4,29 @@ import React, { useEffect, useState } from "react";
 import { View, StyleSheet, ImageBackground } from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 
 function LoginScreen(): React.ReactElement {
   const [showLoading, setShowLoading] = useState<boolean>(false);
 
-  useEffect(() => {}, []);
+  const navigation: any = React.useContext(NavigationContext);
+
+  const state = useSelector(
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
+  );
+  const isFocused = useIsFocused();
+
+
+  useEffect(() => {
+    if (Boolean(state)) {
+
+      navigation.navigate("DrawerNavigation");
+    } else {
+
+      navigation.navigate("Login");
+    }
+  }, [state, isFocused]);
   return (
     <ImageBackground
       resizeMode="cover"

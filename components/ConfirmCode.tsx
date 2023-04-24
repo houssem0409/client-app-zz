@@ -66,7 +66,7 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
               try {
                 store.dispatch({
                   type: "accountStatusSlice/setStatus",
-                  payload: { status: "Valid" },
+                  payload: { status:  response.content.AccountStatus},
                 });
               } catch (error) {
                 console.log(

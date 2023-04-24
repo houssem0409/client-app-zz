@@ -52,7 +52,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const [isOn, setIsOn] = useState(false);
   const translateX = new Animated.Value(toggleValue ? 15 : -15);
 
-  console.log(toggleValue);
   
   const toggleSwitch = () => {
     if (orderState.length > 0) {

@@ -78,13 +78,10 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   };
 
   useEffect(() => {
-    console.log("tess");
-    console.log(route.params.FullName);
     
     setInitialValues({fullName : route?.params?.FullName , email : route?.params?.Email })
 
   }, [route.params , isFocused , setInitialValues ]);
-  console.log("dddfff",fullName);
   
   return (
     <View style={{ flex: 1 }}>

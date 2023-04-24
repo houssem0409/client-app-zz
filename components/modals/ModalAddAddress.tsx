@@ -13,6 +13,7 @@ import IconClose from "react-native-vector-icons/AntDesign";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { Polygon } from "react-native-maps";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -83,9 +84,10 @@ const ModalAddAddress = ({
         })
         .catch((error) => {
           console.log(error);
-        }).finally(() => {
-          setModelHiddenAddAddress(false)
         })
+        .finally(() => {
+          setModelHiddenAddAddress(false);
+        });
     } else {
       const token = await getFromSecureStorage("token");
 
@@ -114,9 +116,10 @@ const ModalAddAddress = ({
         })
         .catch((error) => {
           console.log(error);
-        }).finally(() => {
-          setModelHiddenAddAddress(false)
         })
+        .finally(() => {
+          setModelHiddenAddAddress(false);
+        });
     }
   };
   const getAddressFromApi = () => {
@@ -204,8 +207,7 @@ const ModalAddAddress = ({
       {showError && errorMessage()}
 
       <View style={styles.highContainer}>
-       
-        <View style={{  height: 40 }}>
+        <View style={{ height: 40 }}>
           <View
             style={{
               flex: 1,
@@ -268,14 +270,23 @@ const ModalAddAddress = ({
                     language: "fr",
                   }}
                 />
-                <View style={{height : 40 ,  width : 40 , justifyContent : "center" , position : "absolute" , zIndex : 4 , alignSelf : "flex-start" , right: 0  }}>
-
-                <IconClose
-                  name="close"
-                  size={18}
-                  style={{ alignSelf: "center", marginRight: 5 }}
-                  onPress={() => handleClearInput()}
-                />
+                <View
+                  style={{
+                    height: 40,
+                    width: 40,
+                    justifyContent: "center",
+                    position: "absolute",
+                    zIndex: 4,
+                    alignSelf: "flex-start",
+                    right: 0,
+                  }}
+                >
+                  <IconClose
+                    name="close"
+                    size={18}
+                    style={{ alignSelf: "center", marginRight: 5 }}
+                    onPress={() => handleClearInput()}
+                  />
                 </View>
               </View>
             </View>
@@ -295,6 +306,15 @@ const ModalAddAddress = ({
                     latitude: region.latitude,
                     longitude: region.longitude,
                   }}
+                />
+                <Polygon
+                  coordinates={[
+                    { latitude: 35.725603, longitude: 10.6188 },
+                    { latitude: 35.825603, longitude: 10.4288 },
+                    { latitude: 35.945603, longitude: 10.5998 },
+                    { latitude: 35.825603, longitude: 10.7288 },
+                  ]}
+                  fillColor="rgba(0, 200, 0, 0.5)"
                 />
               </MapView>
             </View>

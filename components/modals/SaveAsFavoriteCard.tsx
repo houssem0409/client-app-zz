@@ -66,144 +66,147 @@ const SaveAsFavoriteCard = ({
     );
   };
   return (
-    <View
-      testID="container-save-as-test-id"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-    >
-      {compositionSaved ? (
-        <View
-          style={{
-            height: "70%",
-            width: "90%",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: "50%",
-            alignSelf: "center",
-            marginBottom: "20%",
-          }}
-        >
+    <KeyboardAvoidingView behavior="height" style={{ flex: 1 }}>
+      <View
+        testID="container-save-as-test-id"
+        style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+      >
+        {compositionSaved ? (
           <View
             style={{
-              height: 248,
-              width: 339,
-              backgroundColor: "#FFFFFF",
-              marginBottom: "70%",
-              borderRadius: 6,
-              justifyContent: "space-evenly",
-            }}
-          >
-            <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
-            <AppText
-              fontSize={14}
-              fontWeight={700}
-              style={{ alignSelf: "center" }}
-            >
-              Composition sauvegarder{" "}
-            </AppText>
-          </View>
-        </View>
-      ) : (
-        <View
-          style={{
-            height: "70%",
-            width: "90%",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: "50%",
-            alignSelf: "center",
-            marginBottom: "20%",
-          }}
-        >
-          <View
-            style={{
-              height: 248,
-              width: 339,
-              backgroundColor: "#FFFFFF",
-              marginBottom: "70%",
-              borderRadius: 6,
-              justifyContent: "space-evenly",
+              height: "70%",
+              width: "90%",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: "50%",
+              alignSelf: "center",
+              marginBottom: "20%",
             }}
           >
             <View
               style={{
-                flexDirection: "row",
-                alignSelf: "center",
-                width: "50%",
-                justifyContent: "space-around",
+                height: 248,
+                width: 339,
+                backgroundColor: "#FFFFFF",
+                marginBottom: "70%",
+                borderRadius: 6,
+                justifyContent: "space-evenly",
               }}
             >
-              <View style={{ justifyContent: "center" }}>
-                <Icon name="save" size={18} />
-              </View>
+              <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
               <AppText
-                fontSize={18}
-                fontWeight={600}
+                fontSize={14}
+                fontWeight={700}
+                style={{ alignSelf: "center" }}
+              >
+                Composition sauvegarder{" "}
+              </AppText>
+            </View>
+          </View>
+        ) : (
+          <View
+            style={{
+              height: "70%",
+              width: "90%",
+
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: "50%",
+              alignSelf: "center",
+              marginBottom: "20%",
+            }}
+          >
+            <View
+              style={{
+                height: 248,
+                width: 339,
+                backgroundColor: "#FFFFFF",
+                marginBottom: "70%",
+                borderRadius: 6,
+                justifyContent: "space-evenly",
+              }}
+            >
+              <View
                 style={{
+                  flexDirection: "row",
                   alignSelf: "center",
-                  fontSize: 16,
-                  fontWeight: "400",
-                  width: "70%",
+                  width: "50%",
+                  justifyContent: "space-around",
                 }}
               >
-                SauveGarder
-              </AppText>
-            </View>
-            <View style={{ alignSelf: "center", width: "90%" }}>
-              <AppText
-                fontWeight={400}
-                fontSize={14}
-                style={{ textAlign: "center" }}
+                <View style={{ justifyContent: "center" }}>
+                  <Icon name="save" size={18} />
+                </View>
+                <AppText
+                  fontSize={18}
+                  fontWeight={600}
+                  style={{
+                    alignSelf: "center",
+                    fontSize: 16,
+                    fontWeight: "400",
+                    width: "70%",
+                  }}
+                >
+                  SauveGarder
+                </AppText>
+              </View>
+              <View style={{ alignSelf: "center", width: "90%" }}>
+                <AppText
+                  fontWeight={400}
+                  fontSize={14}
+                  style={{ textAlign: "center" }}
+                >
+                  Enregisterz cette pizza pour vos favoris
+                </AppText>
+              </View>
+              <TextInput
+                placeholder="Nom de la pizza"
+                textAlign="left"
+                style={{
+                  padding: 10,
+                  height: 48,
+                  width: 294,
+                  borderRadius: 6,
+                  borderWidth: 2,
+                  borderStyle: "solid",
+                  borderColor: "#707070",
+                  alignSelf: "center",
+                }}
+                value={InputState}
+                onChangeText={(text: any) => setInputState(text)}
+              />
+              {inputError ? showError() : <></>}
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-around",
+                  width: "90%",
+                  alignItems: "center",
+                  alignSelf: "center",
+                }}
               >
-                Enregisterz cette pizza pour vos favoris
-              </AppText>
-            </View>
-            <TextInput
-              placeholder="Nom de la pizza"
-              textAlign="left"
-              style={{
-                padding: 10,
-                height: 48,
-                width: 294,
-                borderRadius: 6,
-                borderWidth: 2,
-                borderStyle: "solid",
-                borderColor: "#707070",
-                alignSelf: "center",
-              }}
-              value={InputState}
-              onChangeText={(text: any) => setInputState(text)}
-            />
-            {inputError ? showError() : <></>}
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-around",
-                width: "90%",
-                alignItems: "center",
-                alignSelf: "center",
-              }}
-            >
-              <AppButton
-                onPress={() => setModalSaveHidden(false)}
-                title="Annuler"
-                style={styles.btnCancelPressable}
-                fontSize={16}
-                fontWeigth={700}
-                textColor={themeColors.TextColor}
-              />
-              <AppButton
-                onPress={() => doSaveAsFavorite()}
-                title="Sauvegarder"
-                style={styles.btnSavePressable}
-                fontSize={16}
-                fontWeigth={700}
-                textColor={themeColors.TextColor}
-              />
+                <AppButton
+                  onPress={() => setModalSaveHidden(false)}
+                  title="Annuler"
+                  style={styles.btnCancelPressable}
+                  fontSize={16}
+                  fontWeigth={700}
+                  textColor={themeColors.TextColor}
+                />
+                <AppButton
+                  onPress={() => doSaveAsFavorite()}
+                  title="Sauvegarder"
+                  style={styles.btnSavePressable}
+                  fontSize={16}
+                  fontWeigth={700}
+                  textColor={themeColors.TextColor}
+                />
+              </View>
             </View>
           </View>
-        </View>
-      )}
-    </View>
+        )}
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 const styles = StyleSheet.create({
