@@ -27,7 +27,6 @@ const DefaultPizzaList = ({
 
   const personaliserAction = (selectedPizza) => {
     if (typeof selectedPizza == "object") {
-      
       const objCopy = { ...selectedPizza };
       objCopy.quantity = 1;
       try {
@@ -43,7 +42,7 @@ const DefaultPizzaList = ({
     }
   };
 
-  const pizzaClick = (item : Pizza) => {
+  const pizzaClick = (item: Pizza) => {
     console.log(item);
     if (item?.name == "PZZ_Start") {
       personaliserAction(item);
@@ -76,14 +75,14 @@ const DefaultPizzaList = ({
               padding: 10,
               margin: 5,
               shadowColor: "#000",
-    
+
               shadowOffset: {
-                width: -2, height: 4
-          
+                width: -2,
+                height: 4,
               },
               shadowOpacity: 0.32,
               shadowRadius: 6,
-              
+
               elevation: 3,
             },
           ]}
@@ -97,7 +96,8 @@ const DefaultPizzaList = ({
             textAlign: "center",
           }}
         >
-          Pizza {item?.name == "PZZ_Start" ? "Personaliser" : item?.name.substring(4) }
+          Pizza{" "}
+          {item?.name == "PZZ_Start" ? "Personaliser" : item?.name.substring(4)}
         </Text>
       </Pressable>
     );

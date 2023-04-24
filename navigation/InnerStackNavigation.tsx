@@ -49,11 +49,7 @@ export function Root() {
         component={ProfileScreen}
         options={{ headerShown: false }}
       />
-      {/* <StackInner.Screen
-        name="ProfileEdit"
-        component={ProfileEditScreen}
-        options={{ headerShown: false }}
-      /> */}
+     
     </StackInner.Navigator>
   );
 }

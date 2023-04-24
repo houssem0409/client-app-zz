@@ -179,23 +179,26 @@ const DefaultPizzaCommande = ({
               >
                 <View style={{ flex: 0.5 }}></View>
                 <View style={{ flex: 2, justifyContent: "center" }}>
-                  <AppText fontSize={18} fontWeight={600} style={{ textAlign: "center" }}>
+                  <AppText
+                    fontSize={18}
+                    fontWeight={600}
+                    style={{ textAlign: "center" }}
+                  >
                     {" "}
                     Pizza {selectedPizza?.name?.substring(4)}
                   </AppText>
                 </View>
-                <View style={{justifyContent : "center" ,     flex: 0.5}}>
-                <Pressable
-                  style={styles.closebtn}
-                  onPress={() => {
-                    setModalHidden(false);
-                    setPizzaSize("Medium");
-                    dosetMyQuantity(1);
-                  }}
-                >
-                  <Icon name="close" size={18} />
-                </Pressable>
-
+                <View style={{ justifyContent: "center", flex: 0.5 }}>
+                  <Pressable
+                    style={styles.closebtn}
+                    onPress={() => {
+                      setModalHidden(false);
+                      setPizzaSize("Medium");
+                      dosetMyQuantity(1);
+                    }}
+                  >
+                    <Icon name="close" size={18} />
+                  </Pressable>
                 </View>
               </View>
               <View style={styles.defaultpizzawrapper}>

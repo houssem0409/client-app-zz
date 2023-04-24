@@ -20,6 +20,9 @@ import {
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { onSocketDisconnect } from "../utils/socket/socketEvents";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
+import { getPizzaBySize } from "../services/Pizza.service";
+import Pizza from "../utils/interfaces/Pizza";
+import Icon from "react-native-vector-icons/AntDesign";
 
 const Drawer = createDrawerNavigator();
 
@@ -54,6 +57,22 @@ function DrawerNavigation({ navigation }: any) {
   }, []);
 
   const CustomSidebarMenu = (props: any) => {
+    const [pizzaStart, setPizzaStart] = React.useState<Pizza>();
+
+    const getPizzaStart = () => {
+      getPizzaBySize("PZZ_Start", "Medium").then((response) => {
+        if (!response.status) {
+          console.log(response.message);
+        } else {
+          setPizzaStart(response.content.pizzas);
+        }
+      });
+    };
+
+    React.useEffect(() => {
+      getPizzaStart();
+    }, []);
+
     const disconnectClick = async () => {
       await deleteFromSecureStorage("token");
       await deleteFromSecureStorage("publicKey");
@@ -90,6 +109,29 @@ function DrawerNavigation({ navigation }: any) {
       navigation.navigate("Login");
     };
 
+    const PizzaStartAction = () => {
+      if (typeof pizzaStart == "object") {
+        try {
+          store.dispatch({
+            type: "basketSlice/delete",
+          });
+        } catch (error) {
+          console.log("error redux store", error);
+        }
+        try {
+          const objCopy = { ...pizzaStart };
+          objCopy.quantity = 1;
+          store.dispatch({
+            type: "basketSlice/add",
+            payload: { selectedPizza: objCopy },
+          });
+          navigation.navigate("RootPizzaCycle", { screen: "PizzaSize" });
+        } catch (error) {
+          console.log("error redux store", error);
+        }
+      }
+    };
+
     const stateStatus = useSelector(
       (state: Storage) => state.entities.accountStatusSlice.status
     );
@@ -104,29 +146,41 @@ function DrawerNavigation({ navigation }: any) {
           <DrawerItemList {...props} />
           <DrawerItem
             label="Personnaliser"
+            icon={({ color, size }) => (
+              <Icon name="close" size={size} color={color} />
+            )}
             allowFontScaling={true}
-            onPress={() => {
-              navigation.navigate("RootPizzaCycle", { screen: "PizzaSize" });
-            }}
+            onPress={() => PizzaStartAction()}
           />
           <DrawerItem
             label="Panier"
+            icon={({ color, size }) => (
+              <Icon name="close" size={size} color={color} />
+            )}
             allowFontScaling={true}
             onPress={() => {
-              navigation.navigate("Login");
+              navigation.navigate("RootTabPanierCycleHome", {
+                screen: "PanierHome",
+              });
             }}
           />
-              <DrawerItem
+          <DrawerItem
             label="Compte"
+            icon={({ color, size }) => (
+              <Icon name="close" size={size} color={color} />
+            )}
             allowFontScaling={true}
             onPress={() => {
-              navigation.navigate("Login");
+              navigation.navigate("RootTabHome", { screen: "Profile" });
             }}
           />
           {stateStatus.toUpperCase() == "VALID" ||
           stateStatus.toUpperCase() == "BLOCKED" ? (
             <DrawerItem
               label="Déconnexion"
+              icon={({ color, size }) => (
+                <Icon name="close" size={size} color={color} />
+              )}
               allowFontScaling={true}
               onPress={() => disconnectClick()}
             />
@@ -155,13 +209,23 @@ function DrawerNavigation({ navigation }: any) {
     >
       <Drawer.Screen
         name="tabnav"
-        options={{ drawerLabel: "Acceuil" }}
+        options={{
+          drawerLabel: "Acceuil",
+          drawerIcon: ({ focused, size }) => (
+            <Icon name="close" size={14} color={focused ? "blue" : "gray"} />
+          ),
+        }}
         component={TabNavigation}
       />
       {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
         <Drawer.Screen
           name="Commandes"
-          options={{ drawerLabel: "Commandes" }}
+          options={{
+            drawerLabel: "Commandes",
+            drawerIcon: ({ focused, size }) => (
+              <Icon name="close" size={14} color={focused ? "blue" : "gray"} />
+            ),
+          }}
           component={RootCommandeCycle}
         />
       ) : null}
@@ -169,7 +233,12 @@ function DrawerNavigation({ navigation }: any) {
       {status.toUpperCase() == "VALID" || status.toUpperCase() == "BLOCKED" ? (
         <Drawer.Screen
           name="RootWallet"
-          options={{ drawerLabel: "Wallet" }}
+          options={{
+            drawerLabel: "Wallet",
+            drawerIcon: ({ focused, size }) => (
+              <Icon name="close" size={14} color={focused ? "blue" : "gray"} />
+            ),
+          }}
           component={RootWallet}
         />
       ) : null}
