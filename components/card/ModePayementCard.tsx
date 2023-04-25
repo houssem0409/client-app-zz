@@ -150,7 +150,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
           }}
         >
           <IconExclamation
-            name="exclamationcircle"
+            name="exclamation"
             color={themeColors.InsufissantSoldeColor}
             size={14}
           />

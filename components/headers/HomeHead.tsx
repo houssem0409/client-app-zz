@@ -26,7 +26,8 @@ import { Animated, Button } from "react-native";
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import Icon from "react-native-vector-icons/MaterialIcons";
+import IconDelivery from "react-native-vector-icons/MaterialIcons";
+import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -52,31 +53,26 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const [isOn, setIsOn] = useState(false);
   const translateX = new Animated.Value(toggleValue ? 15 : -15);
 
-  
   const toggleSwitch = () => {
     if (orderState.length > 0) {
       setModalSwitch(true);
       // setToggleValue((current) => !toggleValue);
     } else {
-    setIsOn(!isOn);
-    Animated.spring(translateX, {
-      toValue: !toggleValue ? -15 : 15,
-      useNativeDriver: true,
-    }).start();
-    if (sellingType == "delivery") {
-      setSellingType("pickup");
-      setToggleValue(!toggleValue)
-      navigation.navigate("PizzaStore");
-
-
-    } else {
-      setSellingType("delivery");
-      setToggleValue(!toggleValue)
-      navigation.navigate("Home");
-
-
+      setIsOn(!isOn);
+      Animated.spring(translateX, {
+        toValue: !toggleValue ? -15 : 15,
+        useNativeDriver: true,
+      }).start();
+      if (sellingType == "delivery") {
+        setSellingType("pickup");
+        setToggleValue(!toggleValue);
+        navigation.navigate("PizzaStore");
+      } else {
+        setSellingType("delivery");
+        setToggleValue(!toggleValue);
+        navigation.navigate("Home");
+      }
     }
-  }
   };
   const delivery: string = "Delivery";
   const pickup: string = "Pickup";
@@ -204,7 +200,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       // setToggleValue((current) => !toggleValue);
     } else {
       setToggleValue((current) => !toggleValue);
-   
+
       if (!toggleValue) {
         navigation.navigate("PizzaStore");
         setSellingType("pickup");
@@ -264,56 +260,57 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 transform: [{ translateX }],
                 justifyContent: "center",
                 alignItems: "center",
-                position :"absolute",
-                marginLeft : 15
+                position: "absolute",
+                marginLeft: 10,
               },
             ]}
           />
-              {sellingType ==  "delivery" ? (
-                <Image
-                  style={{
-                    height: "40%",
-                    width: "40%",
-                    resizeMode: "contain",
-                    alignItems: "center",
-                  }}
-                  source={require("./../../assets/DeliveryIcon.png")}
-                />
-
-              ) : (
-                <Image
-                style={{
-                  height: "40%",
-                  width: "40%",
-                  resizeMode: "contain",
-                  alignItems: "center",
-                }}
-                source={require("./../../assets/deliveryModeIcon.png")}
-              />
-              )}
-                            {sellingType ==  "delivery" ? (
-
-              <Image
-                style={{
-                  height: "70%",
-                  width: "70%",
-                  resizeMode: "contain",
-                  alignItems: "center",
-                }}
-                source={require("./../../assets/PickupIcon.png")}
-              />)
-              : 
-              (
-                <Image
-                style={{
-                  height: "70%",
-                  width: "70%",
-                  resizeMode: "contain",
-                  alignItems: "center",
-                }}
-                source={require("./../../assets/store-pickup-icon.png")}
-              />
-              )}
+          {sellingType == "delivery" ? (
+            <IconDelivery
+              name="delivery-dining"
+              size={24}
+              color="white"
+              style={{
+                alignSelf: "center",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            />
+          ) : (
+            <IconDelivery
+              name="delivery-dining"
+              size={24}
+              color="black"
+              style={{
+                alignSelf: "center",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            />
+          )}
+          {sellingType == "delivery" ? (
+            <IconPickup
+              name="store"
+              size={24}
+              color="black"
+              style={{
+                alignSelf: "center",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            />
+          ) : (
+            <IconPickup
+              name="store"
+              size={24}
+              color="white"
+              style={{
+                alignSelf: "center",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            />
+          )}
         </TouchableOpacity>
       </View>
       <View style={styles.addressView}>
@@ -432,7 +429,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             >
               OK
             </AppText>
-            
           </Pressable>
         </View>
       ) : (

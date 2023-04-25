@@ -43,11 +43,11 @@ const ListAddress = ({
             )}
             <View style={{ marginTop: 15 }}>
               <AppText
-                fontSize={14}
-                fontWeight={700}
-                color={themeColors.grayBorderInput}
+                fontSize={16}
+                fontWeight={400}
+                color={themeColors.TextColor}
               >
-                autre adresses
+                Autre adresses
               </AppText>
               {data?.length > 0 ? (
                 data.map(
@@ -77,7 +77,7 @@ const ListAddress = ({
         title="Ajouter une adresse"
         style={styles.btnSavePressable}
         fontSize={16}
-        fontWeigth={700}
+        fontWeigth={600}
         textColor={themeColors.whiteColor}
       />
     </View>
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     borderWidth: 2,
     width: "100%",
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.075,
   },
 });
 export default ListAddress;

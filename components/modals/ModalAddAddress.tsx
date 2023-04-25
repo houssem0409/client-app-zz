@@ -207,20 +207,11 @@ const ModalAddAddress = ({
       {showError && errorMessage()}
 
       <View style={styles.highContainer}>
-        <View style={{ height: 40 }}>
-          <View
-            style={{
-              flex: 1,
-              width: "12%",
-              borderColor: "rgba(60, 60, 67, 0.3)",
-              borderWidth: 2,
-              height: 0,
-              alignSelf: "center",
-              marginBottom: 5,
-            }}
-          />
-          <View style={{ alignSelf: "center", height: 50 }}>
-            <AppText fontSize={18}>Ajouter une addresse</AppText>
+        <View style={{ height: 40, marginBottom: 10 }}>
+          <View style={{ alignSelf: "center" }}>
+            <AppText fontSize={18} fontWeight={600}>
+              Ajouter une addresse
+            </AppText>
           </View>
         </View>
 
@@ -234,51 +225,64 @@ const ModalAddAddress = ({
                 width: "100%",
                 alignSelf: "center",
                 position: "absolute",
-                justifyContent: "flex-start",
+                justifyContent: "center",
                 zIndex: 2,
               }}
             >
-              <Text style={styles.addressText}>Adresse </Text>
+              <AppText
+                fontSize={16}
+                fontWeight={400}
+                style={{ textAlign: "left", marginBottom: 5 }}
+              >
+                Adresse{" "}
+              </AppText>
 
               <View
                 style={{
                   flexDirection: "row",
                   borderWidth: 2,
-                  borderRadius: 6,
-                  borderColor: "#A5A5A5",
+                  borderRadius: 9,
+                  borderColor: "#F5F5F5",
                 }}
               >
-                <GooglePlacesAutocomplete
-                  ref={ref}
-                  styles={{
-                    textInput: {
-                      height: 40,
-                      color: "#5d5d5d",
-                      fontSize: 16,
-                    },
-                    predefinedPlacesDescription: {
-                      color: "#1faadb",
-                    },
-                  }}
-                  placeholder="Search"
-                  onPress={(data, details = null) => {
-                    handleSelect(data, details);
-                    setAddress(data.description);
-                  }}
-                  query={{
-                    key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
-                    language: "fr",
-                  }}
-                />
+                <View style={{ width: "100%", justifyContent: "center" }}>
+                  <GooglePlacesAutocomplete
+                    ref={ref}
+                    styles={{
+                      textInput: {
+                        height: "100%",
+                        color: "#5d5d5d",
+                        fontSize: 16,
+                        width: 10,
+                        backgroundColor: "#FDFDFD",
+                      },
+                      predefinedPlacesDescription: {
+                        color: "#1faadb",
+                      },
+                    }}
+                    isRowScrollable
+                    placeholder="Search"
+                    onPress={(data, details = null) => {
+                      handleSelect(data, details);
+                      setAddress(data.description);
+                    }}
+                    query={{
+                      key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
+                      language: "fr",
+                    }}
+                  />
+                </View>
                 <View
                   style={{
-                    height: 40,
+                    height: 43,
                     width: 40,
                     justifyContent: "center",
                     position: "absolute",
                     zIndex: 4,
                     alignSelf: "flex-start",
                     right: 0,
+                    backgroundColor: "#FDFDFD",
+                    borderRadius: 9,
                   }}
                 >
                   <IconClose
@@ -314,7 +318,7 @@ const ModalAddAddress = ({
                     { latitude: 35.945603, longitude: 10.5998 },
                     { latitude: 35.825603, longitude: 10.7288 },
                   ]}
-                  fillColor="rgba(0, 200, 0, 0.5)"
+                  fillColor="rgba(0, 200, 0, 0.1)"
                 />
               </MapView>
             </View>
@@ -331,7 +335,7 @@ const ModalAddAddress = ({
                 title="Annuler"
                 style={styles.btnCancelPressable}
                 fontSize={16}
-                fontWeigth={700}
+                fontWeigth={600}
                 textColor={themeColors.TextColor}
               />
               <AppButton
@@ -339,7 +343,7 @@ const ModalAddAddress = ({
                 title="Sauvegarder"
                 style={styles.btnSavePressable}
                 fontSize={16}
-                fontWeigth={700}
+                fontWeigth={600}
                 textColor={themeColors.whiteColor}
               />
             </View>
@@ -354,15 +358,17 @@ const styles = StyleSheet.create({
   map: {
     height: "100%",
     width: "100%",
-    borderRadius: 16,
+    borderRadius: 9,
+    backgroundColor: "red",
   },
   mapWrapper: {
     height: "90%",
     width: "100%",
     alignSelf: "center",
-    borderRadius: 16,
     backgroundColor: "pink",
-    marginTop: 100,
+    marginTop: 90,
+    borderRadius: 9,
+    overflow: "hidden",
   },
   modalWrapper: { height: "60%", width: "100%" },
   addressText: {
@@ -382,8 +388,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 15,
     borderWidth: 2,
-    width: "45%",
-    height: WINDOW_HEIGHT * 0.08,
+    width: "49%",
+    height: WINDOW_HEIGHT * 0.075,
   },
   btnCancelPressable: {
     alignSelf: "center",
@@ -396,8 +402,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 15,
     borderWidth: 1,
-    width: "45%",
-    height: WINDOW_HEIGHT * 0.08,
+    width: "49%",
+    height: WINDOW_HEIGHT * 0.075,
   },
 
   input: {

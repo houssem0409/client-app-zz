@@ -35,7 +35,7 @@ function LoginScreen(): React.ReactElement {
         flex: 1,
         height: "100%",
       }}
-      source={require("./../assets/BackgroundImage.png")}
+      source={require("./../assets/backgroundImage.png")}
     >
       <KeyboardAwareScrollView
         contentContainerStyle={{

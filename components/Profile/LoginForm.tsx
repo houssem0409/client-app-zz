@@ -41,7 +41,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-  console.log(REACT_NATIVE_API , ENV_MODE);
+  console.log(REACT_NATIVE_API, ENV_MODE);
 
   return (
     <View>
@@ -160,8 +160,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 />
               ) : null}
               <View style={styles.content}>
-                <View style={{ alignSelf: "center" , marginBottom : 20}}>
-                  <AppText>Entrez votre numéro de téléphone</AppText>
+                <View style={{ alignSelf: "center", marginBottom: 20 }}>
+                  <AppText fontSize={18} fontWeight={700}>Entrez votre numéro de téléphone</AppText>
                 </View>
 
                 <AppPhoneNumberInput
@@ -175,63 +175,72 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     handleChange("phoneNumber")(value);
                   }}
                 />
+                {errors.phoneNumber && touched.phoneNumber && (
+                  <Text
+                    testID="text-error-name-id"
+                    style={{
+                      fontSize: 12,
+                      color: "red",
+                      alignSelf: "center",
+                      width: "85%",
+                      marginTop: 5,
+                    }}
+                  >
+                    {errors?.phoneNumber}
+                  </Text>
+                )}
               </View>
               <View style={styles.footer}>
                 <View style={{ alignSelf: "center" }}>
                   <AppText
                     fontSize={16}
-                    fontWeigth={700}
+                    fontWeigth={600}
                     color={themeColors.DiscoverTextColor}
                     onPress={() => navigation.navigate("DrawerNavigation")}
                   >
                     Découvrir en invité
                   </AppText>
                 </View>
-                <View style={styles.btnStart}>
+                <View>
                   <AppButton
                     onPress={() => handleSubmit()}
                     title={"Commencer"}
                     color={themeColors.primaryRedColor}
                     textColor={themeColors.whiteColor}
-                    fontSize={22}
-                    fontWeigth={700}
+                    fontSize={18}
+                    fontWeigth={600}
                     style={styles.button}
                     width="49%"
                   />
                   <View
                     testID="terms-policy-test-id"
                     style={{
+                      width : "100%",
                       justifyContent: "center",
                       height: (height * 5) / 100,
                     }}
                   >
                     <View style={styles.policy}>
-                      <AppText fontWeight={700} color="#100D10" fontSize={10}>
+                      <AppText fontWeight={400} color="#100D10" fontSize={12} style={{textAlign : "center"}}>
                         En vous connectant vous accepter nos{" "}
-                        <AppText fontSize={10} color="#239DE1">
-                          conditions
-                        </AppText>{" "}
-                        <AppText fontWeight={400} color="#100D10" fontSize={10}>
-                          ,
-                        </AppText>{" "}
-                        <AppText fontSize={10} color="#239DE1">
-                          Politique de{" "}
-                        </AppText>
                       </AppText>
-                      <AppText
-                        fontSize={10}
-                        fontWeight={700}
-                        color="#239DE1"
-                        style={{ textAlign: "center" }}
-                      >
-                        confidentialité{" "}
-                        <AppText fontWeight={700} color="#100D10" fontSize={10}>
-                          et
-                        </AppText>{" "}
-                        <AppText fontWeight={700} color="#239DE1" fontSize={10}>
+                        <AppText fontSize={12} color="#239DE1" fontWeight={400} style={{textAlign : "center"}}>
+                          conditions
+                        </AppText>
+                        <AppText fontWeight={400} color="#100D10" fontSize={12} style={{textAlign : "center"}}>
+                          ,
+                        </AppText>
+                        <AppText fontSize={12} fontWeight={400} color="#239DE1">
+                          Politique de  confidentialité
+                        </AppText>
+
+                       
+                        <AppText fontWeight={400} color="#100D10" fontSize={12}>
+                          , et {" "}
+                        </AppText>
+                        <AppText fontWeight={400} color="#239DE1" fontSize={12}>
                           utilisation de cookies
                         </AppText>
-                      </AppText>
                     </View>
                   </View>
                 </View>
@@ -264,7 +273,6 @@ const styles = StyleSheet.create({
     height: "33%",
     justifyContent: "space-evenly",
   },
-  btnStart: {},
   text: {
     fontSize: 16,
     fontFamily: "serif",
@@ -274,9 +282,9 @@ const styles = StyleSheet.create({
   },
   textinput: {
     borderStyle: "solid",
-    borderColor: "#A3A3A3",
+    borderColor: "#F5F5F5",
     backgroundColor: "#FDFDFD",
-    borderRadius: 5,
+    borderRadius: 9,
     borderWidth: 1,
     height: "40%",
     width: "90%",
@@ -300,18 +308,22 @@ const styles = StyleSheet.create({
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.primaryRedColor,
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
-    borderRadius: 5,
+    borderRadius: 9,
     color: "black",
     alignItems: "center",
   },
   policy: {
     display: "flex",
-    justifyContent: "space-evenly",
     alignSelf: "center",
+    justifyContent : "center",
+    width : "90%",
+    flexDirection : "row",
+    flexWrap : "wrap",
+    marginTop : 15
   },
   ViewLogo: {
     justifyContent: "flex-end",

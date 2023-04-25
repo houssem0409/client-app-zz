@@ -4,7 +4,8 @@ import * as React from "react";
 import { Image } from "react-native";
 
 import { createDrawerNavigator } from "@react-navigation/drawer";
-
+import IconHome from "react-native-vector-icons/Octicons";
+import IconCustom from "react-native-vector-icons/Ionicons";
 import { CommandesScreen } from "../screens/CommandesScreen";
 import TabNavigation from "./TabNavigation";
 import { getSolde } from "../services/User.service";
@@ -23,6 +24,9 @@ import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 import { getPizzaBySize } from "../services/Pizza.service";
 import Pizza from "../utils/interfaces/Pizza";
 import Icon from "react-native-vector-icons/AntDesign";
+import IconCommande from "react-native-vector-icons/MaterialCommunityIcons";
+import IconSettings from "react-native-vector-icons/MaterialIcons";
+import IconDisconnect from "react-native-vector-icons/SimpleLineIcons";
 
 const Drawer = createDrawerNavigator();
 
@@ -146,16 +150,15 @@ function DrawerNavigation({ navigation }: any) {
           <DrawerItemList {...props} />
           <DrawerItem
             label="Personnaliser"
-            icon={({ color, size }) => (
-              <Icon name="close" size={size} color={color} />
-            )}
+            activeBackgroundColor="red"
+            icon={({ color, size }) => <IconCustom name="pizza" size={size} />}
             allowFontScaling={true}
             onPress={() => PizzaStartAction()}
           />
           <DrawerItem
             label="Panier"
             icon={({ color, size }) => (
-              <Icon name="close" size={size} color={color} />
+              <IconCommande name="basket" size={size} color="black" />
             )}
             allowFontScaling={true}
             onPress={() => {
@@ -165,9 +168,9 @@ function DrawerNavigation({ navigation }: any) {
             }}
           />
           <DrawerItem
-            label="Compte"
+            label="Paramètres"
             icon={({ color, size }) => (
-              <Icon name="close" size={size} color={color} />
+              <IconSettings name="settings" size={size} color="black" />
             )}
             allowFontScaling={true}
             onPress={() => {
@@ -179,7 +182,7 @@ function DrawerNavigation({ navigation }: any) {
             <DrawerItem
               label="Déconnexion"
               icon={({ color, size }) => (
-                <Icon name="close" size={size} color={color} />
+                <IconDisconnect name="logout" size={size} color="black" />
               )}
               allowFontScaling={true}
               onPress={() => disconnectClick()}
@@ -211,9 +214,15 @@ function DrawerNavigation({ navigation }: any) {
         name="tabnav"
         options={{
           drawerLabel: "Acceuil",
+          drawerActiveTintColor: "black",
           drawerIcon: ({ focused, size }) => (
-            <Icon name="close" size={14} color={focused ? "blue" : "gray"} />
+            <IconHome
+              name="home"
+              size={24}
+              color={focused ? "black" : "black"}
+            />
           ),
+          drawerActiveBackgroundColor: "#FEBF3F",
         }}
         component={TabNavigation}
       />
@@ -222,9 +231,16 @@ function DrawerNavigation({ navigation }: any) {
           name="Commandes"
           options={{
             drawerLabel: "Commandes",
+            drawerActiveTintColor: "black",
+
             drawerIcon: ({ focused, size }) => (
-              <Icon name="close" size={14} color={focused ? "blue" : "gray"} />
+              <IconCommande
+                name="clipboard-text-clock"
+                size={24}
+                color={focused ? "black" : "black"}
+              />
             ),
+            drawerActiveBackgroundColor: "#FEBF3F",
           }}
           component={RootCommandeCycle}
         />
@@ -235,9 +251,15 @@ function DrawerNavigation({ navigation }: any) {
           name="RootWallet"
           options={{
             drawerLabel: "Wallet",
+            drawerActiveTintColor: "black",
+
             drawerIcon: ({ focused, size }) => (
-              <Icon name="close" size={14} color={focused ? "blue" : "gray"} />
+              <Image
+                style={{ height: "60%", width: "8%", resizeMode: "contain" }}
+                source={require("./../assets/noun-wallet-icon.png")}
+              />
             ),
+            drawerActiveBackgroundColor: "#FEBF3F",
           }}
           component={RootWallet}
         />

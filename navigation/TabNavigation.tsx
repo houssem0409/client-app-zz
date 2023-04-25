@@ -6,8 +6,10 @@ import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
 import { themeColors } from "../utils/Theme/Colors";
 import { Pressable, View } from "react-native";
 import IconHome from "react-native-vector-icons/Octicons";
-import IconBasket from "react-native-vector-icons/AntDesign";
-import IconSlider from "react-native-vector-icons/FontAwesome";
+import IconBasket from "react-native-vector-icons/MaterialCommunityIcons";
+import IconExclamation from "react-native-vector-icons/AntDesign";
+
+import IconSlider from "react-native-vector-icons/MaterialIcons";
 import { Text } from "react-native";
 import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
@@ -77,7 +79,7 @@ export default function TabNavigation() {
                 })
               }
             >
-              <IconBasket name="shoppingcart" color="black" size={26} />
+              <IconBasket name="basket" color="black" size={26} />
               {state.length > 0 ? (
                 <View
                   style={{
@@ -116,12 +118,12 @@ export default function TabNavigation() {
         options={{
           tabBarLabelPosition: "beside-icon",
 
-          tabBarLabel: "compte",
+          tabBarLabel: "Settings",
 
           tabBarIcon: ({ color, size }) => (
             <Pressable>
               {stateAccount == "" ? (
-                <IconBasket
+                <IconExclamation
                   name="exclamationcircle"
                   size={14}
                   color="red"
@@ -135,7 +137,7 @@ export default function TabNavigation() {
               ) : (
                 <></>
               )}
-              <IconSlider name="sliders" color="black" size={26} />
+              <IconSlider name="settings" color="black" size={26} />
             </Pressable>
           ),
         }}

@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { StyleSheet, View, Pressable, Image } from "react-native";
 
-import Icon from "react-native-vector-icons/Entypo";
+import Icon from "react-native-vector-icons/Feather";
+import IconWallet from "react-native-vector-icons/Entypo";
+
 import IconPhone from "react-native-vector-icons/FontAwesome";
 import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -14,6 +16,7 @@ import { totalPriceInHeader } from "../../utils";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import App from "../../App";
 interface props {
   showTotal: boolean;
 }
@@ -110,8 +113,8 @@ const HomeHeader = ({ showTotal }: props) => {
             style={{
               alignItems: "center",
               justifyContent: "center",
-              width: 40,
-              height: 40,
+              width: 36,
+              height: 36,
               backgroundColor: "white",
               borderRadius: 80,
               marginLeft: 10,
@@ -120,7 +123,7 @@ const HomeHeader = ({ showTotal }: props) => {
             <Icon
               style={{ alignSelf: "center" }}
               name="menu"
-              size={28}
+              size={20}
               color="black"
             />
           </Pressable>
@@ -162,11 +165,24 @@ const HomeHeader = ({ showTotal }: props) => {
                 }}
               >
                 <AppText
-                  fontSize={13}
-                  fontWeight={700}
+                  fontSize={16}
+                  fontWeight={400}
                   style={styles.WalletTotalText}
                 >
-                  {sold == 0 ? "0.000" : convertToShortNumber(sold)}
+                  {sold == 0 ? (
+                    <AppText fontSize={16} fontWeight={600}>
+                      15,
+                      <AppText fontSize={12} fontWeight={500}>
+                        340
+                      </AppText>
+                    </AppText>
+                  ) : (
+                    <AppText fontSize={16} fontWeight={600}>
+                      {convertToShortNumber(sold).split(".")[0]}
+                      <AppText  fontSize={12} fontWeight={500}>,{convertToShortNumber(sold).split(".")[1]} </AppText>
+                    </AppText>
+                    // convertToShortNumber(sold)
+                  )}
                 </AppText>
                 <AppText
                   fontSize={8}
@@ -181,20 +197,20 @@ const HomeHeader = ({ showTotal }: props) => {
               <View
                 style={{
                   width: "30%",
-                  height: "50%",
+                  height: "100%",
                   alignItems: "flex-end",
-                  justifyContent: "flex-end",
-                  marginRight: 5,
+                  justifyContent: "center",
                 }}
               >
-                <Image
+                <IconWallet name="wallet" size={24} />
+                {/* <Image
                   style={{
                     height: "100%",
                     width: "100%",
                     resizeMode: "contain",
                   }}
                   source={require("./../../assets/noun-wallet-icon.png")}
-                />
+                /> */}
               </View>
             </Pressable>
           </View>
@@ -293,13 +309,13 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    height: 33,
-    width: "80%",
+    height: 36,
     alignSelf: "flex-end",
     backgroundColor: "white",
     justifyContent: "center",
     borderRadius: 80,
     marginRight: 10,
+    paddingHorizontal: 12,
   },
   connect: {
     display: "flex",
@@ -315,8 +331,8 @@ const styles = StyleSheet.create({
     marginLeft: 3,
   },
   WalletTotalText: {
-    lineHeight: 16,
-    alignSelf: "flex-end",
+    lineHeight: 24,
+    alignSelf: "center",
   },
   contactus: {
     lineHeight: 21,

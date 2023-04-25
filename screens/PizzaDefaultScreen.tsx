@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   header: {
-    height: "10%",
+    height: "7%",
   },
   head: {
     height: "8%",

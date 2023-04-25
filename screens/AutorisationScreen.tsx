@@ -10,7 +10,7 @@ import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
-import Icon from "react-native-vector-icons/AntDesign";
+import Icon from "react-native-vector-icons/Entypo";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -90,7 +90,7 @@ function AutorisationScreen(): React.ReactElement {
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <View style={{ height: "100%", width: "50%" , justifyContent : "center" }}>
           <Pressable  onPress={() => navigation.goBack()}>
-          <Icon name="left" size={18} />
+          <Icon name="chevron-left" size={24} />
         </Pressable>
           </View>
           <View
@@ -142,8 +142,8 @@ function AutorisationScreen(): React.ReactElement {
             title={"Autoriser"}
             color={themeColors.btnGreen}
             textColor={themeColors.whiteColor}
-            fontSize={20}
-            fontWeigth={700}
+            fontSize={16}
+            fontWeigth={600}
             style={styles.button}
             width="49%"
             onPress={() => getLocation()}
@@ -218,12 +218,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
     borderColor: themeColors.btnGreen,
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
     borderWidth: 2,
-    borderRadius: 5,
+    borderRadius: 9,
     color: "black",
     marginTop: 30,
     alignItems: "center",
