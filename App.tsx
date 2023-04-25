@@ -31,7 +31,7 @@ import {
   Poppins_800ExtraBold_Italic,
   Poppins_900Black,
   Poppins_900Black_Italic,
-} from '@expo-google-fonts/poppins';
+} from "@expo-google-fonts/poppins";
 import { ToastProvider } from "react-native-toast-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
@@ -61,7 +61,6 @@ export default function App() {
       const token = await getFromSecureStorage("token");
 
       getMyStatus().then((res) => {
-      
         if (res != null) {
           if (res.toUpperCase() == "VALID") {
             setaccountStatusStatus("Valid");
@@ -106,7 +105,6 @@ export default function App() {
     return (
       <>
         <CustomToast />
-
         <TodoProvider>
           <Provider store={appStore.store}>
             <PersistGate loading={null} persistor={appStore.persistor}>

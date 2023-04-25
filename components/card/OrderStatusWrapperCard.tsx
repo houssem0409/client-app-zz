@@ -14,7 +14,7 @@ interface CStatus {
   status: string;
 }
 
-const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
+const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -42,8 +42,6 @@ const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
     status: "",
   });
 
-
-
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -52,42 +50,37 @@ const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token).then((response) => {
       if (response.success) {
-
         if (
-          response.content.order.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.CANCELED)
-          ) != "undefined"
+          response.content.order.status
+            .filter((obj) => obj.status === toUpper(OrderStatus.CANCELED))
+            .pop() != "undefined"
         ) {
           setCancelled(
-            response.content.order.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
-            )
+            response.content.order.status
+              .filter((obj) => obj.status === toUpper(OrderStatus.CANCELED))
+              .pop()
           );
         }
         if (
-          response.content.order.status.find(
-            (status) =>
-              toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
-          ) != "undefined"
+          response.content.order.status
+            .filter((obj) => obj.status === toUpper(OrderStatus.NOTASSIGNED))
+            .pop() != "undefined"
         ) {
           setNotAssignedStatus(
-            response.content.order.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
-            )
+            response.content.order.status
+              .filter((obj) => obj.status === toUpper(OrderStatus.NOTASSIGNED))
+              .pop()
           );
         }
         if (
-          response.content.order.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
-          ) != "undefined"
+          response.content.order.status
+            .filter((obj) => obj.status === toUpper(OrderStatus.ASSIGNED))
+            .pop() != "undefined"
         ) {
           setAssignedStatus(
-            response.content.order.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
-            )
+            response.content.order.status
+              .filter((obj) => obj.status === toUpper(OrderStatus.ASSIGNED))
+              .pop()
           );
         }
         if (
@@ -145,40 +138,36 @@ const OrderStatusWrapperCard = ({cancelled , setCancelled}) => {
     socket.on("OrderStatusHistoryUpdate", (data) => {
       if (data.orderId == state.Order.id) {
         if (
-          data?.status.find(
-            (status) => toUpper(status?.status) == toUpper(OrderStatus.CANCELED)
-          ) != "undefined"
+          data?.status
+            .filter((obj) => obj.status === toUpper(OrderStatus.CANCELED))
+            .pop() != "undefined"
         ) {
           setCancelled(
-            data?.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
-            )
+            data?.status
+              .filter((obj) => obj.status === toUpper(OrderStatus.CANCELED))
+              .pop()
           );
         }
         if (
-          data?.status.find(
-            (status) =>
-              toUpper(status?.status) == toUpper(OrderStatus.NOTASSIGNED)
-          ) != "undefined"
+          data?.status
+            .filter((obj) => obj.status === toUpper(OrderStatus.NOTASSIGNED))
+            .pop() != "undefined"
         ) {
           setNotAssignedStatus(
-            data?.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.NOTASSIGNED)
-            )
+            data?.status
+              .filter((obj) => obj.status === toUpper(OrderStatus.NOTASSIGNED))
+              .pop()
           );
         }
         if (
-          data?.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
-          ) != "undefined"
+          data?.status
+            .filter((obj) => obj.status === toUpper(OrderStatus.ASSIGNED))
+            .pop() != "undefined"
         ) {
           setAssignedStatus(
-            data?.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.ASSIGNED)
-            )
+            data?.status
+              .filter((obj) => obj.status === toUpper(OrderStatus.ASSIGNED))
+              .pop()
           );
         }
         if (

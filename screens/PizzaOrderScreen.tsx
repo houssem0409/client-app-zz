@@ -61,7 +61,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.orderSlice.product
   );
 
-
   const [position] = useState(new Animated.Value(0));
 
   const moveViewToTop = () => {
@@ -132,7 +131,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   }, []);
 
   return (
-    <KeyboardAvoidingView behavior="height" style={{ flex: 1 }}>
+    <View style={{ height: "100%" }}>
       <View style={{ height: "100%", flex: 1, backgroundColor: "white" }}>
         {animation ? (
           <View style={[styles.container]}>
@@ -156,164 +155,163 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             />
           </View>
         ) : (
-         
-            <View
-              testID="Pizza-order-screen-container-test-id"
-              style={[styles.container]}
-            >
-              <View style={{ height: "90%" }}>
-                <View
-                  testID="Pizza-order-screen-header-test-id"
-                  style={styles.header}
-                >
-                  <HomeHeader showTotal={true} />
-                </View>
-                <View
-                  testID="Pizza-order-screen-head-test-id"
-                  style={styles.head}
-                >
-                  <HomeHead
-                    setModelHiddenAddress={setModelHiddenAddress}
-                    setModalSwitch={setModalSwitch}
-                  />
-                </View>
-
-                <SizeToppingBar
-                  setModalFavoriteHidden={setModalFavoriteHidden}
-                  state="order"
-                  sellingType={sellingType}
-                  screenName="PizzaOrder"
+          <View
+            testID="Pizza-order-screen-container-test-id"
+            style={[styles.container]}
+          >
+            <View style={{ height: "90%" }}>
+              <View
+                testID="Pizza-order-screen-header-test-id"
+                style={styles.header}
+              >
+                <HomeHeader showTotal={true} />
+              </View>
+              <View
+                testID="Pizza-order-screen-head-test-id"
+                style={styles.head}
+              >
+                <HomeHead
+                  setModelHiddenAddress={setModelHiddenAddress}
+                  setModalSwitch={setModalSwitch}
                 />
-                <View
-                  testID="Pizza-order-screen-ingrediants-composition-test-id"
-                  style={styles.ingrediantComposition}
-                >
-                  <IngrediantsComposition />
-                </View>
-                <Pressable
-                  testID="Pizza-order-screen-pizza-wrapper"
-                  style={styles.pizzaWrapper}
-                  onPress={moveViewToTop}
-                >
-                  <PizzaComposition />
-                </Pressable>
+              </View>
 
-                <View
-                  testID="Pizza-order-screen-add-to-basket-test-id"
-                  style={styles.addToBasket}
-                >
-                  <View style={styles.basketWrapper}>
-                    <QuantityCard
-                      sellingType={sellingType}
-                      setMyQuantity={setMyQuantity}
-                      myQuantity={myQuantity}
-                    />
-                    <AppButton
-                      onPress={() => setModalSaveHidden(true)}
-                      title={"Sauvegarder comme favorite"}
-                      color={themeColors.primaryColor}
-                      textColor={themeColors.whiteColor}
-                      fontSize={12}
-                      fontWeigth={700}
-                      style={[
-                        sellingType == "delivery"
-                          ? {
-                              backgroundColor: "#159B7B",
-                              borderColor: "#159B7B",
-                            }
-                          : { backgroundColor: "#159B7B" },
-                        styles.btnsauvgarder,
-                      ]}
-                      width="49%"
-                    />
-                  </View>
-                </View>
-                <View
-                  testID="Pizza-order-screen-edit-save-btn-test-id"
-                  style={styles.editsavebtn}
-                ></View>
-                <Animated.View
-                  style={{
-                    height: "30%",
-                    width: "100%",
-                    justifyContent: "flex-start",
-                    alignItems: "center",
+              <SizeToppingBar
+                setModalFavoriteHidden={setModalFavoriteHidden}
+                state="order"
+                sellingType={sellingType}
+                screenName="PizzaOrder"
+              />
+              <View
+                testID="Pizza-order-screen-ingrediants-composition-test-id"
+                style={styles.ingrediantComposition}
+              >
+                <IngrediantsComposition />
+              </View>
+              <Pressable
+                testID="Pizza-order-screen-pizza-wrapper"
+                style={styles.pizzaWrapper}
+                onPress={moveViewToTop}
+              >
+                <PizzaComposition />
+              </Pressable>
 
-                    transform: [{ translateY: position }],
-                  }}
-                >
+              <View
+                testID="Pizza-order-screen-add-to-basket-test-id"
+                style={styles.addToBasket}
+              >
+                <View style={styles.basketWrapper}>
+                  <QuantityCard
+                    sellingType={sellingType}
+                    setMyQuantity={setMyQuantity}
+                    myQuantity={myQuantity}
+                  />
                   <AppButton
-                    onPress={doAddProductToBasket}
-                    title={"Ajouter au panier"}
+                    onPress={() => setModalSaveHidden(true)}
+                    title={"Sauvegarder comme favorite"}
                     color={themeColors.primaryColor}
-                    textColor={
-                      sellingType == "delivery"
-                        ? themeColors.TextColor
-                        : themeColors.TextColor
-                    }
-                    fontSize={16}
+                    textColor={themeColors.whiteColor}
+                    fontSize={12}
                     fontWeigth={700}
                     style={[
                       sellingType == "delivery"
                         ? {
-                            backgroundColor: themeColors.yellowGold,
-                            borderColor: themeColors.yellowGold,
+                            backgroundColor: "#159B7B",
+                            borderColor: "#159B7B",
                           }
-                        : {
-                            backgroundColor: themeColors.yellowGold,
-                            borderColor: themeColors.yellowGold,
-                          },
-                      styles.addToBasketBtn,
+                        : { backgroundColor: "#159B7B" },
+                      styles.btnsauvgarder,
                     ]}
                     width="49%"
                   />
-                  <View
-                    style={{
-                      height: "50%",
-                      width: "100%",
-                      backgroundColor: "#FEBF3F",
-                      marginTop: 30,
-                      position: "absolute",
-                      bottom: 0,
-                      zIndex: 1,
-                    }}
-                  >
-                    <Pressable
-                      style={{ marginTop: 10, marginLeft: 10 }}
-                      onPress={() =>
-                        navigation.navigate("RootTabPanierCycleHome")
-                      }
-                    >
-                      <AppText>Voir le panier</AppText>
-                      <AppText>{`(${productsOrder.length} produit)`}</AppText>
-                    </Pressable>
-                  </View>
-                  <View
-                    style={{
-                      height: "100%",
-                      width: "10%",
-                      position: "absolute",
-                      zIndex: 2,
-                      right: 0,
-                      top: 0,
-                      justifyContent: "flex-start",
-                    }}
-                  >
-                    <AnimatedLottieView
-                      source={require("./../assets/lottie-animations/pickup-order")}
-                      autoPlay
-                      loop
-                      style={{
-                        alignSelf: "center",
-                        width: "100%",
-                        height: "100%",
-                        right: 0,
-                      }}
-                    />
-                  </View>
-                </Animated.View>
+                </View>
               </View>
+              <View
+                testID="Pizza-order-screen-edit-save-btn-test-id"
+                style={styles.editsavebtn}
+              ></View>
+              <Animated.View
+                style={{
+                  height: "30%",
+                  width: "100%",
+                  justifyContent: "flex-start",
+                  alignItems: "center",
+
+                  transform: [{ translateY: position }],
+                }}
+              >
+                <AppButton
+                  onPress={doAddProductToBasket}
+                  title={"Ajouter au panier"}
+                  color={themeColors.primaryColor}
+                  textColor={
+                    sellingType == "delivery"
+                      ? themeColors.TextColor
+                      : themeColors.TextColor
+                  }
+                  fontSize={16}
+                  fontWeigth={700}
+                  style={[
+                    sellingType == "delivery"
+                      ? {
+                          backgroundColor: themeColors.yellowGold,
+                          borderColor: themeColors.yellowGold,
+                        }
+                      : {
+                          backgroundColor: themeColors.yellowGold,
+                          borderColor: themeColors.yellowGold,
+                        },
+                    styles.addToBasketBtn,
+                  ]}
+                  width="49%"
+                />
+                <View
+                  style={{
+                    height: "50%",
+                    width: "100%",
+                    backgroundColor: "#FEBF3F",
+                    marginTop: 30,
+                    position: "absolute",
+                    bottom: 0,
+                    zIndex: 1,
+                  }}
+                >
+                  <Pressable
+                    style={{ marginTop: 10, marginLeft: 10 }}
+                    onPress={() =>
+                      navigation.navigate("RootTabPanierCycleHome")
+                    }
+                  >
+                    <AppText>Voir le panier</AppText>
+                    <AppText>{`(${productsOrder.length} produit)`}</AppText>
+                  </Pressable>
+                </View>
+                <View
+                  style={{
+                    height: "100%",
+                    width: "10%",
+                    position: "absolute",
+                    zIndex: 2,
+                    right: 0,
+                    top: 0,
+                    justifyContent: "flex-start",
+                  }}
+                >
+                  <AnimatedLottieView
+                    source={require("./../assets/lottie-animations/pickup-order")}
+                    autoPlay
+                    loop
+                    style={{
+                      alignSelf: "center",
+                      width: "100%",
+                      height: "100%",
+                      right: 0,
+                    }}
+                  />
+                </View>
+              </Animated.View>
             </View>
+          </View>
         )}
       </View>
 
@@ -322,12 +320,15 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           visible={modalsavehidden}
           transparent={true}
           animationType="fade"
+          statusBarTranslucent={true}
         >
-          <SaveAsFavoriteCard
-            pizza={state}
-            sellingType={sellingType}
-            setModalSaveHidden={setModalSaveHidden}
-          />
+          <KeyboardAvoidingView behavior="padding" style={{ height: "100%" }}>
+            <SaveAsFavoriteCard
+              pizza={state}
+              sellingType={sellingType}
+              setModalSaveHidden={setModalSaveHidden}
+            />
+          </KeyboardAvoidingView>
         </Modal>
       </View>
       <View testID="Pizza-order-screen-modal-edit-address-test-id">
@@ -355,7 +356,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
         </Modal>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 const styles = StyleSheet.create({

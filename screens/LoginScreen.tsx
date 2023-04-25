@@ -17,13 +17,10 @@ function LoginScreen(): React.ReactElement {
   );
   const isFocused = useIsFocused();
 
-
   useEffect(() => {
     if (Boolean(state)) {
-
       navigation.navigate("DrawerNavigation");
     } else {
-
       navigation.navigate("Login");
     }
   }, [state, isFocused]);
@@ -35,7 +32,7 @@ function LoginScreen(): React.ReactElement {
         flex: 1,
         height: "100%",
       }}
-      source={require("./../assets/backgroundImage.png")}
+      source={require("./../assets/BackgroundImage.png")}
     >
       <KeyboardAwareScrollView
         contentContainerStyle={{
