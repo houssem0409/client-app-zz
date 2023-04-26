@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import IconPencil from "react-native-vector-icons/FontAwesome";
+
 import Icon from "react-native-vector-icons/AntDesign";
+import IconBack from "react-native-vector-icons/Entypo";
+
 import { themeColors } from "../utils/Theme/Colors";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
@@ -11,6 +14,7 @@ import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import Spinner from "react-native-loading-spinner-overlay/lib";
+import { DrawerItemList } from "@react-navigation/drawer";
 
 export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
@@ -73,7 +77,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             display: "flex",
             flexDirection: "row",
             justifyContent: "center",
-            paddingHorizontal : 5
+            paddingHorizontal: 5,
           }}
         >
           <Pressable
@@ -86,7 +90,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             }}
             onPress={() => navigation.goBack()}
           >
-            <Icon name="left" size={24} color="black" />
+        <IconBack name="chevron-left" size={24} />
           </Pressable>
           <View
             style={{
@@ -96,7 +100,10 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
               flex: 1,
             }}
           >
-            <AppText fontSize={18} style={{ lineHeight: 27 , alignSelf : "center"}}>
+            <AppText
+              fontSize={18}
+              style={{ lineHeight: 27, alignSelf: "center" }}
+            >
               Profile
             </AppText>
           </View>
@@ -195,6 +202,21 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
               </AppText>
             </View>
           </View>
+
+          {/* <View>
+            <AppText>image</AppText>
+            <AppText>Acceuil</AppText>
+            <AppText>commandes</AppText>
+            <AppText>Walllet</AppText>
+
+            <AppText> Personaliser</AppText>
+            <AppText> paniser</AppText>
+
+            <AppText> Paramatres</AppText>
+
+            <AppText> Déconnexion</AppText>
+
+          </View> */}
         </ScrollView>
       </View>
     </View>

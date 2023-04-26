@@ -27,6 +27,7 @@ import Icon from "react-native-vector-icons/AntDesign";
 import IconCommande from "react-native-vector-icons/MaterialCommunityIcons";
 import IconSettings from "react-native-vector-icons/MaterialIcons";
 import IconDisconnect from "react-native-vector-icons/SimpleLineIcons";
+import IconConnect from "react-native-vector-icons/Entypo";
 
 const Drawer = createDrawerNavigator();
 
@@ -194,6 +195,9 @@ function DrawerNavigation({ navigation }: any) {
               onPress={() => {
                 navigation.navigate("Login");
               }}
+              icon={({ color, size }) => (
+                <IconConnect name="login" size={size} color="black" />
+              )}
             />
           )}
         </DrawerContentScrollView>

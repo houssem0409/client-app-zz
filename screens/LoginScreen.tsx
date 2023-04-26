@@ -20,8 +20,6 @@ function LoginScreen(): React.ReactElement {
   useEffect(() => {
     if (Boolean(state)) {
       navigation.navigate("DrawerNavigation");
-    } else {
-      navigation.navigate("Login");
     }
   }, [state, isFocused]);
   return (
@@ -34,21 +32,15 @@ function LoginScreen(): React.ReactElement {
       }}
       source={require("./../assets/BackgroundImage.png")}
     >
-      <KeyboardAwareScrollView
-        contentContainerStyle={{
-          justifyContent: "flex-end",
-          flex: 1,
-        }}
-      >
+    
         <View testID="loginContainer-test-id" style={styles.container}>
-          <View testID="loginForm-test-id" style={{ height: "100%" }}>
+          <View testID="loginForm-test-id" style={{ height: "100%"  }}>
             <LoginForm
               setShowLoading={setShowLoading}
               showLoading={showLoading}
             />
           </View>
         </View>
-      </KeyboardAwareScrollView>
     </ImageBackground>
   );
 }

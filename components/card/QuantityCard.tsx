@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   moinsBtn: {
     height: 30,
     width: 30,
-    borderRadius: (10 * WINDOW_HEIGHT) / 600,
+    borderRadius:500,
     alignItems: "center",
     justifyContent: "center",
   },

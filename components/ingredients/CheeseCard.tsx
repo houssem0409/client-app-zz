@@ -47,6 +47,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
+  console.log("clicked cheese", clickedCheese);
 
   useEffect(() => {}, [props]);
   return (
@@ -66,11 +67,11 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             styles.wrapper,
           ]}
         >
-        <View style={{ height: 45, marginLeft: 5 }}>
-            <View style={{justifyContent : "center" }}>
+          <View style={{ height: 45, marginLeft: 5 }}>
+            <View style={{ justifyContent: "center" }}>
               <AppText
                 testID="legume-name"
-                style={{ fontWeight: "700", fontSize: 16 , lineHeight : 21 }}
+                style={{ fontWeight: "700", fontSize: 16, lineHeight: 21 }}
                 fontSize={16}
                 fontWeight={700}
               >
@@ -82,17 +83,26 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
-                marginRight : 8,
+                marginRight: 8,
               }}
             >
-              <AppText fontSize={14} fontWeight={400} style={{ fontWeight: "400", color: "black", fontSize: 14 , lineHeight : 21 }}>
+              <AppText
+                fontSize={14}
+                fontWeight={400}
+                style={{
+                  fontWeight: "400",
+                  color: "black",
+                  fontSize: 14,
+                  lineHeight: 21,
+                }}
+              >
                 {props?.portion}
               </AppText>
               <AppText
                 testID="legume-price"
                 fontSize={14}
                 fontWeight={700}
-                style={{ fontWeight: "700", fontSize: 14 , lineHeight : 21 }}
+                style={{ fontWeight: "700", fontSize: 14, lineHeight: 21 }}
               >
                 {props?.price} dt
               </AppText>
@@ -125,14 +135,24 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           />
         </View>
         {clickedCheese?.toppingName == props?.toppingName && (
+          <View style={{
+            height: windowHeight * 0.12,
+            width: "100%",
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "flex-end",
+            justifyContent: "center",
+          }}>
+
           <View
             style={{
-              height: windowHeight * 0.12,
+              height: windowHeight * 0.04,
               width: "100%",
               display: "flex",
               flexDirection: "row",
               alignItems: "flex-end",
               justifyContent: "space-evenly",
+              
             }}
           >
             <AppButton
@@ -142,6 +162,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               title={"-"}
               color={themeColors.yellowGold}
               textColor={themeColors.TextColor}
+              
               fontSize={18}
               fontWeigth={700}
               style={styles.moinsBtn}
@@ -162,6 +183,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               width="49%"
             />
           </View>
+            </View>
         )}
       </View>
     </View>
@@ -211,7 +233,7 @@ const styles = StyleSheet.create({
   circle: {
     height: windowHeight * 0.07,
     width: windowHeight * 0.07,
-    backgroundColor : "white",
+    backgroundColor: "white",
     justifyContent: "center",
     alignSelf: "center",
     borderBottomLeftRadius: windowHeight * 0.035,
@@ -219,12 +241,12 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   moinsBtn: {
-    height: 22,
-    width: 22,
+    width: 30,
     backgroundColor: themeColors.yellowGold,
-    borderRadius: 10,
+    borderRadius: 500,
     alignItems: "center",
     justifyContent: "center",
+    alignSelf : "center"
   },
 });
 export default CheeseCard;

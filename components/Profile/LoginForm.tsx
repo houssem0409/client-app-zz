@@ -1,7 +1,7 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useState } from "react";
-import { Text, View, StyleSheet, Image } from "react-native";
+import { Text, View, StyleSheet, Image, Pressable } from "react-native";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { postPhoneNumber } from "../../services/User.service";
 import { onSocketConnect } from "../../utils/socket/socketEvents";
@@ -45,7 +45,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
 
   return (
     <View>
-      <View style={{ height: height - (height * 5) / 100 }}>
+      <View >
         <Spinner
           visible={showLoading}
           textContent={"Loading..."}
@@ -161,7 +161,9 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               ) : null}
               <View style={styles.content}>
                 <View style={{ alignSelf: "center", marginBottom: 20 }}>
-                  <AppText fontSize={18} fontWeight={700}>Entrez votre numéro de téléphone</AppText>
+                  <AppText fontSize={18} fontWeight={700}>
+                    Entrez votre numéro de téléphone
+                  </AppText>
                 </View>
 
                 <AppPhoneNumberInput
@@ -191,16 +193,21 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 )}
               </View>
               <View style={styles.footer}>
-                <View style={{ alignSelf: "center" }}>
+                <Pressable
+                  style={{ alignSelf: "center" }}
+                  onPress={() => {
+                    console.log("pressed");
+                    navigation.navigate("DrawerNavigation");
+                  }}
+                >
                   <AppText
                     fontSize={16}
                     fontWeigth={600}
                     color={themeColors.DiscoverTextColor}
-                    onPress={() => navigation.navigate("DrawerNavigation")}
                   >
                     Découvrir en invité
                   </AppText>
-                </View>
+                </Pressable>
                 <View>
                   <AppButton
                     onPress={() => handleSubmit()}
@@ -215,32 +222,46 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   <View
                     testID="terms-policy-test-id"
                     style={{
-                      width : "100%",
+                      width: "100%",
                       justifyContent: "center",
                       height: (height * 5) / 100,
                     }}
                   >
                     <View style={styles.policy}>
-                      <AppText fontWeight={400} color="#100D10" fontSize={12} style={{textAlign : "center"}}>
+                      <AppText
+                        fontWeight={400}
+                        color="#100D10"
+                        fontSize={12}
+                        style={{ textAlign: "center" }}
+                      >
                         En vous connectant vous accepter nos{" "}
                       </AppText>
-                        <AppText fontSize={12} color="#239DE1" fontWeight={400} style={{textAlign : "center"}}>
-                          conditions
-                        </AppText>
-                        <AppText fontWeight={400} color="#100D10" fontSize={12} style={{textAlign : "center"}}>
-                          ,
-                        </AppText>
-                        <AppText fontSize={12} fontWeight={400} color="#239DE1">
-                          Politique de  confidentialité
-                        </AppText>
+                      <AppText
+                        fontSize={12}
+                        color="#239DE1"
+                        fontWeight={400}
+                        style={{ textAlign: "center" }}
+                      >
+                        conditions
+                      </AppText>
+                      <AppText
+                        fontWeight={400}
+                        color="#100D10"
+                        fontSize={12}
+                        style={{ textAlign: "center" }}
+                      >
+                        ,
+                      </AppText>
+                      <AppText fontSize={12} fontWeight={400} color="#239DE1">
+                        Politique de confidentialité
+                      </AppText>
 
-                       
-                        <AppText fontWeight={400} color="#100D10" fontSize={12}>
-                          , et {" "}
-                        </AppText>
-                        <AppText fontWeight={400} color="#239DE1" fontSize={12}>
-                          utilisation de cookies
-                        </AppText>
+                      <AppText fontWeight={400} color="#100D10" fontSize={12}>
+                        , et{" "}
+                      </AppText>
+                      <AppText fontWeight={400} color="#239DE1" fontSize={12}>
+                        utilisation de cookies
+                      </AppText>
                     </View>
                   </View>
                 </View>
@@ -286,10 +307,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#FDFDFD",
     borderRadius: 9,
     borderWidth: 1,
-    height: "40%",
     width: "90%",
     alignSelf: "center",
+    justifyContent : "center",
+    alignItems : "center",
     padding: 5,
+  
     textAlign: "center",
   },
   Logo: {
@@ -319,11 +342,11 @@ const styles = StyleSheet.create({
   policy: {
     display: "flex",
     alignSelf: "center",
-    justifyContent : "center",
-    width : "90%",
-    flexDirection : "row",
-    flexWrap : "wrap",
-    marginTop : 15
+    justifyContent: "center",
+    width: "90%",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginTop: 15,
   },
   ViewLogo: {
     justifyContent: "flex-end",

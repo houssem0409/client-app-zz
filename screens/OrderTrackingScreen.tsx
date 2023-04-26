@@ -41,6 +41,8 @@ export const OrderTrackingScreen = (): React.ReactElement => {
       state?.order?.Order?.id
     )
       .then((response) => {
+        console.log("res =====> ",response);
+        
         if (!response?.success) {
           setErrorCancel(true);
           setErrorMessage("error while canceling order");

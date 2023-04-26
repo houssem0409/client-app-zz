@@ -78,7 +78,7 @@ const OrderAcceptedCard = ({ order }: COrder) => {
             <AppText fontSize={16} fontWeight={700}>
               Adresse de livraison
             </AppText>
-            <AppText fontSize={16} fontWeight={400}>
+            <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
               {order?.order?.Order?.Client?.address?.name}{" "}
             </AppText>
           </View>
@@ -87,7 +87,7 @@ const OrderAcceptedCard = ({ order }: COrder) => {
             <AppText fontSize={16} fontWeight={700}>
               Adresse de ramassage
             </AppText>
-            <AppText fontSize={16} fontWeight={400}>
+            <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
               {order?.order?.Order?.Store?.address?.name}{" "}
             </AppText>
           </View>

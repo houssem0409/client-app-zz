@@ -125,43 +125,54 @@ const MainIngredientCard = ({
           />
         </View>
         {clickedCheese?.toppingName == props?.toppingName && (
-          <View
-            style={{
-              height: windowHeight * 0.12,
-              width: "100%",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "flex-end",
-              justifyContent: "space-evenly",
-            }}
-          >
-            <AppButton
-              disabled={props.quantity == 0 ? true : false}
-              testID="minusButton-test-id"
-              onPress={() => doDecrease()}
-              title={"-"}
-              color={themeColors.primaryGray}
-              textColor={themeColors.TextColor}
-              fontSize={18}
-              fontWeigth={700}
-              style={styles.moinsBtn}
-              width="49%"
-            />
-            <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
-              {props.quantity}
-            </AppText>
-            <AppButton
-              testID="plusButton-test-id"
-              onPress={() => doIncrease()}
-              title={"+"}
-              color={themeColors.primaryPink}
-              textColor={themeColors.TextColor}
-              fontSize={18}
-              fontWeigth={700}
-              style={styles.moinsBtn}
-              width="49%"
-            />
-          </View>
+         <View
+         style={{
+           height: windowHeight * 0.12,
+           width: "100%",
+           display: "flex",
+           flexDirection: "row",
+           alignItems: "flex-end",
+           justifyContent: "center",
+         }}
+       >
+         <View
+           style={{
+             height: windowHeight * 0.04,
+             width: "100%",
+             display: "flex",
+             flexDirection: "row",
+             alignItems: "flex-end",
+             justifyContent: "space-evenly",
+           }}
+         >
+           <AppButton
+             disabled={props.quantity == 0 ? true : false}
+             testID="minusButton-test-id"
+             onPress={() => doDecrease()}
+             title={"-"}
+             color={themeColors.yellowGold}
+             textColor={themeColors.TextColor}
+             fontSize={18}
+             fontWeigth={700}
+             style={styles.moinsBtn}
+             width="49%"
+           />
+           <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+             {props.quantity}
+           </AppText>
+           <AppButton
+             testID="plusButton-test-id"
+             onPress={() => doIncrease()}
+             title={"+"}
+             color={themeColors.yellowGold}
+             textColor={themeColors.TextColor}
+             fontSize={18}
+             fontWeigth={700}
+             style={styles.moinsBtn}
+             width="49%"
+           />
+         </View>
+       </View>
         )}
       </View>
     </View>
@@ -219,12 +230,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   moinsBtn: {
-    height: 22,
-    width: 22,
+    width: 30,
     backgroundColor: themeColors.yellowGold,
-    borderRadius: 10,
+    borderRadius: 500,
     alignItems: "center",
     justifyContent: "center",
+    alignSelf: "center",
   },
 });
 export default MainIngredientCard;

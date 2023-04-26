@@ -16,6 +16,7 @@ import { addInfoProfile, getAddresses } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
+import IconBack from "react-native-vector-icons/Entypo";
 
 interface routeProp {
   route: {
@@ -113,7 +114,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
             }}
             onPress={() => navigation.goBack()}
           >
-            <Icon name="left" size={24} color="black" />
+            <IconBack name="chevron-left" size={24} />
           </Pressable>
           <View
             style={{

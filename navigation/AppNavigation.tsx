@@ -58,11 +58,7 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
         component={RegisterScreen}
         options={{ headerShown: false }}
       />
-      <Stack.Screen
-        name="ConfirmCode"
-        component={ConfirmCode}
-        options={{ headerShown: false }}
-      />
+
       <Stack.Screen
         name="Autorisation"
         component={AutorisationScreen}

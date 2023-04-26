@@ -139,8 +139,18 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
         </View>
         {clickedCheese?.toppingName == props?.toppingName && (
           <View
+          style={{
+            height: windowHeight * 0.12,
+            width: "100%",
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "flex-end",
+            justifyContent: "center",
+          }}
+        >
+          <View
             style={{
-              height: windowHeight * 0.12,
+              height: windowHeight * 0.04,
               width: "100%",
               display: "flex",
               flexDirection: "row",
@@ -153,7 +163,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
               testID="minusButton-test-id"
               onPress={() => doDecrease()}
               title={"-"}
-              color={themeColors.primaryGreen}
+              color={themeColors.yellowGold}
               textColor={themeColors.TextColor}
               fontSize={18}
               fontWeigth={700}
@@ -167,7 +177,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
               testID="plusButton-test-id"
               onPress={() => doIncrease()}
               title={"+"}
-              color={themeColors.primaryGreen}
+              color={themeColors.yellowGold}
               textColor={themeColors.TextColor}
               fontSize={18}
               fontWeigth={700}
@@ -175,6 +185,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
               width="49%"
             />
           </View>
+        </View>
         )}
       </View>
     </View>
@@ -232,12 +243,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   moinsBtn: {
-    height: 22,
-    width: 22,
+    width: 30,
     backgroundColor: themeColors.yellowGold,
-    borderRadius: 10,
+    borderRadius: 500,
     alignItems: "center",
     justifyContent: "center",
+    alignSelf: "center",
   },
 });
 export default LegumeCard;

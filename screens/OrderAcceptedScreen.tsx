@@ -82,10 +82,11 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
           ) != "undefined"
         ) {
           setCancelled(
-            response.content.order.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.CANCELED)
-            )
+            response.content.order.status
+              .filter(
+                (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
+              )
+              .slice(-1)[0]
           );
         }
        

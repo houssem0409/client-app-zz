@@ -1,3 +1,4 @@
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import React from "react";
 
 import { StyleProp, ViewStyle } from "react-native";
@@ -41,11 +42,11 @@ function AppPhoneNumberInput({
       value={value}
       containerStyle={[
         {
-          height: 56,
+          height: WINDOW_HEIGHT * 0.075,
           borderRadius: 16,
           width: "100%",
           overflow: "hidden",
-          backgroundColor: themeColors.whiteColor,
+          backgroundColor: "red",
           justifyContent: "center",
           alignItems: "center",
         },
@@ -55,9 +56,11 @@ function AppPhoneNumberInput({
         display: "none",
       }}
       codeTextStyle={{
+        height : "100%",
         fontSize: 16,
         fontFamily: font[400],
         color: themeColors.TextColor,
+      
       }}
       textContainerStyle={{
         backgroundColor: themeColors.whiteColor,
@@ -79,8 +82,11 @@ function AppPhoneNumberInput({
         onSubmitEditing: onSubmitEditing,
       }}
       textInputStyle={{
-        fontSize: 15,
-        lineHeight: 24,
+        justifyContent: "center",
+        alignSelf: "center",
+        alignItems: "center",
+        height: "100%",
+        fontSize: 16,
         fontFamily: font[400],
         color: textInputColor.selected
           ? themeColors.TextColor

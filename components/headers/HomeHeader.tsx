@@ -171,9 +171,9 @@ const HomeHeader = ({ showTotal }: props) => {
                 >
                   {sold == 0 ? (
                     <AppText fontSize={16} fontWeight={600}>
-                      15,
+                      0,
                       <AppText fontSize={12} fontWeight={500}>
-                        340
+                        000
                       </AppText>
                     </AppText>
                   ) : (

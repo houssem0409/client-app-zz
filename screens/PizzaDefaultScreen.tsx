@@ -124,7 +124,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <View
             testID="Pizza-default-list-test-id"
             style={{
-              height: "90%",
+              height: "100%",
               justifyContent: "center",
               width: "100%",
               alignSelf: "center",
@@ -135,7 +135,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               textContent={"Loading..."}
               textStyle={styles.spinnerTextStyle}
             />
-            <View style={{ width: "100%", height: "7%" }}>
               {!hideTextFavoris ? (
                 <View
                   style={{
@@ -148,6 +147,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     alignSelf: "center",
                     marginRight: 10,
                     right: 5,
+                    top : 5
                   }}
                 >
                   <View
@@ -179,6 +179,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   alignSelf: "flex-end",
                   marginRight: 10,
                   right: 5,
+                  top : 5
+
                 }}
               >
                 <Pressable
@@ -195,7 +197,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   <Icon name="star" size={22} color="white" />
                 </Pressable>
               </View>
-            </View>
             <DefaultPizzaList
               catalogue={catalogue}
               setModalHidden={setModalHidden}

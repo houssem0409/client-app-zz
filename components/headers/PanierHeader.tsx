@@ -1,7 +1,7 @@
-import { Image, Pressable, View } from "react-native";
+import { Image, Pressable, View, StyleSheet } from "react-native";
 import AppText from "../Buttons/AppText";
 
-import Icon from "react-native-vector-icons/AntDesign";
+import Icon from "react-native-vector-icons/Entypo";
 import IconPhone from "react-native-vector-icons/FontAwesome";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
@@ -56,12 +56,13 @@ const PanierHeader = ({ title }: any) => {
             navigation.navigate("RootPizzaCycle", {
               screen: "Home",
             });
-          title == "Commandes" &&  navigation.navigate("RootPizzaCycle", {
-            screen: "Home",
-          });
+          title == "Commandes" &&
+            navigation.navigate("RootPizzaCycle", {
+              screen: "Home",
+            });
         }}
       >
-        <Icon name="left" size={24} color="black" />
+        <Icon name="chevron-left" size={24} />
       </Pressable>
       <View
         style={{
@@ -89,28 +90,42 @@ const PanierHeader = ({ title }: any) => {
         >
           <View
             style={{
-              height: "70%",
-              width: "70%",
+              alignItems: "flex-end",
+              justifyContent: "flex-start",
               flexDirection: "row",
-              justifyContent: "space-around",
             }}
           >
-            <View
-              style={{ height: "100%", width: "70%", justifyContent: "center" }}
+            <AppText
+              fontSize={16}
+              fontWeight={400}
+              style={styles.WalletTotalText}
             >
-              <AppText
-                style={{ alignSelf: "center", justifyContent: "center" }}
-              >
-                {sold == 0 ? "0.000" : convertToShortNumber(sold)}
-              </AppText>
-            </View>
-            <View style={{ height: "100%", width: "30%" }}>
-              <AppText
-                style={{ alignSelf: "center", justifyContent: "center" }}
-              >
-                DT
-              </AppText>
-            </View>
+              {sold == 0 ? (
+                <AppText fontSize={16} fontWeight={600}>
+                  0,
+                  <AppText fontSize={12} fontWeight={500}>
+                    000
+                  </AppText>
+                </AppText>
+              ) : (
+                <AppText fontSize={16} fontWeight={600}>
+                  {convertToShortNumber(sold).split(".")[0]}
+                  <AppText fontSize={12} fontWeight={500}>
+                    ,{convertToShortNumber(sold).split(".")[1]}{" "}
+                  </AppText>
+                </AppText>
+                // convertToShortNumber(sold)
+              )}
+            </AppText>
+            <AppText
+              fontSize={8}
+              style={{
+                justifyContent: "flex-start",
+                alignSelf: "flex-start",
+              }}
+            >
+              DT
+            </AppText>
           </View>
 
           <View
@@ -148,4 +163,59 @@ const PanierHeader = ({ title }: any) => {
   );
 };
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    height: "100%",
+    width: "100%",
+    padding: 5,
+    marginTop: 10,
+    alignSelf: "center",
+  },
+  total: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+    height: 33,
+    width: "30%",
+    borderRadius: 8,
+  },
+  card: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    height: 36,
+    alignSelf: "flex-end",
+    backgroundColor: "white",
+    justifyContent: "center",
+    borderRadius: 80,
+    marginRight: 10,
+    paddingHorizontal: 12,
+  },
+  connect: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    alignItems: "center",
+    height: 33,
+    width: "30%",
+  },
+  totalText: {
+    fontSize: 14,
+    lineHeight: 16,
+    marginLeft: 3,
+  },
+  WalletTotalText: {
+    lineHeight: 24,
+    alignSelf: "center",
+  },
+  contactus: {
+    lineHeight: 21,
+    alignSelf: "center",
+  },
+});
 export default PanierHeader;

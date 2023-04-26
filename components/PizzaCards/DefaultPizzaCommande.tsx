@@ -251,10 +251,15 @@ const DefaultPizzaCommande = ({
                     style={[
                       pizzaSize == "Small" && {
                         backgroundColor: themeColors.yellowGold,
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 500,
                       },
                       {
-                        height: "100%",
-                        width: "33%",
+                        height: 34,
+                        width: 34,
                         alignItems: "center",
                         justifyContent: "center",
                         borderRadius: 30,
@@ -269,11 +274,16 @@ const DefaultPizzaCommande = ({
                     onPress={() => doGetMediumType()}
                     style={[
                       pizzaSize == "Medium" && {
-                        backgroundColor: themeColors.yellowGold,
+                        backgroundColor: "pink",
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 500,
                       },
                       {
-                        height: "100%",
-                        width: "33%",
+                        height: 34,
+                        width: 34,
                         alignItems: "center",
                         justifyContent: "center",
                         borderRadius: 30,
@@ -289,10 +299,15 @@ const DefaultPizzaCommande = ({
                     style={[
                       pizzaSize == "Large" && {
                         backgroundColor: themeColors.yellowGold,
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 500,
                       },
                       {
-                        height: "100%",
-                        width: "33%",
+                        height: 34,
+                        width: 34,
                         alignItems: "center",
                         justifyContent: "center",
                         borderRadius: 30,
@@ -318,12 +333,13 @@ const DefaultPizzaCommande = ({
             </View>
             <View
               style={{
-                height: "15%",
+                height: "25%",
                 width: "100%",
-                justifyContent: "center",
+                justifyContent: "flex-start",
                 alignItems: "center",
                 paddingHorizontal: 25,
                 backgroundColor: "#FFF5E1",
+                paddingTop: 20,
               }}
             >
               <View style={styles.priceView}>
@@ -410,7 +426,7 @@ const styles = StyleSheet.create({
   },
   smallMediumLargebtn: {
     height: 34,
-    width: "30%",
+    width: 120,
     backgroundColor: "#FFF8EF",
     marginLeft: 20,
     borderRadius: 22,
