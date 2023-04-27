@@ -18,15 +18,18 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "icon": "./assets/LogoAppIos.png"
+
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/PizzaFactoryLogo.png",
+        "foregroundImage": "./assets/LogoApp.png",
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.imaxeam01.pizzaappmobileclient"
     },
+    
     "web": {
       "favicon": "./assets/favicon.png"
     }
