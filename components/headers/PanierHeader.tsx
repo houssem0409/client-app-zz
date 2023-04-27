@@ -6,6 +6,7 @@ import IconPhone from "react-native-vector-icons/FontAwesome";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector } from "react-redux";
+import IconWallet from "react-native-vector-icons/Entypo";
 
 const PanierHeader = ({ title }: any) => {
   const navigation: any = React.useContext(NavigationContext);
@@ -130,21 +131,15 @@ const PanierHeader = ({ title }: any) => {
 
           <View
             style={{
-              width: "20%",
+              width: "25%",
               height: "50%",
-              alignItems: "flex-end",
-              justifyContent: "flex-end",
+              alignItems: "center",
+              justifyContent: "center",
               marginRight: 5,
             }}
           >
-            <Image
-              style={{
-                height: "100%",
-                width: "100%",
-                resizeMode: "contain",
-              }}
-              source={require("./../../assets/noun-wallet-icon.png")}
-            />
+
+            <IconWallet name='wallet' size={24} />
           </View>
         </Pressable>
       ) : (

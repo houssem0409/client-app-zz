@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal, Pressable, Text } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Modal,
+  Pressable,
+  Text,
+  Animated,
+} from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -8,8 +15,8 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
-import { useIsFocused } from "@react-navigation/native";
-import { useStore } from "react-redux";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import Icon from "react-native-vector-icons/AntDesign";
 import ModalSwitch from "../components/modals/ModalSwitch";
@@ -18,6 +25,11 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaCatalogue } from "../services/Pizza.service";
 import { log } from "react-native-reanimated";
+import AppText from "../components/Buttons/AppText";
+import { themeColors } from "../utils/Theme/Colors";
+import AppButton from "../components/Buttons/AppButton";
+import AnimatedLottieView from "lottie-react-native";
+
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
@@ -33,12 +45,26 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [animation, setAnimation] = useState(false);
+  const state = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
+  const navigation: any = React.useContext(NavigationContext);
+
+  const [position] = useState(new Animated.Value(0));
+
+  const moveViewToTop = () => {
+    Animated.timing(position, {
+      toValue: -80, // change this value to adjust the distance from bottom to top
+      duration: 500, // change this value to adjust the duration of the animation
+      useNativeDriver: true,
+    }).start();
+  };
 
   const doGetPizzaCatalogue = () => {
     setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
-
         if (response.success) {
           const targetElement = "PZZ_Start";
           const index = response.content.pizzas.findIndex(
@@ -96,6 +122,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     setMyQuantity(1);
     doGetPizzaCatalogue();
   }, [isFocused]);
+  const productsOrder = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
 
   return (
     <View style={{ flex: 1 }}>
@@ -123,80 +152,79 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
           <View
             testID="Pizza-default-list-test-id"
-            style={{
-              height: "100%",
+            style={[ productsOrder.length <= 0 && {paddingBottom : 60}  , {
+              flex: 1,
               justifyContent: "center",
               width: "100%",
               alignSelf: "center",
-            }}
+            }]}
           >
             <Spinner
               visible={loading}
               textContent={"Loading..."}
               textStyle={styles.spinnerTextStyle}
             />
-              {!hideTextFavoris ? (
-                <View
-                  style={{
-                    height: WINDOW_HEIGHT * 0.06,
-                    width: "35%",
-                    position: "absolute",
-                    zIndex: 2,
-                    justifyContent: "center",
-                    alignContent: "flex-end",
-                    alignSelf: "center",
-                    marginRight: 10,
-                    right: 5,
-                    top : 5
-                  }}
-                >
-                  <View
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      backgroundColor: "#FFF5E1",
-                      justifyContent: "center",
-                      borderRadius: 40,
-                      alignItems: "flex-start",
-                      paddingLeft: 10,
-                    }}
-                  >
-                    <Text>Favoris</Text>
-                  </View>
-                </View>
-              ) : (
-                <></>
-              )}
-
+            {!hideTextFavoris ? (
               <View
                 style={{
                   height: WINDOW_HEIGHT * 0.06,
-                  width: WINDOW_HEIGHT * 0.06,
+                  width: "35%",
                   position: "absolute",
-                  zIndex: 3,
+                  zIndex: 2,
                   justifyContent: "center",
                   alignContent: "flex-end",
-                  alignSelf: "flex-end",
+                  alignSelf: "center",
                   marginRight: 10,
                   right: 5,
-                  top : 5
-
+                  top: 10,
                 }}
               >
-                <Pressable
+                <View
                   style={{
                     width: "100%",
                     height: "100%",
-                    backgroundColor: "#FEBF3F",
+                    backgroundColor: "#FFF5E1",
                     justifyContent: "center",
                     borderRadius: 40,
-                    alignItems: "center",
+                    alignItems: "flex-start",
+                    paddingLeft: 10,
                   }}
-                  onPress={() => setModalFavoriteHidden(true)}
                 >
-                  <Icon name="star" size={22} color="white" />
-                </Pressable>
+                  <Text>Favoris</Text>
+                </View>
               </View>
+            ) : (
+              <></>
+            )}
+
+            <View
+              style={{
+                height: WINDOW_HEIGHT * 0.06,
+                width: WINDOW_HEIGHT * 0.06,
+                position: "absolute",
+                zIndex: 3,
+                justifyContent: "center",
+                alignContent: "flex-end",
+                alignSelf: "flex-end",
+                marginRight: 10,
+                right: 5,
+                top: 10,
+              }}
+            >
+              <Pressable
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  backgroundColor: "#FEBF3F",
+                  justifyContent: "center",
+                  borderRadius: 40,
+                  alignItems: "center",
+                }}
+                onPress={() => setModalFavoriteHidden(true)}
+              >
+                <Icon name="star" size={22} color="white" />
+              </Pressable>
+            </View>
             <DefaultPizzaList
               catalogue={catalogue}
               setModalHidden={setModalHidden}
@@ -243,6 +271,65 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
+      {productsOrder.length > 0 ? (
+        <View
+          style={{
+            zIndex:3,
+            height: 120,
+            width: "100%",
+        
+            bottom : 0,
+            backgroundColor : "red",
+
+          
+          }}
+        >
+          <View
+            style={{
+              height: "100%",
+              width: "100%",
+              backgroundColor: "#FEBF3F",
+              position: "absolute",
+              bottom: 0,
+              zIndex: 1,
+            }}
+          >
+            <Pressable
+              style={{ marginTop: 10, marginLeft: 10 }}
+              onPress={() => navigation.navigate("RootTabPanierCycleHome")}
+            >
+              <AppText>Voir le panier</AppText>
+              <AppText>{`(${productsOrder.length} produit)`}</AppText>
+            </Pressable>
+          </View>
+          <View
+            style={{
+              height: "100%",
+              width: "10%",
+              position: "absolute",
+              zIndex: 2,
+              right: 0,
+              top: 0,
+              justifyContent: "flex-start",
+            }}
+          >
+            <AnimatedLottieView
+              source={require("./../assets/lottie-animations/pickup-order")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "100%",
+                right: 0,
+                top:-26
+              }}
+            />
+          </View>
+        </View>
+      ) : (
+        <></>
+      )}
     </View>
   );
 };
@@ -257,7 +344,7 @@ const styles = StyleSheet.create({
     height: "7%",
   },
   head: {
-    height: "8%",
+    height: "9%",
   },
   spinnerTextStyle: {
     color: "#FFF",

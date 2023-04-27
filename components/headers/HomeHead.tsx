@@ -111,7 +111,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             const selected = response.content.client.adresses?.find(
               (addrs: address) => addrs.isSelected == true
             );
-            setSelectedAddress(selected);
             try {
               store.dispatch({
                 type: "addressSlice/setAddress",
@@ -131,6 +130,8 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
         console.log(error);
       });
   };
+
+  console.log(selectedAddress);
 
   const doGetLocation = () => {
     getLocation().then((res) => {
@@ -179,8 +180,18 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       navigation.navigate("PizzaStore");
     }
   };
+
+  const localisationPress = () => {
+    if (sellingType == "delivery") {
+      setModelHiddenAddress(true);
+    } else {
+      navigation.navigate("PizzaStore");
+    }
+  };
   useEffect(() => {
     isAuthenticated().then((res) => {
+      console.log("res", res);
+
       if (res) {
         doGetProfileInfo();
       }
@@ -220,227 +231,546 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
+  console.log(selectedAddress?.name, addressStore.name);
+
   return (
-    <View
-      testID="toggleWrapper-test-id"
-      style={[
-        sellingType == "delivery"
-          ? { backgroundColor: themeColors.quaternary }
-          : { backgroundColor: themeColors.headerPickupModeColor },
-        styles.container,
-      ]}
-    >
-      <View
-        testID="btn-switch-wrapper-test-id"
-        style={{ justifyContent: "center", height: "100%", width: "25%" }}
-      >
-        <TouchableOpacity
-          style={{
-            height: 35,
-            width: "70%",
-            justifyContent: "space-evenly",
-            alignItems: "center",
-            alignSelf: "center",
-            flexDirection: "row",
-            backgroundColor: "white",
-            borderRadius: 18,
-          }}
-          onPress={toggleSwitch}
-        >
-          <Animated.View
-            style={[
-              sellingType == "delivery"
-                ? {
-                    backgroundColor: "#159B7B",
-                  }
-                : {
-                    backgroundColor: "red",
-                  },
-              styles.circle,
-              {
-                transform: [{ translateX }],
-                justifyContent: "center",
-                alignItems: "center",
-                position: "absolute",
-                marginLeft: 10,
-              },
-            ]}
-          />
-          {sellingType == "delivery" ? (
-            <IconDelivery
-              name="delivery-dining"
-              size={24}
-              color="white"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            />
-          ) : (
-            <IconDelivery
-              name="delivery-dining"
-              size={24}
-              color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            />
-          )}
-          {sellingType == "delivery" ? (
-            <IconPickup
-              name="store"
-              size={24}
-              color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            />
-          ) : (
-            <IconPickup
-              name="store"
-              size={24}
-              color="white"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            />
-          )}
-        </TouchableOpacity>
-      </View>
-      <View style={styles.addressView}>
-        <View style={styles.textView}>
-          <AppText fontSize={10} fontWeight={700} style={styles.title}>
-            {sellingType == "delivery" ? delivery : pickup}
-          </AppText>
-          {sellingType == "delivery" ? (
-            stateStatus !== "" && addressStore?.name !== "" ? (
-              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-                {addressStore?.name}
-              </AppText>
-            ) : location.latitude != "" ? (
-              <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-                {selectedAddress?.name}
-              </AppText>
-            ) : (
+    <View>
+      {stateStatus != "" ? (
+        <View>
+          {addressStore?.name !== "" || selectedAddress?.name !== "" ? (
+            <View
+              testID="toggleWrapper-test-id"
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.quaternary }
+                  : { backgroundColor: themeColors.headerPickupModeColor },
+                styles.validCase,
+              ]}
+            >
               <View
                 style={{
                   flexDirection: "row",
-                  width: "100%",
+                  width: "25%",
+                  justifyContent: "center",
+                  alignItems: "flex-start",
+                }}
+              >
+                <TouchableOpacity
+                  style={{
+                    height: 35,
+                    width: "70%",
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
+                    alignSelf: "center",
+                    flexDirection: "row",
+                    backgroundColor: "white",
+                    borderRadius: 18,
+                  }}
+                  onPress={toggleSwitch}
+                >
+                  <Animated.View
+                    style={[
+                      sellingType == "delivery"
+                        ? {
+                            backgroundColor: "#159B7B",
+                          }
+                        : {
+                            backgroundColor: "red",
+                          },
+                      styles.circle,
+                      {
+                        transform: [{ translateX }],
+                        justifyContent: "center",
+                        alignItems: "center",
+                        position: "absolute",
+                        marginLeft: 10,
+                      },
+                    ]}
+                  />
+                  {sellingType == "delivery" ? (
+                    <IconDelivery
+                      name="delivery-dining"
+                      size={24}
+                      color="white"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  ) : (
+                    <IconDelivery
+                      name="delivery-dining"
+                      size={24}
+                      color="black"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  )}
+                  {sellingType == "delivery" ? (
+                    <IconPickup
+                      name="store"
+                      size={24}
+                      color="black"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  ) : (
+                    <IconPickup
+                      name="store"
+                      size={24}
+                      color="white"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  )}
+                </TouchableOpacity>
+              </View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  height: 34,
+                  width: "75%",
+                  alignItems: "flex-end",
+                  justifyContent: "flex-end",
+                }}
+              >
+                {sellingType == "delivery" ? (
+                  <Pressable
+                    style={{
+                      width: "100%",
+                      flexDirection: "row",
+                      borderRadius: 50,
+                    }}
+                  >
+                    {addressStore?.name !== "" ? (
+                      <View
+                        style={{
+                          flex: 4,
+                          borderRadius: 50,
+                        }}
+                      >
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          style={{ textAlign: "left" }}
+                        >
+                          Delivery
+                        </AppText>
+                        <AppText
+                          fontSize={12}
+                          fontWeight={400}
+                          style={{ textAlign: "left", lineHeight: 18 }}
+                          numberOfLines={1}
+                        >
+                          {addressStore?.name}
+                        </AppText>
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          flex: 4,
+                          borderRadius: 50,
+                        }}
+                      >
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          style={{ textAlign: "left" }}
+                        >
+                          Delivery
+                        </AppText>
+                        <AppText
+                          fontSize={12}
+                          fontWeight={400}
+                          style={{ textAlign: "left", lineHeight: 18 }}
+                          numberOfLines={1}
+                        >
+                          {selectedAddress?.name}
+                        </AppText>
+                      </View>
+                    )}
+                    <Pressable
+                      style={{
+                        flex: 1,
+                        borderRadius: 50,
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                      onPress={() => localisationPress()}
+                    >
+                      <LocationPin name="location-pin" size={22} />
+                    </Pressable>
+                  </Pressable>
+                ) : (
+                  <Pressable
+                  style={{
+                    width: "100%",
+                    flexDirection: "row",
+                    borderRadius: 50,
+                  }}
+                >
+                  {!isObjEmpty(storelist) ? (
+                    <View
+                      style={{
+                        flex: 4,
+                        borderRadius: 50,
+                      }}
+                    >
+                      <AppText
+                        fontSize={14}
+                        fontWeight={600}
+                        style={{ textAlign: "left" }}
+                      >
+                        Pickup
+                      </AppText>
+                      <AppText
+                        fontSize={12}
+                        fontWeight={400}
+                        style={{ textAlign: "left", lineHeight: 18 }}
+                        numberOfLines={1}
+                      >
+                        {storelist?.store?.name} {storelist?.store?.adresses?.name}
+                      </AppText>
+                    </View>
+                  ) : (
+                    <View
+                      style={{
+                        flex: 4,
+                        borderRadius: 50,
+                      }}
+                    >
+                      <AppText
+                        fontSize={14}
+                        fontWeight={600}
+                        style={{ textAlign: "left" }}
+                      >
+                        Pickup
+                      </AppText>
+                      <AppText
+                        fontSize={12}
+                        fontWeight={400}
+                        style={{ textAlign: "left", lineHeight: 18 }}
+                        numberOfLines={1}
+                      >
+                        Veiller selectionez un store
+                      </AppText>
+                    </View>
+                  )}
+                  <Pressable
+                    style={{
+                      flex: 1,
+                      borderRadius: 50,
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                    onPress={() => localisationPress()}
+                  >
+                    <LocationPin name="location-pin" size={22} />
+                  </Pressable>
+                </Pressable>
+                )}
+              </View>
+            </View>
+          ) : (
+            <View
+              testID="toggleWrapper-test-id"
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.quaternary }
+                  : { backgroundColor: themeColors.headerPickupModeColor },
+                styles.guestCase,
+              ]}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  width: "25%",
+                }}
+              >
+                <TouchableOpacity
+                  style={{
+                    height: 35,
+                    width: "70%",
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
+                    alignSelf: "center",
+                    flexDirection: "row",
+                    backgroundColor: "white",
+                    borderRadius: 18,
+                  }}
+                  onPress={toggleSwitch}
+                >
+                  <Animated.View
+                    style={[
+                      sellingType == "delivery"
+                        ? {
+                            backgroundColor: "#159B7B",
+                          }
+                        : {
+                            backgroundColor: "red",
+                          },
+                      styles.circle,
+                      {
+                        transform: [{ translateX }],
+                        justifyContent: "center",
+                        alignItems: "center",
+                        position: "absolute",
+                        marginLeft: 10,
+                      },
+                    ]}
+                  />
+                  {sellingType == "delivery" ? (
+                    <IconDelivery
+                      name="delivery-dining"
+                      size={24}
+                      color="white"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  ) : (
+                    <IconDelivery
+                      name="delivery-dining"
+                      size={24}
+                      color="black"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  )}
+                  {sellingType == "delivery" ? (
+                    <IconPickup
+                      name="store"
+                      size={24}
+                      color="black"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  ) : (
+                    <IconPickup
+                      name="store"
+                      size={24}
+                      color="white"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  )}
+                </TouchableOpacity>
+              </View>
+              <View
+                style={{
+                  flexDirection: "row",
+
+                  width: "60%",
+                  alignItems: "flex-end",
+                  justifyContent: "flex-end",
+                }}
+              >
+                <Pressable
+                  style={{
+                    width: "100%",
+                    backgroundColor: "#FFACAC",
+                    height: 34,
+                    flexDirection: "row",
+                    borderRadius: 50,
+                  }}
+                  onPress={() => doGetLocation()}
+                >
+                  <View
+                    style={{
+                      flex: 4,
+                      borderRadius: 50,
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <AppText
+                      fontSize={14}
+                      fontWeight={400}
+                      style={{ textAlign: "center" }}
+                    >
+                      Autoriser la localisation
+                    </AppText>
+                  </View>
+                  <View
+                    style={{
+                      flex: 1,
+                      borderRadius: 50,
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <LocationPin name="location-pin" size={22} />
+                  </View>
+                </Pressable>
+              </View>
+            </View>
+          )}
+        </View>
+      ) : (
+        <View
+          testID="toggleWrapper-test-id"
+          style={[
+            sellingType == "delivery"
+              ? { backgroundColor: themeColors.quaternary }
+              : { backgroundColor: themeColors.headerPickupModeColor },
+            styles.guestCase,
+          ]}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              width: "25%",
+            }}
+          >
+            <TouchableOpacity
+              style={{
+                height: 35,
+                width: "70%",
+                justifyContent: "space-evenly",
+                alignItems: "center",
+                alignSelf: "center",
+                flexDirection: "row",
+                backgroundColor: "white",
+                borderRadius: 18,
+              }}
+              onPress={toggleSwitch}
+            >
+              <Animated.View
+                style={[
+                  sellingType == "delivery"
+                    ? {
+                        backgroundColor: "#159B7B",
+                      }
+                    : {
+                        backgroundColor: "red",
+                      },
+                  styles.circle,
+                  {
+                    transform: [{ translateX }],
+                    justifyContent: "center",
+                    alignItems: "center",
+                    position: "absolute",
+                    marginLeft: 10,
+                  },
+                ]}
+              />
+              {sellingType == "delivery" ? (
+                <IconDelivery
+                  name="delivery-dining"
+                  size={24}
+                  color="white"
+                  style={{
+                    alignSelf: "center",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
+              ) : (
+                <IconDelivery
+                  name="delivery-dining"
+                  size={24}
+                  color="black"
+                  style={{
+                    alignSelf: "center",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
+              )}
+              {sellingType == "delivery" ? (
+                <IconPickup
+                  name="store"
+                  size={24}
+                  color="black"
+                  style={{
+                    alignSelf: "center",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
+              ) : (
+                <IconPickup
+                  name="store"
+                  size={24}
+                  color="white"
+                  style={{
+                    alignSelf: "center",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
+          <View
+            style={{
+              flexDirection: "row",
+
+              width: "60%",
+              alignItems: "flex-end",
+              justifyContent: "flex-end",
+            }}
+          >
+            <Pressable
+              style={{
+                width: "100%",
+                backgroundColor: "#FFACAC",
+                height: 34,
+                flexDirection: "row",
+                borderRadius: 50,
+              }}
+              onPress={() => navigation.navigate("Login")}
+            >
+              <View
+                style={{
+                  flex: 4,
+                  borderRadius: 50,
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
                 <AppText
-                  fontSize={10}
-                  fontWeight={700}
-                  style={[
-                    stateStatus != "" ? { width: "70%" } : { width: "100%" },
-                    styles.paragraphe,
-                  ]}
+                  fontSize={14}
+                  fontWeight={400}
+                  style={{ textAlign: "center" }}
                 >
-                  autoriser la localisation ?
+                  Autoriser la localisation
                 </AppText>
-                {stateStatus != "" ? (
-                  <Pressable
-                    style={{
-                      width: "30%",
-                      height: "80%",
-                      backgroundColor: "pink",
-                      justifyContent: "center",
-                      borderRadius: 16,
-                      paddingHorizontal: 2,
-                      alignSelf: "center",
-                    }}
-                    onPress={() => doGetLocation()}
-                  >
-                    <AppText
-                      fontSize={10}
-                      fontWeight={700}
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        textAlign: "center",
-                      }}
-                    >
-                      OK
-                    </AppText>
-                  </Pressable>
-                ) : (
-                  <></>
-                )}
               </View>
-            )
-          ) : !isObjEmpty(storelist) ? (
-            <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              {storelist?.store?.name} {storelist?.store?.adresses?.name}
-            </AppText>
-          ) : (
-            <AppText fontSize={10} fontWeight={400} style={styles.paragraphe}>
-              Veillez selectionnez un store !
-            </AppText>
-          )}
+              <View
+                style={{
+                  flex: 1,
+                  borderRadius: 50,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <LocationPin name="location-pin" size={22} />
+              </View>
+            </Pressable>
+          </View>
         </View>
-      </View>
-      {Boolean(stateStatus) ? (
-        <View style={styles.editView}>
-          <Pressable
-            testID="edit-btn-test-id"
-            style={styles.pencilView}
-            onPress={() => pencilEditClick()}
-          >
-            <LocationPin name="location-pin" size={22} />
-          </Pressable>
-        </View>
-      ) : !Boolean(location?.latitude) && sellingType == "delivery" ? (
-        <View
-          style={{
-            display: "flex",
-            width: "20%",
-            justifyContent: "center",
-            height: "100%",
-          }}
-        >
-          <Pressable
-            style={{
-              width: "80%",
-              height: "50%",
-              backgroundColor: "pink",
-              justifyContent: "center",
-              borderRadius: 16,
-              paddingHorizontal: 2,
-              alignSelf: "center",
-            }}
-            onPress={() => doGetLocation()}
-          >
-            <AppText
-              fontSize={10}
-              fontWeight={700}
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                textAlign: "center",
-              }}
-            >
-              OK
-            </AppText>
-          </Pressable>
-        </View>
-      ) : (
-        <View
-          style={{
-            display: "flex",
-            width: "20%",
-            justifyContent: "center",
-            height: "100%",
-          }}
-        ></View>
       )}
     </View>
   );
@@ -508,6 +838,24 @@ const styles = StyleSheet.create({
   },
   pencilView: {
     alignSelf: "center",
+  },
+  guestCase: {
+    display: "flex",
+    flexDirection: "row",
+    height: "100%",
+    width: "100%",
+    justifyContent: "space-around",
+    alignItems: "center",
+    paddingHorizontal: 0,
+  },
+  validCase: {
+    display: "flex",
+    flexDirection: "row",
+    height: "100%",
+    width: "100%",
+    justifyContent: "space-around",
+    alignItems: "center",
+    paddingHorizontal: 0,
   },
 });
 export default HomeHead;

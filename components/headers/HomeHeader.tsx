@@ -179,7 +179,9 @@ const HomeHeader = ({ showTotal }: props) => {
                   ) : (
                     <AppText fontSize={16} fontWeight={600}>
                       {convertToShortNumber(sold).split(".")[0]}
-                      <AppText  fontSize={12} fontWeight={500}>,{convertToShortNumber(sold).split(".")[1]} </AppText>
+                      <AppText fontSize={12} fontWeight={500}>
+                        ,{convertToShortNumber(sold).split(".")[1]}{" "}
+                      </AppText>
                     </AppText>
                     // convertToShortNumber(sold)
                   )}
@@ -203,14 +205,7 @@ const HomeHeader = ({ showTotal }: props) => {
                 }}
               >
                 <IconWallet name="wallet" size={24} />
-                {/* <Image
-                  style={{
-                    height: "100%",
-                    width: "100%",
-                    resizeMode: "contain",
-                  }}
-                  source={require("./../../assets/noun-wallet-icon.png")}
-                /> */}
+               
               </View>
             </Pressable>
           </View>
@@ -267,16 +262,12 @@ const HomeHeader = ({ showTotal }: props) => {
             onPress={() => navigation.navigate("Login")}
           >
             <AppText
-              color={themeColors.cancelOrder}
+              color={themeColors.TextColor}
               fontSize={12}
               fontWeight={700}
             >
-              Connecter
+              Se connecter
             </AppText>
-            <Image
-              style={{ height: "50%", width: "50%", resizeMode: "contain" }}
-              source={require("./../../assets/connect.png")}
-            />
           </Pressable>
         )}
       </View>
@@ -320,10 +311,12 @@ const styles = StyleSheet.create({
   connect: {
     display: "flex",
     flexDirection: "row",
-    justifyContent: "flex-end",
+    justifyContent: "center",
     alignItems: "center",
     height: 33,
     width: "30%",
+    backgroundColor: "white",
+    borderRadius: 50,
   },
   totalText: {
     fontSize: 14,

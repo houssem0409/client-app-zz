@@ -129,6 +129,8 @@ export const getpizzaImage = (pizzaName: any) => {
       return require("./../assets/pepperoni.png");
     case "PZZ_4Season":
       return require("./../assets/four-season.png");
+    case "PZZ_Seafood":
+      return require("./../assets/seafood.png");
     default:
       return require("./../assets/tuna.png");
   }
@@ -149,6 +151,8 @@ export const getpizzaImageDetail = (pizzaName: any) => {
       return require("./../assets/pizza-details/pepperoni.png");
     case "PZZ_4Season":
       return require("./../assets/pizza-details/4seasons.png");
+    case "PZZ_Seafood":
+        return require("./../assets/pizza-details/seafoodDetail.png");
     default:
       return require("./../assets/tuna.png");
   }

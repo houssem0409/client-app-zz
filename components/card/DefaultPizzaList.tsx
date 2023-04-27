@@ -6,6 +6,7 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 interface ItemProp {
   item: Pizza;
 }
@@ -110,22 +111,23 @@ const DefaultPizzaList = ({
     }
   };
   return (
-    <View style={{ width: "100%", height: "90%" }}>
-      <View style={{ width: "100%", height: "80%", zIndex: 1 }}>
-        <FlatList
-          onScroll={handleScroll}
-          showsVerticalScrollIndicator={false}
-          data={catalogue}
-          renderItem={renderItem}
-          keyExtractor={(item: Pizza) => item?.id}
-          numColumns={2}
-          columnWrapperStyle={{
-            flex: 1,
-            width: "58%",
-            height: "100%",
-          }}
-        />
-      </View>
+    <View style={{ flex: 1 }}>
+      <FlatList
+        onScroll={handleScroll}
+        showsVerticalScrollIndicator={false}
+        data={catalogue}
+        renderItem={renderItem}
+        keyExtractor={(item: Pizza) => item?.id}
+        numColumns={2}
+        ListHeaderComponent={() => {
+          return <View style={{ height: WINDOW_HEIGHT * 0.06 + 10 }}></View>;
+        }}
+        columnWrapperStyle={{
+          flex: 1,
+          width: "58%",
+          height: "70%",
+        }}
+      />
     </View>
   );
 };
