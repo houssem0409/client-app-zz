@@ -134,7 +134,8 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   const doGetLocation = () => {
     getLocation().then((res) => {
-      if (res != null) {
+      if (Boolean(res)) {
+        getAddressFromApi(res.coords.latitude, res.coords.longitude);
         try {
           store.dispatch({
             type: "locationSlice/setLocation",

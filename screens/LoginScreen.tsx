@@ -1,7 +1,12 @@
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
 
-import { View, StyleSheet, ImageBackground } from "react-native";
+import {
+  View,
+  StyleSheet,
+  ImageBackground,
+  KeyboardAvoidingView,
+} from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
@@ -32,24 +37,19 @@ function LoginScreen(): React.ReactElement {
       }}
       source={require("./../assets/BackgroundImage.png")}
     >
-    
-        <View testID="loginContainer-test-id" style={styles.container}>
-          <View testID="loginForm-test-id" style={{ height: "100%"  }}>
-            <LoginForm
-              setShowLoading={setShowLoading}
-              showLoading={showLoading}
-            />
-          </View>
+      <KeyboardAvoidingView behavior="padding" testID="loginContainer-test-id">
+        <View testID="loginForm-test-id">
+          <LoginForm
+            setShowLoading={setShowLoading}
+            showLoading={showLoading}
+          />
         </View>
+      </KeyboardAvoidingView>
     </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    height: "100%",
-  },
-
   policy: {
     display: "flex",
     flexDirection: "row",

@@ -55,11 +55,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
-  const [payementSuccess , setPayementSuccess] = useState<boolean>(false)
+  const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
   const [selectedAddress, setSelectedAddress] = useState<Address>();
   const store = useStore() as Store;
 
-  const [validPayement , setValidPayement] = useState(false)
+  const [validPayement, setValidPayement] = useState(false);
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(user.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
@@ -218,13 +218,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   "errorrrr ------------------------------------",
                   error
                 );
-              }
-              finally{
-                setPayementSuccess(true)
+              } finally {
+                setPayementSuccess(true);
                 setTimeout(() => {
-                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
-                } , 3000)
-                
+                  navigation.navigate("Commandes", {
+                    screen: "AcceptedScreen",
+                  });
+                }, 3000);
               }
             }
           })
@@ -295,12 +295,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   "errorrrr ------------------------------------",
                   error
                 );
-              }
-              finally{
-                setPayementSuccess(true)
+              } finally {
+                setPayementSuccess(true);
                 setTimeout(() => {
-                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
-                } , 3000)
+                  navigation.navigate("Commandes", {
+                    screen: "AcceptedScreen",
+                  });
+                }, 3000);
               }
             }
           })
@@ -314,7 +315,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   console.log(payementSuccess);
-  
 
   const orderWithoutWallet = async (): Promise<void> => {
     if (statusUser == "") {
@@ -398,12 +398,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   "errorrrr ------------------------------------",
                   error
                 );
-              }
-              finally{
-                setPayementSuccess(true)
+              } finally {
+                setPayementSuccess(true);
                 setTimeout(() => {
-                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
-                } , 3000)
+                  navigation.navigate("Commandes", {
+                    screen: "AcceptedScreen",
+                  });
+                }, 3000);
               }
             }
           })
@@ -479,12 +480,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   "errorrrr ------------------------------------",
                   error
                 );
-              }
-              finally{
-                setPayementSuccess(true)
+              } finally {
+                setPayementSuccess(true);
                 setTimeout(() => {
-                  navigation.navigate("Commandes" , {screen : "AcceptedScreen"})
-                } , 3000)
+                  navigation.navigate("Commandes", {
+                    screen: "AcceptedScreen",
+                  });
+                }, 3000);
               }
             }
           })
@@ -563,7 +565,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           console.log("catch tarnsfer money error", error);
         });
     } else {
-
       if (
         !Boolean(shortestLoaction?.publicKey) ||
         !Boolean(shortestLoaction?.store.phoneNumber) ||
@@ -667,7 +668,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     doGetProfileInfo();
     getTheNearestStore();
 
-    return () => setPayementSuccess(false)
+    return () => setPayementSuccess(false);
   }, [isFocused]);
 
   const viderPanier = (): void => {
@@ -682,274 +683,274 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
-     {payementSuccess ? 
-     (
-      <View
-      testID="ValidPayement-container-test-id"
-      style={{
-        height: "100%",
-        width: "100%",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Icon name="checkcircle" size={68} color={themeColors.validPayement} />
-      {modePayement ? (
-        <AppText fontSize={18} fontWeight={700}>
-          Order Placed successfuly
-        </AppText>
-      ) : (
-        <AppText fontSize={18} fontWeight={700}>
-          Payement effectué avec succès
-        </AppText>
-      )}
-    </View>
-
-     ): (
-
-
-    <View style={{ flex: 1, backgroundColor: "white" }}>
-
-      <View testID="PanierScreen-container-test-id" style={styles.container}>
-        {successTransfer ? (
-          <ModalNotification
-            message={successMessage}
-            title="success"
-            setShowSuccess={setSuccessTransfer}
+      {payementSuccess ? (
+        <View
+          testID="ValidPayement-container-test-id"
+          style={{
+            height: "100%",
+            width: "100%",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Icon
+            name="checkcircle"
+            size={68}
+            color={themeColors.validPayement}
           />
-        ) : null}
-        {errorState ? (
-          <ModalNotificationError
-            title="error"
-            message={errorMessage}
-            setShowError={setErrorState}
-          />
-        ) : null}
-
-        <View testID="panier-header-test-id" style={styles.header}>
-          <PanierHeader title="Panier"  />
+          {modePayement ? (
+            <AppText fontSize={18} fontWeight={700}>
+              Order Placed successfuly
+            </AppText>
+          ) : (
+            <AppText fontSize={18} fontWeight={700}>
+              Payement effectué avec succès
+            </AppText>
+          )}
         </View>
+      ) : (
+        <View style={{ flex: 1, backgroundColor: "white" }}>
+          <View
+            testID="PanierScreen-container-test-id"
+            style={styles.container}
+          >
+            {successTransfer ? (
+              <ModalNotification
+                message={successMessage}
+                title="success"
+                setShowSuccess={setSuccessTransfer}
+              />
+            ) : null}
+            {errorState ? (
+              <ModalNotificationError
+                title="error"
+                message={errorMessage}
+                setShowError={setErrorState}
+              />
+            ) : null}
 
-        {status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
-          state.length > 0 ? (
-            <View style={{ width: "100%", alignSelf: "center" }}>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  width: "87%",
-                  alignSelf: "flex-end",
-                  right : 20
-                }}
-              >
-                <AppText fontSize={14} fontWeight={400}>
-                  {state?.length} Produits
-                </AppText>
-                <Pressable
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
+            <View testID="panier-header-test-id" style={styles.header}>
+              <PanierHeader title="Panier" />
+            </View>
 
-                    
-                  }}
-                  onPress={viderPanier}
-                >
-                  <AppText color="red" fontSize={14} fontWeight={400}>
-                    vider le panier
+            {status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
+              state.length > 0 ? (
+                <View style={{ width: "100%", alignSelf: "center" }}>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      width: "87%",
+                      alignSelf: "flex-end",
+                      right: 20,
+                    }}
+                  >
+                    <AppText fontSize={14} fontWeight={400}>
+                      {state?.length} Produits
+                    </AppText>
+                    <Pressable
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                      }}
+                      onPress={viderPanier}
+                    >
+                      <AppText color="red" fontSize={14} fontWeight={400}>
+                        vider le panier
+                      </AppText>
+                      <DeleteIcon name="delete" size={22} />
+                    </Pressable>
+                  </View>
+                  <View
+                    testID="panier-card-test-id"
+                    style={{ height: "60%", width: "100%" }}
+                  >
+                    <PanierContentCard
+                      ProductListState={state}
+                      deliveryDistance={distanceToStore}
+                    />
+                  </View>
+                  <View
+                    testID="modePayement-test-id"
+                    style={{
+                      height: "16%",
+                      justifyContent: "flex-end",
+                    }}
+                  >
+                    <ModePayementCard
+                      setModePayement={setModePayement}
+                      modePayement={modePayement}
+                    />
+                  </View>
+                  <View
+                    testID="btn-next-test-id"
+                    style={{
+                      height: "8%",
+                      justifyContent: "space-evenly",
+                      marginTop: 20,
+                    }}
+                  >
+                    <AppButton
+                      onPress={() => transferMoney()}
+                      title={"Passer la commande"}
+                      color={themeColors.primaryColor}
+                      textColor={themeColors.whiteColor}
+                      fontSize={20}
+                      fontWeigth={700}
+                      style={styles.nextbtn}
+                      width="49%"
+                    />
+                  </View>
+                </View>
+              ) : (
+                <View style={{ height: "100%", width: "100%" }}>
+                  <AppText style={{ alignSelf: "center" }} fontSize={18}>
+                    Votre panier est vide{" "}
                   </AppText>
-                  <DeleteIcon name="delete" size={22} />
-                </Pressable>
+                  <View
+                    style={{
+                      height: "40%",
+                      width: "100%",
+                      justifyContent: "center",
+                      alignSelf: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <LottieView
+                      source={require("./../assets/lottie-animations/Animation-boo.json")}
+                      autoPlay
+                      loop
+                      style={{ alignSelf: "center" }}
+                    />
+                  </View>
+                  <AppButton
+                    testID="submit-button-test-id"
+                    onPress={() =>
+                      navigation.navigate("RootPizzaCycle", {
+                        screen: "Home",
+                      })
+                    }
+                    title={"Commander"}
+                    color={themeColors.primaryColor}
+                    textColor={themeColors.TextColor}
+                    fontSize={20}
+                    fontWeigth="700"
+                    style={styles.commandercontainer}
+                    width="49%"
+                  />
+                </View>
+              )
+            ) : status.toUpperCase() == "BLOCKED" ? (
+              <View>
+                <View style={{ height: "100%", width: "100%" }}>
+                  <AppText style={{ alignSelf: "center" }} fontSize={18}>
+                    Votre compte est bloquéee{" "}
+                  </AppText>
+                  <View
+                    style={{
+                      height: "40%",
+                      width: "100%",
+                      justifyContent: "center",
+                      alignSelf: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <LottieView
+                      source={require("./../assets/lottie-animations/blocked.json")}
+                      autoPlay
+                      loop
+                      style={{ alignSelf: "center" }}
+                    />
+                  </View>
+                  <AppButton
+                    testID="submit-button-test-id"
+                    onPress={() =>
+                      navigation.navigate("RootPizzaCycle", {
+                        screen: "Home",
+                      })
+                    }
+                    title={"Appeler nous"}
+                    color={themeColors.primaryColor}
+                    textColor={themeColors.TextColor}
+                    fontSize={20}
+                    fontWeigth="700"
+                    style={styles.commandercontainer}
+                    width="49%"
+                  />
+                </View>
               </View>
-              <View
-                testID="panier-card-test-id"
-                style={{ height: "60%", width: "100%" }}
-              >
-                <PanierContentCard
-                  ProductListState={state}
-                  deliveryDistance={distanceToStore}
-                />
-              </View>
-              <View
-                testID="modePayement-test-id"
-                style={{
-                  height: "16%",
-                  justifyContent: "flex-end",
-                }}
-              >
-                <ModePayementCard
-                  setModePayement={setModePayement}
-                  modePayement={modePayement}
-                />
-              </View>
-              <View
-                testID="btn-next-test-id"
-                style={{
-                  height: "8%",
-                  justifyContent: "space-evenly",
-                  marginTop: 20,
-                }}
-              >
+            ) : (
+              <View style={{ height: "100%", width: "100%" }}>
+                <AppText style={{ alignSelf: "center" }} fontSize={18}>
+                  Votre panier est vide{" "}
+                </AppText>
+                <View
+                  style={{
+                    height: "40%",
+                    width: "100%",
+                    justifyContent: "center",
+                    alignSelf: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <LottieView
+                    source={require("./../assets/lottie-animations/Animation-boo.json")}
+                    autoPlay
+                    loop
+                    style={{ alignSelf: "center" }}
+                  />
+                </View>
                 <AppButton
-                  onPress={() => transferMoney()}
-                  title={"Passer la commande"}
+                  testID="submit-button-test-id"
+                  onPress={() =>
+                    navigation.navigate("RootPizzaCycle", {
+                      screen: "Home",
+                    })
+                  }
+                  title={"Commander"}
                   color={themeColors.primaryColor}
-                  textColor={themeColors.whiteColor}
+                  textColor={themeColors.TextColor}
                   fontSize={20}
-                  fontWeigth={700}
-                  style={styles.nextbtn}
+                  fontWeigth="700"
+                  style={styles.commandercontainer}
                   width="49%"
                 />
               </View>
-            </View>
-          ) : (
-            <View style={{ height: "100%", width: "100%" }}>
-              <AppText style={{ alignSelf: "center" }} fontSize={18}>
-                Votre panier est vide{" "}
-              </AppText>
-              <View
-                style={{
-                  height: "40%",
-                  width: "100%",
-                  justifyContent: "center",
-                  alignSelf: "center",
-                  alignItems: "center",
-                }}
-              >
-                <LottieView
-                  source={require("./../assets/lottie-animations/Animation-boo.json")}
-                  autoPlay
-                  loop
-                  style={{ alignSelf: "center" }}
-                />
-              </View>
-              <AppButton
-                testID="submit-button-test-id"
-                onPress={() =>
-                  navigation.navigate("RootPizzaCycle", {
-                    screen: "Home",
-                  })
-                }
-                title={"Commander"}
-                color={themeColors.primaryColor}
-                textColor={themeColors.TextColor}
-                fontSize={20}
-                fontWeigth="700"
-                style={styles.commandercontainer}
-                width="49%"
-              />
-            </View>
-          )
-        ) : status.toUpperCase() == "BLOCKED" ? (
-          <View>
-            <View style={{ height: "100%", width: "100%" }}>
-              <AppText style={{ alignSelf: "center" }} fontSize={18}>
-                Votre compte est bloquéee{" "}
-              </AppText>
-              <View
-                style={{
-                  height: "40%",
-                  width: "100%",
-                  justifyContent: "center",
-                  alignSelf: "center",
-                  alignItems: "center",
-                }}
-              >
-                <LottieView
-                  source={require("./../assets/lottie-animations/blocked.json")}
-                  autoPlay
-                  loop
-                  style={{ alignSelf: "center" }}
-                />
-              </View>
-              <AppButton
-                testID="submit-button-test-id"
-                onPress={() =>
-                  navigation.navigate("RootPizzaCycle", {
-                    screen: "Home",
-                  })
-                }
-                title={"Appeler nous"}
-                color={themeColors.primaryColor}
-                textColor={themeColors.TextColor}
-                fontSize={20}
-                fontWeigth="700"
-                style={styles.commandercontainer}
-                width="49%"
-              />
-            </View>
+            )}
           </View>
-        ) : (
-          <View style={{ height: "100%", width: "100%" }}>
-            <AppText style={{ alignSelf: "center" }} fontSize={18}>
-              Votre panier est vide{" "}
-            </AppText>
-            <View
-              style={{
-                height: "40%",
-                width: "100%",
-                justifyContent: "center",
-                alignSelf: "center",
-                alignItems: "center",
-              }}
-            >
-              <LottieView
-                source={require("./../assets/lottie-animations/Animation-boo.json")}
-                autoPlay
-                loop
-                style={{ alignSelf: "center" }}
-              />
-            </View>
-            <AppButton
-              testID="submit-button-test-id"
-              onPress={() =>
-                navigation.navigate("RootPizzaCycle", {
-                  screen: "Home",
-                })
-              }
-              title={"Commander"}
-              color={themeColors.primaryColor}
-              textColor={themeColors.TextColor}
-              fontSize={20}
-              fontWeigth="700"
-              style={styles.commandercontainer}
-              width="49%"
-            />
-          </View>
-        )}
-      </View>
 
-      <View testID="modal-test-id">
-        <Modal
-          visible={modelHiddenAddress}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
-        </Modal>
-      </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={modalSwitch}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalSwitch setModalSwitch={setModalSwitch} />
-        </Modal>
-      </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={errorZone}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHorsZone setShowModal={setErrorZone} />
-        </Modal>
-      </View>
-    </View>
-     )}
+          <View testID="modal-test-id">
+            <Modal
+              visible={modelHiddenAddress}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
+            </Modal>
+          </View>
+          <View testID="Pizza-order-screen-modal-switch-test-id">
+            <Modal
+              visible={modalSwitch}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalSwitch setModalSwitch={setModalSwitch} />
+            </Modal>
+          </View>
+          <View testID="Pizza-order-screen-modal-switch-test-id">
+            <Modal
+              visible={errorZone}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalNotificationHorsZone setShowModal={setErrorZone} />
+            </Modal>
+          </View>
+        </View>
+      )}
     </View>
   );
 };

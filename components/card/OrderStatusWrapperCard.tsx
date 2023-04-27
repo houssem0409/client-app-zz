@@ -336,7 +336,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           {state.Order?.OrderType == "delivery" && (
             <View testID="status2" style={styles.OrderStatusLine}>
               <View style={styles.OrderStatusTimeCircleWrapper}>
-                {assigned.status != "" ? (
+                {assigned != undefined ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
@@ -363,19 +363,19 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           <View testID="status3" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
               {(confirmedStatus != undefined &&
-                  toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
-                  toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-                  toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-                  toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED)) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
               {(confirmedStatus?.status != "" &&
-                 toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
-                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-                 toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED)) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
                   {confirmedStatus?.date.split(" ")[1]}
                 </Text>
@@ -392,17 +392,17 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           <View testID="status4" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
               {(readyStatus != undefined &&
-               toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {readyStatus?.status != "" &&
-              toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
+              {(readyStatus?.status != "" &&
+                toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED)  ? (
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
                   {readyStatus?.date.split(" ")[1]}
                 </Text>

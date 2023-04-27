@@ -152,7 +152,11 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                         }}
                       >
                         <Text style={styles.pizzaQuantity}>
-                          {prod?.quantity} X {prod.name} {prod.size}
+                          {prod?.quantity} X Pizza{" "}
+                          {prod.name == "PZZ_Start"
+                            ? "Personaliser"
+                            : prod.name}{" "}
+                          {prod.size}
                         </Text>
                         <Text>{pizzaCompositionData(prod)}</Text>
                       </View>

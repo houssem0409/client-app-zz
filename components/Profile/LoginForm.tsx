@@ -45,7 +45,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
 
   return (
     <View>
-      <View >
+      <View style={{ height: "100%" }}>
         <Spinner
           visible={showLoading}
           textContent={"Loading..."}
@@ -309,10 +309,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     width: "90%",
     alignSelf: "center",
-    justifyContent : "center",
-    alignItems : "center",
+    justifyContent: "center",
+    alignItems: "center",
     padding: 5,
-  
+
     textAlign: "center",
   },
   Logo: {

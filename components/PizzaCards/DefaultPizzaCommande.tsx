@@ -274,7 +274,7 @@ const DefaultPizzaCommande = ({
                     onPress={() => doGetMediumType()}
                     style={[
                       pizzaSize == "Medium" && {
-                        backgroundColor: "pink",
+                        backgroundColor: themeColors.yellowGold,
                         height: 34,
                         width: 34,
                         alignItems: "center",

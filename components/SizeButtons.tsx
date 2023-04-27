@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
+import { getPizzaBySize } from "../services/Pizza.service";
+import Pizza from "../utils/interfaces/Pizza";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 
@@ -20,6 +23,63 @@ const SizeButtons = ({
   pizzaPriceSize,
 }: props) => {
   console.log(pizzaPriceSize, sellingType);
+
+  const [smallPizza, setSmallPizza] = useState<Pizza>();
+  const [mediumPizza, setMediumPizza] = useState<Pizza>();
+  const [largePizza, setLargePizza] = useState<Pizza>();
+
+  const state = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
+  console.log("====================================");
+  console.log(state);
+  console.log("====================================");
+
+  useEffect(() => {
+    if (state.length > 0) {
+      getPizzaBySize(state[0].name, "Small")
+        .then((response) => {
+          if (!response.success) {
+            console.log("error ==> ", response.message);
+            return;
+          }
+          if (response.success) {
+            setSmallPizza(response.content.pizzas);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+      getPizzaBySize(state[0].name, "Medium")
+        .then((response) => {
+          if (!response.success) {
+            console.log("error ==> ", response.message);
+            return;
+          }
+          if (response.success) {
+            setMediumPizza(response.content.pizzas);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+      getPizzaBySize(state[0].name, "Large")
+        .then((response) => {
+          if (!response.success) {
+            console.log("error ==> ", response.message);
+            return;
+          }
+          if (response.success) {
+            setLargePizza(response.content.pizzas);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
+  }, []);
+  console.log("laarge", largePizza);
+  console.log("medium", mediumPizza);
 
   return (
     <View testID="container-test-id" style={styles.sizesView}>
@@ -57,7 +117,11 @@ const SizeButtons = ({
             justifyContent: "flex-end",
           }}
         >
-          <AppText  fontWeight={700} fontSize={28} style={[{ alignSelf: "center" }, styles.textSize]}>
+          <AppText
+            fontWeight={700}
+            fontSize={28}
+            style={[{ alignSelf: "center" }, styles.textSize]}
+          >
             20 <AppText fontWeight={400}> cm</AppText>
           </AppText>
         </View>
@@ -81,7 +145,7 @@ const SizeButtons = ({
             fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
             style={{ textAlign: "right", lineHeight: 21 }}
           >
-            4 DT
+            {smallPizza != undefined ? smallPizza.Price : null} DT
           </AppText>
         </View>
       </Pressable>
@@ -119,7 +183,11 @@ const SizeButtons = ({
             justifyContent: "flex-end",
           }}
         >
-          <AppText  fontWeight={700} fontSize={28} style={[{ alignSelf: "center" }, styles.textSize]}>
+          <AppText
+            fontWeight={700}
+            fontSize={28}
+            style={[{ alignSelf: "center" }, styles.textSize]}
+          >
             30 <AppText fontWeight={400}> cm</AppText>
           </AppText>
         </View>
@@ -144,7 +212,7 @@ const SizeButtons = ({
             fontWeight={pizzaPriceSize.size == "Medium" ? 700 : 400}
             style={{ textAlign: "right", lineHeight: 21 }}
           >
-            6 DT
+            {mediumPizza != undefined ? mediumPizza.Price : null} DT
           </AppText>
         </View>
       </Pressable>
@@ -182,7 +250,11 @@ const SizeButtons = ({
             justifyContent: "flex-end",
           }}
         >
-          <AppText fontWeight={700} fontSize={28} style={[{ alignSelf: "center"  }, styles.textSize]}>
+          <AppText
+            fontWeight={700}
+            fontSize={28}
+            style={[{ alignSelf: "center" }, styles.textSize]}
+          >
             42 <AppText fontWeight={400}> cm</AppText>
           </AppText>
         </View>
@@ -207,7 +279,7 @@ const SizeButtons = ({
             style={{ textAlign: "right", lineHeight: 21 }}
             fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
           >
-            8 DT
+            {largePizza != undefined ? largePizza.Price : null} DT
           </AppText>
         </View>
       </Pressable>
