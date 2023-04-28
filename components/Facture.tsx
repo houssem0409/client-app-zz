@@ -177,7 +177,7 @@ const Facture = ({ order, setModalHidden }: props) => {
                 Livraison
               </AppText>
               <AppText fontSize={20} fontWeight={400}>
-                {order?.order?.Order?.deliveryFees} 000
+                {order?.order?.Order?.deliveryFees}.000
               </AppText>
             </View>
             <View

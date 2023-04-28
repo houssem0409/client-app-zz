@@ -32,7 +32,7 @@ const FactureCardItem = ({ pizza }: CPizza) => {
             prix de base
           </AppText>
           <AppText fontSize={14} fontWeight={700} style={{ marginRight: 20 }}>
-            {pizza?.doughPrice}000
+            {pizza?.doughPrice}.000
           </AppText>
         </View>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>

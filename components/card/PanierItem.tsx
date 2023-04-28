@@ -59,9 +59,20 @@ const PanierItem = ({ prod }: CProd) => {
               justifyContent: "flex-start",
             }}
           >
-            <AppText fontWeight={700} fontSize={18}>
+            {prod?.name.substring(4) == "Custum" ? (
+                 <AppText fontWeight={700} fontSize={18}>
+                 Pizza Personaliser
+               </AppText>
+   
+            ):
+            (
+              <AppText fontWeight={700} fontSize={18}>
               Pizza {prod?.name.substring(4)}
             </AppText>
+
+              
+            )}
+           
           </View>
           <View
             style={{

@@ -30,13 +30,10 @@ export default function TabNavigation() {
   return (
     <Tab.Navigator
       screenOptions={{
-     
         headerShown: false,
         tabBarActiveBackgroundColor: "#FED98C",
         tabBarInactiveBackgroundColor: themeColors.whiteColor,
         tabBarActiveTintColor: themeColors.TextColor,
-        
-        
 
         tabBarStyle: {
           borderTopLeftRadius: 24,
@@ -44,11 +41,9 @@ export default function TabNavigation() {
           borderLeftWidth: 0.2,
           borderRightWidth: 0.2,
           overflow: "hidden",
-          height : "8%",
-          width : "100%",
-          position : "absolute",
-          
-          
+          height: "8%",
+          width: "100%",
+          position: "absolute",
         },
       }}
       initialRouteName="RootPizzaCycle"
@@ -89,9 +84,8 @@ export default function TabNavigation() {
                     position: "absolute",
                     alignSelf: "flex-end",
                     borderRadius: 50,
-                    left : -8,
-                    top : -8
-
+                    left: -8,
+                    top: -8,
                   }}
                 >
                   <Text
@@ -112,36 +106,76 @@ export default function TabNavigation() {
           ),
         }}
       />
-      <Tab.Screen
-        name="RootTabHome"
-        component={Root}
-        options={{
-          tabBarLabelPosition: "beside-icon",
+      {stateAccount == "" ? (
+        <Tab.Screen
+          name="RootTabHome"
+          component={Root}
+          listeners={{
+            tabPress: (e) => {
+              // add your conditions here
+              e.preventDefault(); // <-- this function blocks navigating to screen
+            },
+          }}
+          options={{
+            tabBarLabelPosition: "beside-icon",
 
-          tabBarLabel: "Settings",
+            tabBarLabel: "Settings",
 
-          tabBarIcon: ({ color, size }) => (
-            <Pressable>
-              {stateAccount == "" ? (
-                <IconExclamation
-                  name="exclamationcircle"
-                  size={14}
-                  color="red"
-                  style={{
-                    position: "absolute",
-                    zIndex: 2,
-                    marginLeft: 8,
-                    backgroundColor: "white",
-                  }}
-                />
-              ) : (
-                <></>
-              )}
-              <IconSlider name="settings" color="black" size={26} />
-            </Pressable>
-          ),
-        }}
-      />
+            tabBarIcon: ({ color, size }) => (
+              <Pressable>
+                {stateAccount == "" ? (
+                  <IconExclamation
+                    name="exclamationcircle"
+                    size={14}
+                    color="red"
+                    style={{
+                      position: "absolute",
+                      zIndex: 2,
+                      marginLeft: 8,
+                      backgroundColor: "white",
+                    }}
+                  />
+                ) : (
+                  <></>
+                )}
+                <IconSlider name="settings" color="black" size={26} />
+              </Pressable>
+            ),
+          }}
+        />
+      ) : (
+        <Tab.Screen
+          name="RootTabHome"
+          component={Root}
+         
+          options={{
+            tabBarLabelPosition: "beside-icon",
+
+            tabBarLabel: "Settings",
+
+            tabBarIcon: ({ color, size }) => (
+              <Pressable>
+                {stateAccount == "" ? (
+                  <IconExclamation
+                    name="exclamationcircle"
+                    size={14}
+                    color="red"
+                    style={{
+                      position: "absolute",
+                      zIndex: 2,
+                      marginLeft: 8,
+                      backgroundColor: "white",
+                    }}
+                  />
+                ) : (
+                  <></>
+                )}
+                <IconSlider name="settings" color="black" size={26} />
+              </Pressable>
+            ),
+          }}
+        />
+      )}
     </Tab.Navigator>
   );
 }

@@ -165,6 +165,16 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
         <View style={{ width: 150 }}>
           {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => (
             <View key={index} style={{ marginTop: 15 }}>
+             {prod?.name.substring(4) == "Custum" ? (
+                  <AppText
+                  testID="order-quantity-test-id"
+                  fontSize={18}
+                  fontWeight={700}
+                  style={styles.highSizeText}
+                >
+                  {prod?.quantity} x Personaliser {prod?.size}
+                </AppText>
+             ): (
               <AppText
                 testID="order-quantity-test-id"
                 fontSize={18}
@@ -173,6 +183,8 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
               >
                 {prod?.quantity} x {prod?.name.substring(4)} {prod?.size}
               </AppText>
+
+             )}
               <AppText
                 testID="order-detail-test-id"
                 fontWeight={400}

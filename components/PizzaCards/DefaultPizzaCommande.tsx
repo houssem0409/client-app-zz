@@ -206,7 +206,7 @@ const DefaultPizzaCommande = ({
               </View>
               <View style={styles.pizzaDetails}>
                 <AppText fontSize={16} fontWeight={700}>
-                  Pizza {selectedPizza?.name?.substring(4)}
+                  Quantité
                 </AppText>
                 <View style={styles.ViewPizzaQuantity}>
                   <AppButton

@@ -18,9 +18,18 @@ const IngrediantFactureItem = ({ ing }: CIng) => {
       <AppText testID="count-name-test-id" fontSize={18} fontWeight={400}>
         {ing?.quantity} X {ing?.toppingName}
       </AppText>
+      {ing?.price.toString().includes(".") ? (
+
       <AppText testID="price-test-id" fontSize={20} fontWeight={400}>
-        {ing?.price}000
+        {ing?.price}00
       </AppText>
+
+      ): (
+        <AppText testID="price-test-id" fontSize={20} fontWeight={400}>
+        {ing?.price}.000
+      </AppText>
+        
+      )}
     </View>
   );
 };
