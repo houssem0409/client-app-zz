@@ -29,6 +29,7 @@ import AppText from "../components/Buttons/AppText";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import AnimatedLottieView from "lottie-react-native";
+import { quantityInBasket } from "../utils";
 
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
@@ -152,12 +153,15 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
           <View
             testID="Pizza-default-list-test-id"
-            style={[ productsOrder.length <= 0 && {paddingBottom : 60}  , {
-              flex: 1,
-              justifyContent: "center",
-              width: "100%",
-              alignSelf: "center",
-            }]}
+            style={[
+              productsOrder.length <= 0 && { paddingBottom: 60 },
+              {
+                flex: 1,
+                justifyContent: "center",
+                width: "100%",
+                alignSelf: "center",
+              },
+            ]}
           >
             <Spinner
               visible={loading}
@@ -274,14 +278,12 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       {productsOrder.length > 0 ? (
         <View
           style={{
-            zIndex:3,
+            zIndex: 3,
             height: 120,
             width: "100%",
-        
-            bottom : 0,
-            backgroundColor : "red",
 
-          
+            bottom: 0,
+            backgroundColor: "red",
           }}
         >
           <View
@@ -299,7 +301,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               onPress={() => navigation.navigate("RootTabPanierCycleHome")}
             >
               <AppText>Voir le panier</AppText>
-              <AppText>{`(${productsOrder.length} produit)`}</AppText>
+              <AppText>{`(${quantityInBasket(
+                productsOrder
+              )} produit)`}</AppText>
             </Pressable>
           </View>
           <View
@@ -322,7 +326,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 width: "100%",
                 height: "100%",
                 right: 0,
-                top:-26
+                top: -26,
               }}
             />
           </View>
@@ -341,7 +345,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   header: {
-    height: "7%",
+    height: "8%",
   },
   head: {
     height: "9%",

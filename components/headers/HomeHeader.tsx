@@ -102,6 +102,7 @@ const HomeHeader = ({ showTotal }: props) => {
           height: "100%",
           alignSelf: "center",
           justifyContent: "center",
+          paddingHorizontal: "2.5%",
         },
       ]}
     >
@@ -117,7 +118,6 @@ const HomeHeader = ({ showTotal }: props) => {
               height: 36,
               backgroundColor: "white",
               borderRadius: 80,
-              marginLeft: 10,
             }}
           >
             <Icon
@@ -205,7 +205,6 @@ const HomeHeader = ({ showTotal }: props) => {
                 }}
               >
                 <IconWallet name="wallet" size={24} />
-               
               </View>
             </Pressable>
           </View>

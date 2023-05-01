@@ -13,7 +13,7 @@ import { addOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
-import { distance, totalPrice } from "../utils";
+import { distance, quantityInBasket, totalPrice } from "../utils";
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
 import { Store } from "redux";
@@ -148,6 +148,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     if (statusUser == "") {
       setErrorState(true);
       setErrorMessage("vous devez connecter !");
+      navigation.navigate("Login");
       return;
     }
     if (state.length > 0) {
@@ -320,6 +321,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     if (statusUser == "") {
       setErrorState(true);
       setErrorMessage("vous devez connecter !");
+      navigation.navigate("Login");
+
       return;
     }
 
@@ -503,16 +506,22 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     if (statusUser == "") {
       setErrorState(true);
       setErrorMessage("vous devez connecter !");
+      navigation.navigate("Login");
+
       return;
     }
     if (sellingType == "pickup") {
       if (
         !Boolean(currentStore?.store?.phoneNumber) ||
-        !Boolean(currentStore?.publicKey) ||
-        !Boolean(profileInfo.phoneNumber)
+        !Boolean(currentStore?.publicKey)
       ) {
         setErrorState(true);
-        setErrorMessage("manque store or profile info!");
+        setErrorMessage("manque store info!");
+        return;
+      }
+      if (!Boolean(profileInfo.phoneNumber)) {
+        setErrorState(true);
+        setErrorMessage("Vous n'etes pas connecter!");
         return;
       }
     }
@@ -525,11 +534,20 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       const token = await getFromSecureStorage("token");
       if (
         !Boolean(shortestLoaction?.publicKey) ||
-        !Boolean(shortestLoaction?.store.phoneNumber) ||
-        !Boolean(profileInfo?.phoneNumber)
+        !Boolean(shortestLoaction?.store.phoneNumber)
       ) {
         setErrorState(true);
-        setErrorMessage("manque store or profile info!");
+        setErrorMessage("manque store info!");
+        return;
+      }
+      if (!Boolean(profileInfo?.phoneNumber)) {
+        setErrorState(true);
+        setErrorMessage("Vous n'etes pas connecter!");
+        return;
+      }
+      if (!Boolean(profileInfo?.phoneNumber)) {
+        setErrorState(true);
+        setErrorMessage("Vous n'etes pas connecter!");
         return;
       }
       if (sellingType == "delivery" && distanceToStore > 14) {
@@ -567,11 +585,15 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     } else {
       if (
         !Boolean(shortestLoaction?.publicKey) ||
-        !Boolean(shortestLoaction?.store.phoneNumber) ||
-        !Boolean(profileInfo?.phoneNumber)
+        !Boolean(shortestLoaction?.store.phoneNumber)
       ) {
         setErrorState(true);
-        setErrorMessage("manque store or profile info!");
+        setErrorMessage("manque store info!");
+        return;
+      }
+      if (!Boolean(profileInfo?.phoneNumber)) {
+        setErrorState(true);
+        setErrorMessage("Vous n'etes pas connecter!");
         return;
       }
       orderWithoutWallet();
@@ -681,6 +703,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
+  console.log("state ===>", state);
+
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (
@@ -746,7 +770,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     }}
                   >
                     <AppText fontSize={14} fontWeight={400}>
-                      {state?.length} Produits
+                      {quantityInBasket(state)} Produits
                     </AppText>
                     <Pressable
                       style={{
@@ -755,10 +779,27 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       }}
                       onPress={viderPanier}
                     >
-                      <AppText color="red" fontSize={14} fontWeight={400}>
+                      <AppText
+                        color="red"
+                        fontSize={14}
+                        fontWeight={400}
+                        style={{ marginRight: 3 }}
+                      >
                         vider le panier
                       </AppText>
-                      <DeleteIcon name="delete" size={22} />
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          borderRadius: 500,
+                          borderColor: "red",
+                          backgroundColor: "#F6F2DD",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <DeleteIcon name="delete" size={22} />
+                      </View>
                     </Pressable>
                   </View>
                   <View

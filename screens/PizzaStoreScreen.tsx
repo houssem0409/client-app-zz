@@ -17,7 +17,7 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
-  publicKey : string;
+  publicKey: string;
   store: {
     id: string;
     phoneNumber: string;
@@ -37,7 +37,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
-
+  const [initialRegionMap, setInitialRegionMap] = useState<any>({
+    latitude: 35.82143,
+    longitude: 10.634422,
+    latitudeDelta: 0.0922,
+    longitudeDelta: 0.0421,
+  });
   const handleSheetChanges = useCallback((index: number) => {}, []);
 
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
@@ -56,9 +61,20 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
+  const handleButtonPress = () => {
+    const newRegion = {
+      latitude: 40.7128,
+      longitude: -74.006,
+      latitudeDelta: 0.015,
+      longitudeDelta: 0.0121,
+    };
+    setInitialRegionMap(newRegion);
+  };
   useEffect(() => {
     doGetAllStores();
   }, [isFocused]);
+
+  console.log("initioal ==> ", initialRegionMap);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -73,19 +89,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View>
+
           <View
             testID="Pizza-store-mapView-test-id"
             style={{ height: "90%", width: "100%" }}
           >
-            <MapView
-              style={styles.map}
-              initialRegion={{
-                latitude: 35.82143,
-                longitude: 10.634422,
-                latitudeDelta: 0.0922,
-                longitudeDelta: 0.0421,
-              }}
-            >
+            <MapView style={styles.map} region={initialRegionMap}>
               {storeList.length > 0 ? (
                 storeList.map((store, index) => {
                   return (
@@ -139,13 +148,16 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
-        style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.5%"  }}
+        style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.5%" }}
       >
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (
             storeList?.map((currentStore: CStore, index: any) => (
               <View testID="Stores-container-test-id" key={index}>
-                <CardStore currentStore={currentStore} />
+                <CardStore
+                  currentStore={currentStore}
+                  setInitialRegionMap={setInitialRegionMap}
+                />
               </View>
             ))
           ) : (

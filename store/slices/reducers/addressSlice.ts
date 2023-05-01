@@ -3,8 +3,8 @@ const addressSlice = {
         address : {
             name: "",
             isSelected: true,
-            latitude: 35.55,
-            longtitude: 10.11,
+            latitude: null,
+            longtitude: null,
             id: ""
           }
     },

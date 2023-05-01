@@ -85,13 +85,7 @@ function DrawerNavigation({ navigation }: any) {
       await deleteFromSecureStorage("accountStatus");
       await deleteFromSecureStorage("phoneNumber");
       try {
-        const selected = {
-          name: "",
-          isSelected: true,
-          latitude: 35.55,
-          longtitude: 10.11,
-          id: "",
-        };
+        const selected = {};
         store.dispatch({
           type: "addressSlice/setAddress",
           payload: {
@@ -168,16 +162,18 @@ function DrawerNavigation({ navigation }: any) {
               });
             }}
           />
-          <DrawerItem
-            label="Paramètres"
-            icon={({ color, size }) => (
-              <IconSettings name="settings" size={size} color="black" />
-            )}
-            allowFontScaling={true}
-            onPress={() => {
-              navigation.navigate("RootTabHome", { screen: "Profile" });
-            }}
-          />
+          {Boolean(stateStatus) ? (
+            <DrawerItem
+              label="Paramètres"
+              icon={({ color, size }) => (
+                <IconSettings name="settings" size={size} color="black" />
+              )}
+              allowFontScaling={true}
+              onPress={() => {
+                Boolean(stateStatus) ? navigation.navigate("Profile") : null;
+              }}
+            />
+          ) : null}
           {stateStatus.toUpperCase() == "VALID" ||
           stateStatus.toUpperCase() == "BLOCKED" ? (
             <DrawerItem

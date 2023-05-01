@@ -30,20 +30,15 @@ const SizeToppingBar = ({
   const store = useStore() as Store;
 
   const goBackNav = () => {
-    
-
-
-    if(screenName == "PizzaOrder"){
+    if (screenName == "PizzaOrder") {
       navigation.navigate("RootPizzaCycle", { screen: "PizzaTopping" });
-    }else if(screenName == "PizzaTopping"){
+    } else if (screenName == "PizzaTopping") {
       navigation.navigate("RootPizzaCycle", { screen: "PizzaSize" });
-    }else if(screenName == "PizzaSize"){
+    } else if (screenName == "PizzaSize") {
       navigation.navigate("RootPizzaCycle", { screen: "Home" });
-    }else{
-      null
+    } else {
+      null;
     }
-
-  
   };
 
   console.log(screenName);
@@ -67,164 +62,209 @@ const SizeToppingBar = ({
     <View testID="container-test-id" style={styles.sizetoppingview}>
       <View
         style={{
-          height: "85%",
-          justifyContent: "flex-start",
           width: "100%",
+          paddingHorizontal: "2%",
           backgroundColor: "#FFF0D2",
-          flexDirection: "row",
         }}
       >
         <View
-          style={[
-            state == "topping"
-              ? { justifyContent: "space-evenly" }
-              : { justifyContent: "flex-start" },
-            {
-              flex: 1.4,
-              backgroundColor: "#FFF0D2",
-              flexDirection: "row",
-            },
-          ]}
+          style={{
+            height: "85%",
+            justifyContent: "flex-start",
+            width: "100%",
+            backgroundColor: "#FFF0D2",
+            flexDirection: "row",
+          }}
         >
-          <Pressable
-            onPress={goBackNav}
-            style={{
-              height: 40,
-              width: 40,
-              backgroundColor: themeColors.yellowGold,
-              marginLeft: 5,
-              marginBottom: 5,
-              borderRadius: 20,
-              alignSelf: "flex-end",
-              justifyContent: "center",
-            }}
+          <View
+            style={[
+              state == "topping"
+                ? { justifyContent: "space-around" }
+                : { justifyContent: "space-around" },
+              {
+                flex: 1.4,
+                backgroundColor: "#FFF0D2",
+                flexDirection: "row",
+              },
+            ]}
           >
-            {state == "topping" || state == "order" ? (
-              <IconBack
-                name="chevron-back"
-                size={20}
-                style={{ alignSelf: "center" }}
-              />
-            ) : (
-              <CloseIcon
-                name="close"
-                size={20}
-                style={{ alignSelf: "center" }}
-              />
-            )}
-          </Pressable>
-          {state == "topping" && (
             <Pressable
+              onPress={goBackNav}
               style={{
                 height: 40,
                 width: 40,
                 backgroundColor: themeColors.yellowGold,
-                marginLeft: 5,
                 marginBottom: 5,
                 borderRadius: 20,
                 alignSelf: "flex-end",
                 justifyContent: "center",
               }}
-              onPress={() => resetStore()}
             >
-              <ReToppingIcon
-                name="rotate-ccw"
-                size={20}
-                style={{ alignSelf: "center" }}
-              />
+              {state == "topping" || state == "order" ? (
+                <IconBack
+                  name="chevron-back"
+                  size={20}
+                  style={{ alignSelf: "center" }}
+                />
+              ) : (
+                <CloseIcon
+                  name="close"
+                  size={20}
+                  style={{ alignSelf: "center" }}
+                />
+              )}
             </Pressable>
-          )}
-        </View>
-        <View style={{ flex: 2 }}>
-          <View
-            style={{
-              height: "50%",
-              width: "100%",
-              flexDirection: "row",
-              paddingVertical: 5,
-            }}
-          >
+            {state == "topping" ? (
+              <Pressable
+                style={{
+                  height: 40,
+                  width: 40,
+                  backgroundColor: themeColors.yellowGold,
+                  marginBottom: 5,
+                  borderRadius: 20,
+                  alignSelf: "flex-end",
+                  justifyContent: "center",
+                }}
+                onPress={() => resetStore()}
+              >
+                <ReToppingIcon
+                  name="rotate-ccw"
+                  size={20}
+                  style={{ alignSelf: "center" }}
+                />
+              </Pressable>
+            ) : (
+              <View
+                style={{
+                  height: 40,
+                  width: 40,
+                  marginBottom: 5,
+                  borderRadius: 20,
+                  alignSelf: "flex-end",
+                  justifyContent: "center",
+                }}
+              ></View>
+            )}
+          </View>
+          <View style={{ flex: 2.6 }}>
             <View
-              style={{ height: "100%", width: "60%", justifyContent: "center" }}
+              style={{
+                height: "50%",
+                width: "100%",
+                flexDirection: "row",
+                paddingVertical: 5,
+              }}
             >
-              <AppText style={{ alignSelf: "flex-end" }}>
-                Prix: {totalPriceInHeader(price)}
+              <View
+                style={{
+                  height: "100%",
+                  width: "60%",
+                  justifyContent: "center",
+                }}
+              >
+                <AppText style={{ alignSelf: "flex-end" }}>
+                  Prix: {totalPriceInHeader(price)}
+                </AppText>
+              </View>
+              <AppText
+                fontSize={10}
+                fontWeight={700}
+                style={{ alignSelf: "flex-start" }}
+              >
+                DT
               </AppText>
             </View>
-            <AppText
-              fontSize={10}
-              fontWeight={700}
-              style={{ alignSelf: "flex-start" }}
+            <View
+              style={{
+                height: "50%",
+                width: "100%",
+                backgroundColor: "#FFF0D2",
+                flexDirection: "row",
+                justifyContent: "space-evenly",
+              }}
             >
-              DT
-            </AppText>
+              <Pressable
+                style={[
+                  state != "size"
+                    ? { borderWidth: 1, borderColor: "green" }
+                    : {},
+                  {
+                    height: 25,
+                    width: 85,
+                    backgroundColor: "white",
+                    borderRadius: 20,
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
+                    flexDirection: "row",
+                  },
+                ]}
+                onPress={() => {
+                  state != "size"
+                    ? navigation.navigate("RootPizzaCycle", {
+                        screen: "PizzaSize",
+                      })
+                    : null;
+                }}
+              >
+                <AppText fontWeight={400}>
+                  size : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
+                </AppText>
+                {state != "size" && (
+                  <Icon name="check" size={16} color={themeColors.checkColor} />
+                )}
+              </Pressable>
+              <Pressable
+                style={[
+                  state == "order"
+                    ? { borderWidth: 1, borderColor: "green" }
+                    : {},
+                  {
+                    height: 25,
+                    width: 85,
+                    backgroundColor: "white",
+                    borderRadius: 20,
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
+                    flexDirection: "row",
+                  },
+                ]}
+                onPress={() => {
+                  state == "order"
+                    ? navigation.navigate("RootPizzaCycle", {
+                        screen: "PizzaTopping",
+                      })
+                    : null;
+                }}
+              >
+                <AppText fontSize={12} fontWeight={700}>
+                  Topping
+                </AppText>
+                {state == "order" && (
+                  <Icon name="check" size={16} color={themeColors.checkColor} />
+                )}
+              </Pressable>
+            </View>
           </View>
           <View
             style={{
-              height: "50%",
-              width: "100%",
+              flex: 1,
               backgroundColor: "#FFF0D2",
-              flexDirection: "row",
-              justifyContent: "space-evenly",
+              justifyContent: "flex-end",
             }}
           >
-            <View
-              style={{
-                height: 25,
-                width: 85,
-                backgroundColor: "white",
-                borderRadius: 20,
-                justifyContent: "space-evenly",
-                alignItems: "center",
-                flexDirection: "row",
-              }}
-            >
-              <AppText fontWeight={400}>
-                size : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
-              </AppText>
-              {state != "size" && (
-                <Icon name="check" size={16} color={themeColors.checkColor} />
-              )}
-            </View>
             <Pressable
-              style={{
-                height: 25,
-                width: 85,
-                backgroundColor: "white",
-                borderRadius: 20,
-                justifyContent: "space-evenly",
-                alignItems: "center",
-                flexDirection: "row",
-              }}
+              testID="btn-close-modal-test-id"
+              style={[
+                sellingType == "delivery"
+                  ? { backgroundColor: themeColors.yellowGold }
+                  : { backgroundColor: themeColors.yellowGold },
+                styles.iconWrapper,
+              ]}
+              onPress={() => setModalFavoriteHidden(true)}
             >
-              <AppText fontSize={12} fontWeight={700}>
-                Topping
-              </AppText>
-              {state == "order" && (
-                <Icon name="check" size={16} color={themeColors.checkColor} />
-              )}
+              <Icon name="star" size={22} color="white" />
             </Pressable>
           </View>
-        </View>
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: "#FFF0D2",
-            justifyContent: "flex-end",
-          }}
-        >
-          <Pressable
-            testID="btn-close-modal-test-id"
-            style={[
-              sellingType == "delivery"
-                ? { backgroundColor: themeColors.yellowGold }
-                : { backgroundColor: themeColors.yellowGold },
-              styles.iconWrapper,
-            ]}
-            onPress={() => setModalFavoriteHidden(true)}
-          >
-            <Icon name="star" size={22} color="white" />
-          </Pressable>
         </View>
       </View>
     </View>

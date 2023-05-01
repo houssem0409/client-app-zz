@@ -42,6 +42,8 @@ export function Root() {
   useEffect(() => {
     actionAccount();
   }, []);
+  console.log("dddddddddddddfcvrede", navigation.getState());
+
   return (
     <StackInner.Navigator initialRouteName="Profile">
       <StackInner.Screen
@@ -49,7 +51,6 @@ export function Root() {
         component={ProfileScreen}
         options={{ headerShown: false }}
       />
-     
     </StackInner.Navigator>
   );
 }
@@ -135,7 +136,6 @@ export function RootCommandeCycle() {
         component={OrderTrackingScreen}
         options={{ headerShown: false }}
       />
-  
     </StackInnerPanier.Navigator>
   );
 }

@@ -42,14 +42,13 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
-   const [fullName , setFullName] = useState<string>("")
-   const [email , setEmail] = useState<string>("")
+  const [fullName, setFullName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
 
-
-  const [initialeValues , setInitialValues] = useState({
+  const [initialeValues, setInitialValues] = useState({
     fullName: route.params.FullName,
     email: route.params.Email,
-  })
+  });
   const isFocused = useIsFocused();
 
   const doAddProfileInfo = async (data: any) => {
@@ -79,11 +78,12 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   };
 
   useEffect(() => {
-    
-    setInitialValues({fullName : route?.params?.FullName , email : route?.params?.Email })
+    setInitialValues({
+      fullName: route?.params?.FullName,
+      email: route?.params?.Email,
+    });
+  }, [route.params, isFocused, setInitialValues]);
 
-  }, [route.params , isFocused , setInitialValues ]);
-  
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
@@ -253,7 +253,10 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                               onBlur={() => handleBlur("fullName")}
                               value={values.fullName}
                             />
-                            <Pressable style={{ width: "10%" }} onPress={() => handleChange("fullName")("")}>
+                            <Pressable
+                              style={{ width: "10%" }}
+                              onPress={() => handleChange("fullName")("")}
+                            >
                               <Icon name="close" size={18} />
                             </Pressable>
                           </View>
@@ -271,18 +274,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             </Text>
                           )}
                         </View>
-                        <View style={{ width: "90%", alignSelf: "center" }}>
-                          <AppText
-                            fontSize={12}
-                            fontWeight={400}
-                            style={styles.label}
-                          >
-                            Téléphone
-                          </AppText>
-                          <AppText style={{ height: 40 }}>
-                            +216 {route.params.phoneNumber}
-                          </AppText>
-                        </View>
+
                         <View style={{ width: "90%", alignSelf: "center" }}>
                           <AppText
                             fontSize={12}
@@ -316,7 +308,10 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                               onBlur={() => handleBlur("email")}
                               value={values.email}
                             />
-                            <Pressable style={{ width: "10%" }} onPress={() => handleChange("email")("")}>
+                            <Pressable
+                              style={{ width: "10%" }}
+                              onPress={() => handleChange("email")("")}
+                            >
                               <Icon name="close" size={18} />
                             </Pressable>
                           </View>
@@ -333,6 +328,18 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                               {errors?.email}
                             </Text>
                           )}
+                        </View>
+                        <View style={{ width: "90%", alignSelf: "center" }}>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={styles.label}
+                          >
+                            Téléphone
+                          </AppText>
+                          <AppText style={{ height: 40 }}>
+                            +216 {route.params.phoneNumber}
+                          </AppText>
                         </View>
                       </ScrollView>
                     </View>

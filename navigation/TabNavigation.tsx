@@ -13,6 +13,7 @@ import IconSlider from "react-native-vector-icons/MaterialIcons";
 import { Text } from "react-native";
 import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
+import { quantityInBasket } from "../utils";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
@@ -27,6 +28,7 @@ export default function TabNavigation() {
   const stateAccount = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -52,6 +54,7 @@ export default function TabNavigation() {
         name="RootPizzaCycle"
         component={RootPizzaCycle}
         options={{
+          tabBarHideOnKeyboard: true,
           tabBarLabelPosition: "beside-icon",
           tabBarLabel: "Commander",
           tabBarIcon: ({ color, size }) => (
@@ -64,6 +67,7 @@ export default function TabNavigation() {
         component={RootPanierCycle}
         options={{
           tabBarLabelPosition: "beside-icon",
+          tabBarHideOnKeyboard: true,
 
           tabBarLabel: "Panier",
           tabBarIcon: ({ color, size }) => (
@@ -96,7 +100,7 @@ export default function TabNavigation() {
                       color: "white",
                     }}
                   >
-                    {state.length}
+                    {quantityInBasket(state)}
                   </Text>
                 </View>
               ) : (
@@ -106,24 +110,26 @@ export default function TabNavigation() {
           ),
         }}
       />
-      {stateAccount == "" ? (
+      {!Boolean(stateAccount) ? (
         <Tab.Screen
           name="RootTabHome"
           component={Root}
           listeners={{
             tabPress: (e) => {
               // add your conditions here
-              e.preventDefault(); // <-- this function blocks navigating to screen
+              // e.preventDefault(); // <-- this function blocks navigating to screen
+              navigation.navigate("Login");
             },
           }}
           options={{
             tabBarLabelPosition: "beside-icon",
+            tabBarHideOnKeyboard: true,
 
-            tabBarLabel: "Settings",
+            tabBarLabel: "Paramètres",
 
             tabBarIcon: ({ color, size }) => (
               <Pressable>
-                {stateAccount == "" ? (
+                {!Boolean(stateAccount) ? (
                   <IconExclamation
                     name="exclamationcircle"
                     size={14}
@@ -147,15 +153,22 @@ export default function TabNavigation() {
         <Tab.Screen
           name="RootTabHome"
           component={Root}
-         
+          listeners={{
+            tabPress: (e) => {
+              // add your conditions here
+              e.preventDefault(); // <-- this function blocks navigating to screen
+              navigation.navigate("Profile");
+            },
+          }}
           options={{
             tabBarLabelPosition: "beside-icon",
 
-            tabBarLabel: "Settings",
+            tabBarLabel: "Paramètres",
+            tabBarHideOnKeyboard: true,
 
             tabBarIcon: ({ color, size }) => (
               <Pressable>
-                {stateAccount == "" ? (
+                {!Boolean(stateAccount) ? (
                   <IconExclamation
                     name="exclamationcircle"
                     size={14}

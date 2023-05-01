@@ -14,7 +14,8 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Polygon } from "react-native-maps";
-
+import { useStore } from "react-redux";
+import { Store } from "redux";
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
@@ -26,6 +27,7 @@ const ModalAddAddress = ({
   const [loading, setLoading] = useState(false);
   const mapRef = useRef(null);
   const ref = useRef<any>();
+  const store = useStore() as Store;
 
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const [region, setRegion] = useState({
@@ -107,7 +109,23 @@ const ModalAddAddress = ({
       )
         .then((response) => {
           if (response.success) {
+            const selected = {
+              name: address,
+              isSelected: true,
+              latitude: region.latitude,
+              longtitude: region.longitude,
+            };
             setShowSuccess(true);
+            try {
+              store.dispatch({
+                type: "addressSlice/setAddress",
+                payload: {
+                  selected,
+                },
+              });
+            } catch (error) {
+              console.log("error redux store", error);
+            }
 
             setListAddresses(response?.content?.address);
           } else {
@@ -193,10 +211,7 @@ const ModalAddAddress = ({
   };
 
   return (
-    <View
-      testID="ModalbackgroundTouch-edit-address-test-id"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-    >
+    <View testID="ModalbackgroundTouch-edit-address-test-id">
       {showSuccess && (
         <ModalNotification
           title="success"

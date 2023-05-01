@@ -152,7 +152,7 @@ export const getpizzaImageDetail = (pizzaName: any) => {
     case "PZZ_4Season":
       return require("./../assets/pizza-details/4seasons.png");
     case "PZZ_Seafood":
-        return require("./../assets/pizza-details/seafoodDetail.png");
+      return require("./../assets/pizza-details/seafoodDetail.png");
     default:
       return require("./../assets/tuna.png");
   }
@@ -224,4 +224,16 @@ export const distance = (lat1: any, lon1: any, lat2: any, lon2: any) => {
 
 const toRadians = (degrees) => {
   return (degrees * Math.PI) / 180;
+};
+
+export const quantityInBasket = (state) => {
+  if (state.length > 0) {
+    let totalQuantity = 0;
+    for (let i = 0; i < state.length; i++) {
+      totalQuantity += state[i].quantity;
+    }
+    return totalQuantity;
+  } else {
+    return 0;
+  }
 };

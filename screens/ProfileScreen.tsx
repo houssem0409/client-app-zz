@@ -52,6 +52,13 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
         setLoading(false);
       });
   };
+  console.log(navigation.setOptions);
+  useEffect(() => {
+    console.log("tess");
+
+    navigation.setOptions({ tabBarVisible: true });
+  }, []);
+
   useEffect(() => {
     doGetProfileInfo();
   }, [isFocused]);
@@ -90,7 +97,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             }}
             onPress={() => navigation.goBack()}
           >
-        <IconBack name="chevron-left" size={24} />
+            <IconBack name="chevron-left" size={24} />
           </Pressable>
           <View
             style={{
@@ -156,6 +163,29 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
               </AppText>
             </View>
           </View>
+
+          <View style={styles.textView}>
+            <View style={{ height: "50%", backgroundColor: "white" }}>
+              <AppText
+                fontSize={16}
+                color="#000000"
+                fontWeight={400}
+                style={styles.label}
+              >
+                Email{" "}
+              </AppText>
+            </View>
+            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+              <AppText
+                testID="Profile-screen-email-test-id"
+                fontSize={14}
+                fontWeight={400}
+                style={styles.textInfo}
+              >
+                {profileInfo.Email}
+              </AppText>
+            </View>
+          </View>
           <View style={styles.textView}>
             <View style={{ height: "50%", backgroundColor: "white" }}>
               <AppText
@@ -177,28 +207,6 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
                 +216 {profileInfo?.phoneNumber.substring(0, 2)}{" "}
                 {profileInfo?.phoneNumber.substring(2, 5)}{" "}
                 {profileInfo?.phoneNumber.substring(5, 8)}
-              </AppText>
-            </View>
-          </View>
-          <View style={styles.textView}>
-            <View style={{ height: "50%", backgroundColor: "white" }}>
-              <AppText
-                fontSize={16}
-                color="#000000"
-                fontWeight={400}
-                style={styles.label}
-              >
-                Email{" "}
-              </AppText>
-            </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
-              <AppText
-                testID="Profile-screen-email-test-id"
-                fontSize={14}
-                fontWeight={400}
-                style={styles.textInfo}
-              >
-                {profileInfo.Email}
               </AppText>
             </View>
           </View>

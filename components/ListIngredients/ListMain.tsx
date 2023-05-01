@@ -12,7 +12,8 @@ interface CProps {
 }
 const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListMeats, setNewListMeats] = useState<Topping[]>([]);
-
+  const [showError, setShowError] = useState<Boolean>(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const doGetListCheese = () => {
     getListIngrediant("meat")
       .then((response) => {
@@ -24,6 +25,8 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
         getQuantityFromStore(state, response.content);
       })
       .catch((error) => {
+        setShowError(true);
+        setErrorMessage(error.message);
         console.log(error.message);
       });
   };

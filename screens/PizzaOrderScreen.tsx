@@ -35,6 +35,7 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
 import { log } from "react-native-reanimated";
+import { quantityInBasket } from "../utils";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -283,7 +284,9 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                     }
                   >
                     <AppText>Voir le panier</AppText>
-                    <AppText>{`(${productsOrder.length} produit)`}</AppText>
+                    <AppText>{`(${quantityInBasket(
+                      productsOrder
+                    )} produit)`}</AppText>
                   </Pressable>
                 </View>
                 <View

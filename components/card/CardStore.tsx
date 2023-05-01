@@ -2,9 +2,11 @@ import { NavigationContext } from "@react-navigation/native";
 import React from "react";
 import { Pressable, View, StyleSheet, Image } from "react-native";
 import AppText from "../Buttons/AppText";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
+import Icon from "react-native-vector-icons/AntDesign";
+import { distance } from "../../utils";
 
 interface CStore {
   currentStore: {
@@ -20,8 +22,9 @@ interface CStore {
       };
     };
   };
+  setInitialRegionMap: (args: any) => void;
 }
-const CardStore = ({ currentStore }: CStore) => {
+const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
@@ -37,7 +40,35 @@ const CardStore = ({ currentStore }: CStore) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
+  const addressSelected = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
+  const CurrentLocation = useSelector(
+    (state: Storage) => state.entities.locationSlice.user
+  );
+  console.log(CurrentLocation, addressSelected);
 
+  const calculDistance = () => {
+    if (Boolean(addressSelected?.name)) {
+      return distance(
+        addressSelected.latitude,
+        addressSelected.longtitude,
+        currentStore.store.adresses.latitude,
+        currentStore.store.adresses.longtitude
+      );
+    } else if (Boolean(CurrentLocation?.latitude)) {
+      console.log(CurrentLocation);
+
+      return distance(
+        CurrentLocation.latitude,
+        CurrentLocation.longtitude,
+        currentStore.store.adresses.latitude,
+        currentStore.store.adresses.longtitude
+      );
+    } else {
+      return 0;
+    }
+  };
   return (
     <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
       <View style={styles.storeWrapper}>
@@ -49,7 +80,7 @@ const CardStore = ({ currentStore }: CStore) => {
             backgroundColor: "#FEBF3F",
             justifyContent: "center",
             borderRadius: 500,
-            alignItems : "center"
+            alignItems: "center",
           }}
         >
           <Image
@@ -62,7 +93,7 @@ const CardStore = ({ currentStore }: CStore) => {
             }}
           />
         </View>
-        <View style={{ justifyContent: "center", width: "65%" }}>
+        <View style={{ justifyContent: "center", width: "55%" }}>
           <AppText testID="store-name-test-id" fontSize={13} fontWeight={700}>
             {currentStore?.store?.name}
           </AppText>
@@ -74,6 +105,28 @@ const CardStore = ({ currentStore }: CStore) => {
             {currentStore?.store?.adresses.name}
           </AppText>
         </View>
+        <Pressable
+          style={{
+            width: "20%",
+            justifyContent: "center",
+          }}
+          onPress={() => {
+            const newRegion = {
+              latitude: currentStore?.store?.adresses.latitude,
+              longitude: currentStore?.store?.adresses.longtitude,
+              latitudeDelta: 0.01,
+              longitudeDelta: 0.01,
+            };
+            setInitialRegionMap(newRegion);
+          }}
+        >
+          <Icon name="eye" size={24} />
+          <View>
+            <AppText fontSize={14} fontWeight={400}>
+              Distance : {calculDistance().toFixed(1)} km
+            </AppText>
+          </View>
+        </Pressable>
       </View>
       <View
         style={{
@@ -106,7 +159,7 @@ const styles = StyleSheet.create({
     height: 100,
     width: "100%",
     flexDirection: "row",
-    alignItems : "center"
+    alignItems: "center",
   },
 });
 export default CardStore;

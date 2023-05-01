@@ -60,19 +60,14 @@ const PanierItem = ({ prod }: CProd) => {
             }}
           >
             {prod?.name.substring(4) == "Custum" ? (
-                 <AppText fontWeight={700} fontSize={18}>
-                 Pizza Personaliser
-               </AppText>
-   
-            ):
-            (
-              <AppText fontWeight={700} fontSize={18}>
-              Pizza {prod?.name.substring(4)}
-            </AppText>
-
-              
+              <AppText fontWeight={600} fontSize={18}>
+                Pizza Personaliser
+              </AppText>
+            ) : (
+              <AppText fontWeight={600} fontSize={18}>
+                Pizza {prod?.name.substring(4)}
+              </AppText>
             )}
-           
           </View>
           <View
             style={{
@@ -80,7 +75,7 @@ const PanierItem = ({ prod }: CProd) => {
               flexDirection: "row",
               width: "80%",
               justifyContent: "flex-start",
-              marginTop : 5
+              marginTop: 5,
             }}
           >
             <AppText fontWeight={400} fontSize={16}>
@@ -155,8 +150,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-evenly",
     width: "100%",
-    marginVertical : 5
-
+    marginVertical: 5,
   },
   btnquantity: {
     height: 30,

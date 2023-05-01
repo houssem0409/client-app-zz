@@ -31,7 +31,10 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
     (state: Storage) => state?.entities?.basketSlice?.product
   );
 
-  const getQuantityFromStore = (state: Pizza[], listVegtables: Topping[]) : void => {
+  const getQuantityFromStore = (
+    state: Pizza[],
+    listVegtables: Topping[]
+  ): void => {
     if (state.length > 0) {
       const currentToppings = state[0].toppings;
 
