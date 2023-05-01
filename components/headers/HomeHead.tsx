@@ -231,13 +231,13 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
-  console.log(selectedAddress?.name, addressStore.name);
+  console.log(selectedAddress?.name, addressStore?.name);
 
   return (
     <View>
-      {stateStatus != "" ? (
+      {Boolean(stateStatus) ? (
         <View>
-          {addressStore?.name !== "" || selectedAddress?.name !== "" ? (
+          {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
             <View
               testID="toggleWrapper-test-id"
               style={[
@@ -352,7 +352,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                       borderRadius: 50,
                     }}
                   >
-                    {addressStore?.name !== "" ? (
+                    {Boolean(addressStore?.name) ? (
                       <View
                         style={{
                           flex: 4,
@@ -413,71 +413,72 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                   </Pressable>
                 ) : (
                   <Pressable
-                  style={{
-                    width: "100%",
-                    flexDirection: "row",
-                    borderRadius: 50,
-                  }}
-                >
-                  {!isObjEmpty(storelist) ? (
-                    <View
-                      style={{
-                        flex: 4,
-                        borderRadius: 50,
-                      }}
-                    >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={600}
-                        style={{ textAlign: "left" }}
-                      >
-                        Pickup
-                      </AppText>
-                      <AppText
-                        fontSize={12}
-                        fontWeight={400}
-                        style={{ textAlign: "left", lineHeight: 18 }}
-                        numberOfLines={1}
-                      >
-                        {storelist?.store?.name} {storelist?.store?.adresses?.name}
-                      </AppText>
-                    </View>
-                  ) : (
-                    <View
-                      style={{
-                        flex: 4,
-                        borderRadius: 50,
-                      }}
-                    >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={600}
-                        style={{ textAlign: "left" }}
-                      >
-                        Pickup
-                      </AppText>
-                      <AppText
-                        fontSize={12}
-                        fontWeight={400}
-                        style={{ textAlign: "left", lineHeight: 18 }}
-                        numberOfLines={1}
-                      >
-                        Veiller selectionez un store
-                      </AppText>
-                    </View>
-                  )}
-                  <Pressable
                     style={{
-                      flex: 1,
+                      width: "100%",
+                      flexDirection: "row",
                       borderRadius: 50,
-                      justifyContent: "center",
-                      alignItems: "center",
                     }}
-                    onPress={() => localisationPress()}
                   >
-                    <LocationPin name="location-pin" size={22} />
+                    {!isObjEmpty(storelist) ? (
+                      <View
+                        style={{
+                          flex: 4,
+                          borderRadius: 50,
+                        }}
+                      >
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          style={{ textAlign: "left" }}
+                        >
+                          Pickup
+                        </AppText>
+                        <AppText
+                          fontSize={12}
+                          fontWeight={400}
+                          style={{ textAlign: "left", lineHeight: 18 }}
+                          numberOfLines={1}
+                        >
+                          {storelist?.store?.name}{" "}
+                          {storelist?.store?.adresses?.name}
+                        </AppText>
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          flex: 4,
+                          borderRadius: 50,
+                        }}
+                      >
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          style={{ textAlign: "left" }}
+                        >
+                          Pickup
+                        </AppText>
+                        <AppText
+                          fontSize={12}
+                          fontWeight={400}
+                          style={{ textAlign: "left", lineHeight: 18 }}
+                          numberOfLines={1}
+                        >
+                          Veiller selectionez un store
+                        </AppText>
+                      </View>
+                    )}
+                    <Pressable
+                      style={{
+                        flex: 1,
+                        borderRadius: 50,
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                      onPress={() => localisationPress()}
+                    >
+                      <LocationPin name="location-pin" size={22} />
+                    </Pressable>
                   </Pressable>
-                </Pressable>
                 )}
               </View>
             </View>
