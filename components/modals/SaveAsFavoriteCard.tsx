@@ -159,6 +159,7 @@ const SaveAsFavoriteCard = ({
                   Enregisterz cette pizza pour vos favoris
                 </AppText>
               </View>
+
               <TextInput
                 placeholder="Nom de la pizza"
                 textAlign="left"

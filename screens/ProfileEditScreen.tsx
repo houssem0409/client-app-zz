@@ -242,17 +242,26 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                               alignSelf: "center",
                               borderColor: "#F5F5F5",
                               backgroundColor: "#FDFDFD",
+                              flexWrap: "wrap",
                             }}
                           >
-                            <AppTextInput
-                              testID="input-fullname-test-id"
-                              textAlignVertical="center"
-                              placeholder="Nom et Prénom"
-                              inputStyle={styles.textinput}
-                              onChangeText={handleChange("fullName")}
-                              onBlur={() => handleBlur("fullName")}
-                              value={values.fullName}
-                            />
+                            <View
+                              style={{
+                                height: WINDOW_HEIGHT * 0.08,
+                                width: "90%",
+                                alignSelf: "center",
+                              }}
+                            >
+                              <AppTextInput
+                                testID="input-fullname-test-id"
+                                textAlignVertical="center"
+                                placeholder="Nom et Prénom"
+                                inputStyle={styles.textinput}
+                                onChangeText={handleChange("fullName")}
+                                onBlur={() => handleBlur("fullName")}
+                                value={values.fullName}
+                              />
+                            </View>
                             <Pressable
                               style={{ width: "10%" }}
                               onPress={() => handleChange("fullName")("")}
@@ -297,17 +306,26 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                               alignSelf: "center",
                               borderColor: "#F5F5F5",
                               backgroundColor: "#FDFDFD",
+                              flexWrap: "wrap",
                             }}
                           >
-                            <AppTextInput
-                              testID="email-test-id"
-                              textAlignVertical="center"
-                              placeholder="Email"
-                              inputStyle={styles.textinput}
-                              onChangeText={handleChange("email")}
-                              onBlur={() => handleBlur("email")}
-                              value={values.email}
-                            />
+                            <View
+                              style={{
+                                height: WINDOW_HEIGHT * 0.08,
+                                width: "90%",
+                                alignSelf: "center",
+                              }}
+                            >
+                              <AppTextInput
+                                testID="email-test-id"
+                                textAlignVertical="center"
+                                placeholder="Email"
+                                inputStyle={styles.textinput}
+                                onChangeText={handleChange("email")}
+                                onBlur={() => handleBlur("email")}
+                                value={values.email}
+                              />
+                            </View>
                             <Pressable
                               style={{ width: "10%" }}
                               onPress={() => handleChange("email")("")}
