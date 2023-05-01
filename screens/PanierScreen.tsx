@@ -828,7 +828,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     style={{
                       height: "8%",
                       justifyContent: "space-evenly",
-                      marginTop: 20,
+                      marginTop: 10,
                     }}
                   >
                     <AppButton
@@ -1016,14 +1016,13 @@ const styles = StyleSheet.create({
   },
 
   nextbtn: {
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     backgroundColor: themeColors.btnGreen,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     borderRadius: 10,
-    borderWidth: 2,
     borderColor: themeColors.btnGreen,
   },
   commandercontainer: {

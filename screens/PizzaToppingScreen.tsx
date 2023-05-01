@@ -51,7 +51,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
           <View style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
-              state='topping'
+              state="topping"
               sellingType={sellingType}
               screenName="PizzaTopping"
             />
@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     height: "34%",
     width: "100%",
     alignItems: "flex-end",
-    justifyContent : "flex-end"
+    justifyContent: "flex-end",
   },
   ingrediants: {
     justifyContent: "space-evenly",

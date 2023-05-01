@@ -71,27 +71,29 @@ function AutorisationScreen(): React.ReactElement {
     } catch (error) {
       console.log("error redux store", error);
     } finally {
-      passerClick()
+      passerClick();
     }
   }
   const passerClick = () => {
-    if(Boolean(profileInfo.Email)){
-      navigation.navigate("DrawerNavigation")  
-    }else{
-      navigation.navigate("Register")
+    if (Boolean(profileInfo.Email)) {
+      navigation.navigate("DrawerNavigation");
+    } else {
+      navigation.navigate("Register");
     }
-  }
+  };
   useEffect(() => {
-    doGetProfileInfo()
+    doGetProfileInfo();
   }, []);
   return (
     <View testID="container-test-id" style={styles.container}>
       <View style={styles.header}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <View style={{ height: "100%", width: "50%" , justifyContent : "center" }}>
-          <Pressable  onPress={() => navigation.goBack()}>
-          <Icon name="chevron-left" size={24} />
-        </Pressable>
+          <View
+            style={{ height: "100%", width: "50%", justifyContent: "center" }}
+          >
+            <Pressable onPress={() => navigation.goBack()}>
+              <Icon name="chevron-left" size={24} />
+            </Pressable>
           </View>
           <View
             style={{
@@ -114,14 +116,14 @@ function AutorisationScreen(): React.ReactElement {
           </View>
         </View>
       </View>
-      <View testID="body-test-id" style={{height : "15%" , width : "100%"}}>
-      <View style={styles.ViewLogo}>
+      <View testID="body-test-id" style={{ height: "15%", width: "100%" }}>
+        <View style={styles.ViewLogo}>
           <Image
             style={styles.Logo}
             source={require("./../assets/PizzaFactoryLogo.png")}
           />
         </View>
-        </View>
+      </View>
 
       <View testID="body-test-id" style={styles.boddy}>
         <View>
@@ -131,13 +133,16 @@ function AutorisationScreen(): React.ReactElement {
           />
         </View>
         <View style={[styles.autorisationview]}>
-          <AppText fontSize={18} fontWeight={700} style={{textAlign : "center"}}>
-          Autoriser Pizzaie à accéder à votre position ?
+          <AppText
+            fontSize={18}
+            fontWeight={700}
+            style={{ textAlign: "center" }}
+          >
+            Autoriser Pizzaie à accéder à votre position ?
           </AppText>
-        
         </View>
         <View style={[styles.autorisationview]}>
-        <AppButton
+          <AppButton
             testID="autorisation-btn-test-id"
             title={"Autoriser"}
             color={themeColors.btnGreen}
@@ -164,14 +169,13 @@ const styles = StyleSheet.create({
     height: "10%",
     display: "flex",
     flexDirection: "row",
-    paddingHorizontal : 10
+    paddingHorizontal: 10,
   },
   ViewLogo: {
     justifyContent: "flex-end",
     alignSelf: "center",
-    height : "100%",
-    width : "100%"
-   
+    height: "100%",
+    width: "100%",
   },
   boddy: {
     height: "75%",
@@ -205,7 +209,7 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    height : "30%"
+    height: "30%",
   },
   textButton: {
     color: "black",

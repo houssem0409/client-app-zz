@@ -97,6 +97,14 @@ function DrawerNavigation({ navigation }: any) {
       }
       try {
         store.dispatch({
+          type: "walletSlice/setSolde",
+          payload: 0,
+        });
+      } catch (error) {
+        console.log("errorrrr --------------", error);
+      }
+      try {
+        store.dispatch({
           type: "accountStatusSlice/setStatus",
           payload: { status: "" },
         });

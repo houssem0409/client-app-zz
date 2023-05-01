@@ -8,6 +8,7 @@ import {
   Image,
   ScrollView,
   Pressable,
+  KeyboardAvoidingView,
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import AppButton from "../components/Buttons/AppButton";
@@ -15,6 +16,7 @@ import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
+import Icon from "react-native-vector-icons/Entypo";
 
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { addInfoProfile, getAddresses } from "../services/User.service";
@@ -23,9 +25,9 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import ModalNotification from "../components/modals/ModalNotification";
 const data = [{ address: "dfgtgtdgtdg", selcted: true }];
 interface dataProps {
-  phoneNumber: string,
-  FullName: string,
-  Email: string,
+  phoneNumber: string;
+  FullName: string;
+  Email: string;
 }
 function RegisterScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -55,11 +57,16 @@ function RegisterScreen(): React.ReactElement {
     <View style={{ flex: 1 }}>
       <View testID="Register-screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <View style={{ height: "100%", width: "50%" }}>
-            <Image
-              style={styles.Logo}
-              source={require("./../assets/PizzaFactoryLogo.png")}
-            />
+          <View
+            style={{
+              height: "100%",
+              width: "50%",
+              justifyContent: "center",
+            }}
+          >
+            <Pressable onPress={() => navigation.goBack()}>
+              <Icon name="chevron-left" size={24} />
+            </Pressable>
           </View>
           <View
             style={{
@@ -71,13 +78,19 @@ function RegisterScreen(): React.ReactElement {
             <Pressable
               style={{
                 height: 80,
-                width: "30%",
+                width: "35%",
                 alignSelf: "flex-end",
                 justifyContent: "center",
               }}
               onPress={() => navigation.navigate("DrawerNavigation")}
             >
-              <Text style={{ alignSelf: "center" }}>Passer</Text>
+              <AppText
+                fontSize={16}
+                fontWeight={500}
+                style={{ alignSelf: "center" }}
+              >
+                Passer
+              </AppText>
             </Pressable>
           </View>
         </View>
@@ -95,52 +108,70 @@ function RegisterScreen(): React.ReactElement {
             setShowError={setShowError}
           />
         )}
+        <KeyboardAvoidingView behavior="height" testID="loginContainer-test-id">
+          <View style={styles.boddy}>
+            <View style={styles.formwrapper}>
+              <Formik
+                validationSchema={infoProfileValidationSchema}
+                validateOnMount
+                initialValues={{
+                  fullName: "",
+                  email: "",
+                }}
+                onSubmit={async (values) => {
+                  console.log(values);
 
-        <View style={styles.boddy}>
-          <View style={styles.formwrapper}>
-            <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
-              Complétez votre profile
-            </AppText>
-
-            <Formik
-              validationSchema={infoProfileValidationSchema}
-              validateOnMount
-              initialValues={{
-                fullName: "",
-                email: "",
-              }}
-              onSubmit={async (values) => {
-                console.log(values);
-
-                const phone = await getFromSecureStorage("phoneNumber");
-                doAddProfileInfo({
-                  phoneNumber: phone,
-                  FullName: values.fullName,
-                  Email: values.email,
-                });
-              }}
-            >
-              {({
-                handleChange,
-                handleBlur,
-                handleSubmit,
-                values,
-                errors,
-                touched,
-              }) => (
-                <KeyboardAwareScrollView
-                  contentContainerStyle={{ height: "100%" }}
-                >
+                  const phone = await getFromSecureStorage("phoneNumber");
+                  doAddProfileInfo({
+                    phoneNumber: phone,
+                    FullName: values.fullName,
+                    Email: values.email,
+                  });
+                }}
+              >
+                {({
+                  handleChange,
+                  handleBlur,
+                  handleSubmit,
+                  values,
+                  errors,
+                  touched,
+                }) => (
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
-                      <ScrollView showsVerticalScrollIndicator={false}>
+                      <View style={styles.ViewLogo}>
+                        <Image
+                          style={styles.Logo}
+                          source={require("./../assets/PizzaFactoryLogo.png")}
+                        />
+                      </View>
+                      <View
+                        style={{
+                          height: "15%",
+                          width: "100%",
+                          justifyContent: "flex-end",
+                          marginTop: 15,
+                        }}
+                      >
                         <AppText
+                          fontSize={18}
+                          fontWeight={700}
+                          style={styles.textTitle}
+                        >
+                          Complétez votre profile
+                        </AppText>
+                      </View>
+                      <View
+                        // showsVerticalScrollIndicator={false}
+                        style={{ height: "55%" }}
+                      >
+                        {/* <AppText
                           fontWeight={400}
                           fontSize={14}
                           style={styles.textDsec}
                         >
                           Nom et Prénom
-                        </AppText>
+                        </AppText> */}
                         <AppTextInput
                           testID="input-fullname-test-id"
                           textAlignVertical="center"
@@ -163,13 +194,13 @@ function RegisterScreen(): React.ReactElement {
                             {errors.fullName}
                           </Text>
                         )}
-                        <AppText
+                        {/* <AppText
                           fontWeight={400}
                           fontSize={12}
                           style={styles.textDsec}
                         >
                           Email
-                        </AppText>
+                        </AppText> */}
 
                         <AppTextInput
                           testID="email-test-id"
@@ -193,7 +224,7 @@ function RegisterScreen(): React.ReactElement {
                             {errors.email}
                           </Text>
                         )}
-                      </ScrollView>
+                      </View>
                     </View>
 
                     <View
@@ -207,8 +238,8 @@ function RegisterScreen(): React.ReactElement {
                       <AppButton
                         testID="submit-button-test-id"
                         onPress={() => handleSubmit()}
-                        title={"Sauvegarder"}
-                        color={themeColors.primaryColor}
+                        title={"Terminer"}
+                        color={themeColors.btnGreen}
                         textColor={themeColors.whiteColor}
                         fontSize={20}
                         fontWeigth="700"
@@ -217,11 +248,11 @@ function RegisterScreen(): React.ReactElement {
                       />
                     </View>
                   </View>
-                </KeyboardAwareScrollView>
-              )}
-            </Formik>
+                )}
+              </Formik>
+            </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </View>
     </View>
   );
@@ -234,21 +265,28 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
   header: {
-    height: "20%",
+    height: 60,
     width: "100%",
-    display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
+    paddingHorizontal: "2.5%",
   },
   boddy: {
-    height: "80%",
+    height: "90%",
+    width: "100%",
+  },
+  ViewLogo: {
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    height: "25%",
     width: "100%",
   },
   Logo: {
     justifyContent: "center",
-    alignSelf: "flex-start",
-    height: 80,
-    width: 80,
+    alignSelf: "center",
+    height: "100%",
+    width: "100%",
     resizeMode: "contain",
     marginTop: 25,
     marginLeft: 10,
@@ -274,14 +312,16 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   textinput: {
-    height: WINDOW_HEIGHT * 0.092,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     borderStyle: "solid",
-    borderRadius: 10,
-    borderWidth: 2,
+    borderRadius: 9,
+    borderWidth: 1,
     alignSelf: "center",
     padding: 10,
-    borderColor: "#A5A5A5",
+    borderColor: "#F5F5F5",
+    backgroundColor: "#FDFDFD",
+    marginTop: 15,
   },
   textDsec: {
     height: 35,
@@ -317,17 +357,15 @@ const styles = StyleSheet.create({
     height: 480,
   },
   sauvegardecontainer: {
-    height: WINDOW_HEIGHT * 0.092,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     borderStyle: "solid",
-    borderWidth: 2,
     borderRadius: 10,
     padding: 5,
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
-    backgroundColor: themeColors.primaryRedColor,
-    borderColor: themeColors.primaryRedColor,
+    backgroundColor: themeColors.btnGreen,
   },
   submitsauvgarde: {
     fontSize: 20,
@@ -336,12 +374,9 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   textTitle: {
-    width: "70%",
-    marginBottom: 20,
-    justifyContent: "center",
-    alignSelf: "center",
     fontSize: 18,
-    lineHeight: 18,
+    lineHeight: 27,
+    textAlign: "center",
   },
   textinputAddress: {
     height: 80,

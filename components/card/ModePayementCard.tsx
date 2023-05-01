@@ -30,6 +30,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
       setTotalCoast(totalPrice(state));
     }
   }, [state]);
+  console.log("sssss", sold);
 
   const cashPay = () => {
     setModePayement(true);
