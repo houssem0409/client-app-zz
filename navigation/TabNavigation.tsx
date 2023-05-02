@@ -5,7 +5,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Root, RootPanierCycle, RootPizzaCycle } from "./InnerStackNavigation";
 import { themeColors } from "../utils/Theme/Colors";
 import { Pressable, View } from "react-native";
-import IconHome from "react-native-vector-icons/Octicons";
+import IconHome from "react-native-vector-icons/Ionicons";
 import IconBasket from "react-native-vector-icons/MaterialCommunityIcons";
 import IconExclamation from "react-native-vector-icons/AntDesign";
 
@@ -43,7 +43,7 @@ export default function TabNavigation() {
           borderLeftWidth: 0.2,
           borderRightWidth: 0.2,
           overflow: "hidden",
-          height: "8%",
+          height: 60,
           width: "100%",
           position: "absolute",
         },
@@ -58,7 +58,7 @@ export default function TabNavigation() {
           tabBarLabelPosition: "beside-icon",
           tabBarLabel: "Commander",
           tabBarIcon: ({ color, size }) => (
-            <IconHome name="home" color="black" size={26} />
+            <IconHome name="ios-home" color="black" size={26} />
           ),
         }}
       />

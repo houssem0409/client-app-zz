@@ -188,8 +188,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                   justifyContent: "center",
                   alignItems: "center",
                   alignSelf: "center",
-                  height: windowHeight * 0.32,
-                  width: windowHeight * 0.32,
+                  height: windowHeight * 0.30,
+                  width: windowHeight * 0.30,
                   borderWidth: 1,
                   borderColor: "#DADADA",
                   borderRadius: 120,
@@ -197,8 +197,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               >
                 <View
                   style={{
-                    height: windowHeight * 0.25,
-                    width: windowHeight * 0.25,
+                    height: windowHeight * 0.22,
+                    width: windowHeight * 0.22,
                     borderWidth: 1,
                     borderColor: "#DADADA",
                     borderRadius: 120,
@@ -211,17 +211,17 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                     style={[
                       pizzaPriceSize.size == "Small"
                         ? {
-                            height: windowHeight * 0.2,
-                            width: windowHeight * 0.2,
+                            height: windowHeight * 0.18,
+                            width: windowHeight * 0.18,
                           }
                         : pizzaPriceSize.size == "Medium"
                         ? {
-                            height: windowHeight * 0.25,
-                            width: windowHeight * 0.25,
+                            height: windowHeight * 0.22,
+                            width: windowHeight * 0.22,
                           }
                         : pizzaPriceSize.size == "Large" && {
-                            height: windowHeight * 0.32,
-                            width: windowHeight * 0.32,
+                            height: windowHeight * 0.30,
+                            width: windowHeight * 0.30,
                           },
                       {
                         justifyContent: "center",
@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   viewImage: {
-    height: "35%",
+    height: "30%",
     width: windowHeight * 0.35,
     justifyContent: "center",
     alignItems: "center",
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
   },
   sizebtnView: {
-    height: "18%",
+    height: "20%",
     width: "100%",
     justifyContent: "space-between",
     alignItems: "flex-end",

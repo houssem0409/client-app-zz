@@ -12,6 +12,7 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "./Buttons/AppText";
 import { totalPriceInHeader } from "../utils";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
   sellingType: string;
@@ -30,6 +31,8 @@ const SizeToppingBar = ({
   const store = useStore() as Store;
 
   const goBackNav = () => {
+    console.log("tesss");
+
     if (screenName == "PizzaOrder") {
       navigation.navigate("RootPizzaCycle", { screen: "PizzaTopping" });
     } else if (screenName == "PizzaTopping") {
@@ -65,131 +68,137 @@ const SizeToppingBar = ({
           width: "100%",
           paddingHorizontal: "2%",
           backgroundColor: "#FFF0D2",
+          height: "100%",
         }}
       >
-        <View
-          style={{
-            height: "85%",
-            justifyContent: "flex-start",
-            width: "100%",
-            backgroundColor: "#FFF0D2",
-            flexDirection: "row",
-          }}
-        >
+        <View style={{ width: "100%", paddingTop: 5 , justifyContent : "center" }}>
           <View
-            style={[
-              state == "topping"
-                ? { justifyContent: "space-around" }
-                : { justifyContent: "space-around" },
-              {
-                flex: 1.4,
-                backgroundColor: "#FFF0D2",
-                flexDirection: "row",
-              },
-            ]}
+            style={{
+              width: "100%",
+              flexDirection: "row",
+              justifyContent  : "center"
+            }}
           >
-            <Pressable
-              onPress={goBackNav}
+            <View
               style={{
-                height: 40,
-                width: 40,
-                backgroundColor: themeColors.yellowGold,
-                marginBottom: 5,
-                borderRadius: 20,
-                alignSelf: "flex-end",
                 justifyContent: "center",
+                alignItems : "center",
               }}
             >
-              {state == "topping" || state == "order" ? (
-                <IconBack
-                  name="chevron-back"
-                  size={20}
-                  style={{ alignSelf: "center" }}
-                />
-              ) : (
-                <CloseIcon
-                  name="close"
-                  size={20}
-                  style={{ alignSelf: "center" }}
-                />
-              )}
-            </Pressable>
-            {state == "topping" ? (
+              <AppText
+                fontSize={16}
+                fontWeight={700}
+                style={{ alignSelf: "center" }}
+              >
+                Prix: {totalPriceInHeader(price)}
+              </AppText>
+            </View>
+            <AppText
+              fontSize={10}
+              fontWeight={700}
+              style={{ alignSelf: "flex-start" }}
+            >
+              DT
+            </AppText>
+          </View>
+        </View>
+
+        <View
+          style={{
+            width: "100%",
+            flexDirection: "row",
+            paddingBottom: 5,
+          }}
+        >
+          <View style={{ flex: 1 }}>
+            <View
+              style={[
+                state == "topping"
+                  ? { justifyContent: "space-around" }
+                  : { justifyContent: "space-around" },
+                {
+                  flexDirection: "row",
+                },
+              ]}
+            >
               <Pressable
+                onPress={goBackNav}
                 style={{
                   height: 40,
                   width: 40,
                   backgroundColor: themeColors.yellowGold,
-                  marginBottom: 5,
                   borderRadius: 20,
-                  alignSelf: "flex-end",
+                  alignSelf: "center",
                   justifyContent: "center",
                 }}
-                onPress={() => resetStore()}
               >
-                <ReToppingIcon
-                  name="rotate-ccw"
-                  size={20}
-                  style={{ alignSelf: "center" }}
-                />
+                {state == "topping" || state == "order" ? (
+                  <IconBack
+                    name="chevron-back"
+                    size={20}
+                    style={{ alignSelf: "center" }}
+                  />
+                ) : (
+                  <CloseIcon
+                    name="close"
+                    size={20}
+                    style={{ alignSelf: "center" }}
+                  />
+                )}
               </Pressable>
-            ) : (
-              <View
-                style={{
-                  height: 40,
-                  width: 40,
-                  marginBottom: 5,
-                  borderRadius: 20,
-                  alignSelf: "flex-end",
-                  justifyContent: "center",
-                }}
-              ></View>
-            )}
-          </View>
-          <View style={{ flex: 2.6 }}>
-            <View
-              style={{
-                height: "50%",
-                width: "100%",
-                flexDirection: "row",
-                paddingVertical: 5,
-              }}
-            >
-              <View
-                style={{
-                  height: "100%",
-                  width: "60%",
-                  justifyContent: "center",
-                }}
-              >
-                <AppText style={{ alignSelf: "flex-end" }}>
-                  Prix: {totalPriceInHeader(price)}
-                </AppText>
-              </View>
-              <AppText
-                fontSize={10}
-                fontWeight={700}
-                style={{ alignSelf: "flex-start" }}
-              >
-                DT
-              </AppText>
+              {state == "topping" ? (
+                <Pressable
+                  style={{
+                    height: 40,
+                    width: 40,
+                    backgroundColor: themeColors.yellowGold,
+                    borderRadius: 20,
+                    alignSelf: "flex-end",
+                    justifyContent: "center",
+                  }}
+                  onPress={() => resetStore()}
+                >
+                  <ReToppingIcon
+                    name="rotate-ccw"
+                    size={20}
+                    style={{ alignSelf: "center" }}
+                  />
+                </Pressable>
+              ) : (
+                <View
+                  style={{
+                    height: 40,
+                    width: 40,
+                    marginBottom: 5,
+                    borderRadius: 20,
+                    alignSelf: "flex-end",
+                    justifyContent: "center",
+                  }}
+                ></View>
+              )}
             </View>
+          </View>
+          <View
+            style={{
+              flex: 2,
+              backgroundColor: "#FFF0D2",
+              justifyContent: "center",
+            }}
+          >
             <View
               style={{
-                height: "50%",
                 width: "100%",
-                backgroundColor: "#FFF0D2",
                 flexDirection: "row",
                 justifyContent: "space-evenly",
               }}
             >
               <Pressable
                 style={[
-                  state != "size"
+                  state == "size"
                     ? { borderWidth: 1, borderColor: "green" }
                     : {},
                   {
-                    height: 25,
+                    height: WINDOW_HEIGHT * 0.047,
                     width: 85,
                     backgroundColor: "white",
                     borderRadius: 20,
@@ -206,8 +215,8 @@ const SizeToppingBar = ({
                     : null;
                 }}
               >
-                <AppText fontWeight={400}>
-                  size : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
+                <AppText fontWeight={state == "size" ? 500 : 300} fontSize={14}>
+                  Taille : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
                 </AppText>
                 {state != "size" && (
                   <Icon name="check" size={16} color={themeColors.checkColor} />
@@ -215,11 +224,11 @@ const SizeToppingBar = ({
               </Pressable>
               <Pressable
                 style={[
-                  state == "order"
+                  state == "topping"
                     ? { borderWidth: 1, borderColor: "green" }
                     : {},
                   {
-                    height: 25,
+                    height: WINDOW_HEIGHT * 0.047,
                     width: 85,
                     backgroundColor: "white",
                     borderRadius: 20,
@@ -236,7 +245,7 @@ const SizeToppingBar = ({
                     : null;
                 }}
               >
-                <AppText fontSize={12} fontWeight={700}>
+                <AppText fontSize={14} fontWeight={500}>
                   Topping
                 </AppText>
                 {state == "order" && (
@@ -249,7 +258,7 @@ const SizeToppingBar = ({
             style={{
               flex: 1,
               backgroundColor: "#FFF0D2",
-              justifyContent: "flex-end",
+              justifyContent: "center",
             }}
           >
             <Pressable
@@ -274,8 +283,9 @@ const styles = StyleSheet.create({
   sizetoppingview: {
     display: "flex",
     flexDirection: "row",
-    height: "12%",
+
     width: "100%",
+    paddingBottom: 5,
   },
 
   sizetopping: {

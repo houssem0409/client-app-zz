@@ -7,6 +7,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import AppText from "../Buttons/AppText";
 interface ItemProp {
   item: Pizza;
 }
@@ -72,34 +73,33 @@ const DefaultPizzaList = ({
             {
               height: 140,
               width: "100%",
-              borderRadius: 5,
+              borderRadius: 9,
               padding: 10,
               margin: 5,
-              shadowColor: "#000",
+              shadowColor: "#0000008C",
+              
 
               shadowOffset: {
                 width: -2,
                 height: 4,
               },
-              shadowOpacity: 0.32,
+              shadowOpacity: 0.28,
               shadowRadius: 6,
 
-              elevation: 3,
+              elevation: 6,
             },
           ]}
         >
           <DefaultPizza pizzaName={item?.name} />
         </View>
-        <Text
-          style={{
-            fontSize: 14,
-            fontWeight: "700",
-            textAlign: "center",
-          }}
+        <AppText
+           fontSize={14}
+          fontWeight={400}
+          style={{textAlign : "center" , marginTop : 5}}
         >
           Pizza{" "}
           {item?.name == "PZZ_Start" ? "Personaliser" : item?.name.substring(4)}
-        </Text>
+        </AppText>
       </Pressable>
     );
   };

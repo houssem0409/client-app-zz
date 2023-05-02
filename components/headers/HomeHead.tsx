@@ -30,6 +30,7 @@ import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import IconLocation from "react-native-vector-icons/Entypo";
+import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -53,7 +54,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     React.useContext(TodoContext) as TodoContextType;
 
   const [isOn, setIsOn] = useState(false);
-  const translateX = new Animated.Value(toggleValue ? 15 : -15);
+  const translateX = new Animated.Value(
+    toggleValue ? WINDOW_WIDTH * 0.04 : -(WINDOW_WIDTH * 0.04)
+  );
 
   const toggleSwitch = () => {
     if (orderState.length > 0) {

@@ -210,19 +210,18 @@ const styles = StyleSheet.create({
   selectIngredient: {
     display: "flex",
     flexDirection: "row",
-    height: "20%",
+    paddingVertical: 5,
     width: "100%",
     justifyContent: "center",
     alignContent: "center",
   },
   ingredients: {
-    height: "85%",
     width: "100%",
     display: "flex",
     flexDirection: "row",
   },
   ingrediantSetting: {
-    height: "34%",
+    height: "32%",
     width: "100%",
     alignItems: "flex-end",
     justifyContent: "flex-end",
@@ -230,7 +229,6 @@ const styles = StyleSheet.create({
   ingrediants: {
     justifyContent: "space-evenly",
     alignItems: "center",
-    height: "75%",
     width: "100%",
   },
 

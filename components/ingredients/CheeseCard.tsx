@@ -192,7 +192,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
 
 const styles = StyleSheet.create({
   container: {
-    height: windowHeight * 0.24,
+    height: windowHeight * 0.20,
     width: windowWidth * 0.35,
     marginLeft: 15,
     marginRight: 6,

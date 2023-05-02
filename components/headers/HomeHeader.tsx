@@ -304,7 +304,6 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     justifyContent: "center",
     borderRadius: 80,
-    marginRight: 10,
     paddingHorizontal: 12,
   },
   connect: {

@@ -279,7 +279,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         <View
           style={{
             zIndex: 3,
-            height: 120,
+            height: 125,
             width: "100%",
 
             bottom: 0,

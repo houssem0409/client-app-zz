@@ -17,7 +17,7 @@ const PizzaDetailImage = ({ selectedPizza }: props) => {
             height: "100%",
             width: "100%",
             resizeMode: "cover",
-            borderRadius: 6,
+            borderRadius: 9,
           }}
           source={getpizzaImageDetail(selectedPizza?.name)}
         />

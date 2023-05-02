@@ -91,7 +91,6 @@ const styles = StyleSheet.create({
   container: {
     display: "flex",
     flexDirection: "row",
-    height: "100%",
     width: "100%",
   },
 });
