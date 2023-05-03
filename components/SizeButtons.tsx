@@ -1,10 +1,11 @@
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { getPizzaBySize } from "../services/Pizza.service";
 import Pizza from "../utils/interfaces/Pizza";
 import { themeColors } from "../utils/Theme/Colors";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import AppText from "./Buttons/AppText";
 
 interface CPriceSize {
@@ -28,7 +29,9 @@ const SizeButtons = ({
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
   const [largePizza, setLargePizza] = useState<Pizza>();
-
+  const {  networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
@@ -41,6 +44,7 @@ const SizeButtons = ({
       getPizzaBySize(state[0].name, "Small")
         .then((response) => {
           if (!response.success) {
+            setNetworkError(true)
             console.log("error ==> ", response.message);
             return;
           }
@@ -54,6 +58,7 @@ const SizeButtons = ({
       getPizzaBySize(state[0].name, "Medium")
         .then((response) => {
           if (!response.success) {
+            setNetworkError(true)
             console.log("error ==> ", response.message);
             return;
           }
@@ -67,6 +72,8 @@ const SizeButtons = ({
       getPizzaBySize(state[0].name, "Large")
         .then((response) => {
           if (!response.success) {
+            setNetworkError(true)
+
             console.log("error ==> ", response.message);
             return;
           }

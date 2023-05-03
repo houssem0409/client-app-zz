@@ -15,11 +15,17 @@ import { themeColors } from "../utils/Theme/Colors";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import { cancelOrderRefund, cancelOrderStatus, getOrderHistoryById } from "../services/Order.service";
+import {
+  cancelOrderRefund,
+  cancelOrderStatus,
+  getOrderHistoryById,
+} from "../services/Order.service";
 import PanierHeader from "../components/headers/PanierHeader";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import socket from "../utils/socket/socket";
 import { toUpper } from "lodash";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 interface CStatus {
   date: string;
   status: string;
@@ -33,29 +39,34 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
 
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
 
-  console.log("state" , state);
-  
+  console.log("state", state);
 
   const cancelOrder = async (): Promise<void> => {
     const token = await getFromSecureStorage("token");
 
-    cancelOrderRefund(
-      token,
-      state?.order?.Order?.id
-    )
+    cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
-        
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+
+          return;
+        }
         if (!response?.success) {
           setErrorCancel(true);
           setErrorMessage("error while canceling order");
           return;
         }
-        setSuccess(true);
-        setSuccessMessage(response.message);
+        if (response.success) {
+          setSuccess(true);
+          setSuccessMessage(response.message);
+        }
       })
       .catch((error) => {
         console.log("error catch cancelling", error);
@@ -66,7 +77,6 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
     status: "",
   });
 
-
   const stateOrder = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -75,7 +85,6 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(stateOrder.Order.id, token).then((response) => {
       if (response.success) {
-
         if (
           response.content.order.status.find(
             (status) => toUpper(status.status) == toUpper(OrderStatus.CANCELED)
@@ -89,7 +98,6 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
               .slice(-1)[0]
           );
         }
-       
       }
     });
   };
@@ -110,7 +118,6 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
             )
           );
         }
-        
       }
     });
   }, []);
@@ -143,14 +150,13 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
         </View>
 
         <View style={styles.ImageQRcodeWrapper}>
-        <QRCode
-          
-          value={`${state?.order?.Order?.id}`}
-          size={WINDOW_HEIGHT * 0.22}
-          color="black"
-          ecl="L"
-          backgroundColor={themeColors.whiteColor}
-        />
+          <QRCode
+            value={`${state?.order?.Order?.id}`}
+            size={WINDOW_HEIGHT * 0.22}
+            color="black"
+            ecl="L"
+            backgroundColor={themeColors.whiteColor}
+          />
         </View>
         <AppButton
           testID="open-facture-test-id"
@@ -161,17 +167,16 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
           fontWeigth={700}
         />
         {!Boolean(cancelled) ? (
-        <Pressable onPress={cancelOrder}>
-          <AppText
-            color={themeColors.cancelOrderText}
-            fontSize={14}
-            fontWeight={400}
-            style={styles.CancelOrderText}
-          >
-            Annuler la commande
-          </AppText>
-        </Pressable>
-
+          <Pressable onPress={cancelOrder}>
+            <AppText
+              color={themeColors.cancelOrderText}
+              fontSize={14}
+              fontWeight={400}
+              style={styles.CancelOrderText}
+            >
+              Annuler la commande
+            </AppText>
+          </Pressable>
         ) : (
           <></>
         )}
@@ -190,6 +195,20 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
           >
             <Facture order={state} setModalHidden={setModalHidden} />
           </View>
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
         </Modal>
       </View>
     </View>
@@ -260,7 +279,13 @@ const styles = StyleSheet.create({
   TrackOrderText: { fontSize: 20, fontWeight: "700" },
   TrackOrderImageWrapper: { height: 60, width: 60 },
   TrackOrderImage: { height: "100%", width: "100%", resizeMode: "contain" },
-  ImageQRcodeWrapper: { height: "25%", width: "100%" , alignSelf : "center" , justifyContent : 'center' , alignItems : "center" },
+  ImageQRcodeWrapper: {
+    height: "25%",
+    width: "100%",
+    alignSelf: "center",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   ImageQRcode: { height: "100%", width: "100%", resizeMode: "contain" },
   FactureButton: {
     height: 48,
@@ -269,7 +294,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: "#E1F2EE",
     marginTop: 35,
-    marginBottom : 5,
+    marginBottom: 5,
     alignItems: "center",
     justifyContent: "center",
   },

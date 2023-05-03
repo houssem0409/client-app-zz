@@ -19,6 +19,7 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { color } from "react-native-reanimated";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface props {
   setModalHidden: (args: boolean) => void;
   myQuantity: number;
@@ -40,11 +41,14 @@ const DefaultPizzaCommande = ({
   setSelectedPizza,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
-
+  const [showError , setShowError] = useState(false)
+  const [errorMessage , setErrorMessage] = useState("")
   const startAnimation = () => {
     setAnimation(true);
     setTimeout(() => {
@@ -69,10 +73,22 @@ const DefaultPizzaCommande = ({
   };
 
   const doGetSmallType = () => {
-    setPizzaSize("Small");
     getPizzaBySize(selectedPizza?.name, "Small")
       .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+       
+          return;
+        }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           return;
+
+          }
         if (response.success) {
+          setPizzaSize("Small");
+
           response.content.pizzas.quantity = 1;
 
           setSelectedPizza(response.content.pizzas);
@@ -83,10 +99,22 @@ const DefaultPizzaCommande = ({
       });
   };
   const doGetMediumType = () => {
-    setPizzaSize("Medium");
     getPizzaBySize(selectedPizza?.name, "Medium")
       .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+       
+          return;
+        }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           return;
+
+          }
         if (response.success) {
+          setPizzaSize("Medium");
+
           response.content.pizzas.quantity = 1;
 
           setSelectedPizza(response.content.pizzas);
@@ -97,10 +125,20 @@ const DefaultPizzaCommande = ({
       });
   };
   const doGetLargeType = () => {
-    setPizzaSize("Large");
     getPizzaBySize(selectedPizza?.name, "Large")
       .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+          return;
+        }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           return;
+
+          }
         if (response.success) {
+          setPizzaSize("Large");
           response.content.pizzas.quantity = 1;
           setSelectedPizza(response.content.pizzas);
         }
@@ -344,6 +382,7 @@ const DefaultPizzaCommande = ({
                 justifyContent: "flex-start",
                 alignItems: "center",
                 backgroundColor: "#FFF5E1",
+                paddingTop: 20,
               }}
             >
               <View style={styles.priceView}>
@@ -369,7 +408,7 @@ const DefaultPizzaCommande = ({
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "60%",
+    marginTop: "70%",
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",
@@ -418,6 +457,7 @@ const styles = StyleSheet.create({
   },
   descriptionText: { fontSize: 12, fontWeight: "400" },
   pizzaSelectSizePersonaliserView: {
+    height: "15%",
     width: "100%",
     display: "flex",
     flexDirection: "row",

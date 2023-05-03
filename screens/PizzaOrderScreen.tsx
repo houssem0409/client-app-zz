@@ -15,7 +15,7 @@ import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import PizzaComposition from "../components/PizzaCards/PizzaComposition";
 import IngrediantsComposition from "../components/ListIngredients/IngrediantsComposition";
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
@@ -36,6 +36,7 @@ import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
 import { log } from "react-native-reanimated";
 import { quantityInBasket } from "../utils";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -43,6 +44,9 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,
@@ -52,7 +56,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     size: string,
     toppings: [],
   });
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [newAnimation, setNewAnimation] = useState(false);
@@ -128,12 +131,13 @@ export const PizzaOrderScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     doGetPizzaByType(state[0].name, state[0].size);
 
     return () => setNewAnimation(false);
-  }, []);
+  }, [networkError , isFocused]);
   console.log("position ===>", animation);
 
   return (
@@ -363,6 +367,20 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           testID="ModalPicker"
         >
           <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
         </Modal>
       </View>
     </View>

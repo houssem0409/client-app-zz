@@ -19,13 +19,16 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "./ModalNotificationError";
 import CloseIcon from "react-native-vector-icons/Ionicons";
 import AppText from "../Buttons/AppText";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
 }
 
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const store = useStore() as Store;
-
+  const { networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const [showSuccess, setShowSuccess] = useState<Boolean>(false);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState<Boolean>(false);
@@ -40,12 +43,20 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     setLoading(true);
     getAddresses(phone, token)
       .then((response) => {
-        if (!response?.success) {
-          setShowError(true);
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+          // setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
           return;
         }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           setLoading(false);
+           return;
+
+          }
         if (response.success) {
           if (response.content.addresses) {
             setListAddresses(response.content.addresses);
@@ -68,11 +79,18 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
 
     deleteAddress(id, phone, token)
       .then((response) => {
-        if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+          setLoading(false);
           return;
         }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           setLoading(false);
+           return;
+
+          }
         if (response.success) {
           setShowDeleteSuccess(true);
           setListAddresses(response.content.address);
@@ -89,11 +107,19 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
 
     updateAddress(id, { phoneNumber: phone }, token)
       .then((response) => {
-        if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+       
+          setLoading(false);
           return;
         }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           setLoading(false);
+           return;
+
+          }
         if (response.success) {
           setListAddresses(response.content.address);
           const selected = response.content.address?.find(
@@ -168,7 +194,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
           <View style={{ flex: 1, height: 0 }}>
             <View style={{ alignSelf: "center", height: 50 }}>
-              <AppText fontSize={18} fontWeight={600}>Adresses</AppText>
+              <AppText fontSize={18} fontWeight={600}>
+                Adresses
+              </AppText>
             </View>
           </View>
           <Pressable

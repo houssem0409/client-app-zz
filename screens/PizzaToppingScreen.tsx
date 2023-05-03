@@ -6,7 +6,7 @@ import ListCheese from "../components/ListIngredients/ListCheese";
 import { Dimensions } from "react-native";
 import ListLegume from "../components/ListIngredients/ListLegume";
 import PizzaComposition from "../components/PizzaCards/PizzaComposition";
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import { themeColors } from "../utils/Theme/Colors";
@@ -20,6 +20,7 @@ import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Topping from "../utils/interfaces/Topping";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
@@ -31,12 +32,14 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [modalSwitch, setModalSwitch] = useState(false);
 
   const navigation: any = React.useContext(NavigationContext);
-  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
-    React.useContext(TodoContext) as TodoContextType;
+    const { sellingType, networkError, setNetworkError } = React.useContext(
+      TodoContext
+    ) as TodoContextType;
 
   console.log("window height )====>", WINDOW_HEIGHT);
+  const isFocused = useIsFocused();
 
-  useEffect(() => {}, []);
+  useEffect(() => {}, [isFocused]);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
@@ -155,6 +158,20 @@ export const PizzaToppingScreen = (): React.ReactElement => {
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal visible={modalSwitch} transparent={true} animationType="fade">
           <ModalSwitch setModalSwitch={setModalSwitch} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
         </Modal>
       </View>
     </View>

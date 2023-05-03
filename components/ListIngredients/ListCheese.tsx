@@ -6,6 +6,7 @@ import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -13,10 +14,17 @@ interface CProps {
 
 const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
-
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const doGetListCheese = () => {
     getListIngrediant("cheese")
       .then((response) => {
+        if(!response.success && response.status == 500){
+          setNetworkError(true)
+          return
+        }
+       
         if (response.success) {
           response.content.map((cheese: Topping) => {
             cheese.quantity = 0;

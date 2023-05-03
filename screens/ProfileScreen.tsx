@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable, Modal } from "react-native";
 import IconPencil from "react-native-vector-icons/FontAwesome";
 
 import Icon from "react-native-vector-icons/AntDesign";
@@ -15,6 +15,8 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import { DrawerItemList } from "@react-navigation/drawer";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
@@ -23,6 +25,9 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -34,7 +39,15 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     setLoading(true);
     getProfileInfo(phone, token)
       .then((response) => {
+        if (!response?.success && response.status == 500) {
+          // setNetworkError(true);
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (!response?.success) {
+          // setNetworkError(true);
           setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
@@ -62,6 +75,8 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     doGetProfileInfo();
   }, [isFocused]);
+  console.log("nest ==>" , networkError);
+  
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
@@ -227,6 +242,21 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
           </View> */}
         </ScrollView>
       </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
+        </Modal>
+      </View>
+   
     </View>
   );
 };

@@ -3,6 +3,7 @@ import { Text, StyleSheet, View, Pressable } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import MapView from "react-native-maps";
+import AppText from "../Buttons/AppText";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -14,16 +15,16 @@ const ModalPosition = ({ setModelHiddenAddress }: props) => {
     <View style={[styles.container]}>
       <View style={{ alignSelf: "flex-end" }}>
         <Pressable onPress={() => setModelHiddenAddress(false)}>
-          <Text>Fermer</Text>
+          <AppText>Fermer</AppText>
         </Pressable>
       </View>
       <View>
-        <Text
+        <AppText
           testID="position-text-test-id"
           style={{ marginLeft: 10, marginBottom: 10 }}
         >
           Position
-        </Text>
+        </AppText>
         <View testID="map-wrapper-test-id" style={styles.mapWrapper}>
           <MapView style={styles.map} />
         </View>

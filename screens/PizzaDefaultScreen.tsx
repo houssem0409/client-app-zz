@@ -30,15 +30,18 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import AnimatedLottieView from "lottie-react-native";
 import { quantityInBasket } from "../utils";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const [myQuantity, setMyQuantity] = useState(1);
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [modalFavoriteHidden, setModalFavoriteHidden] =
     useState<boolean>(false);
   const [modalSwitch, setModalSwitch] = useState<boolean>(false);
@@ -50,6 +53,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
+
   const navigation: any = React.useContext(NavigationContext);
 
   const [position] = useState(new Animated.Value(0));
@@ -66,6 +70,18 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+          setLoading(false);
+          return;
+        }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response.message);
+          setLoading(false);
+
+          return;
+        }
         if (response.success) {
           const targetElement = "PZZ_Start";
           const index = response.content.pizzas.findIndex(
@@ -119,10 +135,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   useEffect(() => {
     doReset();
-
     setMyQuantity(1);
     doGetPizzaCatalogue();
-  }, [isFocused]);
+  }, [isFocused , networkError]);
   const productsOrder = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
@@ -273,6 +288,20 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal visible={modalSwitch} transparent={true} animationType="fade">
           <ModalSwitch setModalSwitch={setModalSwitch} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
         </Modal>
       </View>
       {productsOrder.length > 0 ? (

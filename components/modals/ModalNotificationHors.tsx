@@ -2,16 +2,52 @@ import { View, StyleSheet, Pressable } from "react-native";
 
 import AppText from "../Buttons/AppText";
 import IconClose from "react-native-vector-icons/AntDesign";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { getVerifNetwork } from "../../services/VerifNetwork.service";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { getPizzaCatalogue } from "../../services/Pizza.service";
+import { NavigationContext } from "@react-navigation/native";
 
 interface props {
   setShowModal: (args: boolean) => void;
+  title: string;
+  message: string;
 }
-const ModalNotificationHorsZone = ({ setShowModal }: props) => {
+const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+  const navigation: any = React.useContext(NavigationContext);
+
+  const closeModal = () => {
+    console.log("ddddd", title);
+
+    if (title == "Réseau") {
+      console.log("tesss");
+
+      getPizzaCatalogue().then((response) => {
+        console.log(response);
+
+        if (!response.success && response.status == 500) {
+          return;
+        } else {
+          setShowModal(false);
+          setNetworkError(false);
+          navigation.navigate('RootPizzaCycle' , {screen : "Home"})
+          
+        }
+      }).catch((error) => {
+        console.log("error modalHors",error);
+        
+      })
+    } else {
+      setShowModal(false);
+    }
+  };
   return (
     <View
       testID="container-save-as-test-id"
@@ -36,7 +72,6 @@ const ModalNotificationHorsZone = ({ setShowModal }: props) => {
             marginBottom: "90%",
             borderRadius: 16,
             justifyContent: "space-evenly",
-            
           }}
         >
           <View style={{ flex: 1 }}>
@@ -48,11 +83,19 @@ const ModalNotificationHorsZone = ({ setShowModal }: props) => {
                 marginTop: 20,
               }}
             >
-              <IconAnt name="warning" size={16} style={{ marginRight: 5 }} />{"  "}
-              Attention!!
+              <IconAnt name="warning" size={16} style={{ marginRight: 5 }} />
+              {"  "}
+              {title}!!
             </AppText>
           </View>
-          <View style={{ flex: 1, width: "90%", alignSelf: "center" }}>
+          <View
+            style={{
+              flex: 1,
+              width: "90%",
+              alignSelf: "center",
+              marginTop: 10,
+            }}
+          >
             <AppText
               color="black"
               fontWeight={400}
@@ -60,28 +103,29 @@ const ModalNotificationHorsZone = ({ setShowModal }: props) => {
               style={{
                 alignSelf: "center",
                 justifyContent: "center",
-                marginTop: 20,
+
                 textAlign: "center",
               }}
             >
-              votre position est hors la zone de livraison
+              {message}
             </AppText>
           </View>
           <View
             style={{
               flex: 1,
               justifyContent: "flex-start",
+              marginTop: 10,
+              marginBottom: 5,
             }}
           >
-             <AppButton
-                onPress={() => setShowModal(false)}
-                title="Fermer"
-                style={styles.btnSavePressable}
-                fontSize={16}
-                fontWeigth={700}
-                textColor={themeColors.TextColor}
-              />
-           
+            <AppButton
+              onPress={() => closeModal()}
+              title="Fermer"
+              style={styles.btnSavePressable}
+              fontSize={16}
+              fontWeigth={700}
+              textColor={themeColors.TextColor}
+            />
           </View>
         </View>
       </View>
@@ -121,4 +165,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ModalNotificationHorsZone;
+export default ModalNotificationHors;

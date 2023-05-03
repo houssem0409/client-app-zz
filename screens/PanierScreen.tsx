@@ -27,9 +27,9 @@ import Icon from "react-native-vector-icons/AntDesign";
 
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Address from "../utils/interfaces/Address";
-import ModalNotificationHorsZone from "../components/modals/ModalNotificationHorsZone";
 import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
 import PanierHeader from "../components/headers/PanierHeader";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 interface CStore {
   publicKey: string;
   store: {
@@ -60,7 +60,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(user.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
     panierState.product
@@ -189,9 +191,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           token
         )
           .then((response) => {
+            if (!response?.success && response.status == 500) {
+              setNetworkError(true);
+              return;
+            }
             if (!response?.success) {
               setErrorState(true);
-              setErrorMessage(response?.message);
+              setErrorMessage("probleme lors de l'annulation de la commande");
               return;
             }
             if (response?.success) {
@@ -267,9 +273,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           .then((response) => {
             const order = response?.content;
 
+            if (!response?.success && response.status == 500) {
+              setNetworkError(true);
+              return;
+            }
             if (!response?.success) {
               setErrorState(true);
-              setErrorMessage(response?.message);
+              setErrorMessage("problème lors de l'annulation de la commande");
               return;
             }
             if (response?.success) {
@@ -370,9 +380,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               return;
             }
 
-            if (!response.success) {
+            if (!response?.success && response.status == 500) {
+              setNetworkError(true);
+              return;
+            }
+            if (!response?.success) {
               setErrorState(true);
-              setErrorMessage(response?.message);
+              setErrorMessage("error while canceling order");
               return;
             }
 
@@ -454,9 +468,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               setErrorMessage(response?.error?.message);
               return;
             }
+            if (!response?.success && response.status == 500) {
+              setNetworkError(true);
+              return;
+            }
             if (!response?.success) {
               setErrorState(true);
-              setErrorMessage(response?.message);
+              setErrorMessage("error while canceling order");
               return;
             }
             if (response?.success) {
@@ -569,8 +587,17 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             setErrorMessage(response?.error?.message);
             return;
           }
-          if (!response.success) {
+          if (!response?.success && response.status == 500) {
+            setNetworkError(true);
+            return;
+          }
+          if (!response?.success) {
             setErrorState(true);
+            setErrorMessage("error while canceling order");
+            return;
+          }
+          if (!response.success) {
+            setNetworkError(true);
             setErrorMessage(response?.message);
             return;
           } else {
@@ -632,9 +659,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     let shortestDistance = Infinity;
     let closestLocation = null;
     getAllStores().then((response) => {
-      if (!response.success) {
+      if (!response?.success && response.status == 500) {
+        setNetworkError(true);
+        return;
+      }
+      if (!response?.success) {
         setErrorState(true);
-        setErrorMessage("Connexion Error !");
+        setErrorMessage("error while canceling order");
         return;
       }
       if (response.success) {
@@ -987,7 +1018,25 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               animationType="fade"
               testID="ModalPicker"
             >
-              <ModalNotificationHorsZone setShowModal={setErrorZone} />
+              <ModalNotificationHors
+                title="Attention"
+                message="votre position est hors la zone de livraison"
+                setShowModal={setErrorZone}
+              />
+            </Modal>
+          </View>
+          <View testID="Pizza-order-screen-modal-switch-test-id">
+            <Modal
+              visible={networkError}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalNotificationHors
+                title="Réseau"
+                message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+                setShowModal={setNetworkError}
+              />
             </Modal>
           </View>
         </View>

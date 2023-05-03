@@ -14,6 +14,8 @@ import { ScrollView } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../services/Store.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
@@ -37,6 +39,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+ 
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
@@ -72,7 +78,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   };
   useEffect(() => {
     doGetAllStores();
-  }, [isFocused]);
+  }, [isFocused , networkError]);
 
   console.log("initioal ==> ", initialRegionMap);
 
@@ -186,6 +192,20 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             <IconCircle name="circle-o" size={18} />
           </Pressable>
         </View>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
+        </Modal>
       </View>
     </View>
   );

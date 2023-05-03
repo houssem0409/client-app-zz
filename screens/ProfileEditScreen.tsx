@@ -2,7 +2,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, ScrollView, Text } from "react-native";
+import { StyleSheet, View, Pressable, ScrollView, Text, Modal } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import Icon from "react-native-vector-icons/AntDesign";
@@ -17,6 +17,8 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
 import IconBack from "react-native-vector-icons/Entypo";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 interface routeProp {
   route: {
@@ -50,7 +52,9 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
     email: route.params.Email,
   });
   const isFocused = useIsFocused();
-
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
     setLoading(true);
@@ -82,7 +86,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       fullName: route?.params?.FullName,
       email: route?.params?.Email,
     });
-  }, [route.params, isFocused, setInitialValues]);
+  }, [route.params, isFocused, setInitialValues ]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -401,6 +405,21 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
           </View>
         </View>
       </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
+        </Modal>
+      </View>
+
     </View>
   );
 };

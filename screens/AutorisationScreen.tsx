@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, StyleSheet, Text, Image, Pressable } from "react-native";
+import { View, StyleSheet, Text, Image, Pressable, Modal } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
@@ -11,6 +11,8 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
 import Icon from "react-native-vector-icons/Entypo";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -22,6 +24,10 @@ function AutorisationScreen(): React.ReactElement {
     Email: "",
     adresses: [],
   });
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -32,12 +38,18 @@ function AutorisationScreen(): React.ReactElement {
     setLoading(true);
     getProfileInfo(phone, token)
       .then((response) => {
-        if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
-          setLoading(false);
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+           setLoading(false)
           return;
         }
+        if(!response?.success){
+           setShowError(true);
+           setErrorMessage(response?.message);
+           setLoading(false)
+           return;
+
+          }
         if (response.success) {
           setProfileInfo(response.content.client);
           setLoading(false);
@@ -45,6 +57,7 @@ function AutorisationScreen(): React.ReactElement {
       })
       .catch((error) => {
         console.log(error);
+        setLoading(false)
       })
       .finally(() => {
         setLoading(false);
@@ -85,75 +98,93 @@ function AutorisationScreen(): React.ReactElement {
     doGetProfileInfo();
   }, []);
   return (
-    <View testID="container-test-id" style={styles.container}>
-      <View style={styles.header}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
+      <View testID="container-test-id" style={styles.container}>
+        <View style={styles.header}>
           <View
-            style={{ height: "100%", width: "50%", justifyContent: "center" }}
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
-            <Pressable onPress={() => navigation.goBack()}>
-              <Icon name="chevron-left" size={24} />
-            </Pressable>
-          </View>
-          <View
-            style={{
-              height: "100%",
-              width: "50%",
-              justifyContent: "center",
-            }}
-          >
-            <Pressable
+            <View
+              style={{ height: "100%", width: "50%", justifyContent: "center" }}
+            >
+              <Pressable onPress={() => navigation.goBack()}>
+                <Icon name="chevron-left" size={24} />
+              </Pressable>
+            </View>
+            <View
               style={{
-                height: 80,
-                width: "30%",
-                alignSelf: "flex-end",
+                height: "100%",
+                width: "50%",
                 justifyContent: "center",
               }}
-              onPress={() => passerClick()}
             >
-              <Text style={{ alignSelf: "center" }}>Passer</Text>
-            </Pressable>
+              <Pressable
+                style={{
+                  height: 80,
+                  width: "30%",
+                  alignSelf: "flex-end",
+                  justifyContent: "center",
+                }}
+                onPress={() => passerClick()}
+              >
+                <Text style={{ alignSelf: "center" }}>Passer</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+        <View testID="body-test-id" style={{ height: "15%", width: "100%" }}>
+          <View style={styles.ViewLogo}>
+            <Image
+              style={styles.Logo}
+              source={require("./../assets/PizzaFactoryLogo.png")}
+            />
+          </View>
+        </View>
+
+        <View testID="body-test-id" style={styles.boddy}>
+          <View>
+            <Image
+              style={styles.localisation}
+              source={require("./../assets/localisation.png")}
+            />
+          </View>
+          <View style={[styles.autorisationview]}>
+            <AppText
+              fontSize={18}
+              fontWeight={700}
+              style={{ textAlign: "center" }}
+            >
+              Autoriser Pizzaie à accéder à votre position ?
+            </AppText>
+          </View>
+          <View style={[styles.autorisationview]}>
+            <AppButton
+              testID="autorisation-btn-test-id"
+              title={"Autoriser"}
+              color={themeColors.btnGreen}
+              textColor={themeColors.whiteColor}
+              fontSize={16}
+              fontWeigth={600}
+              style={styles.button}
+              width="49%"
+              onPress={() => getLocation()}
+            />
           </View>
         </View>
       </View>
-      <View testID="body-test-id" style={{ height: "15%", width: "100%" }}>
-        <View style={styles.ViewLogo}>
-          <Image
-            style={styles.Logo}
-            source={require("./../assets/PizzaFactoryLogo.png")}
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
           />
-        </View>
-      </View>
-
-      <View testID="body-test-id" style={styles.boddy}>
-        <View>
-          <Image
-            style={styles.localisation}
-            source={require("./../assets/localisation.png")}
-          />
-        </View>
-        <View style={[styles.autorisationview]}>
-          <AppText
-            fontSize={18}
-            fontWeight={700}
-            style={{ textAlign: "center" }}
-          >
-            Autoriser Pizzaie à accéder à votre position ?
-          </AppText>
-        </View>
-        <View style={[styles.autorisationview]}>
-          <AppButton
-            testID="autorisation-btn-test-id"
-            title={"Autoriser"}
-            color={themeColors.btnGreen}
-            textColor={themeColors.whiteColor}
-            fontSize={16}
-            fontWeigth={600}
-            style={styles.button}
-            width="49%"
-            onPress={() => getLocation()}
-          />
-        </View>
+        </Modal>
       </View>
     </View>
   );

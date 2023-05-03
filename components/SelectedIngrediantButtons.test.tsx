@@ -18,13 +18,13 @@ describe("HomeHead", () => {
    const mockSetIngrediantType = jest.fn()
   const mockSetModalHidden = jest.fn()
     it("renders the container of the component", async () => {
-        const {getByTestId} = render(<SelectedIngrediantButtons setIngrediantType={mockSetIngrediantType}  />);
+        const {getByTestId} = render(<SelectedIngrediantButtons setIngrediantType={mockSetIngrediantType} sellingType={""} ingrediantType={""}  />);
         const container = getByTestId("container-test-id")
         await waitFor(() => expect(container).toBeTruthy());
       });
 
       it("make sure that the Legume button is pressed  ", async () => {
-        const {getByTestId} = render(<SelectedIngrediantButtons setIngrediantType={mockSetIngrediantType} />);
+        const {getByTestId} = render(<SelectedIngrediantButtons setIngrediantType={mockSetIngrediantType} sellingType={""} ingrediantType={""} />);
         
         const btnlegume = getByTestId("setLegume-btn-test-id")
         fireEvent.press(btnlegume)

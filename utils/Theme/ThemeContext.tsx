@@ -20,6 +20,8 @@ export type TodoContextType = {
   setSelectedTab?: any;
   toggleValue: any;
   setToggleValue: React.Dispatch<React.SetStateAction<boolean>>;
+  networkError: any;
+  setNetworkError: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const TodoContextInit = {
@@ -31,6 +33,8 @@ const TodoContextInit = {
   selectedTab: "commander",
   toggleValue: false,
   setToggleValue: () => {},
+  networkError: false,
+  setNetworkError: () => {},
 };
 export const TodoContext = React.createContext<TodoContextType | null>(
   TodoContextInit
@@ -41,6 +45,8 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
   const [currentStatus, setCurrentStatus] = React.useState<string>("");
+  const [networkError, setNetworkError] = React.useState<boolean>(false);
+
 
   const [userData, setUserData] = React.useState<User>(user);
 
@@ -55,6 +61,8 @@ const TodoProvider: React.FC<any> = ({ children }) => {
         setSelectedTab,
         toggleValue,
         setToggleValue,
+        networkError,
+        setNetworkError
       }}
     >
       {children}

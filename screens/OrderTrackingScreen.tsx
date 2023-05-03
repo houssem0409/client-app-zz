@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
@@ -15,6 +15,8 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import { cancelOrderRefund, cancelOrderStatus } from "../services/Order.service";
 import PanierHeader from "../components/headers/PanierHeader";
 import AppText from "../components/Buttons/AppText";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 interface CStatus {
   date: string;
   status: string;
@@ -27,7 +29,9 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
-
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
     status: "",
@@ -41,15 +45,22 @@ export const OrderTrackingScreen = (): React.ReactElement => {
       state?.order?.Order?.id
     )
       .then((response) => {
-        console.log("res =====> ",response);
         
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+
+          return;
+        }
         if (!response?.success) {
           setErrorCancel(true);
           setErrorMessage("error while canceling order");
           return;
         }
-        setSuccess(true);
-        setSuccessMessage("la commande est annulée");
+        if(response.success){
+
+          setSuccess(true);
+          setSuccessMessage("la commande est annulée");
+        }
       })
       .catch((error) => {
         console.log("error catch cancelling", error);
@@ -110,6 +121,20 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         ) : (
           <></>
         )}
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
+        </Modal>
       </View>
     </View>
   );

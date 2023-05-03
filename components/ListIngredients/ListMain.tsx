@@ -6,6 +6,7 @@ import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -14,9 +15,16 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListMeats, setNewListMeats] = useState<Topping[]>([]);
   const [showError, setShowError] = useState<Boolean>(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const doGetListCheese = () => {
     getListIngrediant("meat")
       .then((response) => {
+        if(!response.success && response.status == 500){
+          setNetworkError(true)
+          return
+        }
         if (response.success) {
           response.content.map((meat: Topping) => {
             meat.quantity = 0;
@@ -51,7 +59,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   useEffect(() => {
     doGetListCheese();
-  }, [state]);
+  }, [state , networkError]);
   return (
     <ScrollView
       showsHorizontalScrollIndicator={false}

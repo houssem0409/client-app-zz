@@ -3,7 +3,7 @@ import { StyleSheet, View, Image, Modal } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
 // import SVGImg from "./../assets/pizza.svg";
@@ -20,6 +20,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaBySize } from "../services/Pizza.service";
 import AppText from "../components/Buttons/AppText";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const [state, setState] = useState("size");
@@ -41,16 +42,21 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const pizzaArray = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
-
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const handlePizzaSize = (value: any) => {
     if (value.size == "Small" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
+          if (!response?.success && response.status == 500) {
+            setNetworkError(true);
+            return;
+          }
           if (!response?.success) {
             setShowError(true);
-            setErrorMessage(response?.message);
+            setErrorMessage("error while canceling order");
             return;
           }
           if (response?.success) {
@@ -76,9 +82,13 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       const currentPizza = pizzaArray[0];
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
+          if (!response?.success && response.status == 500) {
+            setNetworkError(true);
+            return;
+          }
           if (!response?.success) {
             setShowError(true);
-            setErrorMessage(response?.message);
+            setErrorMessage("error while canceling order");
             return;
           }
           if (response.success) {
@@ -105,9 +115,13 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       const currentPizza = pizzaArray[0];
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
+          if (!response?.success && response.status == 500) {
+            setNetworkError(true);
+            return;
+          }
           if (!response?.success) {
             setShowError(true);
-            setErrorMessage(response?.message);
+            setErrorMessage("problème lors de l'annulation de la commande");
             return;
           }
           if (response.success) {
@@ -130,6 +144,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         });
     }
   };
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
@@ -144,7 +159,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
     } else {
       setSelectedPizza({});
     }
-  }, []);
+  }, [networkError , isFocused]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -297,6 +312,20 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal visible={modalSwitch} transparent={true} animationType="fade">
           <ModalSwitch setModalSwitch={setModalSwitch} />
+        </Modal>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
         </Modal>
       </View>
     </View>
