@@ -188,11 +188,11 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                   justifyContent: "center",
                   alignItems: "center",
                   alignSelf: "center",
-                  height: windowHeight * 0.30,
-                  width: windowHeight * 0.30,
+                  height: windowHeight * 0.3,
+                  width: windowHeight * 0.3,
                   borderWidth: 1,
                   borderColor: "#DADADA",
-                  borderRadius: 120,
+                  borderRadius: 500,
                 }}
               >
                 <View
@@ -201,7 +201,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                     width: windowHeight * 0.22,
                     borderWidth: 1,
                     borderColor: "#DADADA",
-                    borderRadius: 120,
+                    borderRadius: 500,
                     justifyContent: "center",
                     alignItems: "center",
                     alignSelf: "center",
@@ -220,8 +220,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                             width: windowHeight * 0.22,
                           }
                         : pizzaPriceSize.size == "Large" && {
-                            height: windowHeight * 0.30,
-                            width: windowHeight * 0.30,
+                            height: windowHeight * 0.3,
+                            width: windowHeight * 0.3,
                           },
                       {
                         justifyContent: "center",
@@ -386,11 +386,11 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   startBtn: {
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
-    marginTop: 20,
+    marginTop: 10,
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,

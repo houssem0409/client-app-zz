@@ -55,6 +55,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
+  const [newAnimation, setNewAnimation] = useState(false);
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
@@ -62,11 +63,12 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.orderSlice.product
   );
 
-  const [position] = useState(new Animated.Value(0));
+  const [position] = useState(new Animated.Value(WINDOW_HEIGHT * 0.08));
 
   const moveViewToTop = () => {
+    setNewAnimation(true);
     Animated.timing(position, {
-      toValue: -80, // change this value to adjust the distance from bottom to top
+      toValue: -WINDOW_HEIGHT * 0.007, // change this value to adjust the distance from bottom to top
       duration: 500, // change this value to adjust the duration of the animation
       useNativeDriver: true,
     }).start();
@@ -129,7 +131,10 @@ export const PizzaOrderScreen = (): React.ReactElement => {
 
   useEffect(() => {
     doGetPizzaByType(state[0].name, state[0].size);
+
+    return () => setNewAnimation(false);
   }, []);
+  console.log("position ===>", animation);
 
   return (
     <View style={{ height: "100%" }}>
@@ -227,10 +232,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   />
                 </View>
               </View>
-              <View
-                testID="Pizza-order-screen-edit-save-btn-test-id"
-                style={styles.editsavebtn}
-              ></View>
+
               <Animated.View
                 style={{
                   height: "30%",
@@ -241,44 +243,48 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   transform: [{ translateY: position }],
                 }}
               >
-                <AppButton
-                  onPress={doAddProductToBasket}
-                  title={"Ajouter au panier"}
-                  color={themeColors.primaryColor}
-                  textColor={
-                    sellingType == "delivery"
-                      ? themeColors.TextColor
-                      : themeColors.TextColor
-                  }
-                  fontSize={16}
-                  fontWeigth={700}
-                  style={[
-                    sellingType == "delivery"
-                      ? {
-                          backgroundColor: themeColors.yellowGold,
-                          borderColor: themeColors.yellowGold,
-                        }
-                      : {
-                          backgroundColor: themeColors.yellowGold,
-                          borderColor: themeColors.yellowGold,
-                        },
-                    styles.addToBasketBtn,
-                  ]}
-                  width="49%"
-                />
+                {!newAnimation ? (
+                  <AppButton
+                    onPress={doAddProductToBasket}
+                    title={"Ajouter au panier"}
+                    color={themeColors.primaryColor}
+                    textColor={
+                      sellingType == "delivery"
+                        ? themeColors.TextColor
+                        : themeColors.TextColor
+                    }
+                    fontSize={16}
+                    fontWeigth={700}
+                    style={[
+                      sellingType == "delivery"
+                        ? {
+                            backgroundColor: themeColors.yellowGold,
+                            borderColor: themeColors.yellowGold,
+                          }
+                        : {
+                            backgroundColor: themeColors.yellowGold,
+                            borderColor: themeColors.yellowGold,
+                          },
+                      styles.addToBasketBtn,
+                    ]}
+                    width="49%"
+                  />
+                ) : null}
                 <View
                   style={{
-                    height: "50%",
+                    height: WINDOW_HEIGHT * 0.14,
                     width: "100%",
                     backgroundColor: "#FEBF3F",
-                    marginTop: 25,
                     position: "absolute",
                     bottom: 0,
                     zIndex: 1,
                   }}
                 >
                   <Pressable
-                    style={{ marginTop: 10, marginLeft: 10 }}
+                    style={{
+                      marginTop: WINDOW_HEIGHT * 0.0137,
+                      marginLeft: WINDOW_HEIGHT * 0.0137,
+                    }}
                     onPress={() =>
                       navigation.navigate("RootTabPanierCycleHome")
                     }
@@ -411,7 +417,7 @@ const styles = StyleSheet.create({
   },
   btnsauvgarder: {
     height: WINDOW_HEIGHT * 0.05,
-    width: 215,
+    width: "60%",
     borderRadius: 24,
     borderWidth: 0.6,
     borderColor: themeColors.quaternary,
@@ -460,12 +466,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     zIndex: 3,
   },
-  plusBtn: {
-    height: 22,
-    width: 22,
-    backgroundColor: themeColors.primaryColor,
-    borderRadius: 11,
-  },
 
   moinsText: {
     fontSize: 18,
@@ -485,24 +485,12 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     alignSelf: "center",
   },
-  startBtn: {
-    height: WINDOW_HEIGHT * 0.05,
-    width: "90%",
-    justifyContent: "center",
-    backgroundColor: themeColors.primaryColor,
-    alignSelf: "center",
-    marginTop: 20,
-    borderRadius: 8,
-    borderStyle: "solid",
-    borderWidth: 2,
-    borderColor: themeColors.TextColor,
-  },
 
   ingrediantComposition: {
     width: "100%",
     height: "15%",
     justifyContent: "center",
-    paddingVertical: 10,
+    paddingVertical: WINDOW_HEIGHT * 0.015,
   },
   pizzaWrapper: {
     width: "100%",

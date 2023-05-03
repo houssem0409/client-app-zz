@@ -139,53 +139,53 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
         </View>
         {clickedCheese?.toppingName == props?.toppingName && (
           <View
-          style={{
-            height: windowHeight * 0.12,
-            width: "100%",
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "flex-end",
-            justifyContent: "center",
-          }}
-        >
-          <View
             style={{
-              height: windowHeight * 0.04,
+              height: windowHeight * 0.12,
               width: "100%",
               display: "flex",
               flexDirection: "row",
               alignItems: "flex-end",
-              justifyContent: "space-evenly",
+              justifyContent: "center",
             }}
           >
-            <AppButton
-              disabled={props.quantity == 0 ? true : false}
-              testID="minusButton-test-id"
-              onPress={() => doDecrease()}
-              title={"-"}
-              color={themeColors.yellowGold}
-              textColor={themeColors.TextColor}
-              fontSize={18}
-              fontWeigth={700}
-              style={styles.moinsBtn}
-              width="49%"
-            />
-            <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
-              {props.quantity}
-            </AppText>
-            <AppButton
-              testID="plusButton-test-id"
-              onPress={() => doIncrease()}
-              title={"+"}
-              color={themeColors.yellowGold}
-              textColor={themeColors.TextColor}
-              fontSize={18}
-              fontWeigth={700}
-              style={styles.moinsBtn}
-              width="49%"
-            />
+            <View
+              style={{
+                height: windowHeight * 0.04,
+                width: "100%",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "flex-end",
+                justifyContent: "space-evenly",
+              }}
+            >
+              <AppButton
+                disabled={props.quantity == 0 ? true : false}
+                testID="minusButton-test-id"
+                onPress={() => doDecrease()}
+                title={"-"}
+                color={themeColors.yellowGold}
+                textColor={themeColors.TextColor}
+                fontSize={18}
+                fontWeigth={700}
+                style={styles.moinsBtn}
+                width="49%"
+              />
+              <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+                {props.quantity}
+              </AppText>
+              <AppButton
+                testID="plusButton-test-id"
+                onPress={() => doIncrease()}
+                title={"+"}
+                color={themeColors.yellowGold}
+                textColor={themeColors.TextColor}
+                fontSize={18}
+                fontWeigth={700}
+                style={styles.moinsBtn}
+                width="49%"
+              />
+            </View>
           </View>
-        </View>
         )}
       </View>
     </View>
@@ -194,15 +194,15 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
 
 const styles = StyleSheet.create({
   container: {
-    height: windowHeight * 0.20,
-    width: windowWidth * 0.35,
+    height: windowHeight * 0.2,
+    width: windowWidth * 0.4,
     marginLeft: 15,
     marginRight: 6,
     zIndex: 1,
   },
   wrapperVide: {
     height: windowHeight * 0.02,
-    width: windowWidth * 0.35,
+    width: windowWidth * 0.4,
     backgroundColor: "white",
     position: "absolute",
     zIndex: 2,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     height: windowHeight * 0.14,
-    width: windowWidth * 0.35,
+    width: windowWidth * 0.4,
     alignSelf: "center",
     position: "absolute",
     borderRadius: windowHeight * 0.02,
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   moinsBtn: {
-    width: 30,
+    width: 25,
     backgroundColor: themeColors.yellowGold,
     borderRadius: 500,
     alignItems: "center",

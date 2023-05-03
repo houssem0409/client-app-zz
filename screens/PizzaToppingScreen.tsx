@@ -34,6 +34,8 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const { setSellingType, sellingType, selectedTab, setSelectedTab } =
     React.useContext(TodoContext) as TodoContextType;
 
+  console.log("window height )====>", WINDOW_HEIGHT);
+
   useEffect(() => {}, []);
   return (
     <View style={{ flex: 1 }}>
@@ -246,11 +248,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   startBtn: {
-    height: WINDOW_HEIGHT * 0.07,
+    height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
-    marginTop: 5,
     borderRadius: 8,
     borderStyle: "solid",
     borderWidth: 2,

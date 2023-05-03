@@ -71,18 +71,20 @@ const SizeToppingBar = ({
           height: "100%",
         }}
       >
-        <View style={{ width: "100%", paddingTop: 5 , justifyContent : "center" }}>
+        <View
+          style={{ width: "100%", paddingTop: 5, justifyContent: "center" }}
+        >
           <View
             style={{
               width: "100%",
               flexDirection: "row",
-              justifyContent  : "center"
+              justifyContent: "center",
             }}
           >
             <View
               style={{
                 justifyContent: "center",
-                alignItems : "center",
+                alignItems: "center",
               }}
             >
               <AppText
@@ -124,10 +126,10 @@ const SizeToppingBar = ({
               <Pressable
                 onPress={goBackNav}
                 style={{
-                  height: 40,
-                  width: 40,
+                  height: WINDOW_HEIGHT * 0.06,
+                  width: WINDOW_HEIGHT * 0.06,
                   backgroundColor: themeColors.yellowGold,
-                  borderRadius: 20,
+                  borderRadius: 500,
                   alignSelf: "center",
                   justifyContent: "center",
                 }}
@@ -149,10 +151,10 @@ const SizeToppingBar = ({
               {state == "topping" ? (
                 <Pressable
                   style={{
-                    height: 40,
-                    width: 40,
+                    height: WINDOW_HEIGHT * 0.06,
+                    width: WINDOW_HEIGHT * 0.06,
                     backgroundColor: themeColors.yellowGold,
-                    borderRadius: 20,
+                    borderRadius: 500,
                     alignSelf: "flex-end",
                     justifyContent: "center",
                   }}
@@ -167,8 +169,8 @@ const SizeToppingBar = ({
               ) : (
                 <View
                   style={{
-                    height: 40,
-                    width: 40,
+                    height: WINDOW_HEIGHT * 0.06,
+                    width: WINDOW_HEIGHT * 0.06,
                     marginBottom: 5,
                     borderRadius: 20,
                     alignSelf: "flex-end",
@@ -199,7 +201,7 @@ const SizeToppingBar = ({
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
-                    width: 85,
+                    width: WINDOW_HEIGHT * 0.12,
                     backgroundColor: "white",
                     borderRadius: 20,
                     justifyContent: "space-evenly",
@@ -229,7 +231,7 @@ const SizeToppingBar = ({
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
-                    width: 85,
+                    width: WINDOW_HEIGHT * 0.12,
                     backgroundColor: "white",
                     borderRadius: 20,
                     justifyContent: "space-evenly",
@@ -296,11 +298,11 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   iconWrapper: {
-    height: 40,
-    width: 40,
+    height: WINDOW_HEIGHT * 0.06,
+    width: WINDOW_HEIGHT * 0.06,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 24,
+    borderRadius: 500,
     alignSelf: "flex-end",
     marginRight: 7,
     marginBottom: 5,

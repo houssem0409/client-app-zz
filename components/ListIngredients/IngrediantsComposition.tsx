@@ -9,7 +9,14 @@ import Topping from "../../utils/interfaces/Topping";
 
 const ITEM_WIDTH = 150;
 interface CTopping {
- item : {id: string, portion: string, price: number, quantity: number, toppingName: string, type: string}
+  item: {
+    id: string;
+    portion: string;
+    price: number;
+    quantity: number;
+    toppingName: string;
+    type: string;
+  };
 }
 
 const IngrediantsComposition = () => {
@@ -36,7 +43,6 @@ const IngrediantsComposition = () => {
   }
   separatedData.push(rowData);
   const Item = ({ item }: CTopping) => {
-    
     return (
       <View
         style={{

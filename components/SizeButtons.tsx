@@ -1,3 +1,4 @@
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
@@ -297,7 +298,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   btnSize: {
-    height: 90,
+    height: WINDOW_HEIGHT * 0.125,
     width: "27%",
     justifyContent: "space-between",
     alignItems: "center",

@@ -87,8 +87,8 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
         fontWeigth={700}
         style={[
           sellingType == "delivery"
-          ? { backgroundColor: "#F6F2DD" }
-          : { backgroundColor: "#F6F2DD" },
+            ? { backgroundColor: "#F6F2DD" }
+            : { backgroundColor: "#F6F2DD" },
           styles.moinsBtn,
         ]}
         width="49%"
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   moinsBtn: {
     height: 30,
     width: 30,
-    borderRadius:500,
+    borderRadius: 500,
     alignItems: "center",
     justifyContent: "center",
   },

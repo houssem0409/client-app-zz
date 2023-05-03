@@ -118,7 +118,7 @@ const PizzaComposition = () => {
 };
 const styles = StyleSheet.create({
   viewImageTopping: {
-    height: "100%",
+    height: "110%",
     width: "65%",
     justifyContent: "center",
     alignItems: "center",

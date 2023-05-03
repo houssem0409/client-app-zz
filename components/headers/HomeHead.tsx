@@ -30,7 +30,7 @@ import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import IconLocation from "react-native-vector-icons/Entypo";
-import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -54,9 +54,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     React.useContext(TodoContext) as TodoContextType;
 
   const [isOn, setIsOn] = useState(false);
-  const translateX = new Animated.Value(
-    toggleValue ? WINDOW_WIDTH * 0.04 : -(WINDOW_WIDTH * 0.04)
-  );
+  const translateX = new Animated.Value(toggleValue ? 15 : -15);
 
   const toggleSwitch = () => {
     if (orderState.length > 0) {
@@ -255,21 +253,19 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
               <View
                 style={{
                   flexDirection: "row",
-                  width: "25%",
                   justifyContent: "center",
                   alignItems: "flex-start",
                 }}
               >
-                <TouchableOpacity
+                <Pressable
                   style={{
                     height: 35,
-                    width: "70%",
-                    justifyContent: "space-evenly",
-                    alignItems: "center",
                     alignSelf: "center",
-                    flexDirection: "row",
                     backgroundColor: "white",
                     borderRadius: 18,
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
                   }}
                   onPress={toggleSwitch}
                 >
@@ -288,7 +284,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         justifyContent: "center",
                         alignItems: "center",
                         position: "absolute",
-                        marginLeft: 10,
+                        marginLeft: "2.5%",
                       },
                     ]}
                   />
@@ -301,6 +297,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
+                        marginHorizontal: 5,
                       }}
                     />
                   ) : (
@@ -312,6 +309,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
+                        marginHorizontal: 5,
                       }}
                     />
                   )}
@@ -324,6 +322,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
+                        marginHorizontal: 5,
                       }}
                     />
                   ) : (
@@ -335,10 +334,11 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
+                        marginHorizontal: 5,
                       }}
                     />
                   )}
-                </TouchableOpacity>
+                </Pressable>
               </View>
               <View
                 style={{

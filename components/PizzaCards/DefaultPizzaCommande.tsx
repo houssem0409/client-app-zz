@@ -226,14 +226,17 @@ const DefaultPizzaCommande = ({
                     style={{ overflow:"hidden"}}
                     onPress={() => dosetMyQuantity(myQuantity - 1)}
                   /> */}
-                    <MinusImg  disabled={myQuantity == 1 ? true : false} onPress={() => dosetMyQuantity(myQuantity - 1)} />
+                    <MinusImg
+                      disabled={myQuantity == 1 ? true : false}
+                      onPress={() => dosetMyQuantity(myQuantity - 1)}
+                    />
                   </Pressable>
 
                   <AppText fontSize={18} fontWeight={700}>
                     {myQuantity}
                   </AppText>
 
-                  <PlusImg onPress={() => dosetMyQuantity(myQuantity + 1)}/>
+                  <PlusImg onPress={() => dosetMyQuantity(myQuantity + 1)} />
                 </View>
               </View>
               <View style={{ marginLeft: 5, height: "18%" }}>
@@ -341,7 +344,6 @@ const DefaultPizzaCommande = ({
                 justifyContent: "flex-start",
                 alignItems: "center",
                 backgroundColor: "#FFF5E1",
-                paddingTop: 20,
               }}
             >
               <View style={styles.priceView}>
@@ -367,7 +369,7 @@ const DefaultPizzaCommande = ({
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "70%",
+    marginTop: "60%",
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",
@@ -416,7 +418,6 @@ const styles = StyleSheet.create({
   },
   descriptionText: { fontSize: 12, fontWeight: "400" },
   pizzaSelectSizePersonaliserView: {
-    height: "15%",
     width: "100%",
     display: "flex",
     flexDirection: "row",

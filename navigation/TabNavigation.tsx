@@ -14,6 +14,7 @@ import { Text } from "react-native";
 import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
 import { quantityInBasket } from "../utils";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
@@ -43,7 +44,7 @@ export default function TabNavigation() {
           borderLeftWidth: 0.2,
           borderRightWidth: 0.2,
           overflow: "hidden",
-          height: 60,
+          height: WINDOW_HEIGHT * 0.082,
           width: "100%",
           position: "absolute",
         },
