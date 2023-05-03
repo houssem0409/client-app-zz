@@ -28,9 +28,6 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
-import Icon from "react-native-vector-icons/MaterialCommunityIcons";
-import IconLocation from "react-native-vector-icons/Entypo";
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -92,16 +89,22 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
       );
       const result = await response.json();
+      return result;
+    } catch (error) {
+      console.log("error get address from map ", error);
+    }
+  };
+  const getAddressFromCoords = (latitude: number, longitude: number) => {
+    getAddressFromApi(latitude, longitude).then((response) => {
+      console.log("response ===>", response);
 
       setSelectedAddress({
-        name: result.results[0].formatted_address.substring(1, 45),
+        name: response.results[0].formatted_address.substring(1, 45),
         latitude: latitude,
         longtitude: longitude,
         isSelected: true,
       });
-    } catch (error) {
-      console.log("error get address from map ", error);
-    }
+    });
   };
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -139,7 +142,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        getAddressFromApi(res.coords.latitude, res.coords.longitude);
+        getAddressFromCoords(res.coords.latitude, res.coords.longitude);
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
@@ -200,10 +203,12 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       }
     });
 
-    if (Boolean(location?.latitude)) {
+    if (location?.latitude != "") {
       getAddressFromApi(location?.latitude, location?.longtitude);
     }
   }, []);
+  console.log("location", location?.latitude);
+  console.log("ffff", "y" + addressStore?.name == "" + "y");
 
   function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
@@ -236,6 +241,8 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   console.log(selectedAddress?.name, addressStore?.name);
 
+  console.log("s", stateStatus);
+
   return (
     <View>
       {Boolean(stateStatus) ? (
@@ -250,22 +257,24 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 styles.validCase,
               ]}
             >
-              <View
+              {/* <View
                 style={{
                   flexDirection: "row",
+                  width: "25%",
                   justifyContent: "center",
                   alignItems: "flex-start",
                 }}
               >
-                <Pressable
+                <TouchableOpacity
                   style={{
                     height: 35,
+                    width: "70%",
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
                     alignSelf: "center",
+                    flexDirection: "row",
                     backgroundColor: "white",
                     borderRadius: 18,
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "flex-start",
                   }}
                   onPress={toggleSwitch}
                 >
@@ -284,7 +293,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         justifyContent: "center",
                         alignItems: "center",
                         position: "absolute",
-                        marginLeft: "2.5%",
+                        marginLeft: 10,
                       },
                     ]}
                   />
@@ -297,7 +306,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
-                        marginHorizontal: 5,
                       }}
                     />
                   ) : (
@@ -309,7 +317,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
-                        marginHorizontal: 5,
                       }}
                     />
                   )}
@@ -322,7 +329,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
-                        marginHorizontal: 5,
                       }}
                     />
                   ) : (
@@ -334,19 +340,18 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         alignSelf: "center",
                         justifyContent: "center",
                         alignItems: "center",
-                        marginHorizontal: 5,
                       }}
                     />
                   )}
-                </Pressable>
-              </View>
+                </TouchableOpacity>
+              </View> */}
               <View
                 style={{
                   flexDirection: "row",
                   height: 34,
-                  width: "75%",
+                  width: "90%",
                   alignItems: "flex-end",
-                  justifyContent: "flex-end",
+                  justifyContent: "space-between",
                 }}
               >
                 {sellingType == "delivery" ? (
@@ -409,7 +414,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         flex: 1,
                         borderRadius: 50,
                         justifyContent: "center",
-                        alignItems: "center",
+                        alignItems: "flex-end",
                       }}
                       onPress={() => localisationPress()}
                     >
@@ -477,7 +482,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                         flex: 1,
                         borderRadius: 50,
                         justifyContent: "center",
-                        alignItems: "center",
+                        alignItems: "flex-end",
                       }}
                       onPress={() => localisationPress()}
                     >
@@ -497,7 +502,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 styles.guestCase,
               ]}
             >
-              <View
+              {/* <View
                 style={{
                   flexDirection: "row",
                   width: "25%",
@@ -582,33 +587,35 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                     />
                   )}
                 </TouchableOpacity>
-              </View>
+              </View> */}
               <View
                 style={{
                   flexDirection: "row",
-
-                  width: "60%",
-                  alignItems: "flex-end",
-                  justifyContent: "flex-end",
+                  width: "90%",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
               >
                 {sellingType == "delivery" ? (
                   <Pressable
                     style={{
                       width: "100%",
-                      backgroundColor: "#FFACAC",
+                      backgroundColor: "white",
                       height: 34,
                       flexDirection: "row",
                       borderRadius: 50,
+                      borderColor: "#FFACAC",
+                      borderWidth: 1.5,
+                      justifyContent: "center",
                     }}
                     onPress={() => doGetLocation()}
                   >
                     <View
                       style={{
-                        flex: 4,
                         borderRadius: 50,
                         justifyContent: "center",
                         alignItems: "center",
+                        marginRight: 5,
                       }}
                     >
                       <AppText
@@ -621,10 +628,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                     </View>
                     <View
                       style={{
-                        flex: 1,
                         borderRadius: 50,
                         justifyContent: "center",
-                        alignItems: "center",
+                        alignItems: "flex-start",
                       }}
                     >
                       <LocationPin name="location-pin" size={22} />
@@ -633,65 +639,38 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 ) : (
                   <View
                     style={{
-                      width: "100%",
                       flexDirection: "row",
+                      width: "100%",
+                      justifyContent: "space-between",
                     }}
                   >
-                    {!isObjEmpty(storelist) ? (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                        >
-                          Pickup
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                        >
-                          {storelist?.store?.name}{" "}
-                          {storelist?.store?.adresses?.name}
-                        </AppText>
-                      </View>
-                    ) : (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                        >
-                          Pickup
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                        >
-                          Veiller selectionez un store
-                        </AppText>
-                      </View>
-                    )}
-                    <Pressable
+                    <View
                       style={{
-                        justifyContent: "center",
+                        flex: 4,
+                        borderRadius: 50,
                       }}
+                    >
+                      <AppText
+                        fontSize={14}
+                        fontWeight={600}
+                        style={{ textAlign: "left" }}
+                      >
+                        Pickup
+                      </AppText>
+                      <AppText
+                        fontSize={12}
+                        fontWeight={400}
+                        style={{ textAlign: "left", lineHeight: 18 }}
+                        numberOfLines={1}
+                      >
+                        Veiller selectionez un store
+                      </AppText>
+                    </View>
+                    <Pressable
+                      style={{ height: "100%" }}
                       onPress={() => localisationPress()}
                     >
-                      <IconLocation name="location-pin" size={24} />
+                      <LocationPin name="location-pin" size={22} />
                     </Pressable>
                   </View>
                 )}
@@ -709,7 +688,124 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
             styles.guestCase,
           ]}
         >
-          <View
+          {sellingType == "delivery" ? (
+            <View
+              style={{
+                flexDirection: "row",
+                width: "90%",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Pressable
+                style={{
+                  width: "100%",
+                  backgroundColor: "white",
+                  height: 34,
+                  flexDirection: "row",
+                  borderRadius: 50,
+                  borderColor: "#FFACAC",
+                  borderWidth: 1.5,
+                  justifyContent: "center",
+                }}
+                onPress={() => navigation.navigate("Login")}
+              >
+                <View
+                  style={{
+                    borderRadius: 50,
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginRight: 5,
+                  }}
+                >
+                  <AppText
+                    fontSize={14}
+                    fontWeight={400}
+                    style={{ textAlign: "center" }}
+                  >
+                    Autoriser la localisation
+                  </AppText>
+                </View>
+                <View
+                  style={{
+                    borderRadius: 50,
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <LocationPin name="location-pin" size={22} />
+                </View>
+              </Pressable>
+            </View>
+          ) : (
+            <Pressable
+              style={{
+                width: "90%",
+                flexDirection: "row",
+                borderRadius: 50,
+              }}
+            >
+              {!isObjEmpty(storelist) ? (
+                <View
+                  style={{
+                    flex: 4,
+                    borderRadius: 50,
+                  }}
+                >
+                  <AppText
+                    fontSize={14}
+                    fontWeight={600}
+                    style={{ textAlign: "left" }}
+                  >
+                    Pickup
+                  </AppText>
+                  <AppText
+                    fontSize={12}
+                    fontWeight={400}
+                    style={{ textAlign: "left", lineHeight: 18 }}
+                    numberOfLines={1}
+                  >
+                    {storelist?.store?.name} {storelist?.store?.adresses?.name}
+                  </AppText>
+                </View>
+              ) : (
+                <View
+                  style={{
+                    flex: 4,
+                    borderRadius: 50,
+                  }}
+                >
+                  <AppText
+                    fontSize={14}
+                    fontWeight={600}
+                    style={{ textAlign: "left" }}
+                  >
+                    Pickup
+                  </AppText>
+                  <AppText
+                    fontSize={12}
+                    fontWeight={400}
+                    style={{ textAlign: "left", lineHeight: 18 }}
+                    numberOfLines={1}
+                  >
+                    Veiller selectionez un store
+                  </AppText>
+                </View>
+              )}
+              <Pressable
+                style={{
+                  flex: 1,
+                  borderRadius: 50,
+                  justifyContent: "center",
+                  alignItems: "flex-end",
+                }}
+                onPress={() => localisationPress()}
+              >
+                <LocationPin name="location-pin" size={22} />
+              </Pressable>
+            </Pressable>
+          )}
+          {/* <View
             style={{
               flexDirection: "row",
               width: "25%",
@@ -794,120 +890,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 />
               )}
             </TouchableOpacity>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-
-              width: "60%",
-              alignItems: "flex-end",
-              justifyContent: "flex-end",
-            }}
-          >
-            {sellingType == "delivery" ? (
-              <Pressable
-                style={{
-                  width: "100%",
-                  backgroundColor: "#FFACAC",
-                  height: 34,
-                  flexDirection: "row",
-                  borderRadius: 50,
-                }}
-                onPress={() => navigation.navigate("Login")}
-              >
-                <View
-                  style={{
-                    flex: 4,
-                    borderRadius: 50,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={400}
-                    style={{ textAlign: "center" }}
-                  >
-                    Autoriser la localisation
-                  </AppText>
-                </View>
-                <View
-                  style={{
-                    flex: 1,
-                    borderRadius: 50,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <LocationPin name="location-pin" size={22} />
-                </View>
-              </Pressable>
-            ) : (
-              <View
-                style={{
-                  width: "100%",
-                  flexDirection: "row",
-                }}
-              >
-                {!isObjEmpty(storelist) ? (
-                  <View
-                    style={{
-                      flex: 4,
-                      borderRadius: 50,
-                    }}
-                  >
-                    <AppText
-                      fontSize={14}
-                      fontWeight={600}
-                      style={{ textAlign: "left" }}
-                    >
-                      Pickup
-                    </AppText>
-                    <AppText
-                      fontSize={12}
-                      fontWeight={400}
-                      style={{ textAlign: "left", lineHeight: 18 }}
-                      numberOfLines={1}
-                    >
-                      {storelist?.store?.name}{" "}
-                      {storelist?.store?.adresses?.name}
-                    </AppText>
-                  </View>
-                ) : (
-                  <View
-                    style={{
-                      flex: 4,
-                      borderRadius: 50,
-                    }}
-                  >
-                    <AppText
-                      fontSize={14}
-                      fontWeight={600}
-                      style={{ textAlign: "left" }}
-                    >
-                      Pickup
-                    </AppText>
-                    <AppText
-                      fontSize={12}
-                      fontWeight={400}
-                      style={{ textAlign: "left", lineHeight: 18 }}
-                      numberOfLines={1}
-                    >
-                      Veiller selectionez un store
-                    </AppText>
-                  </View>
-                )}
-                <Pressable
-                  style={{
-                    justifyContent: "center",
-                  }}
-                  onPress={() => localisationPress()}
-                >
-                  <IconLocation name="location-pin" size={24} />
-                </Pressable>
-              </View>
-            )}
-          </View>
+          </View> */}
         </View>
       )}
     </View>

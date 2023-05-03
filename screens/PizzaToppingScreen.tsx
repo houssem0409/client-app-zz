@@ -45,7 +45,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "95%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
-            <HomeHeader showTotal={true} />
+          <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
           </View>
           <View testID="Pizza-topping-head-test-id" style={styles.head}>
             <HomeHead

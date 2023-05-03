@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Pressable, Image } from "react-native";
+import { StyleSheet, View, Pressable, Image, Animated } from "react-native";
 
 import Icon from "react-native-vector-icons/Feather";
 import IconWallet from "react-native-vector-icons/Entypo";
@@ -16,17 +16,69 @@ import { totalPriceInHeader } from "../../utils";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import IconDelivery from "react-native-vector-icons/MaterialIcons";
+import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
 import App from "../../App";
+import { TouchableOpacity } from "react-native-gesture-handler";
+interface address {
+  name: string;
+  isSelected: boolean;
+  latitude: number;
+  longtitude: number;
+  id?: string;
+}
 interface props {
   showTotal: boolean;
+  setModelHiddenAddress: (args: boolean) => void;
+  setModalSwitch: (args: boolean) => void;
 }
-const HomeHeader = ({ showTotal }: props) => {
-  const { setSellingType, sellingType } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
-  const navigation: any = React.useContext(NavigationContext);
+const HomeHeader = ({
+  showTotal,
+  setModelHiddenAddress,
+  setModalSwitch,
+}: props) => {
   const [status, setStatus] = React.useState<string>("");
   const [myToken, setMyToken] = useState<string>("");
+  const navigation: any = React.useContext(NavigationContext);
+
+  const [selectedAddress, setSelectedAddress] = useState<address>();
+  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+    React.useContext(TodoContext) as TodoContextType;
+
+  const [isOn, setIsOn] = useState(false);
+  const translateX = new Animated.Value(toggleValue ? 15 : -15);
+  const orderState = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
+  const toggleSwitch = () => {
+    if (orderState.length > 0) {
+      setModalSwitch(true);
+      // setToggleValue((current) => !toggleValue);
+    } else {
+      setIsOn(!isOn);
+      Animated.spring(translateX, {
+        toValue: !toggleValue ? -15 : 15,
+        useNativeDriver: true,
+      }).start();
+      if (sellingType == "delivery") {
+        setSellingType("pickup");
+        setToggleValue(!toggleValue);
+        navigation.navigate("PizzaStore");
+      } else {
+        setSellingType("delivery");
+        setToggleValue(!toggleValue);
+        navigation.navigate("Home");
+      }
+    }
+  };
+  const delivery: string = "Delivery";
+  const pickup: string = "Pickup";
+  const location = useSelector(
+    (state: Storage) => state.entities.locationSlice.user
+  );
+  const addressStore = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
 
   const getStatusAccount = async () => {
     const data: string | null = await getFromSecureStorage("accountStatus");
@@ -83,6 +135,7 @@ const HomeHeader = ({ showTotal }: props) => {
       }
     });
   }, []);
+
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
@@ -102,13 +155,18 @@ const HomeHeader = ({ showTotal }: props) => {
           height: "100%",
           alignSelf: "center",
           justifyContent: "center",
-          paddingHorizontal: "2.5%",
         },
       ]}
     >
       <View style={styles.container}>
-        <View style={{ flexDirection: "row", justifyContent: "center" }}>
-          <Pressable
+        <View
+          style={{
+            width: "25%",
+            justifyContent: "flex-end",
+          }}
+        >
+          <View style={{ flexDirection: "row", justifyContent: "center" }}>
+            {/* <Pressable
             testID="open-drawer-test-id"
             onPress={() => navigation.openDrawer()}
             style={{
@@ -118,6 +176,7 @@ const HomeHeader = ({ showTotal }: props) => {
               height: 36,
               backgroundColor: "white",
               borderRadius: 80,
+              marginLeft: 10,
             }}
           >
             <Icon
@@ -126,10 +185,103 @@ const HomeHeader = ({ showTotal }: props) => {
               size={20}
               color="black"
             />
-          </Pressable>
+          </Pressable> */}
+            <View
+              style={{
+                flexDirection: "row",
+                width: "70%",
+                alignSelf: "flex-end",
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  height: 35,
+                  width: 70,
+                  justifyContent: "space-evenly",
+                  alignItems: "center",
+                  alignSelf: "center",
+                  flexDirection: "row",
+                  backgroundColor: "white",
+                  borderRadius: 18,
+                }}
+                onPress={toggleSwitch}
+              >
+                <Animated.View
+                  style={[
+                    sellingType == "delivery"
+                      ? {
+                          backgroundColor: "#159B7B",
+                        }
+                      : {
+                          backgroundColor: "red",
+                        },
+                    styles.circle,
+                    {
+                      transform: [{ translateX }],
+                      justifyContent: "center",
+                      alignItems: "center",
+                      position: "absolute",
+                      marginLeft: 10,
+                    },
+                  ]}
+                />
+                {sellingType == "delivery" ? (
+                  <IconDelivery
+                    name="delivery-dining"
+                    size={24}
+                    color="white"
+                    style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  />
+                ) : (
+                  <IconDelivery
+                    name="delivery-dining"
+                    size={24}
+                    color="black"
+                    style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  />
+                )}
+                {sellingType == "delivery" ? (
+                  <IconPickup
+                    name="store"
+                    size={24}
+                    color="black"
+                    style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  />
+                ) : (
+                  <IconPickup
+                    name="store"
+                    size={24}
+                    color="white"
+                    style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  />
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+        <View style={{ width: "35%" }}>
           {stateStatus.toUpperCase() == "BLOCKED" && (
             <View
-              style={{ height: 40, justifyContent: "center", marginLeft: 5 }}
+              style={{
+                height: 40,
+                justifyContent: "center",
+              }}
             >
               <AppText
                 fontSize={12}
@@ -142,133 +294,139 @@ const HomeHeader = ({ showTotal }: props) => {
             </View>
           )}
         </View>
-
-        {stateStatus.toUpperCase() == "VALID" ? (
-          <View
-            style={{
-              width: "33%",
-              height: "100%",
-              justifyContent: "center",
-              alignSelf: "flex-end",
-            }}
-          >
-            <Pressable
-              testID="btn-wallet-test-id"
-              style={styles.card}
-              onPress={() => navigation.navigate("RootWallet")}
-            >
-              <View
-                style={{
-                  alignItems: "flex-end",
-                  justifyContent: "flex-start",
-                  flexDirection: "row",
-                }}
-              >
-                <AppText
-                  fontSize={16}
-                  fontWeight={400}
-                  style={styles.WalletTotalText}
-                >
-                  {sold == 0 ? (
-                    <AppText fontSize={16} fontWeight={600}>
-                      0,
-                      <AppText fontSize={12} fontWeight={500}>
-                        000
-                      </AppText>
-                    </AppText>
-                  ) : (
-                    <AppText fontSize={16} fontWeight={600}>
-                      {convertToShortNumber(sold).split(".")[0]}
-                      <AppText fontSize={12} fontWeight={500}>
-                        ,{convertToShortNumber(sold).split(".")[1]}{" "}
-                      </AppText>
-                    </AppText>
-                    // convertToShortNumber(sold)
-                  )}
-                </AppText>
-                <AppText
-                  fontSize={8}
-                  style={{
-                    justifyContent: "flex-start",
-                    alignSelf: "flex-start",
-                  }}
-                >
-                  DT
-                </AppText>
-              </View>
-              <View
-                style={{
-                  width: "30%",
-                  height: "100%",
-                  alignItems: "flex-end",
-                  justifyContent: "center",
-                }}
-              >
-                <IconWallet name="wallet" size={24} />
-              </View>
-            </Pressable>
-          </View>
-        ) : stateStatus.toUpperCase() == "BLOCKED" ? (
-          <View
-            style={{
-              width: "40%",
-              height: "100%",
-              justifyContent: "center",
-            }}
-          >
-            <Pressable
-              testID="btn-wallet-test-id"
+        <View
+          style={{
+            width: "40%",
+            justifyContent: "center",
+          }}
+        >
+          {stateStatus.toUpperCase() == "VALID" ? (
+            <View
               style={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                height: 44,
                 width: "100%",
-                alignSelf: "center",
+                height: "100%",
+                justifyContent: "center",
+                alignSelf: "flex-end",
               }}
             >
-              <View
+              <Pressable
+                testID="btn-wallet-test-id"
+                style={styles.card}
+                onPress={() => navigation.navigate("RootWallet")}
+              >
+                <View
+                  style={{
+                    alignItems: "flex-end",
+                    justifyContent: "flex-start",
+                    flexDirection: "row",
+                  }}
+                >
+                  <AppText
+                    fontSize={16}
+                    fontWeight={400}
+                    style={styles.WalletTotalText}
+                  >
+                    {sold == 0 ? (
+                      <AppText fontSize={16} fontWeight={600}>
+                        0,
+                        <AppText fontSize={12} fontWeight={500}>
+                          000
+                        </AppText>
+                      </AppText>
+                    ) : (
+                      <AppText fontSize={16} fontWeight={600}>
+                        {convertToShortNumber(sold).split(".")[0]}
+                        <AppText fontSize={12} fontWeight={500}>
+                          ,{convertToShortNumber(sold).split(".")[1]}{" "}
+                        </AppText>
+                      </AppText>
+                      // convertToShortNumber(sold)
+                    )}
+                  </AppText>
+                  <AppText
+                    fontSize={8}
+                    style={{
+                      justifyContent: "flex-start",
+                      alignSelf: "flex-start",
+                    }}
+                  >
+                    DT
+                  </AppText>
+                </View>
+                <View
+                  style={{
+                    width: "30%",
+                    height: "100%",
+                    alignItems: "flex-end",
+                    justifyContent: "center",
+                  }}
+                >
+                  <IconWallet name="wallet" size={24} />
+                </View>
+              </Pressable>
+            </View>
+          ) : stateStatus.toUpperCase() == "BLOCKED" ? (
+            <View
+              style={{
+                width: "100%",
+                height: "100%",
+                justifyContent: "center",
+              }}
+            >
+              <Pressable
+                testID="btn-wallet-test-id"
                 style={{
-                  alignItems: "center",
-                  justifyContent: "space-around",
+                  display: "flex",
                   flexDirection: "row",
-                  backgroundColor: "white",
-                  height: "70%",
+                  alignItems: "center",
+                  height: 44,
                   width: "100%",
-                  borderRadius: 10,
-                  padding: 5,
+                  alignSelf: "center",
                 }}
               >
-                <AppText
-                  fontSize={14}
-                  fontWeight={700}
-                  style={styles.contactus}
+                <View
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "space-around",
+                    flexDirection: "row",
+                    backgroundColor: "white",
+                    height: "70%",
+                    width: "100%",
+                    borderRadius: 10,
+                    padding: 5,
+                  }}
                 >
-                  Contactez-nous
-                </AppText>
-                <IconPhone
-                  name="phone"
-                  size={18}
-                  color="#159B7B"
-                  style={{ borderRadius: 10 }}
-                />
-              </View>
-            </Pressable>
-          </View>
-        ) : (
-          <Pressable
-            style={styles.connect}
-            onPress={() => navigation.navigate("Login")}
-          >
-            <AppText
-              color={themeColors.TextColor}
-              fontSize={12}
-              fontWeight={700}
+                  <AppText
+                    fontSize={14}
+                    fontWeight={600}
+                    style={styles.contactus}
+                  >
+                    Contactez-nous
+                  </AppText>
+                  <IconPhone
+                    name="phone"
+                    size={18}
+                    color="#159B7B"
+                    style={{ borderRadius: 10 }}
+                  />
+                </View>
+              </Pressable>
+            </View>
+          ) : (
+            <Pressable
+              style={styles.connect}
+              onPress={() => navigation.navigate("Login")}
             >
-              Se connecter
-            </AppText>
-          </Pressable>
-        )}
+              <AppText
+                color={themeColors.TextColor}
+                fontSize={12}
+                fontWeight={700}
+              >
+                Se connecter
+              </AppText>
+            </Pressable>
+          )}
+        </View>
       </View>
     </View>
   );
@@ -278,13 +436,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "space-evenly",
     alignItems: "center",
     height: "100%",
     width: "100%",
-    padding: 5,
     marginTop: 10,
     alignSelf: "center",
+    paddingHorizontal: 5,
   },
   total: {
     display: "flex",
@@ -304,6 +462,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     justifyContent: "center",
     borderRadius: 80,
+    marginRight: 10,
     paddingHorizontal: 12,
   },
   connect: {
@@ -312,7 +471,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     height: 33,
-    width: "30%",
+    width: "90%",
     backgroundColor: "white",
     borderRadius: 50,
   },
@@ -328,6 +487,11 @@ const styles = StyleSheet.create({
   contactus: {
     lineHeight: 21,
     alignSelf: "center",
+  },
+  circle: {
+    width: 35,
+    height: 35,
+    borderRadius: 18,
   },
 });
 export default HomeHeader;

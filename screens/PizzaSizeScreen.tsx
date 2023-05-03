@@ -173,7 +173,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         ) : null}
         <View style={{ height: "90%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-            <HomeHeader showTotal={true} />
+          <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead

@@ -14,6 +14,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 import { ProfileScreen } from "../screens/ProfileScreen";
+import { SettingScreen } from "../screens/SettingsScreen";
 interface prop {
   initialRoute: string;
   token: string;
@@ -88,6 +89,11 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
       <Stack.Screen
         name="ProfileEdit"
         component={ProfileEditScreen}
+        options={{ headerShown: false }}
+      />
+        <Stack.Screen
+        name="Settings"
+        component={SettingScreen}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

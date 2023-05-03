@@ -17,6 +17,7 @@ import { QrCodeScanner } from "../screens/QrCodeScanner";
 import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScreen";
 import RecieveFundsScreen from "../screens/RecieveFundsScreen";
 import SendFundsScreen from "../screens/SendFundsScreen";
+import { SettingScreen } from "../screens/SettingsScreen";
 import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
@@ -40,15 +41,13 @@ export function Root() {
         });
   };
   useEffect(() => {
-    actionAccount();
+    // actionAccount();
   }, []);
-  console.log("dddddddddddddfcvrede", navigation.getState());
-
   return (
-    <StackInner.Navigator initialRouteName="Profile">
+    <StackInner.Navigator initialRouteName="Settings">
       <StackInner.Screen
-        name="Profile"
-        component={ProfileScreen}
+        name="Settings"
+        component={SettingScreen}
         options={{ headerShown: false }}
       />
     </StackInner.Navigator>

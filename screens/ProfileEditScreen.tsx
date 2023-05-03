@@ -2,7 +2,14 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, ScrollView, Text, Modal } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  ScrollView,
+  Text,
+  Modal,
+} from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import Icon from "react-native-vector-icons/AntDesign";
@@ -86,7 +93,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       fullName: route?.params?.FullName,
       email: route?.params?.Email,
     });
-  }, [route.params, isFocused, setInitialValues ]);
+  }, [route.params, isFocused, setInitialValues]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -419,7 +426,6 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
           />
         </Modal>
       </View>
-
     </View>
   );
 };

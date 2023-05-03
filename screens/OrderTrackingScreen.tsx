@@ -48,7 +48,6 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
-
           return;
         }
         if (!response?.success) {
@@ -57,7 +56,6 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           return;
         }
         if(response.success){
-
           setSuccess(true);
           setSuccessMessage("la commande est annulée");
         }

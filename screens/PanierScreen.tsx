@@ -202,7 +202,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             }
             if (response?.success) {
               const order = response?.content;
-
               setSuccessOrder(true);
               try {
                 store.dispatch({

@@ -158,7 +158,7 @@ export default function TabNavigation() {
             tabPress: (e) => {
               // add your conditions here
               e.preventDefault(); // <-- this function blocks navigating to screen
-              navigation.navigate("Profile");
+              navigation.navigate("Settings");
             },
           }}
           options={{

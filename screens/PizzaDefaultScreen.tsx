@@ -157,7 +157,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         ) : null}
         <View style={{ height: "100%", width: "100%" }}>
           <View testID="Pizza-default-header-test-id" style={styles.header}>
-            <HomeHeader showTotal={false} />
+            <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
           </View>
           <View testID="Pizza-default-head-test-id" style={styles.head}>
             <HomeHead

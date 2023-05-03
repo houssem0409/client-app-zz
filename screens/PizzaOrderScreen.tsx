@@ -149,7 +149,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
               testID="Pizza-order-screen-header-test-id"
               style={styles.header}
             >
-              <HomeHeader showTotal={true} />
+            <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
             </View>
             <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
               <HomeHead
@@ -174,7 +174,8 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 testID="Pizza-order-screen-header-test-id"
                 style={styles.header}
               >
-                <HomeHeader showTotal={true} />
+                            <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
+
               </View>
               <View
                 testID="Pizza-order-screen-head-test-id"

@@ -87,7 +87,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
           <View testID="Pizza-store-header-test-id" style={styles.header}>
-            <HomeHeader showTotal={false} />
+          <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
           </View>
           <View testID="Pizza-store-head-test-id" style={styles.head}>
             <HomeHead
