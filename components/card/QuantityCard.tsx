@@ -4,7 +4,8 @@ import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
 import { useSelector, useStore } from "react-redux";
-
+import MinusImg from "./../../assets/MinusIconG.svg";
+import PlusImg from "./../../assets/PlusIconG.svg";
 import { Store } from "redux";
 import { useEffect } from "react";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
@@ -53,7 +54,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
   }, []);
   return (
     <View testID="Quantity-card-container-test-id" style={styles.number}>
-      <AppButton
+      {/* <AppButton
         disabled={myQuantity == 1 ? true : false}
         testID="Quantity-card-minus-btn-test-id"
         onPress={() => minusPress()}
@@ -69,15 +70,21 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
           styles.moinsBtn,
         ]}
         width="49%"
+      /> */}
+      <MinusImg
+        disabled={myQuantity == 1 ? true : false}
+        testID="Quantity-card-minus-btn-test-id"
+        onPress={() => minusPress()}
       />
       <AppText
-        fontSize={18}
-        fontWeight={700}
-        style={{ marginHorizontal: "30%" }}
+        fontSize={48}
+        fontWeight={600}
+        style={{ marginHorizontal: 15  , lineHeight : 58 , textAlign : "center" }}
       >
         {myQuantity}
       </AppText>
-      <AppButton
+      <PlusImg onPress={() => plusPress()} />
+      {/* <AppButton
         testID="Quantity-card-maximus-btn-test-id"
         onPress={() => plusPress()}
         title={"+"}
@@ -92,7 +99,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
           styles.moinsBtn,
         ]}
         width="49%"
-      />
+      /> */}
     </View>
   );
 };
@@ -102,15 +109,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
     height: "90%",
-    width: "100%",
+    width: "30%",
   },
   number: {
     height: 50,
-    width: 80,
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",
     alignItems: "center",
+    marginTop : 30
   },
   moinsBtn: {
     height: 30,

@@ -249,7 +249,7 @@ const DefaultPizzaCommande = ({
                 <AppText
                   fontSize={16}
                   fontWeight={600}
-                  style={{ marginLeft: 5, alignSelf: "center" }}
+                  style={{ marginLeft: 5, alignSelf: "center"  }}
                 >
                   Quantité
                 </AppText>
@@ -270,7 +270,7 @@ const DefaultPizzaCommande = ({
                     />
                   </Pressable>
 
-                  <AppText fontSize={18} fontWeight={700}>
+                  <AppText fontSize={18} fontWeight={700} style={{width : 20 , textAlign : "center"}}>
                     {myQuantity}
                   </AppText>
 

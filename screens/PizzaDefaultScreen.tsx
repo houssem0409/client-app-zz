@@ -184,10 +184,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               textStyle={styles.spinnerTextStyle}
             />
             {!hideTextFavoris ? (
-              <View
+              <Pressable
                 style={{
                   height: WINDOW_HEIGHT * 0.06,
-                  width: "35%",
+                  width: "28%",
                   position: "absolute",
                   zIndex: 2,
                   justifyContent: "center",
@@ -197,10 +197,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   right: 5,
                   top: 10,
                 }}
+                onPress={() => setModalFavoriteHidden(true)}
+
               >
                 <View
                   style={{
-                    width: "100%",
                     height: "100%",
                     backgroundColor: "#FFF5E1",
                     justifyContent: "center",
@@ -209,9 +210,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     paddingLeft: 10,
                   }}
                 >
-                  <Text>Favoris</Text>
+                  <AppText fontSize={14} fontWeight={300}>Favoris</AppText>
                 </View>
-              </View>
+              </Pressable>
             ) : (
               <></>
             )}

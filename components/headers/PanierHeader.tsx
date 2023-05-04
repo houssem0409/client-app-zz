@@ -58,9 +58,9 @@ const PanierHeader = ({ title }: any) => {
               screen: "Home",
             });
           title == "Commandes" &&
-            navigation.navigate("RootPizzaCycle", {
-              screen: "Home",
-            });
+            navigation.navigate(
+          "Settings"
+            );
         }}
       >
         <Icon name="chevron-left" size={24} />
@@ -138,8 +138,7 @@ const PanierHeader = ({ title }: any) => {
               marginRight: 5,
             }}
           >
-
-            <IconWallet name='wallet' size={24} />
+            <IconWallet name="wallet" size={24} />
           </View>
         </Pressable>
       ) : (

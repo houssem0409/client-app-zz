@@ -273,7 +273,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
       }
     });
   }, []);
-  console.log("last", LastStatus);
+  console.log("last", LastStatus , notAssigned.date);
 
   return (
     <View>
@@ -289,7 +289,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               )}
               {notAssigned?.status != "" ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {cancelled?.date.split(" ")[1]}
+                  {cancelled?.date.split(" ")[1].substring(0,5).substring(0,5)}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -317,7 +317,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               )}
               {notAssigned?.status != "" ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {notAssigned?.date.split(" ")[1]}
+                  {notAssigned?.date.split(" ")[1].substring(0,5).substring(0,5)}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -336,7 +336,13 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           {state.Order?.OrderType == "delivery" && (
             <View testID="status2" style={styles.OrderStatusLine}>
               <View style={styles.OrderStatusTimeCircleWrapper}>
-                {assigned != undefined ? (
+                {(assigned != undefined  &&
+                  toUpper(LastStatus.status) ==
+                    toUpper(OrderStatus.ASSIGNED)) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
@@ -349,7 +355,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                   <Text style={styles.OrderStatusActiveTimeText}>
-                    {assigned?.date.split(" ")[1]}
+                    {assigned?.date.split(" ")[1].substring(0,5)}
                   </Text>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -377,7 +383,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {confirmedStatus?.date.split(" ")[1]}
+                  {confirmedStatus?.date.split(" ")[1].substring(0,5)}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -404,7 +410,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {readyStatus?.date.split(" ")[1]}
+                  {readyStatus?.date.split(" ")[1].substring(0,5)}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -426,7 +432,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
                 )}
                 {pickedUp?.status != "" ? (
                   <Text style={styles.OrderStatusActiveTimeText}>
-                    {pickedUp?.date.split(" ")[1]}
+                    {pickedUp?.date.split(" ")[1].substring(0,5)}
                   </Text>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -448,7 +454,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               )}
               {delivered?.status != "" ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {delivered?.date.split(" ")[1]}
+                  {delivered?.date.split(" ")[1].substring(0,5)}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -501,7 +507,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     backgroundColor: themeColors.checkTracking,
   },
-  OrderStatusActiveTimeText: { fontSize: 16, fontWeight: "700", width: "50%" },
+  OrderStatusActiveTimeText: { fontSize: 16, fontWeight: "700", width: "60%" },
   OrderStatusActiveDescription: { fontSize: 16, fontWeight: "700" },
   OrderStatusInactiveCircle: {
     height: 22,

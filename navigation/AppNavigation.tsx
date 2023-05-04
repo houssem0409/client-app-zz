@@ -6,7 +6,7 @@ import { VerficationCodeScreen } from "../screens/VerficationCodeScreen";
 import ConfirmCode from "../components/ConfirmCode";
 import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
-import DrawerNavigation from "./DrawerNavigation";
+// import DrawerNavigation from "./DrawerNavigation";
 import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
 import { useStore } from "react-redux";
@@ -15,6 +15,8 @@ import { Store } from "redux";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 import { ProfileScreen } from "../screens/ProfileScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
+import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
+import { CommandesScreen } from "../screens/CommandesScreen";
 interface prop {
   initialRoute: string;
   token: string;
@@ -73,14 +75,14 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
       />
       <Stack.Screen
         name="DrawerNavigation"
-        component={DrawerNavigation}
-        options={{ headerShown: false }}
-      />
-      <Stack.Screen
-        name="TabNavigation"
         component={TabNavigation}
         options={{ headerShown: false }}
       />
+      {/* <Stack.Screen
+        name="TabNavigation"
+        component={TabNavigation}
+        options={{ headerShown: false }}
+      /> */}
       <Stack.Screen
         name="Profile"
         component={ProfileScreen}
@@ -91,9 +93,19 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
         component={ProfileEditScreen}
         options={{ headerShown: false }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="Settings"
         component={SettingScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="RootWallet"
+        component={RootWallet}
+        options={{ headerShown: false }}
+      />
+       <Stack.Screen
+        name="Commandes"
+        component={RootCommandeCycle}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

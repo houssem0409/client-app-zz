@@ -136,7 +136,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               justifyContent: "flex-end",
               flex: 1,
             }}
-            onPress={() => navigation.goBack()}
+            onPress={() => navigation.navigate("RootPizzaCycle" , { screen : "Home" })}
           >
             <IconBack name="chevron-left" size={24} />
           </Pressable>

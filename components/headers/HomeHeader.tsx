@@ -149,7 +149,7 @@ const HomeHeader = ({
       style={[
         sellingType == "delivery"
           ? { backgroundColor: themeColors.quaternary }
-          : { backgroundColor: themeColors.headerPickupModeColor },
+          : { backgroundColor: "#FFF0D2" },
         {
           width: "100%",
           height: "100%",
@@ -166,43 +166,23 @@ const HomeHeader = ({
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "center" }}>
-            {/* <Pressable
-            testID="open-drawer-test-id"
-            onPress={() => navigation.openDrawer()}
-            style={{
-              alignItems: "center",
-              justifyContent: "center",
-              width: 36,
-              height: 36,
-              backgroundColor: "white",
-              borderRadius: 80,
-              marginLeft: 10,
-            }}
-          >
-            <Icon
-              style={{ alignSelf: "center" }}
-              name="menu"
-              size={20}
-              color="black"
-            />
-          </Pressable> */}
+
             <View
               style={{
                 flexDirection: "row",
-                width: "70%",
-                alignSelf: "flex-end",
+                justifyContent: "center",
+                alignItems: "flex-start",
               }}
             >
-              <TouchableOpacity
+              <Pressable
                 style={{
                   height: 35,
-                  width: 70,
-                  justifyContent: "space-evenly",
-                  alignItems: "center",
                   alignSelf: "center",
-                  flexDirection: "row",
                   backgroundColor: "white",
                   borderRadius: 18,
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "flex-start",
                 }}
                 onPress={toggleSwitch}
               >
@@ -221,7 +201,7 @@ const HomeHeader = ({
                       justifyContent: "center",
                       alignItems: "center",
                       position: "absolute",
-                      marginLeft: 10,
+                      marginLeft: "2.5%",
                     },
                   ]}
                 />
@@ -234,6 +214,7 @@ const HomeHeader = ({
                       alignSelf: "center",
                       justifyContent: "center",
                       alignItems: "center",
+                      marginHorizontal: 5,
                     }}
                   />
                 ) : (
@@ -245,6 +226,7 @@ const HomeHeader = ({
                       alignSelf: "center",
                       justifyContent: "center",
                       alignItems: "center",
+                      marginHorizontal: 5,
                     }}
                   />
                 )}
@@ -257,6 +239,7 @@ const HomeHeader = ({
                       alignSelf: "center",
                       justifyContent: "center",
                       alignItems: "center",
+                      marginHorizontal: 5,
                     }}
                   />
                 ) : (
@@ -268,10 +251,11 @@ const HomeHeader = ({
                       alignSelf: "center",
                       justifyContent: "center",
                       alignItems: "center",
+                      marginHorizontal: 5,
                     }}
                   />
                 )}
-              </TouchableOpacity>
+              </Pressable>
             </View>
           </View>
         </View>
@@ -340,7 +324,6 @@ const HomeHeader = ({
                           ,{convertToShortNumber(sold).split(".")[1]}{" "}
                         </AppText>
                       </AppText>
-                      // convertToShortNumber(sold)
                     )}
                   </AppText>
                   <AppText
@@ -355,7 +338,7 @@ const HomeHeader = ({
                 </View>
                 <View
                   style={{
-                    width: "30%",
+                    marginLeft : 3,
                     height: "100%",
                     alignItems: "flex-end",
                     justifyContent: "center",

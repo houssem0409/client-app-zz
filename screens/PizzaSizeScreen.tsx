@@ -188,14 +188,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               sellingType={sellingType}
               screenName="PizzaSize"
             />
-            <View style={{ height: "7%", width: "100%" }}>
-              <AppText
-                fontWeight={400}
-                fontSize={14}
-                style={{ alignSelf: "center" }}
-              >
-                Choisisez la taille de la patte
-              </AppText>
+            <View style={{ height: "5%", width: "100%" }}>
+             
             </View>
             <View style={styles.viewImage}>
               <View
@@ -264,14 +258,14 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
 
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
-              title={"Continuer au Topping"}
+              title={"Continuer au ingredients"}
               textColor={
                 sellingType == "delivery"
                   ? themeColors.whiteColor
                   : themeColors.whiteColor
               }
               fontSize={16}
-              fontWeigth={700}
+              fontWeigth={600}
               style={[
                 sellingType == "delivery"
                   ? {
@@ -351,7 +345,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   viewImage: {
-    height: "30%",
+    height: "32%",
     width: windowHeight * 0.35,
     justifyContent: "center",
     alignItems: "center",
@@ -422,7 +416,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     borderRadius: 8,
     borderStyle: "solid",
-    borderWidth: 2,
     alignItems: "center",
   },
 });

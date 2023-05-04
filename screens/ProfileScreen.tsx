@@ -167,7 +167,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
                 Nom et Prénom
               </AppText>
             </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+            <View style={{ height: "50%", }}>
               <AppText
                 testID="Profile-screen-name-test-id"
                 fontSize={14}
@@ -190,7 +190,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
                 Email{" "}
               </AppText>
             </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+            <View style={{ height: "50%", }}>
               <AppText
                 testID="Profile-screen-email-test-id"
                 fontSize={14}
@@ -212,7 +212,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
                 Téléphone{" "}
               </AppText>
             </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
+            <View style={{ height: "50%", }}>
               <AppText
                 testID="Profile-screen-phone-test-id"
                 fontSize={14}

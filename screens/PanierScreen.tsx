@@ -875,12 +875,18 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 </View>
               ) : (
                 <View style={{ height: "100%", width: "100%" }}>
-                  <AppText style={{ alignSelf: "center" }} fontSize={18}>
-                    Votre panier est vide{" "}
-                  </AppText>
+                  <View style={{ flex: 0.5 }}>
+                    <AppText
+                      style={{ alignSelf: "center" }}
+                      fontWeight={500}
+                      fontSize={16}
+                    >
+                      Votre panier est vide{" "}
+                    </AppText>
+                  </View>
                   <View
                     style={{
-                      height: "40%",
+                      flex: 2,
                       width: "100%",
                       justifyContent: "center",
                       alignSelf: "center",
@@ -894,6 +900,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       style={{ alignSelf: "center" }}
                     />
                   </View>
+                  <View style={{flex : 1}}>
+
                   <AppButton
                     testID="submit-button-test-id"
                     onPress={() =>
@@ -904,11 +912,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     title={"Commander"}
                     color={themeColors.primaryColor}
                     textColor={themeColors.TextColor}
-                    fontSize={20}
-                    fontWeigth="700"
+                    fontSize={16}
+                    fontWeigth="600"
                     style={styles.commandercontainer}
                     width="49%"
                   />
+                    </View>
                 </View>
               )
             ) : status.toUpperCase() == "BLOCKED" ? (
@@ -952,7 +961,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               </View>
             ) : (
               <View style={{ height: "100%", width: "100%" }}>
-                <AppText style={{ alignSelf: "center" }} fontSize={18}>
+                <AppText
+                  style={{ alignSelf: "center" }}
+                  fontWeight={500}
+                  fontSize={16}
+                >
                   Votre panier est vide{" "}
                 </AppText>
                 <View
@@ -1075,8 +1088,8 @@ const styles = StyleSheet.create({
   },
   commandercontainer: {
     height: 50,
-    width: "40%",
-    borderRadius: 5,
+    width: "90%",
+    borderRadius: 9,
     padding: 5,
     justifyContent: "center",
     alignSelf: "center",

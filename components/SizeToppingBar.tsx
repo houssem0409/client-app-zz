@@ -113,16 +113,7 @@ const SizeToppingBar = ({
           }}
         >
           <View style={{ flex: 1 }}>
-            <View
-              style={[
-                state == "topping"
-                  ? { justifyContent: "space-around" }
-                  : { justifyContent: "space-around" },
-                {
-                  flexDirection: "row",
-                },
-              ]}
-            >
+            <View>
               <Pressable
                 onPress={goBackNav}
                 style={{
@@ -130,8 +121,10 @@ const SizeToppingBar = ({
                   width: WINDOW_HEIGHT * 0.06,
                   backgroundColor: themeColors.yellowGold,
                   borderRadius: 500,
-                  alignSelf: "center",
+                  alignSelf: "flex-start",
                   justifyContent: "center",
+                  marginLeft : 5,
+                  
                 }}
               >
                 {state == "topping" || state == "order" ? (
@@ -148,7 +141,7 @@ const SizeToppingBar = ({
                   />
                 )}
               </Pressable>
-              {state == "topping" ? (
+              {/* {state == "topping" ? (
                 <Pressable
                   style={{
                     height: WINDOW_HEIGHT * 0.06,
@@ -177,7 +170,7 @@ const SizeToppingBar = ({
                     justifyContent: "center",
                   }}
                 ></View>
-              )}
+              )} */}
             </View>
           </View>
           <View

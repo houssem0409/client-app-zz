@@ -57,7 +57,7 @@ export default function TabNavigation() {
         options={{
           tabBarHideOnKeyboard: true,
           tabBarLabelPosition: "beside-icon",
-          tabBarLabel: "Commander",
+          tabBarLabel: "Acceuil",
           tabBarIcon: ({ color, size }) => (
             <IconHome name="ios-home" color="black" size={26} />
           ),

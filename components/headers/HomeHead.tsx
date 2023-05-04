@@ -253,98 +253,10 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
               style={[
                 sellingType == "delivery"
                   ? { backgroundColor: themeColors.quaternary }
-                  : { backgroundColor: themeColors.headerPickupModeColor },
+                  : { backgroundColor: "#FFF0D2" },
                 styles.validCase,
               ]}
             >
-              {/* <View
-                style={{
-                  flexDirection: "row",
-                  width: "25%",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                }}
-              >
-                <TouchableOpacity
-                  style={{
-                    height: 35,
-                    width: "70%",
-                    justifyContent: "space-evenly",
-                    alignItems: "center",
-                    alignSelf: "center",
-                    flexDirection: "row",
-                    backgroundColor: "white",
-                    borderRadius: 18,
-                  }}
-                  onPress={toggleSwitch}
-                >
-                  <Animated.View
-                    style={[
-                      sellingType == "delivery"
-                        ? {
-                            backgroundColor: "#159B7B",
-                          }
-                        : {
-                            backgroundColor: "red",
-                          },
-                      styles.circle,
-                      {
-                        transform: [{ translateX }],
-                        justifyContent: "center",
-                        alignItems: "center",
-                        position: "absolute",
-                        marginLeft: 10,
-                      },
-                    ]}
-                  />
-                  {sellingType == "delivery" ? (
-                    <IconDelivery
-                      name="delivery-dining"
-                      size={24}
-                      color="white"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  ) : (
-                    <IconDelivery
-                      name="delivery-dining"
-                      size={24}
-                      color="black"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  )}
-                  {sellingType == "delivery" ? (
-                    <IconPickup
-                      name="store"
-                      size={24}
-                      color="black"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  ) : (
-                    <IconPickup
-                      name="store"
-                      size={24}
-                      color="white"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  )}
-                </TouchableOpacity>
-              </View> */}
               <View
                 style={{
                   flexDirection: "row",
@@ -498,96 +410,10 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
               style={[
                 sellingType == "delivery"
                   ? { backgroundColor: themeColors.quaternary }
-                  : { backgroundColor: themeColors.headerPickupModeColor },
+                  : { backgroundColor: "#FFF0D2" },
                 styles.guestCase,
               ]}
             >
-              {/* <View
-                style={{
-                  flexDirection: "row",
-                  width: "25%",
-                }}
-              >
-                <TouchableOpacity
-                  style={{
-                    height: 35,
-                    width: "70%",
-                    justifyContent: "space-evenly",
-                    alignItems: "center",
-                    alignSelf: "center",
-                    flexDirection: "row",
-                    backgroundColor: "white",
-                    borderRadius: 18,
-                  }}
-                  onPress={toggleSwitch}
-                >
-                  <Animated.View
-                    style={[
-                      sellingType == "delivery"
-                        ? {
-                            backgroundColor: "#159B7B",
-                          }
-                        : {
-                            backgroundColor: "red",
-                          },
-                      styles.circle,
-                      {
-                        transform: [{ translateX }],
-                        justifyContent: "center",
-                        alignItems: "center",
-                        position: "absolute",
-                        marginLeft: 10,
-                      },
-                    ]}
-                  />
-                  {sellingType == "delivery" ? (
-                    <IconDelivery
-                      name="delivery-dining"
-                      size={24}
-                      color="white"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  ) : (
-                    <IconDelivery
-                      name="delivery-dining"
-                      size={24}
-                      color="black"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  )}
-                  {sellingType == "delivery" ? (
-                    <IconPickup
-                      name="store"
-                      size={24}
-                      color="black"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  ) : (
-                    <IconPickup
-                      name="store"
-                      size={24}
-                      color="white"
-                      style={{
-                        alignSelf: "center",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    />
-                  )}
-                </TouchableOpacity>
-              </View> */}
               <View
                 style={{
                   flexDirection: "row",
@@ -684,7 +510,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
           style={[
             sellingType == "delivery"
               ? { backgroundColor: themeColors.quaternary }
-              : { backgroundColor: themeColors.headerPickupModeColor },
+              : { backgroundColor: "#FFF0D2" },
             styles.guestCase,
           ]}
         >
@@ -805,92 +631,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
               </Pressable>
             </Pressable>
           )}
-          {/* <View
-            style={{
-              flexDirection: "row",
-              width: "25%",
-            }}
-          >
-            <TouchableOpacity
-              style={{
-                height: 35,
-                width: "70%",
-                justifyContent: "space-evenly",
-                alignItems: "center",
-                alignSelf: "center",
-                flexDirection: "row",
-                backgroundColor: "white",
-                borderRadius: 18,
-              }}
-              onPress={toggleSwitch}
-            >
-              <Animated.View
-                style={[
-                  sellingType == "delivery"
-                    ? {
-                        backgroundColor: "#159B7B",
-                      }
-                    : {
-                        backgroundColor: "red",
-                      },
-                  styles.circle,
-                  {
-                    transform: [{ translateX }],
-                    justifyContent: "center",
-                    alignItems: "center",
-                    position: "absolute",
-                    marginLeft: 10,
-                  },
-                ]}
-              />
-              {sellingType == "delivery" ? (
-                <IconDelivery
-                  name="delivery-dining"
-                  size={24}
-                  color="white"
-                  style={{
-                    alignSelf: "center",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                />
-              ) : (
-                <IconDelivery
-                  name="delivery-dining"
-                  size={24}
-                  color="black"
-                  style={{
-                    alignSelf: "center",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                />
-              )}
-              {sellingType == "delivery" ? (
-                <IconPickup
-                  name="store"
-                  size={24}
-                  color="black"
-                  style={{
-                    alignSelf: "center",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                />
-              ) : (
-                <IconPickup
-                  name="store"
-                  size={24}
-                  color="white"
-                  style={{
-                    alignSelf: "center",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                />
-              )}
-            </TouchableOpacity>
-          </View> */}
         </View>
       )}
     </View>

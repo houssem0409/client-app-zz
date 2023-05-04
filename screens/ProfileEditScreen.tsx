@@ -1,7 +1,7 @@
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { Formik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -9,6 +9,8 @@ import {
   ScrollView,
   Text,
   Modal,
+  KeyboardAvoidingView,
+  Keyboard,
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Spinner from "react-native-loading-spinner-overlay/lib";
@@ -58,6 +60,8 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
     fullName: route.params.FullName,
     email: route.params.Email,
   });
+  const inputRef = useRef(null);
+
   const isFocused = useIsFocused();
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
@@ -93,6 +97,8 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       fullName: route?.params?.FullName,
       email: route?.params?.Email,
     });
+    inputRef.current.focus();
+    // Keyboard.addListener()
   }, [route.params, isFocused, setInitialValues]);
 
   return (
@@ -197,219 +203,236 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
               </View>
             )}
           </View>
-          <View style={styles.formwrapper}>
-            <Formik
-              validationSchema={infoProfileValidationSchema}
-              validateOnMount
-              initialValues={initialeValues}
-              onSubmit={async (values) => {
-                const phone = await getFromSecureStorage("phoneNumber");
-                doAddProfileInfo({
-                  phoneNumber: phone,
-                  FullName: values.fullName,
-                  Email: values.email,
-                });
-              }}
-            >
-              {({
-                handleChange,
-                handleBlur,
-                handleSubmit,
-                values,
-                errors,
-                touched,
-              }) => (
-                <KeyboardAwareScrollView
-                  contentContainerStyle={{ height: "100%" }}
-                >
-                  <View style={styles.viewform}>
-                    <View style={{ height: "50%", paddingBottom: 10 }}>
-                      <ScrollView showsVerticalScrollIndicator={false}>
-                        <View
-                          style={{
-                            width: "90%",
-                            alignSelf: "center",
-                            marginBottom: 10,
-                          }}
-                        >
-                          <AppText
-                            fontSize={12}
-                            fontWeight={400}
-                            style={styles.label}
-                          >
-                            Nom et Prénom
-                          </AppText>
+          <KeyboardAvoidingView
+            behavior="padding"
+            testID="loginContainer-test-id"
+          >
+            <View style={styles.formwrapper}>
+              <Formik
+                validationSchema={infoProfileValidationSchema}
+                validateOnMount
+                initialValues={initialeValues}
+                onSubmit={async (values) => {
+                  const phone = await getFromSecureStorage("phoneNumber");
+                  doAddProfileInfo({
+                    phoneNumber: phone,
+                    FullName: values.fullName,
+                    Email: values.email,
+                  });
+                }}
+              >
+                {({
+                  handleChange,
+                  handleBlur,
+                  handleSubmit,
+                  values,
+                  errors,
+                  touched,
+                }) => (
+                  <KeyboardAwareScrollView
+                    contentContainerStyle={{
+                      height: "100%",
+                    }}
+                  >
+                    <View style={styles.viewform}>
+                      <View style={{ height: "90%" }}>
+                        <ScrollView showsVerticalScrollIndicator={false}>
                           <View
                             style={{
-                              flexDirection: "row",
-                              marginTop: 10,
-                              height: WINDOW_HEIGHT * 0.08,
-                              width: "100%",
-                              justifyContent: "space-between",
-                              borderStyle: "solid",
-                              alignItems: "center",
-                              borderRadius: 10,
-                              borderWidth: 1,
+                              width: "90%",
                               alignSelf: "center",
-                              borderColor: "#F5F5F5",
-                              backgroundColor: "#FDFDFD",
-                              flexWrap: "wrap",
+                              marginBottom: 10,
                             }}
                           >
+                            <AppText
+                              fontSize={16}
+                              fontWeight={400}
+                              style={styles.label}
+                            >
+                              Nom et Prénom
+                            </AppText>
                             <View
                               style={{
+                                flexDirection: "row",
+                                marginTop: 10,
                                 height: WINDOW_HEIGHT * 0.08,
-                                width: "90%",
+                                width: "100%",
+                                justifyContent: "space-between",
+                                borderStyle: "solid",
+                                alignItems: "center",
+                                borderRadius: 10,
+                                borderWidth: 1,
                                 alignSelf: "center",
+                                borderColor: "#F5F5F5",
+                                backgroundColor: "#FDFDFD",
+                                flexWrap: "wrap",
                               }}
                             >
-                              <AppTextInput
-                                testID="input-fullname-test-id"
-                                textAlignVertical="center"
-                                placeholder="Nom et Prénom"
-                                inputStyle={styles.textinput}
-                                onChangeText={handleChange("fullName")}
-                                onBlur={() => handleBlur("fullName")}
-                                value={values.fullName}
-                              />
+                              <View
+                                style={{
+                                  height: WINDOW_HEIGHT * 0.08,
+                                  width: "90%",
+                                  alignSelf: "center",
+                                }}
+                              >
+                                <AppTextInput
+                                  inRef={inputRef}
+                                  testID="input-fullname-test-id"
+                                  textAlignVertical="center"
+                                  placeholder="Nom et Prénom"
+                                  inputStyle={styles.textinput}
+                                  onChangeText={handleChange("fullName")}
+                                  onBlur={() => handleBlur("fullName")}
+                                  value={values.fullName}
+                                />
+                              </View>
+                              <Pressable
+                                style={{ width: "10%" }}
+                                onPress={() => handleChange("fullName")("")}
+                              >
+                                <Icon name="close" size={18} color="#000" />
+                              </Pressable>
                             </View>
-                            <Pressable
-                              style={{ width: "10%" }}
-                              onPress={() => handleChange("fullName")("")}
-                            >
-                              <Icon name="close" size={18} />
-                            </Pressable>
+                            {errors.fullName && touched.fullName && (
+                              <Text
+                                testID="text-error-name-id"
+                                style={{
+                                  fontSize: 10,
+                                  color: "red",
+                                  alignSelf: "center",
+                                  width: "85%",
+                                }}
+                              >
+                                {errors?.fullName}
+                              </Text>
+                            )}
                           </View>
-                          {errors.fullName && touched.fullName && (
-                            <Text
-                              testID="text-error-name-id"
+
+                          <View style={{ width: "90%", alignSelf: "center" }}>
+                            <AppText
+                              fontSize={16}
+                              fontWeight={400}
+                              style={styles.label}
+                            >
+                              E-mail
+                            </AppText>
+                            <View
                               style={{
-                                fontSize: 10,
-                                color: "red",
+                                flexDirection: "row",
+                                marginTop: 10,
+                                height: WINDOW_HEIGHT * 0.08,
+                                width: "100%",
+                                justifyContent: "space-between",
+                                borderStyle: "solid",
+                                alignItems: "center",
+                                borderRadius: 10,
+                                borderWidth: 1,
                                 alignSelf: "center",
-                                width: "85%",
+                                borderColor: "#F5F5F5",
+                                backgroundColor: "#FDFDFD",
+                                flexWrap: "wrap",
                               }}
                             >
-                              {errors?.fullName}
-                            </Text>
-                          )}
-                        </View>
-
-                        <View style={{ width: "90%", alignSelf: "center" }}>
-                          <AppText
-                            fontSize={12}
-                            fontWeight={400}
-                            style={styles.label}
-                          >
-                            Email
-                          </AppText>
+                              <View
+                                style={{
+                                  height: WINDOW_HEIGHT * 0.08,
+                                  width: "90%",
+                                  alignSelf: "center",
+                                }}
+                              >
+                                <AppTextInput
+                                  testID="email-test-id"
+                                  textAlignVertical="center"
+                                  placeholder="Email"
+                                  inputStyle={styles.textinput}
+                                  onChangeText={handleChange("email")}
+                                  onBlur={() => handleBlur("email")}
+                                  value={values.email}
+                                />
+                              </View>
+                              <Pressable
+                                style={{ width: "10%" }}
+                                onPress={() => handleChange("email")("")}
+                              >
+                                <Icon name="close" size={18} color="#000" />
+                              </Pressable>
+                            </View>
+                            {errors.email && touched.email && (
+                              <Text
+                                testID="text-error-email-id"
+                                style={{
+                                  fontSize: 10,
+                                  color: "red",
+                                  alignSelf: "center",
+                                  width: "85%",
+                                }}
+                              >
+                                {errors?.email}
+                              </Text>
+                            )}
+                          </View>
                           <View
                             style={{
-                              flexDirection: "row",
-                              marginTop: 10,
-                              height: WINDOW_HEIGHT * 0.08,
-                              width: "100%",
-                              justifyContent: "space-between",
-                              borderStyle: "solid",
-                              alignItems: "center",
-                              borderRadius: 10,
-                              borderWidth: 1,
+                              width: "90%",
                               alignSelf: "center",
-                              borderColor: "#F5F5F5",
-                              backgroundColor: "#FDFDFD",
-                              flexWrap: "wrap",
+                              marginTop: 15,
                             }}
                           >
-                            <View
-                              style={{
-                                height: WINDOW_HEIGHT * 0.08,
-                                width: "90%",
-                                alignSelf: "center",
-                              }}
+                            <AppText
+                              fontSize={16}
+                              fontWeight={400}
+                              style={styles.label}
                             >
-                              <AppTextInput
-                                testID="email-test-id"
-                                textAlignVertical="center"
-                                placeholder="Email"
-                                inputStyle={styles.textinput}
-                                onChangeText={handleChange("email")}
-                                onBlur={() => handleBlur("email")}
-                                value={values.email}
-                              />
-                            </View>
-                            <Pressable
-                              style={{ width: "10%" }}
-                              onPress={() => handleChange("email")("")}
-                            >
-                              <Icon name="close" size={18} />
-                            </Pressable>
-                          </View>
-                          {errors.email && touched.email && (
-                            <Text
-                              testID="text-error-email-id"
-                              style={{
-                                fontSize: 10,
-                                color: "red",
-                                alignSelf: "center",
-                                width: "85%",
-                              }}
-                            >
-                              {errors?.email}
-                            </Text>
-                          )}
-                        </View>
-                        <View style={{ width: "90%", alignSelf: "center" }}>
-                          <AppText
-                            fontSize={12}
-                            fontWeight={400}
-                            style={styles.label}
-                          >
-                            Téléphone
-                          </AppText>
-                          <AppText style={{ height: 40 }}>
-                            +216 {route.params.phoneNumber}
-                          </AppText>
-                        </View>
-                      </ScrollView>
-                    </View>
+                              Téléphone
+                            </AppText>
 
-                    <View
-                      style={{
-                        height: "20%",
-                        width: "100%",
-                        justifyContent: "space-evenly",
-                        flexDirection: "row",
-                        alignSelf: "center",
-                      }}
-                    >
-                      <AppButton
-                        testID="submit-button-test-id"
-                        onPress={() => navigation.goBack()}
-                        title={"Annuler"}
-                        color={themeColors.primaryColor}
-                        textColor={themeColors.TextColor}
-                        fontSize={16}
-                        fontWeigth="700"
-                        style={styles.cancelcontainer}
-                        width="49%"
-                      />
-                      <AppButton
-                        testID="submit-button-test-id"
-                        onPress={() => handleSubmit()}
-                        title={"Sauvegarder"}
-                        color={themeColors.primaryColor}
-                        textColor={themeColors.whiteColor}
-                        fontSize={16}
-                        fontWeigth="700"
-                        style={styles.sauvegardecontainer}
-                        width="49%"
-                      />
+                            <AppText
+                              fontSize={14}
+                              fontWeight={400}
+                              color="#000"
+                              style={{
+                                marginTop: 15,
+                                marginLeft: 10,
+                                lineHeight: 24,
+                              }}
+                            >
+                              +216 {route.params.phoneNumber.substring(0, 2)}{" "}
+                              {route.params.phoneNumber.substring(2, 5)}{" "}
+                              {route.params.phoneNumber.substring(5, 8)}
+                            </AppText>
+                          </View>
+                        </ScrollView>
+                      </View>
+
+                    
+                        <AppButton
+                          testID="submit-button-test-id"
+                          onPress={() => handleSubmit()}
+                          title={"Sauvegarder"}
+                          color={themeColors.primaryColor}
+                          textColor={themeColors.whiteColor}
+                          fontSize={16}
+                          fontWeigth="700"
+                          style={styles.sauvegardecontainer}
+                          width="49%"
+                        />
+                        <AppButton
+                          testID="submit-button-test-id"
+                          onPress={() => navigation.goBack()}
+                          title={"Annuler"}
+                          color={themeColors.primaryColor}
+                          textColor="#FF8686"
+                          fontSize={14}
+                          fontWeigth="500"
+                          style={styles.cancelcontainer}
+                          width="49%"
+                        />
                     </View>
-                  </View>
-                </KeyboardAwareScrollView>
-              )}
-            </Formik>
-          </View>
+                  </KeyboardAwareScrollView>
+                )}
+              </Formik>
+            </View>
+          </KeyboardAvoidingView>
         </View>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
@@ -445,10 +468,12 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   textinput: {
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.075,
     width: "100%",
     alignSelf: "center",
     padding: 10,
+    fontSize: 14,
+    color: "#000000",
   },
   submitadresse: {
     fontSize: 20,
@@ -457,31 +482,19 @@ const styles = StyleSheet.create({
     fontStyle: "normal",
     textAlign: "center",
   },
-  adressecontainer: {
-    display: "flex",
-    flexDirection: "row",
-    height: 40,
-    marginTop: 10,
-    width: "75%",
-    borderStyle: "solid",
-    borderRadius: 5,
-    alignSelf: "center",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: 5,
-    backgroundColor: themeColors.secondaryColor,
-  },
+
   viewform: {
     display: "flex",
-    height: "100%",
+    height: "60%",
   },
   sauvegardecontainer: {
-    height: WINDOW_HEIGHT * 0.08,
-    width: "42.5%",
+    height: WINDOW_HEIGHT * 0.075,
+    width: "90%",
     borderStyle: "solid",
     borderWidth: 2,
     borderRadius: 10,
     padding: 5,
+    marginVertical: 5,
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
@@ -489,45 +502,20 @@ const styles = StyleSheet.create({
     borderColor: themeColors.btnGreen,
   },
   cancelcontainer: {
-    height: WINDOW_HEIGHT * 0.08,
-    width: "42.5%",
+    height: WINDOW_HEIGHT * 0.075,
+    width: "90%",
     borderStyle: "solid",
-    borderWidth: 1,
     borderRadius: 10,
     padding: 5,
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
     backgroundColor: themeColors.whiteColor,
-    borderColor: themeColors.cancelOrder,
   },
-  submitsauvgarde: {
-    fontSize: 20,
-    fontStyle: "normal",
-    lineHeight: 24,
-    fontWeight: "700",
-  },
-  textTitle: {
-    width: "70%",
-    marginBottom: 20,
-    justifyContent: "center",
-    alignSelf: "center",
-    fontSize: 18,
-    lineHeight: 18,
-  },
-  textinputAddress: {
-    height: 80,
-    width: "75%",
-    borderStyle: "solid",
-    borderRadius: 5,
-    borderWidth: 2,
-    alignSelf: "center",
-    marginTop: 10,
-    padding: 5,
-    borderColor: "#A5A5A5",
-  },
+
   label: {
     lineHeight: 24,
+    color: "#000",
   },
   spinnerTextStyle: {
     color: "#FFF",

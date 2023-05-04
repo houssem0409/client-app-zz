@@ -25,7 +25,8 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/LogoApp.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#FFFFFF",
+        "resizeMode" : "contain"
       },
       "package": "com.imaxeam01.pizzaappmobileclient"
     },

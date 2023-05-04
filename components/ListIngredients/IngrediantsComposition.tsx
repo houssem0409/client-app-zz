@@ -46,7 +46,6 @@ const IngrediantsComposition = () => {
     return (
       <View
         style={{
-          height: 30,
           backgroundColor:
             sellingType == "delivery"
               ? themeColors.primaryColor
@@ -113,7 +112,6 @@ const styles = StyleSheet.create({
   },
   item: {
     width: ITEM_WIDTH,
-    height: 40,
     borderRadius: 4,
     alignItems: "center",
     justifyContent: "center",

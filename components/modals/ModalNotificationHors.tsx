@@ -24,10 +24,8 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const closeModal = () => {
-    console.log("ddddd", title);
 
     if (title == "Réseau") {
-      console.log("tesss");
 
       getPizzaCatalogue().then((response) => {
         console.log(response);
