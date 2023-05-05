@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   pressablesContainer: {
     display: "flex",
     flexDirection: "row",
-    width: "90%",
+    width: "100%",
     justifyContent: "space-around",
     alignItems: "center",
     alignContent: "center",

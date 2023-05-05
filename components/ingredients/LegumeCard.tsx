@@ -9,7 +9,8 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
-
+import MinusImg from "./../../assets/MinusIconVegetables.svg";
+import PlusImg from "./../../assets/PlusIconVegetables.svg";
 import { Store } from "redux";
 import Topping from "../../utils/interfaces/Topping";
 
@@ -158,32 +159,17 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
                 justifyContent: "space-evenly",
               }}
             >
-              <AppButton
+               <MinusImg
                 disabled={props.quantity == 0 ? true : false}
-                testID="minusButton-test-id"
                 onPress={() => doDecrease()}
-                title={"-"}
-                color={themeColors.yellowGold}
-                textColor={themeColors.TextColor}
-                fontSize={18}
-                fontWeigth={700}
-                style={styles.moinsBtn}
-                width="49%"
               />
+
               <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
                 {props.quantity}
               </AppText>
-              <AppButton
-                testID="plusButton-test-id"
-                onPress={() => doIncrease()}
-                title={"+"}
-                color={themeColors.yellowGold}
-                textColor={themeColors.TextColor}
-                fontSize={18}
-                fontWeigth={700}
-                style={styles.moinsBtn}
-                width="49%"
-              />
+
+              <PlusImg onPress={() => doIncrease()} />
+             
             </View>
           </View>
         )}

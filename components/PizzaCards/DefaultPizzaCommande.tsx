@@ -54,7 +54,7 @@ const DefaultPizzaCommande = ({
     setTimeout(() => {
       setAnimation(false);
       setModalHidden(false);
-    }, 3000);
+    }, 1000);
   };
 
   const doAddOrder = () => {
@@ -188,10 +188,11 @@ const DefaultPizzaCommande = ({
               source={require("./../../assets/lottie-animations/order-to-cart.json")}
               autoPlay
               loop
-              style={{ alignSelf: "center", width: "100%", height: "60%" }}
+              duration={1500}
+              style={{ alignSelf: "center", width: "80%", height: "-20%" }}
             />
             <View style={{ justifyContent: "center", alignSelf: "center" }}>
-              <AppText fontSize={16} style={{ textAlign: "center" }}>
+              <AppText fontSize={24} style={{ textAlign: "center" }}>
                 votre commande a été ajoutée au panier
               </AppText>
             </View>
@@ -249,7 +250,7 @@ const DefaultPizzaCommande = ({
                 <AppText
                   fontSize={16}
                   fontWeight={600}
-                  style={{ marginLeft: 5, alignSelf: "center" }}
+                  style={{ marginLeft: 5, alignSelf: "center"  }}
                 >
                   Quantité
                 </AppText>
@@ -270,7 +271,7 @@ const DefaultPizzaCommande = ({
                     />
                   </Pressable>
 
-                  <AppText fontSize={18} fontWeight={700}>
+                  <AppText fontSize={18} fontWeight={700} style={{width : 20 , textAlign : "center"}}>
                     {myQuantity}
                   </AppText>
 

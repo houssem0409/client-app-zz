@@ -64,20 +64,19 @@ const DefaultPizzaList = ({
   };
   const Item = ({ item }: ItemProp) => {
     return (
-      <Pressable style={{ width: "100%" }} onPress={() => pizzaClick(item)}>
+      <Pressable style={{ width: "100%" , paddingHorizontal : 5 , paddingVertical : 5}} onPress={() => pizzaClick(item)}>
         <View
           style={[
             item?.name == "PZZ_Start"
               ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
             {
-              height: 140,
+              height: WINDOW_HEIGHT * 0.191,
               width: "100%",
               borderRadius: 9,
               padding: 10,
               margin: 5,
               shadowColor: "#0000008C",
-              
 
               shadowOffset: {
                 width: -2,
@@ -91,15 +90,8 @@ const DefaultPizzaList = ({
           ]}
         >
           <DefaultPizza pizzaName={item?.name} />
+         
         </View>
-        <AppText
-           fontSize={14}
-          fontWeight={400}
-          style={{textAlign : "center" , marginTop : 5}}
-        >
-          Pizza{" "}
-          {item?.name == "PZZ_Start" ? "Personaliser" : item?.name.substring(4)}
-        </AppText>
       </Pressable>
     );
   };
@@ -111,7 +103,7 @@ const DefaultPizzaList = ({
     }
   };
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, paddingHorizontal: 5 }}>
       <FlatList
         onScroll={handleScroll}
         showsVerticalScrollIndicator={false}

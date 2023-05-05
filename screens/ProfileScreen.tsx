@@ -17,6 +17,7 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import { DrawerItemList } from "@react-navigation/drawer";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
 
 export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
@@ -75,16 +76,12 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     doGetProfileInfo();
   }, [isFocused]);
-  console.log("nest ==>" , networkError);
-  
+  console.log("nest ==>", networkError);
+
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
-        <Spinner
-          visible={loading}
-          textContent={"Loading..."}
-          textStyle={styles.spinnerTextStyle}
-        />
+       
         {showError ? (
           <ModalNotificationError
             title="error"
@@ -154,93 +151,91 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             marginBottom: 10,
           }}
         />
-
-        <ScrollView>
-          <View style={styles.textView}>
-            <View style={{ height: "50%", backgroundColor: "white" }}>
-              <AppText
-                fontSize={16}
-                color="#000000"
-                fontWeight={400}
-                style={styles.label}
-              >
-                Nom et Prénom
-              </AppText>
+        {loading ? (
+          <AnimatedLottieView
+            source={require("./.././assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "100%",
+              height: "50%",
+              justifyContent: "center",
+            }}
+          />
+        ) : (
+          <ScrollView>
+            <View style={styles.textView}>
+              <View style={{ height: "50%", backgroundColor: "white" }}>
+                <AppText
+                  fontSize={16}
+                  color="#000000"
+                  fontWeight={400}
+                  style={styles.label}
+                >
+                  Nom et Prénom
+                </AppText>
+              </View>
+              <View style={{ height: "50%" }}>
+                <AppText
+                  testID="Profile-screen-name-test-id"
+                  fontSize={14}
+                  fontWeight={400}
+                  style={styles.textInfo}
+                >
+                  {profileInfo.FullName}
+                </AppText>
+              </View>
             </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
-              <AppText
-                testID="Profile-screen-name-test-id"
-                fontSize={14}
-                fontWeight={400}
-                style={styles.textInfo}
-              >
-                {profileInfo.FullName}
-              </AppText>
+
+            <View style={styles.textView}>
+              <View style={{ height: "50%", backgroundColor: "white" }}>
+                <AppText
+                  fontSize={16}
+                  color="#000000"
+                  fontWeight={400}
+                  style={styles.label}
+                >
+                  Email{" "}
+                </AppText>
+              </View>
+              <View style={{ height: "50%" }}>
+                <AppText
+                  testID="Profile-screen-email-test-id"
+                  fontSize={14}
+                  fontWeight={400}
+                  style={styles.textInfo}
+                >
+                  {profileInfo.Email}
+                </AppText>
+              </View>
             </View>
-          </View>
-
-          <View style={styles.textView}>
-            <View style={{ height: "50%", backgroundColor: "white" }}>
-              <AppText
-                fontSize={16}
-                color="#000000"
-                fontWeight={400}
-                style={styles.label}
-              >
-                Email{" "}
-              </AppText>
+            <View style={styles.textView}>
+              <View style={{ height: "50%", backgroundColor: "white" }}>
+                <AppText
+                  fontSize={16}
+                  color="#000000"
+                  fontWeight={400}
+                  style={styles.label}
+                >
+                  Téléphone{" "}
+                </AppText>
+              </View>
+              <View style={{ height: "50%" }}>
+                <AppText
+                  testID="Profile-screen-phone-test-id"
+                  fontSize={14}
+                  fontWeight={400}
+                  style={styles.textInfo}
+                >
+                  +216 {profileInfo?.phoneNumber.substring(0, 2)}{" "}
+                  {profileInfo?.phoneNumber.substring(2, 5)}{" "}
+                  {profileInfo?.phoneNumber.substring(5, 8)}
+                </AppText>
+              </View>
             </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
-              <AppText
-                testID="Profile-screen-email-test-id"
-                fontSize={14}
-                fontWeight={400}
-                style={styles.textInfo}
-              >
-                {profileInfo.Email}
-              </AppText>
-            </View>
-          </View>
-          <View style={styles.textView}>
-            <View style={{ height: "50%", backgroundColor: "white" }}>
-              <AppText
-                fontSize={16}
-                color="#000000"
-                fontWeight={400}
-                style={styles.label}
-              >
-                Téléphone{" "}
-              </AppText>
-            </View>
-            <View style={{ height: "50%", backgroundColor: "#FDFDFD" }}>
-              <AppText
-                testID="Profile-screen-phone-test-id"
-                fontSize={14}
-                fontWeight={400}
-                style={styles.textInfo}
-              >
-                +216 {profileInfo?.phoneNumber.substring(0, 2)}{" "}
-                {profileInfo?.phoneNumber.substring(2, 5)}{" "}
-                {profileInfo?.phoneNumber.substring(5, 8)}
-              </AppText>
-            </View>
-          </View>
-
-          {/* <View>
-            <AppText>image</AppText>
-            <AppText>Acceuil</AppText>
-            <AppText>commandes</AppText>
-            <AppText>Walllet</AppText>
-
-            <AppText> Personaliser</AppText>
-            <AppText> paniser</AppText>
-
-            <AppText> Paramatres</AppText>
-
-            <AppText> Déconnexion</AppText>
-
-          </View> */}
-        </ScrollView>
+          </ScrollView>
+        )}
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
@@ -256,7 +251,6 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
           />
         </Modal>
       </View>
-   
     </View>
   );
 };

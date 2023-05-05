@@ -70,6 +70,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
 
   const moveViewToTop = () => {
     setNewAnimation(true);
+
     Animated.timing(position, {
       toValue: -WINDOW_HEIGHT * 0.007, // change this value to adjust the distance from bottom to top
       duration: 500, // change this value to adjust the duration of the animation
@@ -81,16 +82,17 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     return JSON.stringify(a) === JSON.stringify(b);
   };
   const startAnimation = () => {
-    setAnimation(true);
+    setNewAnimation(true);
+    moveViewToTop();
     setTimeout(() => {
       setAnimation(false);
-      // navigation.navigate("RootPizzaCycle", {
-      //   screen: "Home",
-      // });
-      moveViewToTop();
-    }, 3000);
+      navigation.navigate("RootPizzaCycle", {
+        screen: "Home",
+      });
+    }, 625);
   };
   const doAddProductToBasket = () => {
+    setNewAnimation(true)
     if (state.length > 0) {
       if (equalsCheck(pizza.toppings, state[0].toppings)) {
         try {
@@ -98,9 +100,11 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             type: "orderSlice/add",
             payload: { pizza: state },
           });
-          moveViewToTop();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
+        } finally{
+          startAnimation();
+
         }
       } else {
         const objCopy = { ...state[0] };
@@ -111,7 +115,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             type: "orderSlice/add",
             payload: { pizza: [objCopy] },
           });
-          moveViewToTop();
+          startAnimation();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
         }
@@ -134,10 +138,11 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
+    setNewAnimation(false)
     doGetPizzaByType(state[0].name, state[0].size);
 
     return () => setNewAnimation(false);
-  }, [networkError , isFocused]);
+  }, [networkError, isFocused]);
   console.log("position ===>", animation);
 
   return (
@@ -149,7 +154,11 @@ export const PizzaOrderScreen = (): React.ReactElement => {
               testID="Pizza-order-screen-header-test-id"
               style={styles.header}
             >
-            <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
+              <HomeHeader
+                showTotal={false}
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
             </View>
             <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
               <HomeHead
@@ -174,8 +183,11 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 testID="Pizza-order-screen-header-test-id"
                 style={styles.header}
               >
-                            <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
-
+                <HomeHeader
+                  showTotal={false}
+                  setModelHiddenAddress={setModelHiddenAddress}
+                  setModalSwitch={setModalSwitch}
+                />
               </View>
               <View
                 testID="Pizza-order-screen-head-test-id"
@@ -217,13 +229,16 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                     setMyQuantity={setMyQuantity}
                     myQuantity={myQuantity}
                   />
+                  <AppText fontSize={14} fontWeight={400}>
+                    Quantité
+                  </AppText>
                   <AppButton
                     onPress={() => setModalSaveHidden(true)}
                     title={"Sauvegarder comme favorite"}
                     color={themeColors.primaryColor}
                     textColor={themeColors.whiteColor}
-                    fontSize={12}
-                    fontWeigth={700}
+                    fontSize={14}
+                    fontWeigth={400}
                     style={[
                       sellingType == "delivery"
                         ? {
@@ -436,7 +451,7 @@ const styles = StyleSheet.create({
   },
   btnsauvgarder: {
     height: WINDOW_HEIGHT * 0.05,
-    width: "60%",
+    width: "100%",
     borderRadius: 24,
     borderWidth: 0.6,
     borderColor: themeColors.quaternary,
@@ -452,13 +467,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   basketWrapper: {
-    height: "70%",
     width: "100%",
     display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingHorizontal: 20,
+    marginTop: 10,
     alignSelf: "center",
+    alignItems: "center",
+    paddingTop: 25,
   },
   number: {
     height: 50,
@@ -476,7 +492,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   addToBasketBtn: {
-    height: WINDOW_HEIGHT * 0.075,
+    height: WINDOW_HEIGHT * 0.065,
     width: "90%",
     borderRadius: 10,
     borderStyle: "solid",
@@ -507,13 +523,12 @@ const styles = StyleSheet.create({
 
   ingrediantComposition: {
     width: "100%",
-    height: "15%",
+    height: "10%",
     justifyContent: "center",
-    paddingVertical: WINDOW_HEIGHT * 0.015,
   },
   pizzaWrapper: {
     width: "100%",
-    height: "30%",
+    height: "35%",
     justifyContent: "flex-end",
   },
 });

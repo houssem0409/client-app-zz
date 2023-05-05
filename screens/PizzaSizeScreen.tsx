@@ -188,14 +188,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               sellingType={sellingType}
               screenName="PizzaSize"
             />
-            <View style={{ height: "7%", width: "100%" }}>
-              <AppText
-                fontWeight={400}
-                fontSize={14}
-                style={{ alignSelf: "center" }}
-              >
-                Choisisez la taille de la patte
-              </AppText>
+            <View style={{ height: "5%", width: "100%" }}>
+             
             </View>
             <View style={styles.viewImage}>
               <View
@@ -203,8 +197,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                   justifyContent: "center",
                   alignItems: "center",
                   alignSelf: "center",
-                  height: windowHeight * 0.3,
-                  width: windowHeight * 0.3,
+                  height: windowHeight * 0.34,
+                  width: windowHeight * 0.34,
                   borderWidth: 1,
                   borderColor: "#DADADA",
                   borderRadius: 500,
@@ -212,8 +206,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               >
                 <View
                   style={{
-                    height: windowHeight * 0.22,
-                    width: windowHeight * 0.22,
+                    height: windowHeight * 0.25,
+                    width: windowHeight * 0.25,
                     borderWidth: 1,
                     borderColor: "#DADADA",
                     borderRadius: 500,
@@ -226,17 +220,17 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                     style={[
                       pizzaPriceSize.size == "Small"
                         ? {
-                            height: windowHeight * 0.18,
-                            width: windowHeight * 0.18,
+                            height: windowHeight * 0.20,
+                            width: windowHeight * 0.20,
                           }
                         : pizzaPriceSize.size == "Medium"
                         ? {
-                            height: windowHeight * 0.22,
-                            width: windowHeight * 0.22,
+                            height: windowHeight * 0.25,
+                            width: windowHeight * 0.25,
                           }
                         : pizzaPriceSize.size == "Large" && {
-                            height: windowHeight * 0.3,
-                            width: windowHeight * 0.3,
+                            height: windowHeight * 0.34,
+                            width: windowHeight * 0.34,
                           },
                       {
                         justifyContent: "center",
@@ -261,17 +255,18 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                 handlePizzaSize={handlePizzaSize}
               />
             </View>
-
+             <View style={{width : "100%" , paddingHorizontal : 15}}>
+              
             <AppButton
               onPress={() => navigation.navigate("PizzaTopping")}
-              title={"Continuer au Topping"}
+              title={"Continuer au ingredients"}
               textColor={
                 sellingType == "delivery"
                   ? themeColors.whiteColor
                   : themeColors.whiteColor
               }
               fontSize={16}
-              fontWeigth={700}
+              fontWeigth={600}
               style={[
                 sellingType == "delivery"
                   ? {
@@ -286,6 +281,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               ]}
               width="49%"
             />
+             </View>
           </View>
         </View>
       </View>
@@ -351,7 +347,6 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   viewImage: {
-    height: "30%",
     width: windowHeight * 0.35,
     justifyContent: "center",
     alignItems: "center",
@@ -371,10 +366,11 @@ const styles = StyleSheet.create({
     borderRadius: 24,
   },
   sizebtnView: {
-    height: "20%",
     width: "100%",
     justifyContent: "space-between",
     alignItems: "flex-end",
+    marginTop : 10
+     
   },
 
   sizesView: {
@@ -416,13 +412,12 @@ const styles = StyleSheet.create({
   },
   startBtn: {
     height: WINDOW_HEIGHT * 0.075,
-    width: "90%",
+    width : "100%",
     justifyContent: "center",
     alignSelf: "center",
     marginTop: 10,
     borderRadius: 8,
     borderStyle: "solid",
-    borderWidth: 2,
     alignItems: "center",
   },
 });

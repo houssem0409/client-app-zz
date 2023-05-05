@@ -41,7 +41,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-  console.log("log",REACT_NATIVE_API, ENV_MODE);
+  console.log("loggii",REACT_NATIVE_API, ENV_MODE);
 
   return (
     <View>
@@ -161,7 +161,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               ) : null}
               <View style={styles.content}>
                 <View style={{ alignSelf: "center", marginBottom: 20 }}>
-                  <AppText fontSize={18} fontWeight={700}>
+                  <AppText fontSize={18} fontWeight={600}>
                     Entrez votre numéro de téléphone
                   </AppText>
                 </View>
@@ -178,7 +178,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   }}
                 />
                 {errors.phoneNumber && touched.phoneNumber && (
-                  <Text
+                  <AppText
                     testID="text-error-name-id"
                     style={{
                       fontSize: 12,
@@ -189,7 +189,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     }}
                   >
                     {errors?.phoneNumber}
-                  </Text>
+                  </AppText>
                 )}
               </View>
               <View style={styles.footer}>
@@ -211,7 +211,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 <View>
                   <AppButton
                     onPress={() => handleSubmit()}
-                    title={"Commencer"}
+                    title={"suivant"}
                     color={themeColors.primaryRedColor}
                     textColor={themeColors.whiteColor}
                     fontSize={18}

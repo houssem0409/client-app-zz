@@ -4,10 +4,12 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
-
+import MinusImg from "./../../assets/MinusIconCheese.svg";
+import PlusImg from "./../../assets/PlusIconCheese.svg";
 import { Store } from "redux";
 import { useEffect, useState } from "react";
 import Pizza from "../../utils/interfaces/Pizza";
+import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 
 interface CProd {
   prod: Pizza;
@@ -48,14 +50,14 @@ const PanierItem = ({ prod }: CProd) => {
   }, []);
 
   return (
-    <View>
+    <View style={{ flex : 1 }}>
       <View style={styles.pizzaDescription}>
-        <View style={{ width: "60%", alignItems: "center" }}>
+        <View style={{ alignItems: "center" }}>
           <View
             style={{
               display: "flex",
               flexDirection: "row",
-              width: "80%",
+              width: "100%",
               justifyContent: "flex-start",
             }}
           >
@@ -73,22 +75,25 @@ const PanierItem = ({ prod }: CProd) => {
             style={{
               display: "flex",
               flexDirection: "row",
-              width: "80%",
+              width: "100%",
               justifyContent: "flex-start",
               marginTop: 5,
             }}
           >
-            <AppText fontWeight={400} fontSize={16}>
+            <AppText
+              fontWeight={400}
+              fontSize={16}
+              style={{ textAlign: "left" }}
+            >
               Taille: {prod?.size}
             </AppText>
           </View>
         </View>
 
-        <View style={{ display: "flex", width: "35%" }}>
+        <View style={{ width: "50%" , justifyContent : "flex-end" }}>
           <AppText
             style={{
               textAlign: "right",
-              marginRight: 20,
             }}
             fontWeight={700}
             fontSize={18}
@@ -97,13 +102,7 @@ const PanierItem = ({ prod }: CProd) => {
             {OnepizzaZZPriceCaluculate(prod)} DT
           </AppText>
           <View style={styles.quantityView}>
-            <AppButton
-              title="-"
-              fontWeigth={700}
-              fontSize={18}
-              style={styles.btnquantity}
-              onPress={() => doDecreaseQuantity()}
-            />
+            <MinusImg onPress={() => doDecreaseQuantity()} />
             <AppText
               testID="quantity-test-id"
               fontWeight={700}
@@ -112,23 +111,17 @@ const PanierItem = ({ prod }: CProd) => {
             >
               {prod.quantity}
             </AppText>
-            <AppButton
-              title="+"
-              fontWeigth={700}
-              fontSize={18}
-              style={styles.btnquantity}
-              onPress={() => doIncreaseQuantity()}
-            />
+            <PlusImg onPress={() => doIncreaseQuantity()} />
           </View>
         </View>
       </View>
       <View
         style={{
-          width: "85%",
-          alignSelf: "center",
+          width : WINDOW_WIDTH,
+          paddingHorizontal : 15,
         }}
       >
-        <AppText fontSize={12} fontWeight={400} testID="pizzaComposition">
+        <AppText fontSize={12} fontWeight={400}  testID="pizzaComposition">
           {pizzaCompositionData(prod)}
         </AppText>
       </View>
@@ -140,21 +133,19 @@ const styles = StyleSheet.create({
   pizzaDescription: {
     display: "flex",
     flexDirection: "row",
-    justifyContent: "space-around",
+    justifyContent: "space-between",
     marginTop: 20,
-    width: "100%",
+    width: WINDOW_WIDTH,
     alignSelf: "center",
+    paddingHorizontal: 15,
   },
   quantityView: {
     display: "flex",
     flexDirection: "row",
-    justifyContent: "space-evenly",
-    width: "100%",
+    justifyContent: "flex-end",
     marginVertical: 5,
   },
   btnquantity: {
-    height: 30,
-    width: 30,
     backgroundColor: "#F6F2DD",
     justifyContent: "center",
     alignItems: "center",
@@ -164,6 +155,7 @@ const styles = StyleSheet.create({
   pizzaQuatityText: {
     fontSize: 18,
     fontWeight: "700",
+    marginHorizontal: 10,
   },
 });
 

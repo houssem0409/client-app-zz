@@ -118,7 +118,7 @@ const Facture = ({ order, setModalHidden }: props) => {
     <View style={[styles.container]}>
       <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
         <Pressable onPress={() => setModalHidden(false)}>
-          <Text>Fermer</Text>
+          <AppText>Fermer</AppText>
         </Pressable>
       </View>
       <View

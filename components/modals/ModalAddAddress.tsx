@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     backgroundColor: "red",
   },
   mapWrapper: {
-    height: "90%",
+    height: "100%",
     width: "100%",
     alignSelf: "center",
     backgroundColor: "pink",
@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     overflow: "hidden",
   },
-  modalWrapper: { height: "60%", width: "100%" },
+  modalWrapper: { height: "70%", width: "100%" },
   addressText: {
     fontSize: 18,
     fontWeight: "700",
@@ -440,7 +440,7 @@ const styles = StyleSheet.create({
   },
 
   highContainer: {
-    marginTop: "30%",
+    marginTop: "15%",
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",

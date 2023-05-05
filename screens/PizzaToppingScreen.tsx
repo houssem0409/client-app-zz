@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, TouchableOpacity, View, Modal } from "react-native";
+import {
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Modal,
+  Pressable,
+} from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import ListCheese from "../components/ListIngredients/ListCheese";
@@ -15,11 +21,15 @@ import AppButton from "../components/Buttons/AppButton";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
 import SizeToppingBar from "../components/SizeToppingBar";
+import ReToppingIcon from "react-native-vector-icons/Feather";
+
 import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
 import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Topping from "../utils/interfaces/Topping";
+import { useSelector, useStore } from "react-redux";
+import { Store } from "redux";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 const windowHeight = Dimensions.get("window").height;
 
@@ -30,12 +40,22 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [ingrediantType, setIngrediantType] = useState("légumes");
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
+  const store = useStore() as Store;
 
   const navigation: any = React.useContext(NavigationContext);
-    const { sellingType, networkError, setNetworkError } = React.useContext(
-      TodoContext
-    ) as TodoContextType;
-
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+  const resetStore = () => {
+    try {
+      store.dispatch({
+        type: "basketSlice/reset",
+        payload: { selectedPiza: {} },
+      });
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  };
   console.log("window height )====>", WINDOW_HEIGHT);
   const isFocused = useIsFocused();
 
@@ -45,7 +65,11 @@ export const PizzaToppingScreen = (): React.ReactElement => {
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "95%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
-          <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
+            <HomeHeader
+              showTotal={false}
+              setModelHiddenAddress={setModelHiddenAddress}
+              setModalSwitch={setModalSwitch}
+            />
           </View>
           <View testID="Pizza-topping-head-test-id" style={styles.head}>
             <HomeHead
@@ -53,13 +77,48 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View>
-          <View style={{ height: "100%" }}>
+          <View style={{ height: "100%", width: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
               state="topping"
               sellingType={sellingType}
               screenName="PizzaTopping"
             />
+            <View
+              style={{
+                height: WINDOW_HEIGHT * 0.06,
+                width: WINDOW_HEIGHT * 0.06,
+                position: "absolute",
+                zIndex: 3,
+                justifyContent: "center",
+                alignContent: "flex-end",
+                alignSelf: "flex-end",
+                marginLeft: 10,
+                left: 5,
+                top: WINDOW_HEIGHT * 0.12,
+              }}
+            >
+              <Pressable
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  backgroundColor: "white",
+                  borderWidth: 1,
+                  borderColor: "#FEBF3F",
+                  justifyContent: "center",
+                  borderRadius: 40,
+                  alignItems: "center",
+                  marginTop: 15,
+                }}
+                onPress={() => resetStore()}
+              >
+                <ReToppingIcon
+                  name="rotate-ccw"
+                  size={20}
+                  style={{ alignSelf: "center" }}
+                />
+              </Pressable>
+            </View>
 
             <View
               testID="Pizza-topping-pizza-composition-test-id"
@@ -81,45 +140,46 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               </View>
               <View style={styles.ingrediants}>
                 <View style={styles.ingredients}>
-                  {ingrediantType == "fromage" && (
+                  {ingrediantType == "fromage" ? (
                     <ListCheese
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  )}
-                  {ingrediantType == "légumes" && (
+                  ): (<View style={{height : "100%"}}></View>)}
+                  {ingrediantType == "légumes" ? (
                     <ListLegume
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  )}
+                  ): (<View style={{height : "100%"}}></View>)}
 
-                  {ingrediantType == "viande" && (
+                  {ingrediantType == "viande" ? (
                     <ListMain
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  )}
+                  ): (<View style={{height : "100%"}}></View>)}
                 </View>
               </View>
             </View>
 
-            <AppButton
-              testID="Pizza-topping-next-btn-test-id"
-              onPress={() => navigation.navigate("PizzaOrder")}
-              title={"suivant"}
-              color={themeColors.btnGreen}
-              textColor={themeColors.whiteColor}
-              fontSize={20}
-              fontWeigth={700}
-              style={[
-                sellingType == "delivery"
-                  ? { backgroundColor: themeColors.btnGreen }
-                  : { backgroundColor: themeColors.btnGreen },
-                styles.startBtn,
-              ]}
-              width="49%"
-            />
+            <View style={{ width: "100%", paddingHorizontal: 15 }}>
+              <AppButton
+                testID="Pizza-topping-next-btn-test-id"
+                onPress={() => navigation.navigate("PizzaOrder")}
+                title={"suivant"}
+                color={themeColors.btnGreen}
+                textColor={themeColors.whiteColor}
+                fontSize={16}
+                fontWeigth={600}
+                style={[
+                  sellingType == "delivery"
+                    ? { backgroundColor: themeColors.btnGreen }
+                    : { backgroundColor: themeColors.btnGreen },
+                  styles.startBtn,
+                ]}
+              />
+            </View>
           </View>
         </View>
       </View>
@@ -235,6 +295,7 @@ const styles = StyleSheet.create({
     alignContent: "center",
   },
   ingredients: {
+    height : "80%",
     width: "100%",
     display: "flex",
     flexDirection: "row",
@@ -266,12 +327,11 @@ const styles = StyleSheet.create({
   },
   startBtn: {
     height: WINDOW_HEIGHT * 0.075,
-    width: "90%",
+    width: "100%",
     justifyContent: "center",
     alignSelf: "center",
-    borderRadius: 8,
+    borderRadius: 9,
     borderStyle: "solid",
-    borderWidth: 2,
     borderColor: themeColors.btnGreen,
     alignItems: "center",
   },

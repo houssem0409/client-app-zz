@@ -12,6 +12,7 @@ type AppTextProps = {
   value?: any;
   numberofLines?: number;
   testID?: string;
+  inRef?: any
 };
 
 function AppTextInput(props: AppTextProps & Record<string, any>) {
@@ -24,11 +25,13 @@ function AppTextInput(props: AppTextProps & Record<string, any>) {
     value,
     numberofLines = 1,
     testID,
+    inRef
   } = props;
 
   return (
     <View>
       <TextInput
+        ref={inRef}
         testID={testID ?? "AppTextInput-test-id"}
         numberOfLines={numberofLines}
         textAlignVertical={textAlignVertical || "center"}
@@ -37,6 +40,7 @@ function AppTextInput(props: AppTextProps & Record<string, any>) {
         onChangeText={onChangeText}
         onBlur={onBlur}
         value={value}
+        
       />
     </View>
   );

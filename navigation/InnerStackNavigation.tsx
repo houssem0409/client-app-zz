@@ -1,5 +1,8 @@
 import { NavigationContext } from "@react-navigation/native";
-import { createStackNavigator } from "@react-navigation/stack";
+import {
+  CardStyleInterpolators,
+  createStackNavigator,
+} from "@react-navigation/stack";
 import React, { useEffect } from "react";
 import ChatScreen from "../screens/ChatScreen";
 import { CommandesScreen } from "../screens/CommandesScreen";
@@ -123,17 +126,36 @@ export function RootCommandeCycle() {
       <StackInnerPanier.Screen
         name="CommandeScreen"
         component={CommandesScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: false,
+          animationTypeForReplace: "push",
+          gestureEnabled: true,
+          gestureDirection: "horizontal",
+          cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS,
+        }}
       />
       <StackInnerPanier.Screen
         name="AcceptedScreen"
         component={OrderAcceptedScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: false,
+          animationTypeForReplace: "push",
+
+          gestureEnabled: true,
+          gestureDirection: "horizontal",
+          cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS,
+        }}
       />
       <StackInnerPanier.Screen
         name="TrackingScreen"
         component={OrderTrackingScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: false,
+          animationTypeForReplace: "push",
+          gestureEnabled: true,
+          gestureDirection: "horizontal",
+          cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS,
+        }}
       />
     </StackInnerPanier.Navigator>
   );

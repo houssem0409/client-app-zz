@@ -14,6 +14,7 @@ import IconLocation from "react-native-vector-icons/Entypo";
 import { ScrollView, TextInput } from "react-native-gesture-handler";
 import ModalPosition from "../components/modals/ModalPosition";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "../components/Buttons/AppText";
 
 function ChatScreen({ navigation }: any) {
   const [modalPositionHidden, setModalPositionHidden] = useState(false);
@@ -70,8 +71,8 @@ function ChatScreen({ navigation }: any) {
               }}
             ></View>
             <View>
-              <Text>PizzaRunner-1</Text>
-              <Text>98 00 00 00</Text>
+              <AppText>PizzaRunner-1</AppText>
+              <AppText>98 00 00 00</AppText>
             </View>
           </View>
           <Pressable
@@ -89,22 +90,22 @@ function ChatScreen({ navigation }: any) {
 
         <ScrollView style={styles.messagesView}>
           <View style={styles.messageSenderView}>
-            <Text>hello Sir , where are you now ? are available plz</Text>
+            <AppText>hello Sir , where are you now ? are available plz</AppText>
           </View>
           <View style={styles.messageReciverView}>
-            <Text>hello Sir , where are you now ? are available plz</Text>
+            <AppText>hello Sir , where are you now ? are available plz</AppText>
           </View>
           <View style={styles.messageSenderView}>
-            <Text>hello Sir , where are you now ? are available plz</Text>
+            <AppText>hello Sir , where are you now ? are available plz</AppText>
           </View>
           <View style={styles.messageReciverView}>
-            <Text>hello Sir , where are you now ? are available plz</Text>
+            <AppText>hello Sir , where are you now ? are available plz</AppText>
           </View>
           <View style={styles.messageSenderView}>
-            <Text>hello Sir , where are you now ? are available plz</Text>
+            <AppText>hello Sir , where are you now ? are available plz</AppText>
           </View>
           <View style={styles.messageReciverView}>
-            <Text>hello Sir , where are you now ? are available plz</Text>
+            <AppText>hello Sir , where are you now ? are available plz</AppText>
           </View>
         </ScrollView>
         <View
