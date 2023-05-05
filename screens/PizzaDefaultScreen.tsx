@@ -137,7 +137,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
-  }, [isFocused , networkError]);
+  }, [isFocused, networkError]);
   const productsOrder = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
@@ -157,7 +157,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         ) : null}
         <View style={{ height: "100%", width: "100%" }}>
           <View testID="Pizza-default-header-test-id" style={styles.header}>
-            <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
+            <HomeHeader
+              showTotal={false}
+              setModelHiddenAddress={setModelHiddenAddress}
+              setModalSwitch={setModalSwitch}
+            />
           </View>
           <View testID="Pizza-default-head-test-id" style={styles.head}>
             <HomeHead
@@ -178,39 +182,39 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               },
             ]}
           >
-            <Spinner
-              visible={loading}
-              textContent={"Loading..."}
-              textStyle={styles.spinnerTextStyle}
-            />
+          
             {!hideTextFavoris ? (
               <Pressable
                 style={{
                   height: WINDOW_HEIGHT * 0.06,
-                  width: "28%",
+
                   position: "absolute",
                   zIndex: 2,
-                  justifyContent: "center",
+                  justifyContent: "flex-start",
                   alignContent: "flex-end",
-                  alignSelf: "center",
-                  marginRight: 10,
-                  right: 5,
+                  alignSelf: "flex-start",
+                  paddingHorizontal: 25,
+                  right: WINDOW_HEIGHT * 0.02,
                   top: 10,
                 }}
                 onPress={() => setModalFavoriteHidden(true)}
-
               >
                 <View
                   style={{
                     height: "100%",
                     backgroundColor: "#FFF5E1",
                     justifyContent: "center",
-                    borderRadius: 40,
-                    alignItems: "flex-start",
+                    alignSelf: "center",
+                    borderBottomLeftRadius: 40,
+                    borderTopLeftRadius: 40,
                     paddingLeft: 10,
+                    paddingRight: 10 + WINDOW_HEIGHT * 0.02,
+                    alignItems: "center",
                   }}
                 >
-                  <AppText fontSize={14} fontWeight={300}>Favoris</AppText>
+                  <AppText fontSize={14} fontWeight={300}>
+                    Favoris
+                  </AppText>
                 </View>
               </Pressable>
             ) : (
@@ -245,12 +249,28 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 <Icon name="star" size={22} color="white" />
               </Pressable>
             </View>
+            {loading ? (
+               <AnimatedLottieView
+               source={require("./.././assets/lottie-animations/LoadingAnimation.json")}
+               autoPlay
+               loop
+               style={{
+                 alignSelf: "center",
+                 width: "100%",
+                 height: "50%",
+                 justifyContent: "center",
+               }}
+             />
+
+            ): (
+
             <DefaultPizzaList
               catalogue={catalogue}
               setModalHidden={setModalHidden}
               setSelectedPizza={setSelectedPizza}
               setHideTextFavoris={setHideTextFavoris}
             />
+            )}
           </View>
         </View>
       </View>

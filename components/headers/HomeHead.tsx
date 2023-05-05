@@ -244,7 +244,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   console.log("s", stateStatus);
 
   return (
-    <View>
+    <View >
       {Boolean(stateStatus) ? (
         <View>
           {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
@@ -716,7 +716,6 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "space-around",
     alignItems: "center",
-    paddingHorizontal: 0,
   },
 });
 export default HomeHead;

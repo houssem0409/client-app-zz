@@ -19,7 +19,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
 
   return (
     <View
-      style={{ height: "100%", justifyContent: "center", alignItems: "center" }}
+      style={{ height: "100%", width : "100%", justifyContent: "center", alignItems: "center" }}
     >
       <ScrollView
         testID="items-wrapper-id"

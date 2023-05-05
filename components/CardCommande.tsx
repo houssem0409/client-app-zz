@@ -97,7 +97,9 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
       console.log("errorrrr ---------------", error);
     } finally {
       navigation.navigate(
-      "AcceptedScreen"
+      "AcceptedScreen",
+      {
+        params: { fromWhere: 'Commandes' }}
       );
     }
   };

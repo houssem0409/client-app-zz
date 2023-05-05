@@ -108,7 +108,7 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
         <Pressable
           style={{
             width: "20%",
-            justifyContent: "center",
+            justifyContent: "flex-end",
           }}
           onPress={() => {
             const newRegion = {
@@ -123,7 +123,7 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
           <Icon name="eye" size={24} />
           <View>
             <AppText fontSize={14} fontWeight={400}>
-              Distance : {calculDistance().toFixed(1)} km
+             {calculDistance().toFixed(1)} km
             </AppText>
           </View>
         </Pressable>

@@ -4,7 +4,8 @@ import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";
-
+import MinusImg from "./../../assets/MinusIconCheese.svg";
+import PlusImg from "./../../assets/PlusIconCheese.svg";
 import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
@@ -63,7 +64,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
                   borderStyle: "solid",
                   borderWidth: 4,
                 }
-              : { backgroundColor: themeColors.primaryGray },
+              : { backgroundColor: themeColors.primaryGray , borderRadius : 5 },
             styles.wrapper,
           ]}
         >
@@ -155,32 +156,16 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
                 justifyContent: "space-evenly",
               }}
             >
-              <AppButton
+              <MinusImg
                 disabled={props.quantity == 0 ? true : false}
-                testID="minusButton-test-id"
                 onPress={() => doDecrease()}
-                title={"-"}
-                color={themeColors.yellowGold}
-                textColor={themeColors.TextColor}
-                fontSize={18}
-                fontWeigth={700}
-                style={styles.moinsBtn}
-                width="49%"
               />
+
               <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
                 {props.quantity}
               </AppText>
-              <AppButton
-                testID="plusButton-test-id"
-                onPress={() => doIncrease()}
-                title={"+"}
-                color={themeColors.yellowGold}
-                textColor={themeColors.TextColor}
-                fontSize={18}
-                fontWeigth={700}
-                style={styles.moinsBtn}
-                width="49%"
-              />
+
+              <PlusImg onPress={() => doIncrease()} />
             </View>
           </View>
         )}
@@ -196,6 +181,7 @@ const styles = StyleSheet.create({
     marginLeft: 15,
     marginRight: 6,
     zIndex: 1,
+    
   },
   wrapperVide: {
     height: windowHeight * 0.02,
@@ -207,6 +193,7 @@ const styles = StyleSheet.create({
     borderBottomColor: themeColors.primaryGray,
     borderStyle: "solid",
     borderBottomWidth: 4,
+    borderRadius : 5
   },
   wrapper: {
     height: windowHeight * 0.14,

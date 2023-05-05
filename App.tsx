@@ -10,6 +10,7 @@ import { Provider } from "react-redux";
 import { injectStore } from "./store/storeInterceptor";
 import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
+import Constants from "expo-constants";
 
 import {
   useFonts,
@@ -104,15 +105,18 @@ export default function App() {
   } else {
     return (
       <>
+        <StatusBar translucent={true} />
         <CustomToast />
         <TodoProvider>
           <Provider store={appStore.store}>
             <PersistGate loading={null} persistor={appStore.persistor}>
               <NavigationContainer>
-                <AppNavigator
-                  initialRoute={accountStatusStatus}
-                  token={token}
-                />
+                <View style={{ marginTop: Constants.statusBarHeight, flex: 1 }}>
+                  <AppNavigator
+                    initialRoute={accountStatusStatus}
+                    token={token}
+                  />
+                </View>
               </NavigationContainer>
             </PersistGate>
           </Provider>

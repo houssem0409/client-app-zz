@@ -25,11 +25,13 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import LottieView from "lottie-react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 
-import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import Address from "../utils/interfaces/Address";
 import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
 import PanierHeader from "../components/headers/PanierHeader";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import ModalPayementPermission from "../components/modals/ModalPayementPermission";
+import { flatMap } from "lodash";
 interface CStore {
   publicKey: string;
   store: {
@@ -49,6 +51,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [successTransfer, setSuccessTransfer] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [distanceToStore, setDistanceToStore] = useState(0);
+  const [validationPayement, setValidationPayement] = useState<Boolean>(false);
+  const [showModePayement, setShowModePayement] = useState<Boolean>(false);
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
@@ -89,6 +93,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
   };
+console.log("shquxisdxu *********************",validPayement);
 
   const status = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -308,9 +313,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               } finally {
                 setPayementSuccess(true);
                 setTimeout(() => {
-                  navigation.navigate("Commandes", {
-                    screen: "AcceptedScreen",
-                  });
+                  navigation.navigate(
+                    "Commandes",
+                    {
+                      screen: "AcceptedScreen",
+                    },
+                    { fromWhere: "Panier" }
+                  );
                 }, 3000);
               }
             }
@@ -419,6 +428,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 setTimeout(() => {
                   navigation.navigate("Commandes", {
                     screen: "AcceptedScreen",
+                    params: { fromWhere: "Panier" },
                   });
                 }, 3000);
               }
@@ -521,8 +531,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
   const transferMoney = async (): Promise<void> => {
     if (statusUser == "") {
-      setErrorState(true);
-      setErrorMessage("vous devez connecter !");
+   
       navigation.navigate("Login");
 
       return;
@@ -733,8 +742,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
-  console.log("state ===>", state);
+  // console.log("state ===>", state);
 
+  const payer = () => {
+    console.log("=====================================================================================tesss" , validPayement);
+    
+    setValidPayement(true)
+  }
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (
@@ -794,18 +808,23 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     style={{
                       flexDirection: "row",
                       justifyContent: "space-between",
-                      width: "87%",
-                      alignSelf: "flex-end",
-                      right: 20,
+                      width: WINDOW_WIDTH,
+                      paddingHorizontal: 15,
+                      alignItems: "center",
                     }}
                   >
-                    <AppText fontSize={14} fontWeight={400}>
+                    <AppText
+                      fontSize={14}
+                      fontWeight={400}
+                      style={{ justifyContent: "center" }}
+                    >
                       {quantityInBasket(state)} Produits
                     </AppText>
                     <Pressable
                       style={{
                         flexDirection: "row",
                         justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                       onPress={viderPanier}
                     >
@@ -813,7 +832,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                         color="red"
                         fontSize={14}
                         fontWeight={400}
-                        style={{ marginRight: 3 }}
+                        style={{ marginRight: 5 }}
                       >
                         vider le panier
                       </AppText>
@@ -822,7 +841,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                           height: 30,
                           width: 30,
                           borderRadius: 500,
-                          borderColor: "red",
                           backgroundColor: "#F6F2DD",
                           justifyContent: "center",
                           alignItems: "center",
@@ -862,12 +880,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     }}
                   >
                     <AppButton
-                      onPress={() => transferMoney()}
+                      onPress={() => payer()}
                       title={"Passer la commande"}
                       color={themeColors.primaryColor}
                       textColor={themeColors.whiteColor}
-                      fontSize={20}
-                      fontWeigth={700}
+                      fontSize={16}
+                      fontWeigth={600}
                       style={styles.nextbtn}
                       width="49%"
                     />
@@ -879,7 +897,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     <AppText
                       style={{ alignSelf: "center" }}
                       fontWeight={500}
-                      fontSize={16}
+                      fontSize={14}
                     >
                       Votre panier est vide{" "}
                     </AppText>
@@ -900,24 +918,23 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       style={{ alignSelf: "center" }}
                     />
                   </View>
-                  <View style={{flex : 1}}>
-
-                  <AppButton
-                    testID="submit-button-test-id"
-                    onPress={() =>
-                      navigation.navigate("RootPizzaCycle", {
-                        screen: "Home",
-                      })
-                    }
-                    title={"Commander"}
-                    color={themeColors.primaryColor}
-                    textColor={themeColors.TextColor}
-                    fontSize={16}
-                    fontWeigth="600"
-                    style={styles.commandercontainer}
-                    width="49%"
-                  />
-                    </View>
+                  <View style={{ flex: 1 }}>
+                    <AppButton
+                      testID="submit-button-test-id"
+                      onPress={() =>
+                        navigation.navigate("RootPizzaCycle", {
+                          screen: "Home",
+                        })
+                      }
+                      title={"Commander"}
+                      color={themeColors.primaryColor}
+                      textColor={themeColors.TextColor}
+                      fontSize={16}
+                      fontWeigth="600"
+                      style={styles.commandercontainer}
+                      width="49%"
+                    />
+                  </View>
                 </View>
               )
             ) : status.toUpperCase() == "BLOCKED" ? (
@@ -995,7 +1012,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   color={themeColors.primaryColor}
                   textColor={themeColors.TextColor}
                   fontSize={20}
-                  fontWeigth="700"
+                  fontWeigth="600"
                   style={styles.commandercontainer}
                   width="49%"
                 />
@@ -1049,6 +1066,16 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
                 setShowModal={setNetworkError}
               />
+            </Modal>
+          </View>
+          <View testID="Pizza-order-screen-modal-switch-test-id">
+            <Modal
+              visible={validPayement}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalPayementPermission setValidation={setValidPayement}  profileInfo={profileInfo} shortestLoaction={shortestLoaction} currentStore={currentStore} distanceToStore={distanceToStore} selectedAddress={selectedAddress} setErrorZone={setErrorZone} setPayementSuccess={setPayementSuccess} setErrorState={setErrorState} setErrorMessage={setErrorMessage}/>
             </Modal>
           </View>
         </View>

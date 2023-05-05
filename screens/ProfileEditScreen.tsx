@@ -170,22 +170,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
               width: "100%",
             }}
           >
-            {showSuccess && (
-              <View
-                style={{
-                  position: "absolute",
-                  height: 90,
-                  width: "100%",
-                  bottom: 180,
-                }}
-              >
-                <ModalNotification
-                  title="success"
-                  message={successMessage}
-                  setShowSuccess={setShowSuccess}
-                />
-              </View>
-            )}
+          
             {showError && (
               <View
                 style={{

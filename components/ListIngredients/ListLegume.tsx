@@ -89,7 +89,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
             </View>
           ))
         ) : (
-          <></>
+          <View style={{height : "100%"}}></View>
         )}
       </View>
     </ScrollView>

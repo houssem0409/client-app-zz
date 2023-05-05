@@ -42,7 +42,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
- 
+
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
@@ -78,7 +78,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   };
   useEffect(() => {
     doGetAllStores();
-  }, [isFocused , networkError]);
+  }, [isFocused, networkError]);
 
   console.log("initioal ==> ", initialRegionMap);
 
@@ -87,7 +87,11 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
           <View testID="Pizza-store-header-test-id" style={styles.header}>
-          <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
+            <HomeHeader
+              showTotal={false}
+              setModelHiddenAddress={setModelHiddenAddress}
+              setModalSwitch={setModalSwitch}
+            />
           </View>
           <View testID="Pizza-store-head-test-id" style={styles.head}>
             <HomeHead
@@ -133,16 +137,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
           </View>
         </View>
       </View>
-      <View testID="Pizza-store-modal-edit-address-test-id">
-        <Modal
-          visible={modelHiddenAddress}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
-        </Modal>
-      </View>
+
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal visible={modalSwitch} transparent={true} animationType="fade">
           <ModalSwitch setModalSwitch={setModalSwitch} />
@@ -172,27 +167,6 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         </ScrollView>
       </BottomSheet>
 
-      <View
-        style={{
-          position: "absolute",
-          height: 40,
-          width: 330,
-          backgroundColor: "#FFFFFF",
-          alignSelf: "center",
-          marginTop: windowWidth * 0.55,
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: 6,
-          zIndex: 2,
-        }}
-      >
-        <View style={{ flexDirection: "row" }}>
-          <Text style={{ width: "80%" }}></Text>
-          <Pressable testID="circle-btn-test-id">
-            <IconCircle name="circle-o" size={18} />
-          </Pressable>
-        </View>
-      </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}

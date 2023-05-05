@@ -17,6 +17,7 @@ import PanierHeader from "../components/headers/PanierHeader";
 import AppText from "../components/Buttons/AppText";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import TrackHeader from "../components/headers/TrackHeader";
 interface CStatus {
   date: string;
   status: string;
@@ -85,7 +86,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
       ) : null}
       <View testID="order-tracking-container-test-id" style={styles.container}>
         <View testID="header-test-id" style={styles.header}>
-          <PanierHeader title="Suivi de commande" />
+          <TrackHeader title="Suivi de commande" />
         </View>
         <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
           <OrderStatusWrapperCard

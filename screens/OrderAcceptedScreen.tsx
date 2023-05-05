@@ -26,12 +26,13 @@ import socket from "../utils/socket/socket";
 import { toUpper } from "lodash";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import TrackHeader from "../components/headers/TrackHeader";
 interface CStatus {
   date: string;
   status: string;
 }
 
-export const OrderAcceptedScreen = (): React.ReactElement => {
+export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
 
   const [success, setSuccess] = useState<boolean>(false);
@@ -46,6 +47,8 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.invoiceSlice.product
   );
 
+  console.log("rouite params ===> " , route);
+  
   console.log("state", state);
 
   const cancelOrder = async (): Promise<void> => {
@@ -143,7 +146,7 @@ export const OrderAcceptedScreen = (): React.ReactElement => {
 
       <View testID="screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <PanierHeader title="Commande placée" />
+          <TrackHeader title={`N° ${stateOrder.Order.orderNumber}`} fromWhere={route.params.fromWhere} />
         </View>
         <View style={styles.OrderAcceptedWrapper}>
           <OrderAcceptedCard order={state} />

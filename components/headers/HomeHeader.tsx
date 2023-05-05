@@ -166,7 +166,6 @@ const HomeHeader = ({
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "center" }}>
-
             <View
               style={{
                 flexDirection: "row",
@@ -321,7 +320,10 @@ const HomeHeader = ({
                       <AppText fontSize={16} fontWeight={600}>
                         {convertToShortNumber(sold).split(".")[0]}
                         <AppText fontSize={12} fontWeight={500}>
-                          ,{convertToShortNumber(sold).split(".")[1]}{" "}
+                          ,
+                          {convertToShortNumber(sold)
+                            .split(".")[1]
+                            .substring(0, 3)}{" "}
                         </AppText>
                       </AppText>
                     )}
@@ -338,7 +340,7 @@ const HomeHeader = ({
                 </View>
                 <View
                   style={{
-                    marginLeft : 3,
+                    marginLeft: 3,
                     height: "100%",
                     alignItems: "flex-end",
                     justifyContent: "center",
@@ -374,7 +376,6 @@ const HomeHeader = ({
                     flexDirection: "row",
                     backgroundColor: "white",
                     height: "70%",
-                    width: "100%",
                     borderRadius: 10,
                     padding: 5,
                   }}
@@ -425,7 +426,6 @@ const styles = StyleSheet.create({
     width: "100%",
     marginTop: 10,
     alignSelf: "center",
-    paddingHorizontal: 5,
   },
   total: {
     display: "flex",
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     justifyContent: "center",
     borderRadius: 80,
-    marginRight: 10,
+    marginRight: 15,
     paddingHorizontal: 12,
   },
   connect: {

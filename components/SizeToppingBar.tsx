@@ -194,12 +194,12 @@ const SizeToppingBar = ({
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
-                    width: WINDOW_HEIGHT * 0.12,
                     backgroundColor: "white",
                     borderRadius: 20,
                     justifyContent: "space-evenly",
                     alignItems: "center",
                     flexDirection: "row",
+                    padding : 5
                   },
                 ]}
                 onPress={() => {
@@ -224,12 +224,12 @@ const SizeToppingBar = ({
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
-                    width: WINDOW_HEIGHT * 0.12,
                     backgroundColor: "white",
                     borderRadius: 20,
                     justifyContent: "space-evenly",
                     alignItems: "center",
                     flexDirection: "row",
+                    padding : 5
                   },
                 ]}
                 onPress={() => {

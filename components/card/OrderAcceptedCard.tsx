@@ -69,9 +69,9 @@ const OrderAcceptedCard = ({ order }: COrder) => {
           commande placée
         </AppText>
       </View>
-      <View style={{ marginLeft : "8%"}}>
+      {/* <View style={{ marginLeft : "8%"}}>
         <AppText fontSize={14} fontWeight={400} >Order N° {order?.order?.Order?.orderNumber}</AppText>
-      </View>
+      </View> */}
       <View style={styles.OrderAcceptedAddress}>
         {order?.order?.Order.OrderType == "delivery" ? (
           <View>

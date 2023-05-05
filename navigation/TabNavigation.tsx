@@ -15,9 +15,13 @@ import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
 import { quantityInBasket } from "../utils";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
+  const { sellingType, networkError, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
@@ -34,9 +38,10 @@ export default function TabNavigation() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveBackgroundColor: "#FED98C",
+        tabBarActiveBackgroundColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
         tabBarInactiveBackgroundColor: themeColors.whiteColor,
-        tabBarActiveTintColor: themeColors.TextColor,
+        tabBarActiveTintColor: themeColors.whiteColor,
+      
 
         tabBarStyle: {
           borderTopLeftRadius: 24,
@@ -58,8 +63,9 @@ export default function TabNavigation() {
           tabBarHideOnKeyboard: true,
           tabBarLabelPosition: "beside-icon",
           tabBarLabel: "Acceuil",
+          tabBarActiveTintColor: "white",
           tabBarIcon: ({ color, size }) => (
-            <IconHome name="ios-home" color="black" size={26} />
+            <IconHome name="ios-home" color={color} size={26} />
           ),
         }}
       />
@@ -71,6 +77,8 @@ export default function TabNavigation() {
           tabBarHideOnKeyboard: true,
 
           tabBarLabel: "Panier",
+          tabBarActiveTintColor: "white",
+
           tabBarIcon: ({ color, size }) => (
             <Pressable
               onPress={() =>
@@ -79,7 +87,7 @@ export default function TabNavigation() {
                 })
               }
             >
-              <IconBasket name="basket" color="black" size={26} />
+              <IconBasket name="basket" color={color} size={26} />
               {state.length > 0 ? (
                 <View
                   style={{
@@ -127,6 +135,7 @@ export default function TabNavigation() {
             tabBarHideOnKeyboard: true,
 
             tabBarLabel: "Paramètres",
+            tabBarActiveTintColor: "white",
 
             tabBarIcon: ({ color, size }) => (
               <Pressable>
@@ -145,7 +154,7 @@ export default function TabNavigation() {
                 ) : (
                   <></>
                 )}
-                <IconSlider name="settings" color="black" size={26} />
+                <IconSlider name="settings" color={color} size={26} />
               </Pressable>
             ),
           }}
@@ -166,6 +175,7 @@ export default function TabNavigation() {
 
             tabBarLabel: "Paramètres",
             tabBarHideOnKeyboard: true,
+            tabBarActiveTintColor: "white",
 
             tabBarIcon: ({ color, size }) => (
               <Pressable>
@@ -184,7 +194,7 @@ export default function TabNavigation() {
                 ) : (
                   <></>
                 )}
-                <IconSlider name="settings" color="black" size={26} />
+                <IconSlider name="settings" color={color} size={26} />
               </Pressable>
             ),
           }}

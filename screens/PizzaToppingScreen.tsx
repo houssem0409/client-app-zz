@@ -93,7 +93,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                 justifyContent: "center",
                 alignContent: "flex-end",
                 alignSelf: "flex-end",
-                marginLeft: 10 ,
+                marginLeft: 10,
                 left: 5,
                 top: WINDOW_HEIGHT * 0.12,
               }}
@@ -104,11 +104,11 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                   height: "100%",
                   backgroundColor: "white",
                   borderWidth: 1,
-                  borderColor : "#FEBF3F",
+                  borderColor: "#FEBF3F",
                   justifyContent: "center",
                   borderRadius: 40,
                   alignItems: "center",
-                  marginTop : 15
+                  marginTop: 15,
                 }}
                 onPress={() => resetStore()}
               >
@@ -140,44 +140,46 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               </View>
               <View style={styles.ingrediants}>
                 <View style={styles.ingredients}>
-                  {ingrediantType == "fromage" && (
+                  {ingrediantType == "fromage" ? (
                     <ListCheese
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  )}
-                  {ingrediantType == "légumes" && (
+                  ): (<View style={{height : "100%"}}></View>)}
+                  {ingrediantType == "légumes" ? (
                     <ListLegume
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  )}
+                  ): (<View style={{height : "100%"}}></View>)}
 
-                  {ingrediantType == "viande" && (
+                  {ingrediantType == "viande" ? (
                     <ListMain
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  )}
+                  ): (<View style={{height : "100%"}}></View>)}
                 </View>
               </View>
             </View>
 
-            <AppButton
-              testID="Pizza-topping-next-btn-test-id"
-              onPress={() => navigation.navigate("PizzaOrder")}
-              title={"suivant"}
-              color={themeColors.btnGreen}
-              textColor={themeColors.whiteColor}
-              fontSize={16}
-              fontWeigth={600}
-              style={[
-                sellingType == "delivery"
-                  ? { backgroundColor: themeColors.btnGreen }
-                  : { backgroundColor: themeColors.btnGreen },
-                styles.startBtn,
-              ]}
-            />
+            <View style={{ width: "100%", paddingHorizontal: 15 }}>
+              <AppButton
+                testID="Pizza-topping-next-btn-test-id"
+                onPress={() => navigation.navigate("PizzaOrder")}
+                title={"suivant"}
+                color={themeColors.btnGreen}
+                textColor={themeColors.whiteColor}
+                fontSize={16}
+                fontWeigth={600}
+                style={[
+                  sellingType == "delivery"
+                    ? { backgroundColor: themeColors.btnGreen }
+                    : { backgroundColor: themeColors.btnGreen },
+                  styles.startBtn,
+                ]}
+              />
+            </View>
           </View>
         </View>
       </View>
@@ -293,6 +295,7 @@ const styles = StyleSheet.create({
     alignContent: "center",
   },
   ingredients: {
+    height : "80%",
     width: "100%",
     display: "flex",
     flexDirection: "row",
@@ -324,7 +327,7 @@ const styles = StyleSheet.create({
   },
   startBtn: {
     height: WINDOW_HEIGHT * 0.075,
-    width: "90%",
+    width: "100%",
     justifyContent: "center",
     alignSelf: "center",
     borderRadius: 9,

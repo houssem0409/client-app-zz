@@ -4,6 +4,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { BarCodeScanner } from "expo-barcode-scanner";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
+import AppText from "../components/Buttons/AppText";
 
 export const QrCodeScanner = (): React.ReactElement => {
   const [hasPermission, setHasPermission] = useState(null);
@@ -21,10 +22,10 @@ export const QrCodeScanner = (): React.ReactElement => {
   };
 
   if (hasPermission === null) {
-    return <Text>Requesting for Camera Permission</Text>;
+    return <AppText>Requesting for Camera Permission</AppText>;
   }
   if (hasPermission === false) {
-    return <Text>No Access to Camera</Text>;
+    return <AppText>No Access to Camera</AppText>;
   }
 
   const navigation = React.useContext(NavigationContext);

@@ -32,45 +32,17 @@ const PanierHeader = ({ title }: any) => {
         height: "100%",
         display: "flex",
         flexDirection: "row",
-        justifyContent: "center",
-        paddingHorizontal: 5,
+        justifyContent: "space-between",
+        paddingHorizontal: 15,
         borderBottomColor: "#F3F3F3",
         borderBottomWidth: 0.2,
       }}
     >
-      <Pressable
-        testID="Profile-screen-btn-goBack-test-id"
-        style={{
-          height: "100%",
-          width: "100%",
-          justifyContent: "center",
-          flex: 0.75,
-        }}
-        onPress={() => {
-          title == "Commande placée" &&
-            navigation.navigate("Commandes", {
-              screen: "CommandeScreen",
-            });
-
-          title == "Suivi de commande" && navigation.goBack();
-          title == "Panier" &&
-            navigation.navigate("RootPizzaCycle", {
-              screen: "Home",
-            });
-          title == "Commandes" &&
-            navigation.navigate(
-          "Settings"
-            );
-        }}
-      >
-        <Icon name="chevron-left" size={24} />
-      </Pressable>
+   
       <View
         style={{
           height: "100%",
-          width: "100%",
           justifyContent: "center",
-          flex: 1.5,
         }}
       >
         <AppText fontSize={18} style={{ lineHeight: 27, textAlign: "center" }}>
@@ -81,9 +53,7 @@ const PanierHeader = ({ title }: any) => {
         <Pressable
           style={{
             height: "100%",
-            width: "100%",
-            justifyContent: "space-around",
-            flex: 0.75,
+            justifyContent: "flex-end",
             flexDirection: "row",
             alignItems: "center",
           }}
@@ -112,7 +82,7 @@ const PanierHeader = ({ title }: any) => {
                 <AppText fontSize={16} fontWeight={600}>
                   {convertToShortNumber(sold).split(".")[0]}
                   <AppText fontSize={12} fontWeight={500}>
-                    ,{convertToShortNumber(sold).split(".")[1]}{" "}
+                    ,{convertToShortNumber(sold).split(".")[1].substring(0, 3)}{" "}
                   </AppText>
                 </AppText>
                 // convertToShortNumber(sold)
@@ -147,7 +117,6 @@ const PanierHeader = ({ title }: any) => {
             height: "100%",
             width: "100%",
             justifyContent: "space-around",
-            flex: 0.75,
             flexDirection: "row",
             alignItems: "center",
           }}

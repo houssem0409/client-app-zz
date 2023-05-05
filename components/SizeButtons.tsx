@@ -35,9 +35,7 @@ const SizeButtons = ({
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-  console.log("====================================");
-  console.log(state);
-  console.log("====================================");
+
 
   useEffect(() => {
     if (state.length > 0) {
@@ -86,8 +84,7 @@ const SizeButtons = ({
         });
     }
   }, []);
-  console.log("laarge", largePizza);
-  console.log("medium", mediumPizza);
+
 
   return (
     <View testID="container-test-id" style={styles.sizesView}>
@@ -301,7 +298,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-evenly",
     alignItems: "center",
-    height: "100%",
+    height: WINDOW_HEIGHT * 0.125,
     width: "100%",
   },
   btnSize: {

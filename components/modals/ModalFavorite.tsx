@@ -158,7 +158,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                             : prod.name}{" "}
                           {prod.size}
                         </Text>
-                        <Text>{pizzaCompositionData(prod)}</Text>
+                        <AppText>{pizzaCompositionData(prod)}</AppText>
                       </View>
                       <View
                         style={{
@@ -168,9 +168,9 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                           padding: 5,
                         }}
                       >
-                        <Text style={styles.pizzaPrice}>
+                        <AppText style={styles.pizzaPrice}>
                           {OnepizzaZZPriceCaluculate(prod).toFixed(2)} DT
-                        </Text>
+                        </AppText>
                       </View>
                     </View>
                   </Pressable>

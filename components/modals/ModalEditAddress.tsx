@@ -20,6 +20,7 @@ import ModalNotificationError from "./ModalNotificationError";
 import CloseIcon from "react-native-vector-icons/Ionicons";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
 }
@@ -50,13 +51,12 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           setLoading(false);
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           setLoading(false);
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           if (response.content.addresses) {
             setListAddresses(response.content.addresses);
@@ -84,13 +84,12 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           setLoading(false);
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           setLoading(false);
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setShowDeleteSuccess(true);
           setListAddresses(response.content.address);
@@ -109,17 +108,16 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
-       
+
           setLoading(false);
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           setLoading(false);
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setListAddresses(response.content.address);
           const selected = response.content.address?.find(
@@ -157,11 +155,11 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <Spinner
+      {/* <Spinner
         visible={loading}
         textContent={"Loading..."}
         textStyle={styles.spinnerTextStyle}
-      />
+      /> */}
       {showSuccess && (
         <ModalNotification
           title="success"
@@ -184,38 +182,56 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
         />
       ) : null}
 
-      <View style={styles.highContainer}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-          }}
-        >
-          <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
-          <View style={{ flex: 1, height: 0 }}>
-            <View style={{ alignSelf: "center", height: 50 }}>
-              <AppText fontSize={18} fontWeight={600}>
-                Adresses
-              </AppText>
-            </View>
-          </View>
-          <Pressable
-            style={{ flex: 1, alignItems: "flex-end" }}
-            onPress={() => setModelHiddenAddress(false)}
+    
+        <View style={styles.highContainer}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+            }}
           >
-            <CloseIcon name="ios-close" size={24} />
-          </Pressable>
-        </View>
+            <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
+            <View style={{ flex: 1, height: 0 }}>
+              <View style={{ alignSelf: "center", height: 50 }}>
+                <AppText fontSize={18} fontWeight={600}>
+                  Adresses
+                </AppText>
+              </View>
+            </View>
+            <Pressable
+              style={{ flex: 1, alignItems: "flex-end" }}
+              onPress={() => setModelHiddenAddress(false)}
+            >
+              <CloseIcon name="ios-close" size={24} />
+            </Pressable>
+          </View>
 
-        <View style={[styles.container]}>
-          <ListAddress
-            data={listAddresses}
-            setModelHiddenAddAddress={setModelHiddenAddAddress}
-            doDeleteAddress={doDeleteAddress}
-            doUpdateStatusAddress={doUpdateStatusAddress}
+          {loading ? (
+        <View style={styles.highContainer}>
+          <AnimatedLottieView
+            source={require("./.././../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "100%",
+              height: "50%",
+              justifyContent: "center",
+            }}
           />
         </View>
-      </View>
+      ) : (
+          <View style={[styles.container]}>
+            <ListAddress
+              data={listAddresses}
+              setModelHiddenAddAddress={setModelHiddenAddAddress}
+              doDeleteAddress={doDeleteAddress}
+              doUpdateStatusAddress={doUpdateStatusAddress}
+            />
+          </View>
+      )}
+        </View>
+    
       <View>
         <Modal
           visible={modelHidenAddAddress}
