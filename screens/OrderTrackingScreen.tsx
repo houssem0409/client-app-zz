@@ -12,7 +12,10 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import { cancelOrderRefund, cancelOrderStatus } from "../services/Order.service";
+import {
+  cancelOrderRefund,
+  cancelOrderStatus,
+} from "../services/Order.service";
 import PanierHeader from "../components/headers/PanierHeader";
 import AppText from "../components/Buttons/AppText";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
@@ -37,16 +40,16 @@ export const OrderTrackingScreen = (): React.ReactElement => {
     date: "",
     status: "",
   });
+  const [LastStatus, setLastStatus] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
   const cancelOrder = async () => {
     const token = await getFromSecureStorage("token");
 
-    cancelOrderRefund(
-      token,
-      state?.order?.Order?.id
-    )
+    cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
-        
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
           return;
@@ -56,7 +59,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           setErrorMessage("error while canceling order");
           return;
         }
-        if(response.success){
+        if (response.success) {
           setSuccess(true);
           setSuccessMessage("la commande est annulée");
         }
@@ -65,7 +68,9 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         console.log("error catch cancelling", error);
       });
   };
-
+  
+  console.log('last stratus',LastStatus);
+  
   console.log(Boolean(cancelled));
 
   return (
@@ -92,6 +97,8 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           <OrderStatusWrapperCard
             cancelled={cancelled}
             setCancelled={setCancelled}
+            LastStatus={LastStatus}
+            setLastStatus={setLastStatus}
           />
         </View>
 
@@ -101,7 +108,12 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         >
           <ContactWrapperCard />
         </View>
-        {!Boolean(cancelled) ? (
+        {LastStatus?.status.toUpperCase() !=
+          OrderStatus.CONFIRMED.toUpperCase() &&
+        LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
+        LastStatus?.status.toUpperCase() != OrderStatus.PICKED.toUpperCase() &&
+        LastStatus?.status.toUpperCase() !=
+          OrderStatus.DELIVERED.toUpperCase() ? (
           <Pressable
             onPress={cancelOrder}
             disabled={Boolean(cancelled) ? true : false}

@@ -8,13 +8,13 @@ import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorag
 import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-
+import moment from "moment";
 interface CStatus {
   date: string;
   status: string;
 }
 
-const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
+const OrderStatusWrapperCard = ({ cancelled, setCancelled ,  LastStatus , setLastStatus }) => {
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -41,10 +41,6 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
     date: "",
     status: "",
   });
-  const [LastStatus, setLastStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
 
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
@@ -53,19 +49,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
   const doGetOrderHistoryById = async () => {
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token).then((response) => {
-      console.log("res ===>", response);
-
       if (response.success) {
-        console.log("response =====>", response.content);
-
-        console.log(
-          "fffgggg",
-          response.content.order.status.filter(
-            (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-          )
-        );
-
-        console.log("ddddd", response.content.order.status);
         if (response.content.order.status.length > 0) {
           setLastStatus(response.content.order.status.slice(-1)[0]);
         }
@@ -116,62 +100,68 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           );
         }
         if (
-          response.content.order.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
-          ) != "undefined"
+          response.content.order.status
+            .filter(
+              (obj) => toUpper(obj.status) == toUpper(OrderStatus.CONFIRMED)
+            )
+            .slice(-1)[0] != "undefined"
         ) {
           setConfirmedStatus(
-            response.content.order.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
-            )
+            response.content.order.status
+              .filter(
+                (obj) => toUpper(obj.status) === toUpper(OrderStatus.CONFIRMED)
+              )
+              .slice(-1)[0]
           );
         }
         if (
-          response.content.order.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
-          ) != "undefined"
+          response.content.order.status
+            .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.READY))
+            .slice(-1)[0] != "undefined"
         ) {
           setRedayStatus(
-            response.content.order.status.find(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
-            )
+            response.content.order.status
+              .filter(
+                (obj) => toUpper(obj.status) == toUpper(OrderStatus.READY)
+              )
+              .slice(-1)[0]
           );
         }
         if (
-          response.content.order.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
-          ) != "undefined"
+          response.content.order.status
+            .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED))
+            .slice(-1)[0] != "undefined"
         ) {
           setPickedUp(
-            response.content.order.status.find(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
-            )
+            response.content.order.status
+              .filter(
+                (obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED)
+              )
+              .slice(-1)[0]
           );
         }
         if (
-          response.content.order.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
-          ) != "undefined"
+          response.content.order.status
+            .filter(
+              (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
+            )
+            .slice(-1)[0] != "undefined"
         ) {
           setDelivered(
-            response.content.order.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
-            )
+            response.content.order.status
+              .filter(
+                (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
+              )
+              .slice(-1)[0]
           );
         }
       }
     });
   };
 
-  console.log("assigned", assigned);
-
   useEffect(() => {
     doGetOrderHistoryById();
     socket.on("OrderStatusHistoryUpdate", (data) => {
-      console.log("socket ===>", data);
-
       if (data.orderId == state.Order.id) {
         console.log("last 1", data.status.slice(-1));
 
@@ -225,56 +215,70 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           );
         }
         if (
-          data?.status.find(
+          data?.status.filter(
             (status) => toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
           ) != "undefined"
         ) {
           setConfirmedStatus(
-            data?.status.find(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
-            )
+            data?.status
+              .filter(
+                (status) =>
+                  toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
+              )
+              .slice(-1)[0]
           );
         }
         if (
-          data?.status.find(
+          data?.status.filter(
             (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
           ) != "undefined"
         ) {
           setRedayStatus(
-            data?.status.find(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
-            )
+            data?.status
+              .filter(
+                (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
+              )
+              .slice(-1)[0]
           );
         }
         if (
-          data?.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
-          ) != "undefined"
-        ) {
-          setPickedUp(
-            data?.status.find(
+          data?.status
+            .filter(
               (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
             )
+            .slice(-1)[0] != "undefined"
+        ) {
+          setPickedUp(
+            data?.status
+              .filter(
+                (status) =>
+                  toUpper(status.status) == toUpper(OrderStatus.PICKED)
+              )
+              .slice(-1)[0]
           );
         }
         if (
-          data?.status.find(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
-          ) != "undefined"
-        ) {
-          setDelivered(
-            data?.status.find(
+          data?.status
+            .filter(
               (status) =>
                 toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
             )
+            .slice(-1)[0] != "undefined"
+        ) {
+          setDelivered(
+            data?.status
+              .filter(
+                (status) =>
+                  toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
+              )
+              .slice(-1)[0]
           );
         }
       }
     });
   }, []);
-  console.log("last", LastStatus , notAssigned.date);
 
+  console.log("ffffffffffffff", LastStatus);
   return (
     <View>
       {cancelled != undefined ? (
@@ -287,9 +291,11 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {notAssigned?.status != "" ? (
+              {cancelled?.status != "" ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {cancelled?.date.split(" ")[1].substring(0,5).substring(0,5)}
+                  {moment(cancelled?.date, "DD/MM/YYYY HH:mm:ss").format(
+                    "HH:mm"
+                  )}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -317,7 +323,9 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               )}
               {notAssigned?.status != "" ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {notAssigned?.date.split(" ")[1].substring(0,5).substring(0,5)}
+                  {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                    "HH:mm"
+                  )}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -336,7 +344,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           {state.Order?.OrderType == "delivery" && (
             <View testID="status2" style={styles.OrderStatusLine}>
               <View style={styles.OrderStatusTimeCircleWrapper}>
-                {(assigned != undefined  &&
+                {(assigned != undefined &&
                   toUpper(LastStatus.status) ==
                     toUpper(OrderStatus.ASSIGNED)) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
@@ -355,7 +363,9 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                   <Text style={styles.OrderStatusActiveTimeText}>
-                    {assigned?.date.split(" ")[1].substring(0,5)}
+                    {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    )}
                   </Text>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -368,22 +378,24 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           )}
           <View testID="status3" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {(confirmedStatus != undefined &&
-                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED)) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+              {Boolean(confirmedStatus) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {(confirmedStatus?.status != "" &&
-                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED)) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+              {(Boolean(confirmedStatus) &&
+                LastStatus.status.toUpperCase() ==
+                  OrderStatus.CONFIRMED.toUpperCase()) ||
+              LastStatus.status.toUpperCase() ==
+                OrderStatus.READY.toUpperCase() ||
+              LastStatus.status.toUpperCase() ==
+                OrderStatus.PICKED.toUpperCase() ||
+              LastStatus.status.toUpperCase() ==
+                OrderStatus.DELIVERED.toUpperCase() ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {confirmedStatus?.date.split(" ")[1].substring(0,5)}
+                  {moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                    "HH:mm"
+                  )}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -397,7 +409,7 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           </View>
           <View testID="status4" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {(readyStatus != undefined &&
+              {(Boolean(readyStatus) &&
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
@@ -405,12 +417,14 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {(readyStatus?.status != "" &&
+              {(Boolean(readyStatus?.status) &&
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {readyStatus?.date.split(" ")[1].substring(0,5)}
+                  {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                    "HH:mm"
+                  )}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -425,14 +439,16 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           {state.Order?.OrderType == "delivery" && (
             <View testID="status5" style={styles.OrderStatusLine}>
               <View style={styles.OrderStatusTimeCircleWrapper}>
-                {pickedUp != undefined ? (
+                {Boolean(pickedUp) ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
                 )}
-                {pickedUp?.status != "" ? (
+                {Boolean(pickedUp?.status) ? (
                   <Text style={styles.OrderStatusActiveTimeText}>
-                    {pickedUp?.date.split(" ")[1].substring(0,5)}
+                    {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    )}
                   </Text>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -447,14 +463,16 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled }) => {
           )}
           <View testID="status5" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {delivered != undefined ? (
+              {Boolean(delivered) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {delivered?.status != "" ? (
+              {Boolean(delivered?.status) ? (
                 <Text style={styles.OrderStatusActiveTimeText}>
-                  {delivered?.date.split(" ")[1].substring(0,5)}
+                  {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                    "HH:mm"
+                  )}
                 </Text>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>

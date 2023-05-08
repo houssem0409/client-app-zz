@@ -53,7 +53,6 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
               !modePayement
                 ? {
                     backgroundColor: "rgba(254, 191, 63, 0.5)",
-                    borderWidth: 2,
                     borderStyle: "solid",
                   }
                 : { backgroundColor: "rgba(254, 191, 63, 0.5);" },

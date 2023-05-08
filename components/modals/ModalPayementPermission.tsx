@@ -328,8 +328,6 @@ const ModalPayementPermission = ({
   };
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
-
-
   return (
     <View
       testID="container-save-as-test-id"
@@ -354,15 +352,16 @@ const ModalPayementPermission = ({
             marginBottom: "70%",
             borderRadius: 16,
             justifyContent: "space-evenly",
-            paddingVertical : 15
+            paddingVertical: 15,
           }}
         >
-          <View >
+          <View>
             <AppText
               color="#000"
               fontSize={16}
               style={{
                 alignSelf: "center",
+                marginBottom : 15
               }}
             >
               Confirmation de la commande
@@ -379,7 +378,20 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-             En acceptant le paiement , vous allez 
+              En acceptant le paiement , vous allez
+            </AppText>
+            <AppText
+              color="black"
+              style={{
+                alignSelf: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                marginBottom : 10
+              }}
+              fontSize={16}
+              fontWeight={400}
+            >
+              accepter la commande .
             </AppText>
             <AppText
               color="black"
@@ -391,7 +403,7 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-             accepter la commande .
+              Votre solde: {sold.toFixed(3)}
             </AppText>
             <AppText
               color="black"
@@ -403,26 +415,17 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-             Votre solde: {sold.toFixed(3)} 
+              Montant:{" "}
+              <AppText style={{ color: "green" }} color="green">
+                {totalPrice(state).toFixed(3)}{" "}
+              </AppText>
             </AppText>
-            <AppText
-              color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                textAlign: "center",
-              }}
-              fontSize={16}
-              fontWeight={400}
-            >
-              Montant: {totalPrice(state).toFixed(3)} 
-            </AppText>
-       
           </View>
           <View
             style={{
               flexDirection: "row",
               justifyContent: "space-around",
+              alignItems: "flex-end",
             }}
           >
             <Pressable

@@ -214,7 +214,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
               <Pressable
                 testID="Pizza-order-screen-pizza-wrapper"
                 style={styles.pizzaWrapper}
-                onPress={moveViewToTop}
               >
                 <PizzaComposition />
               </Pressable>

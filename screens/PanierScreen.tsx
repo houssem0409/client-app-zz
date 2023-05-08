@@ -93,7 +93,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
   };
-console.log("shquxisdxu *********************",validPayement);
+  console.log("shquxisdxu *********************", validPayement);
 
   const status = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -531,7 +531,6 @@ console.log("shquxisdxu *********************",validPayement);
 
   const transferMoney = async (): Promise<void> => {
     if (statusUser == "") {
-   
       navigation.navigate("Login");
 
       return;
@@ -742,13 +741,14 @@ console.log("shquxisdxu *********************",validPayement);
       console.log("errorrrr ------------------------------------", error);
     }
   };
-  // console.log("state ===>", state);
 
   const payer = () => {
-    console.log("=====================================================================================tesss" , validPayement);
-    
-    setValidPayement(true)
-  }
+    if (!modePayement) {
+      setValidPayement(true);
+    } else {
+      transferMoney();
+    }
+  };
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (
@@ -1075,7 +1075,18 @@ console.log("shquxisdxu *********************",validPayement);
               animationType="fade"
               testID="ModalPicker"
             >
-              <ModalPayementPermission setValidation={setValidPayement}  profileInfo={profileInfo} shortestLoaction={shortestLoaction} currentStore={currentStore} distanceToStore={distanceToStore} selectedAddress={selectedAddress} setErrorZone={setErrorZone} setPayementSuccess={setPayementSuccess} setErrorState={setErrorState} setErrorMessage={setErrorMessage}/>
+              <ModalPayementPermission
+                setValidation={setValidPayement}
+                profileInfo={profileInfo}
+                shortestLoaction={shortestLoaction}
+                currentStore={currentStore}
+                distanceToStore={distanceToStore}
+                selectedAddress={selectedAddress}
+                setErrorZone={setErrorZone}
+                setPayementSuccess={setPayementSuccess}
+                setErrorState={setErrorState}
+                setErrorMessage={setErrorMessage}
+              />
             </Modal>
           </View>
         </View>

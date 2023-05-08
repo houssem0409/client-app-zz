@@ -56,6 +56,7 @@ export default function TabNavigation() {
       }}
       initialRouteName="RootPizzaCycle"
     >
+      
       <Tab.Screen
         name="RootPizzaCycle"
         component={RootPizzaCycle}

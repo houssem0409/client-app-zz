@@ -167,7 +167,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               <AppButton
                 testID="Pizza-topping-next-btn-test-id"
                 onPress={() => navigation.navigate("PizzaOrder")}
-                title={"suivant"}
+                title={"Suivant"}
                 color={themeColors.btnGreen}
                 textColor={themeColors.whiteColor}
                 fontSize={16}
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   startBtn: {
-    height: WINDOW_HEIGHT * 0.075,
+    height: WINDOW_HEIGHT * 0.065,
     width: "100%",
     justifyContent: "center",
     alignSelf: "center",

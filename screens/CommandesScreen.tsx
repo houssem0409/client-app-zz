@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Text, Modal } from "react-native";
+import { StyleSheet, View, Pressable, Text, Modal, Image } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
@@ -17,6 +17,7 @@ import AnimatedLottieView from "lottie-react-native";
 import PanierHeader from "../components/headers/PanierHeader";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import TrackHeader from "../components/headers/TrackHeader";
 
 export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -36,7 +37,8 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
 
     getOrderNotAssignedByLimit(phone, 50, 1, token)
       .then((response) => {
-        if (!response?.success) { setNetworkError(true)
+        if (!response?.success) {
+          setNetworkError(true);
           setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
@@ -51,6 +53,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
         console.log(error);
         setShowError(true);
         setErrorMessage(error);
+        setLoading(false);
       })
       .finally(() => {
         setLoading(false);
@@ -64,7 +67,8 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
 
     getOrderDeliveredByLimit(phone, 50, 1, token)
       .then((response) => {
-        if (!response?.success) { setNetworkError(true)
+        if (!response?.success) {
+          setNetworkError(true);
           setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
@@ -99,7 +103,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           />
         ) : null}
         <View style={{ height: "10%" }}>
-          <PanierHeader title="Commandes" />
+          <TrackHeader title="Commandes" />
         </View>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View
@@ -122,11 +126,17 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
               />
             ) : (
               <View>
+                {onTheWayOrders.length > 0 ? (
+
                 <View style={styles.HistoriqueText}>
                   <AppText fontSize={12} fontWeight={400}>
                     on the way
                   </AppText>
                 </View>
+                ):(
+                  <></>
+
+                )}
 
                 {onTheWayOrders.length > 0 ? (
                   <View testID="commandes-screen-on-the-way-component-test-id">
@@ -141,7 +151,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                       justifyContent: "center",
                     }}
                   >
-                    <Text style={{ textAlign: "center" }}>No data found </Text>
+                 
                   </View>
                 )}
 
@@ -166,7 +176,15 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                       justifyContent: "center",
                     }}
                   >
-                    <Text style={{ textAlign: "center" }}>No data found </Text>
+                     <Image
+                      style={{
+                        height: "60%",
+                        width: "100%",
+                        resizeMode: "contain",
+                      }}
+                      source={require("./../assets/EmptyList.png")}
+                    />
+                    <AppText fontSize={14} fontWeight={500} style={{textAlign : "center"}}>Aucune commande en historique </AppText>
                   </View>
                 )}
               </View>

@@ -15,7 +15,7 @@ import LocationPin from "react-native-vector-icons/MaterialIcons";
 
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import AppSwitch from "../Buttons/AppSwitchButton";
 import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
@@ -134,6 +134,9 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       })
       .catch((error) => {
         console.log(error);
+      })
+      .finally(() => {
+        doGetLocation();
       });
   };
 
@@ -194,21 +197,14 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       navigation.navigate("PizzaStore");
     }
   };
+  const isFocused = useIsFocused();
+
   useEffect(() => {
-    isAuthenticated().then((res) => {
-      console.log("res", res);
-
-      if (res) {
-        doGetProfileInfo();
-      }
-    });
-
-    if (location?.latitude != "") {
-      getAddressFromApi(location?.latitude, location?.longtitude);
+    if (Boolean(stateStatus)) {
+      doGetProfileInfo();
     }
   }, []);
-  console.log("location", location?.latitude);
-  console.log("ffff", "y" + addressStore?.name == "" + "y");
+
 
   function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
@@ -244,7 +240,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   console.log("s", stateStatus);
 
   return (
-    <View >
+    <View>
       {Boolean(stateStatus) ? (
         <View>
           {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (

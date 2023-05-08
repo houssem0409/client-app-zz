@@ -1,9 +1,9 @@
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import {
   CardStyleInterpolators,
   createStackNavigator,
 } from "@react-navigation/stack";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import ChatScreen from "../screens/ChatScreen";
 import { CommandesScreen } from "../screens/CommandesScreen";
 import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
@@ -25,6 +25,7 @@ import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const StackInnerPanier = createStackNavigator();
 const StackInner = createStackNavigator();
@@ -57,9 +58,25 @@ export function Root() {
   );
 }
 
-export const RootPizzaCycle = () => {
+export const RootPizzaCycle = ({selling} : any) => {
+  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+  React.useContext(TodoContext) as TodoContextType;
+  console.log("selling type ====>",sellingType);
+  const isFocused = useIsFocused();
+  const [initialRouteName , setInitialRouteName] = useState('Home')
+console.log("initialRouteName      =====>" , initialRouteName);
+
+  useEffect(() => {
+    if(sellingType == "delivery"){
+      setInitialRouteName("Home")
+    }else{
+      setInitialRouteName('PizzaStore')
+    }
+  }, [isFocused]);
   return (
-    <StackInnerHome.Navigator initialRouteName="Home">
+    <StackInnerHome.Navigator 
+    
+    initialRouteName={initialRouteName}>
       <StackInnerHome.Screen
         name="PizzaStore"
         component={PizzaStoreScreen}
