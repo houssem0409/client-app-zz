@@ -76,9 +76,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     date: "",
     status: "",
   });
-  console.log("rouite params ===> ", route);
 
-  console.log("state", state);
 
   const cancelOrder = async (): Promise<void> => {
     const token = await getFromSecureStorage("token");
@@ -230,7 +228,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     doGetOrderHistoryById();
     socket.on("OrderStatusHistoryUpdate", (data) => {
       if (data.orderId == state?.order?.Order?.id) {
-        console.log("last 1", data.status.slice(-1));
 
         if (data.status.length > 0) {
           setLastStatus(data.status.slice(-1)[0]);

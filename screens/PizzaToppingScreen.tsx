@@ -56,7 +56,6 @@ export const PizzaToppingScreen = (): React.ReactElement => {
       console.log("error redux store", error);
     }
   };
-  console.log("window height )====>", WINDOW_HEIGHT);
   const isFocused = useIsFocused();
 
   useEffect(() => {}, [isFocused]);
@@ -145,20 +144,26 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  ): (<View style={{height : "100%"}}></View>)}
+                  ) : (
+                    <View style={{ height: "100%" }}></View>
+                  )}
                   {ingrediantType == "légumes" ? (
                     <ListLegume
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  ): (<View style={{height : "100%"}}></View>)}
+                  ) : (
+                    <View style={{ height: "100%" }}></View>
+                  )}
 
                   {ingrediantType == "viande" ? (
                     <ListMain
                       setClickedCheese={setClickedCheese}
                       clickedCheese={clickedCheese}
                     />
-                  ): (<View style={{height : "100%"}}></View>)}
+                  ) : (
+                    <View style={{ height: "100%" }}></View>
+                  )}
                 </View>
               </View>
             </View>
@@ -295,7 +300,7 @@ const styles = StyleSheet.create({
     alignContent: "center",
   },
   ingredients: {
-    height : "80%",
+    height: "80%",
     width: "100%",
     display: "flex",
     flexDirection: "row",

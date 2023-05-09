@@ -24,7 +24,6 @@ const SizeButtons = ({
   handlePizzaSize,
   pizzaPriceSize,
 }: props) => {
-  console.log(pizzaPriceSize, sellingType);
 
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();

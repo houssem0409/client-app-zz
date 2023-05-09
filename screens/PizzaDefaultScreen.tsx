@@ -182,7 +182,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               },
             ]}
           >
-          
             {!hideTextFavoris ? (
               <Pressable
                 style={{
@@ -250,26 +249,24 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               </Pressable>
             </View>
             {loading ? (
-               <AnimatedLottieView
-               source={require("./.././assets/lottie-animations/LoadingAnimation.json")}
-               autoPlay
-               loop
-               style={{
-                 alignSelf: "center",
-                 width: "100%",
-                 height: "50%",
-                 justifyContent: "center",
-               }}
-             />
-
-            ): (
-
-            <DefaultPizzaList
-              catalogue={catalogue}
-              setModalHidden={setModalHidden}
-              setSelectedPizza={setSelectedPizza}
-              setHideTextFavoris={setHideTextFavoris}
-            />
+              <AnimatedLottieView
+                source={require("./.././assets/lottie-animations/LoadingAnimation.json")}
+                autoPlay
+                loop
+                style={{
+                  alignSelf: "center",
+                  width: "100%",
+                  height: "50%",
+                  justifyContent: "center",
+                }}
+              />
+            ) : (
+              <DefaultPizzaList
+                catalogue={catalogue}
+                setModalHidden={setModalHidden}
+                setSelectedPizza={setSelectedPizza}
+                setHideTextFavoris={setHideTextFavoris}
+              />
             )}
           </View>
         </View>

@@ -48,7 +48,6 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
-  console.log("clicked cheese", clickedCheese);
 
   useEffect(() => {}, [props]);
   return (

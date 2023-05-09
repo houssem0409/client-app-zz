@@ -5,11 +5,22 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/LogoApp.png",
+    "resizeMode": "contain",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/splash.gif",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#ffffff",
+      "android": {
+        "image": "./assets/splash.gif",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff"
+      },
+      "ios": {
+        "image": "./assets/splash.gif",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff"
+      }
     },
     "updates": {
       "fallbackToCacheTimeout": 0

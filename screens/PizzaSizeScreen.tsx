@@ -16,11 +16,12 @@ import { Store } from "redux";
 
 import SizeButtons from "../components/SizeButtons";
 import ModalSwitch from "../components/modals/ModalSwitch";
-import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaBySize } from "../services/Pizza.service";
 import AppText from "../components/Buttons/AppText";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import AnimatedLottieView from "lottie-react-native";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const [state, setState] = useState("size");
@@ -42,24 +43,29 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const pizzaArray = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
+
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const handlePizzaSize = (value: any) => {
+    setLoading(true);
     if (value.size == "Small" && pizzaArray.length > 0) {
       const currentPizza = pizzaArray[0];
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
           if (!response?.success && response.status == 500) {
+            setLoading(false);
             setNetworkError(true);
             return;
           }
           if (!response?.success) {
+            setLoading(false);
             setShowError(true);
             setErrorMessage("error while canceling order");
             return;
           }
           if (response?.success) {
+            setLoading(false);
             setPizzaPriceSize(value);
 
             const newPizza = response.content.pizzas;
@@ -83,15 +89,18 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
           if (!response?.success && response.status == 500) {
+            setLoading(false);
             setNetworkError(true);
             return;
           }
           if (!response?.success) {
+            setLoading(false);
             setShowError(true);
             setErrorMessage("error while canceling order");
             return;
           }
           if (response.success) {
+            setLoading(false);
             setPizzaPriceSize(value);
 
             const newPizza = response.content.pizzas;
@@ -103,11 +112,13 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                 payload: { currentPizza, newPizza },
               });
             } catch (error) {
+              setLoading(false);
               console.log("error redux store", error);
             }
           }
         })
         .catch((error) => {
+          setLoading(false);
           console.log(error);
         });
     }
@@ -116,15 +127,18 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
           if (!response?.success && response.status == 500) {
+            setLoading(false);
             setNetworkError(true);
             return;
           }
           if (!response?.success) {
+            setLoading(false);
             setShowError(true);
             setErrorMessage("problème lors de l'annulation de la commande");
             return;
           }
           if (response.success) {
+            setLoading(false);
             setPizzaPriceSize(value);
 
             const newPizza = response.content.pizzas;
@@ -140,6 +154,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
           }
         })
         .catch((error) => {
+          setLoading(false);
           console.log(error);
         });
     }
@@ -159,7 +174,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
     } else {
       setSelectedPizza({});
     }
-  }, [networkError , isFocused]);
+  }, [networkError, isFocused]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -173,7 +188,11 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         ) : null}
         <View style={{ height: "90%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-          <HomeHeader showTotal={false} setModelHiddenAddress={setModelHiddenAddress} setModalSwitch={setModalSwitch} />
+            <HomeHeader
+              showTotal={false}
+              setModelHiddenAddress={setModelHiddenAddress}
+              setModalSwitch={setModalSwitch}
+            />
           </View>
           <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead
@@ -181,6 +200,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View>
+
           <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
@@ -188,9 +208,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               sellingType={sellingType}
               screenName="PizzaSize"
             />
-            <View style={{ height: "5%", width: "100%" }}>
-             
-            </View>
+            <View style={{ height: "5%", width: "100%" }}></View>
             <View style={styles.viewImage}>
               <View
                 style={{
@@ -220,8 +238,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                     style={[
                       pizzaPriceSize.size == "Small"
                         ? {
-                            height: windowHeight * 0.20,
-                            width: windowHeight * 0.20,
+                            height: windowHeight * 0.2,
+                            width: windowHeight * 0.2,
                           }
                         : pizzaPriceSize.size == "Medium"
                         ? {
@@ -255,33 +273,32 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                 handlePizzaSize={handlePizzaSize}
               />
             </View>
-             <View style={{width : "100%" , paddingHorizontal : 15}}>
-              
-            <AppButton
-              onPress={() => navigation.navigate("PizzaTopping")}
-              title={"Continuer au ingredients"}
-              textColor={
-                sellingType == "delivery"
-                  ? themeColors.whiteColor
-                  : themeColors.whiteColor
-              }
-              fontSize={16}
-              fontWeigth={600}
-              style={[
-                sellingType == "delivery"
-                  ? {
-                      backgroundColor: themeColors.btnGreen,
-                      borderColor: themeColors.btnGreen,
-                    }
-                  : {
-                      backgroundColor: themeColors.btnGreen,
-                      borderColor: themeColors.btnGreen,
-                    },
-                styles.startBtn,
-              ]}
-              width="49%"
-            />
-             </View>
+            <View style={{ width: "100%", paddingHorizontal: 15 }}>
+              <AppButton
+                onPress={() => navigation.navigate("PizzaTopping")}
+                title={"Continuer au ingredients"}
+                textColor={
+                  sellingType == "delivery"
+                    ? themeColors.whiteColor
+                    : themeColors.whiteColor
+                }
+                fontSize={16}
+                fontWeigth={600}
+                style={[
+                  sellingType == "delivery"
+                    ? {
+                        backgroundColor: themeColors.btnGreen,
+                        borderColor: themeColors.btnGreen,
+                      }
+                    : {
+                        backgroundColor: themeColors.btnGreen,
+                        borderColor: themeColors.btnGreen,
+                      },
+                  styles.startBtn,
+                ]}
+                width="49%"
+              />
+            </View>
           </View>
         </View>
       </View>
@@ -369,8 +386,7 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "space-between",
     alignItems: "flex-end",
-    marginTop : 10
-     
+    marginTop: 10,
   },
 
   sizesView: {
@@ -411,8 +427,8 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   startBtn: {
-    height: WINDOW_HEIGHT * 0.075,
-    width : "100%",
+    height: WINDOW_HEIGHT * 0.065,
+    width: "100%",
     justifyContent: "center",
     alignSelf: "center",
     marginTop: 10,

@@ -34,7 +34,6 @@ const ContactWrapperCard = () => {
     const token = await getFromSecureStorage("token");
     getOrderById(state?.Order?.id, token)
       .then((response) => {
-        console.log("response", response);
 
         if (response.error) {
           return;
@@ -60,12 +59,10 @@ const ContactWrapperCard = () => {
           setDeliveredBy(data?.deliveredBy);
         }
 
-        console.log("order from socket", data);
       }
     });
     doGetOrderById();
   }, []);
-  console.log(deliveredByNumber);
 
   return (
     <View

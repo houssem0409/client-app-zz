@@ -47,12 +47,14 @@ const DefaultPizzaCommande = ({
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
-  const [showError , setShowError] = useState(false)
-  const [errorMessage , setErrorMessage] = useState("")
+  const [showError, setShowError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const startAnimation = () => {
     setAnimation(true);
     setTimeout(() => {
       setAnimation(false);
+      dosetMyQuantity(1);
+
       setModalHidden(false);
     }, 1000);
   };
@@ -77,15 +79,14 @@ const DefaultPizzaCommande = ({
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
-       
+
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          return;
+        }
         if (response.success) {
           setPizzaSize("Small");
 
@@ -103,15 +104,14 @@ const DefaultPizzaCommande = ({
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
-       
+
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          return;
+        }
         if (response.success) {
           setPizzaSize("Medium");
 
@@ -131,12 +131,11 @@ const DefaultPizzaCommande = ({
           setNetworkError(true);
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          return;
+        }
         if (response.success) {
           setPizzaSize("Large");
           response.content.pizzas.quantity = 1;
@@ -156,6 +155,7 @@ const DefaultPizzaCommande = ({
           type: "basketSlice/add",
           payload: { selectedPizza: objCopy },
         });
+        setPizzaSize("Medium");
         setModalHidden(false);
         navigation.navigate("PizzaTopping");
       } catch (error) {
@@ -168,6 +168,7 @@ const DefaultPizzaCommande = ({
     setPizzaSize("Medium");
     return () => {
       dosetMyQuantity(1);
+      setPizzaSize("Medium");
     };
   }, []);
 
@@ -250,28 +251,24 @@ const DefaultPizzaCommande = ({
                 <AppText
                   fontSize={16}
                   fontWeight={600}
-                  style={{ marginLeft: 5, alignSelf: "center"  }}
+                  style={{ marginLeft: 5, alignSelf: "center" }}
                 >
                   Quantité
                 </AppText>
 
                 <View style={styles.ViewPizzaQuantity}>
                   <Pressable>
-                    {/* <IconMoins
-                    name="ios-remove-circle"
-                    size={24}
-                    color={"#FEBF3F"}            
-                            disabled={myQuantity == 1 ? true : false}
-                    style={{ overflow:"hidden"}}
-                    onPress={() => dosetMyQuantity(myQuantity - 1)}
-                  /> */}
                     <MinusImg
                       disabled={myQuantity == 1 ? true : false}
                       onPress={() => dosetMyQuantity(myQuantity - 1)}
                     />
                   </Pressable>
 
-                  <AppText fontSize={18} fontWeight={700} style={{width : 20 , textAlign : "center"}}>
+                  <AppText
+                    fontSize={18}
+                    fontWeight={700}
+                    style={{ width: 20, textAlign: "center" }}
+                  >
                     {myQuantity}
                   </AppText>
 
@@ -291,7 +288,6 @@ const DefaultPizzaCommande = ({
                 <Pressable style={styles.smallMediumLargebtn}>
                   <Pressable
                     testID="S-btn-test-id"
-                    hitSlop={20}
                     onPress={() => doGetSmallType()}
                     style={[
                       pizzaSize == "Small" && {
@@ -315,7 +311,6 @@ const DefaultPizzaCommande = ({
                   </Pressable>
                   <Pressable
                     testID="M-btn-test-id"
-                    hitSlop={20}
                     onPress={() => doGetMediumType()}
                     style={[
                       pizzaSize == "Medium" && {
@@ -339,7 +334,6 @@ const DefaultPizzaCommande = ({
                   </Pressable>
                   <Pressable
                     testID="L-btn-test-id"
-                    hitSlop={10}
                     onPress={() => doGetLargeType()}
                     style={[
                       pizzaSize == "Large" && {
@@ -378,12 +372,12 @@ const DefaultPizzaCommande = ({
             </View>
             <View
               style={{
-                height: "25%",
+                height : "40%",
                 width: "100%",
                 justifyContent: "flex-start",
                 alignItems: "center",
                 backgroundColor: "#FFF5E1",
-                paddingTop: 20,
+                paddingVertical : 10
               }}
             >
               <View style={styles.priceView}>
@@ -409,12 +403,12 @@ const DefaultPizzaCommande = ({
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "70%",
+    marginTop: "65%",
     width: "98%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: "75%",
-    borderRadius: 12,
+    height: WINDOW_HEIGHT * 0.75,
+    borderRadius: 15,
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
     backgroundColor: "white",

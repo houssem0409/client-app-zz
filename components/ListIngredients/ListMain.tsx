@@ -7,6 +7,8 @@ import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
+import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -15,17 +17,26 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListMeats, setNewListMeats] = useState<Topping[]>([]);
   const [showError, setShowError] = useState<Boolean>(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const doGetListCheese = () => {
+    if (newListMeats.length > 0) {
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     getListIngrediant("meat")
       .then((response) => {
-        if(!response.success && response.status == 500){
-          setNetworkError(true)
-          return
+        if (!response.success && response.status == 500) {
+          setLoading(false);
+          setNetworkError(true);
+          return;
         }
         if (response.success) {
+          setLoading(false);
           response.content.map((meat: Topping) => {
             meat.quantity = 0;
           });
@@ -33,9 +44,13 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
         getQuantityFromStore(state, response.content);
       })
       .catch((error) => {
+        setLoading(false);
         setShowError(true);
         setErrorMessage(error.message);
         console.log(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
   const state = useSelector(
@@ -59,7 +74,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   useEffect(() => {
     doGetListCheese();
-  }, [state , networkError]);
+  }, [state, networkError]);
   return (
     <ScrollView
       showsHorizontalScrollIndicator={false}
@@ -69,28 +84,50 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
         alignContent: "space-between",
       }}
     >
-      <View style={styles.container}>
-        {newListMeats.length > 0 ? (
-          newListMeats?.map((c: Topping, index: any) => (
-            <View key={index}>
-              <Pressable
-                testID="item-test"
-                key={index}
-                onPress={() => setClickedCheese(c)}
-              >
-                <MainIngredientCard
+      {loading ? (
+        <View
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            width: WINDOW_WIDTH,
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "100%",
+              height: "50%",
+              justifyContent: "center",
+            }}
+          />
+        </View>
+      ) : (
+        <View style={styles.container}>
+          {newListMeats.length > 0 ? (
+            newListMeats?.map((c: Topping, index: any) => (
+              <View key={index}>
+                <Pressable
+                  testID="item-test"
                   key={index}
-                  props={c}
-                  clickedCheese={clickedCheese}
-                  setClickedCheese={setClickedCheese}
-                />
-              </Pressable>
-            </View>
-          ))
-        ) : (
-          <View style={{height : "100%"}}></View>
-        )}
-      </View>
+                  onPress={() => setClickedCheese(c)}
+                >
+                  <MainIngredientCard
+                    key={index}
+                    props={c}
+                    clickedCheese={clickedCheese}
+                    setClickedCheese={setClickedCheese}
+                  />
+                </Pressable>
+              </View>
+            ))
+          ) : (
+            <View style={{ height: "100%" }}></View>
+          )}
+        </View>
+      )}
     </ScrollView>
   );
 };

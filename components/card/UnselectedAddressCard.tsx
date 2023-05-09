@@ -20,12 +20,10 @@ const UnselectedAddressCard = ({
   selectedAddress,
   setSelectedAddress,
 }: props) => {
-  console.log(addr);
 
   return (
     <Pressable
       style={styles.container}
-      // onPress={() => doUpdateStatusAddress(addr.id)}
       onPress={() => setSelectedAddress(addr?.id)}
     >
       <View

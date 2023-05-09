@@ -46,7 +46,6 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
   const CurrentLocation = useSelector(
     (state: Storage) => state.entities.locationSlice.user
   );
-  console.log(CurrentLocation, addressSelected);
 
   const calculDistance = () => {
     if (Boolean(addressSelected?.name)) {
@@ -57,7 +56,6 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
         currentStore.store.adresses.longtitude
       );
     } else if (Boolean(CurrentLocation?.latitude)) {
-      console.log(CurrentLocation);
 
       return distance(
         CurrentLocation.latitude,

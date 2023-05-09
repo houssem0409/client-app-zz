@@ -45,7 +45,6 @@ const DefaultPizzaList = ({
   };
 
   const pizzaClick = (item: Pizza) => {
-    console.log(item);
     if (item?.name == "PZZ_Start") {
       personaliserAction(item);
       return;

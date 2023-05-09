@@ -39,12 +39,15 @@ const ModalPayementPermission = ({
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
-  const statusUser = useSelector(
+  const stateOrder = useSelector(
+    (state: Storage) => state.entities.invoiceSlice.product.order
+  );  const statusUser = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
+console.log("state ===>" , stateOrder.Order.orderNumber );
 
   const transferMoney = async () => {
     try {
@@ -81,6 +84,8 @@ const ModalPayementPermission = ({
           senderPrivateKey: privateKey,
           receiverPublicKey: reciverPublicKey,
           amount: amount,
+          transactionId : state?.[0]?.id,
+          note : `ZZ_Payement__${stateOrder?.Order?.orderNumber}`
         },
         token
       )
@@ -109,6 +114,7 @@ const ModalPayementPermission = ({
           console.log("catch tarnsfer money error", error);
         });
     } finally {
+      setValidation(false);
       setPayementSuccess(true);
       setTimeout(() => {
         navigation.navigate("Commandes", {
@@ -140,8 +146,8 @@ const ModalPayementPermission = ({
           {
             order: {
               Client: {
-                FullName: profileInfo.phoneNumber
-                  ? profileInfo.phoneNumber
+                FullName: profileInfo?.FullName
+                  ? profileInfo?.FullName
                   : "client",
                 phoneNumber: profileInfo.phoneNumber,
                 address: {
@@ -361,7 +367,7 @@ const ModalPayementPermission = ({
               fontSize={16}
               style={{
                 alignSelf: "center",
-                marginBottom : 15
+                marginBottom: 15,
               }}
             >
               Confirmation de la commande
@@ -386,7 +392,7 @@ const ModalPayementPermission = ({
                 alignSelf: "center",
                 justifyContent: "center",
                 textAlign: "center",
-                marginBottom : 10
+                marginBottom: 10,
               }}
               fontSize={16}
               fontWeight={400}

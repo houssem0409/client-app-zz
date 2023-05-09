@@ -7,6 +7,8 @@ import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
+import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -16,14 +18,23 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
+  const [loading, setLoading] = useState(false);
+
   const doGetListCheese = () => {
+    if (newListVegtables.length > 0) {
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     getListIngrediant("vegtables")
       .then((response) => {
-        if(!response.success && response.status == 500){
-          setNetworkError(true)
-          return
+        if (!response.success && response.status == 500) {
+          setLoading(false);
+          setNetworkError(true);
+          return;
         }
         if (response.success) {
+          setLoading(false);
           response.content.map((vegtable: Topping) => {
             vegtable.quantity = 0;
           });
@@ -31,7 +42,11 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
         getQuantityFromStore(state, response.content);
       })
       .catch((error) => {
+        setLoading(false);
         console.log(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
   const state = useSelector(
@@ -70,28 +85,50 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
         alignContent: "space-between",
       }}
     >
-      <View style={styles.container}>
-        {newListVegtables.length > 0 ? (
-          newListVegtables?.map((c: Topping, index: any) => (
-            <View key={index}>
-              <Pressable
-                testID="item-test"
-                key={index}
-                onPress={() => setClickedCheese(c)}
-              >
-                <LegumeCard
+      {loading ? (
+        <View
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            width: WINDOW_WIDTH,
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "100%",
+              height: "50%",
+              justifyContent: "center",
+            }}
+          />
+        </View>
+      ) : (
+        <View style={styles.container}>
+          {newListVegtables.length > 0 ? (
+            newListVegtables?.map((c: Topping, index: any) => (
+              <View key={index}>
+                <Pressable
+                  testID="item-test"
                   key={index}
-                  props={c}
-                  clickedCheese={clickedCheese}
-                  setClickedCheese={setClickedCheese}
-                />
-              </Pressable>
-            </View>
-          ))
-        ) : (
-          <View style={{height : "100%"}}></View>
-        )}
-      </View>
+                  onPress={() => setClickedCheese(c)}
+                >
+                  <LegumeCard
+                    key={index}
+                    props={c}
+                    clickedCheese={clickedCheese}
+                    setClickedCheese={setClickedCheese}
+                  />
+                </Pressable>
+              </View>
+            ))
+          ) : (
+            <View style={{ height: "100%" }}></View>
+          )}
+        </View>
+      )}
     </ScrollView>
   );
 };

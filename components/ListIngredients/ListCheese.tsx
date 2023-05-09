@@ -7,6 +7,8 @@ import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
+import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -17,23 +19,37 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
+  const [loading, setLoading] = useState(false);
+
   const doGetListCheese = () => {
+    if(newListCheese.length > 0){
+      setLoading(false)
+    }else{
+
+      setLoading(true);
+    }
     getListIngrediant("cheese")
       .then((response) => {
-        if(!response.success && response.status == 500){
-          setNetworkError(true)
-          return
+        if (!response.success && response.status == 500) {
+          setLoading(false);
+          setNetworkError(true);
+          return;
         }
-       
+
         if (response.success) {
           response.content.map((cheese: Topping) => {
             cheese.quantity = 0;
           });
+          setLoading(false);
         }
         getQuantityFromStore(state, response.content);
       })
       .catch((error) => {
         console.log(error.message);
+        setLoading(false);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
   const state = useSelector(
@@ -69,30 +85,52 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
         alignContent: "space-between",
       }}
     >
-      <View style={styles.container}>
-        {newListCheese?.length > 0 ? (
-          newListCheese?.map((c: Topping, index: any) => (
-            <View key={index}>
-              <Pressable
-                testID="item-test"
-                key={index}
-                onPress={() => {
-                  setClickedCheese(c);
-                }}
-              >
-                <CheeseCard
+      {loading ? (
+        <View
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            width: WINDOW_WIDTH,
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "100%",
+              height: "50%",
+              justifyContent: "center",
+            }}
+          />
+        </View>
+      ) : (
+        <View style={styles.container}>
+          {newListCheese?.length > 0 ? (
+            newListCheese?.map((c: Topping, index: any) => (
+              <View key={index}>
+                <Pressable
+                  testID="item-test"
                   key={index}
-                  props={c}
-                  clickedCheese={clickedCheese}
-                  setClickedCheese={setClickedCheese}
-                />
-              </Pressable>
-            </View>
-          ))
-        ) : (
-          <View style={{height : "100%"}}></View>
-        )}
-      </View>
+                  onPress={() => {
+                    setClickedCheese(c);
+                  }}
+                >
+                  <CheeseCard
+                    key={index}
+                    props={c}
+                    clickedCheese={clickedCheese}
+                    setClickedCheese={setClickedCheese}
+                  />
+                </Pressable>
+              </View>
+            ))
+          ) : (
+            <View style={{ height: "100%" }}></View>
+          )}
+        </View>
+      )}
     </ScrollView>
   );
 };

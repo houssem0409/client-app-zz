@@ -278,7 +278,6 @@ const OrderStatusWrapperCard = ({ cancelled, setCancelled ,  LastStatus , setLas
     });
   }, []);
 
-  console.log("ffffffffffffff", LastStatus);
   return (
     <View>
       {cancelled != undefined ? (

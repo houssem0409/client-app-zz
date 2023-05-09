@@ -11,7 +11,6 @@ type DataFromFetchType = {
 };
 
 export const getVerifNetwork = (): Promise<DataFromFetchType> => {
-  console.log("tyesss");
   
     return fetch(`${API}/Pizza/Catalogue`, {
       method: "GET",

@@ -11,11 +11,14 @@ import IconExclamation from "react-native-vector-icons/AntDesign";
 
 import IconSlider from "react-native-vector-icons/MaterialIcons";
 import { Text } from "react-native";
-import { useSelector } from "react-redux";
 import { NavigationContext } from "@react-navigation/native";
 import { quantityInBasket } from "../utils";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { getSolde } from "../services/User.service";
+import { useSelector, useStore } from "react-redux";
+import { Store } from "redux";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
@@ -27,8 +30,35 @@ export default function TabNavigation() {
   );
   const navigation: any = React.useContext(NavigationContext);
   const [auth, setAuth] = React.useState<boolean>();
+  const store = useStore() as Store;
 
-  React.useEffect(() => {}, []);
+    const gettWalletSolde = async () => {
+    const publicKey = await getFromSecureStorage("publicKey");
+    const token = await getFromSecureStorage("token");
+    getSolde({ publicKey: publicKey }, token)
+      .then((response) => {
+        if (response.success) {
+          const sold = response.content.sold;
+
+          try {
+            store.dispatch({
+              type: "walletSlice/setSolde",
+              payload: sold,
+            });
+          } catch (error) {
+            console.log("errorrrr --------------", error);
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
+  };
+
+  React.useEffect(() => {
+    gettWalletSolde();
+  }, []);
+
 
   const stateAccount = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status

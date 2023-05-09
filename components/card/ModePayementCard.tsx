@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
 import AppButton from "../Buttons/AppButton";
 import { NavigationContext } from "@react-navigation/native";
+import { RadioButton } from "react-native-paper";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -17,6 +18,7 @@ interface props {
 const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   const [totalCoast, setTotalCoast] = useState<number>(0);
   const navigation: any = React.useContext(NavigationContext);
+  const [checked, setChecked] = React.useState("first");
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const stateStatus = useSelector(
@@ -30,7 +32,6 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
       setTotalCoast(totalPrice(state));
     }
   }, [state]);
-  console.log("sssss", sold);
 
   const cashPay = () => {
     setModePayement(true);
@@ -38,6 +39,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   const walletPay = () => {
     setModePayement(false);
   };
+  
 
   return (
     <View>
@@ -69,9 +71,10 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
               </AppText>
             </View>
             <View style={styles.iconContainer}>
-              <Image
-                style={{ height: "60%", width: "60%", resizeMode: "contain" }}
-                source={require("./../../assets/noun-wallet-icon.png")}
+              <RadioButton
+                value="first"
+                status={!modePayement ? "checked" : "unchecked"}
+                onPress={() => setChecked("first")}
               />
             </View>
           </Pressable>
@@ -100,9 +103,10 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
               </AppText>
             </View>
             <View style={styles.iconContainer}>
-              <Image
-                style={{ height: "60%", width: "60%", resizeMode: "contain" }}
-                source={require("./../../assets/noun-wallet-icon.png")}
+            <RadioButton
+                value="first"
+                status={!modePayement ? "checked" : "unchecked"}
+                onPress={() => setChecked("first")}
               />
             </View>
           </Pressable>
@@ -132,10 +136,11 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             </AppText>
           </View>
           <View style={styles.iconContainer}>
-            <Image
-              style={{ height: "60%", width: "60%", resizeMode: "contain" }}
-              source={require("./../../assets/give-money.png")}
-            />
+          <RadioButton
+                value="first"
+                status={modePayement ? "checked" : "unchecked"}
+                onPress={() => setChecked("first")}
+              />
           </View>
         </Pressable>
       </View>

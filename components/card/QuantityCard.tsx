@@ -4,8 +4,8 @@ import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
 import { useSelector, useStore } from "react-redux";
-import MinusImg from "./../../assets/MinusIconG.svg";
-import PlusImg from "./../../assets/PlusIconG.svg";
+import MinusImg from "./../../assets/MinusIconCheese.svg";
+import PlusImg from "./../../assets/PlusIconCheese.svg";
 import { Store } from "redux";
 import { useEffect } from "react";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
@@ -54,52 +54,19 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
   }, []);
   return (
     <View testID="Quantity-card-container-test-id" style={styles.number}>
-      {/* <AppButton
-        disabled={myQuantity == 1 ? true : false}
-        testID="Quantity-card-minus-btn-test-id"
-        onPress={() => minusPress()}
-        title={"-"}
-        color={themeColors.primaryGray}
-        textColor={themeColors.TextColor}
-        fontSize={18}
-        fontWeigth={700}
-        style={[
-          sellingType == "delivery"
-            ? { backgroundColor: "#F6F2DD" }
-            : { backgroundColor: "#F6F2DD" },
-          styles.moinsBtn,
-        ]}
-        width="49%"
-      /> */}
       <MinusImg
         disabled={myQuantity == 1 ? true : false}
         testID="Quantity-card-minus-btn-test-id"
         onPress={() => minusPress()}
       />
       <AppText
-        fontSize={48}
+        fontSize={28}
         fontWeight={600}
-        style={{ marginHorizontal: 15  , lineHeight : 58 , textAlign : "center" }}
+        style={{ marginHorizontal: 15, lineHeight: 58, textAlign: "center" }}
       >
         {myQuantity}
       </AppText>
       <PlusImg onPress={() => plusPress()} />
-      {/* <AppButton
-        testID="Quantity-card-maximus-btn-test-id"
-        onPress={() => plusPress()}
-        title={"+"}
-        color={themeColors.primaryColor}
-        textColor={themeColors.TextColor}
-        fontSize={18}
-        fontWeigth={700}
-        style={[
-          sellingType == "delivery"
-            ? { backgroundColor: "#F6F2DD" }
-            : { backgroundColor: "#F6F2DD" },
-          styles.moinsBtn,
-        ]}
-        width="49%"
-      /> */}
     </View>
   );
 };
@@ -112,16 +79,14 @@ const styles = StyleSheet.create({
     width: "30%",
   },
   number: {
-    height: 50,
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",
     alignItems: "center",
-    marginTop : 30
   },
   moinsBtn: {
-    height: 30,
-    width: 30,
+    height: 28,
+    width: 28,
     borderRadius: 500,
     alignItems: "center",
     justifyContent: "center",

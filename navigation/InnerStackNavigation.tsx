@@ -61,10 +61,8 @@ export function Root() {
 export const RootPizzaCycle = ({selling} : any) => {
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
   React.useContext(TodoContext) as TodoContextType;
-  console.log("selling type ====>",sellingType);
   const isFocused = useIsFocused();
   const [initialRouteName , setInitialRouteName] = useState('Home')
-console.log("initialRouteName      =====>" , initialRouteName);
 
   useEffect(() => {
     if(sellingType == "delivery"){

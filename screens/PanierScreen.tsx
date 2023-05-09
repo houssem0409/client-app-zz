@@ -93,15 +93,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
   };
-  console.log("shquxisdxu *********************", validPayement);
 
   const status = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
   const isFocused = useIsFocused();
-
-  console.log(distanceToStore);
 
   const doGetProfileInfo = async (): Promise<void> => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -235,7 +232,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   navigation.navigate("Commandes", {
                     screen: "AcceptedScreen",
                   });
-                }, 3000);
+                }, 2000);
               }
             }
           })
@@ -320,7 +317,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     },
                     { fromWhere: "Panier" }
                   );
-                }, 3000);
+                }, 2000);
               }
             }
           })
@@ -332,8 +329,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       return;
     }
   };
-
-  console.log(payementSuccess);
 
   const orderWithoutWallet = async (): Promise<void> => {
     if (statusUser == "") {
@@ -356,8 +351,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           {
             order: {
               Client: {
-                FullName: profileInfo.phoneNumber
-                  ? profileInfo.phoneNumber
+                FullName: profileInfo.FullName
+                  ? profileInfo.FullName
                   : "client",
                 phoneNumber: profileInfo.phoneNumber,
                 address: {
@@ -430,7 +425,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     screen: "AcceptedScreen",
                     params: { fromWhere: "Panier" },
                   });
-                }, 3000);
+                }, 2000);
               }
             }
           })
@@ -516,7 +511,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   navigation.navigate("Commandes", {
                     screen: "AcceptedScreen",
                   });
-                }, 3000);
+                }, 2000);
               }
             }
           })

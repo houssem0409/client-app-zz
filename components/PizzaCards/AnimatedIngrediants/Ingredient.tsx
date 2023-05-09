@@ -7,6 +7,7 @@ import {
   MIN_RADIUS,
   MAX_RADIUS,
   PIZZA_SIZE,
+  PIZZA_SIZE_HEIGHT,
 } from "../../../config/animation";
 
 interface IngredientProps {
@@ -32,8 +33,10 @@ const Ingredient = ({
   const theta = (index * 2 * Math.PI) / total;
   const { x, y } = polar2Canvas(
     { radius, theta },
-    { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE / 2.4 - height / 3 }
+    { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE_HEIGHT / 9 - height / 3 }
   );
+  console.log("xy ===>" , x , y);
+  
 
   const side1 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
   const side2 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;

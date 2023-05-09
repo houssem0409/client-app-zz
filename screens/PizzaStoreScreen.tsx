@@ -5,7 +5,7 @@ import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 // import SVGImg from "./../assets/pizza.svg";
-import MapView, { Marker } from "react-native-maps";
+import MapView, { Marker, Polyline } from "react-native-maps";
 import IconCircle from "react-native-vector-icons/FontAwesome";
 import CardStore from "../components/card/CardStore";
 import { useCallback, useMemo } from "react";
@@ -16,6 +16,7 @@ import { getAllStores } from "../services/Store.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import { useSelector } from "react-redux";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
@@ -81,6 +82,40 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   }, [isFocused, networkError]);
 
   console.log("initioal ==> ", initialRegionMap);
+  const addressSelected = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
+  const CurrentLocation = useSelector(
+    (state: Storage) => state.entities.locationSlice.user
+  );
+  const coordinatesTrack = (currentStore: any) => {
+    if (Boolean(addressSelected?.name)) {
+      return [
+        {
+          latitude: addressSelected.latitude,
+          longitude: addressSelected.longtitude,
+        },
+        {
+          latitude: currentStore.store.adresses.latitude,
+          longitude: currentStore.store.adresses.longtitude,
+        },
+      ];
+    } else if (Boolean(CurrentLocation?.latitude)) {
+      return [
+        {
+          latitude: CurrentLocation.latitude,
+          longitude: CurrentLocation.longtitude,
+        },
+        {
+          latitude: currentStore.store.adresses.latitude,
+          longitude: currentStore.store.adresses.longtitude,
+        },
+      ];
+    } else {
+      return [];
+    }
+  };
+  useEffect(() => {}, []);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -108,26 +143,33 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               {storeList.length > 0 ? (
                 storeList.map((store, index) => {
                   return (
-                    <Marker
-                      key={index}
-                      coordinate={{
-                        latitude: store?.store?.adresses?.latitude,
-                        longitude: store?.store?.adresses?.longtitude,
-                      }}
-                      title={store?.store?.name}
-                      description={store?.store?.adresses?.name}
-                      pinColor="green"
-                      style={{ height: 20, width: 20 }}
-                    >
-                      <Image
-                        source={require("./../assets/pin-store.png")}
-                        style={{
-                          height: "100%",
-                          width: "100%",
-                          resizeMode: "contain",
+                    <View>
+                      <Marker
+                        key={index}
+                        coordinate={{
+                          latitude: store?.store?.adresses?.latitude,
+                          longitude: store?.store?.adresses?.longtitude,
                         }}
+                        title={store?.store?.name}
+                        description={store?.store?.adresses?.name}
+                        pinColor="green"
+                        style={{ height: 20, width: 20 }}
+                      >
+                        <Image
+                          source={require("./../assets/pin-store.png")}
+                          style={{
+                            height: "100%",
+                            width: "100%",
+                            resizeMode: "contain",
+                          }}
+                        />
+                      </Marker>
+                      <Polyline
+                        coordinates={coordinatesTrack(store)}
+                        strokeWidth={4}
+                        strokeColor="#edaabb"
                       />
-                    </Marker>
+                    </View>
                   );
                 })
               ) : (

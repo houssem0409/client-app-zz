@@ -13,6 +13,8 @@ type tranferProps = {
   senderPrivateKey: string;
   receiverPublicKey: string;
   amount: number;
+  transactionId? : string;
+  note? : string
 };
 export const getAllStores = (): Promise<DataFromFetchType> => {
   return fetch(`${API}/all/pizza-stores`, {
@@ -40,6 +42,7 @@ export const getAllStores = (): Promise<DataFromFetchType> => {
 export const transferToStore = (
   data: tranferProps,
   token: string
+
 ): Promise<DataFromFetchType> => {
   return fetch(`${API}/wallet/transfer`, {
     method: "POST",

@@ -96,7 +96,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response) => {
-      console.log("response ===>", response);
 
       setSelectedAddress({
         name: response.results[0].formatted_address.substring(1, 45),
@@ -140,7 +139,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       });
   };
 
-  console.log(selectedAddress);
 
   const doGetLocation = () => {
     getLocation().then((res) => {
@@ -235,9 +233,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
-  console.log(selectedAddress?.name, addressStore?.name);
 
-  console.log("s", stateStatus);
 
   return (
     <View>

@@ -89,8 +89,7 @@ interface props {
 }
 
 const Facture = ({ order, setModalHidden }: props) => {
-   console.log(order?.order?.Order?.id);
-   console.log(order?.order?.Order?.isPaid);
+
    
   const printToFile = async () => {
     const { uri } = await Print.printToFileAsync({
