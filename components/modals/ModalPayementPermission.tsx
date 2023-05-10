@@ -12,11 +12,11 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { Props } from "react-native-confirmation-code-field/esm/CodeField";
-import { addOrder } from "../../services/Order.service";
+import { addOrder, addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { totalPrice } from "../../utils";
 import { transferToStore } from "../../services/Store.service";
-
+import Geocoder from "react-native-geocoding";
 interface props {
   setValidation: (arg: boolean) => void;
   transfer: () => void;
@@ -41,298 +41,124 @@ const ModalPayementPermission = ({
   );
   const stateOrder = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
-  );  const statusUser = useSelector(
+  );
+  const statusUser = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
-console.log("state ===>" , stateOrder.Order.orderNumber );
 
-  const transferMoney = async () => {
-    try {
-      const publicKey = await getFromSecureStorage("publicKey");
-      const privateKey = await getFromSecureStorage("privateKey");
-      const amount = totalPrice(state);
-      const reciverPublicKey = shortestLoaction?.publicKey;
-      const token = await getFromSecureStorage("token");
-      if (
-        !Boolean(shortestLoaction?.publicKey) ||
-        !Boolean(shortestLoaction?.store.phoneNumber)
-      ) {
-        setErrorState(true);
-        setErrorMessage("manque store info!");
-        return;
-      }
-      if (!Boolean(profileInfo?.phoneNumber)) {
-        setErrorState(true);
-        setErrorMessage("Vous n'etes pas connecter!");
-        return;
-      }
-      if (!Boolean(profileInfo?.phoneNumber)) {
-        setErrorState(true);
-        setErrorMessage("Vous n'etes pas connecter!");
-        return;
-      }
-      if (sellingType == "delivery" && distanceToStore > 14) {
-        setErrorZone(true);
-        return;
-      }
-      transferToStore(
-        {
-          senderPublicKey: publicKey,
-          senderPrivateKey: privateKey,
-          receiverPublicKey: reciverPublicKey,
-          amount: amount,
-          transactionId : state?.[0]?.id,
-          note : `ZZ_Payement__${stateOrder?.Order?.orderNumber}`
-        },
-        token
-      )
-        .then((response) => {
-          if (response.error) {
-            setErrorState(true);
-            setErrorMessage(response?.error?.message);
-            return;
-          }
-          if (!response?.success && response.status == 500) {
-            setNetworkError(true);
-            return;
-          }
-          if (!response?.success) {
-            setErrorState(true);
-            setErrorMessage("error while canceling order");
-            return;
-          }
-          if (!response.success) {
-            setNetworkError(true);
-            setErrorMessage(response?.message);
-            return;
-          }
-        })
-        .catch((error) => {
-          console.log("catch tarnsfer money error", error);
-        });
-    } finally {
-      setValidation(false);
-      setPayementSuccess(true);
-      setTimeout(() => {
-        navigation.navigate("Commandes", {
-          screen: "AcceptedScreen",
-          params: { fromWhere: "Panier" },
-        });
-      }, 3000);
-    }
-  };
+  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const store = useStore() as Store;
-  const orderWithoutWallet = async (): Promise<void> => {
-    if (statusUser == "") {
-      setErrorState(true);
-      setErrorMessage("vous devez connecter !");
-      navigation.navigate("Login");
 
-      return;
-    }
+  const addOrderWithWallet = async () => {
+    const token = await getFromSecureStorage("token");
+    const publicKey = await getFromSecureStorage("publicKey");
+    const privateKey = await getFromSecureStorage("privateKey");
+    addOrderWithPayement(
+      {
+        order: {
+          Client: {
+            FullName:
+              typeof profileInfo?.FullName != "undefined"
+                ? profileInfo?.FullName
+                : "client",
+            phoneNumber: profileInfo.phoneNumber,
+            address: {
+              name: selectedAddress?.name,
+              latitude: selectedAddress?.latitude,
+              longtitude: selectedAddress?.longtitude,
+            },
+          },
+          Store: {
+            name:
+              sellingType == "delivery"
+                ? shortestLoaction?.store?.phoneNumber
+                : currentStore?.store?.name,
+            phoneNumber:
+              sellingType == "delivery"
+                ? shortestLoaction?.store?.phoneNumber
+                : currentStore?.store?.phoneNumber,
+          },
+          OrderType: sellingType,
+          deliveryFees:
+            sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
+          totalCost: totalPrice(state).toFixed(3),
+          Status: "NOTASSIGNED",
+          isPaid: false,
+        },
 
-    if (state.length > 0) {
-      if (sellingType == "delivery") {
-        if (distanceToStore > 14) {
-          setErrorZone(true);
+        orderLine: { product: state },
+        publicKey: publicKey,
+        privateKey: privateKey,
+      },
+      token
+    )
+      .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setValidation(false);
+          setNetworkError(true);
           return;
         }
-        const token = await getFromSecureStorage("token");
+        if (!response?.success) {
+          setValidation(false);
+          setErrorState(true);
+          setErrorMessage(response?.message);
+          return;
+        }
 
-        addOrder(
-          {
-            order: {
-              Client: {
-                FullName: profileInfo?.FullName
-                  ? profileInfo?.FullName
-                  : "client",
-                phoneNumber: profileInfo.phoneNumber,
-                address: {
-                  name: selectedAddress?.name,
-                  latitude: selectedAddress?.latitude,
-                  longtitude: selectedAddress?.longtitude,
-                },
-              },
-              Store: {
-                name: shortestLoaction?.store?.name,
-                phoneNumber: shortestLoaction?.store?.phoneNumber,
-              },
-              OrderType: "delivery",
-              deliveryFees: distanceToStore > 7 ? 7 : 3,
-              totalCost: totalPrice(state).toFixed(3),
-              Status: "NOTASSIGNED",
-              isPaid: false,
-            },
+        if (response?.success) {
+          const order = response?.content;
 
-            orderLine: { product: state },
-          },
-          token
-        )
-          .then((response) => {
-            if (response.error) {
-              setErrorState(true);
-              setErrorMessage(response?.error?.message);
-              return;
-            }
+          setPayementSuccess(true);
+          
+          try {
+            store.dispatch({
+              type: "invoiceSlice/setInvoice",
+              payload: { order },
+            });
+          } catch (error) {
+            console.log(
+              "errorrrr ------------------------------------",
+              error
+            );
+          }
+          try {
+            store.dispatch({
+              type: "orderSlice/delete",
+              payload: { selectedPiza: {} },
+            });
+          } catch (error) {
+            console.log(
+              "errorrrr ------------------------------------",
+              error
+            );
+          }
+          setValidation(false)
+          setTimeout(() => {
+            navigation.navigate("Commandes", {
+              screen: "AcceptedScreen",
+              params: { fromWhere: "Panier" },
+            });
+           
+          }, 2000);
+        }
+      })
+      .catch((error) => {
+        setValidation(false);
+        setErrorState(true);
+        setErrorMessage("erreur de serveur");
 
-            if (!response?.success && response.status == 500) {
-              setNetworkError(true);
-              return;
-            }
-            if (!response?.success) {
-              setErrorState(true);
-              setErrorMessage("error while canceling order");
-              return;
-            }
-
-            if (response?.success) {
-              const order = response?.content;
-
-              // setSuccessOrder(true);
-              try {
-                store.dispatch({
-                  type: "invoiceSlice/setInvoice",
-                  payload: { order },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "orderSlice/delete",
-                  payload: { selectedPiza: {} },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              } finally {
-                transferMoney();
-                setPayementSuccess(true);
-                setValidation(false);
-                setTimeout(() => {
-                  navigation.navigate("Commandes", {
-                    screen: "AcceptedScreen",
-                    params: { fromWhere: "Panier" },
-                  });
-                }, 3000);
-              }
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-          })
-          .finally(() => {
-            setValidation(false);
-          });
-      } else {
-        const token = await getFromSecureStorage("token");
-
-        addOrder(
-          {
-            order: {
-              Client: {
-                FullName:
-                  typeof profileInfo?.FullName != "undefined"
-                    ? profileInfo?.FullName
-                    : "client",
-                phoneNumber: profileInfo.phoneNumber,
-                address: {
-                  name: selectedAddress?.name,
-                  latitude: selectedAddress?.latitude,
-                  longtitude: selectedAddress?.longtitude,
-                },
-              },
-              Store: {
-                name: currentStore?.store?.name,
-                phoneNumber: currentStore?.store?.phoneNumber,
-              },
-              OrderType: "pickup",
-              deliveryFees: 0,
-              totalCost: totalPrice(state).toFixed(3),
-              Status: "NOTASSIGNED",
-              isPaid: false,
-            },
-
-            orderLine: { product: state },
-          },
-          token
-        )
-          .then((response) => {
-            const order = response?.content;
-            if (response.error) {
-              setErrorState(true);
-              setErrorMessage(response?.error?.message);
-              return;
-            }
-            if (!response?.success && response.status == 500) {
-              setNetworkError(true);
-              return;
-            }
-            if (!response?.success) {
-              setErrorState(true);
-              setErrorMessage("error while canceling order");
-              return;
-            }
-            if (response?.success) {
-              setSuccessOrder(true);
-
-              try {
-                store.dispatch({
-                  type: "invoiceSlice/setInvoice",
-                  payload: { order },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "orderSlice/delete",
-                  payload: { selectedPiza: {} },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              } finally {
-                setValidation(false);
-                setPayementSuccess(true);
-                setTimeout(() => {
-                  navigation.navigate("Commandes", {
-                    screen: "AcceptedScreen",
-                  });
-                }, 3000);
-              }
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      }
-    } else {
-      return;
-    }
+        console.log(error);
+      });
   };
-
   const doDisAgree = () => {
     setValidation(false);
   };
-
   const doAggree = () => {
-    orderWithoutWallet();
+    addOrderWithWallet();
   };
-  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
   return (
     <View

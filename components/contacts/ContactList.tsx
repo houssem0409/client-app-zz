@@ -71,7 +71,7 @@ const ContactList = ({}: ContactListProps): JSX.Element => {
             );
           })
       ) : (
-        <AppText>Aucun contact trouvé !</AppText>
+        <AppText style={{textAlign : "center" , marginTop : 15 }} fontSize={14} fontWeight={400}>Aucun contact pour le moment.</AppText>
       )}
     </>
   );

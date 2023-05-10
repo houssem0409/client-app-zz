@@ -1,32 +1,94 @@
 {
-  "Client": {
-    "FullName": "58621294",
-    "address": {
-      "latitude": 37.421997711347146,
-      "longtitude": -122.08400001749398,
-      "name": "365 Avenue Habib Bourguiba, Sfax, Tunisia"
+  "order": {
+    "Client": {
+      "FullName": "hamma doe",
+      "phoneNumber": "55555555",
+      "address": {
+        "name": "123 Main St",
+        "latitude": 35.839907,
+        "longtitude": 10.58301
+      }
     },
-    "phoneNumber": "58621294"
-  },
-  "OrderType": "delivery",
-  "Status": "ready",
-  "Store": {
-    "address": {
-      "latitude": 35.833013,
-      "longtitude": 10.603472,
-      "name": "sahloul 4 "
+    "Store": {
+      "name": "Pizza Store",
+      "phoneNumber": "94407369"
     },
-    "name": "Pizza Store",
-    "phoneNumber": "55998877",
-    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1bp4nbaU29GGrJzXfqSIqLoDtASP7Y+kIu73Usthes9j1llvK9YEckwqLH7Kpa9x48dMGlgU7XPeOKZbJm1ipSGyeYE1rA17EMLSQSOP3lNvw89+NooSlcyCMm1u90ltHg74H9P6Jf36hSTmi6sf3z6DzmQXwUChHg2wgSXS6+1FEfZ4ZdptBvVl1twNgdl6yz1F0L5qSmEDeS5hVPZzVs5/FjZsc4B1javS7RV6k7TsAoV838yx9hkPju7rYsE3E7IMAgi2rpVuk2uQ50ATqy+dInbzXCVgL/ATkOm5btl/+9dMkDyWuVk3Ei7iqf0LwZ4yojfrz1KKST55MmDl/QIDAQAB"
+    "deliveryFees": 7,
+    "totalCost": 65.99,
+    "OrderType": "delivery"
   },
-  "createdAt": "2023-03-31T01:15:53.739Z",
-  "deliveredBy": "20202020",
-  "deliveryFees": 7,
-  "estimatedDeliverytime": 12627.363644071724,
-  "id": "64263449aa79b4537cbcb526",
-  "isPaid": false,
-  "orderNumber": "000009",
-  "totalCost": 49,
-  "updatedAt": "2023-04-05T11:17:39.869Z"
+  "totalPrice": 96.5,
+  "orderLine": {
+    "product": [
+      {
+        "id": "63ef422b379e6304e062a82d",
+        "name": "PZZ_Margherita",
+        "size": "Medium",
+        "Price": 16,
+        "doughPrice": 4,
+        "quantity": 2,
+        "toppings": [
+          {
+            "toppingName": "Munster",
+            "quantity": 3,
+            "id": "63ebb21913214a5a545c044f",
+            "type": "cheese",
+            "price": 2,
+            "portion": "50g"
+          },
+          {
+            "toppingName": "Tomato Sauce",
+            "quantity": 3,
+            "id": "63ebb26513214a5a545c0450",
+            "type": "vegetables",
+            "price": 1,
+            "portion": "50g"
+          },
+          {
+            "toppingName": "Basilic",
+            "quantity": 3,
+            "id": "63ebb26f13214a5a545c0451",
+            "type": "vegetables",
+            "price": 1,
+            "portion": "50g"
+          },
+          {
+            "id": "63ebb2cb13214a5a545c0455",
+            "toppingName": "Carotte",
+            "type": "vegetables",
+            "price": 0.5,
+            "portion": "50g",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "id": "63ef4400379e6304e062a83d",
+        "name": "PZZ_Tuna",
+        "size": "Large",
+        "Price": 25,
+        "doughPrice": 5,
+        "toppings": [
+          {
+            "toppingName": "Munster",
+            "quantity": 4,
+            "id": "63ebb21913214a5a545c044f",
+            "type": "cheese",
+            "price": 2,
+            "portion": "50g"
+          },
+          {
+            "toppingName": "Tomato Sauce",
+            "quantity": 4,
+            "id": "63ebb26513214a5a545c0450",
+            "type": "vegetables",
+            "price": 1,
+            "portion": "50g"
+          }
+        ]
+      }
+    ]
+  },
+  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoVgtdpFCBcg2/JjgU5Ryg5wlkFmiuZoANXuIqFD7+CZHaeZ1Sx/vFM0XhZZkkd8n1mn2E4i2IQPj8+MXJPtaQcGcQpH+/MmXwSN4g2u9fCtXi044hKesi8BhSmiWsv0V/XTIn7Emk9IQobZc35ON7PLw6cltsk4yLkOwkNq9r9o40cr+LUv5NHpsOEN88tpEjnriWv9juCLHplFKQf95Y57VW8maRLCajdka2NQFo2aPSYeIIpHhkhfpp2tsIF3ipAUDjyfp9sFIc+pH5EVO25cYhS+JQ+DaBh2JT6eL6iBEqWNgQRL0SqZxNiARvmfLSlNXf0E7fKBePG1guSsrxQIDAQAB",
+  "privateKey": "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQChWC12kUIFyDb8mOBTlHKDnCWQWaK5mgA1e4ioUPv4Jkdp5nVLH+8UzReFlmSR3yfWafYTiLYhA+Pz4xck+1pBwZxCkf78yZfBI3iDa718K1eLTjiEp6yLwGFKaJay/RX9dMifsSaT0hChtlzfk43s8vDpyW2yTjIuQ7CQ2r2v2jjRyv4tS/k0emw4Q3zy2kSOeuJa/2O4IsemUUpB/3ljntVbyZpEsJqN2RrY1AWjZo9Jh4gikeGSF+mna2wgXeKkBQOPJ+n2wUhz6kfkRU7blxiFL4lD4NoGHYlPp4vqIESpY2BBEvRKpnE2IBG+Z8tKU1d/QTt8oF48bWC5KyvFAgMBAAECggEAHtAcPpyXI0uNVMhNbyjWhdP4SI0VyqRijdQ90QdGV6nX0Z21oNdEbZCNgXGrW0Bm90fdOvXM8pkvm5AvB10Ja61yDjSboeNOHBCOH2sgEOqmGXCi0pLDHR1sdy1qOlyjKnh3KChI2cowavHM4tXnMO1knQFe9cKBStyah89+kmqo43cij5JDpz1kOO318eeaGpgvhyOqt+/pyf+4ncv4OUree608b3E9XwAFKMHSIOb01iUrX2HG2STLLiXylFu5CgOBueSuw5TsVBBxYijiQJfSV0q5ptX/wHGh8MGW325jJEqYyC+KsmHuS8Jbo8FGvROOiXfeIH/pOj+3YrzysQKBgQDUZNxUpZKMH7cXnhY5ax/xEKUuBQfTzkzIxveTwYcj2gwsQwcT2Zg5owEQW+p1CdT2vLtSy2llaZS1mwnyFpX5t5DAuy/JpaKyP1oJonu33MqXdM70SkcG/K66fsbD/sz9MLDm9dN4D0xdxGdmPVT5Un9q7ReAN0/QOCWoMygFnwKBgQDCeDjot9CYfode8gBzuN3/VyvQANBVq0Z0z5xrsQ5sgG2aUWG8PSmf/fXRh1LiRxOliT0VGA4YSKxZiplChTFsSJElrFJF8k1OGxpmSxFqS0Dy+A5ri2cgth3YAx9LnvdEJOH8jPBkjEEbwTuBPon5WtvzLVFBr40QDw968rzsGwKBgHOVg/YouMy6wbf/lxaePp7AsTOPF0hjv5OP+9GUAwg2tGMuAt8Bjn7nPz/41Wnl9NhlsweGnQ/MWlpOSiZNtkZUaFkKRSJWmmioY0ZU/0D6zeGIdsuo1GhwAGKLdX3Z3xJ2ef7mjrOKl8N7i82u2Nxp0d+NsTlcYHnu5EdZt5D/AoGAc82Hhf0/uC9QiVdusXqap9zO+DQj23/8mr6ulOqAflgT7Fsd6iw5x05BvZ3p21kb9+07dH44lnlgOInyLcyG28ZyuI5fB8v8ANDe7Z8yJaveZ1ETtTL0HGSWbPWfAzcMY4XbFLsQw69Jbi+pMZN+MgDLDYok4wqY48E0JLC7k5UCgYEAzyfKgKX+c09dQgnmhwsm9NPpCbssd9kP4A6g9MXui7bDrn9gYwqXEBOCi4CSUtrCq2KBezK6fES+9TsAQrl2fsXgBqtCtoibWJwds1RKbhMMjbtkmp87mcERtIbLVT7ClmWKf/ryzqA7Ha/E4TlXPDUZ/+bYwwzJLi6R6Xd6V70="
 }

@@ -54,10 +54,10 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             style={[
               !modePayement
                 ? {
-                    backgroundColor: "rgba(254, 191, 63, 0.5)",
+                    backgroundColor: "#FFDF9F",
                     borderStyle: "solid",
                   }
-                : { backgroundColor: "rgba(254, 191, 63, 0.5);" },
+                : { backgroundColor: "#FFDF9F" },
               styles.cashContainer,
             ]}
           >
@@ -85,7 +85,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
               !modePayement
                 ? {
                     backgroundColor: "#E1F2EE",
-                    borderColor: "#159B7B",
+                    borderColor: "#04E8B1",
                     borderWidth: 2,
                     borderStyle: "solid",
                   }
@@ -118,7 +118,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             modePayement
               ? {
                   backgroundColor: "#E1F2EE",
-                  borderColor: "#159B7B",
+                  borderColor: "#04E8B1",
                   borderWidth: 2,
                   borderStyle: "solid",
                 }
@@ -156,17 +156,18 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
         >
           <IconExclamation
             name="exclamation"
-            color={themeColors.InsufissantSoldeColor}
+            color="#FFDF9F"
             size={14}
+            style={{alignSelf : "center"}}
           />
           <AppText
             fontSize={12}
             fontWeight={700}
             style={{
-              color: themeColors.cancelOrder,
+              color: "#FFDF9F",
               marginLeft: 8,
             }}
-            color={themeColors.cancelOrder}
+            color="#FFDF9F"
           >
             Solde insuffisant
           </AppText>
@@ -179,15 +180,15 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
 };
 const styles = StyleSheet.create({
   container: {
-    height: "80%",
+    height: "67%",
     width: "90%",
     alignSelf: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "flex-start",
   },
   cashContainer: {
-    height: "70%",
+    height: 44,
     width: "48%",
     borderRadius: 500,
     flexDirection: "row",

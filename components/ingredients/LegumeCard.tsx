@@ -131,7 +131,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
             style={{
               height: "100%",
               width: "100%",
-              resizeMode: "contain",
+              resizeMode: "cover",
               zIndex: 3,
               alignSelf: "flex-end",
             }}

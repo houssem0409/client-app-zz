@@ -9,7 +9,7 @@ import AppText from "../components/Buttons/AppText";
 import ModePayementCard from "../components/card/ModePayementCard";
 import PanierContentCard from "../components/card/PanierContentCard";
 import { user } from "../utils/mock/IngrediantFakeData";
-import { addOrder } from "../services/Order.service";
+import { addOrder, addOrderWithPayement } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
@@ -32,6 +32,8 @@ import PanierHeader from "../components/headers/PanierHeader";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import ModalPayementPermission from "../components/modals/ModalPayementPermission";
 import { flatMap } from "lodash";
+import HomeHead from "../components/headers/HomeHead";
+import ValidateAddress from "../components/card/ValidateAddress";
 interface CStore {
   publicKey: string;
   store: {
@@ -51,8 +53,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [successTransfer, setSuccessTransfer] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [distanceToStore, setDistanceToStore] = useState(0);
-  const [validationPayement, setValidationPayement] = useState<Boolean>(false);
-  const [showModePayement, setShowModePayement] = useState<Boolean>(false);
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
@@ -60,7 +60,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     adresses: [],
   });
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
-  const [selectedAddress, setSelectedAddress] = useState<Address>();
+  const [selectedAddress, setSelectedAddress] = useState<Address>({});
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
@@ -148,486 +148,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const statusUser = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
-  const OrderWithWallet = async (): Promise<void> => {
-    if (statusUser == "") {
-      setErrorState(true);
-      setErrorMessage("vous devez connecter !");
-      navigation.navigate("Login");
-      return;
-    }
-    if (state.length > 0) {
-      if (sellingType == "delivery") {
-        if (distanceToStore > 14) {
-          setErrorZone(true);
-          return;
-        }
-        const token = await getFromSecureStorage("token");
 
-        addOrder(
-          {
-            order: {
-              Client: {
-                FullName: profileInfo.FullName
-                  ? profileInfo.FullName
-                  : "client",
-                phoneNumber: profileInfo.phoneNumber,
-                address: {
-                  name: selectedAddress?.name,
-                  latitude: selectedAddress?.latitude,
-                  longtitude: selectedAddress?.longtitude,
-                },
-              },
-              Store: {
-                name: shortestLoaction?.store?.name,
-                phoneNumber: shortestLoaction?.store?.phoneNumber,
-              },
-              OrderType: "delivery",
-              deliveryFees: distanceToStore > 7 ? 7 : 3,
-              totalCost: totalPrice(state).toFixed(3),
-              Status: "NOTASSIGNED",
-              isPaid: true,
-            },
-
-            orderLine: { product: state },
-          },
-          token
-        )
-          .then((response) => {
-            if (!response?.success && response.status == 500) {
-              setNetworkError(true);
-              return;
-            }
-            if (!response?.success) {
-              setErrorState(true);
-              setErrorMessage("probleme lors de l'annulation de la commande");
-              return;
-            }
-            if (response?.success) {
-              const order = response?.content;
-              setSuccessOrder(true);
-              try {
-                store.dispatch({
-                  type: "invoiceSlice/setInvoice",
-                  payload: { order },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "orderSlice/delete",
-                  payload: { selectedPiza: {} },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              } finally {
-                setPayementSuccess(true);
-                setTimeout(() => {
-                  navigation.navigate("Commandes", {
-                    screen: "AcceptedScreen",
-                  });
-                }, 2000);
-              }
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      } else {
-        const token = await getFromSecureStorage("token");
-        addOrder(
-          {
-            order: {
-              Client: {
-                FullName:
-                  typeof profileInfo?.FullName != "undefined"
-                    ? profileInfo?.FullName
-                    : "client",
-                phoneNumber: profileInfo?.phoneNumber,
-                address: {
-                  name: selectedAddress?.name,
-                  latitude: selectedAddress?.latitude,
-                  longtitude: selectedAddress?.longtitude,
-                },
-              },
-              Store: {
-                name: currentStore?.store?.name,
-                phoneNumber: currentStore?.store?.phoneNumber,
-              },
-              OrderType: "pickup",
-              deliveryFees: 0,
-              totalCost: totalPrice(state).toFixed(3),
-              Status: "NOTASSIGNED",
-              isPaid: true,
-            },
-
-            orderLine: { product: state },
-          },
-          token
-        )
-          .then((response) => {
-            const order = response?.content;
-
-            if (!response?.success && response.status == 500) {
-              setNetworkError(true);
-              return;
-            }
-            if (!response?.success) {
-              setErrorState(true);
-              setErrorMessage("problème lors de l'annulation de la commande");
-              return;
-            }
-            if (response?.success) {
-              setSuccessOrder(true);
-
-              try {
-                store.dispatch({
-                  type: "invoiceSlice/setInvoice",
-                  payload: { order },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "orderSlice/delete",
-                  payload: { selectedPiza: {} },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              } finally {
-                setPayementSuccess(true);
-                setTimeout(() => {
-                  navigation.navigate(
-                    "Commandes",
-                    {
-                      screen: "AcceptedScreen",
-                    },
-                    { fromWhere: "Panier" }
-                  );
-                }, 2000);
-              }
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      }
-    } else {
-      return;
-    }
-  };
-
-  const orderWithoutWallet = async (): Promise<void> => {
-    if (statusUser == "") {
-      setErrorState(true);
-      setErrorMessage("vous devez connecter !");
-      navigation.navigate("Login");
-
-      return;
-    }
-
-    if (state.length > 0) {
-      if (sellingType == "delivery") {
-        if (distanceToStore > 14) {
-          setErrorZone(true);
-          return;
-        }
-        const token = await getFromSecureStorage("token");
-
-        addOrder(
-          {
-            order: {
-              Client: {
-                FullName: profileInfo.FullName
-                  ? profileInfo.FullName
-                  : "client",
-                phoneNumber: profileInfo.phoneNumber,
-                address: {
-                  name: selectedAddress?.name,
-                  latitude: selectedAddress?.latitude,
-                  longtitude: selectedAddress?.longtitude,
-                },
-              },
-              Store: {
-                name: shortestLoaction?.store?.name,
-                phoneNumber: shortestLoaction?.store?.phoneNumber,
-              },
-              OrderType: "delivery",
-              deliveryFees: distanceToStore > 7 ? 7 : 3,
-              totalCost: totalPrice(state).toFixed(3),
-              Status: "NOTASSIGNED",
-              isPaid: false,
-            },
-
-            orderLine: { product: state },
-          },
-          token
-        )
-          .then((response) => {
-            if (response.error) {
-              setErrorState(true);
-              setErrorMessage(response?.error?.message);
-              return;
-            }
-
-            if (!response?.success && response.status == 500) {
-              setNetworkError(true);
-              return;
-            }
-            if (!response?.success) {
-              setErrorState(true);
-              setErrorMessage("error while canceling order");
-              return;
-            }
-
-            if (response?.success) {
-              const order = response?.content;
-
-              setSuccessOrder(true);
-              try {
-                store.dispatch({
-                  type: "invoiceSlice/setInvoice",
-                  payload: { order },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "orderSlice/delete",
-                  payload: { selectedPiza: {} },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              } finally {
-                setPayementSuccess(true);
-                setTimeout(() => {
-                  navigation.navigate("Commandes", {
-                    screen: "AcceptedScreen",
-                    params: { fromWhere: "Panier" },
-                  });
-                }, 2000);
-              }
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      } else {
-        const token = await getFromSecureStorage("token");
-
-        addOrder(
-          {
-            order: {
-              Client: {
-                FullName:
-                  typeof profileInfo?.FullName != "undefined"
-                    ? profileInfo?.FullName
-                    : "client",
-                phoneNumber: profileInfo.phoneNumber,
-                address: {
-                  name: selectedAddress?.name,
-                  latitude: selectedAddress?.latitude,
-                  longtitude: selectedAddress?.longtitude,
-                },
-              },
-              Store: {
-                name: currentStore?.store?.name,
-                phoneNumber: currentStore?.store?.phoneNumber,
-              },
-              OrderType: "pickup",
-              deliveryFees: 0,
-              totalCost: totalPrice(state).toFixed(3),
-              Status: "NOTASSIGNED",
-              isPaid: false,
-            },
-
-            orderLine: { product: state },
-          },
-          token
-        )
-          .then((response) => {
-            const order = response?.content;
-            if (response.error) {
-              setErrorState(true);
-              setErrorMessage(response?.error?.message);
-              return;
-            }
-            if (!response?.success && response.status == 500) {
-              setNetworkError(true);
-              return;
-            }
-            if (!response?.success) {
-              setErrorState(true);
-              setErrorMessage("error while canceling order");
-              return;
-            }
-            if (response?.success) {
-              setSuccessOrder(true);
-
-              try {
-                store.dispatch({
-                  type: "invoiceSlice/setInvoice",
-                  payload: { order },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "orderSlice/delete",
-                  payload: { selectedPiza: {} },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              } finally {
-                setPayementSuccess(true);
-                setTimeout(() => {
-                  navigation.navigate("Commandes", {
-                    screen: "AcceptedScreen",
-                  });
-                }, 2000);
-              }
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      }
-    } else {
-      return;
-    }
-  };
-
-  const transferMoney = async (): Promise<void> => {
-    if (statusUser == "") {
-      navigation.navigate("Login");
-
-      return;
-    }
-    if (sellingType == "pickup") {
-      if (
-        !Boolean(currentStore?.store?.phoneNumber) ||
-        !Boolean(currentStore?.publicKey)
-      ) {
-        setErrorState(true);
-        setErrorMessage("manque store info!");
-        return;
-      }
-      if (!Boolean(profileInfo.phoneNumber)) {
-        setErrorState(true);
-        setErrorMessage("Vous n'etes pas connecter!");
-        return;
-      }
-    }
-
-    if (!modePayement) {
-      const publicKey = await getFromSecureStorage("publicKey");
-      const privateKey = await getFromSecureStorage("privateKey");
-      const amount = totalPrice(state);
-      const reciverPublicKey = shortestLoaction?.publicKey;
-      const token = await getFromSecureStorage("token");
-      if (
-        !Boolean(shortestLoaction?.publicKey) ||
-        !Boolean(shortestLoaction?.store.phoneNumber)
-      ) {
-        setErrorState(true);
-        setErrorMessage("manque store info!");
-        return;
-      }
-      if (!Boolean(profileInfo?.phoneNumber)) {
-        setErrorState(true);
-        setErrorMessage("Vous n'etes pas connecter!");
-        return;
-      }
-      if (!Boolean(profileInfo?.phoneNumber)) {
-        setErrorState(true);
-        setErrorMessage("Vous n'etes pas connecter!");
-        return;
-      }
-      if (sellingType == "delivery" && distanceToStore > 14) {
-        setErrorZone(true);
-        return;
-      }
-      transferToStore(
-        {
-          senderPublicKey: publicKey,
-          senderPrivateKey: privateKey,
-          receiverPublicKey: reciverPublicKey,
-          amount: amount,
-        },
-        token
-      )
-        .then((response) => {
-          if (response.error) {
-            setErrorState(true);
-            setErrorMessage(response?.error?.message);
-            return;
-          }
-          if (!response?.success && response.status == 500) {
-            setNetworkError(true);
-            return;
-          }
-          if (!response?.success) {
-            setErrorState(true);
-            setErrorMessage("error while canceling order");
-            return;
-          }
-          if (!response.success) {
-            setNetworkError(true);
-            setErrorMessage(response?.message);
-            return;
-          } else {
-            OrderWithWallet();
-            setSuccessTransfer(true);
-            setSuccessMessage(response.message);
-          }
-        })
-        .catch((error) => {
-          console.log("catch tarnsfer money error", error);
-        });
-    } else {
-      if (
-        !Boolean(shortestLoaction?.publicKey) ||
-        !Boolean(shortestLoaction?.store.phoneNumber)
-      ) {
-        setErrorState(true);
-        setErrorMessage("manque store info!");
-        return;
-      }
-      if (!Boolean(profileInfo?.phoneNumber)) {
-        setErrorState(true);
-        setErrorMessage("Vous n'etes pas connecter!");
-        return;
-      }
-      orderWithoutWallet();
-    }
-  };
   const gettWalletSolde = async (): Promise<void> => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
@@ -695,8 +216,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               closestLocation = location;
             }
           } else {
-            setErrorState(true);
-            setErrorMessage("activer localisation !");
+            // setErrorState(true);
+            // setErrorMessage("activer localisation !");
             return;
           }
         });
@@ -707,21 +228,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   }
 
   useEffect(() => {
-    getStatusAccount().then((res) => {
-      if (res != null) {
-        if (res.toUpperCase() == "VALID") {
-          setAccountStatus("VALID");
-        } else if (res.toUpperCase() == "BLOCKED") {
-          setAccountStatus("BLOCKED");
-        } else {
-          setAccountStatus("");
-        }
-      }
-    });
-    gettWalletSolde();
-    setProductListState(state);
-    doGetProfileInfo();
-    getTheNearestStore();
+    if(Boolean(statusUser)){
+      console.log("yesss");
+      
+      doGetProfileInfo()
+      gettWalletSolde();
+      setProductListState(state);
+      getTheNearestStore();
+    }
 
     return () => setPayementSuccess(false);
   }, [isFocused]);
@@ -738,12 +252,113 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const payer = () => {
-    if (!modePayement) {
-      setValidPayement(true);
+    console.log(statusUser);
+
+    if (!Boolean(statusUser)) {
+      navigation.navigate("Login");
     } else {
-      transferMoney();
+      if (!modePayement) {
+        setValidPayement(true);
+      } else {
+        addOrderWithOutWallet();
+      }
     }
   };
+
+  const addOrderWithOutWallet = async () => {
+    const token = await getFromSecureStorage("token");
+    addOrder(
+      {
+        order: {
+          Client: {
+            FullName:
+              typeof profileInfo?.FullName != "undefined"
+                ? profileInfo?.FullName
+                : "client",
+            phoneNumber: profileInfo.phoneNumber,
+            address: {
+              name: selectedAddress?.name,
+              latitude: selectedAddress?.latitude,
+              longtitude: selectedAddress?.longtitude,
+            },
+          },
+          Store: {
+            name:
+              sellingType == "delivery"
+                ? shortestLoaction?.store?.phoneNumber
+                : currentStore?.store?.name,
+            phoneNumber:
+              sellingType == "delivery"
+                ? shortestLoaction?.store?.phoneNumber
+                : currentStore?.store?.phoneNumber,
+          },
+          OrderType: sellingType,
+          deliveryFees:
+            sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
+          totalCost: totalPrice(state).toFixed(3),
+          Status: "NOTASSIGNED",
+          isPaid: false,
+        },
+
+        orderLine: { product: state },
+      },
+      token
+    )
+      .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (!response?.success) {
+          setErrorState(true);
+          setErrorMessage(response?.message);
+          return;
+        }
+
+        if (response?.success) {
+          const order = response?.content;
+
+          setPayementSuccess(true);
+
+          try {
+            store.dispatch({
+              type: "invoiceSlice/setInvoice",
+              payload: { order },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          }
+          try {
+            store.dispatch({
+              type: "orderSlice/delete",
+              payload: { selectedPiza: {} },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          }
+          setValidPayement(false);
+          setTimeout(() => {
+            navigation.navigate("Commandes", {
+              screen: "AcceptedScreen",
+              params: { fromWhere: "Panier" },
+            });
+          }, 2000);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  const addressStore = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
+  console.log(stateLocation?.user?.latitude);
+  console.log("ddddddddddddddd", selectedAddress?.name);
+
+  console.log("addressStore zzzzzzz", Boolean(selectedAddress?.name));
+  console.log("addressStore", Boolean(stateLocation?.user?.latitude));
+
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (
@@ -823,14 +438,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       }}
                       onPress={viderPanier}
                     >
-                      <AppText
-                        color="red"
-                        fontSize={14}
-                        fontWeight={400}
-                        style={{ marginRight: 5 }}
-                      >
-                        vider le panier
-                      </AppText>
                       <View
                         style={{
                           height: 30,
@@ -847,44 +454,125 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   </View>
                   <View
                     testID="panier-card-test-id"
-                    style={{ height: "60%", width: "100%" }}
+                    style={{ height: "47%", width: "100%" }}
                   >
                     <PanierContentCard
                       ProductListState={state}
                       deliveryDistance={distanceToStore}
                     />
                   </View>
-                  <View
-                    testID="modePayement-test-id"
-                    style={{
-                      height: "16%",
-                      justifyContent: "flex-end",
-                    }}
-                  >
-                    <ModePayementCard
-                      setModePayement={setModePayement}
-                      modePayement={modePayement}
-                    />
-                  </View>
-                  <View
-                    testID="btn-next-test-id"
-                    style={{
-                      height: "8%",
-                      justifyContent: "space-evenly",
-                      marginTop: 10,
-                    }}
-                  >
-                    <AppButton
-                      onPress={() => payer()}
-                      title={"Passer la commande"}
-                      color={themeColors.primaryColor}
-                      textColor={themeColors.whiteColor}
-                      fontSize={16}
-                      fontWeigth={600}
-                      style={styles.nextbtn}
-                      width="49%"
-                    />
-                  </View>
+                  {!Boolean(selectedAddress?.name)  ? (
+                    <View
+                      style={{
+                        height: "50%",
+                        backgroundColor: "rgba(21, 155, 123, 0.8)",
+                        paddingVertical: 15,
+                        borderRadius: 16,
+                        zIndex: 0,
+                        justifyContent: "flex-start",
+                      }}
+                    >
+                      <AppText
+                        fontSize={12}
+                        fontWeight={600}
+                        style={{ textAlign: "center", marginVertical: 15 }}
+                        color="#FFDF9F"
+                      >
+                        Ajouter l'adresse de la livraison pour passer la
+                        commande{" "}
+                      </AppText>
+                      <View
+                        style={{
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          paddingHorizontal: 15,
+                        }}
+                      >
+                        <Pressable
+                          style={{
+                            paddingVertical: 5,
+                            paddingHorizontal: 15,
+                            backgroundColor: "#FFDF9F",
+                            borderRadius: 500,
+                            justifyContent: "center",
+                          }}
+                        >
+                          <AppText fontSize={14} fontWeight={400}>
+                            Détecter ma position
+                          </AppText>
+                        </Pressable>
+                        <Pressable
+                          style={{
+                            padding: 10,
+                            backgroundColor: "#E1F2EE",
+                            borderRadius: 500,
+                            justifyContent: "center",
+                          }}
+                        >
+                          <AppText fontSize={14} fontWeight={600}>
+                            Ajouter une adresse
+                          </AppText>
+                        </Pressable>
+                      </View>
+                    </View>
+                  ) : (
+                    <View
+                      style={{
+                        height: "50%",
+                        backgroundColor: "rgba(21, 155, 123, 0.8)",
+                        paddingVertical: 15,
+                        borderRadius: 16,
+                        zIndex: 0,
+                      }}
+                    >
+                      <View
+                        style={{
+                          height: "100%",
+
+                          paddingVertical: 15,
+                          borderRadius: 16,
+                          zIndex: 2,
+                        }}
+                      >
+                        <View style={{ height: "20%", marginBottom: 10 }}>
+                          <ValidateAddress
+                            setModelHiddenAddress={setModelHiddenAddress}
+                            setModalSwitch={setModalSwitch}
+                          />
+                        </View>
+                        <View
+                          testID="modePayement-test-id"
+                          style={{
+                            height: "20%",
+                            justifyContent: "flex-start",
+                          }}
+                        >
+                          <ModePayementCard
+                            setModePayement={setModePayement}
+                            modePayement={modePayement}
+                          />
+                        </View>
+                        <View
+                          testID="btn-next-test-id"
+                          style={{
+                            justifyContent: "center",
+                            height: "20%",
+                          }}
+                        >
+                          <AppButton
+                            onPress={() => payer()}
+                            title={"Passer la commande"}
+                            color={themeColors.primaryColor}
+                            textColor="#44AF95"
+                            fontSize={16}
+                            fontWeigth={600}
+                            style={styles.nextbtn}
+                            width="49%"
+                          />
+                        </View>
+                      </View>
+                    </View>
+                  )}
                 </View>
               ) : (
                 <View style={{ height: "100%", width: "100%" }}>
@@ -1015,16 +703,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             )}
           </View>
 
-          <View testID="modal-test-id">
-            <Modal
-              visible={modelHiddenAddress}
-              transparent={true}
-              animationType="fade"
-              testID="ModalPicker"
-            >
-              <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
-            </Modal>
-          </View>
           <View testID="Pizza-order-screen-modal-switch-test-id">
             <Modal
               visible={modalSwitch}
@@ -1084,6 +762,16 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               />
             </Modal>
           </View>
+          <View testID="Pizza-default-modal-edit-address-test-id">
+            <Modal
+              visible={modelHiddenAddress}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
+            </Modal>
+          </View>
         </View>
       )}
     </View>
@@ -1110,9 +798,9 @@ const styles = StyleSheet.create({
   },
 
   nextbtn: {
-    height: WINDOW_HEIGHT * 0.075,
+    height: WINDOW_HEIGHT * 0.065,
     width: "90%",
-    backgroundColor: themeColors.btnGreen,
+    backgroundColor: "#fff",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",

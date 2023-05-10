@@ -1,4 +1,4 @@
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image, Modal, Pressable } from "react-native";
 import { useSelector } from "react-redux";
@@ -223,123 +223,129 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
       }
     });
   };
+  const isFocused = useIsFocused();
 
   useEffect(() => {
-    doGetOrderHistoryById();
-    socket.on("OrderStatusHistoryUpdate", (data) => {
-      if (data.orderId == state?.order?.Order?.id) {
+    if(isFocused){
 
-        if (data.status.length > 0) {
-          setLastStatus(data.status.slice(-1)[0]);
-        }
-        if (
-          data?.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setCancelled(
+      doGetOrderHistoryById();
+      socket.on("OrderStatusHistoryUpdate", (data) => {
+        if (data.orderId == state?.order?.Order?.id) {
+  
+          if (data.status.length > 0) {
+            setLastStatus(data.status.slice(-1)[0]);
+          }
+          if (
             data?.status
               .filter(
                 (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          data?.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setNotAssignedStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setCancelled(
+              data?.status
+                .filter(
+                  (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             data?.status
               .filter(
-                (obj) =>
-                  toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
+                (obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          data?.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setAssignedStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setNotAssignedStatus(
+              data?.status
+                .filter(
+                  (obj) =>
+                    toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             data?.status
               .filter(
                 (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          data?.status.filter(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
-          ) != "undefined"
-        ) {
-          setConfirmedStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setAssignedStatus(
+              data?.status
+                .filter(
+                  (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
+            data?.status.filter(
+              (status) => toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
+            ) != "undefined"
+          ) {
+            setConfirmedStatus(
+              data?.status
+                .filter(
+                  (status) =>
+                    toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
+            data?.status.filter(
+              (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
+            ) != "undefined"
+          ) {
+            setRedayStatus(
+              data?.status
+                .filter(
+                  (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             data?.status
               .filter(
-                (status) =>
-                  toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
+                (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          data?.status.filter(
-            (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
-          ) != "undefined"
-        ) {
-          setRedayStatus(
-            data?.status
-              .filter(
-                (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          data?.status
-            .filter(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setPickedUp(
-            data?.status
-              .filter(
-                (status) =>
-                  toUpper(status.status) == toUpper(OrderStatus.PICKED)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          data?.status
-            .filter(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setDelivered(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setPickedUp(
+              data?.status
+                .filter(
+                  (status) =>
+                    toUpper(status.status) == toUpper(OrderStatus.PICKED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             data?.status
               .filter(
                 (status) =>
                   toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
               )
-              .slice(-1)[0]
-          );
+              .slice(-1)[0] != "undefined"
+          ) {
+            setDelivered(
+              data?.status
+                .filter(
+                  (status) =>
+                    toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
+                )
+                .slice(-1)[0]
+            );
+          }
         }
-      }
-    });
+      });
+    }else{
+      return
+    }
   }, []);
 
   return (

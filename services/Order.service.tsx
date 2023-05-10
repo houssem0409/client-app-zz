@@ -33,6 +33,34 @@ export const addOrder = (
     });
 };
 
+
+export const addOrderWithPayement = (
+  data: object,
+  token: string
+): Promise<DataFromFetchType> => {
+  return fetch(`${API}/Order/createWithTransaction`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  })
+    .then((response: Response) => {
+      return response.json();
+    })
+    .catch((error: Error) => {
+      console.log("errroooooooooooo", error);
+      return {
+        success: false,
+        message: "problème de connexion ! ",
+        status: 500,
+        content: {},
+      };
+    });
+};
+
 export const getOrders = (
   phoneNumber: string,
   token: string

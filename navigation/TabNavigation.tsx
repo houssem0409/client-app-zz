@@ -68,7 +68,7 @@ export default function TabNavigation() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveBackgroundColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
+        tabBarActiveBackgroundColor: "white",
         tabBarInactiveBackgroundColor: themeColors.whiteColor,
         tabBarActiveTintColor: themeColors.whiteColor,
       
@@ -94,7 +94,7 @@ export default function TabNavigation() {
           tabBarHideOnKeyboard: true,
           tabBarLabelPosition: "beside-icon",
           tabBarLabel: "Acceuil",
-          tabBarActiveTintColor: "white",
+          tabBarActiveTintColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
           tabBarIcon: ({ color, size }) => (
             <IconHome name="ios-home" color={color} size={26} />
           ),
@@ -108,7 +108,7 @@ export default function TabNavigation() {
           tabBarHideOnKeyboard: true,
 
           tabBarLabel: "Panier",
-          tabBarActiveTintColor: "white",
+          tabBarActiveTintColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
 
           tabBarIcon: ({ color, size }) => (
             <Pressable
@@ -166,7 +166,7 @@ export default function TabNavigation() {
             tabBarHideOnKeyboard: true,
 
             tabBarLabel: "Paramètres",
-            tabBarActiveTintColor: "white",
+            tabBarActiveTintColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
 
             tabBarIcon: ({ color, size }) => (
               <Pressable>

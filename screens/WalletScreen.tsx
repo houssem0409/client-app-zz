@@ -87,7 +87,7 @@ const WalletScreen = () => {
             DT
           </AppText>
         </View>
-        <AppText style={styles.walletDescriptionTextStyle}>
+        <AppText fontWeight={400} fontSize={14} style={styles.walletDescriptionTextStyle}>
           Vous pouvez recharger ou transférer vos crédits ici
         </AppText>
       </View>
@@ -109,8 +109,8 @@ const WalletScreen = () => {
         <AppButton
           color={themeColors.yellowGold}
           textColor={themeColors.TextColor}
-          fontSize={20}
-          fontWeigth={700}
+          fontSize={14}
+          fontWeigth={600}
           style={styles.button}
           width="49%"
           withShadow={true}
@@ -120,8 +120,8 @@ const WalletScreen = () => {
         <AppButton
           color={themeColors.yellowGold}
           textColor={themeColors.TextColor}
-          fontSize={20}
-          fontWeigth={700}
+          fontSize={14}
+          fontWeigth={600}
           width="49%"
           withShadow={true}
           title="Transférer"
@@ -144,7 +144,8 @@ const styles = StyleSheet.create({
   },
   walletDescriptionTextStyle: {
     textAlign: "center",
-    marginTop: 10,
+    marginVertical: 15,
+    width : "50%"
   },
   walletDetailsContainer: {
     flex: 1,
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.yellowGold,
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.065,
     width: "90%",
     alignSelf: "center",
     borderStyle: "solid",

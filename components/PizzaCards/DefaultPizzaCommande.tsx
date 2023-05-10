@@ -54,6 +54,7 @@ const DefaultPizzaCommande = ({
     setTimeout(() => {
       setAnimation(false);
       dosetMyQuantity(1);
+      setPizzaSize("Medium")
 
       setModalHidden(false);
     }, 1000);

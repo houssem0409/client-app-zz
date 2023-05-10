@@ -21,12 +21,23 @@ import { TransactionsHistoryTypes } from "../utils/interfaces/transactionsHistor
 import getTransactionsHistory from "../services/wallet-steps/get-transactions-history";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
+import moment from "moment";
 
 const TransactionsHistory = (): JSX.Element => {
   const walletSold: number = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
-
+  function convertToShortNumber(num: number): string {
+    if (num >= 1000 && num < 1000000) {
+      return (num / 1000).toFixed(1) + "k";
+    } else if (num >= 1000000 && num < 1000000000) {
+      return (num / 1000000).toFixed(1) + "m";
+    } else if (num >= 1000000000 && num < 1000000000000) {
+      return (num / 1000000000).toFixed(1) + "b";
+    } else {
+      return num.toString();
+    }
+  }
   const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
   const [page, setPage] = React.useState<number>(1);
@@ -55,6 +66,7 @@ const TransactionsHistory = (): JSX.Element => {
       callback: setTransactionHisotyData,
     });
   }, [page]);
+
 
   return (
     <View
@@ -85,23 +97,26 @@ const TransactionsHistory = (): JSX.Element => {
             style={[
               styles.header,
               {
-                backgroundColor: themeColors.profileInputBgColor,
+                backgroundColor: "#F1FFFC",
               },
             ]}
           >
-            <AppText fontSize={18} fontWeight={900}>
+            <AppText fontSize={18} fontWeight={400}>
               Balance
             </AppText>
 
             <View style={styles.rowContainer}>
-              <AppText fontSize={18} fontWeight={900}>
-                {walletSold.toFixed(3)?.toString()?.split(".")?.[0]}
-              </AppText>
-              <AppText fontSize={15} fontWeight={900}>
-                .{walletSold.toFixed(3)?.toString()?.split(".")?.[1]}
+              <AppText fontSize={16} fontWeight={600}>
+                {convertToShortNumber(walletSold).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,
+                  {convertToShortNumber(walletSold)
+                    .split(".")[1]
+                    .substring(0, 3)}{" "}
+                </AppText>
               </AppText>
               <View style={styles.currencyContainer}>
-                <AppText fontSize={10} fontWeight={900}>
+                <AppText fontSize={10} fontWeight={400}>
                   DT
                 </AppText>
               </View>
@@ -133,26 +148,12 @@ const TransactionsHistory = (): JSX.Element => {
               },
             ]}
           >
-            <AppText fontWeight={700} fontSize={16}>
-              {item?.type?.toUpperCase() === "SEND"
-                ? "You sent"
-                : "You recieve"}
-            </AppText>
-
-            {item?.note && item?.note?.length ? (
-              <AppText style={styles.notesStyle} fontSize={12}>
-                {item?.note}
-              </AppText>
-            ) : null}
             <View style={styles.transactionDateAndFeesContainer}>
-              <View style={styles.rowContainer}>
-                <AppText>
-                  {item?.CreationDate?.toLocaleLowerCase().split(",")?.[0]}
-                </AppText>
-                <AppText fontSize={12} style={styles.timeStyle}>
-                  {item?.CreationDate?.split(",")?.[1]}
-                </AppText>
-              </View>
+            <AppText fontWeight={500} fontSize={16}>
+              {item?.type?.toUpperCase() === "SEND"
+                ? "Vous avez envoyé"
+                : "Vous avez reçu"}
+            </AppText>
               <View style={styles.transactionDateAndFeesContainer}>
                 <AppText
                   fontSize={16}
@@ -160,7 +161,7 @@ const TransactionsHistory = (): JSX.Element => {
                   color={
                     item?.type?.toUpperCase() === "SEND"
                       ? themeColors.yellowGold
-                      : themeColors.thirdBorderGreen
+                      : "#159B7B"
                   }
                 >
                   {item?.type?.toUpperCase() === "SEND" ? " " : "+"}
@@ -172,7 +173,7 @@ const TransactionsHistory = (): JSX.Element => {
                   color={
                     item?.type?.toUpperCase() === "SEND"
                       ? themeColors.yellowGold
-                      : themeColors.thirdBorderGreen
+                      : "#159B7B"
                   }
                 >
                   .{item?.Amount?.toFixed(3)?.toString()?.split(".")?.[1]}
@@ -184,13 +185,31 @@ const TransactionsHistory = (): JSX.Element => {
                     color={
                       item?.type?.toUpperCase() === "SEND"
                         ? themeColors.yellowGold
-                        : themeColors.thirdBorderGreen
+                        : "#159B7B"
                     }
                   >
                     DT
                   </AppText>
                 </View>
               </View>
+            </View>
+           
+            <AppText fontWeight={400} fontSize={14}>
+              {item?.phoneNumber}
+            </AppText>
+
+            {item?.note && item?.note?.length ? (
+              <AppText style={styles.notesStyle} fontWeight={400} fontSize={12}>
+                {item?.note}
+              </AppText>
+            ) : null}
+            <View style={styles.transactionDateAndFeesContainer}>
+              <View style={styles.rowContainer}>
+                <AppText fontSize={14} fontWeight={400} style={styles.timeStyle}>
+                  {moment(item?.CreationDate).format("DD/MM/YYYY HH:mm:ss")}
+                </AppText>
+              </View>
+            
             </View>
           </View>
         )}
@@ -237,6 +256,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 0.8,
     marginBottom: 10,
+    backgroundColor : "#FFFBF6"
   },
   notesStyle: {
     marginTop: 4,

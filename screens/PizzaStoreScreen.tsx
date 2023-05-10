@@ -143,7 +143,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               {storeList.length > 0 ? (
                 storeList.map((store, index) => {
                   return (
-                    <View>
+                    <View key={index}>
                       <Marker
                         key={index}
                         coordinate={{

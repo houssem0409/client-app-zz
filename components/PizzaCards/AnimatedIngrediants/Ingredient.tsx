@@ -35,7 +35,6 @@ const Ingredient = ({
     { radius, theta },
     { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE_HEIGHT / 9 - height / 3 }
   );
-  console.log("xy ===>" , x , y);
   
 
   const side1 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;

@@ -86,12 +86,34 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     }
     try {
       store.dispatch({
+        type: "walletSlice/setSolde",
+        payload: 0,
+      });
+    } catch (error) {
+      console.log("errorrrr --------------", error);
+    }
+    try {
+      store.dispatch({
         type: "accountStatusSlice/setStatus",
         payload: { status: "" },
       });
     } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+      console.log(
+        "errorrrr ------------------------------------",
+        error
+      );
     }
+    // try {
+    //   store.dispatch({
+    //     type: "locationSlice/setLocation",
+    //     payload: {
+    //       latitude: "",
+    //       longtitude: ""
+    //     },
+    //   });
+    // } catch (error) {
+    //   console.log("error redux store", error);
+    // }
 
     onSocketDisconnect();
     navigation.navigate("Login");
@@ -136,7 +158,9 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               justifyContent: "flex-end",
               flex: 1,
             }}
-            onPress={() => navigation.navigate("RootPizzaCycle" , { screen : "Home" })}
+            onPress={() =>
+              navigation.navigate("RootPizzaCycle", { screen: "Home" })
+            }
           >
             <IconBack name="chevron-left" size={24} />
           </Pressable>

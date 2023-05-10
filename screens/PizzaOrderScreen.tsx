@@ -482,7 +482,7 @@ const styles = StyleSheet.create({
   },
   addToBasketBtn: {
     height: WINDOW_HEIGHT * 0.065,
-    width: "70%",
+    width: "85%",
     borderRadius: 10,
     borderStyle: "solid",
     borderWidth: 2,

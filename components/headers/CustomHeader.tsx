@@ -73,10 +73,10 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    height: 56,
-    marginTop: Constants.statusBarHeight,
+    height: 80,
     alignItems: "center",
     justifyContent: "center",
+  
   },
   iconContainer: {
     justifyContent: "center",

@@ -215,8 +215,8 @@ function SendFundsScreen({
                         </View>
                       )}
 
-                      <AppText style={styles.recieverTextStyle} fontSize={16}>
-                        Code du récepteur
+                      <AppText style={styles.recieverTextStyle} fontWeight={400} fontSize={16}>
+                        Récepteur
                       </AppText>
 
                       <View style={styles.codeInputContainer}>
@@ -340,7 +340,7 @@ function SendFundsScreen({
                     </View>
 
                     <View style={styles.recentScannedTextStyle}>
-                      <AppText fontSize={16}>Mes Contacts</AppText>
+                      <AppText fontWeight={400} fontSize={16}>Mes Contacts</AppText>
                     </View>
                     <ContactList />
                   </View>
@@ -433,11 +433,11 @@ const styles = StyleSheet.create({
   button: {
     justifyContent: "center",
     backgroundColor: themeColors.btnGreen,
-    height: WINDOW_HEIGHT * 0.08,
+    height: WINDOW_HEIGHT * 0.065,
     width: "95%",
     alignSelf: "center",
     borderStyle: "solid",
-    borderRadius: 5,
+    borderRadius: 9,
     color: "black",
     alignItems: "center",
   },

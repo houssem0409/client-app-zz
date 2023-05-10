@@ -26,7 +26,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
-
+  const [historyLoading, setHistoryLoading] = useState(false);
   const { sellingType, networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
@@ -61,7 +61,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const getAllDeliveredOrder = async (): Promise<void> => {
-    setLoading(true);
+    setHistoryLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
@@ -71,19 +71,19 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           setNetworkError(true);
           setShowError(true);
           setErrorMessage(response?.message);
-          setLoading(false);
+          setHistoryLoading(false);
           return;
         }
         if (response.success) {
           setHistoryOrders((historyOrders) => response.content.orders);
-          setLoading(false);
+          setHistoryLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
       })
       .finally(() => {
-        setLoading(false);
+        setHistoryLoading(false);
       });
   };
 
@@ -106,36 +106,34 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           <TrackHeader title="Commandes" />
         </View>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <View
-            style={{
-              height: "100%",
-              width: "100%",
-            }}
-          >
-            {loading ? (
-              <AnimatedLottieView
-                source={require("./../assets/lottie-animations/LoadingAnimation.json")}
-                autoPlay
-                loop
-                style={{
-                  alignSelf: "center",
-                  width: "100%",
-                  height: "60%",
-                  justifyContent: "center",
-                }}
-              />
-            ) : (
+          {historyLoading || loading ? (
+            <AnimatedLottieView
+              source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "60%",
+                justifyContent: "center",
+              }}
+            />
+          ) : (
+            <View
+              style={{
+                height: "100%",
+                width: "100%",
+              }}
+            >
               <View>
                 {onTheWayOrders.length > 0 ? (
-
-                <View style={styles.HistoriqueText}>
-                  <AppText fontSize={12} fontWeight={400}>
-                    on the way
-                  </AppText>
-                </View>
-                ):(
+                  <View style={styles.HistoriqueText}>
+                    <AppText fontSize={12} fontWeight={400}>
+                      on the way
+                    </AppText>
+                  </View>
+                ) : (
                   <></>
-
                 )}
 
                 {onTheWayOrders.length > 0 ? (
@@ -150,9 +148,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                       alignSelf: "center",
                       justifyContent: "center",
                     }}
-                  >
-                 
-                  </View>
+                  ></View>
                 )}
 
                 <View
@@ -176,7 +172,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                       justifyContent: "center",
                     }}
                   >
-                     <Image
+                    <Image
                       style={{
                         height: "60%",
                         width: "100%",
@@ -184,12 +180,18 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                       }}
                       source={require("./../assets/EmptyList.png")}
                     />
-                    <AppText fontSize={14} fontWeight={500} style={{textAlign : "center"}}>Aucune commande en historique </AppText>
+                    <AppText
+                      fontSize={14}
+                      fontWeight={500}
+                      style={{ textAlign: "center" }}
+                    >
+                      Aucune commande en historique{" "}
+                    </AppText>
                   </View>
                 )}
               </View>
-            )}
-          </View>
+            </View>
+          )}
         </ScrollView>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
