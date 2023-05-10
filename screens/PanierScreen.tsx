@@ -14,6 +14,8 @@ import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
 import { distance, quantityInBasket, totalPrice } from "../utils";
+import * as Location from "expo-location";
+
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
 import { Store } from "redux";
@@ -47,6 +49,14 @@ interface CStore {
     };
   };
 }
+interface address {
+  name: string;
+  isSelected: boolean;
+  latitude: number;
+  longtitude: number;
+  id?: string;
+}
+
 export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modePayement, setModePayement] = useState<boolean>(true);
@@ -60,7 +70,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     adresses: [],
   });
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
-  const [selectedAddress, setSelectedAddress] = useState<Address>({});
+  const [selectedAddress, setSelectedAddress] = useState<any>();
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
@@ -100,6 +110,46 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
   const isFocused = useIsFocused();
 
+  const getAddressFromCoords = (latitude: number, longitude: number) => {
+    getAddressFromApi(latitude, longitude).then((response) => {
+      setSelectedAddress({
+        name: response.results[0].formatted_address.substring(1, 45),
+        latitude: latitude,
+        longtitude: longitude,
+        isSelected: true,
+      });
+    });
+  };
+  const doGetLocation = () => {
+    getLocation().then((res) => {
+      if (Boolean(res)) {
+        getAddressFromCoords(res.coords.latitude, res.coords.longitude);
+        try {
+          store.dispatch({
+            type: "locationSlice/setLocation",
+            payload: {
+              latitude: res.coords.latitude,
+              longtitude: res.coords.longitude,
+            },
+          });
+        } catch (error) {
+          console.log("error redux store", error);
+        }
+      }
+    });
+  };
+  async function getLocation() {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+
+    if (status !== "granted") {
+      console.log("Permission to access location was denied");
+      return;
+    }
+
+    const location = await Location.getLastKnownPositionAsync({});
+
+    return location;
+  }
   const doGetProfileInfo = async (): Promise<void> => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -193,7 +243,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
       if (response.success) {
         response.content.forEach((location: any) => {
-          if (currentAddress.name != "") {
+          if (currentAddress?.name != "") {
             const d = distance(
               currentAddress?.latitude,
               currentAddress?.longtitude,
@@ -228,10 +278,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   }
 
   useEffect(() => {
-    if(Boolean(statusUser)){
+    if (Boolean(statusUser)) {
       console.log("yesss");
-      
-      doGetProfileInfo()
+
+      // doGetProfileInfo();
+      doGetLocation();
       gettWalletSolde();
       setProductListState(state);
       getTheNearestStore();
@@ -461,61 +512,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       deliveryDistance={distanceToStore}
                     />
                   </View>
-                  {!Boolean(selectedAddress?.name)  ? (
-                    <View
-                      style={{
-                        height: "50%",
-                        backgroundColor: "rgba(21, 155, 123, 0.8)",
-                        paddingVertical: 15,
-                        borderRadius: 16,
-                        zIndex: 0,
-                        justifyContent: "flex-start",
-                      }}
-                    >
-                      <AppText
-                        fontSize={12}
-                        fontWeight={600}
-                        style={{ textAlign: "center", marginVertical: 15 }}
-                        color="#FFDF9F"
-                      >
-                        Ajouter l'adresse de la livraison pour passer la
-                        commande{" "}
-                      </AppText>
-                      <View
-                        style={{
-                          flexDirection: "row",
-                          justifyContent: "space-between",
-                          paddingHorizontal: 15,
-                        }}
-                      >
-                        <Pressable
-                          style={{
-                            paddingVertical: 5,
-                            paddingHorizontal: 15,
-                            backgroundColor: "#FFDF9F",
-                            borderRadius: 500,
-                            justifyContent: "center",
-                          }}
-                        >
-                          <AppText fontSize={14} fontWeight={400}>
-                            Détecter ma position
-                          </AppText>
-                        </Pressable>
-                        <Pressable
-                          style={{
-                            padding: 10,
-                            backgroundColor: "#E1F2EE",
-                            borderRadius: 500,
-                            justifyContent: "center",
-                          }}
-                        >
-                          <AppText fontSize={14} fontWeight={600}>
-                            Ajouter une adresse
-                          </AppText>
-                        </Pressable>
-                      </View>
-                    </View>
-                  ) : (
+                  {Boolean(statusUser) &&
+                  (Boolean(addressStore?.name) ||
+                    Boolean(selectedAddress?.name)) ? (
                     <View
                       style={{
                         height: "50%",
@@ -570,6 +569,70 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                             width="49%"
                           />
                         </View>
+                      </View>
+                    </View>
+                  ) : (
+                    <View
+                      style={{
+                        height: "50%",
+                        backgroundColor: "rgba(21, 155, 123, 0.8)",
+                        paddingVertical: 15,
+                        borderRadius: 16,
+                        zIndex: 0,
+                        justifyContent: "flex-start",
+                      }}
+                    >
+                      <AppText
+                        fontSize={12}
+                        fontWeight={600}
+                        style={{ textAlign: "center", marginVertical: 15 }}
+                        color="#FFDF9F"
+                      >
+                        Ajouter l'adresse de la livraison pour passer la
+                        commande{" "}
+                      </AppText>
+                      <View
+                        style={{
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          paddingHorizontal: 15,
+                        }}
+                      >
+                        <Pressable
+                          style={{
+                            paddingVertical: 5,
+                            paddingHorizontal: 15,
+                            backgroundColor: "#FFDF9F",
+                            borderRadius: 500,
+                            justifyContent: "center",
+                          }}
+                          onPress={() =>
+                            Boolean(statusUser)
+                              ? doGetLocation()
+                              : navigation.navigate("Login")
+                          }
+                        >
+                          <AppText fontSize={14} fontWeight={400}>
+                            Détecter ma position
+                          </AppText>
+                        </Pressable>
+                        <Pressable
+                          style={{
+                            padding: 10,
+                            backgroundColor: "#E1F2EE",
+                            borderRadius: 500,
+                            justifyContent: "center",
+                          }}
+                          onPress={() =>
+                            Boolean(statusUser)
+                              ? setModelHiddenAddress(true)
+                              : navigation.navigate("Login")
+                          }
+                        >
+                          <AppText fontSize={14} fontWeight={600}>
+                            Ajouter une adresse
+                          </AppText>
+                        </Pressable>
                       </View>
                     </View>
                   )}
