@@ -13,7 +13,12 @@ import { addOrder, addOrderWithPayement } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
-import { distance, quantityInBasket, totalPrice } from "../utils";
+import {
+  distance,
+  quantityInBasket,
+  totalPrice,
+  totalPriceWithFee,
+} from "../utils";
 import * as Location from "expo-location";
 
 import { useSelector, useStore } from "react-redux";
@@ -111,7 +116,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const isFocused = useIsFocused();
 
   const getAddressFromCoords = (latitude: number, longitude: number) => {
-    getAddressFromApi(latitude, longitude).then((response) => {
+    getAddressFromApi(latitude, longitude).then((response: any) => {
       setSelectedAddress({
         name: response.results[0].formatted_address.substring(1, 45),
         latitude: latitude,
@@ -157,19 +162,23 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       .then((response) => {
         if (response.success) {
           setProfileInfo(response.content.client);
-          if (response.content.client.adresses) {
-            setSelectedAddress(
-              response.content.client.adresses?.find(
-                (addrs: Address) => addrs.isSelected == true
-              )
-            );
-          } else if (location.latitude !== "" && location.longitude !== "") {
-            getAddressFromApi(location.latitude, location.longtitude);
-          } else {
-            setErrorState(true);
-            setErrorMessage("autoriser la localisation");
-            return;
+
+          if(response.content.client.adresses.length > 0){
+            
+            const selected = response.content.client.adresses?.find((adr :any) => adr?.isSelected == true)
+            
+            try {
+              store.dispatch({
+                type: "addressSlice/setAddress",
+                payload: {
+                  selected,
+                },
+              });
+            } catch (error) {
+              console.log("error redux store", error);
+            }
           }
+          return
         }
       })
       .catch((error) => {
@@ -279,9 +288,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
   useEffect(() => {
     if (Boolean(statusUser)) {
-      console.log("yesss");
-
-      // doGetProfileInfo();
+      doGetProfileInfo();
       doGetLocation();
       gettWalletSolde();
       setProductListState(state);
@@ -289,7 +296,16 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
 
     return () => setPayementSuccess(false);
-  }, [isFocused]);
+  }, [isFocused ]);
+
+  useEffect(() => {
+    if (Boolean(statusUser)) {
+      doGetLocation();
+      setProductListState(state);
+      getTheNearestStore();
+    }
+
+  }, [currentAddress , isFocused])
 
   const viderPanier = (): void => {
     try {
@@ -328,9 +344,15 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 : "client",
             phoneNumber: profileInfo.phoneNumber,
             address: {
-              name: selectedAddress?.name,
-              latitude: selectedAddress?.latitude,
-              longtitude: selectedAddress?.longtitude,
+              name: Boolean(addressStore?.name)
+                ? addressStore?.name
+                : selectedAddress?.name,
+              latitude: Boolean(addressStore?.name)
+                ? addressStore?.latitude
+                : selectedAddress?.latitude,
+              longtitude: Boolean(addressStore?.name)
+                ? addressStore?.longtitude
+                : selectedAddress?.longtitude,
             },
           },
           Store: {
@@ -346,7 +368,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           OrderType: sellingType,
           deliveryFees:
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
-          totalCost: totalPrice(state).toFixed(3),
+          totalCost:
+            sellingType == "delivery"
+              ? totalPriceWithFee(state, distanceToStore).toFixed(3)
+              : totalPrice(state).toFixed(3),
           Status: "NOTASSIGNED",
           isPaid: false,
         },
@@ -404,11 +429,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
-  console.log(stateLocation?.user?.latitude);
-  console.log("ddddddddddddddd", selectedAddress?.name);
-
-  console.log("addressStore zzzzzzz", Boolean(selectedAddress?.name));
-  console.log("addressStore", Boolean(stateLocation?.user?.latitude));
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -505,7 +525,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   </View>
                   <View
                     testID="panier-card-test-id"
-                    style={{ height: "47%", width: "100%" }}
+                    style={[
+                      Boolean(statusUser) &&
+                      (Boolean(addressStore?.name) ||
+                        Boolean(selectedAddress?.name))
+                        ? { height: "47%" , marginBottom : 15 }
+                        : { height: "53%" , marginBottom : 10},
+                      { width: "100%"  },
+                    ]}
                   >
                     <PanierContentCard
                       ProductListState={state}
@@ -516,13 +543,18 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   (Boolean(addressStore?.name) ||
                     Boolean(selectedAddress?.name)) ? (
                     <View
-                      style={{
-                        height: "50%",
-                        backgroundColor: "rgba(21, 155, 123, 0.8)",
-                        paddingVertical: 15,
-                        borderRadius: 16,
-                        zIndex: 0,
-                      }}
+                      style={[
+                        Boolean(statusUser) &&
+                        (Boolean(addressStore?.name) ||
+                          Boolean(selectedAddress?.name))
+                          ? { height: "47%" }
+                          : { height: "47%" },
+                        {
+                          backgroundColor: "rgba(21, 155, 123, 0.8)",
+                          borderRadius: 16,
+                          zIndex: 0,
+                        },
+                      ]}
                     >
                       <View
                         style={{
@@ -583,13 +615,19 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       }}
                     >
                       <AppText
-                        fontSize={12}
-                        fontWeight={600}
-                        style={{ textAlign: "center", marginVertical: 15 }}
-                        color="#FFDF9F"
+                        fontSize={14}
+                        fontWeight={400}
+                        style={{
+                          textAlign: "center",
+                          marginVertical: 15,
+                          width: "65%",
+                          justifyContent: "center",
+                          alignSelf: "center",
+                        }}
+                        color="#fff"
                       >
                         Ajouter l'adresse de la livraison pour passer la
-                        commande{" "}
+                        commande!{" "}
                       </AppText>
                       <View
                         style={{

@@ -128,8 +128,8 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
               <View>
                 {onTheWayOrders.length > 0 ? (
                   <View style={styles.HistoriqueText}>
-                    <AppText fontSize={12} fontWeight={400}>
-                      on the way
+                    <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
+                      En route
                     </AppText>
                   </View>
                 ) : (
@@ -221,7 +221,8 @@ const styles = StyleSheet.create({
   HistoriqueText: {
     fontSize: 12,
     fontWeight: "400",
-    alignSelf: "center",
+    alignSelf: "flex-start",
+    paddingLeft : 15
   },
   spinnerTextStyle: {
     color: "#FFF",

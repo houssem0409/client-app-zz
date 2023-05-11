@@ -51,7 +51,9 @@ const ModalPayementPermission = ({
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const store = useStore() as Store;
-
+  const addressStore = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
   const addOrderWithWallet = async () => {
     const token = await getFromSecureStorage("token");
     const publicKey = await getFromSecureStorage("publicKey");
@@ -66,9 +68,9 @@ const ModalPayementPermission = ({
                 : "client",
             phoneNumber: profileInfo.phoneNumber,
             address: {
-              name: selectedAddress?.name,
-              latitude: selectedAddress?.latitude,
-              longtitude: selectedAddress?.longtitude,
+              name: Boolean(addressStore?.name) ? addressStore?.name : selectedAddress?.name,
+              latitude: Boolean(addressStore?.name) ? addressStore?.latitude : selectedAddress?.latitude,
+              longtitude: Boolean(addressStore?.name) ? addressStore?.longtitude : selectedAddress?.longtitude,
             },
           },
           Store: {

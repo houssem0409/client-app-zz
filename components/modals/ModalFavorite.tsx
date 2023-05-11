@@ -121,9 +121,9 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                     >
                       <View style={{ width: "80%", flexDirection: "row" }}>
                         <Icon name="star" size={18} />
-                        <Text style={styles.textPizzaTitle}>
+                        <AppText style={styles.textPizzaTitle}>
                           {prod?.description}
-                        </Text>
+                        </AppText>
                       </View>
                       <Pressable
                         style={{
@@ -151,14 +151,14 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                           paddingLeft: 20,
                         }}
                       >
-                        <Text style={styles.pizzaQuantity}>
+                        <AppText fontSize={16} fontWeight={600} >
                           {prod?.quantity} X Pizza{" "}
                           {prod.name == "PZZ_Start"
                             ? "Personaliser"
                             : prod.name}{" "}
                           {prod.size}
-                        </Text>
-                        <AppText>{pizzaCompositionData(prod)}</AppText>
+                        </AppText>
+                        <AppText fontSize={12} fontWeight={400} style={{lineHeight: 18}}>{pizzaCompositionData(prod)}</AppText>
                       </View>
                       <View
                         style={{

@@ -8,6 +8,9 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import { NavigationContext } from "@react-navigation/native";
 import Pizza from "../utils/interfaces/Pizza";
+import { OrderStatus } from "../utils/interfaces/OrdersStatus";
+import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
+import IconDelivery from "react-native-vector-icons/MaterialIcons";
 
 interface CStore {
   currentStore: {
@@ -96,145 +99,172 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
     } catch (error) {
       console.log("errorrrr ---------------", error);
     } finally {
-      navigation.navigate(
-      "AcceptedScreen",
-      {
-        params: { fromWhere: 'Commandes' }}
-      );
+      navigation.navigate("AcceptedScreen", {
+        params: { fromWhere: "Commandes" },
+      });
     }
   };
+
 
   const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
     <Pressable
       testID="container"
-      style={[
-        onTheWay
-          ? {
-              backgroundColor: themeColors.ingrediantCompositionColor,
-              borderRadius: 9,
-              borderWidth: 2,
-              borderStyle: "solid",
-              borderColor: themeColors.ingrediantCompositionColor,
-            }
-          : {
-              backgroundColor: "#EBEBEB",
-              borderRadius: 9,
-              borderStyle: "solid",
-            },
-        styles.wrapperViewContain,
-      ]}
+      style={[styles.wrapperViewContain]}
       onPress={() => trackOrder()}
     >
       <View
-        testID="container"
-        style={[
-          onTheWay
-            ? {
-                backgroundColor: themeColors.ingrediantCompositionColor,
-                borderRadius: 9,
-                borderWidth: 2,
-                borderStyle: "solid",
-                borderColor: themeColors.ingrediantCompositionColor,
-              }
-            : {
-                backgroundColor: "#EBEBEB",
-                borderRadius: 9,
-                borderStyle: "solid",
-              },
-          styles.wrapperView,
-        ]}
-      >
-        <View style={styles.dateView}>
-          <AppText
-            testID="order-day-test-id"
-            fontSize={14}
-            fontWeight={400}
-            style={styles.highSizeText}
-          >
-            {dayNum?.length < 2 ? "0" + dayNum : dayNum}
-          </AppText>
-          <AppText
-            testID="order-day-test-id"
-            fontSize={14}
-            fontWeight={400}
-            style={styles.highSizeText}
-          >
-            {monthName?.substring(0, 3)}
-          </AppText>
-        </View>
-
-        <View style={{ width: 150 }}>
-          {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => (
-            <View key={index} style={{ marginTop: 15 }}>
-             {prod?.name.substring(4) == "Custum" ? (
-                  <AppText
-                  testID="order-quantity-test-id"
-                  fontSize={18}
-                  fontWeight={700}
-                  style={styles.highSizeText}
-                >
-                  {prod?.quantity} x Personaliser {prod?.size}
-                </AppText>
-             ): (
-              <AppText
-                testID="order-quantity-test-id"
-                fontSize={18}
-                fontWeight={700}
-                style={styles.highSizeText}
-              >
-                {prod?.quantity} x {prod?.name.substring(4)} {prod?.size}
-              </AppText>
-
-             )}
-              <AppText
-                testID="order-detail-test-id"
-                fontWeight={400}
-                fontSize={12}
-                style={styles.smallText}
-              >
-                {pizzaCompositionData(prod)}
-              </AppText>
-            </View>
-          ))}
-          <AppText fontWeight={400} fontSize={12} style={styles.smallText}>
-            {orderr?.Client?.address?.name}
-          </AppText>
-        </View>
-        <View style={styles.viewSolde}>
-          <AppText fontWeight={700} fontSize={18} style={styles.highSizeText}>
-            {orderr?.totalCost} DT
-          </AppText>
-        </View>
-      </View>
-      <View
-        style={{
-          width: "100%",
-          backgroundColor: "#707070",
-          borderRadius: 0.4,
-          borderStyle: "solid",
-          borderColor: "#707070",
-          borderWidth: 0.4,
-          alignSelf: "center",
-        }}
-      ></View>
-      <View
         style={{
           flexDirection: "row",
-          justifyContent: "space-between",
           width: "100%",
-          height: 20,
-          alignItems: "center",
-          paddingHorizontal: 15,
+          shadowColor: "rgba(0, 0, 0, 0.2)",
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 16,
+
+          elevation: 6,
+          borderTopRightRadius: 9,
+          borderBottomRightRadius: 9,
         }}
       >
-        <AppText fontSize={10} fontWeight={400} style={{ textAlign: "left" }}>
-          Temp estimé pour la livraison ~ {minutes}min and{" "}
-          {remainingSeconds.toString().substring(0, 4)} Sec
-        </AppText>
-        <AppText fontSize={10} fontWeight={400} style={{ textAlign: "right" }}>
-          {orderr?.Status}
-        </AppText>
+        <View
+          style={[
+            orderr.Status.toLocaleUpperCase() ==
+            OrderStatus.CANCELED.toLocaleUpperCase()
+              ? { backgroundColor: "#FBACAC" }
+              : { backgroundColor: "#C4CBF8" },
+            {
+              flex: 1,
+              borderBottomLeftRadius: 9,
+              borderTopLeftRadius: 9,
+              justifyContent: "flex-start",
+              alignItems: "center",
+              paddingTop: 10,
+            },
+          ]}
+        >
+          <View>
+            <AppText
+              fontSize={16}
+              fontWeight={600}
+              style={{ lineHeight: 24 }}
+              color="black"
+            >
+              {dayNum?.length < 2 ? "0" + dayNum : dayNum}
+            </AppText>
+          </View>
+          <View>
+            <AppText fontSize={16} fontWeight={600} style={{ lineHeight: 24 }}>
+              {monthName?.substring(0, 3)}
+            </AppText>
+          </View>
+          <View>
+            {orderr.OrderType == "delivery" ? (
+              <IconDelivery name="delivery-dining" size={28} />
+            ) : (
+              <IconStore name="store" size={28} />
+            )}
+          </View>
+        </View>
+        <View
+          style={{
+            flex: 5,
+            backgroundColor: "#fff",
+            borderTopRightRadius: 9,
+            borderBottomRightRadius: 9,
+            padding: 5,
+          }}
+        >
+          {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => {
+            console.log("index", index);
+            if (index < 3) {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    paddingHorizontal: 5,
+                  }}
+                >
+                  <View>
+                    {prod?.name.substring(4) == "Start" ? (
+                      <AppText
+                        testID="order-quantity-test-id"
+                        fontSize={14}
+                        fontWeight={400}
+                        style={styles.highSizeText}
+                      >
+                        {prod?.quantity} x Pizza Personaliser {prod?.size}
+                      </AppText>
+                    ) : (
+                      <AppText
+                        testID="order-quantity-test-id"
+                        fontSize={14}
+                        fontWeight={400}
+                        style={styles.highSizeText}
+                      >
+                        {prod?.quantity} x Pizza {prod?.name.substring(4)}{" "}
+                        {prod?.size}
+                      </AppText>
+                    )}
+                  </View>
+                  <View style={{}}>
+                    <AppText fontSize={16} fontWeight={600}>
+                      {prod.Price.toFixed(3)}
+                    </AppText>
+                  </View>
+                </View>
+              );
+            } else {
+              return null;
+            }
+          })}
+          <View
+            style={{ justifyContent: "space-between", flexDirection: "row" }}
+          >
+            <View style={{}}>
+              <AppText
+                fontSize={12}
+                fontWeight={400}
+                color="#1D9BF0"
+                style={{ textDecorationLine: "underline" }}
+              >
+                {orderr?.orderLine[0]?.product.length > 3
+                  ? `${
+                      orderr?.orderLine[0]?.product.length - 3
+                    } autres commndes`
+                  : "voir details"}
+              </AppText>
+            </View>
+            <AppText style={{ textAlign: "right" }}>
+              Totale: {orderr?.totalCost.toFixed(3)}
+            </AppText>
+          </View>
+          <View
+            style={{
+              width: "95%",
+              alignSelf: "center",
+              borderWidth: 0.6,
+              borderColor: "gray",
+            }}
+          />
+          <View style={{ paddingHorizontal: 10 }}>
+            <AppText fontSize={10} fontWeight={600}>
+              {orderr?.Client.address.name}
+            </AppText>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
+            >
+              <AppText fontSize={10} fontWeight={400}>
+                {orderr?.Status}
+              </AppText>
+              <AppText fontSize={10} fontWeight={600}>
+                N°{orderr?.orderNumber}
+              </AppText>
+            </View>
+          </View>
+        </View>
       </View>
     </Pressable>
   );
@@ -265,7 +295,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     alignItems: "center",
     marginTop: 32,
-    width: "25%",
+    width: "15%",
   },
   viewSolde: {
     height: "100%",
@@ -274,13 +304,7 @@ const styles = StyleSheet.create({
     marginTop: 35,
     width: "25%",
   },
-  highSizeText: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  smallText: {
-    fontSize: 12,
-    fontWeight: "400",
-  },
+  highSizeText: {},
+  smallText: {},
 });
 export default CardCommande;

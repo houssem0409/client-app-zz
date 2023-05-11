@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
 import CardCommande from "./CardCommande";
+import CardCommandeDetails from "./CardCommandeDetails";
 
 
 interface CStore {
@@ -55,7 +56,7 @@ const ListCommandesOnTheWay = ({ data }: props) => {
       {data.length > 0 ? data.map((od, index) => (
         <View testID="historique-components-test-id" key={index}>
      
-          <CardCommande onTheWay={true} orderr={od} />
+          <CardCommandeDetails onTheWay={true} orderr={od} />
         </View>
       )) : (<></>)}
     </View>

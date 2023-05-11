@@ -16,12 +16,12 @@ export function totalPriceInHeader(ProductListState: Product[]) {
       total = total + totalPizza;
     });
 
-    return `${total}`;
+    return `${total.toFixed(3)}`;
   } else {
     return "0.000";
   }
 }
-export function totalPrice(ProductListState: Pizza[]) {
+export function totalPrice(ProductListState: Pizza[] ) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
     let totalPizza: number = prod.doughPrice;
@@ -37,6 +37,25 @@ export function totalPrice(ProductListState: Pizza[]) {
 
   return total + 3;
 }
+
+export function totalPriceWithFee(ProductListState: Pizza[] , distanceToStore : any) {
+  let total: number = 0;
+  let distance = distanceToStore > 7 ? 7 : 3
+  ProductListState.map((prod: Pizza) => {
+    let totalPizza: number = prod.doughPrice;
+    if (prod?.toppings) {
+      prod?.toppings?.map((ing: any) => {
+        totalPizza = totalPizza + ing?.price * ing?.quantity;
+      });
+
+      totalPizza = totalPizza * prod?.quantity;
+    }
+    total = total + totalPizza;
+  });
+
+  return total + distance;
+}
+
 
 export function totalPricePickup(ProductListState: Pizza[]) {
   let total: number = 0;

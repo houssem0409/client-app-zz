@@ -78,7 +78,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
         </AppText>
         <AppText fontWeight={700} fontSize={16} testID="totalvalue">
           {sellingType == "delivery"
-            ? totalPrice(ProductListState).toString().substring(0, 5)
+            ? totalPrice(ProductListState) + (deliveryDistance > 7 ? 7.000 : 3.000)
             : totalPricePickup(ProductListState)
                 .toString()
                 .substring(0, 5)}{" "}
