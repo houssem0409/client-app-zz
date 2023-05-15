@@ -29,6 +29,7 @@ import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { log } from "react-native-reanimated";
+import AnimatedLottieView from "lottie-react-native";
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
@@ -41,16 +42,11 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-  console.log("loggii",REACT_NATIVE_API, ENV_MODE);
+  console.log("loggii", REACT_NATIVE_API, ENV_MODE);
 
   return (
     <View>
       <View style={{ height: "100%" }}>
-        <Spinner
-          visible={showLoading}
-          textContent={"Loading..."}
-          textStyle={styles.spinnerTextStyle}
-        />
         <View style={styles.header}>
           <View style={styles.ViewLogo}>
             <Image
@@ -145,13 +141,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             touched,
           }) => (
             <>
-              {showSuccess ? (
-                <ModalNotification
-                  message="Authenticated successfuly"
-                  title="success"
-                  setShowSuccess={setShowSuccess}
-                />
-              ) : null}
+              
               {showError ? (
                 <ModalNotificationError
                   message={errorMessage}
@@ -209,16 +199,30 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   </AppText>
                 </Pressable>
                 <View>
-                  <AppButton
-                    onPress={() => handleSubmit()}
-                    title={"suivant"}
-                    color={themeColors.primaryRedColor}
-                    textColor={themeColors.whiteColor}
-                    fontSize={18}
-                    fontWeigth={600}
-                    style={styles.button}
-                    width="49%"
-                  />
+                  {showLoading ? (
+                    <AnimatedLottieView
+                      source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+                      autoPlay
+                      loop
+                      style={{
+                        alignSelf: "center",
+                        width: "100%",
+                        height: "60%",
+                        justifyContent: "center",
+                      }}
+                    />
+                  ) : (
+                    <AppButton
+                      onPress={() => handleSubmit()}
+                      title={"suivant"}
+                      color={themeColors.primaryRedColor}
+                      textColor={themeColors.whiteColor}
+                      fontSize={18}
+                      fontWeigth={600}
+                      style={styles.button}
+                      width="49%"
+                    />
+                  )}
                   <View
                     testID="terms-policy-test-id"
                     style={{

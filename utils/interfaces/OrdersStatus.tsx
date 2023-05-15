@@ -9,4 +9,5 @@ export enum OrderStatus {
   DELIVERED = 'delivered',
   NOTDELIVERED = 'notdelivered',
   RETURNED = 'returned',
+  TAKEN = 'taken',
   }

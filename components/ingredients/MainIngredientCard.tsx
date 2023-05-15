@@ -51,8 +51,133 @@ const MainIngredientCard = ({
   };
 
   return (
+    // <View>
+    //   <View testID="container" style={styles.container}>
+    //     <View
+    //       style={[
+    //         clickedCheese?.toppingName == props?.toppingName
+    //           ? {
+    //               backgroundColor: themeColors.secondaryPink,
+    //               borderRadius: 5,
+    //               borderColor: themeColors.primaryPink,
+    //               borderStyle: "solid",
+    //               borderWidth: 4,
+    //             }
+    //           : { backgroundColor: themeColors.primaryPink },
+    //         styles.wrapper,
+    //       ]}
+    //     >
+    //       <View style={{ height: 45, marginLeft: 5 }}>
+    //         <View style={{ justifyContent: "center" }}>
+    //           <AppText
+    //             testID="legume-name"
+    //             style={{ fontWeight: "700", fontSize: 16, lineHeight: 21 }}
+    //             fontSize={16}
+    //             fontWeight={700}
+    //           >
+    //             {props?.toppingName}
+    //           </AppText>
+    //         </View>
+    //         <View
+    //           style={{
+    //             display: "flex",
+    //             flexDirection: "row",
+    //             justifyContent: "space-between",
+    //             marginRight: 8,
+    //           }}
+    //         >
+    //           <AppText
+    //             fontSize={14}
+    //             fontWeight={400}
+    //             style={{
+    //               fontWeight: "400",
+    //               color: "black",
+    //               fontSize: 14,
+    //               lineHeight: 21,
+    //             }}
+    //           >
+    //             {props?.portion}
+    //           </AppText>
+    //           <AppText
+    //             testID="legume-price"
+    //             fontSize={14}
+    //             fontWeight={700}
+    //             style={{ fontWeight: "700", fontSize: 14, lineHeight: 21 }}
+    //           >
+    //             {props?.price} dt
+    //           </AppText>
+    //         </View>
+    //       </View>
+    //     </View>
+    //     <View style={styles.wrapperVide}>
+    //       {props.quantity > 0 ? (
+    //         <View style={styles.fixedQuantity}>
+    //           <Text style={{ color: themeColors.whiteColor }}>
+    //             {" "}
+    //             {props.quantity}
+    //           </Text>
+    //         </View>
+    //       ) : (
+    //         <></>
+    //       )}
+    //     </View>
+
+    //     <View style={styles.circle}>
+    //       <Image
+    //         style={{
+    //           height: "100%",
+    //           width: "100%",
+    //           resizeMode: "contain",
+    //           zIndex: 3,
+    //           alignSelf: "flex-end",
+    //         }}
+    //         source={getIngrediantImage(props.toppingName)}
+    //       />
+    //     </View>
+    //     {clickedCheese?.toppingName == props?.toppingName && (
+    //       <View
+    //         style={{
+    //           height: windowHeight * 0.12,
+    //           width: "100%",
+    //           display: "flex",
+    //           flexDirection: "row",
+    //           alignItems: "flex-end",
+    //           justifyContent: "center",
+    //         }}
+    //       >
+    //         <View
+    //           style={{
+    //             height: windowHeight * 0.04,
+    //             width: "100%",
+    //             display: "flex",
+    //             flexDirection: "row",
+    //             alignItems: "flex-end",
+    //             justifyContent: "space-evenly",
+    //           }}
+    //         >
+    //              <MinusImg
+    //             disabled={props.quantity == 0 ? true : false}
+    //             onPress={() => doDecrease()}
+    //           />
+
+    //           <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+    //             {props.quantity}
+    //           </AppText>
+
+    //           <PlusImg onPress={() => doIncrease()} />
+    //         </View>
+    //       </View>
+    //     )}
+    //   </View>
+    // </View>
     <View>
-      <View testID="container" style={styles.container}>
+      <View
+        style={{
+          paddingTop: 30,
+          marginHorizontal: 10,
+          minWidth: 142,
+        }}
+      >
         <View
           style={[
             clickedCheese?.toppingName == props?.toppingName
@@ -61,68 +186,44 @@ const MainIngredientCard = ({
                   borderRadius: 5,
                   borderColor: themeColors.primaryPink,
                   borderStyle: "solid",
-                  borderWidth: 4,
+                  borderWidth: 2,
                 }
               : { backgroundColor: themeColors.primaryPink },
-            styles.wrapper,
+            {
+              borderBottomRightRadius: 9,
+              borderBottomLeftRadius: 9,
+              borderTopLeftRadius: 9,
+              borderTopRightRadius: 9,
+            },
           ]}
         >
-          <View style={{ height: 45, marginLeft: 5 }}>
-            <View style={{ justifyContent: "center" }}>
-              <AppText
-                testID="legume-name"
-                style={{ fontWeight: "700", fontSize: 16, lineHeight: 21 }}
-                fontSize={16}
-                fontWeight={700}
-              >
-                {props?.toppingName}
-              </AppText>
-            </View>
+          <View style={{ paddingTop: 45, paddingHorizontal: 5 }}>
+            <AppText fontWeight={600} fontSize={16}>
+              {props?.toppingName}
+            </AppText>
             <View
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                marginRight: 8,
-              }}
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
-              <AppText
-                fontSize={14}
-                fontWeight={400}
-                style={{
-                  fontWeight: "400",
-                  color: "black",
-                  fontSize: 14,
-                  lineHeight: 21,
-                }}
-              >
-                {props?.portion}
+              <AppText fontSize={14} fontWeight={400}>
+                {props.portion}
               </AppText>
-              <AppText
-                testID="legume-price"
-                fontSize={14}
-                fontWeight={700}
-                style={{ fontWeight: "700", fontSize: 14, lineHeight: 21 }}
-              >
+              <AppText fontSize={14} fontWeight={600}>
+                {" "}
                 {props?.price} dt
               </AppText>
             </View>
           </View>
         </View>
-        <View style={styles.wrapperVide}>
-          {props.quantity > 0 ? (
-            <View style={styles.fixedQuantity}>
-              <Text style={{ color: themeColors.whiteColor }}>
-                {" "}
-                {props.quantity}
-              </Text>
-            </View>
-          ) : (
-            <></>
-          )}
-        </View>
 
-        <View style={styles.circle}>
+        <View
+          style={{
+            width: 70,
+            height: 70,
+            borderRadius: 500,
+            position: "absolute",
+            right: 5,
+          }}
+        >
           <Image
             style={{
               height: "100%",
@@ -134,41 +235,76 @@ const MainIngredientCard = ({
             source={getIngrediantImage(props.toppingName)}
           />
         </View>
-        {clickedCheese?.toppingName == props?.toppingName && (
-          <View
-            style={{
-              height: windowHeight * 0.12,
-              width: "100%",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "flex-end",
-              justifyContent: "center",
-            }}
-          >
-            <View
-              style={{
-                height: windowHeight * 0.04,
-                width: "100%",
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "flex-end",
-                justifyContent: "space-evenly",
-              }}
-            >
-                 <MinusImg
-                disabled={props.quantity == 0 ? true : false}
-                onPress={() => doDecrease()}
-              />
-
-              <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
-                {props.quantity}
-              </AppText>
-
-              <PlusImg onPress={() => doIncrease()} />
-            </View>
-          </View>
-        )}
       </View>
+      {clickedCheese?.toppingName == props?.toppingName ? (
+        <View
+          style={{
+            minHeight: 40,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-evenly",
+            marginVertical: 5,
+          }}
+        >
+          <MinusImg
+            disabled={props.quantity == 0 ? true : false}
+            onPress={() => doDecrease()}
+          />
+
+          <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+            {props.quantity}
+          </AppText>
+
+          <PlusImg onPress={() => doIncrease()} />
+        </View>
+      ) : (
+        <View
+          style={{
+            minHeight: 40,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-evenly",
+            marginVertical: 5,
+          }}
+        ></View>
+      )}
+      {props.quantity > 0 ? (
+        <View
+          style={[
+            clickedCheese?.toppingName == props?.toppingName
+              ? {
+                  backgroundColor: "#159B7B",
+                  borderColor: "#159B7B",
+                  borderStyle: "solid",
+                  borderWidth: 4,
+                }
+              : {
+                  backgroundColor: "#159B7B",
+                  borderColor: "#159B7B",
+                  borderStyle: "solid",
+                  borderWidth: 4,
+                },
+            {
+              top: 30,
+              left: 10,
+              borderTopLeftRadius: 9,
+              borderBottomRightRadius: 30,
+              backgroundColor: "#159B7B",
+              height: 40,
+              width: 40,
+              justifyContent: "center",
+              alignItems: "center",
+              position: "absolute",
+            },
+          ]}
+        >
+          <AppText fontSize={16} fontWeight={600} color="white">
+            {props.quantity}
+          </AppText>
+        </View>
+      ) : (
+        <View></View>
+      )}
     </View>
   );
 };

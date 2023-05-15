@@ -118,7 +118,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response: any) => {
       setSelectedAddress({
-        name: response.results[0].formatted_address.substring(1, 45),
+        name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
         longtitude: longitude,
         isSelected: true,

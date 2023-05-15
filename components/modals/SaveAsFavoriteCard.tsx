@@ -10,6 +10,8 @@ import {
 import { themeColors } from "../../utils/Theme/Colors";
 
 import Icon from "react-native-vector-icons/Entypo";
+import IconSave from "react-native-vector-icons/Ionicons";
+
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -85,11 +87,11 @@ const SaveAsFavoriteCard = ({
           >
             <View
               style={{
-                height: 248,
+                // height: 248,
                 width: 339,
                 backgroundColor: "#FFFFFF",
                 marginBottom: "70%",
-                borderRadius: 6,
+                borderRadius: 16,
                 justifyContent: "space-evenly",
               }}
             >
@@ -118,11 +120,11 @@ const SaveAsFavoriteCard = ({
           >
             <View
               style={{
-                height: 248,
-                width: 339,
-                backgroundColor: "#FFFFFF",
+                // height: 248,
+                width: "100%",
+                backgroundColor: "#FDFDFD",
                 marginBottom: "70%",
-                borderRadius: 6,
+                borderRadius: 16,
                 justifyContent: "space-evenly",
               }}
             >
@@ -132,11 +134,15 @@ const SaveAsFavoriteCard = ({
                   alignSelf: "center",
                   width: "50%",
                   justifyContent: "space-around",
+                  marginTop : 15
                 }}
               >
-                <View style={{ justifyContent: "center" }}>
-                  <Icon name="save" size={18} />
-                </View>
+               
+                <IconSave
+                  name="ios-save"
+                  size={18}
+                  style={{ alignSelf: "center" }}
+                />
                 <AppText
                   fontSize={18}
                   fontWeight={600}
@@ -147,10 +153,10 @@ const SaveAsFavoriteCard = ({
                     width: "70%",
                   }}
                 >
-                  SauveGarder
+                  Sauvegarder
                 </AppText>
               </View>
-              <View style={{ alignSelf: "center", width: "90%" }}>
+              <View style={{ alignSelf: "center", width: "90%" , marginTop : 15 }}>
                 <AppText
                   fontWeight={400}
                   fontSize={14}
@@ -163,15 +169,18 @@ const SaveAsFavoriteCard = ({
               <TextInput
                 placeholder="Nom de la pizza"
                 textAlign="left"
+                placeholderTextColor="#818181"
                 style={{
                   padding: 10,
                   height: 48,
-                  width: 294,
-                  borderRadius: 6,
-                  borderWidth: 2,
+                  width: "90%",
+                  borderRadius: 9,
+                  borderWidth: 1,
                   borderStyle: "solid",
-                  borderColor: "#707070",
+                  borderColor: "#F5F5F5",
                   alignSelf: "center",
+                  backgroundColor: "#FDFDFD",
+                  marginTop : 15
                 }}
                 value={InputState}
                 onChangeText={(text: any) => setInputState(text)}
@@ -180,7 +189,7 @@ const SaveAsFavoriteCard = ({
               <View
                 style={{
                   flexDirection: "row",
-                  justifyContent: "space-around",
+                  justifyContent: "space-between",
                   width: "90%",
                   alignItems: "center",
                   alignSelf: "center",
@@ -191,7 +200,7 @@ const SaveAsFavoriteCard = ({
                   title="Annuler"
                   style={styles.btnCancelPressable}
                   fontSize={16}
-                  fontWeigth={700}
+                  fontWeigth={600}
                   textColor={themeColors.TextColor}
                 />
                 <AppButton
@@ -199,7 +208,7 @@ const SaveAsFavoriteCard = ({
                   title="Sauvegarder"
                   style={styles.btnSavePressable}
                   fontSize={16}
-                  fontWeigth={700}
+                  fontWeigth={600}
                   textColor={themeColors.TextColor}
                 />
               </View>
@@ -216,7 +225,7 @@ const styles = StyleSheet.create({
     width: "95%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: 450,
+    // height: 450,
     borderTopEndRadius: 35,
     borderTopStartRadius: 35,
     borderStyle: "solid",
@@ -234,9 +243,9 @@ const styles = StyleSheet.create({
     borderColor: themeColors.yellowGold,
     borderStyle: "solid",
     alignItems: "center",
-    marginTop: 15,
+    marginVertical: 15,
     borderWidth: 2,
-    width: "45%",
+    width: "48%",
     height: WINDOW_HEIGHT * 0.065,
   },
   btnCancelPressable: {
@@ -248,9 +257,9 @@ const styles = StyleSheet.create({
     borderColor: "#F0F0F0",
     borderStyle: "solid",
     alignItems: "center",
-    marginTop: 15,
+    marginVertical: 15,
     borderWidth: 2,
-    width: "45%",
+    width: "48%",
     height: WINDOW_HEIGHT * 0.065,
   },
   storeWrapper: {

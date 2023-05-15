@@ -1,4 +1,4 @@
-import { toUpper } from "lodash";
+import { last, toUpper } from "lodash";
 import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
@@ -292,6 +292,28 @@ const OrderStatusWrapperCard = ({
       return;
     }
   }, []);
+  console.log(
+    (Boolean(confirmedStatus?.status) &&
+      LastStatus.status.toUpperCase() == OrderStatus.CONFIRMED.toUpperCase()) ||
+      LastStatus.status.toUpperCase() == OrderStatus.READY.toUpperCase() ||
+      LastStatus.status.toUpperCase() == OrderStatus.PICKED.toUpperCase() ||
+      LastStatus.status.toUpperCase() == OrderStatus.DELIVERED.toUpperCase()
+  );
+  console.log(
+    typeof moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format("HH:mm")
+  );
+
+  console.log(
+    "1",
+    confirmedStatus,
+    "2",
+    readyStatus,
+    "3",
+    pickedUp,
+    "4",
+    delivered,
+    LastStatus
+  );
 
   return (
     <View>
@@ -306,11 +328,11 @@ const OrderStatusWrapperCard = ({
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
               {cancelled?.status != "" ? (
-                <Text style={styles.OrderStatusActiveTimeText}>
+                <AppText style={styles.OrderStatusActiveTimeText}>
                   {moment(cancelled?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
                   )}
-                </Text>
+                </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
               )}
@@ -318,7 +340,7 @@ const OrderStatusWrapperCard = ({
             <View>
               <AppText
                 fontSize={16}
-                fontWeight={700}
+                fontWeight={600}
                 style={styles.OrderStatusActiveDescription}
               >
                 La commande est annulée
@@ -336,11 +358,16 @@ const OrderStatusWrapperCard = ({
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
               {notAssigned?.status != "" ? (
-                <Text style={styles.OrderStatusActiveTimeText}>
-                  {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                <AppText style={styles.OrderStatusActiveTimeText}>
+                   {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
-                  )}
-                </Text>
+                  ) == "Invalid date"
+                    ? "-- : --"
+                    : moment(
+                        notAssigned?.date,
+                        "DD/MM/YYYY HH:mm:ss"
+                      ).format("HH:mm")}
+                </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
               )}
@@ -348,7 +375,7 @@ const OrderStatusWrapperCard = ({
             <View>
               <AppText
                 fontSize={16}
-                fontWeight={700}
+                fontWeight={600}
                 style={styles.OrderStatusActiveDescription}
               >
                 Commande placée
@@ -364,7 +391,8 @@ const OrderStatusWrapperCard = ({
                 toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
@@ -375,12 +403,18 @@ const OrderStatusWrapperCard = ({
                 toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
-                  <Text style={styles.OrderStatusActiveTimeText}>
-                    {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-                      "HH:mm"
-                    )}
-                  </Text>
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+                  <AppText style={styles.OrderStatusActiveTimeText}>
+                     {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                    "HH:mm"
+                  ) == "Invalid date"
+                    ? "-- : --"
+                    : moment(
+                        assigned?.date,
+                        "DD/MM/YYYY HH:mm:ss"
+                      ).format("HH:mm")}
+                  </AppText>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
                 )}
@@ -392,12 +426,14 @@ const OrderStatusWrapperCard = ({
           )}
           <View testID="status3" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {Boolean(confirmedStatus) ? (
+              {Boolean(confirmedStatus) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {(Boolean(confirmedStatus) &&
+              {(Boolean(confirmedStatus?.status) &&
                 LastStatus.status.toUpperCase() ==
                   OrderStatus.CONFIRMED.toUpperCase()) ||
               LastStatus.status.toUpperCase() ==
@@ -405,12 +441,18 @@ const OrderStatusWrapperCard = ({
               LastStatus.status.toUpperCase() ==
                 OrderStatus.PICKED.toUpperCase() ||
               LastStatus.status.toUpperCase() ==
-                OrderStatus.DELIVERED.toUpperCase() ? (
-                <Text style={styles.OrderStatusActiveTimeText}>
+                OrderStatus.DELIVERED.toUpperCase() ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+                <AppText style={styles.OrderStatusActiveTimeText}>
                   {moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
-                  )}
-                </Text>
+                  ) == "Invalid date"
+                    ? "-- : --"
+                    : moment(
+                        confirmedStatus?.date,
+                        "DD/MM/YYYY HH:mm:ss"
+                      ).format("HH:mm")}
+                </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
               )}
@@ -423,10 +465,11 @@ const OrderStatusWrapperCard = ({
           </View>
           <View testID="status4" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {(Boolean(readyStatus) &&
+              {(Boolean(readyStatus?.status) &&
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
@@ -434,12 +477,17 @@ const OrderStatusWrapperCard = ({
               {(Boolean(readyStatus?.status) &&
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
-                <Text style={styles.OrderStatusActiveTimeText}>
+              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+                <AppText style={styles.OrderStatusActiveTimeText}>
                   {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
-                  )}
-                </Text>
+                  ) == "Invalid date"
+                    ? "-- : --"
+                    : moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                        "HH:mm"
+                      )}
+                </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
               )}
@@ -453,17 +501,26 @@ const OrderStatusWrapperCard = ({
           {state.Order?.OrderType == "delivery" && (
             <View testID="status5" style={styles.OrderStatusLine}>
               <View style={styles.OrderStatusTimeCircleWrapper}>
-                {Boolean(pickedUp) ? (
+                {Boolean(pickedUp) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
                 )}
-                {Boolean(pickedUp?.status) ? (
-                  <Text style={styles.OrderStatusActiveTimeText}>
+                {Boolean(pickedUp?.status) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+                  <AppText style={styles.OrderStatusActiveTimeText}>
                     {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
                       "HH:mm"
-                    )}
-                  </Text>
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(
+                          pickedUp?.date,
+                          "DD/MM/YYYY HH:mm:ss"
+                        ).format("HH:mm")}
+                  </AppText>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
                 )}
@@ -483,11 +540,16 @@ const OrderStatusWrapperCard = ({
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
               {Boolean(delivered?.status) ? (
-                <Text style={styles.OrderStatusActiveTimeText}>
-                  {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                <AppText style={styles.OrderStatusActiveTimeText}>
+                   {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
-                  )}
-                </Text>
+                  ) == "Invalid date"
+                    ? "-- : --"
+                    : moment(
+                        delivered?.date,
+                        "DD/MM/YYYY HH:mm:ss"
+                      ).format("HH:mm")}
+                </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
               )}
@@ -540,7 +602,7 @@ const styles = StyleSheet.create({
     backgroundColor: themeColors.checkTracking,
   },
   OrderStatusActiveTimeText: { fontSize: 16, fontWeight: "700", width: "60%" },
-  OrderStatusActiveDescription: { fontSize: 16, fontWeight: "700" },
+  OrderStatusActiveDescription: {},
   OrderStatusInactiveCircle: {
     height: 22,
     width: 22,

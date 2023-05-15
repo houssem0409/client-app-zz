@@ -194,12 +194,12 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View>
-          <View testID="Pizza-size-head-test-id" style={styles.head}>
+          {/* <View testID="Pizza-size-head-test-id" style={styles.head}>
             <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
-          </View>
+          </View> */}
 
           <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
             <SizeToppingBar
@@ -215,8 +215,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                   justifyContent: "center",
                   alignItems: "center",
                   alignSelf: "center",
-                  height: windowHeight * 0.34,
-                  width: windowHeight * 0.34,
+                  height: windowHeight * 0.38,
+                  width: windowHeight * 0.38,
                   borderWidth: 1,
                   borderColor: "#DADADA",
                   borderRadius: 500,
@@ -224,8 +224,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
               >
                 <View
                   style={{
-                    height: windowHeight * 0.25,
-                    width: windowHeight * 0.25,
+                    height: windowHeight * 0.28,
+                    width: windowHeight * 0.28,
                     borderWidth: 1,
                     borderColor: "#DADADA",
                     borderRadius: 500,
@@ -238,17 +238,17 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                     style={[
                       pizzaPriceSize.size == "Small"
                         ? {
-                            height: windowHeight * 0.2,
-                            width: windowHeight * 0.2,
-                          }
-                        : pizzaPriceSize.size == "Medium"
-                        ? {
                             height: windowHeight * 0.25,
                             width: windowHeight * 0.25,
                           }
+                        : pizzaPriceSize.size == "Medium"
+                        ? {
+                            height: windowHeight * 0.32,
+                            width: windowHeight * 0.32,
+                          }
                         : pizzaPriceSize.size == "Large" && {
-                            height: windowHeight * 0.34,
-                            width: windowHeight * 0.34,
+                            height: windowHeight * 0.42,
+                            width: windowHeight * 0.42,
                           },
                       {
                         justifyContent: "center",

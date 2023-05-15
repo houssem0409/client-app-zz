@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ScrollView, Pressable } from "react-native";
+import {  TouchableOpacity, Text } from 'react-native';
+import { useScrollToTop } from '@react-navigation/native';
+import { ScrollView as GestureScrollView } from 'react-native-gesture-handler';
 
 import CheeseCard from "../ingredients/CheeseCard";
 import { getListIngrediant } from "../../services/Ingrediant.service";
@@ -9,6 +12,7 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import BoxIngrediant from "../ingredients/BoxIngrediant";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -75,16 +79,20 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   useEffect(() => {
     doGetListCheese();
   }, [state]);
+  const scrollViewRef = React.useRef(null);
+  const onPressBox = (index) => {
+    scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
+  };
+
+  const boxWidth = 100; // Adjust this value according to your box size
+  const numBoxes = 10; // Adjust this value based on your box count
 
   return (
-    <ScrollView
-      showsHorizontalScrollIndicator={false}
-      horizontal={true}
-      style={{
-        display: "flex",
-        alignContent: "space-between",
-      }}
-    >
+    <GestureScrollView
+          ref={scrollViewRef}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+        >
       {loading ? (
         <View
           style={{
@@ -115,9 +123,10 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
                   key={index}
                   onPress={() => {
                     setClickedCheese(c);
+                    onPressBox(index)
                   }}
                 >
-                  <CheeseCard
+                  <BoxIngrediant
                     key={index}
                     props={c}
                     clickedCheese={clickedCheese}
@@ -131,7 +140,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
           )}
         </View>
       )}
-    </ScrollView>
+    </GestureScrollView>
   );
 };
 

@@ -158,12 +158,12 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 setModalSwitch={setModalSwitch}
               />
             </View>
-            <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
+            {/* <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
               <HomeHead
                 setModelHiddenAddress={setModelHiddenAddress}
                 setModalSwitch={setModalSwitch}
               />
-            </View>
+            </View> */}
             <LottieView
               source={require("./../assets/lottie-animations/order-to-cart.json")}
               autoPlay
@@ -187,7 +187,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   setModalSwitch={setModalSwitch}
                 />
               </View>
-              <View
+              {/* <View
                 testID="Pizza-order-screen-head-test-id"
                 style={styles.head}
               >
@@ -195,7 +195,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   setModelHiddenAddress={setModelHiddenAddress}
                   setModalSwitch={setModalSwitch}
                 />
-              </View>
+              </View> */}
 
               <SizeToppingBar
                 setModalFavoriteHidden={setModalFavoriteHidden}
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
   },
   pizzaWrapper: {
     width: "100%",
-    height: "35%",
+    height: "45%",
     justifyContent: "flex-end",
   },
 });

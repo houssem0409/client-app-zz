@@ -165,7 +165,7 @@ const HomeHeader = ({
             justifyContent: "flex-end",
           }}
         >
-          <View style={{ flexDirection: "row", justifyContent: "center" }}>
+          <View style={{ flexDirection: "row", justifyContent: "center" , alignItems : "center" }}>
             <View
               style={{
                 flexDirection: "row",
@@ -420,12 +420,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    // justifyContent: "space-evenly",
     alignItems: "center",
     height: "100%",
     width: "100%",
-    marginTop: 10,
     alignSelf: "center",
+    // backgroundColor : "yellow"
   },
   total: {
     display: "flex",

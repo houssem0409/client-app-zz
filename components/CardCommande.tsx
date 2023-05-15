@@ -176,7 +176,6 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
           }}
         >
           {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => {
-            console.log("index", index);
             if (index < 3) {
               return (
                 <View

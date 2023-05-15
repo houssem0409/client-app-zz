@@ -31,6 +31,7 @@ import Topping from "../utils/interfaces/Topping";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import BoxList from "../components/ListIngredients/BoxList";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
@@ -61,6 +62,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   useEffect(() => {}, [isFocused]);
   return (
     <View style={{ flex: 1 }}>
+      {/* <BoxList/> */}
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "95%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
@@ -70,12 +72,12 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View>
-          <View testID="Pizza-topping-head-test-id" style={styles.head}>
+          {/* <View testID="Pizza-topping-head-test-id" style={styles.head}>
             <HomeHead
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
-          </View>
+          </View> */}
           <View style={{ height: "100%", width: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
@@ -249,7 +251,9 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
   },
   header: {
-    height: "7%",
+    height: "8%",
+    justifyContent : "center",
+    alignItems : "center"
   },
   head: {
     height: "9%",
@@ -300,7 +304,6 @@ const styles = StyleSheet.create({
     alignContent: "center",
   },
   ingredients: {
-    height: "80%",
     width: "100%",
     display: "flex",
     flexDirection: "row",
@@ -342,7 +345,7 @@ const styles = StyleSheet.create({
   },
   pizzaWrapper: {
     width: "100%",
-    height: "25%",
+    height: "35%",
     justifyContent: "flex-end",
   },
 });

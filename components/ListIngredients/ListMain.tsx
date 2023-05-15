@@ -9,6 +9,8 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
+
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -75,15 +77,20 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   useEffect(() => {
     doGetListCheese();
   }, [state, networkError]);
+  const scrollViewRef = React.useRef(null);
+  const onPressBox = (index) => {
+    scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
+  };
+
+  const boxWidth = 140; // Adjust this value according to your box size
+  const numBoxes = 10; // Adjust this value based on your box count
+
   return (
-    <ScrollView
-      showsHorizontalScrollIndicator={false}
-      horizontal={true}
-      style={{
-        display: "flex",
-        alignContent: "space-between",
-      }}
-    >
+    <GestureScrollView
+    ref={scrollViewRef}
+    horizontal
+    showsHorizontalScrollIndicator={false}
+  >
       {loading ? (
         <View
           style={{
@@ -112,7 +119,10 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
                 <Pressable
                   testID="item-test"
                   key={index}
-                  onPress={() => setClickedCheese(c)}
+                  onPress={() => {
+                    setClickedCheese(c);
+                    onPressBox(index);
+                  }}
                 >
                   <MainIngredientCard
                     key={index}
@@ -128,7 +138,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
           )}
         </View>
       )}
-    </ScrollView>
+    </GestureScrollView>
   );
 };
 

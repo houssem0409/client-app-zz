@@ -88,7 +88,6 @@ const CardCommandeDetails = ({ onTheWay, orderr }: props) => {
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
   const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
-console.log("order line legth ===>" , orderr.orderLine.length);
 
   const trackOrder = () => {
     try {
@@ -177,7 +176,6 @@ console.log("order line legth ===>" , orderr.orderLine.length);
           }}
         >
           {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => {
-            console.log("index", index);
             if (index < 3) {
               return (
                 <View

@@ -25,7 +25,6 @@ export const getVerifNetwork = (): Promise<DataFromFetchType> => {
         return response.json();
       })
       .catch((error: Error) => {
-        console.log("niiii");
 
         console.log(error);
         return {

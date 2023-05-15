@@ -155,9 +155,9 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                   testID="commandes-screen-historique-head-test-id"
                   style={styles.HistoriqueText}
                 >
-                  <AppText fontSize={12} fontWeight={400}>
-                    Historique
-                  </AppText>
+                 <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
+                     Historique
+                    </AppText>
                 </View>
                 {historyOrders.length > 0 ? (
                   <View testID="commandes-screen-historique-components-test-id">

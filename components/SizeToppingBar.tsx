@@ -67,7 +67,7 @@ const SizeToppingBar = ({
         style={{
           width: "100%",
           paddingHorizontal: "2%",
-          backgroundColor: "#FFF0D2",
+          backgroundColor: "white",
           height: "100%",
         }}
       >
@@ -176,7 +176,7 @@ const SizeToppingBar = ({
           <View
             style={{
               flex: 2,
-              backgroundColor: "#FFF0D2",
+              backgroundColor: "white",
               justifyContent: "center",
             }}
           >
@@ -190,7 +190,7 @@ const SizeToppingBar = ({
               <Pressable
                 style={[
                   state == "size"
-                    ? { borderWidth: 1, borderColor: "green" }
+                    ? { borderWidth: 1, borderColor: "#159B7B" , paddingHorizontal : 5 }
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
@@ -199,7 +199,8 @@ const SizeToppingBar = ({
                     justifyContent: "space-evenly",
                     alignItems: "center",
                     flexDirection: "row",
-                    padding : 5
+                    padding : 5,
+                    paddingHorizontal : 10
                   },
                 ]}
                 onPress={() => {
@@ -220,7 +221,7 @@ const SizeToppingBar = ({
               <Pressable
                 style={[
                   state == "topping"
-                    ? { borderWidth: 1, borderColor: "green" }
+                    ? { borderWidth: 1, borderColor: "#159B7B" }
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
@@ -229,7 +230,8 @@ const SizeToppingBar = ({
                     justifyContent: "space-evenly",
                     alignItems: "center",
                     flexDirection: "row",
-                    padding : 5
+                    padding : 5,
+                    paddingHorizontal : 10
                   },
                 ]}
                 onPress={() => {
@@ -244,7 +246,7 @@ const SizeToppingBar = ({
                   Topping
                 </AppText>
                 {state == "order" && (
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
+                  <Icon name="check" size={16} color={themeColors.checkColor} style={{alignSelf : "center" , justifyContent : "center" , marginLeft : 5 }} />
                 )}
               </Pressable>
             </View>
@@ -252,7 +254,7 @@ const SizeToppingBar = ({
           <View
             style={{
               flex: 1,
-              backgroundColor: "#FFF0D2",
+              backgroundColor: "white",
               justifyContent: "center",
             }}
           >

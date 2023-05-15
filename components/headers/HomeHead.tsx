@@ -98,7 +98,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     getAddressFromApi(latitude, longitude).then((response) => {
 
       setSelectedAddress({
-        name: response.results[0].formatted_address.substring(1, 45),
+        name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
         longtitude: longitude,
         isSelected: true,

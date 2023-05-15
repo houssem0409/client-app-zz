@@ -135,7 +135,7 @@ export function pizzaCompositionData(prod: any) {
 export const getpizzaImage = (pizzaName: any) => {
   switch (pizzaName) {
     case "PZZ_Start":
-      return require("./../assets/PZZ_Start.png");
+      return require("./../assets/personaliser.png");
     case "PZZ_Tuna":
       return require("./../assets/tuna.png");
     case "PZZ_Margherita":
@@ -180,17 +180,17 @@ export const getpizzaImageDetail = (pizzaName: any) => {
 export const getIngrediantImage = (ingrediantName: any) => {
   switch (ingrediantName) {
     case "Basilic":
-      return require("./../assets/basilicModel.png");
+      return require("./../assets/basilic.png");
     case "Carotte":
       return require("./../assets/Carotte.png");
     case "Poulpe":
       return require("./../assets//Poulpe.png");
     case "Thon":
-      return require("./../assets/Thon.png");
+      return require("./../assets/thon.png");
     case "Gruyère":
       return require("./../assets/gruyére.png");
     case "Pepperoni":
-      return require("./../assets/pepperoni_1.png");
+      return require("./../assets/peperoni.png");
     case "Brie de Meaux":
       return require("./../assets/briedemeaux.png");
     case "Poivre":
@@ -211,6 +211,16 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/onion.png");
     case "Bleu d'Auvergne":
       return require("./../assets/bleudauvergne.png");
+    case "olive":
+        return require("./../assets/olive.png");
+    case "viande hachée":
+        return require("./../assets/viande-hachée.png");   
+    case "moule":
+          return require("./../assets/moule.png");  
+    case "Shrimp":
+            return require("./../assets/shrimp.png");  
+    case "Tomato Sauce":
+              return require("./../assets/sauce-tomate.png");               
     default:
       return require("./../assets/Basillic.png");
   }
