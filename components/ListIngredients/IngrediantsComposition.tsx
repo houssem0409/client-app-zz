@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, FlatList } from "react-native";
+import { Text, StyleSheet, View, FlatList, ScrollView } from "react-native";
 import { useSelector } from "react-redux";
 import { useIsFocused } from "@react-navigation/native";
 
@@ -55,6 +55,7 @@ const IngrediantsComposition = () => {
           alignItems: "center",
           padding: 5,
           margin: 5,
+          minWidth : 120
         }}
       >
         <Text
@@ -86,16 +87,35 @@ const IngrediantsComposition = () => {
       />
     </View>
   );
+  const isTwoRows = separatedData.length > 4;
 
   return (
     <View style={styles.ingrediantComposition}>
-      <FlatList
-        showsHorizontalScrollIndicator={false}
-        data={separatedData}
-        horizontal
-        renderItem={renderRow}
-        keyExtractor={(item, index) => index.toString()}
-      />
+      {toppings.length > 6 ? (
+        <FlatList
+          showsHorizontalScrollIndicator={false}
+          data={separatedData}
+          horizontal
+          renderItem={renderRow}
+          keyExtractor={(item, index) => index.toString()}
+          contentContainerStyle={{
+            justifyContent: "flex-start",
+            alignItems: "flex-start",
+          }}
+        />
+      ) : (
+        <FlatList
+          showsHorizontalScrollIndicator={false}
+          data={toppings}
+          horizontal
+          renderItem={renderRowItem}
+          keyExtractor={(item, index) => index.toString()}
+          contentContainerStyle={{
+            justifyContent: "flex-start",
+            alignItems: "flex-start",
+          }}
+        />
+      )}
     </View>
   );
 };
@@ -107,11 +127,10 @@ const styles = StyleSheet.create({
   },
   ingrediantComposition: {
     width: "100%",
-    height: "100%",
     justifyContent: "flex-end",
+    paddingHorizontal : 10
   },
   item: {
-    width: ITEM_WIDTH,
     borderRadius: 4,
     alignItems: "center",
     justifyContent: "center",

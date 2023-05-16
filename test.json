@@ -1,35 +1,48 @@
-{
-  "Client": {
-    "FullName": "58621294",
-    "address": {
-      "latitude": 35.83667495916633,
-      "longtitude": 10.595585089176893,
-      "name": "mm. 38 B. 23, Sahloul, Sousse, Tunisia"
+[
+  [
+    {
+      "id": "63ebb21913214a5a545c044f",
+      "portion": "50g",
+      "price": 2,
+      "quantity": 3,
+      "toppingName": "Munster",
+      "type": "cheese"
     },
-    "phoneNumber": "58621294"
-  },
-  "OrderType": "delivery",
-  "Status": "notAssigned",
-  "Store": {
-    "address": {
-      "latitude": 35.833013,
-      "longtitude": 10.603472,
-      "name": "sahloul 4 "
-    },
-    "name": "store khzema",
-    "phoneNumber": "94407369",
-    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8NCnpEROmDrDWn4/bxEUS+4VEjfUGhSI4Q7XZNfdN7+xoM+pjW4HnQWBX2frwuzPars9F0ENAQlp+9F0zOSo3QCrSguPqMhW0+zStzCDVRuxIPOI3HglcDlcnTNzLm0wMDm1veLQD8J2GuaVN31PbniXRNBWzsn7fkrrJ/YIWVojkf5XmpVbqICA38ddb+fLHhMYYf0/LFCMsbpePdzqd2GN8IlXJcawFmfK286kkXraidQa2cMD62oDP6DbeAFsO+JQiTKVgxGagQH25xyqrROiFtmLv/HYkTwdY6BfmVsW1HxKMu8BgofI4zcds6K0i3X/Etxpq2pexudSheABxQIDAQAB"
-  },
-  "createdAt": "2023-05-09T14:06:21.779Z",
-  "deliveredBy": "",
-  "deliveryFees": 3,
-  "estimatedDeliverytime": 3.0166666666666666,
-  "id": "645a535d7527f17b6c6c12f5",
-  "isPaid": false,
-  "orderLine": [
-    { "id": "645a535d7527f17b6c6c12f5", "orderNumber": "000112", "product": [] }
+    {
+      "id": "63ebb26513214a5a545c0450",
+      "portion": "50g",
+      "price": 1,
+      "quantity": 3,
+      "toppingName": "Tomato Sauce",
+      "type": "vegtables"
+    }
   ],
-  "orderNumber": "000112",
-  "totalCost": 19,
-  "updatedAt": "2023-05-09T14:06:21.779Z"
-}
+  [
+    {
+      "id": "63ebb28e13214a5a545c0452",
+      "portion": "50g",
+      "price": 1.5,
+      "quantity": 3,
+      "toppingName": "Chawarma",
+      "type": "meat"
+    },
+    {
+      "id": "63ebb26f13214a5a545c0451",
+      "portion": "50g",
+      "price": 1,
+      "quantity": 1,
+      "toppingName": "Basilic",
+      "type": "vegtables"
+    }
+  ],
+  [
+    {
+      "id": "63ebb9bc2db1c82fb0c7f7cd",
+      "portion": "50g",
+      "price": 0.9,
+      "quantity": 1,
+      "toppingName": "Poivre",
+      "type": "vegtables"
+    }
+  ]
+]

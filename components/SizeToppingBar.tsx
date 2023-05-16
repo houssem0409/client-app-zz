@@ -11,7 +11,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "./Buttons/AppText";
-import { totalPriceInHeader } from "../utils";
+import { totalPriceInHeader, totalPriceInHeaderNumber } from "../utils";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
@@ -43,8 +43,17 @@ const SizeToppingBar = ({
       null;
     }
   };
-
-  console.log(screenName);
+  function convertToShortNumber(num: number): string {
+    if (num >= 1000 && num < 1000000) {
+      return (num / 1000).toFixed(1) + "k";
+    } else if (num >= 1000000 && num < 1000000000) {
+      return (num / 1000000).toFixed(1) + "m";
+    } else if (num >= 1000000000 && num < 1000000000000) {
+      return (num / 1000000000).toFixed(1) + "b";
+    } else {
+      return num.toString();
+    }
+  }
 
   const resetStore = () => {
     try {
@@ -59,7 +68,8 @@ const SizeToppingBar = ({
   const price = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-  console.log(price);
+  console.log("partse number", "+", totalPriceInHeaderNumber(price), "+");
+  console.log("price", price);
 
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
@@ -87,12 +97,12 @@ const SizeToppingBar = ({
                 alignItems: "center",
               }}
             >
-              <AppText
-                fontSize={16}
-                fontWeight={700}
-                style={{ alignSelf: "center" }}
-              >
-                Prix: {totalPriceInHeader(price)}
+            
+              <AppText fontSize={16} fontWeight={600}>
+                {totalPriceInHeader(price).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,{totalPriceInHeader(price).split(".")[1].substring(0, 3)}{" "}
+                </AppText>
               </AppText>
             </View>
             <AppText
@@ -123,8 +133,7 @@ const SizeToppingBar = ({
                   borderRadius: 500,
                   alignSelf: "flex-start",
                   justifyContent: "center",
-                  marginLeft : 5,
-                  
+                  marginLeft: 5,
                 }}
               >
                 {state == "topping" || state == "order" ? (
@@ -190,7 +199,11 @@ const SizeToppingBar = ({
               <Pressable
                 style={[
                   state == "size"
-                    ? { borderWidth: 1, borderColor: "#159B7B" , paddingHorizontal : 5 }
+                    ? {
+                        borderWidth: 1,
+                        borderColor: "#159B7B",
+                        paddingHorizontal: 5,
+                      }
                     : {},
                   {
                     height: WINDOW_HEIGHT * 0.047,
@@ -199,8 +212,8 @@ const SizeToppingBar = ({
                     justifyContent: "space-evenly",
                     alignItems: "center",
                     flexDirection: "row",
-                    padding : 5,
-                    paddingHorizontal : 10
+                    padding: 5,
+                    paddingHorizontal: 10,
                   },
                 ]}
                 onPress={() => {
@@ -230,8 +243,8 @@ const SizeToppingBar = ({
                     justifyContent: "space-evenly",
                     alignItems: "center",
                     flexDirection: "row",
-                    padding : 5,
-                    paddingHorizontal : 10
+                    padding: 5,
+                    paddingHorizontal: 10,
                   },
                 ]}
                 onPress={() => {
@@ -246,7 +259,16 @@ const SizeToppingBar = ({
                   Topping
                 </AppText>
                 {state == "order" && (
-                  <Icon name="check" size={16} color={themeColors.checkColor} style={{alignSelf : "center" , justifyContent : "center" , marginLeft : 5 }} />
+                  <Icon
+                    name="check"
+                    size={16}
+                    color={themeColors.checkColor}
+                    style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      marginLeft: 5,
+                    }}
+                  />
                 )}
               </Pressable>
             </View>

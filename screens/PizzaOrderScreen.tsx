@@ -92,7 +92,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     }, 625);
   };
   const doAddProductToBasket = () => {
-    setNewAnimation(true);
+    // setNewAnimation(true);
     if (state.length > 0) {
       if (equalsCheck(pizza.toppings, state[0].toppings)) {
         try {
@@ -103,7 +103,10 @@ export const PizzaOrderScreen = (): React.ReactElement => {
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
         } finally {
-          startAnimation();
+          navigation.navigate("RootPizzaCycle", {
+            screen: "Home",
+          });
+          // startAnimation();
         }
       } else {
         const objCopy = { ...state[0] };
@@ -114,9 +117,13 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             type: "orderSlice/add",
             payload: { pizza: [objCopy] },
           });
-          startAnimation();
+          // startAnimation();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
+        } finally{
+          navigation.navigate("RootPizzaCycle", {
+            screen: "Home",
+          });
         }
       }
     }
@@ -158,12 +165,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 setModalSwitch={setModalSwitch}
               />
             </View>
-            {/* <View testID="Pizza-order-screen-head-test-id" style={styles.head}>
-              <HomeHead
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
-            </View> */}
+
             <LottieView
               source={require("./../assets/lottie-animations/order-to-cart.json")}
               autoPlay
@@ -187,15 +189,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   setModalSwitch={setModalSwitch}
                 />
               </View>
-              {/* <View
-                testID="Pizza-order-screen-head-test-id"
-                style={styles.head}
-              >
-                <HomeHead
-                  setModelHiddenAddress={setModelHiddenAddress}
-                  setModalSwitch={setModalSwitch}
-                />
-              </View> */}
 
               <SizeToppingBar
                 setModalFavoriteHidden={setModalFavoriteHidden}
@@ -263,7 +256,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   ]}
                   width="49%"
                 />
-              
+
                 <Pressable
                   style={styles.btnsauvgarder}
                   onPress={() => setModalSaveHidden(true)}
@@ -512,8 +505,8 @@ const styles = StyleSheet.create({
 
   ingrediantComposition: {
     width: "100%",
-    height: "10%",
     justifyContent: "center",
+    paddingVertical: 10,
   },
   pizzaWrapper: {
     width: "100%",

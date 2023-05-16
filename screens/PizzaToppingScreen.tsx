@@ -78,7 +78,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View> */}
-          <View style={{ height: "100%", width: "100%" }}>
+          <View style={{ height: "100%", width: "100%"  }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
               state="topping"

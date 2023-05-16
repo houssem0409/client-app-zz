@@ -83,17 +83,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
           >
             <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
             <View style={{ flex: 1, height: 0 }}>
-              <View
-                style={{
-                  flex: 1,
-                  width: "40%",
-                  borderColor: "rgba(60, 60, 67, 0.3)",
-                  borderWidth: 2,
-                  height: 0,
-                  alignSelf: "center",
-                  marginBottom: 5,
-                }}
-              />
+              
               <View style={{ alignSelf: "center", height: 50 }}>
                 <AppText fontSize={18}>Favoris</AppText>
               </View>

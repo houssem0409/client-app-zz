@@ -8,7 +8,7 @@ export const PIZZA_SIZE_HEIGHT = height;
 export const BREAD_PADDING = PIZZA_SIZE * 0.03;
 export const INGREDIENT_SCALE = 0.06;
 export const MIN_RADIUS = (PIZZA_SIZE / 2) * 0.3;
-export const MAX_RADIUS = (PIZZA_SIZE / 2) * 0.6;
+export const MAX_RADIUS = (PIZZA_SIZE / 2) * 0.7;
 
 export const assets = {
   basil: [

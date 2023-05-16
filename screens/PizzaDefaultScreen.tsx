@@ -56,16 +56,40 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   const navigation: any = React.useContext(NavigationContext);
 
-  const [position] = useState(new Animated.Value(0));
+  const [position] = useState(new Animated.Value(90));
 
   const moveViewToTop = () => {
+    console.log("teddd");
+
     Animated.timing(position, {
-      toValue: -80, // change this value to adjust the distance from bottom to top
-      duration: 500, // change this value to adjust the duration of the animation
+      toValue: 0, // change this value to adjust the distance from bottom to top
+      duration: 400, // change this value to adjust the duration of the animation
       useNativeDriver: true,
     }).start();
   };
+  const moveViewToBottom = () => {
+    console.log("tess");
 
+    Animated.timing(position, {
+      toValue: 90, // change this value to adjust the distance from bottom to top
+      duration: 250, // change this value to adjust the duration of the animation
+      useNativeDriver: true,
+    }).start();
+  };
+  const startAnimation = () => {
+    setAnimation(true);
+    moveViewToTop();
+    setTimeout(() => {
+      setAnimation(false);
+    }, 0);
+  };
+  const endAnimation = () => {
+    setAnimation(true);
+    moveViewToBottom();
+    setTimeout(() => {
+      setAnimation(false);
+    }, 625);
+  };
   const doGetPizzaCatalogue = () => {
     setLoading(true);
     getPizzaCatalogue()
@@ -134,6 +158,18 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   useEffect(() => {
+    if (productsOrder.length > 0) {
+      setAnimation(true);
+      setTimeout(() => {
+        startAnimation();
+      }, 0);
+      setAnimation(false);
+    } else {
+      endAnimation();
+    }
+    // return () => moveViewToBottom();
+  }, [isFocused]);
+  useEffect(() => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
@@ -173,7 +209,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <View
             testID="Pizza-default-list-test-id"
             style={[
-              productsOrder.length <= 0 && { paddingBottom: 60 },
+              // productsOrder.length <= 0 && { paddingBottom: 60 },
               {
                 flex: 1,
                 justifyContent: "center",
@@ -322,16 +358,23 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           />
         </Modal>
       </View>
-      {productsOrder.length > 0 ? (
-        <View
-          style={{
-            zIndex: 3,
-            height: WINDOW_HEIGHT * 0.17,
-            width: "100%",
-
-            bottom: 0,
-            backgroundColor: "red",
-          }}
+      {/* {productsOrder.length > 0 ? ( */}
+        <Animated.View
+          style={[
+            productsOrder.length > 0
+              ? {
+                  height: WINDOW_HEIGHT * 0.17,
+                }
+              : {
+                  height: WINDOW_HEIGHT * 0.075,
+                },
+            {
+              zIndex: 3,
+              width: "100%",
+              bottom: 0,
+              transform: [{ translateY: position }],
+            },
+          ]}
         >
           <View
             style={{
@@ -377,10 +420,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               }}
             />
           </View>
-        </View>
-      ) : (
+        </Animated.View>
+      {/* ) : (
         <></>
-      )}
+      )} */}
     </View>
   );
 };

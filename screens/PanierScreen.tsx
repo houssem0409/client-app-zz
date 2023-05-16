@@ -17,6 +17,7 @@ import {
   distance,
   quantityInBasket,
   totalPrice,
+  totalPricePickup,
   totalPriceWithFee,
 } from "../utils";
 import * as Location from "expo-location";
@@ -370,8 +371,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
           totalCost:
             sellingType == "delivery"
-              ? totalPriceWithFee(state, distanceToStore).toFixed(3)
-              : totalPrice(state).toFixed(3),
+              ? totalPrice(state , distanceToStore)
+              : totalPricePickup(state),
           Status: "NOTASSIGNED",
           isPaid: false,
         },

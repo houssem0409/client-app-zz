@@ -14,7 +14,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { Props } from "react-native-confirmation-code-field/esm/CodeField";
 import { addOrder, addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { totalPrice } from "../../utils";
+import { totalPrice, totalPricePickup } from "../../utils";
 import { transferToStore } from "../../services/Store.service";
 import Geocoder from "react-native-geocoding";
 interface props {
@@ -86,7 +86,10 @@ const ModalPayementPermission = ({
           OrderType: sellingType,
           deliveryFees:
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
-          totalCost: totalPrice(state).toFixed(3),
+            totalCost:
+            sellingType == "delivery"
+              ? totalPrice(state , distanceToStore)
+              : totalPricePickup(state),
           Status: "NOTASSIGNED",
           isPaid: false,
         },
@@ -237,7 +240,7 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-              Votre solde: {sold.toFixed(3)}
+              Votre solde: {sold.toFixed(3)} DT
             </AppText>
             <AppText
               color="black"
@@ -251,7 +254,7 @@ const ModalPayementPermission = ({
             >
               Montant:{" "}
               <AppText style={{ color: "green" }} color="green">
-                {totalPrice(state).toFixed(3)}{" "}
+                {totalPrice(state , distanceToStore)} DT
               </AppText>
             </AppText>
           </View>

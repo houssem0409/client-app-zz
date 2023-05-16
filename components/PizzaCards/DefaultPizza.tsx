@@ -19,7 +19,7 @@ const DefaultPizza = ({ pizzaName }: props) => {
          <AppText
             fontSize={14}
             fontWeight={400}
-            style={{ textAlign: "center" }}
+            style={{ textAlign: "center" , height : "15%" , marginBottom : 5 }}
           >
             Pizza{" "}
             {pizzaName == "PZZ_Start"

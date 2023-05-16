@@ -70,11 +70,11 @@ const DefaultPizzaList = ({
               ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
             {
-              height: WINDOW_HEIGHT * 0.191,
+              height: WINDOW_HEIGHT * 0.192,
               width: "100%",
               borderRadius: 9,
-              padding: 10,
-              margin: 5,
+              // padding: 10,
+              // margin: 5,
               shadowColor: "#0000008C",
 
               shadowOffset: {

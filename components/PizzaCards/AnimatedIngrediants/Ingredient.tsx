@@ -1,3 +1,4 @@
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import React, { memo, useEffect, useState } from "react";
 import { View, Image } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
@@ -29,11 +30,20 @@ const Ingredient = ({
   const width = dimension.width * INGREDIENT_SCALE;
   const height = dimension.height * INGREDIENT_SCALE;
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS);
+console.log("pizza size height",PIZZA_SIZE_HEIGHT);
+console.log("window " , WINDOW_WIDTH);
+console.log("dddd",PIZZA_SIZE_HEIGHT / 6.5 - height / 3);
+console.log("height" , height);
+console.log("height" , PIZZA_SIZE / 1.7);
+
+
+
+
 
   const theta = (index * 2 * Math.PI) / total;
   const { x, y } = polar2Canvas(
     { radius, theta },
-    { x: PIZZA_SIZE / 1.6 - width / 6, y: PIZZA_SIZE_HEIGHT / 9 - height / 3 }
+    { x: PIZZA_SIZE / 1.6, y: PIZZA_SIZE_HEIGHT / 6.75 }
   );
   
 
@@ -46,7 +56,7 @@ const Ingredient = ({
       { translateY: y },
       { translateX: mix(progress.value, (side1 * PIZZA_SIZE) / 2, 0) },
       { translateY: mix(progress.value, (side2 * PIZZA_SIZE) / 2, 0) },
-      { scale: mix(progress.value, 3, 1.4) },
+      { scale: mix(progress.value, 12, 1.4) },
     ],
   }));
 

@@ -21,7 +21,26 @@ export function totalPriceInHeader(ProductListState: Product[]) {
     return "0.000";
   }
 }
-export function totalPrice(ProductListState: Pizza[] ) {
+export function totalPriceInHeaderNumber(ProductListState: Product[]) {
+  if (ProductListState?.length > 0) {
+    let total: number = 0;
+    ProductListState.map((prod: any) => {
+      let totalPizza: any = prod.doughPrice;
+      if (prod?.toppings) {
+        prod?.toppings?.map((ing: any) => {
+          totalPizza = totalPizza + ing?.price * ing?.quantity;
+        });
+        totalPizza = totalPizza * prod?.quantity;
+      }
+      total = total + totalPizza;
+    });
+
+    return total;
+  } else {
+    return 0.0;
+  }
+}
+export function totalPrice(ProductListState: Pizza[], deliveryDistance: any) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
     let totalPizza: number = prod.doughPrice;
@@ -34,13 +53,20 @@ export function totalPrice(ProductListState: Pizza[] ) {
     }
     total = total + totalPizza;
   });
+  if (deliveryDistance > 7) {
+    return (total + 7).toFixed(3);
+  } else {
+    return (total + 3).toFixed(3);
+  }
 
-  return total + 3;
 }
 
-export function totalPriceWithFee(ProductListState: Pizza[] , distanceToStore : any) {
+export function totalPriceWithFee(
+  ProductListState: Pizza[],
+  distanceToStore: any
+) {
   let total: number = 0;
-  let distance = distanceToStore > 7 ? 7 : 3
+  let distance = distanceToStore > 7 ? 7 : 3;
   ProductListState.map((prod: Pizza) => {
     let totalPizza: number = prod.doughPrice;
     if (prod?.toppings) {
@@ -55,7 +81,6 @@ export function totalPriceWithFee(ProductListState: Pizza[] , distanceToStore : 
 
   return total + distance;
 }
-
 
 export function totalPricePickup(ProductListState: Pizza[]) {
   let total: number = 0;
@@ -143,7 +168,7 @@ export const getpizzaImage = (pizzaName: any) => {
     case "PZZ_Vegetarian":
       return require("./../assets/vegetarian.png");
     case "PZZ_Mexican":
-      return require("./../assets/mexican.png");
+      return require("./../assets/mexicann.png");
     case "PZZ_Pepperoni":
       return require("./../assets/pepperoni.png");
     case "PZZ_4Season":
@@ -212,15 +237,15 @@ export const getIngrediantImage = (ingrediantName: any) => {
     case "Bleu d'Auvergne":
       return require("./../assets/bleudauvergne.png");
     case "olive":
-        return require("./../assets/olive.png");
+      return require("./../assets/olive.png");
     case "viande hachée":
-        return require("./../assets/viande-hachée.png");   
+      return require("./../assets/viande-hachée.png");
     case "moule":
-          return require("./../assets/moule.png");  
+      return require("./../assets/moule.png");
     case "Shrimp":
-            return require("./../assets/shrimp.png");  
+      return require("./../assets/shrimp.png");
     case "Tomato Sauce":
-              return require("./../assets/sauce-tomate.png");               
+      return require("./../assets/sauce-tomate.png");
     default:
       return require("./../assets/Basillic.png");
   }
