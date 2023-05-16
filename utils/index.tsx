@@ -186,7 +186,7 @@ export const getIngrediantImage = (ingrediantName: any) => {
     case "Poulpe":
       return require("./../assets//Poulpe.png");
     case "Thon":
-      return require("./../assets/thon.png");
+      return require("./../assets/thone.png");
     case "Gruyère":
       return require("./../assets/gruyére.png");
     case "Pepperoni":
