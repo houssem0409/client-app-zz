@@ -62,7 +62,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
       <AppText
         fontSize={28}
         fontWeight={600}
-        style={{ marginHorizontal: 15, lineHeight: 58, textAlign: "center" }}
+        style={{  lineHeight: 58, textAlign: "center" , width : "35%"  }}
       >
         {myQuantity}
       </AppText>

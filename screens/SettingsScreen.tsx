@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable, Modal } from "react-native";
 import IconPencil from "react-native-vector-icons/FontAwesome";
 
 import Icon from "react-native-vector-icons/AntDesign";
@@ -20,6 +20,8 @@ import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureSto
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { onSocketDisconnect } from "../utils/socket/socketEvents";
+import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
+import ModalDisconnect from "../components/modals/ModalDisconnect";
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
@@ -30,7 +32,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
-
+  const [modalDisconnect , setModalDisconnect] = useState(false)
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -62,61 +64,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   };
   const disconnectClick = async () => {
-    await deleteFromSecureStorage("token");
-    await deleteFromSecureStorage("publicKey");
-    await deleteFromSecureStorage("privateKey");
-    await deleteFromSecureStorage("accountStatus");
-    await deleteFromSecureStorage("phoneNumber");
-    try {
-      const selected = {
-        name: "",
-        isSelected: true,
-        latitude: 35.55,
-        longtitude: 10.11,
-        id: "",
-      };
-      store.dispatch({
-        type: "addressSlice/setAddress",
-        payload: {
-          selected,
-        },
-      });
-    } catch (error) {
-      console.log("error redux store", error);
-    }
-    try {
-      store.dispatch({
-        type: "walletSlice/setSolde",
-        payload: 0,
-      });
-    } catch (error) {
-      console.log("errorrrr --------------", error);
-    }
-    try {
-      store.dispatch({
-        type: "accountStatusSlice/setStatus",
-        payload: { status: "" },
-      });
-    } catch (error) {
-      console.log(
-        "errorrrr ------------------------------------",
-        error
-      );
-    }
-    // try {
-    //   store.dispatch({
-    //     type: "locationSlice/setLocation",
-    //     payload: {
-    //       latitude: "",
-    //       longtitude: ""
-    //     },
-    //   });
-    // } catch (error) {
-    //   console.log("error redux store", error);
-    // }
-
-    onSocketDisconnect();
-    navigation.navigate("Login");
+setModalDisconnect(true)
   };
   const state = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -344,6 +292,15 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
             </Pressable>
           )}
         </View>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={modalDisconnect}
+          transparent={true}
+          animationType="fade"
+        >
+          <ModalDisconnect setModalSwitch={setModalDisconnect} />
+        </Modal>
       </View>
     </View>
   );

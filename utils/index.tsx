@@ -117,7 +117,7 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
     total = total + ing?.price * ing?.quantity;
   });
 
-  return total;
+  return total.toFixed(3);
 }
 export function pizzaComposition(prod: Product): string {
   if (prod?.ingrediant) {

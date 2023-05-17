@@ -81,7 +81,6 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     doGetAllStores();
   }, [isFocused, networkError]);
 
-  console.log("initioal ==> ", initialRegionMap);
   const addressSelected = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );

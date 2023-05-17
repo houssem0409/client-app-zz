@@ -52,6 +52,7 @@ interface props {
 
 const ListCommandesOnTheWay = ({ data }: props) => {
   return (
+
     <View testID="container-list-commandes-test-id">
       {data.length > 0 ? data.map((od, index) => (
         <View testID="historique-components-test-id" key={index}>
@@ -60,6 +61,7 @@ const ListCommandesOnTheWay = ({ data }: props) => {
         </View>
       )) : (<></>)}
     </View>
+    
   );
 };
 

@@ -88,7 +88,7 @@ interface props {
   setModalHidden: (args: boolean) => void;
 }
 
-const Facture = ({ order, setModalHidden }: props) => {
+const Facture = ({ order, setModalHidden }: any) => {
 
    
   const printToFile = async () => {

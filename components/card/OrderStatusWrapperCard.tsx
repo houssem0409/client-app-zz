@@ -171,7 +171,6 @@ const OrderStatusWrapperCard = ({
       doGetOrderHistoryById();
       socket.on("OrderStatusHistoryUpdate", (data) => {
         if (data.orderId == state.Order.id) {
-          console.log("last 1", data.status.slice(-1));
 
           if (data.status.length > 0) {
             setLastStatus(data.status.slice(-1)[0]);

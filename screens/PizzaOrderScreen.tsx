@@ -37,6 +37,7 @@ import AnimatedLottieView from "lottie-react-native";
 import { log } from "react-native-reanimated";
 import { quantityInBasket } from "../utils";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrder";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -120,7 +121,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           // startAnimation();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
-        } finally{
+        } finally {
           navigation.navigate("RootPizzaCycle", {
             screen: "Home",
           });
@@ -206,7 +207,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 testID="Pizza-order-screen-pizza-wrapper"
                 style={styles.pizzaWrapper}
               >
-                <PizzaComposition />
+                <PizzaCompositionOrder />
               </Pressable>
 
               <View
@@ -224,104 +225,48 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   </AppText>
                 </View>
               </View>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  paddingHorizontal: 15,
-                }}
-              >
-                <AppButton
-                  onPress={doAddProductToBasket}
-                  title={"Ajouter au panier"}
-                  color={themeColors.primaryColor}
-                  textColor={
-                    sellingType == "delivery"
-                      ? themeColors.TextColor
-                      : themeColors.TextColor
-                  }
-                  fontSize={16}
-                  fontWeigth={700}
-                  style={[
-                    sellingType == "delivery"
-                      ? {
-                          backgroundColor: themeColors.yellowGold,
-                          borderColor: themeColors.yellowGold,
-                        }
-                      : {
-                          backgroundColor: themeColors.yellowGold,
-                          borderColor: themeColors.yellowGold,
-                        },
-                    styles.addToBasketBtn,
-                  ]}
-                  width="49%"
-                />
-
-                <Pressable
-                  style={styles.btnsauvgarder}
-                  onPress={() => setModalSaveHidden(true)}
-                >
-                  <IconSave name="content-save" size={22} color="white" />
-                </Pressable>
-              </View>
-
-              <Animated.View
-                style={{
-                  zIndex: 3,
-                  height: WINDOW_HEIGHT * 0.15,
-                  width: "100%",
-                  backgroundColor: themeColors.yellowGold,
-                  bottom: 0,
-                  transform: [{ translateY: position }],
-                }}
-              >
+              <View style={{ height: "20%", justifyContent: "flex-start" }}>
                 <View
                   style={{
-                    height: "100%",
-                    width: "100%",
-                    backgroundColor: "#FEBF3F",
-                    position: "absolute",
-                    bottom: 0,
-                    zIndex: 1,
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    paddingHorizontal: 15,
                   }}
                 >
-                  <Pressable
-                    style={{ marginTop: 10, marginLeft: 10 }}
-                    onPress={() =>
-                      navigation.navigate("RootTabPanierCycleHome")
+                  <AppButton
+                    onPress={doAddProductToBasket}
+                    title={"Ajouter au panier"}
+                    color={themeColors.primaryColor}
+                    textColor={
+                      sellingType == "delivery"
+                        ? themeColors.TextColor
+                        : themeColors.TextColor
                     }
+                    fontSize={16}
+                    fontWeigth={700}
+                    style={[
+                      sellingType == "delivery"
+                        ? {
+                            backgroundColor: themeColors.yellowGold,
+                            borderColor: themeColors.yellowGold,
+                          }
+                        : {
+                            backgroundColor: themeColors.yellowGold,
+                            borderColor: themeColors.yellowGold,
+                          },
+                      styles.addToBasketBtn,
+                    ]}
+                    width="49%"
+                  />
+
+                  <Pressable
+                    style={styles.btnsauvgarder}
+                    onPress={() => setModalSaveHidden(true)}
                   >
-                    <AppText>Voir le panier</AppText>
-                    <AppText>{`(${quantityInBasket(
-                      productsOrder
-                    )} produit)`}</AppText>
+                    <IconSave name="content-save" size={22} color="white" />
                   </Pressable>
                 </View>
-                <View
-                  style={{
-                    height: "100%",
-                    width: "10%",
-                    position: "absolute",
-                    zIndex: 2,
-                    right: 0,
-                    top: 0,
-                    justifyContent: "flex-start",
-                  }}
-                >
-                  <AnimatedLottieView
-                    source={require("./../assets/lottie-animations/pickup-order")}
-                    autoPlay
-                    loop
-                    style={{
-                      alignSelf: "center",
-                      width: "100%",
-                      height: "100%",
-                      right: 0,
-                      top: -26,
-                    }}
-                  />
-                </View>
-              </Animated.View>
+              </View>
             </View>
           </View>
         )}
@@ -507,6 +452,7 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     paddingVertical: 10,
+    height : "15%"
   },
   pizzaWrapper: {
     width: "100%",

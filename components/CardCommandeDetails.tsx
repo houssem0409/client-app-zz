@@ -1,5 +1,5 @@
-import React from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import React, { useState } from "react";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 import { pizzaCompositionData } from "../utils";
@@ -11,6 +11,8 @@ import Pizza from "../utils/interfaces/Pizza";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
+import ModalResetIngrediants from "./modals/ModalResetIngrediants";
+import Facture from "./Facture";
 
 interface CStore {
   currentStore: {
@@ -37,6 +39,7 @@ interface order {
       longtitude: number;
     };
   };
+
   Store: CStore;
   isPaid: boolean;
   deliveryFees: number;
@@ -59,10 +62,10 @@ interface props {
   orderr: order;
 }
 
-const CardCommandeDetails = ({ onTheWay, orderr }: props) => {
+const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
-
+  const [showModalInvoice, setShowModalInvoice] = useState(false);
   const formattedDate = `${date.getDate()}/${
     date.getMonth() + 1
   }/${date.getFullYear()}`;
@@ -88,6 +91,7 @@ const CardCommandeDetails = ({ onTheWay, orderr }: props) => {
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
   const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
+  const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 
   const trackOrder = () => {
     try {
@@ -105,163 +109,188 @@ const CardCommandeDetails = ({ onTheWay, orderr }: props) => {
     }
   };
 
+  const showModalInvoiceAction = () => {
+    setShowModalInvoice(true);
+  };
 
   const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
-    <Pressable
-      testID="container"
-      style={[styles.wrapperViewContain]}
-      onPress={() => trackOrder()}
-    >
-      <View
-        style={{
-          flexDirection: "row",
-          width: "100%",
-          shadowColor: "rgba(0, 0, 0, 0.2)",
-          shadowOffset: { width: 0, height: 4 },
-          shadowOpacity: 1,
-          shadowRadius: 16,
-
-          elevation: 6,
-          borderTopRightRadius: 9,
-          borderBottomRightRadius: 9,
-        }}
+    <View>
+      <Pressable
+        testID="container"
+        style={[styles.wrapperViewContain]}
+        onPress={() => trackOrder()}
       >
         <View
-          style={[
-            orderr.Status.toLocaleUpperCase() ==
-            OrderStatus.NOTASSIGNED.toLocaleUpperCase()
-              ? { backgroundColor: "#FFEAC0" }
-              : { backgroundColor: "#A5CEB5" },
-            {
-              flex: 1,
-              borderBottomLeftRadius: 9,
-              borderTopLeftRadius: 9,
-              justifyContent: "flex-start",
-              alignItems: "center",
-              paddingTop: 10,
-            },
-          ]}
-        >
-          <View>
-            <AppText
-              fontSize={16}
-              fontWeight={600}
-              style={{ lineHeight: 24 }}
-              color="black"
-            >
-              {dayNum?.length < 2 ? "0" + dayNum : dayNum}
-            </AppText>
-          </View>
-          <View>
-            <AppText fontSize={16} fontWeight={600} style={{ lineHeight: 24 }}>
-              {monthName?.substring(0, 3)}
-            </AppText>
-          </View>
-          <View>
-            {orderr.OrderType == "delivery" ? (
-              <IconDelivery name="delivery-dining" size={28} />
-            ) : (
-              <IconStore name="store" size={28} />
-            )}
-          </View>
-        </View>
-        <View
           style={{
-            flex: 5,
-            backgroundColor: "#fff",
+            flexDirection: "row",
+            width: "100%",
+            shadowColor: "rgba(0, 0, 0, 0.2)",
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 1,
+            shadowRadius: 16,
+
+            elevation: 6,
             borderTopRightRadius: 9,
             borderBottomRightRadius: 9,
-            padding: 5,
           }}
         >
-          {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => {
-            if (index < 3) {
-              return (
-                <View
-                  key={index}
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    paddingHorizontal: 5,
-                  }}
-                >
-                  <View>
-                    {prod?.name.substring(4) == "Start" ? (
-                      <AppText
-                        testID="order-quantity-test-id"
-                        fontSize={14}
-                        fontWeight={400}
-                        style={styles.highSizeText}
-                      >
-                        {prod?.quantity} x Pizza Personaliser {prod?.size}
-                      </AppText>
-                    ) : (
-                      <AppText
-                        testID="order-quantity-test-id"
-                        fontSize={14}
-                        fontWeight={400}
-                        style={styles.highSizeText}
-                      >
-                        {prod?.quantity} x Pizza {prod?.name.substring(4)}{" "}
-                        {prod?.size}
-                      </AppText>
-                    )}
-                  </View>
-                  <View style={{}}>
-                    <AppText fontSize={16} fontWeight={600}>
-                      {prod.Price.toFixed(3)}
-                    </AppText>
-                  </View>
-                </View>
-              );
-            } else {
-              return null;
-            }
-          })}
           <View
-            style={{ justifyContent: "space-between", flexDirection: "row" }}
+            style={[
+              orderr.Status.toLocaleUpperCase() ==
+              OrderStatus.NOTASSIGNED.toLocaleUpperCase()
+                ? { backgroundColor: "#FFEAC0" }
+                : { backgroundColor: "#A5CEB5" },
+              {
+                flex: 1,
+                borderBottomLeftRadius: 9,
+                borderTopLeftRadius: 9,
+                justifyContent: "flex-start",
+                alignItems: "center",
+                paddingTop: 10,
+              },
+            ]}
           >
-            <View style={{}}>
+            <View>
               <AppText
-                fontSize={12}
-                fontWeight={400}
-                color="#1D9BF0"
-                style={{ textDecorationLine: "underline" }}
+                fontSize={16}
+                fontWeight={600}
+                style={{ lineHeight: 24 }}
+                color="black"
               >
-                {orderr?.orderLine[0]?.product.length > 3 ? `${orderr?.orderLine[0]?.product.length - 3} autres commndes` : "voir details"}
+                {dayNum?.length < 2 ? "0" + dayNum : dayNum}
               </AppText>
             </View>
-            <AppText style={{ textAlign: "right" }}>
-              Totale: {orderr?.totalCost.toFixed(3)}
-            </AppText>
+            <View>
+              <AppText
+                fontSize={16}
+                fontWeight={600}
+                style={{ lineHeight: 24 }}
+              >
+                {monthName?.substring(0, 3)}
+              </AppText>
+            </View>
+            <View>
+              {orderr.OrderType == "delivery" ? (
+                <IconDelivery name="delivery-dining" size={28} />
+              ) : (
+                <IconStore name="store" size={28} />
+              )}
+            </View>
           </View>
           <View
             style={{
-              width: "95%",
-              alignSelf: "center",
-              borderWidth: 0.6,
-              borderColor: "gray",
+              flex: 5,
+              backgroundColor: "#fff",
+              borderTopRightRadius: 9,
+              borderBottomRightRadius: 9,
+              padding: 5,
             }}
-          />
-          <View style={{ paddingHorizontal: 10 }}>
-            <AppText fontSize={10} fontWeight={600}>
-              {orderr?.Client.address.name}
-            </AppText>
+          >
+            {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => {
+              if (index < 3) {
+                return (
+                  <View
+                    key={index}
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      paddingHorizontal: 5,
+                    }}
+                  >
+                    <View>
+                      {prod?.name.substring(4) == "Start" ? (
+                        <AppText
+                          testID="order-quantity-test-id"
+                          fontSize={14}
+                          fontWeight={400}
+                          style={styles.highSizeText}
+                        >
+                          {prod?.quantity} x Pizza Personaliser {prod?.size}
+                        </AppText>
+                      ) : (
+                        <AppText
+                          testID="order-quantity-test-id"
+                          fontSize={14}
+                          fontWeight={400}
+                          style={styles.highSizeText}
+                        >
+                          {prod?.quantity} x Pizza {prod?.name.substring(4)}{" "}
+                          {prod?.size}
+                        </AppText>
+                      )}
+                    </View>
+                    <View style={{}}>
+                      <AppText fontSize={16} fontWeight={600}>
+                        {prod.Price.toFixed(3)}
+                      </AppText>
+                    </View>
+                  </View>
+                );
+              } else {
+                return null;
+              }
+            })}
             <View
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
+              style={{ justifyContent: "space-between", flexDirection: "row" }}
             >
-              <AppText fontSize={10} fontWeight={400}>
-                {orderr?.Status}
+              <Pressable style={{}} onPress={() => showModalInvoiceAction()}>
+                <AppText
+                  fontSize={12}
+                  fontWeight={400}
+                  color="#1D9BF0"
+                  style={{ textDecorationLine: "underline" }}
+                >
+                  {orderr?.orderLine[0]?.product.length > 3
+                    ? `${
+                        orderr?.orderLine[0]?.product.length - 3
+                      } autres commndes`
+                    : "voir details"}
+                </AppText>
+              </Pressable>
+              <AppText style={{ textAlign: "right" }}>
+                Totale: {orderr?.totalCost.toFixed(3)}
               </AppText>
+            </View>
+            <View
+              style={{
+                width: "95%",
+                alignSelf: "center",
+                borderWidth: 0.6,
+                borderColor: "gray",
+              }}
+            />
+            <View style={{ paddingHorizontal: 10 }}>
               <AppText fontSize={10} fontWeight={600}>
-                N°{orderr?.orderNumber}
+                {orderr?.Client.address.name}
               </AppText>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                }}
+              >
+                <AppText fontSize={10} fontWeight={400}>
+                  {orderr?.Status}
+                </AppText>
+                <AppText fontSize={10} fontWeight={600}>
+                  N°{orderr?.orderNumber}
+                </AppText>
+              </View>
             </View>
           </View>
         </View>
+      </Pressable>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={showModalInvoice}
+          transparent={true}
+          animationType="fade"
+        >
+          <Facture order={order} setModalHidden={setShowModalInvoice} />
+        </Modal>
       </View>
-    </Pressable>
+    </View>
   );
 };
 

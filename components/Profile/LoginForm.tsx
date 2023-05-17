@@ -42,7 +42,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-  console.log("loggii", REACT_NATIVE_API, ENV_MODE);
 
   return (
     <View>
@@ -141,7 +140,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             touched,
           }) => (
             <>
-              
               {showError ? (
                 <ModalNotificationError
                   message={errorMessage}

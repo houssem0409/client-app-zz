@@ -99,6 +99,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
             justifyContent: "center",
             alignItems: "center",
             width: WINDOW_WIDTH,
+            height : "100%"
           }}
         >
           <AnimatedLottieView

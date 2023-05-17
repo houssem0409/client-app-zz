@@ -66,9 +66,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
         setLoading(false);
       });
   };
-  console.log(navigation.setOptions);
   useEffect(() => {
-    console.log("tess");
 
     navigation.setOptions({ tabBarVisible: true });
   }, []);
@@ -76,7 +74,6 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     doGetProfileInfo();
   }, [isFocused]);
-  console.log("nest ==>", networkError);
 
   return (
     <View style={{ flex: 1 }}>

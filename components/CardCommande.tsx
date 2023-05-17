@@ -1,5 +1,5 @@
-import React from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import React, { useState } from "react";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 import { pizzaCompositionData } from "../utils";
@@ -11,6 +11,7 @@ import Pizza from "../utils/interfaces/Pizza";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
+import Facture from "./Facture";
 
 interface CStore {
   currentStore: {
@@ -62,6 +63,7 @@ interface props {
 const CardCommande = ({ onTheWay, orderr }: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
+  const [showModalInvoice, setShowModalInvoice] = useState(false);
 
   const formattedDate = `${date.getDate()}/${
     date.getMonth() + 1
@@ -89,6 +91,11 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
   const dayNum = dateStr.split("/")[0];
   const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
 
+  const showModalInvoiceAction = () => {
+    setShowModalInvoice(true);
+  };
+  const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
+
   const trackOrder = () => {
     try {
       const order = { Order: orderr, Orderline: orderr.orderLine[0] };
@@ -108,6 +115,8 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
 
   const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
+    <View>
+
     <Pressable
       testID="container"
       style={[styles.wrapperViewContain]}
@@ -222,7 +231,7 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
           <View
             style={{ justifyContent: "space-between", flexDirection: "row" }}
           >
-            <View style={{}}>
+            <Pressable style={{}} onPress={() => showModalInvoiceAction()}>
               <AppText
                 fontSize={12}
                 fontWeight={400}
@@ -235,7 +244,7 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
                     } autres commndes`
                   : "voir details"}
               </AppText>
-            </View>
+            </Pressable>
             <AppText style={{ textAlign: "right" }}>
               Totale: {orderr?.totalCost.toFixed(3)}
             </AppText>
@@ -266,6 +275,16 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
         </View>
       </View>
     </Pressable>
+    <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={showModalInvoice}
+          transparent={true}
+          animationType="fade"
+        >
+          <Facture order={order} setModalHidden={setShowModalInvoice} />
+        </Modal>
+      </View>
+    </View>
   );
 };
 

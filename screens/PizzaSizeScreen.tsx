@@ -267,13 +267,16 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
             </View>
 
             <View style={styles.sizebtnView}>
+              <View style={{justifyContent : "center" , height : "100%"}}> 
+
               <SizeButtons
                 pizzaPriceSize={pizzaPriceSize}
                 sellingType={sellingType}
                 handlePizzaSize={handlePizzaSize}
               />
+              </View>
             </View>
-            <View style={{ width: "100%", paddingHorizontal: 15 }}>
+            <View style={{ width: "100%", paddingHorizontal: 15 , height : "8%"  , justifyContent : "center"   }}>
               <AppButton
                 onPress={() => navigation.navigate("PizzaTopping")}
                 title={"Continuer au ingredients"}
@@ -387,6 +390,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "flex-end",
     marginTop: 10,
+    height : "20%",
+    
   },
 
   sizesView: {
@@ -430,10 +435,10 @@ const styles = StyleSheet.create({
     height: WINDOW_HEIGHT * 0.065,
     width: "100%",
     justifyContent: "center",
-    alignSelf: "center",
     marginTop: 10,
     borderRadius: 8,
     borderStyle: "solid",
     alignItems: "center",
+    
   },
 });

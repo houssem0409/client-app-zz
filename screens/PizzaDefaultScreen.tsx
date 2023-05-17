@@ -59,7 +59,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [position] = useState(new Animated.Value(90));
 
   const moveViewToTop = () => {
-    console.log("teddd");
 
     Animated.timing(position, {
       toValue: 0, // change this value to adjust the distance from bottom to top
@@ -68,7 +67,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }).start();
   };
   const moveViewToBottom = () => {
-    console.log("tess");
 
     Animated.timing(position, {
       toValue: 90, // change this value to adjust the distance from bottom to top

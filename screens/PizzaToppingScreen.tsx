@@ -32,6 +32,7 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import BoxList from "../components/ListIngredients/BoxList";
+import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
@@ -41,6 +42,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [ingrediantType, setIngrediantType] = useState("légumes");
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
+  const [modalResetIngrediants, setModalResetIngrediants] = useState(false);
   const store = useStore() as Store;
 
   const navigation: any = React.useContext(NavigationContext);
@@ -48,16 +50,11 @@ export const PizzaToppingScreen = (): React.ReactElement => {
     TodoContext
   ) as TodoContextType;
   const resetStore = () => {
-    try {
-      store.dispatch({
-        type: "basketSlice/reset",
-        payload: { selectedPiza: {} },
-      });
-    } catch (error) {
-      console.log("error redux store", error);
-    }
+    setModalResetIngrediants(true);
   };
   const isFocused = useIsFocused();
+
+  const showResetIngrediantsPermission = () => {};
 
   useEffect(() => {}, [isFocused]);
   return (
@@ -78,7 +75,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
               setModalSwitch={setModalSwitch}
             />
           </View> */}
-          <View style={{ height: "100%", width: "100%"  }}>
+          <View style={{ height: "100%", width: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
               state="topping"
@@ -127,46 +124,43 @@ export const PizzaToppingScreen = (): React.ReactElement => {
             >
               <PizzaComposition />
             </View>
-
+            <View style={styles.selectIngredient}>
+              <SelectedIngrediantButtons
+                sellingType={sellingType}
+                setIngrediantType={setIngrediantType}
+                ingrediantType={ingrediantType}
+              />
+            </View>
             <View
               testID="Pizza-topping-ingrediants-settings-test-id"
               style={styles.ingrediantSetting}
             >
-              <View style={styles.selectIngredient}>
-                <SelectedIngrediantButtons
-                  sellingType={sellingType}
-                  setIngrediantType={setIngrediantType}
-                  ingrediantType={ingrediantType}
-                />
-              </View>
-              <View style={styles.ingrediants}>
-                <View style={styles.ingredients}>
-                  {ingrediantType == "fromage" ? (
-                    <ListCheese
-                      setClickedCheese={setClickedCheese}
-                      clickedCheese={clickedCheese}
-                    />
-                  ) : (
-                    <View style={{ height: "100%" }}></View>
-                  )}
-                  {ingrediantType == "légumes" ? (
-                    <ListLegume
-                      setClickedCheese={setClickedCheese}
-                      clickedCheese={clickedCheese}
-                    />
-                  ) : (
-                    <View style={{ height: "100%" }}></View>
-                  )}
+              <View style={styles.ingredients}>
+                {ingrediantType == "fromage" ? (
+                  <ListCheese
+                    setClickedCheese={setClickedCheese}
+                    clickedCheese={clickedCheese}
+                  />
+                ) : (
+                  <View style={{ height: "100%" }}></View>
+                )}
+                {ingrediantType == "légumes" ? (
+                  <ListLegume
+                    setClickedCheese={setClickedCheese}
+                    clickedCheese={clickedCheese}
+                  />
+                ) : (
+                  <View style={{ height: "100%" }}></View>
+                )}
 
-                  {ingrediantType == "viande" ? (
-                    <ListMain
-                      setClickedCheese={setClickedCheese}
-                      clickedCheese={clickedCheese}
-                    />
-                  ) : (
-                    <View style={{ height: "100%" }}></View>
-                  )}
-                </View>
+                {ingrediantType == "viande" ? (
+                  <ListMain
+                    setClickedCheese={setClickedCheese}
+                    clickedCheese={clickedCheese}
+                  />
+                ) : (
+                  <View style={{ height: "100%" }}></View>
+                )}
               </View>
             </View>
 
@@ -241,6 +235,15 @@ export const PizzaToppingScreen = (): React.ReactElement => {
           />
         </Modal>
       </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={modalResetIngrediants}
+          transparent={true}
+          animationType="fade"
+        >
+          <ModalResetIngrediants setModalSwitch={setModalResetIngrediants} />
+        </Modal>
+      </View>
     </View>
   );
 };
@@ -252,8 +255,8 @@ const styles = StyleSheet.create({
   },
   header: {
     height: "8%",
-    justifyContent : "center",
-    alignItems : "center"
+    justifyContent: "center",
+    alignItems: "center",
   },
   head: {
     height: "9%",
@@ -307,12 +310,14 @@ const styles = StyleSheet.create({
     width: "100%",
     display: "flex",
     flexDirection: "row",
+    height: "90%",
+    justifyContent: "flex-end",
   },
   ingrediantSetting: {
-    height: "32%",
+    height: "29%",
     width: "100%",
     alignItems: "flex-end",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
   },
   ingrediants: {
     justifyContent: "space-evenly",
@@ -345,7 +350,7 @@ const styles = StyleSheet.create({
   },
   pizzaWrapper: {
     width: "100%",
-    height: "35%",
-    justifyContent: "flex-end",
+    height: "31%",
+    justifyContent: "center",
   },
 });

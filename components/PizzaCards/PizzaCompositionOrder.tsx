@@ -1,0 +1,317 @@
+import React, { useEffect } from "react";
+import { StyleSheet, View, Image } from "react-native";
+import { useSelector } from "react-redux";
+import { assets, BREAD_PADDING } from "../../config/animation";
+import Topping from "../../utils/interfaces/Topping";
+import Ingredients from "./AnimatedIngrediantsOrder/Ingredients";
+
+const PizzaCompositionOrder = () => {
+  const state = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
+
+  useEffect(() => {}, []);
+
+  return (
+    <View
+      testID="container-details-image-test-id"
+      style={styles.viewImageTopping}
+    >
+      <Image
+        style={[{ resizeMode: "contain" }, styles.pizza]}
+        source={require("./../../assets/Bread_1.png")}
+      />
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Munster" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.cheese}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Thon" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.tuna}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Basilic" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.basilic}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Pepperoni" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.pepperoni}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Poivre" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.pepper}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Onion" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.onion}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Champinion" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.champinion}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Chawarma" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.chawarma}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Scalope" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.scalope}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Scalope panée" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.pannée}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Shrimp" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.shrimp}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "moule" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.moule}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "viande hachée" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.viande}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "olive" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.olive}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Gruyére" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.Gruyère}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Brie de Meaux" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.Brie}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+      {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Bleu d'Auvergne" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.Blue}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+    </View>
+  );
+};
+const styles = StyleSheet.create({
+  viewImageTopping: {
+    height: "100%",
+    width: "65%",
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    resizeMode: "contain",
+  },
+  container: {
+    padding: 32,
+    flex: 1,
+    alignItems: "center",
+  },
+  pizza: {
+    width: "100%",
+    height: "100%",
+  },
+  plate: {
+    ...StyleSheet.absoluteFillObject,
+    width: undefined,
+    height: undefined,
+  },
+  bread: {
+    ...StyleSheet.absoluteFillObject,
+    width: undefined,
+    height: undefined,
+    top: BREAD_PADDING,
+    left: BREAD_PADDING,
+    right: BREAD_PADDING,
+    bottom: BREAD_PADDING,
+  },
+});
+export default PizzaCompositionOrder;

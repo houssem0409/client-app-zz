@@ -46,6 +46,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
+  
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",

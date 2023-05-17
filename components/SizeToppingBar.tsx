@@ -68,8 +68,7 @@ const SizeToppingBar = ({
   const price = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-  console.log("partse number", "+", totalPriceInHeaderNumber(price), "+");
-  console.log("price", price);
+ 
 
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
@@ -97,9 +96,8 @@ const SizeToppingBar = ({
                 alignItems: "center",
               }}
             >
-            
               <AppText fontSize={16} fontWeight={600}>
-                {totalPriceInHeader(price).split(".")[0]}
+                Prix: {totalPriceInHeader(price).split(".")[0]}
                 <AppText fontSize={12} fontWeight={500}>
                   ,{totalPriceInHeader(price).split(".")[1].substring(0, 3)}{" "}
                 </AppText>

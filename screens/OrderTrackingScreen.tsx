@@ -69,9 +69,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
       });
   };
   
-  console.log('last stratus',LastStatus);
   
-  console.log(Boolean(cancelled));
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>

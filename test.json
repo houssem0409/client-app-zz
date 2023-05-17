@@ -1,48 +1,25 @@
-[
-  [
-    {
-      "id": "63ebb21913214a5a545c044f",
-      "portion": "50g",
-      "price": 2,
-      "quantity": 3,
-      "toppingName": "Munster",
-      "type": "cheese"
+{
+  "order": {
+    "Order": {
+      "Client": [],
+      "OrderType": "delivery",
+      "Status": "notAssigned",
+      "Store": [],
+      "createdAt": "2023-05-17T14:33:40.981Z",
+      "deliveredBy": "",
+      "deliveryFees": 7,
+      "estimatedDeliverytime": 21.016666666666666,
+      "id": "6464e5c405f444473fa520b2",
+      "isPaid": false,
+      "orderLine": [],
+      "orderNumber": "000188",
+      "totalCost": 59.3,
+      "updatedAt": "2023-05-17T14:33:40.981Z"
     },
-    {
-      "id": "63ebb26513214a5a545c0450",
-      "portion": "50g",
-      "price": 1,
-      "quantity": 3,
-      "toppingName": "Tomato Sauce",
-      "type": "vegtables"
+    "Orderline": {
+      "id": "6464e5c405f444473fa520b2",
+      "orderNumber": "000188",
+      "product": []
     }
-  ],
-  [
-    {
-      "id": "63ebb28e13214a5a545c0452",
-      "portion": "50g",
-      "price": 1.5,
-      "quantity": 3,
-      "toppingName": "Chawarma",
-      "type": "meat"
-    },
-    {
-      "id": "63ebb26f13214a5a545c0451",
-      "portion": "50g",
-      "price": 1,
-      "quantity": 1,
-      "toppingName": "Basilic",
-      "type": "vegtables"
-    }
-  ],
-  [
-    {
-      "id": "63ebb9bc2db1c82fb0c7f7cd",
-      "portion": "50g",
-      "price": 0.9,
-      "quantity": 1,
-      "toppingName": "Poivre",
-      "type": "vegtables"
-    }
-  ]
-]
+  }
+}
