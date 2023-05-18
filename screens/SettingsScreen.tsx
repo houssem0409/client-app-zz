@@ -22,6 +22,9 @@ import { Store } from "redux";
 import { onSocketDisconnect } from "../utils/socket/socketEvents";
 import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
 import ModalDisconnect from "../components/modals/ModalDisconnect";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { useRoute } from '@react-navigation/native';
+
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
@@ -32,14 +35,26 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [modalDisconnect , setModalDisconnect] = useState(false)
+  const [modalDisconnect, setModalDisconnect] = useState(false);
   const isFocused = useIsFocused();
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+  const route = useRoute();
+  const currentScreen = route.name;
+
+  console.log('Current Screen:', currentScreen);
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
     setLoading(true);
     getProfileInfo(phone, token)
       .then((response) => {
+        if(response.status == 500){
+          setScreenRedirection("Settings")
+          setNetworkError(true)
+          return
+        }
         if (!response?.success) {
           setShowError(true);
           setErrorMessage(response?.message);
@@ -64,7 +79,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   };
   const disconnectClick = async () => {
-setModalDisconnect(true)
+    setModalDisconnect(true);
   };
   const state = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status

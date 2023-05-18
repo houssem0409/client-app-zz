@@ -28,21 +28,27 @@ const SizeButtons = ({
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
   const [largePizza, setLargePizza] = useState<Pizza>();
-  const {  networkError, setNetworkError } = React.useContext(
+  const {  networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-
+  const [showError , setShowError] = useState(false)
+   const [ErrorMessage , setErrorMessage] = useState("")
 
   useEffect(() => {
     if (state.length > 0) {
       getPizzaBySize(state[0].name, "Small")
         .then((response) => {
-          if (!response.success) {
+          if(response.status == 500){
+            setScreenRedirection("PizzaSize")
             setNetworkError(true)
-            console.log("error ==> ", response.message);
+            return
+          }
+          if (!response.success) {
+            setShowError(true)
+            setErrorMessage(response.message)
             return;
           }
           if (response.success) {
@@ -54,9 +60,15 @@ const SizeButtons = ({
         });
       getPizzaBySize(state[0].name, "Medium")
         .then((response) => {
-          if (!response.success) {
+          if(response.status == 500){
+            setScreenRedirection("PizzaSize")
             setNetworkError(true)
-            console.log("error ==> ", response.message);
+
+            return
+          }
+          if (!response.success) {
+            setShowError(true)
+            setErrorMessage(response.message)
             return;
           }
           if (response.success) {
@@ -68,10 +80,16 @@ const SizeButtons = ({
         });
       getPizzaBySize(state[0].name, "Large")
         .then((response) => {
-          if (!response.success) {
-            setNetworkError(true)
+          if(response.status == 500){
+            setScreenRedirection("PizzaSize")
 
-            console.log("error ==> ", response.message);
+            setNetworkError(true)
+            return
+          }
+          if (!response.success) {
+            setShowError(true)
+            setErrorMessage(response.message)
+
             return;
           }
           if (response.success) {

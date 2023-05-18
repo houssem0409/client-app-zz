@@ -1,3 +1,4 @@
+import { OrderStatus } from "./interfaces/OrdersStatus";
 import Pizza from "./interfaces/Pizza";
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
@@ -58,7 +59,6 @@ export function totalPrice(ProductListState: Pizza[], deliveryDistance: any) {
   } else {
     return (total + 3).toFixed(3);
   }
-
 }
 
 export function totalPriceWithFee(
@@ -289,5 +289,34 @@ export const quantityInBasket = (state) => {
     return totalQuantity;
   } else {
     return 0;
+  }
+};
+
+export const orderStatusMessage = (status) => {
+  switch (status) {
+    case OrderStatus.NOTASSIGNED:
+      return "Commande placée";
+    case OrderStatus.ASSIGNED:
+      return "Commande acceptée";
+    case OrderStatus.CONFIRMED:
+      return "En cours de préparation";
+    case OrderStatus.READY:
+      return "Prete à etre livré";
+    case OrderStatus.PICKED:
+      return "Prise en charge par le livreur";
+    case OrderStatus.DELIVERED:
+      return "La commande est livré";
+    case OrderStatus.REJECTED:
+      return "Commande annuler par le store";
+    case OrderStatus.CANCELED:
+      return "Commande annuler";
+    case OrderStatus.TAKEN:
+      return "Prise en charge par le client ";
+    case OrderStatus.RETURNED:
+      return "Commande retourner par le livreur";
+    case OrderStatus.NOTDELIVERED:
+      return "Commande retourner au store";
+    default:
+      return "Status not found";
   }
 };

@@ -24,6 +24,7 @@ import { SettingScreen } from "../screens/SettingsScreen";
 import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
+import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
@@ -70,6 +71,7 @@ export const RootPizzaCycle = ({selling} : any) => {
     }else{
       setInitialRouteName('PizzaStore')
     }
+    OrderStatus
   }, [isFocused]);
   return (
     <StackInnerHome.Navigator 

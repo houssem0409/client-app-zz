@@ -68,7 +68,7 @@ const SaveAsFavoriteCard = ({
     );
   };
   return (
-    <KeyboardAvoidingView behavior="height" style={{ flex: 1 }}>
+    <KeyboardAvoidingView behavior="height" style={{ flex: 1 , minHeight : "30%" }}>
       <View
         testID="container-save-as-test-id"
         style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
@@ -87,7 +87,7 @@ const SaveAsFavoriteCard = ({
           >
             <View
               style={{
-                // height: 248,
+                height: "30%",
                 width: 339,
                 backgroundColor: "#FFFFFF",
                 marginBottom: "70%",

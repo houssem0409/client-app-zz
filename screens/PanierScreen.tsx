@@ -80,7 +80,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection} = React.useContext(
     TodoContext
   ) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(user.panier);
@@ -161,13 +161,19 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     const token = await getFromSecureStorage("token");
     getProfileInfo(phone, token)
       .then((response) => {
+        if (response.status == 500) {
+          setScreenRedirection('RootPanierCycle')
+          setNetworkError(true);
+          return;
+        }
         if (response.success) {
           setProfileInfo(response.content.client);
 
-          if(response.content.client.adresses.length > 0){
-            
-            const selected = response.content.client.adresses?.find((adr :any) => adr?.isSelected == true)
-            
+          if (response.content.client.adresses.length > 0) {
+            const selected = response.content.client.adresses?.find(
+              (adr: any) => adr?.isSelected == true
+            );
+
             try {
               store.dispatch({
                 type: "addressSlice/setAddress",
@@ -179,7 +185,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               console.log("error redux store", error);
             }
           }
-          return
+          return;
         }
       })
       .catch((error) => {
@@ -214,6 +220,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     const token = await getFromSecureStorage("token");
     getSolde({ publicKey: publicKey }, token)
       .then((response) => {
+        if (response.status == 500) {
+          setScreenRedirection('RootPanierCycle')
+
+          setNetworkError(true);
+          return;
+        }
         if (response.success) {
           const sold = response.content.sold;
 
@@ -243,6 +255,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     let closestLocation = null;
     getAllStores().then((response) => {
       if (!response?.success && response.status == 500) {
+        setScreenRedirection('RootPanierCycle')
+
         setNetworkError(true);
         return;
       }
@@ -297,7 +311,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
 
     return () => setPayementSuccess(false);
-  }, [isFocused ]);
+  }, [isFocused]);
 
   useEffect(() => {
     if (Boolean(statusUser)) {
@@ -305,8 +319,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       setProductListState(state);
       getTheNearestStore();
     }
-
-  }, [currentAddress , isFocused])
+  }, [currentAddress, isFocused]);
 
   const viderPanier = (): void => {
     try {
@@ -371,7 +384,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
           totalCost:
             sellingType == "delivery"
-              ? totalPrice(state , distanceToStore)
+              ? totalPrice(state, distanceToStore)
               : totalPricePickup(state),
           Status: "NOTASSIGNED",
           isPaid: false,
@@ -383,6 +396,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     )
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection('RootPanierCycle')
+
           setNetworkError(true);
           return;
         }
@@ -530,9 +545,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       Boolean(statusUser) &&
                       (Boolean(addressStore?.name) ||
                         Boolean(selectedAddress?.name))
-                        ? { height: "47%" , marginBottom : 15 }
-                        : { height: "53%" , marginBottom : 10},
-                      { width: "100%"  },
+                        ? { height: "47%", marginBottom: 15 }
+                        : { height: "53%", marginBottom: 10 },
+                      { width: "100%" },
                     ]}
                   >
                     <PanierContentCard
@@ -829,7 +844,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               />
             </Modal>
           </View>
-          <View testID="Pizza-order-screen-modal-switch-test-id">
+          {/* <View testID="Pizza-order-screen-modal-switch-test-id">
             <Modal
               visible={networkError}
               transparent={true}
@@ -842,7 +857,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 setShowModal={setNetworkError}
               />
             </Modal>
-          </View>
+          </View> */}
           <View testID="Pizza-order-screen-modal-switch-test-id">
             <Modal
               visible={validPayement}

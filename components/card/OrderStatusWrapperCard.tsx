@@ -48,6 +48,11 @@ const OrderStatusWrapperCard = ({
     status: "",
   });
 
+  const [rejected, setRejected] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );
@@ -161,6 +166,21 @@ const OrderStatusWrapperCard = ({
               .slice(-1)[0]
           );
         }
+        if (
+          response.content.order.status
+            .filter(
+              (obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED)
+            )
+            .slice(-1)[0] != "undefined"
+        ) {
+          setRejected(
+            response.content.order.status
+              .filter(
+                (obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED)
+              )
+              .slice(-1)[0]
+          );
+        }
       }
     });
   };
@@ -171,7 +191,6 @@ const OrderStatusWrapperCard = ({
       doGetOrderHistoryById();
       socket.on("OrderStatusHistoryUpdate", (data) => {
         if (data.orderId == state.Order.id) {
-
           if (data.status.length > 0) {
             setLastStatus(data.status.slice(-1)[0]);
           }
@@ -285,6 +304,23 @@ const OrderStatusWrapperCard = ({
                 .slice(-1)[0]
             );
           }
+          if (
+            data?.status
+              .filter(
+                (status) =>
+                  toUpper(status.status) == toUpper(OrderStatus.REJECTED)
+              )
+              .slice(-1)[0] != "undefined"
+          ) {
+            setRejected(
+              data?.status
+                .filter(
+                  (status) =>
+                    toUpper(status.status) == toUpper(OrderStatus.REJECTED)
+                )
+                .slice(-1)[0]
+            );
+          }
         }
       });
     } else {
@@ -316,23 +352,25 @@ const OrderStatusWrapperCard = ({
 
   return (
     <View>
-      {cancelled != undefined ? (
+      {toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) ||
+      toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
         <View style={styles.OrderStatusView}>
           <View testID="status1" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {cancelled != undefined &&
-              toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) ? (
+              {
+              (toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) || toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)  ) ? (
                 <View style={styles.OrderStatusCancelCircle}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
               )}
-              {cancelled?.status != "" ? (
+              {LastStatus?.status != "" ? (
                 <AppText style={styles.OrderStatusActiveTimeText}>
-                  {moment(cancelled?.date, "DD/MM/YYYY HH:mm:ss").format(
+                  {moment(LastStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
                   )}
                 </AppText>
-              ) : (
+             
+              ): (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
               )}
             </View>
@@ -358,14 +396,13 @@ const OrderStatusWrapperCard = ({
               )}
               {notAssigned?.status != "" ? (
                 <AppText style={styles.OrderStatusActiveTimeText}>
-                   {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                  {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
                   ) == "Invalid date"
                     ? "-- : --"
-                    : moment(
-                        notAssigned?.date,
-                        "DD/MM/YYYY HH:mm:ss"
-                      ).format("HH:mm")}
+                    : moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                        "HH:mm"
+                      )}
                 </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -391,7 +428,8 @@ const OrderStatusWrapperCard = ({
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
@@ -403,16 +441,16 @@ const OrderStatusWrapperCard = ({
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                   <AppText style={styles.OrderStatusActiveTimeText}>
-                     {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-                    "HH:mm"
-                  ) == "Invalid date"
-                    ? "-- : --"
-                    : moment(
-                        assigned?.date,
-                        "DD/MM/YYYY HH:mm:ss"
-                      ).format("HH:mm")}
+                    {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
                   </AppText>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -425,9 +463,17 @@ const OrderStatusWrapperCard = ({
           )}
           <View testID="status3" style={styles.OrderStatusLine}>
             <View style={styles.OrderStatusTimeCircleWrapper}>
-              {Boolean(confirmedStatus) ||
+              {(Boolean(confirmedStatus?.status) &&
+                LastStatus.status.toUpperCase() ==
+                  OrderStatus.CONFIRMED.toUpperCase()) ||
+              LastStatus.status.toUpperCase() ==
+                OrderStatus.READY.toUpperCase() ||
+              LastStatus.status.toUpperCase() ==
+                OrderStatus.PICKED.toUpperCase() ||
+              LastStatus.status.toUpperCase() ==
+                OrderStatus.DELIVERED.toUpperCase() ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
@@ -441,7 +487,8 @@ const OrderStatusWrapperCard = ({
                 OrderStatus.PICKED.toUpperCase() ||
               LastStatus.status.toUpperCase() ==
                 OrderStatus.DELIVERED.toUpperCase() ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                 <AppText style={styles.OrderStatusActiveTimeText}>
                   {moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
@@ -468,7 +515,8 @@ const OrderStatusWrapperCard = ({
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                 <View style={styles.OrderStatusCircleActive}></View>
               ) : (
                 <View style={styles.OrderStatusInactiveCircle}></View>
@@ -477,7 +525,8 @@ const OrderStatusWrapperCard = ({
                 toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
               toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                 <AppText style={styles.OrderStatusActiveTimeText}>
                   {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
@@ -502,23 +551,24 @@ const OrderStatusWrapperCard = ({
               <View style={styles.OrderStatusTimeCircleWrapper}>
                 {Boolean(pickedUp) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                   <View style={styles.OrderStatusCircleActive}></View>
                 ) : (
                   <View style={styles.OrderStatusInactiveCircle}></View>
                 )}
                 {Boolean(pickedUp?.status) ||
                 toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ? (
+                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
                   <AppText style={styles.OrderStatusActiveTimeText}>
                     {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
                       "HH:mm"
                     ) == "Invalid date"
                       ? "-- : --"
-                      : moment(
-                          pickedUp?.date,
-                          "DD/MM/YYYY HH:mm:ss"
-                        ).format("HH:mm")}
+                      : moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
                   </AppText>
                 ) : (
                   <Text style={styles.OrderStatusActiveTimeText}></Text>
@@ -540,14 +590,13 @@ const OrderStatusWrapperCard = ({
               )}
               {Boolean(delivered?.status) ? (
                 <AppText style={styles.OrderStatusActiveTimeText}>
-                   {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                  {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
                     "HH:mm"
                   ) == "Invalid date"
                     ? "-- : --"
-                    : moment(
-                        delivered?.date,
-                        "DD/MM/YYYY HH:mm:ss"
-                      ).format("HH:mm")}
+                    : moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                        "HH:mm"
+                      )}
                 </AppText>
               ) : (
                 <Text style={styles.OrderStatusActiveTimeText}></Text>

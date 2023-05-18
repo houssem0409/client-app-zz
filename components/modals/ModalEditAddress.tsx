@@ -27,7 +27,7 @@ interface props {
 
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const store = useStore() as Store;
-  const { networkError, setNetworkError } = React.useContext(
+  const { networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
@@ -46,6 +46,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
+          setScreenRedirection("Home")
+
           // setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
@@ -80,8 +82,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     deleteAddress(id, phone, token)
       .then((response) => {
         if (!response?.success && response.status == 500) {
-          setNetworkError(true);
           setLoading(false);
+          setScreenRedirection('Home');
+          setNetworkError(true);
           return;
         }
         if (!response?.success) {
@@ -107,8 +110,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     updateAddress(id, { phoneNumber: phone }, token)
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection("Home")
           setNetworkError(true);
-
           setLoading(false);
           return;
         }
@@ -182,45 +185,44 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
         />
       ) : null}
 
-    
-        <View style={styles.highContainer}>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-            }}
-          >
-            <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
-            <View style={{ flex: 1, height: 0 }}>
-              <View style={{ alignSelf: "center", height: 50 }}>
-                <AppText fontSize={18} fontWeight={600}>
-                  Adresses
-                </AppText>
-              </View>
+      <View style={styles.highContainer}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+          }}
+        >
+          <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
+          <View style={{ flex: 1, height: 0 }}>
+            <View style={{ alignSelf: "center", height: 50 }}>
+              <AppText fontSize={18} fontWeight={600}>
+                Adresses
+              </AppText>
             </View>
-            <Pressable
-              style={{ flex: 1, alignItems: "flex-end" }}
-              onPress={() => setModelHiddenAddress(false)}
-            >
-              <CloseIcon name="ios-close" size={24} />
-            </Pressable>
           </View>
-
-          {loading ? (
-        <View style={styles.highContainer}>
-          <AnimatedLottieView
-            source={require("./.././../assets/lottie-animations/LoadingAnimation.json")}
-            autoPlay
-            loop
-            style={{
-              alignSelf: "center",
-              width: "100%",
-              height: "50%",
-              justifyContent: "center",
-            }}
-          />
+          <Pressable
+            style={{ flex: 1, alignItems: "flex-end" }}
+            onPress={() => setModelHiddenAddress(false)}
+          >
+            <CloseIcon name="ios-close" size={24} />
+          </Pressable>
         </View>
-      ) : (
+
+        {loading ? (
+          <View style={styles.highContainer}>
+            <AnimatedLottieView
+              source={require("./.././../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "50%",
+                justifyContent: "center",
+              }}
+            />
+          </View>
+        ) : (
           <View style={[styles.container]}>
             <ListAddress
               data={listAddresses}
@@ -229,9 +231,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               doUpdateStatusAddress={doUpdateStatusAddress}
             />
           </View>
-      )}
-        </View>
-    
+        )}
+      </View>
+
       <View>
         <Modal
           visible={modelHidenAddAddress}

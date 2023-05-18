@@ -115,7 +115,7 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
 
   const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
-    <View>
+    <View >
 
     <Pressable
       testID="container"
@@ -238,11 +238,12 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
                 color="#1D9BF0"
                 style={{ textDecorationLine: "underline" }}
               >
-                {orderr?.orderLine[0]?.product.length > 3
+                voir facture
+                {/* {orderr?.orderLine[0]?.product.length > 3
                   ? `${
                       orderr?.orderLine[0]?.product.length - 3
                     } autres commndes`
-                  : "voir details"}
+                  : "voir details"} */}
               </AppText>
             </Pressable>
             <AppText style={{ textAlign: "right" }}>

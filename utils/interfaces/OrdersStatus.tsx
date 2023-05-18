@@ -11,3 +11,24 @@ export enum OrderStatus {
   RETURNED = 'returned',
   TAKEN = 'taken',
   }
+
+  export enum NavigationList {
+    LOGIN = "Login",
+    VERIFICATION_CODE = "VerificationCode",
+    REGISTER = "Register",
+    AUTORISATION = "Autorisation",
+    PROFILE_FORM = "ProfileForm",
+    PROFILE_FORM_EDIT = "ProfileFormEdit",
+    DRAWER_NAVIGATION = "DrawerNavigation",
+    PROFILE = "Profile",
+    SETTINGS = "Settings",
+    ROOT_WALLET= "RootWallet",
+    COMMANDES = "Commandes",
+    HOME = "Home",
+    PIZZA_STORE = "PizzaStore",
+    PIZZA_SIZE = "PizzaSize",
+    PIZZA_TOPPING = "PizzaTopping",
+    PIZZA_ORDER = "PizzaOrder",
+    PANIER_HOME = "PanierHome",
+    ROOT = "Root",
+  }

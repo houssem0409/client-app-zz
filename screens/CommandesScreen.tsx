@@ -27,7 +27,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [historyLoading, setHistoryLoading] = useState(false);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const getAllNotAsseignedOrder = async (): Promise<void> => {
@@ -37,8 +37,11 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
 
     getOrderNotAssignedByLimit(phone, 50, 1, token)
       .then((response) => {
+        if(response.status == 500){
+          setNetworkError(true)
+          setScreenRedirection('Commandes')
+        }
         if (!response?.success) {
-          setNetworkError(true);
           setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
@@ -194,7 +197,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           )}
         </ScrollView>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -207,7 +210,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };

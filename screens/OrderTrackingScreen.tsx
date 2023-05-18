@@ -21,6 +21,8 @@ import AppText from "../components/Buttons/AppText";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
+import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
+import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 interface CStatus {
   date: string;
   status: string;
@@ -30,6 +32,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const [errorCancel, setErrorCancel] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
@@ -46,102 +49,103 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   });
 
   const cancelOrder = async () => {
-    const token = await getFromSecureStorage("token");
-
-    cancelOrderRefund(token, state?.order?.Order?.id)
-      .then((response) => {
-        if (!response?.success && response.status == 500) {
-          setNetworkError(true);
-          return;
-        }
-        if (!response?.success) {
-          setErrorCancel(true);
-          setErrorMessage("error while canceling order");
-          return;
-        }
-        if (response.success) {
-          setSuccess(true);
-          setSuccessMessage("la commande est annulée");
-        }
-      })
-      .catch((error) => {
-        console.log("error catch cancelling", error);
-      });
+    setShowModalCancelOrder(true);
   };
-  
-  
 
   return (
-    <View style={{ flex: 1, backgroundColor: "white" }}>
-      {success ? (
-        <ModalNotification
-          title="success"
-          message={successMessage}
-          setShowSuccess={setSuccess}
-        />
-      ) : null}
-      {errorCancel ? (
-        <ModalNotificationError
-          title="error"
-          setShowError={setErrorCancel}
-          message={errorMessage}
-        />
-      ) : null}
-      <View testID="order-tracking-container-test-id" style={styles.container}>
-        <View testID="header-test-id" style={styles.header}>
-          <TrackHeader title="Suivi de commande" />
-        </View>
-        <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
-          <OrderStatusWrapperCard
-            cancelled={cancelled}
-            setCancelled={setCancelled}
-            LastStatus={LastStatus}
-            setLastStatus={setLastStatus}
+    <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, backgroundColor: "white" }}>
+        {success ? (
+          <ModalNotification
+            title="success"
+            message={successMessage}
+            setShowSuccess={setSuccess}
           />
-        </View>
-
+        ) : null}
+        {errorCancel ? (
+          <ModalNotificationError
+            title="error"
+            setShowError={setErrorCancel}
+            message={errorMessage}
+          />
+        ) : null}
         <View
-          testID="contact-wrapped-card-test-id"
-          style={styles.ContactWrapper}
+          testID="order-tracking-container-test-id"
+          style={styles.container}
         >
-          <ContactWrapperCard />
-        </View>
-        {LastStatus?.status.toUpperCase() !=
-          OrderStatus.CONFIRMED.toUpperCase() &&
-        LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
-        LastStatus?.status.toUpperCase() != OrderStatus.PICKED.toUpperCase() &&
-        LastStatus?.status.toUpperCase() !=
-          OrderStatus.DELIVERED.toUpperCase() ? (
-          <Pressable
-            onPress={cancelOrder}
-            disabled={Boolean(cancelled) ? true : false}
-            testID="btn-cancel-wrapper-test-id"
-            style={styles.CancelOrderWrapper}
+          <View testID="header-test-id" style={styles.header}>
+            <TrackHeader title="Suivi de commande" />
+          </View>
+          <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
+            <OrderStatusWrapperCard
+              cancelled={cancelled}
+              setCancelled={setCancelled}
+              LastStatus={LastStatus}
+              setLastStatus={setLastStatus}
+            />
+          </View>
+
+          <View
+            testID="contact-wrapped-card-test-id"
+            style={styles.ContactWrapper}
           >
-            <AppText
-              fontSize={14}
-              fontWeight={500}
-              color="#FF8686"
-              style={{ textAlign: "center" }}
+            <ContactWrapperCard />
+          </View>
+          {LastStatus?.status.toUpperCase() !=
+            OrderStatus.CONFIRMED.toUpperCase() &&
+          LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
+          LastStatus?.status.toUpperCase() !=
+            OrderStatus.PICKED.toUpperCase() &&
+          LastStatus?.status.toUpperCase() !=
+            OrderStatus.DELIVERED.toUpperCase() &&
+          LastStatus?.status.toUpperCase() !=
+            OrderStatus.CANCELED.toUpperCase() ? (
+            <Pressable
+              onPress={cancelOrder}
+              disabled={Boolean(cancelled) ? true : false}
+              testID="btn-cancel-wrapper-test-id"
+              style={styles.CancelOrderWrapper}
             >
-              Annuler la commande
-            </AppText>
-          </Pressable>
-        ) : (
-          <></>
-        )}
+              <AppText
+                fontSize={14}
+                fontWeight={500}
+                color="#FF8686"
+                style={{ textAlign: "center" }}
+              >
+                Annuler la commande
+              </AppText>
+            </Pressable>
+          ) : (
+            <></>
+          )}
+        </View>
+        {/* <View testID="Pizza-order-screen-modal-switch-test-id">
+          <Modal
+            visible={networkError}
+            transparent={true}
+            animationType="fade"
+            testID="ModalPicker"
+          >
+            <ModalNotificationHors
+              title="Réseau"
+              message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+              setShowModal={setNetworkError}
+            />
+          </Modal>
+        </View> */}
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
-          visible={networkError}
+          visible={showModalCancelOrder}
           transparent={true}
           animationType="fade"
-          testID="ModalPicker"
         >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
+          <ModalCancelOrder
+            setModalSwitch={setShowModalCancelOrder}
+            setSuccess={setSuccess}
+            setSuccessMessage={setSuccessMessage}
+            setErrorCancel={setErrorCancel}
+            setErrorMessage={setErrorMessage}
           />
         </Modal>
       </View>

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
-import { pizzaCompositionData } from "../utils";
+import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../utils";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -93,6 +93,10 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
   const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 
+  const showModalInvoiceAction = () => {
+    setShowModalInvoice(true);
+  };
+
   const trackOrder = () => {
     try {
       const order = { Order: orderr, Orderline: orderr.orderLine[0] };
@@ -107,10 +111,6 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
         params: { fromWhere: "Commandes" },
       });
     }
-  };
-
-  const showModalInvoiceAction = () => {
-    setShowModalInvoice(true);
   };
 
   const remainingSeconds = orderr?.estimatedDeliverytime % 60;
@@ -222,7 +222,7 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
                     </View>
                     <View style={{}}>
                       <AppText fontSize={16} fontWeight={600}>
-                        {prod.Price.toFixed(3)}
+                        {OnepizzaZZPriceCaluculate(prod)}
                       </AppText>
                     </View>
                   </View>
@@ -241,11 +241,12 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
                   color="#1D9BF0"
                   style={{ textDecorationLine: "underline" }}
                 >
-                  {orderr?.orderLine[0]?.product.length > 3
+                  voir facture
+                  {/* {orderr?.orderLine[0]?.product.length > 3
                     ? `${
                         orderr?.orderLine[0]?.product.length - 3
                       } autres commndes`
-                    : "voir details"}
+                    : "voir details"} */}
                 </AppText>
               </Pressable>
               <AppText style={{ textAlign: "right" }}>

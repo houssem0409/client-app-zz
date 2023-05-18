@@ -44,7 +44,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
     (state: Storage) => state.entities.basketSlice.product
   );
 
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection} = React.useContext(
     TodoContext
   ) as TodoContextType;
   const handlePizzaSize = (value: any) => {
@@ -55,6 +55,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         .then((response) => {
           if (!response?.success && response.status == 500) {
             setLoading(false);
+            setScreenRedirection("PizzaSize")
             setNetworkError(true);
             return;
           }
@@ -90,6 +91,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         .then((response) => {
           if (!response?.success && response.status == 500) {
             setLoading(false);
+            setScreenRedirection("PizzaSize")
+
             setNetworkError(true);
             return;
           }
@@ -127,7 +130,10 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       getPizzaBySize(currentPizza.name, value.size)
         .then((response) => {
           if (!response?.success && response.status == 500) {
-            setLoading(false);
+            setLoading(false);           
+             setScreenRedirection("PizzaSize")
+
+
             setNetworkError(true);
             return;
           }
@@ -243,12 +249,12 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                           }
                         : pizzaPriceSize.size == "Medium"
                         ? {
-                            height: windowHeight * 0.32,
-                            width: windowHeight * 0.32,
+                            height: windowHeight * 0.36,
+                            width: windowHeight * 0.36,
                           }
                         : pizzaPriceSize.size == "Large" && {
-                            height: windowHeight * 0.42,
-                            width: windowHeight * 0.42,
+                            height: windowHeight * 0.48,
+                            width: windowHeight * 0.48,
                           },
                       {
                         justifyContent: "center",
@@ -267,16 +273,22 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
             </View>
 
             <View style={styles.sizebtnView}>
-              <View style={{justifyContent : "center" , height : "100%"}}> 
-
-              <SizeButtons
-                pizzaPriceSize={pizzaPriceSize}
-                sellingType={sellingType}
-                handlePizzaSize={handlePizzaSize}
-              />
+              <View style={{ justifyContent: "center", height: "100%" }}>
+                <SizeButtons
+                  pizzaPriceSize={pizzaPriceSize}
+                  sellingType={sellingType}
+                  handlePizzaSize={handlePizzaSize}
+                />
               </View>
             </View>
-            <View style={{ width: "100%", paddingHorizontal: 15 , height : "8%"  , justifyContent : "center"   }}>
+            <View
+              style={{
+                width: "100%",
+                paddingHorizontal: 15,
+                height: "8%",
+                justifyContent: "center",
+              }}
+            >
               <AppButton
                 onPress={() => navigation.navigate("PizzaTopping")}
                 title={"Continuer au ingredients"}
@@ -330,7 +342,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -343,7 +355,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };
@@ -390,8 +402,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "flex-end",
     marginTop: 10,
-    height : "20%",
-    
+    height: "20%",
   },
 
   sizesView: {
@@ -439,6 +450,5 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderStyle: "solid",
     alignItems: "center",
-    
   },
 });

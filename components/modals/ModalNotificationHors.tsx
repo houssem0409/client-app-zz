@@ -11,6 +11,7 @@ import { getVerifNetwork } from "../../services/VerifNetwork.service";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import { getPizzaCatalogue } from "../../services/Pizza.service";
 import { NavigationContext } from "@react-navigation/native";
+import { NavigationList } from "../../utils/interfaces/OrdersStatus";
 
 interface props {
   setShowModal: (args: boolean) => void;
@@ -18,30 +19,71 @@ interface props {
   message: string;
 }
 const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
-  const { sellingType, networkError, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
+  console.log("navigation ====>", navigation);
 
   const closeModal = () => {
-
     if (title == "Réseau") {
+      getPizzaCatalogue()
+        .then((response) => {
+          console.log(response);
 
-      getPizzaCatalogue().then((response) => {
-        console.log(response);
+          if (!response.success && response.status == 500) {
+            return;
+          } else {
+            setShowModal(false);
+            setNetworkError(false);
 
-        if (!response.success && response.status == 500) {
-          return;
-        } else {
-          setShowModal(false);
-          setNetworkError(false);
-          navigation.navigate('RootPizzaCycle' , {screen : "Home"})
-          
-        }
-      }).catch((error) => {
-        console.log("error modalHors",error);
-        
-      })
+            switch (screenRedirection) {
+              case NavigationList.AUTORISATION:
+                navigation.replace("Autorisation");
+              case NavigationList.HOME:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PIZZA_SIZE:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PIZZA_TOPPING:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PIZZA_ORDER:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PANIER_HOME:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PROFILE:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PROFILE_FORM_EDIT:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PROFILE_FORM_EDIT:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PROFILE_FORM_EDIT:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+
+              case NavigationList.PROFILE_FORM_EDIT:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                case NavigationList.COMMANDES:
+                  navigation.replace("Commandes");
+
+              default:
+                navigation.replace("RootPizzaCycle", { screen: "Home" });
+            }
+          }
+        })
+        .catch((error) => {
+          console.log("error modalHors", error);
+        });
     } else {
       setShowModal(false);
     }

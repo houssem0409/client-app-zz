@@ -31,6 +31,9 @@ import AppButton from "../components/Buttons/AppButton";
 import AnimatedLottieView from "lottie-react-native";
 import { quantityInBasket } from "../utils";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { getSolde } from "../services/User.service";
+import { useRoute } from '@react-navigation/native';
 
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
@@ -39,9 +42,15 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
+  const navigation: any = React.useContext(NavigationContext);
+
   const [modalFavoriteHidden, setModalFavoriteHidden] =
     useState<boolean>(false);
   const [modalSwitch, setModalSwitch] = useState<boolean>(false);
@@ -53,13 +62,13 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
+  const route = useRoute();
+  const currentScreen = route.name;
 
-  const navigation: any = React.useContext(NavigationContext);
-
+  console.log('Current Screen:', currentScreen);
   const [position] = useState(new Animated.Value(90));
 
   const moveViewToTop = () => {
-
     Animated.timing(position, {
       toValue: 0, // change this value to adjust the distance from bottom to top
       duration: 400, // change this value to adjust the duration of the animation
@@ -67,7 +76,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }).start();
   };
   const moveViewToBottom = () => {
-
     Animated.timing(position, {
       toValue: 90, // change this value to adjust the distance from bottom to top
       duration: 250, // change this value to adjust the duration of the animation
@@ -88,11 +96,14 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       setAnimation(false);
     }, 625);
   };
+  // console.log("navigation ====>" ,navigation);
+
   const doGetPizzaCatalogue = () => {
     setLoading(true);
     getPizzaCatalogue()
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection("Home")
           setNetworkError(true);
           setLoading(false);
           return;
@@ -130,6 +141,33 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         setLoading(false);
       });
   };
+  const gettWalletSolde = async () => {
+    const publicKey = await getFromSecureStorage("publicKey");
+    const token = await getFromSecureStorage("token");
+    getSolde({ publicKey: publicKey }, token)
+      .then((response) => {
+        if (response.status == 500) {
+          setScreenRedirection("Home")
+          setNetworkError(true);
+          return;
+        }
+        if (response.success) {
+          const sold = response.content.sold;
+
+          try {
+            store.dispatch({
+              type: "walletSlice/setSolde",
+              payload: sold,
+            });
+          } catch (error) {
+            console.log("errorrrr --------------", error);
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
+  };
   const isFocused = useIsFocused();
 
   const store = useStore() as Store;
@@ -165,12 +203,14 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     } else {
       endAnimation();
     }
+
     // return () => moveViewToBottom();
   }, [isFocused]);
   useEffect(() => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
+    gettWalletSolde();
   }, [isFocused, networkError]);
   const productsOrder = useSelector(
     (state: Storage) => state.entities.orderSlice.product
@@ -342,7 +382,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -355,70 +395,68 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
       {/* {productsOrder.length > 0 ? ( */}
-        <Animated.View
-          style={[
-            productsOrder.length > 0
-              ? {
-                  height: WINDOW_HEIGHT * 0.17,
-                }
-              : {
-                  height: WINDOW_HEIGHT * 0.075,
-                },
-            {
-              zIndex: 3,
-              width: "100%",
-              bottom: 0,
-              transform: [{ translateY: position }],
-            },
-          ]}
+      <Animated.View
+        style={[
+          productsOrder.length > 0
+            ? {
+                height: WINDOW_HEIGHT * 0.17,
+              }
+            : {
+                height: WINDOW_HEIGHT * 0.075,
+              },
+          {
+            zIndex: 3,
+            width: "100%",
+            bottom: 0,
+            transform: [{ translateY: position }],
+          },
+        ]}
+      >
+        <View
+          style={{
+            height: "100%",
+            width: "100%",
+            backgroundColor: "#FEBF3F",
+            position: "absolute",
+            bottom: 0,
+            zIndex: 1,
+          }}
         >
-          <View
+          <Pressable
+            style={{ marginTop: 10, marginLeft: 10 }}
+            onPress={() => navigation.navigate("RootTabPanierCycleHome")}
+          >
+            <AppText>Voir le panier</AppText>
+            <AppText>{`(${quantityInBasket(productsOrder)} produit)`}</AppText>
+          </Pressable>
+        </View>
+        <View
+          style={{
+            height: "100%",
+            width: "10%",
+            position: "absolute",
+            zIndex: 2,
+            right: 0,
+            top: 0,
+            justifyContent: "flex-start",
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../assets/lottie-animations/pickup-order")}
+            autoPlay
+            loop
             style={{
-              height: "100%",
+              alignSelf: "center",
               width: "100%",
-              backgroundColor: "#FEBF3F",
-              position: "absolute",
-              bottom: 0,
-              zIndex: 1,
-            }}
-          >
-            <Pressable
-              style={{ marginTop: 10, marginLeft: 10 }}
-              onPress={() => navigation.navigate("RootTabPanierCycleHome")}
-            >
-              <AppText>Voir le panier</AppText>
-              <AppText>{`(${quantityInBasket(
-                productsOrder
-              )} produit)`}</AppText>
-            </Pressable>
-          </View>
-          <View
-            style={{
               height: "100%",
-              width: "10%",
-              position: "absolute",
-              zIndex: 2,
               right: 0,
-              top: 0,
-              justifyContent: "flex-start",
+              top: -26,
             }}
-          >
-            <AnimatedLottieView
-              source={require("./../assets/lottie-animations/pickup-order")}
-              autoPlay
-              loop
-              style={{
-                alignSelf: "center",
-                width: "100%",
-                height: "100%",
-                right: 0,
-                top: -26,
-              }}
-            />
-          </View>
-        </Animated.View>
+          />
+        </View>
+      </Animated.View>
       {/* ) : (
         <></>
       )} */}

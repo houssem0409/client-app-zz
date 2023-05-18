@@ -234,7 +234,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
           </ScrollView>
         )}
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -247,7 +247,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };

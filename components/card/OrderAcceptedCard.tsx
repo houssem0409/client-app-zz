@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Image, Pressable, Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { getOrderHistoryById } from "../../services/Order.service";
+import { orderStatusMessage } from "../../utils";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import Pizza from "../../utils/interfaces/Pizza";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
@@ -55,9 +56,10 @@ interface COrder {
       };
     };
   };
+  
 }
 
-const OrderAcceptedCard = ({ order }: COrder) => {
+const OrderAcceptedCard = ({ order , LastStatus }: any) => {
   const navigation: any = React.useContext(NavigationContext);
 
 
@@ -66,7 +68,7 @@ const OrderAcceptedCard = ({ order }: COrder) => {
       <View style={styles.OrderAcceptedTitleWrapper}>
         <View style={styles.OrderAcceptedCircle}></View>
         <AppText fontSize={16} fontWeight={700} style={{height : 24}}>
-          commande placée
+          {orderStatusMessage(LastStatus?.status)}
         </AppText>
       </View>
       {/* <View style={{ marginLeft : "8%"}}>

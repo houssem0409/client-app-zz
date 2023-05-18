@@ -45,7 +45,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const [pizza, setPizza] = useState({
@@ -132,6 +132,11 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const doGetPizzaByType = (name, size) => {
     getPizzaBySize(name, size)
       .then((response) => {
+        if(response.status == 500){
+          setScreenRedirection("PizzaOrder")
+          setNetworkError(true)
+          return
+        }
         if (response.success) {
           response.content.pizzas.quantity = 1;
 
@@ -313,7 +318,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
         </Modal>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -326,7 +331,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };

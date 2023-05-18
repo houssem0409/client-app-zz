@@ -43,6 +43,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalResetIngrediants, setModalResetIngrediants] = useState(false);
+  const [toppingsEmpty, setToppingsEmpty] = useState(false);
   const store = useStore() as Store;
 
   const navigation: any = React.useContext(NavigationContext);
@@ -52,11 +53,22 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const resetStore = () => {
     setModalResetIngrediants(true);
   };
+
+  const PizzaState = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
+
   const isFocused = useIsFocused();
 
-  const showResetIngrediantsPermission = () => {};
-
-  useEffect(() => {}, [isFocused]);
+  useEffect(() => {
+    if (PizzaState.length > 0) {
+      if (PizzaState[0].toppings.length <= 0) {
+        setToppingsEmpty(true);
+      } else {
+        setToppingsEmpty(false);
+      }
+    }
+  }, [isFocused, toppingsEmpty, PizzaState]);
   return (
     <View style={{ flex: 1 }}>
       {/* <BoxList/> */}
@@ -108,6 +120,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                   alignItems: "center",
                   marginTop: 15,
                 }}
+                disabled={toppingsEmpty}
                 onPress={() => resetStore()}
               >
                 <ReToppingIcon
@@ -221,7 +234,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -234,7 +247,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={modalResetIngrediants}

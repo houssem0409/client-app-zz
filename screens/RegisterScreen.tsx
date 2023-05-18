@@ -1,5 +1,5 @@
 import { NavigationContext } from "@react-navigation/native";
-import { Formik } from "formik";
+import { Formik, setNestedObjectValues } from "formik";
 import React, { useEffect, useState } from "react";
 import {
   View,
@@ -23,6 +23,7 @@ import { addInfoProfile, getAddresses } from "../services/User.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import ModalNotification from "../components/modals/ModalNotification";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 const data = [{ address: "dfgtgtdgtdg", selcted: true }];
 interface dataProps {
   phoneNumber: string;
@@ -33,12 +34,23 @@ function RegisterScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
-
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const doAddProfileInfo = async (data: dataProps) => {
     const token = await getFromSecureStorage("token");
 
     addInfoProfile(data, token)
       .then((response) => {
+        if (response.status == 500) {
+          setScreenRedirection("Register")
+          setNetworkError(true);
+          return;
+        }
         if (!response.success) {
           setShowError(true);
           return;

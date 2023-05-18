@@ -19,17 +19,16 @@ import { Store } from "redux";
 import ModalNotification from "./modals/ModalNotification";
 import ModalNotificationError from "./modals/ModalNotificationError";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 const CELL_COUNT = 6;
 
 interface props {
   phoneNumber: string;
-  setShowError : (args : boolean) => void
-  setShowSuccess : (args : boolean) => void
-
+  setShowError: (args: boolean) => void;
+  setShowSuccess: (args: boolean) => void;
 }
 
-const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => {
-
+const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
   const [showLoading, setShowLoading] = useState(false);
   const [value, setValue] = useState("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -37,11 +36,16 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
     value,
     setValue,
   });
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
 
   const navigation: any = React.useContext(NavigationContext);
-
-
 
   useEffect(() => {
     const confirmedCode = () => {
@@ -51,6 +55,11 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
 
         verifCode({ otp: value, phoneNumber: phoneNumber })
           .then((response) => {
+            if (response.status == 500) {
+              setNetworkError(true);
+              setScreenRedirection("VerificationCode")
+              return;
+            }
             if (response.status == 200) {
               onSocketConnect();
 
@@ -66,7 +75,7 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
               try {
                 store.dispatch({
                   type: "accountStatusSlice/setStatus",
-                  payload: { status:  response.content.AccountStatus},
+                  payload: { status: response.content.AccountStatus },
                 });
               } catch (error) {
                 console.log(
@@ -93,44 +102,46 @@ const ConfirmCode = ({ phoneNumber  , setShowError , setShowSuccess}: props) => 
 
   return (
     <KeyboardAwareScrollView
-    contentContainerStyle={{
-      justifyContent: "center",
-      flex : 1
-    }}
-  >
-    <SafeAreaView testID="ConfirmCode-test-id" style={styles.root}>
-      <Spinner
-        visible={showLoading}
-        textContent={"Loading..."}
-        textStyle={styles.spinnerTextStyle}
-      />
-     <AppText fontSize={16} fontWeight={700} style={{textAlign : "center"}}>Entrer le code de verification</AppText>
-      <CodeField
-        ref={ref}
-        {...props}
-        value={value}
-        onChangeText={setValue}
-        cellCount={CELL_COUNT}
-        rootStyle={styles.codeFieldRoot}
-        keyboardType="number-pad"
-        textContentType="oneTimeCode"
-        renderCell={({ index, symbol, isFocused }) => (
-          <Text
-            key={index}
-            style={[styles.cell, isFocused && styles.focusCell]}
-            onLayout={getCellOnLayoutHandler(index)}
-          >
-            {symbol || (isFocused ? <Cursor /> : null)}
-          </Text>
-        )}
-      />
-    </SafeAreaView>
+      contentContainerStyle={{
+        justifyContent: "center",
+        flex: 1,
+      }}
+    >
+      <SafeAreaView testID="ConfirmCode-test-id" style={styles.root}>
+        <Spinner
+          visible={showLoading}
+          textContent={"Loading..."}
+          textStyle={styles.spinnerTextStyle}
+        />
+        <AppText fontSize={16} fontWeight={700} style={{ textAlign: "center" }}>
+          Entrer le code de verification
+        </AppText>
+        <CodeField
+          ref={ref}
+          {...props}
+          value={value}
+          onChangeText={setValue}
+          cellCount={CELL_COUNT}
+          rootStyle={styles.codeFieldRoot}
+          keyboardType="number-pad"
+          textContentType="oneTimeCode"
+          renderCell={({ index, symbol, isFocused }) => (
+            <Text
+              key={index}
+              style={[styles.cell, isFocused && styles.focusCell]}
+              onLayout={getCellOnLayoutHandler(index)}
+            >
+              {symbol || (isFocused ? <Cursor /> : null)}
+            </Text>
+          )}
+        />
+      </SafeAreaView>
     </KeyboardAwareScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  root: { flex: 1, padding: 20   },
+  root: { flex: 1, padding: 20 },
   codeFieldRoot: { marginTop: 20 },
   cell: {
     width: 45,

@@ -47,8 +47,16 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
+  const {
+    setSellingType,
+    sellingType,
+    toggleValue,
+    setToggleValue,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
 
   const [isOn, setIsOn] = useState(false);
   const translateX = new Animated.Value(toggleValue ? 15 : -15);
@@ -96,7 +104,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response) => {
-
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -111,6 +118,10 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
     getProfileInfo(phone, token)
       .then((response) => {
+        if (response.status == 500) {
+          setNetworkError(true);
+          return;
+        }
         if (response.success) {
           if (response.content.client.adresses) {
             const selected = response.content.client.adresses?.find(
@@ -138,7 +149,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
         doGetLocation();
       });
   };
-
 
   const doGetLocation = () => {
     getLocation().then((res) => {
@@ -203,7 +213,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     }
   }, []);
 
-
   function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
   }
@@ -232,8 +241,6 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
-
-
 
   return (
     <View>

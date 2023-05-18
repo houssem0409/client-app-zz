@@ -159,7 +159,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                         }}
                       >
                         <AppText style={styles.pizzaPrice}>
-                          {OnepizzaZZPriceCaluculate(prod).toFixed(2)} DT
+                          {OnepizzaZZPriceCaluculate(prod)} DT
                         </AppText>
                       </View>
                     </View>

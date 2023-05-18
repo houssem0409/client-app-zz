@@ -17,7 +17,7 @@ interface CProps {
 }
 const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const [loading, setLoading] = useState(false);
@@ -32,6 +32,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
       .then((response) => {
         if (!response.success && response.status == 500) {
           setLoading(false);
+          setScreenRedirection("PizzaTopping")
           setNetworkError(true);
           return;
         }

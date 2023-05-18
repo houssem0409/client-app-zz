@@ -40,7 +40,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
 
@@ -57,6 +57,11 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const doGetAllStores = () => {
     getAllStores()
       .then((response) => {
+        if(response.status == 500){
+          setScreenRedirection("PizzaStore")
+          setNetworkError(true)
+          return
+        }
         if (response.success) {
           setStoreList(response.content);
           setSuccess(true);
@@ -208,7 +213,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         </ScrollView>
       </BottomSheet>
 
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -221,7 +226,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };

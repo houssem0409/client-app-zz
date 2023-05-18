@@ -41,7 +41,7 @@ const DefaultPizzaCommande = ({
   setSelectedPizza,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const store = useStore() as Store;
@@ -54,7 +54,7 @@ const DefaultPizzaCommande = ({
     setTimeout(() => {
       setAnimation(false);
       dosetMyQuantity(1);
-      setPizzaSize("Medium")
+      setPizzaSize("Medium");
 
       setModalHidden(false);
     }, 1000);
@@ -79,8 +79,8 @@ const DefaultPizzaCommande = ({
     getPizzaBySize(selectedPizza?.name, "Small")
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection("Home")
           setNetworkError(true);
-
           return;
         }
         if (!response?.success) {
@@ -104,8 +104,8 @@ const DefaultPizzaCommande = ({
     getPizzaBySize(selectedPizza?.name, "Medium")
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection("Home")
           setNetworkError(true);
-
           return;
         }
         if (!response?.success) {
@@ -129,6 +129,7 @@ const DefaultPizzaCommande = ({
     getPizzaBySize(selectedPizza?.name, "Large")
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection("Home")
           setNetworkError(true);
           return;
         }
@@ -373,12 +374,12 @@ const DefaultPizzaCommande = ({
             </View>
             <View
               style={{
-                height : "40%",
+                height: "40%",
                 width: "100%",
                 justifyContent: "flex-start",
                 alignItems: "center",
                 backgroundColor: "#FFF5E1",
-                paddingVertical : 10
+                paddingVertical: 10,
               }}
             >
               <View style={styles.priceView}>

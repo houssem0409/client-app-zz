@@ -22,6 +22,8 @@ export type TodoContextType = {
   setToggleValue: React.Dispatch<React.SetStateAction<boolean>>;
   networkError: any;
   setNetworkError: React.Dispatch<React.SetStateAction<boolean>>;
+  screenRedirection : string;
+  setScreenRedirection: React.Dispatch<React.SetStateAction<string>>; 
 };
 
 const TodoContextInit = {
@@ -35,6 +37,8 @@ const TodoContextInit = {
   setToggleValue: () => {},
   networkError: false,
   setNetworkError: () => {},
+  screenRedirection : "Home",
+  setScreenRedirection : () => {},
 };
 export const TodoContext = React.createContext<TodoContextType | null>(
   TodoContextInit
@@ -46,7 +50,7 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
   const [currentStatus, setCurrentStatus] = React.useState<string>("");
   const [networkError, setNetworkError] = React.useState<boolean>(false);
-
+   const [screenRedirection , setScreenRedirection] = React.useState('Home')
 
   const [userData, setUserData] = React.useState<User>(user);
 
@@ -62,7 +66,9 @@ const TodoProvider: React.FC<any> = ({ children }) => {
         toggleValue,
         setToggleValue,
         networkError,
-        setNetworkError
+        setNetworkError,
+        screenRedirection,
+        setScreenRedirection
       }}
     >
       {children}

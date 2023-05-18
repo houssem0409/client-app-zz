@@ -119,11 +119,11 @@ async function sendFunds(args: Args): Promise<void> {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/unsetLoading",
     });
-
+    
     console.error("Error in sendFunds function : ", error.message);
 
     global?.toast?.hideAll();
-
+    
     global.toast.show("Connection Error", {
       type: "notification",
       data: {

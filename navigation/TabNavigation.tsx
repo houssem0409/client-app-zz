@@ -37,6 +37,10 @@ export default function TabNavigation() {
     const token = await getFromSecureStorage("token");
     getSolde({ publicKey: publicKey }, token)
       .then((response) => {
+        if(response.status == 500){
+          setNetworkError(true)
+          return
+        }
         if (response.success) {
           const sold = response.content.sold;
 

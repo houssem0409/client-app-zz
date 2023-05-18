@@ -40,13 +40,13 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
 
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
-  
+
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -78,13 +78,13 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     status: "",
   });
 
-
   const cancelOrder = async (): Promise<void> => {
     const token = await getFromSecureStorage("token");
 
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
         if (!response?.success && response.status == 500) {
+          setScreenRedirection("OrderAccepted")
           setNetworkError(true);
 
           return;
@@ -227,12 +227,10 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    if(isFocused){
-
+    if (isFocused) {
       doGetOrderHistoryById();
       socket.on("OrderStatusHistoryUpdate", (data) => {
         if (data.orderId == state?.order?.Order?.id) {
-  
           if (data.status.length > 0) {
             setLastStatus(data.status.slice(-1)[0]);
           }
@@ -254,7 +252,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           if (
             data?.status
               .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
+                (obj) =>
+                  toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
               )
               .slice(-1)[0] != "undefined"
           ) {
@@ -284,7 +283,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           }
           if (
             data?.status.filter(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
+              (status) =>
+                toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
             ) != "undefined"
           ) {
             setConfirmedStatus(
@@ -304,7 +304,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             setRedayStatus(
               data?.status
                 .filter(
-                  (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
+                  (status) =>
+                    toUpper(status.status) == toUpper(OrderStatus.READY)
                 )
                 .slice(-1)[0]
             );
@@ -312,7 +313,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           if (
             data?.status
               .filter(
-                (status) => toUpper(status.status) == toUpper(OrderStatus.PICKED)
+                (status) =>
+                  toUpper(status.status) == toUpper(OrderStatus.PICKED)
               )
               .slice(-1)[0] != "undefined"
           ) {
@@ -344,8 +346,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           }
         }
       });
-    }else{
-      return
+    } else {
+      return;
     }
   }, []);
 
@@ -377,7 +379,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           />
         </View>
         <View style={styles.OrderAcceptedWrapper}>
-          <OrderAcceptedCard order={state} />
+          <OrderAcceptedCard order={state} LastStatus={LastStatus} />
         </View>
 
         <View style={styles.ImageQRcodeWrapper}>
@@ -402,7 +404,9 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
         LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
         LastStatus?.status.toUpperCase() != OrderStatus.PICKED.toUpperCase() &&
         LastStatus?.status.toUpperCase() !=
-          OrderStatus.DELIVERED.toUpperCase() ? (
+          OrderStatus.DELIVERED.toUpperCase() &&
+        LastStatus?.status.toUpperCase() !=
+          OrderStatus.CANCELED.toUpperCase() ? (
           <Pressable onPress={cancelOrder}>
             <AppText
               color={themeColors.cancelOrderText}
@@ -433,7 +437,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           </View>
         </Modal>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -446,7 +450,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };

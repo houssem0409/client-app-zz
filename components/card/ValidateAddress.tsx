@@ -47,8 +47,16 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
+  const {
+    setSellingType,
+    sellingType,
+    toggleValue,
+    setToggleValue,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
 
   const [isOn, setIsOn] = useState(false);
   const translateX = new Animated.Value(toggleValue ? 15 : -15);
@@ -110,6 +118,11 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
     getProfileInfo(phone, token)
       .then((response) => {
+        if (response.status == 500) {
+          setScreenRedirection("RootPanierCycle")
+          setNetworkError(true);
+          return;
+        }
         if (response.success) {
           if (response.content.client.adresses) {
             const selected = response.content.client.adresses?.find(

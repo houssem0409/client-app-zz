@@ -20,7 +20,7 @@ interface CProps {
 
 const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError ,  screenRedirection , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const [loading, setLoading] = useState(false);

@@ -30,6 +30,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import { log } from "react-native-reanimated";
 import AnimatedLottieView from "lottie-react-native";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
@@ -42,7 +43,10 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { height, width } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+   
   return (
     <View>
       <View style={{ height: "100%" }}>
@@ -109,6 +113,10 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             }
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
+                if(response.status == 500){
+                  setNetworkError(true)
+                  return
+                }
                 if (response.success) {
                   setShowLoading(false);
                   setShowSuccess(true);

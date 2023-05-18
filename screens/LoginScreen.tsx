@@ -21,7 +21,7 @@ function LoginScreen(): React.ReactElement {
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const isFocused = useIsFocused();
-
+  
   useEffect(() => {
     if (Boolean(state)) {
       navigation.navigate("DrawerNavigation");

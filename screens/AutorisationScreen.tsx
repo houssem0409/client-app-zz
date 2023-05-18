@@ -24,7 +24,7 @@ function AutorisationScreen(): React.ReactElement {
     Email: "",
     adresses: [],
   });
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
 
@@ -40,6 +40,7 @@ function AutorisationScreen(): React.ReactElement {
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
+          setScreenRedirection("Autorisation")
            setLoading(false)
           return;
         }
@@ -172,7 +173,7 @@ function AutorisationScreen(): React.ReactElement {
           </View>
         </View>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -185,7 +186,7 @@ function AutorisationScreen(): React.ReactElement {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 }

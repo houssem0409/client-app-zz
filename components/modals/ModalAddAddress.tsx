@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 import { useSelector } from "react-redux";
@@ -16,6 +16,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Polygon } from "react-native-maps";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
@@ -28,6 +29,9 @@ const ModalAddAddress = ({
   const mapRef = useRef(null);
   const ref = useRef<any>();
   const store = useStore() as Store;
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
 
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const [region, setRegion] = useState({
@@ -77,6 +81,11 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
+          if(response.status == 500){
+            setScreenRedirection("Home")
+            setNetworkError(true)
+            return
+          }
           if (response.success) {
             setShowSuccess(true);
             setListAddresses(response?.content?.address);
@@ -108,6 +117,11 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
+          if(response.status == 500){
+            setScreenRedirection("Home")
+            setNetworkError(true)
+            return
+          }
           if (response.success) {
             const selected = {
               name: address,
@@ -204,7 +218,7 @@ const ModalAddAddress = ({
         }}
       >
         <AppText fontSize={12} fontWeight={700}>
-          unable to add address
+          Problème d'ajout d'adresse
         </AppText>
       </View>
     );

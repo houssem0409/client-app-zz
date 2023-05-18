@@ -63,7 +63,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const inputRef = useRef(null);
 
   const isFocused = useIsFocused();
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const doAddProfileInfo = async (data: any) => {
@@ -72,6 +72,11 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
 
     addInfoProfile(data, token)
       .then((response) => {
+        if(response.status == 500){
+          setScreenRedirection("ProfileEdit")
+          setNetworkError(true)
+          return
+        }
         if (!response.success) {
           setShowError(true);
           setErrorMessage(response?.message);
@@ -420,7 +425,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
           </KeyboardAvoidingView>
         </View>
       </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
+      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={networkError}
           transparent={true}
@@ -433,7 +438,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
             setShowModal={setNetworkError}
           />
         </Modal>
-      </View>
+      </View> */}
     </View>
   );
 };

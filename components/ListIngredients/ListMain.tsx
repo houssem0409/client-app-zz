@@ -21,7 +21,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const doGetListCheese = () => {
@@ -34,6 +34,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
       .then((response) => {
         if (!response.success && response.status == 500) {
           setLoading(false);
+          setScreenRedirection("PizzaTopping")
           setNetworkError(true);
           return;
         }

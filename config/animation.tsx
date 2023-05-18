@@ -6,9 +6,9 @@ export const PIZZA_SIZE = width / 2;
 export const PIZZA_SIZE_HEIGHT = height;
 
 export const BREAD_PADDING = PIZZA_SIZE * 0.03;
-export const INGREDIENT_SCALE = 0.06;
+export const INGREDIENT_SCALE = 0.16;
 export const MIN_RADIUS = (PIZZA_SIZE / 2) * 0.3;
-export const MAX_RADIUS = (PIZZA_SIZE / 2) * 0.7;
+export const MAX_RADIUS = (PIZZA_SIZE / 2) * 0.6;
 
 export const assets = {
   basil: [
@@ -293,13 +293,13 @@ export const assets = {
     require("./../assets/moule/moule03.png"),
     require("./../assets/moule/moule04.png"),
     require("./../assets/moule/moule05.png"),
-    require("./../assets/moule/moule06.png"),
-    require("./../assets/moule/moule01.png"),
-    require("./../assets/moule/moule02.png"),
-    require("./../assets/moule/moule03.png"),
-    require("./../assets/moule/moule04.png"),
-    require("./../assets/moule/moule05.png"),
-    require("./../assets/moule/moule06.png"),
+    // require("./../assets/moule/moule06.png"),
+    // require("./../assets/moule/moule01.png"),
+    // require("./../assets/moule/moule02.png"),
+    // require("./../assets/moule/moule03.png"),
+    // require("./../assets/moule/moule04.png"),
+    // require("./../assets/moule/moule05.png"),
+    // require("./../assets/moule/moule06.png"),
   ],
   olive: [
     require("./../assets/olive/olive01.png"),
