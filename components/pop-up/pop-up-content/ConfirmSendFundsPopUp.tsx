@@ -40,21 +40,21 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           <AppText
             style={styles.textCenterStyle}
             fontSize={16}
-            fontWeight={700}
+            fontWeight={600}
           >
             {parseFloat(props.values.fundsToTransfer).toFixed(3).split(".")[0]}.
           </AppText>
           <AppText
             style={[styles.textCenterStyle, { lineHeight: 20 }]}
             fontSize={12}
-            fontWeight={700}
+            fontWeight={600}
           >
             {parseFloat(props.values.fundsToTransfer).toFixed(3).split(".")[1]}
           </AppText>
           <AppText
             style={[styles.textCenterStyle, { alignSelf: "flex-start" }]}
             fontSize={10}
-            fontWeight={700}
+            fontWeight={600}
           >
             {"  DT"}
           </AppText>
@@ -64,7 +64,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
             au
           </AppText>
         )}
-        <AppText style={styles.textCenterStyle} fontSize={16} fontWeight={700}>
+        <AppText style={styles.textCenterStyle} fontSize={16} fontWeight={600}>
           {props?.recieverName}
         </AppText>
       </View>
@@ -77,21 +77,21 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           <AppText
             style={styles.textCenterStyle}
             fontSize={16}
-            fontWeight={700}
+            fontWeight={600}
           >
             {walletSold.toFixed(3).split(".")[0]}.
           </AppText>
           <AppText
             style={[styles.textCenterStyle, { lineHeight: 20 }]}
             fontSize={12}
-            fontWeight={700}
+            fontWeight={600}
           >
             {walletSold.toFixed(3).split(".")[1]}
           </AppText>
           <AppText
             style={[styles.textCenterStyle, { alignSelf: "flex-start" }]}
             fontSize={10}
-            fontWeight={700}
+            fontWeight={600}
           >
             {"  DT"}
           </AppText>
@@ -106,21 +106,21 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           <AppText
             style={styles.textCenterStyle}
             fontSize={16}
-            fontWeight={700}
+            fontWeight={600}
           >
             {parseFloat(props.values.fundsToTransfer).toFixed(3).split(".")[0]}.
           </AppText>
           <AppText
             style={[styles.textCenterStyle, { lineHeight: 20 }]}
             fontSize={12}
-            fontWeight={700}
+            fontWeight={600}
           >
             {parseFloat(props.values.fundsToTransfer).toFixed(3).split(".")[1]}
           </AppText>
           <AppText
             style={[styles.textCenterStyle, { alignSelf: "flex-start" }]}
             fontSize={10}
-            fontWeight={700}
+            fontWeight={600}
           >
             {"  DT"}
           </AppText>

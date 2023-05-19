@@ -13,6 +13,7 @@ import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import ModalResetIngrediants from "./modals/ModalResetIngrediants";
 import Facture from "./Facture";
+import ModalInvoice from "./modals/ModalInvoice";
 
 interface CStore {
   currentStore: {
@@ -232,7 +233,7 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
               }
             })}
             <View
-              style={{ justifyContent: "space-between", flexDirection: "row" }}
+              style={{ justifyContent: "space-between", flexDirection: "row" ,  paddingHorizontal : 5 }}
             >
               <Pressable style={{}} onPress={() => showModalInvoiceAction()}>
                 <AppText
@@ -288,7 +289,7 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
           transparent={true}
           animationType="fade"
         >
-          <Facture order={order} setModalHidden={setShowModalInvoice} />
+          <ModalInvoice order={order} setModalHidden={setShowModalInvoice} />
         </Modal>
       </View>
     </View>

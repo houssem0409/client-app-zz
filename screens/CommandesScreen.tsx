@@ -98,13 +98,13 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   return (
     <View style={{ backgroundColor: "white", flex: 1 }}>
       <View testID="container-commandes-test-id" style={styles.container}>
-        {showError ? (
+        {/* {showError ? (
           <ModalNotificationError
             title="error"
             message={errorMessage}
             setShowError={setShowError}
           />
-        ) : null}
+        ) : null} */}
         <View style={{ height: "10%" }}>
           <TrackHeader title="Commandes" />
         </View>
@@ -197,20 +197,7 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           )}
         </ScrollView>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
+     
     </View>
   );
 };

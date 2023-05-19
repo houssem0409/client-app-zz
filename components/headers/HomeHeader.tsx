@@ -162,7 +162,9 @@ const HomeHeader = ({
         <View
           style={{
             width: "25%",
-            justifyContent: "flex-end",
+            justifyContent: "flex-start",
+            alignItems : "flex-start",
+            paddingLeft : 15
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "center" , alignItems : "center" }}>
@@ -268,7 +270,7 @@ const HomeHeader = ({
             >
               <AppText
                 fontSize={12}
-                fontWeight={700}
+                fontWeight={600}
                 color="#CC4242"
                 style={{ lineHeight: 18, textAlign: "left" }}
               >
@@ -404,7 +406,7 @@ const HomeHeader = ({
               <AppText
                 color={themeColors.TextColor}
                 fontSize={12}
-                fontWeight={700}
+                fontWeight={600}
               >
                 Se connecter
               </AppText>
@@ -425,7 +427,6 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     alignSelf: "center",
-    // backgroundColor : "yellow"
   },
   total: {
     display: "flex",

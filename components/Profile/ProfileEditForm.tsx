@@ -14,7 +14,7 @@ const ProfileEditForm = ({ route }) => {
   return (
     <View testID="Profile-edit-screen-form-test-id" style={styles.container}>
       <View style={styles.formwrapper}>
-        <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
+        <AppText fontSize={18} fontWeight={600} style={styles.textTitle}>
           Informations de profile
         </AppText>
 
@@ -134,7 +134,7 @@ const ProfileEditForm = ({ route }) => {
                     >
                       <AppText
                         fontSize={20}
-                        fontWeight={700}
+                        fontWeight={600}
                         style={styles.submitadresse}
                       >
                         Add address

@@ -33,7 +33,7 @@ import { quantityInBasket } from "../utils";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
-import { useRoute } from '@react-navigation/native';
+import { useRoute } from "@react-navigation/native";
 
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
@@ -65,7 +65,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const route = useRoute();
   const currentScreen = route.name;
 
-  console.log('Current Screen:', currentScreen);
   const [position] = useState(new Animated.Value(90));
 
   const moveViewToTop = () => {
@@ -103,7 +102,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     getPizzaCatalogue()
       .then((response) => {
         if (!response?.success && response.status == 500) {
-          setScreenRedirection("Home")
+          setScreenRedirection("Home");
           setNetworkError(true);
           setLoading(false);
           return;
@@ -147,7 +146,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     getSolde({ publicKey: publicKey }, token)
       .then((response) => {
         if (response.status == 500) {
-          setScreenRedirection("Home")
+          setScreenRedirection("Home");
           setNetworkError(true);
           return;
         }
@@ -192,6 +191,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       resetStore();
     }
   };
+  const productsOrder = useSelector(
+    (state: Storage) => state.entities.orderSlice.product
+  );
 
   useEffect(() => {
     if (productsOrder.length > 0) {
@@ -205,16 +207,13 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }
 
     // return () => moveViewToBottom();
-  }, [isFocused]);
+  }, [isFocused, productsOrder]);
   useEffect(() => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
     gettWalletSolde();
   }, [isFocused, networkError]);
-  const productsOrder = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
-  );
 
   return (
     <View style={{ flex: 1 }}>

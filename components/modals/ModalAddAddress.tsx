@@ -217,7 +217,7 @@ const ModalAddAddress = ({
           alignSelf: "center",
         }}
       >
-        <AppText fontSize={12} fontWeight={700}>
+        <AppText fontSize={12} fontWeight={600}>
           Problème d'ajout d'adresse
         </AppText>
       </View>

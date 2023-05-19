@@ -49,7 +49,7 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
       <View style={styles.titleContainer}>
         <AppText
           fontSize={16}
-          fontWeight={700}
+          fontWeight={600}
           testID="title-text-customHeader-test-id"
         >
           {title}

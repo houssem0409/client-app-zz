@@ -27,6 +27,7 @@ import { toUpper } from "lodash";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import TrackHeader from "../components/headers/TrackHeader";
+import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 interface CStatus {
   date: string;
   status: string;
@@ -40,12 +41,17 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
 
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
+  const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
 
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
@@ -78,30 +84,34 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     status: "",
   });
 
-  const cancelOrder = async (): Promise<void> => {
-    const token = await getFromSecureStorage("token");
+  // const cancelOrder = async (): Promise<void> => {
+  //   const token = await getFromSecureStorage("token");
 
-    cancelOrderRefund(token, state?.order?.Order?.id)
-      .then((response) => {
-        if (!response?.success && response.status == 500) {
-          setScreenRedirection("OrderAccepted")
-          setNetworkError(true);
+  //   cancelOrderRefund(token, state?.order?.Order?.id)
+  //     .then((response) => {
+  //       if (!response?.success && response.status == 500) {
+  //         setScreenRedirection("OrderAccepted")
+  //         setNetworkError(true);
 
-          return;
-        }
-        if (!response?.success) {
-          setErrorCancel(true);
-          setErrorMessage("error while canceling order");
-          return;
-        }
-        if (response.success) {
-          setSuccess(true);
-          setSuccessMessage(response.message);
-        }
-      })
-      .catch((error) => {
-        console.log("error catch cancelling", error);
-      });
+  //         return;
+  //       }
+  //       if (!response?.success) {
+  //         setErrorCancel(true);
+  //         setErrorMessage("error while canceling order");
+  //         return;
+  //       }
+  //       if (response.success) {
+  //         setSuccess(true);
+  //         setSuccessMessage(response.message);
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       console.log("error catch cancelling", error);
+  //     });
+  // };
+
+  const cancelOrder = () => {
+    setShowModalCancelOrder(true)
   };
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
@@ -437,20 +447,21 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           </View>
         </Modal>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
+      <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
-          visible={networkError}
+          visible={showModalCancelOrder}
           transparent={true}
           animationType="fade"
-          testID="ModalPicker"
         >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
+          <ModalCancelOrder
+            setModalSwitch={setShowModalCancelOrder}
+            setSuccess={setSuccess}
+            setSuccessMessage={setSuccessMessage}
+            setErrorCancel={setErrorCancel}
+            setErrorMessage={setErrorMessage}
           />
         </Modal>
-      </View> */}
+      </View>
     </View>
   );
 };

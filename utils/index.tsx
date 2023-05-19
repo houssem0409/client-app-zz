@@ -7,7 +7,7 @@ export function totalPriceInHeader(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
     let total: number = 0;
     ProductListState.map((prod: any) => {
-      let totalPizza: any = prod.doughPrice;
+      let totalPizza: any = prod?.doughPrice;
       if (prod?.toppings) {
         prod?.toppings?.map((ing: any) => {
           totalPizza = totalPizza + ing?.price * ing?.quantity;
@@ -26,7 +26,7 @@ export function totalPriceInHeaderNumber(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
     let total: number = 0;
     ProductListState.map((prod: any) => {
-      let totalPizza: any = prod.doughPrice;
+      let totalPizza: any = prod?.doughPrice;
       if (prod?.toppings) {
         prod?.toppings?.map((ing: any) => {
           totalPizza = totalPizza + ing?.price * ing?.quantity;
@@ -44,7 +44,7 @@ export function totalPriceInHeaderNumber(ProductListState: Product[]) {
 export function totalPrice(ProductListState: Pizza[], deliveryDistance: any) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
-    let totalPizza: number = prod.doughPrice;
+    let totalPizza: number = prod?.doughPrice;
     if (prod?.toppings) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
@@ -68,7 +68,7 @@ export function totalPriceWithFee(
   let total: number = 0;
   let distance = distanceToStore > 7 ? 7 : 3;
   ProductListState.map((prod: Pizza) => {
-    let totalPizza: number = prod.doughPrice;
+    let totalPizza: number = prod?.doughPrice;
     if (prod?.toppings) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
@@ -85,7 +85,7 @@ export function totalPriceWithFee(
 export function totalPricePickup(ProductListState: Pizza[]) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
-    let totalPizza: number = prod.doughPrice;
+    let totalPizza: number = prod?.doughPrice;
     if (prod?.toppings) {
       prod?.toppings?.map((ing: any) => {
         totalPizza = totalPizza + ing?.price * ing?.quantity;
@@ -118,6 +118,17 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   });
 
   return total.toFixed(3);
+}
+export function OnepizzaZZFavPriceCaluculate(prod: any) {
+  if (!prod?.toppings) {
+    return prod.quantity * prod?.doughPrice;
+  }
+  let total: number = prod?.doughPrice;
+  prod?.toppings.map((ing: any) => {
+    total = total + ing?.price * ing?.quantity;
+  });
+
+  return total.toFixed(1);
 }
 export function pizzaComposition(prod: Product): string {
   if (prod?.ingrediant) {

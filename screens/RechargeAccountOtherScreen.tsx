@@ -31,7 +31,7 @@ export const RechargeAccountOtherScreen = ({
               alignSelf: "flex-end",
             }}
           >
-            <AppText fontSize={22} fontWeight={700}>
+            <AppText fontSize={22} fontWeight={600}>
               Recharge du compte
             </AppText>
           </View>
@@ -43,10 +43,10 @@ export const RechargeAccountOtherScreen = ({
             height: "15%",
           }}
         >
-          <AppText fontSize={20} fontWeight={700} style={{ lineHeight: 24 }}>
+          <AppText fontSize={20} fontWeight={600} style={{ lineHeight: 24 }}>
             Sélectionnez la méthode pour{" "}
           </AppText>
-          <AppText fontSize={20} fontWeight={700} style={{ lineHeight: 24 }}>
+          <AppText fontSize={20} fontWeight={600} style={{ lineHeight: 24 }}>
             recharger le compte
           </AppText>
         </View>

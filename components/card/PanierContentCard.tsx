@@ -48,7 +48,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
           </AppText>
           <AppText
             fontSize={16}
-            fontWeight={700}
+            fontWeight={600}
             style={styles.deliveryPriceText}
             color={themeColors.validPayement}
           >
@@ -73,10 +73,10 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
         }}
       ></View>
       <View style={styles.ViewTotal}>
-        <AppText fontWeight={700} fontSize={16} testID="total">
+        <AppText fontWeight={600} fontSize={16} testID="total">
           Totale
         </AppText>
-        <AppText fontWeight={700} fontSize={16} testID="totalvalue">
+        <AppText fontWeight={600} fontSize={16} testID="totalvalue">
           {sellingType == "delivery"
             ? totalPrice(ProductListState , deliveryDistance)
             : totalPricePickup(ProductListState)

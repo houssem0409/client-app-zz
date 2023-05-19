@@ -63,7 +63,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
           >
             <View style={styles.textContainer}>
               <AppText
-                fontWeight={700}
+                fontWeight={600}
                 fontSize={12}
                 style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
               >
@@ -95,7 +95,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
           >
             <View style={styles.textContainer}>
               <AppText
-                fontWeight={700}
+                fontWeight={600}
                 fontSize={12}
                 style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
               >
@@ -128,7 +128,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
         >
           <View style={styles.textContainer}>
             <AppText
-              fontWeight={700}
+              fontWeight={600}
               fontSize={12}
               style={{ lineHeight: 16, textAlign: "center", width: "100%" }}
             >
@@ -162,7 +162,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
           />
           <AppText
             fontSize={12}
-            fontWeight={700}
+            fontWeight={600}
             style={{
               color: "#FFDF9F",
               marginLeft: 8,

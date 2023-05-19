@@ -220,7 +220,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   ) : (
                     <AppButton
                       onPress={() => handleSubmit()}
-                      title={"suivant"}
+                      title={"Suivant"}
                       color={themeColors.primaryRedColor}
                       textColor={themeColors.whiteColor}
                       fontSize={18}
@@ -306,7 +306,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 16,
-    fontFamily: "serif",
     alignSelf: "flex-end",
     color: "#A1A1A1",
     lineHeight: 24,

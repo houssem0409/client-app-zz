@@ -28,6 +28,7 @@ import { infoProfileValidationSchema } from "../utils/Validation";
 import IconBack from "react-native-vector-icons/Entypo";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
 
 interface routeProp {
   route: {
@@ -63,36 +64,43 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const inputRef = useRef(null);
 
   const isFocused = useIsFocused();
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
     setLoading(true);
 
     addInfoProfile(data, token)
       .then((response) => {
-        if(response.status == 500){
-          setScreenRedirection("ProfileEdit")
-          setNetworkError(true)
-          return
+        if (response.status == 500) {
+          setScreenRedirection("ProfileEdit");
+          setLoading(false)
+          setNetworkError(true);
+          return;
         }
         if (!response.success) {
+          setLoading(false);
           setShowError(true);
           setErrorMessage(response?.message);
-          setLoading(false);
           return;
         }
         if (response.success) {
+          setLoading(false);
           setShowSuccess(true);
           setSuccessMessage(response?.message);
-          setLoading(false);
         }
       })
       .catch((error) => {
+        setLoading(false)
         console.log(error);
       })
       .finally(() => {
+        setLoading(false)
         navigation.goBack();
       });
   };
@@ -109,11 +117,11 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
-        <Spinner
+        {/* <Spinner
           visible={loading}
           textContent={"Loading..."}
           textStyle={styles.spinnerTextStyle}
-        />
+        /> */}
         <View
           style={{
             width: "100%",
@@ -175,7 +183,6 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
               width: "100%",
             }}
           >
-          
             {showError && (
               <View
                 style={{
@@ -394,7 +401,20 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                         </ScrollView>
                       </View>
 
-                    
+                      {loading ? (
+                        <AnimatedLottieView
+                          source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                          autoPlay
+                          loop
+                          style={{
+                            alignSelf: "center",
+                            width: "50%",
+                            height: "50%",
+                            justifyContent: "center",
+                            alignItems: "center",
+                          }}
+                        />
+                      ) : (
                         <AppButton
                           testID="submit-button-test-id"
                           onPress={() => handleSubmit()}
@@ -406,17 +426,18 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                           style={styles.sauvegardecontainer}
                           width="49%"
                         />
-                        <AppButton
-                          testID="submit-button-test-id"
-                          onPress={() => navigation.goBack()}
-                          title={"Annuler"}
-                          color={themeColors.primaryColor}
-                          textColor="#FF8686"
-                          fontSize={14}
-                          fontWeigth="500"
-                          style={styles.cancelcontainer}
-                          width="49%"
-                        />
+                      )}
+                      <AppButton
+                        testID="submit-button-test-id"
+                        onPress={() => navigation.goBack()}
+                        title={"Annuler"}
+                        color={themeColors.primaryColor}
+                        textColor="#FF8686"
+                        fontSize={14}
+                        fontWeigth="500"
+                        style={styles.cancelcontainer}
+                        width="49%"
+                      />
                     </View>
                   </KeyboardAwareScrollView>
                 )}

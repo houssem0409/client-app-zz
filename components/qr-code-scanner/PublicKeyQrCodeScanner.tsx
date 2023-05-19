@@ -75,7 +75,7 @@ export default function PublicKeyQrCodeScanner({
           size={26}
           onPress={handleBackIconPress}
         />
-        <AppText fontSize={16} fontWeight={700}>
+        <AppText fontSize={16} fontWeight={600}>
           Veuillez scanner le code QR du récepteur
         </AppText>
       </View>

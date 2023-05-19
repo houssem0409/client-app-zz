@@ -80,10 +80,10 @@ const WalletScreen = () => {
 
       <View style={styles.walletDetailsContainer}>
         <View style={styles.walletMoneyContainer}>
-          <AppText fontWeight={700} fontSize={70} numberOfLines={1}>
+          <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
             {convertToShortNumber(walletSold)}
           </AppText>
-          <AppText fontWeight={700} fontSize={30}>
+          <AppText fontWeight={600} fontSize={30}>
             DT
           </AppText>
         </View>

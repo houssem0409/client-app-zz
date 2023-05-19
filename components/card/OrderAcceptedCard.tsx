@@ -67,7 +67,7 @@ const OrderAcceptedCard = ({ order , LastStatus }: any) => {
     <View testID="OrderAccepted-test-id">
       <View style={styles.OrderAcceptedTitleWrapper}>
         <View style={styles.OrderAcceptedCircle}></View>
-        <AppText fontSize={16} fontWeight={700} style={{height : 24}}>
+        <AppText fontSize={16} fontWeight={600} style={{height : 24}}>
           {orderStatusMessage(LastStatus?.status)}
         </AppText>
       </View>
@@ -77,7 +77,7 @@ const OrderAcceptedCard = ({ order , LastStatus }: any) => {
       <View style={styles.OrderAcceptedAddress}>
         {order?.order?.Order.OrderType == "delivery" ? (
           <View>
-            <AppText fontSize={16} fontWeight={700}>
+            <AppText fontSize={16} fontWeight={600}>
               Adresse de livraison
             </AppText>
             <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
@@ -86,7 +86,7 @@ const OrderAcceptedCard = ({ order , LastStatus }: any) => {
           </View>
         ) : (
           <View>
-            <AppText fontSize={16} fontWeight={700}>
+            <AppText fontSize={16} fontWeight={600}>
               Adresse de ramassage
             </AppText>
             <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>

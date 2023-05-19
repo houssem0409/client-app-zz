@@ -21,6 +21,7 @@ import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { object } from "yup";
 
 interface props {
   setModalSaveHidden: (arg: boolean) => void;
@@ -46,16 +47,18 @@ const SaveAsFavoriteCard = ({
     try {
       const objCopy = { ...pizza[0] };
       objCopy.description = InputState;
+      const objectCopy2 = {...objCopy}
+      objectCopy2.quantity = 1
 
       store.dispatch({
         type: "favoriteSlice/add",
-        payload: { pizza: objCopy },
+        payload: { pizza: objectCopy2 },
       });
       setCompositionSaved(true);
       setTimeout(() => {
         setCompositionSaved(false);
         setModalSaveHidden(false);
-      }, 3000);
+      }, 1000);
     } catch (error) {
       console.log("errorrrr --------------", error);
     }
@@ -98,7 +101,7 @@ const SaveAsFavoriteCard = ({
               <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
               <AppText
                 fontSize={14}
-                fontWeight={700}
+                fontWeight={600}
                 style={{ alignSelf: "center" }}
               >
                 Composition sauvegarder{" "}

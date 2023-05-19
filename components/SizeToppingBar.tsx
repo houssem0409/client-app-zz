@@ -105,7 +105,7 @@ const SizeToppingBar = ({
             </View>
             <AppText
               fontSize={10}
-              fontWeight={700}
+              fontWeight={600}
               style={{ alignSelf: "flex-start" }}
             >
               DT

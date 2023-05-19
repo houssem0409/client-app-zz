@@ -1,9 +1,13 @@
 import React from "react";
 import { Text, StyleSheet, View, Pressable, ScrollView } from "react-native";
-import Icon from "react-native-vector-icons/FontAwesome5";
+import Icon from "react-native-vector-icons/Ionicons";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconDelete from "react-native-vector-icons/MaterialCommunityIcons";
-import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
+import {
+  OnepizzaZZFavPriceCaluculate,
+  OnepizzaZZPriceCaluculate,
+  pizzaCompositionData,
+} from "../../utils";
 import { useSelector, useStore } from "react-redux";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 
@@ -83,7 +87,6 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
           >
             <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
             <View style={{ flex: 1, height: 0 }}>
-              
               <View style={{ alignSelf: "center", height: 50 }}>
                 <AppText fontSize={18}>Favoris</AppText>
               </View>
@@ -96,7 +99,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
             </Pressable>
           </View>
         </View>
-        <View style={{ height: "70%", marginTop: 5 }}>
+        <View style={{ height: "70%" }}>
           <ScrollView showsVerticalScrollIndicator={false}>
             {state.length > 0 ? (
               state.map((prod: Pizza, index: any) => (
@@ -111,8 +114,13 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                     >
                       <View style={{ width: "80%", flexDirection: "row" }}>
                         <Icon name="star" size={18} />
-                        <AppText style={styles.textPizzaTitle}>
-                          {prod?.description}
+                        <AppText
+                          fontSize={16}
+                          fontWeight={600}
+                          style={{ marginLeft: 10 }}
+                        >
+                          {prod?.quantity} X Pizza {prod.description}{" "}
+                          {prod.size}
                         </AppText>
                       </View>
                       <Pressable
@@ -135,31 +143,54 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                     >
                       <View
                         style={{
-                          width: "85%",
-                          alignSelf: "flex-end",
+                          alignSelf: "flex-start",
                           justifyContent: "flex-end",
-                          paddingLeft: 20,
+                          flex: 5,
                         }}
                       >
-                        <AppText fontSize={16} fontWeight={600} >
-                          {prod?.quantity} X Pizza{" "}
-                          {prod.name == "PZZ_Start"
-                            ? "Personaliser"
-                            : prod.name}{" "}
-                          {prod.size}
+                        <AppText
+                          fontSize={12}
+                          fontWeight={400}
+                          style={{ lineHeight: 18, marginLeft: 10 }}
+                        >
+                          {pizzaCompositionData(prod)}
                         </AppText>
-                        <AppText fontSize={12} fontWeight={400} style={{lineHeight: 18}}>{pizzaCompositionData(prod)}</AppText>
                       </View>
                       <View
                         style={{
-                          width: "45%",
-                          height: "100%",
+                          height: 40,
                           alignItems: "center",
                           padding: 5,
+                          flexDirection: "row",
                         }}
                       >
-                        <AppText style={styles.pizzaPrice}>
-                          {OnepizzaZZPriceCaluculate(prod)} DT
+                        <View
+                          style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                          }}
+                        >
+                          <AppText fontSize={16} fontWeight={600}>
+                            {
+                              OnepizzaZZFavPriceCaluculate(prod)
+                                .toString()
+                                .split(".")[0]
+                            }
+                            <AppText fontSize={12} fontWeight={500}>
+                              ,
+                              {OnepizzaZZFavPriceCaluculate(prod)
+                                .toString()
+                                .split(".")[1]
+                                .substring(0, 3)}{" "}
+                            </AppText>
+                          </AppText>
+                        </View>
+                        <AppText
+                          fontSize={10}
+                          fontWeight={600}
+                          style={{ alignSelf: "flex-start" }}
+                        >
+                          DT
                         </AppText>
                       </View>
                     </View>
@@ -174,7 +205,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                   height: 250,
                 }}
               >
-                <AppText fontWeight={700} style={{ textAlign: "center" }}>
+                <AppText fontWeight={600} style={{ textAlign: "center" }}>
                   la liste de favoris est vide !
                 </AppText>
                 <AppText
@@ -214,6 +245,7 @@ const styles = StyleSheet.create({
     borderColor: themeColors.primaryColor,
     borderWidth: 2,
     marginHorizontal: 10,
+    paddingVertical : 10
   },
   PizzaTitle: {
     display: "flex",
@@ -229,8 +261,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginHorizontal: 10,
-    width: "80%",
+    paddingLeft: 30,
+    paddingRight: 10,
   },
   pizzaQuantity: { fontWeight: "700", fontSize: 18 },
   pizzaPrice: { fontWeight: "700", fontSize: 16 },

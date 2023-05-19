@@ -26,9 +26,8 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
-  const { sellingType, networkError, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const { sellingType, networkError, setNetworkError, setScreenRedirection } =
+    React.useContext(TodoContext) as TodoContextType;
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -40,15 +39,14 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     setLoading(true);
     getProfileInfo(phone, token)
       .then((response) => {
-        if (!response?.success && response.status == 500) {
-          // setNetworkError(true);
-          setShowError(true);
-          setErrorMessage(response?.message);
+        if (response.status == 500) {
           setLoading(false);
+          setNetworkError(true);
+          setScreenRedirection("Profile");
+
           return;
         }
         if (!response?.success) {
-          // setNetworkError(true);
           setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
@@ -67,7 +65,6 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
       });
   };
   useEffect(() => {
-
     navigation.setOptions({ tabBarVisible: true });
   }, []);
 
@@ -78,7 +75,6 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
-       
         {showError ? (
           <ModalNotificationError
             title="error"

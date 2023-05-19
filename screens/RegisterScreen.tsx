@@ -167,7 +167,7 @@ function RegisterScreen(): React.ReactElement {
                       >
                         <AppText
                           fontSize={18}
-                          fontWeight={700}
+                          fontWeight={600}
                           style={styles.textTitle}
                         >
                           Complétez votre profile

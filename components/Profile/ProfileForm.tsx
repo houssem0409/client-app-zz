@@ -30,7 +30,7 @@ const ProfileForm = () => {
     <View style={styles.container}>
 
       <View style={styles.formwrapper}>
-        <AppText fontSize={18} fontWeight={700} style={styles.textTitle}>
+        <AppText fontSize={18} fontWeight={600} style={styles.textTitle}>
           Votre profile
         </AppText>
 
@@ -113,7 +113,7 @@ const ProfileForm = () => {
               >
                 <AppText
                   fontSize={20}
-                  fontWeight={700}
+                  fontWeight={600}
                   style={styles.submitadresse}
                 >
                   Votre addresse

@@ -151,7 +151,7 @@ function SendFundsScreen({
                         <>
                           <AppText
                             fontSize={18}
-                            fontWeight={700}
+                            fontWeight={600}
                             style={{ textAlign: "center" }}
                             color={themeColors.primaryColor}
                           >
@@ -179,7 +179,7 @@ function SendFundsScreen({
                             />
 
                             <AppText
-                              fontWeight={700}
+                              fontWeight={600}
                               fontSize={20}
                               color={
                                 values?.fundsToTransfer?.length
@@ -206,10 +206,10 @@ function SendFundsScreen({
                           style={styles.moneyToSendContainer}
                           testID="money-to-send-container"
                         >
-                          <AppText fontWeight={700} fontSize={42}>
+                          <AppText fontWeight={600} fontSize={42}>
                             {moneyToSend.toString()}
                           </AppText>
-                          <AppText fontWeight={700} fontSize={20}>
+                          <AppText fontWeight={600} fontSize={20}>
                             {" DT"}
                           </AppText>
                         </View>

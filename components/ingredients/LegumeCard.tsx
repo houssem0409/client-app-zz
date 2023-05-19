@@ -73,7 +73,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
     //             testID="legume-name"
     //             style={{ fontWeight: "700", fontSize: 16, lineHeight: 21 }}
     //             fontSize={16}
-    //             fontWeight={700}
+    //             fontWeight={600}
     //           >
     //             {props?.toppingName}
     //           </AppText>
@@ -101,7 +101,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
     //           <AppText
     //             testID="legume-price"
     //             fontSize={14}
-    //             fontWeight={700}
+    //             fontWeight={600}
     //             style={{ fontWeight: "700", fontSize: 14, lineHeight: 21 }}
     //           >
     //             {props?.price} dt
@@ -164,7 +164,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
     //             onPress={() => doDecrease()}
     //           />
 
-    //           <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+    //           <AppText testID="myQuantity" fontSize={18} fontWeight={600}>
     //             {props.quantity}
     //           </AppText>
 
@@ -256,7 +256,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
             onPress={() => doDecrease()}
           />
 
-          <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+          <AppText testID="myQuantity" fontSize={18} fontWeight={600}>
             {props.quantity}
           </AppText>
 

@@ -22,9 +22,9 @@ import { getPizzaBySize } from "../services/Pizza.service";
 import AppText from "../components/Buttons/AppText";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import AnimatedLottieView from "lottie-react-native";
+import Pizza from "../utils/interfaces/Pizza";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = ({ route }): React.ReactElement => {
-  const [state, setState] = useState("size");
   const [pizzaPriceSize, setPizzaPriceSize] = useState({
     size: "Small",
     price: 4,
@@ -43,129 +43,258 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
   const pizzaArray = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
+  const [smallPizza, setSmallPizza] = useState<Pizza>();
+  const [mediumPizza, setMediumPizza] = useState<Pizza>();
+  const [largePizza, setLargePizza] = useState<Pizza>();
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
+  const [LoadSmall, setLoadSmall] = useState(false);
 
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection} = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const state = useSelector(
+    (state: Storage) => state.entities.basketSlice.product
+  );
   const handlePizzaSize = (value: any) => {
-    setLoading(true);
-    if (value.size == "Small" && pizzaArray.length > 0) {
+    console.log("yess");
+
+    if (value.size == "Small" && pizzaArray.length > 0 && Boolean(smallPizza)) {
+      console.log("small");
+
       const currentPizza = pizzaArray[0];
-      getPizzaBySize(currentPizza.name, value.size)
-        .then((response) => {
-          if (!response?.success && response.status == 500) {
-            setLoading(false);
-            setScreenRedirection("PizzaSize")
-            setNetworkError(true);
-            return;
-          }
-          if (!response?.success) {
-            setLoading(false);
-            setShowError(true);
-            setErrorMessage("error while canceling order");
-            return;
-          }
-          if (response?.success) {
-            setLoading(false);
-            setPizzaPriceSize(value);
 
-            const newPizza = response.content.pizzas;
-            try {
-              newPizza.quantity = currentPizza.quantity;
+      try {
+        const newPizza = { ...smallPizza };
 
-              store.dispatch({
-                type: "basketSlice/updatePizza",
-                payload: { currentPizza, newPizza },
-              });
-            } catch (error) {
-              console.log("error redux store", error);
-            }
-          }
-        })
-        .catch((error) => {
-          console.log(error);
+        newPizza.quantity = currentPizza?.quantity;
+
+        store.dispatch({
+          type: "basketSlice/updatePizza",
+          payload: { currentPizza, newPizza },
         });
-    } else if (value.size == "Medium" && pizzaArray.length > 0) {
+        setPizzaPriceSize(value);
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+    } else if (
+      value.size == "Medium" &&
+      pizzaArray.length > 0 &&
+      Boolean(mediumPizza)
+    ) {
       const currentPizza = pizzaArray[0];
-      getPizzaBySize(currentPizza.name, value.size)
-        .then((response) => {
-          if (!response?.success && response.status == 500) {
-            setLoading(false);
-            setScreenRedirection("PizzaSize")
+      const newPizza = mediumPizza;
 
-            setNetworkError(true);
-            return;
-          }
-          if (!response?.success) {
-            setLoading(false);
-            setShowError(true);
-            setErrorMessage("error while canceling order");
-            return;
-          }
-          if (response.success) {
-            setLoading(false);
-            setPizzaPriceSize(value);
+      try {
+        const newPizza = { ...mediumPizza };
 
-            const newPizza = response.content.pizzas;
-            try {
-              newPizza.quantity = currentPizza.quantity;
+        newPizza.quantity = currentPizza?.quantity;
 
-              store.dispatch({
-                type: "basketSlice/updatePizza",
-                payload: { currentPizza, newPizza },
-              });
-            } catch (error) {
-              setLoading(false);
-              console.log("error redux store", error);
-            }
-          }
-        })
-        .catch((error) => {
-          setLoading(false);
-          console.log(error);
+        store.dispatch({
+          type: "basketSlice/updatePizza",
+          payload: { currentPizza, newPizza },
         });
+        setPizzaPriceSize(value);
+      } catch (error) {
+        console.log("error redux store", error);
+      }
     }
-    if (value.size == "Large" && pizzaArray.length > 0) {
+    if (value.size == "Large" && pizzaArray.length > 0 && Boolean(largePizza)) {
       const currentPizza = pizzaArray[0];
-      getPizzaBySize(currentPizza.name, value.size)
-        .then((response) => {
-          if (!response?.success && response.status == 500) {
-            setLoading(false);           
-             setScreenRedirection("PizzaSize")
+      const newPizza = largePizza;
 
+      try {
+        const newPizza = { ...largePizza };
 
-            setNetworkError(true);
-            return;
-          }
-          if (!response?.success) {
-            setLoading(false);
-            setShowError(true);
-            setErrorMessage("problème lors de l'annulation de la commande");
-            return;
-          }
-          if (response.success) {
-            setLoading(false);
-            setPizzaPriceSize(value);
+        newPizza.quantity = currentPizza?.quantity;
 
-            const newPizza = response.content.pizzas;
-            try {
-              newPizza.quantity = currentPizza.quantity;
-              store.dispatch({
-                type: "basketSlice/updatePizza",
-                payload: { currentPizza, newPizza },
-              });
-            } catch (error) {
-              console.log("error redux store", error);
-            }
-          }
-        })
-        .catch((error) => {
-          setLoading(false);
-          console.log(error);
+        store.dispatch({
+          type: "basketSlice/updatePizza",
+          payload: { currentPizza, newPizza },
         });
+        setPizzaPriceSize(value);
+      } catch (error) {
+        console.log("error redux store", error);
+      }
     }
   };
+  const dataAvailable = Boolean(smallPizza) && Boolean(mediumPizza) && Boolean(largePizza)
+  console.log('data available',dataAvailable);
+  
+  // const handlePizzaSize = (value: any) => {
+  //   setLoading(true);
+  //   if (value.size == "Small" && pizzaArray.length > 0) {
+  //     const currentPizza = pizzaArray[0];
+
+  //   } else if (value.size == "Medium" && pizzaArray.length > 0) {
+  //     const currentPizza = pizzaArray[0];
+  //     getPizzaBySize(currentPizza.name, value.size)
+  //       .then((response) => {
+  //         if (!response?.success && response.status == 500) {
+  //           setLoading(false);
+  //           setScreenRedirection("PizzaSize")
+
+  //           setNetworkError(true);
+  //           return;
+  //         }
+  //         if (!response?.success) {
+  //           setLoading(false);
+  //           setShowError(true);
+  //           setErrorMessage("error while canceling order");
+  //           return;
+  //         }
+  //         if (response.success) {
+  //           setLoading(false);
+  //           setPizzaPriceSize(value);
+
+  //           const newPizza = response.content.pizzas;
+  //           try {
+  //             newPizza.quantity = currentPizza.quantity;
+
+  //             store.dispatch({
+  //               type: "basketSlice/updatePizza",
+  //               payload: { currentPizza, newPizza },
+  //             });
+  //           } catch (error) {
+  //             setLoading(false);
+  //             console.log("error redux store", error);
+  //           }
+  //         }
+  //       })
+  //       .catch((error) => {
+  //         setLoading(false);
+  //         console.log(error);
+  //       });
+  //   }
+  //   if (value.size == "Large" && pizzaArray.length > 0) {
+  //     const currentPizza = pizzaArray[0];
+  //     getPizzaBySize(currentPizza.name, value.size)
+  //       .then((response) => {
+  //         if (!response?.success && response.status == 500) {
+  //           setLoading(false);
+  //            setScreenRedirection("PizzaSize")
+
+  //           setNetworkError(true);
+  //           return;
+  //         }
+  //         if (!response?.success) {
+  //           setLoading(false);
+  //           setShowError(true);
+  //           setErrorMessage("problème lors de l'annulation de la commande");
+  //           return;
+  //         }
+  //         if (response.success) {
+  //           setLoading(false);
+  //           setPizzaPriceSize(value);
+
+  //           const newPizza = response.content.pizzas;
+  //           try {
+  //             newPizza.quantity = currentPizza.quantity;
+  //             store.dispatch({
+  //               type: "basketSlice/updatePizza",
+  //               payload: { currentPizza, newPizza },
+  //             });
+  //           } catch (error) {
+  //             console.log("error redux store", error);
+  //           }
+  //         }
+  //       })
+  //       .catch((error) => {
+  //         setLoading(false);
+  //         console.log(error);
+  //       });
+  //   }
+  // };
   const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (state.length > 0) {
+      setLoadSmall(true)
+      getPizzaBySize(state[0].name, "Small")
+        .then((response) => {
+          if (response.status == 500) {
+            setScreenRedirection("PizzaSize");
+            setLoadSmall(false)
+            setNetworkError(true);
+            return;
+          }
+          if (!response.success) {
+            setShowError(true);
+            setLoadSmall(false)
+
+            setErrorMessage(response.message);
+            return;
+          }
+          if (response.success) {
+            setLoadSmall(false)
+
+            setSmallPizza(response.content.pizzas);
+          }
+        })
+        .catch((error) => {
+          setLoadSmall(false)
+
+          console.log(error);
+        });
+      getPizzaBySize(state[0].name, "Medium")
+        .then((response) => {
+          if (response.status == 500) {
+            setLoadSmall(false)
+
+            setScreenRedirection("PizzaSize");
+            setNetworkError(true);
+
+            return;
+          }
+          if (!response.success) {
+            setLoadSmall(false)
+
+            setShowError(true);
+            setErrorMessage(response.message);
+            return;
+          }
+          if (response.success) {
+            setLoadSmall(false)
+
+            setMediumPizza(response.content.pizzas);
+          }
+        })
+        .catch((error) => {
+          setLoadSmall(false)
+
+          console.log(error);
+        });
+      getPizzaBySize(state[0].name, "Large")
+        .then((response) => {
+          if (response.status == 500) {
+            setScreenRedirection("PizzaSize");
+            setLoadSmall(false)
+            setNetworkError(true);
+            return;
+          }
+          if (!response.success) {
+            setShowError(true);
+            setLoadSmall(false)
+
+            setErrorMessage(response.message);
+
+            return;
+          }
+          if (response.success) {
+            setLoadSmall(false)
+
+            setLargePizza(response.content.pizzas);
+          }
+        })
+        .catch((error) => {
+          setLoadSmall(false)
+
+          console.log(error);
+        });
+    }
+  }, []);
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
@@ -278,6 +407,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
                   pizzaPriceSize={pizzaPriceSize}
                   sellingType={sellingType}
                   handlePizzaSize={handlePizzaSize}
+                  LoadSmall={LoadSmall}
                 />
               </View>
             </View>

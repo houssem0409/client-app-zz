@@ -464,11 +464,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             color={themeColors.validPayement}
           />
           {modePayement ? (
-            <AppText fontSize={18} fontWeight={700}>
+            <AppText fontSize={18} fontWeight={600}>
               Order Placed successfuly
             </AppText>
           ) : (
-            <AppText fontSize={18} fontWeight={700}>
+            <AppText fontSize={18} fontWeight={600}>
               Payement effectué avec succès
             </AppText>
           )}

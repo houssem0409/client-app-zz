@@ -43,7 +43,6 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const route = useRoute();
   const currentScreen = route.name;
 
-  console.log('Current Screen:', currentScreen);
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");

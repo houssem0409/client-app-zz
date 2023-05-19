@@ -113,7 +113,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
           textContent={"Loading..."}
           textStyle={styles.spinnerTextStyle}
         />
-        <AppText fontSize={16} fontWeight={700} style={{ textAlign: "center" }}>
+        <AppText fontSize={16} fontWeight={600} style={{ textAlign: "center" }}>
           Entrer le code de verification
         </AppText>
         <CodeField

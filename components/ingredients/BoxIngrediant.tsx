@@ -135,7 +135,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             onPress={() => doDecrease()}
           />
 
-          <AppText testID="myQuantity" fontSize={18} fontWeight={700}>
+          <AppText testID="myQuantity" fontSize={18} fontWeight={600}>
             {props.quantity}
           </AppText>
 

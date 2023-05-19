@@ -92,7 +92,7 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
           />
         </View>
         <View style={{ justifyContent: "center", width: "55%" }}>
-          <AppText testID="store-name-test-id" fontSize={13} fontWeight={700}>
+          <AppText testID="store-name-test-id" fontSize={13} fontWeight={600}>
             {currentStore?.store?.name}
           </AppText>
           <AppText

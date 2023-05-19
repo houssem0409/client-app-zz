@@ -12,6 +12,7 @@ import getInvoiceHtml from "../utils/getInvoiceHtml";
 import * as FileSystem from "expo-file-system";
 import { shareAsync } from "expo-sharing";
 import * as Print from "expo-print";
+import CloseIcon from "react-native-vector-icons/AntDesign";
 
 interface CStore {
   currentStore: {
@@ -89,8 +90,6 @@ interface props {
 }
 
 const Facture = ({ order, setModalHidden }: any) => {
-
-   
   const printToFile = async () => {
     const { uri } = await Print.printToFileAsync({
       html: getInvoiceHtml(
@@ -115,9 +114,9 @@ const Facture = ({ order, setModalHidden }: any) => {
   };
   return (
     <View style={[styles.container]}>
-      <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
+      <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" , padding : 5 }}>
         <Pressable onPress={() => setModalHidden(false)}>
-          <AppText>Fermer</AppText>
+          <CloseIcon name="close" size={22} />
         </Pressable>
       </View>
       <View
@@ -126,13 +125,14 @@ const Facture = ({ order, setModalHidden }: any) => {
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-between",
-          marginHorizontal: 20,
           marginTop: 25,
+          paddingHorizontal : 10 
+
         }}
       >
         <AppText
           fontSize={22}
-          fontWeight={700}
+          fontWeight={600}
           style={{ fontSize: 22, fontWeight: "700" }}
         >
           Facture n°{order?.order?.Order.orderNumber}
@@ -179,52 +179,52 @@ const Facture = ({ order, setModalHidden }: any) => {
                 {order?.order?.Order?.deliveryFees}.000
               </AppText>
             </View>
-            <View
-              style={{
-                height: "0%",
-                width: "90%",
-                borderWidth: 1,
-                borderColor: "#e2e2e2",
-                borderStyle: "solid",
-                alignSelf: "center",
-                marginTop: 20,
-              }}
-            ></View>
           </View>
         </ScrollView>
+        {/* <View
+          style={{
+            height: "0%",
+            width: "90%",
+            borderWidth: 1,
+            borderColor: "#e2e2e2",
+            borderStyle: "solid",
+            alignSelf: "center",
+          }}
+        ></View> */}
       </View>
-
-      <View
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
-          marginHorizontal: 20,
-          marginTop: 10,
-        }}
-      >
-        <AppText fontSize={18} fontWeight={700}>
-          Total
-        </AppText>
-        <AppText testID="total-test-id" fontSize={18} fontWeight={700}>
-          {order?.order?.Order?.totalCost.toFixed(3)} DT
-        </AppText>
-      </View>
-      <View
-        style={{
-          paddingTop: 20,
-          height: "27%",
-          width: "45%",
-          alignSelf: "center",
-        }}
-      >
-        <QRCode
-          value={`${order?.order?.Order?.id}`}
-          size={WINDOW_HEIGHT * 0.22}
-          color="black"
-          ecl="L"
-          backgroundColor={themeColors.whiteColor}
-        />
+      <View style={{ backgroundColor: "#FAFAFA", flex: 1 }}>
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginHorizontal: 20,
+            marginTop: 10,
+          }}
+        >
+          <AppText fontSize={18} fontWeight={600}>
+            Total
+          </AppText>
+          <AppText testID="total-test-id" fontSize={18} fontWeight={600}>
+            {order?.order?.Order?.totalCost.toFixed(3)} DT
+          </AppText>
+        </View>
+        <View
+          style={{
+            paddingTop: 20,
+            height: "27%",
+            width: "45%",
+            alignSelf: "center",
+          }}
+        >
+          <QRCode
+            value={`${order?.order?.Order?.id}`}
+            size={WINDOW_HEIGHT * 0.22}
+            color="black"
+            ecl="L"
+            backgroundColor={themeColors.whiteColor}
+          />
+        </View>
       </View>
     </View>
   );
@@ -241,7 +241,6 @@ const styles = StyleSheet.create({
     borderColor: themeColors.TextColor,
     borderWidth: 2,
     backgroundColor: "white",
-    padding: 10,
   },
 
   moinsBtn: {

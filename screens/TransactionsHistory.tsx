@@ -157,7 +157,7 @@ const TransactionsHistory = (): JSX.Element => {
               <View style={styles.transactionDateAndFeesContainer}>
                 <AppText
                   fontSize={16}
-                  fontWeight={700}
+                  fontWeight={600}
                   color={
                     item?.type?.toUpperCase() === "SEND"
                       ? themeColors.yellowGold
@@ -169,7 +169,7 @@ const TransactionsHistory = (): JSX.Element => {
                 </AppText>
                 <AppText
                   fontSize={13}
-                  fontWeight={700}
+                  fontWeight={600}
                   color={
                     item?.type?.toUpperCase() === "SEND"
                       ? themeColors.yellowGold
@@ -181,7 +181,7 @@ const TransactionsHistory = (): JSX.Element => {
                 <View style={styles.currencyContainer}>
                   <AppText
                     fontSize={8}
-                    fontWeight={700}
+                    fontWeight={600}
                     color={
                       item?.type?.toUpperCase() === "SEND"
                         ? themeColors.yellowGold

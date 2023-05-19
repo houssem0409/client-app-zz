@@ -152,7 +152,7 @@ function AutorisationScreen(): React.ReactElement {
           <View style={[styles.autorisationview]}>
             <AppText
               fontSize={18}
-              fontWeight={700}
+              fontWeight={600}
               style={{ textAlign: "center" }}
             >
               Autoriser Pizzaie à accéder à votre position ?

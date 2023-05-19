@@ -230,12 +230,13 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   </AppText>
                 </View>
               </View>
-              <View style={{ height: "20%", justifyContent: "flex-start" }}>
+              <View style={{ height: "24%" ,justifyContent: "flex-end"  , bottom : 0 }}>
                 <View
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-between",
                     paddingHorizontal: 15,
+                    bottom : 65,
                   }}
                 >
                   <AppButton
@@ -431,7 +432,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     justifyContent: "center",
     alignItems: "center",
-    zIndex: 3,
   },
 
   moinsText: {

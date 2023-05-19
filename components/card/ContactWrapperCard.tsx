@@ -71,7 +71,7 @@ const ContactWrapperCard = () => {
     >
       <Pressable style={[ Boolean(deliveredByNumber) ? {backgroundColor : "#E1F2EE"} : {backgroundColor : "#E1F2EE" , opacity : 0.3},  styles.ContactDeliveryBtn]}>
         <View style={{ width: "70%" }}>
-          <AppText color="#000000"  fontSize={16} fontWeight={700} style={{lineHeight : 24}}>Contactez le livreur</AppText>
+          <AppText color="#000000"  fontSize={16} fontWeight={600} style={{lineHeight : 24}}>Contactez le livreur</AppText>
         </View>
         <View style={styles.IconsWrapper}>
           <Pressable
@@ -86,7 +86,7 @@ const ContactWrapperCard = () => {
       </Pressable>
       <Pressable style={styles.ContactSupportBtn}>
         <View style={{ width: "80%" }}>
-          <AppText color="#000000" fontSize={16} fontWeight={700} style={{lineHeight : 24}}>Contactez le support Pizzaïe</AppText>
+          <AppText color="#000000" fontSize={16} fontWeight={600} style={{lineHeight : 24}}>Contactez le support Pizzaïe</AppText>
         </View>
         <View style={styles.IconsWrapper}>
           <Pressable

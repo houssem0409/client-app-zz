@@ -95,7 +95,7 @@ const PanierItem = ({ prod }: CProd) => {
             style={{
               textAlign: "right",
             }}
-            fontWeight={700}
+            fontWeight={600}
             fontSize={18}
             testID="price-test-id"
           >
@@ -105,7 +105,7 @@ const PanierItem = ({ prod }: CProd) => {
             <MinusImg onPress={() => doDecreaseQuantity()} />
             <AppText
               testID="quantity-test-id"
-              fontWeight={700}
+              fontWeight={600}
               fontSize={18}
               style={styles.pizzaQuatityText}
             >
