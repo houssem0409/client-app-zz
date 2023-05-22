@@ -8,7 +8,7 @@ const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
 import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 import MinusImg from "./../../assets/MinusIconVegetables.svg";
 import PlusImg from "./../../assets/PlusIconVegetables.svg";
 import { Store } from "redux";
@@ -48,8 +48,10 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
-
-  useEffect(() => {}, []);
+  const state = useSelector(
+    (state: Storage) => state?.entities?.basketSlice?.product
+  );
+  useEffect(() => {}, [props, state]);
   return (
     // <View>
     //   <View testID="container" style={styles.container}>

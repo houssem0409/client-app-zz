@@ -17,22 +17,27 @@ interface CProps {
 }
 const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
 
   const doGetListCheese = () => {
     if (newListVegtables.length > 0) {
       setLoading(false);
-    } else {
-      setLoading(true);
+      getQuantityFromStore(state, newListVegtables);
+
+      return;
     }
     getListIngrediant("vegtables")
       .then((response) => {
         if (!response.success && response.status == 500) {
           setLoading(false);
-          setScreenRedirection("PizzaTopping")
+          setScreenRedirection("PizzaTopping");
           setNetworkError(true);
           return;
         }
@@ -55,6 +60,9 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const state = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.product
   );
+  const state2 = useSelector(
+    (state: Storage) => state?.entities?.basketSlice?.product?.[0]?.toppings
+  );
 
   const getQuantityFromStore = (
     state: Pizza[],
@@ -63,6 +71,11 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
     if (state.length > 0) {
       const currentToppings = state[0].toppings;
 
+      if (currentToppings.length <= 0) {
+        for (let i = 0; i < listVegtables.length; i++) {
+          listVegtables[i].quantity = 0;
+        }
+      }
       for (let i = 0; i < listVegtables.length; i++) {
         for (let j = 0; j < currentToppings.length; j++) {
           if (currentToppings[j].toppingName === listVegtables[i].toppingName) {
@@ -71,13 +84,14 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
           }
         }
       }
+
       setNewListVegtables(listVegtables);
     }
   };
 
   useEffect(() => {
     doGetListCheese();
-  }, [state]);
+  }, [state, newListVegtables, getQuantityFromStore]);
   const scrollViewRef = React.useRef(null);
   const onPressBox = (index) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
@@ -88,10 +102,10 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   return (
     <GestureScrollView
-          ref={scrollViewRef}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-        >
+      ref={scrollViewRef}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+    >
       {loading ? (
         <View
           style={{

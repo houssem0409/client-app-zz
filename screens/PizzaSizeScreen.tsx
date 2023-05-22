@@ -120,9 +120,9 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       }
     }
   };
-  const dataAvailable = Boolean(smallPizza) && Boolean(mediumPizza) && Boolean(largePizza)
-  console.log('data available',dataAvailable);
-  
+  const dataAvailable =
+    Boolean(smallPizza) && Boolean(mediumPizza) && Boolean(largePizza);
+
   // const handlePizzaSize = (value: any) => {
   //   setLoading(true);
   //   if (value.size == "Small" && pizzaArray.length > 0) {
@@ -211,37 +211,37 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
 
   useEffect(() => {
     if (state.length > 0) {
-      setLoadSmall(true)
+      setLoadSmall(true);
       getPizzaBySize(state[0].name, "Small")
         .then((response) => {
           if (response.status == 500) {
             setScreenRedirection("PizzaSize");
-            setLoadSmall(false)
+            setLoadSmall(false);
             setNetworkError(true);
             return;
           }
           if (!response.success) {
             setShowError(true);
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setErrorMessage(response.message);
             return;
           }
           if (response.success) {
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setSmallPizza(response.content.pizzas);
           }
         })
         .catch((error) => {
-          setLoadSmall(false)
+          setLoadSmall(false);
 
           console.log(error);
         });
       getPizzaBySize(state[0].name, "Medium")
         .then((response) => {
           if (response.status == 500) {
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setScreenRedirection("PizzaSize");
             setNetworkError(true);
@@ -249,20 +249,20 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
             return;
           }
           if (!response.success) {
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setShowError(true);
             setErrorMessage(response.message);
             return;
           }
           if (response.success) {
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setMediumPizza(response.content.pizzas);
           }
         })
         .catch((error) => {
-          setLoadSmall(false)
+          setLoadSmall(false);
 
           console.log(error);
         });
@@ -270,26 +270,26 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         .then((response) => {
           if (response.status == 500) {
             setScreenRedirection("PizzaSize");
-            setLoadSmall(false)
+            setLoadSmall(false);
             setNetworkError(true);
             return;
           }
           if (!response.success) {
             setShowError(true);
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setErrorMessage(response.message);
 
             return;
           }
           if (response.success) {
-            setLoadSmall(false)
+            setLoadSmall(false);
 
             setLargePizza(response.content.pizzas);
           }
         })
         .catch((error) => {
-          setLoadSmall(false)
+          setLoadSmall(false);
 
           console.log(error);
         });

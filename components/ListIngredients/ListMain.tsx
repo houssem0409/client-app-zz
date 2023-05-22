@@ -21,12 +21,19 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const doGetListCheese = () => {
     if (newListMeats.length > 0) {
       setLoading(false);
+      getQuantityFromStore(state, newListMeats);
+
+      return;
     } else {
       setLoading(true);
     }
@@ -34,7 +41,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
       .then((response) => {
         if (!response.success && response.status == 500) {
           setLoading(false);
-          setScreenRedirection("PizzaTopping")
+          setScreenRedirection("PizzaTopping");
           setNetworkError(true);
           return;
         }
@@ -59,10 +66,16 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const state = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.product
   );
-  const getQuantityFromStore = (state: Pizza[], listMeats: Topping[]) => {
+
+  const getQuantityFromStore = (state: Pizza[], listMeats: Topping[]): void => {
     if (state.length > 0) {
       const currentToppings = state[0].toppings;
 
+      if (currentToppings.length <= 0) {
+        for (let i = 0; i < listMeats.length; i++) {
+          listMeats[i].quantity = 0;
+        }
+      }
       for (let i = 0; i < listMeats.length; i++) {
         for (let j = 0; j < currentToppings.length; j++) {
           if (currentToppings[j].toppingName === listMeats[i].toppingName) {
@@ -71,6 +84,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
           }
         }
       }
+
       setNewListMeats(listMeats);
     }
   };
@@ -88,10 +102,10 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   return (
     <GestureScrollView
-    ref={scrollViewRef}
-    horizontal
-    showsHorizontalScrollIndicator={false}
-  >
+      ref={scrollViewRef}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+    >
       {loading ? (
         <View
           style={{

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
 import { useStore } from "react-redux";
 
@@ -49,128 +49,131 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
     }
   };
 
-  useEffect(() => {}, [props]);
-  return (
-    <View>
-      <View testID="container" style={styles.container}>
-        <View
-          style={[
-            clickedCheese?.toppingName == props?.toppingName
-              ? {
-                  backgroundColor: themeColors.secondaryGray,
-                  borderRadius: 5,
-                  borderColor: themeColors.primaryGray,
-                  borderStyle: "solid",
-                  borderWidth: 4,
-                }
-              : { backgroundColor: themeColors.primaryGray , borderRadius : 5 },
-            styles.wrapper,
-          ]}
-        >
-          <View style={{ height: 45, marginLeft: 5 }}>
-            <View style={{ justifyContent: "center" }}>
-              <AppText
-                testID="legume-name"
-                style={{ fontWeight: "700", fontSize: 16, lineHeight: 21 }}
-                fontSize={16}
-                fontWeight={600}
-              >
-                {props?.toppingName}
-              </AppText>
-            </View>
-            <View
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                marginRight: 8,
-              }}
-            >
-              <AppText
-                fontSize={14}
-                fontWeight={400}
+  const renderedJSX = useMemo(() => {
+    return (
+      <View>
+        <View testID="container" style={styles.container}>
+          <View
+            style={[
+              clickedCheese?.toppingName == props?.toppingName
+                ? {
+                    backgroundColor: themeColors.secondaryGray,
+                    borderRadius: 5,
+                    borderColor: themeColors.primaryGray,
+                    borderStyle: "solid",
+                    borderWidth: 4,
+                  }
+                : { backgroundColor: themeColors.primaryGray, borderRadius: 5 },
+              styles.wrapper,
+            ]}
+          >
+            <View style={{ height: 45, marginLeft: 5 }}>
+              <View style={{ justifyContent: "center" }}>
+                <AppText
+                  testID="legume-name"
+                  style={{ fontWeight: "700", fontSize: 16, lineHeight: 21 }}
+                  fontSize={16}
+                  fontWeight={600}
+                >
+                  {props?.toppingName}
+                </AppText>
+              </View>
+              <View
                 style={{
-                  fontWeight: "400",
-                  color: "black",
-                  fontSize: 14,
-                  lineHeight: 21,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  marginRight: 8,
                 }}
               >
-                {props?.portion}
-              </AppText>
-              <AppText
-                testID="legume-price"
-                fontSize={14}
-                fontWeight={600}
-                style={{ fontWeight: "700", fontSize: 14, lineHeight: 21 }}
-              >
-                {props?.price} dt
-              </AppText>
+                <AppText
+                  fontSize={14}
+                  fontWeight={400}
+                  style={{
+                    fontWeight: "400",
+                    color: "black",
+                    fontSize: 14,
+                    lineHeight: 21,
+                  }}
+                >
+                  {props?.portion}
+                </AppText>
+                <AppText
+                  testID="legume-price"
+                  fontSize={14}
+                  fontWeight={600}
+                  style={{ fontWeight: "700", fontSize: 14, lineHeight: 21 }}
+                >
+                  {props?.price} dt
+                </AppText>
+              </View>
             </View>
           </View>
-        </View>
-        <View style={styles.wrapperVide}>
-          {props.quantity > 0 ? (
-            <View style={styles.fixedQuantity}>
-              <Text style={{ color: themeColors.whiteColor }}>
-                {" "}
-                {props.quantity}
-              </Text>
-            </View>
-          ) : (
-            <></>
-          )}
-        </View>
+          <View style={styles.wrapperVide}>
+            {props.quantity > 0 ? (
+              <View style={styles.fixedQuantity}>
+                <Text style={{ color: themeColors.whiteColor }}>
+                  {" "}
+                  {props.quantity}
+                </Text>
+              </View>
+            ) : (
+              <></>
+            )}
+          </View>
 
-        <View style={styles.circle}>
-          <Image
-            style={{
-              height: "100%",
-              width: "100%",
-              resizeMode: "contain",
-              zIndex: 3,
-              alignSelf: "flex-end",
-            }}
-            source={getIngrediantImage(props.toppingName)}
-          />
-        </View>
-        {clickedCheese?.toppingName == props?.toppingName && (
-          <View
-            style={{
-              height: windowHeight * 0.12,
-              width: "100%",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "flex-end",
-              justifyContent: "center",
-            }}
-          >
+          <View style={styles.circle}>
+            <Image
+              style={{
+                height: "100%",
+                width: "100%",
+                resizeMode: "contain",
+                zIndex: 3,
+                alignSelf: "flex-end",
+              }}
+              source={getIngrediantImage(props.toppingName)}
+            />
+          </View>
+          {clickedCheese?.toppingName == props?.toppingName && (
             <View
               style={{
-                height: windowHeight * 0.04,
+                height: windowHeight * 0.12,
                 width: "100%",
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "flex-end",
-                justifyContent: "space-evenly",
+                justifyContent: "center",
               }}
             >
-              <MinusImg
-                disabled={props.quantity == 0 ? true : false}
-                onPress={() => doDecrease()}
-              />
+              <View
+                style={{
+                  height: windowHeight * 0.04,
+                  width: "100%",
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "flex-end",
+                  justifyContent: "space-evenly",
+                }}
+              >
+                <MinusImg
+                  disabled={props.quantity == 0 ? true : false}
+                  onPress={() => doDecrease()}
+                />
 
-              <AppText testID="myQuantity" fontSize={18} fontWeight={600}>
-                {props.quantity}
-              </AppText>
+                <AppText testID="myQuantity" fontSize={18} fontWeight={600}>
+                  {props.quantity}
+                </AppText>
 
-              <PlusImg onPress={() => doIncrease()} />
+                <PlusImg onPress={() => doIncrease()} />
+              </View>
             </View>
-          </View>
-        )}
+          )}
+        </View>
       </View>
-    </View>
-  );
+    );
+  }, [props, clickedCheese]);
+
+  return renderedJSX;
 };
 
 const styles = StyleSheet.create({
@@ -180,7 +183,6 @@ const styles = StyleSheet.create({
     marginLeft: 15,
     marginRight: 6,
     zIndex: 1,
-    
   },
   wrapperVide: {
     height: windowHeight * 0.02,
@@ -192,7 +194,7 @@ const styles = StyleSheet.create({
     borderBottomColor: themeColors.primaryGray,
     borderStyle: "solid",
     borderBottomWidth: 4,
-    borderRadius : 5
+    borderRadius: 5,
   },
   wrapper: {
     height: windowHeight * 0.14,

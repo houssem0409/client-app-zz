@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -49,8 +49,10 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
-
-  useEffect(() => {}, [props]);
+  const state = useSelector(
+    (state: Storage) => state?.entities?.basketSlice?.product
+  );
+  useEffect(() => {}, [props, state]);
   return (
     <View>
       <View
@@ -117,8 +119,6 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             source={getIngrediantImage(props.toppingName)}
           />
         </View>
-
-     
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (
         <View

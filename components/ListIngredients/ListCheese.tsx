@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ScrollView, Pressable } from "react-native";
-import {  TouchableOpacity, Text } from 'react-native';
-import { useScrollToTop } from '@react-navigation/native';
-import { ScrollView as GestureScrollView } from 'react-native-gesture-handler';
+import { TouchableOpacity, Text } from "react-native";
+import { useScrollToTop } from "@react-navigation/native";
+import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
 
 import CheeseCard from "../ingredients/CheeseCard";
 import { getListIngrediant } from "../../services/Ingrediant.service";
@@ -20,17 +20,20 @@ interface CProps {
 
 const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
-  const { sellingType, networkError, setNetworkError ,  screenRedirection , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
 
   const doGetListCheese = () => {
-    if(newListCheese.length > 0){
-      setLoading(false)
-    }else{
-
-      setLoading(true);
+    if (newListCheese.length > 0) {
+      getQuantityFromStore(state, newListCheese);
+      setLoading(false);
+      return;
     }
     getListIngrediant("cheese")
       .then((response) => {
@@ -60,10 +63,18 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
     (state: Storage) => state?.entities?.basketSlice?.product
   );
 
-  const getQuantityFromStore = (state: Pizza[], listCheese: Topping[]) => {
+  const getQuantityFromStore = (
+    state: Pizza[],
+    listCheese: Topping[]
+  ): void => {
     if (state.length > 0) {
       const currentToppings = state[0].toppings;
 
+      if (currentToppings.length <= 0) {
+        for (let i = 0; i < listCheese.length; i++) {
+          listCheese[i].quantity = 0;
+        }
+      }
       for (let i = 0; i < listCheese.length; i++) {
         for (let j = 0; j < currentToppings.length; j++) {
           if (currentToppings[j].toppingName === listCheese[i].toppingName) {
@@ -72,6 +83,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
           }
         }
       }
+
       setNewListCheese(listCheese);
     }
   };
@@ -89,17 +101,17 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   return (
     <GestureScrollView
-          ref={scrollViewRef}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-        >
+      ref={scrollViewRef}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+    >
       {loading ? (
         <View
           style={{
             justifyContent: "center",
             alignItems: "center",
             width: WINDOW_WIDTH,
-            height : "100%"
+            height: "100%",
           }}
         >
           <AnimatedLottieView
@@ -124,7 +136,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
                   key={index}
                   onPress={() => {
                     setClickedCheese(c);
-                    onPressBox(index)
+                    onPressBox(index);
                   }}
                 >
                   <BoxIngrediant
