@@ -39,7 +39,7 @@ const Ingredient = ({
   
     return result;
   }
-  const width = dimension.width * INGREDIENT_SCALE * getRandomNumber(0.14 , 0.22);
+  const width = dimension.width * INGREDIENT_SCALE;
   const height = dimension.height * INGREDIENT_SCALE;
   
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS  );
