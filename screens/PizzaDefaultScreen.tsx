@@ -208,11 +208,17 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
     // return () => moveViewToBottom();
   }, [isFocused, productsOrder]);
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   useEffect(() => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
-    gettWalletSolde();
+    if(Boolean(stateAccount)){
+
+      gettWalletSolde();
+    }
   }, [isFocused, networkError]);
 
   return (

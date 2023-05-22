@@ -17,6 +17,7 @@ import ModalSwitch from "../components/modals/ModalSwitch";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { useSelector } from "react-redux";
+import AnimatedLottieView from "lottie-react-native";
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
@@ -43,7 +44,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
-
+   const [loading , setLoading] = useState(false)
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
@@ -51,25 +52,33 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     longitudeDelta: 0.0421,
   });
   const handleSheetChanges = useCallback((index: number) => {}, []);
-
+  
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
 
   const doGetAllStores = () => {
+    setLoading(true)
     getAllStores()
       .then((response) => {
         if(response.status == 500){
+          setLoading(false)
           setScreenRedirection("PizzaStore")
           setNetworkError(true)
           return
         }
+        if(!response.success){
+          setLoading(false)
+          setError(true)
+          return
+        }
         if (response.success) {
+          setLoading(false)
           setStoreList(response.content);
           setSuccess(true);
-        } else {
-          setError(true);
         }
       })
       .catch((error) => {
+        setLoading(false)
+        
         console.log(error);
       });
   };
@@ -197,6 +206,21 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         onChange={handleSheetChanges}
         style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.5%" }}
       >
+        {loading ? (
+              <AnimatedLottieView
+              source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "50%",
+                height: "60%",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            />
+        ): (
+
         <ScrollView showsVerticalScrollIndicator={false}>
           {storeList.length > 0 ? (
             storeList?.map((currentStore: CStore, index: any) => (
@@ -211,22 +235,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             <></>
           )}
         </ScrollView>
+        )}
       </BottomSheet>
 
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
+  
     </View>
   );
 };

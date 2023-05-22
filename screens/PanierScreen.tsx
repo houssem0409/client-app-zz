@@ -80,9 +80,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection} = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const [panierState, setPanierState] = useState<Panier>(user.panier);
   const [ProductListState, setProductListState] = useState<Product[]>(
     panierState.product
@@ -118,6 +122,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response: any) => {
+
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -129,13 +134,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        getAddressFromCoords(res.coords.latitude, res.coords.longitude);
+
+        getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
             payload: {
-              latitude: res.coords.latitude,
-              longtitude: res.coords.longitude,
+              latitude: res?.coords?.latitude,
+              longtitude: res?.coords?.longitude,
             },
           });
         } catch (error) {
@@ -162,7 +168,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     getProfileInfo(phone, token)
       .then((response) => {
         if (response.status == 500) {
-          setScreenRedirection('RootPanierCycle')
+          setScreenRedirection("RootPanierCycle");
           setNetworkError(true);
           return;
         }
@@ -202,11 +208,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       );
       const result = await response.json();
 
-      setSelectedAddress({
-        name: result.results[0].formatted_address.substring(1, 45),
-        latitude: latitude,
-        longtitude: longitude,
-      });
+      return result;
     } catch (error) {
       console.log("error get address from map ", error);
     }
@@ -221,7 +223,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     getSolde({ publicKey: publicKey }, token)
       .then((response) => {
         if (response.status == 500) {
-          setScreenRedirection('RootPanierCycle')
+          setScreenRedirection("RootPanierCycle");
 
           setNetworkError(true);
           return;
@@ -250,12 +252,16 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const currentAddress = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
+  const addressStor = useSelector(
+    (state: Storage) => state.entities.addressSlice.address
+  );
+  
   function getTheNearestStore(): void {
     let shortestDistance = Infinity;
     let closestLocation = null;
     getAllStores().then((response) => {
       if (!response?.success && response.status == 500) {
-        setScreenRedirection('RootPanierCycle')
+        setScreenRedirection("RootPanierCycle");
 
         setNetworkError(true);
         return;
@@ -267,10 +273,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
       if (response.success) {
         response.content.forEach((location: any) => {
-          if (currentAddress?.name != "") {
+          if (Boolean(addressStor?.name)) {
             const d = distance(
-              currentAddress?.latitude,
-              currentAddress?.longtitude,
+              addressStor?.latitude,
+              addressStor?.longtitude,
               location.store?.adresses.latitude,
               location.store?.adresses.longtitude
             );
@@ -278,7 +284,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               shortestDistance = d;
               closestLocation = location;
             }
-          } else if (stateLocation.user.latitude != "") {
+          } else if (stateLocation?.user?.latitude != "") {
             const d = distance(
               stateLocation.user.latitude,
               stateLocation.user.longtitude,
@@ -295,6 +301,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             return;
           }
         });
+        
         setDistanceToStore(shortestDistance);
         setShortestLoaction(closestLocation);
       }
@@ -345,6 +352,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     }
   };
+console.log("profileInfo?.phoneNumber" , profileInfo?.phoneNumber);
 
   const addOrderWithOutWallet = async () => {
     const token = await getFromSecureStorage("token");
@@ -356,7 +364,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               typeof profileInfo?.FullName != "undefined"
                 ? profileInfo?.FullName
                 : "client",
-            phoneNumber: profileInfo.phoneNumber,
+            phoneNumber: profileInfo?.phoneNumber,
             address: {
               name: Boolean(addressStore?.name)
                 ? addressStore?.name
@@ -396,7 +404,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     )
       .then((response) => {
         if (!response?.success && response.status == 500) {
-          setScreenRedirection('RootPanierCycle')
+          setScreenRedirection("RootPanierCycle");
 
           setNetworkError(true);
           return;

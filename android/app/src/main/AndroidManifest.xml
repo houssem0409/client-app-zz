@@ -39,6 +39,5 @@
     <meta-data
            android:name="com.google.android.geo.API_KEY"
            android:value="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"/>
-          
   </application>
 </manifest>

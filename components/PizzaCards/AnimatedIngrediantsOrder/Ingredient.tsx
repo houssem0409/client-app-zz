@@ -27,8 +27,21 @@ const Ingredient = ({
   zIndex,
 }: IngredientProps) => {
   const dimension = Image.resolveAssetSource(asset);
-  const width = dimension.width * INGREDIENT_SCALE;
+  function getRandomNumber(min, max) {
+    // Generate a random number between 0 and 1
+    const random = Math.random();
+  
+    // Scale the random number to the desired interval
+    const scaled = random * (max - min + 1);
+  
+    // Shift the scaled number to the desired starting point
+    const result = Math.floor(scaled) + min;
+  
+    return result;
+  }
+  const width = dimension.width * INGREDIENT_SCALE * getRandomNumber(0.14 , 0.22);
   const height = dimension.height * INGREDIENT_SCALE;
+  
   const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS  );
 
   const theta = (index * 2 * Math.PI) / total;

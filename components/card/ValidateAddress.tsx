@@ -104,8 +104,9 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response) => {
+      
       setSelectedAddress({
-        name: response.results[0].formatted_address.substring(1, 45),
+        name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
         longtitude: longitude,
         isSelected: true,
@@ -154,13 +155,15 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        getAddressFromCoords(res.coords.latitude, res.coords.longitude);
+        console.log("res ===>" ,res);
+        
+        getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
             payload: {
-              latitude: res.coords.latitude,
-              longtitude: res.coords.longitude,
+              latitude: res?.coords?.latitude,
+              longtitude: res?.coords?.longitude,
             },
           });
         } catch (error) {
@@ -179,7 +182,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     }
 
     const location = await Location.getLastKnownPositionAsync({});
-
+    
     return location;
   }
 
@@ -211,6 +214,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   useEffect(() => {
     if (Boolean(stateStatus)) {
       doGetProfileInfo();
+      doGetLocation();
     }
   }, [isFocused]);
 

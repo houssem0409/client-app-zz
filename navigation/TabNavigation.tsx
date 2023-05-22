@@ -31,15 +31,17 @@ export default function TabNavigation() {
   const navigation: any = React.useContext(NavigationContext);
   const [auth, setAuth] = React.useState<boolean>();
   const store = useStore() as Store;
-
-    const gettWalletSolde = async () => {
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
+  const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
     getSolde({ publicKey: publicKey }, token)
       .then((response) => {
-        if(response.status == 500){
-          setNetworkError(true)
-          return
+        if (response.status == 500) {
+          setNetworkError(true);
+          return;
         }
         if (response.success) {
           const sold = response.content.sold;
@@ -60,13 +62,10 @@ export default function TabNavigation() {
   };
 
   React.useEffect(() => {
-    gettWalletSolde();
+    if (Boolean(stateAccount)) {
+      gettWalletSolde();
+    }
   }, []);
-
-
-  const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
-  );
 
   return (
     <Tab.Navigator
@@ -75,7 +74,6 @@ export default function TabNavigation() {
         tabBarActiveBackgroundColor: "white",
         tabBarInactiveBackgroundColor: themeColors.whiteColor,
         tabBarActiveTintColor: themeColors.whiteColor,
-      
 
         tabBarStyle: {
           borderTopLeftRadius: 24,
@@ -90,7 +88,6 @@ export default function TabNavigation() {
       }}
       initialRouteName="RootPizzaCycle"
     >
-      
       <Tab.Screen
         name="RootPizzaCycle"
         component={RootPizzaCycle}
@@ -98,7 +95,10 @@ export default function TabNavigation() {
           tabBarHideOnKeyboard: true,
           tabBarLabelPosition: "beside-icon",
           tabBarLabel: "Acceuil",
-          tabBarActiveTintColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
+          tabBarActiveTintColor:
+            sellingType == "delivery"
+              ? themeColors.btnGreen
+              : themeColors.primaryRedColor,
           tabBarIcon: ({ color, size }) => (
             <IconHome name="ios-home" color={color} size={26} />
           ),
@@ -112,7 +112,10 @@ export default function TabNavigation() {
           tabBarHideOnKeyboard: true,
 
           tabBarLabel: "Panier",
-          tabBarActiveTintColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
+          tabBarActiveTintColor:
+            sellingType == "delivery"
+              ? themeColors.btnGreen
+              : themeColors.primaryRedColor,
 
           tabBarIcon: ({ color, size }) => (
             <Pressable
@@ -170,7 +173,10 @@ export default function TabNavigation() {
             tabBarHideOnKeyboard: true,
 
             tabBarLabel: "Paramètres",
-            tabBarActiveTintColor: sellingType == "delivery" ?  themeColors.btnGreen : themeColors.primaryRedColor,
+            tabBarActiveTintColor:
+              sellingType == "delivery"
+                ? themeColors.btnGreen
+                : themeColors.primaryRedColor,
 
             tabBarIcon: ({ color, size }) => (
               <Pressable>

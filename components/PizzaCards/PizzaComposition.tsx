@@ -29,7 +29,7 @@ const PizzaComposition = () => {
               <Ingredients
                 key={index}
                 zIndex={ing.quantity}
-                assets={assets.Blue}
+                assets={assets. Munster}
               />
             )
         )
@@ -241,7 +241,7 @@ const PizzaComposition = () => {
               <Ingredients
                 key={index}
                 zIndex={ing.quantity}
-                assets={assets.Blue}
+                assets={assets.Gruyère}
               />
             )
         )

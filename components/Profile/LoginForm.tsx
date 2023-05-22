@@ -47,6 +47,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
     TodoContext
   ) as TodoContextType;
    
+   console.log("ENV_MODE ffff",ENV_MODE);
+   
   return (
     <View>
       <View style={{ height: "100%" }}>
@@ -119,7 +121,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 }
                 if (response.success) {
                   setShowLoading(false);
-                  setShowSuccess(true);
+                  // setShowSuccess(true);
                   navigation.navigate("VerficationCode", {
                     phoneNumber: values.phoneNumber,
                   });
@@ -128,7 +130,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
 
                   setShowError(true);
                   setErrorMessage(response?.message);
-                  console.log(response);
                 }
               })
               .catch((error) => {
@@ -177,12 +178,14 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   <AppText
                     testID="text-error-name-id"
                     style={{
-                      fontSize: 12,
                       color: "red",
                       alignSelf: "center",
                       width: "85%",
                       marginTop: 5,
                     }}
+                    fontSize={12}
+                    color="red"
+                    fontWeight={400}
                   >
                     {errors?.phoneNumber}
                   </AppText>

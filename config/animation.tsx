@@ -1,3 +1,4 @@
+import { random } from "lodash";
 import { Dimensions } from "react-native";
 
 const { width, height } = Dimensions.get("window");
@@ -6,12 +7,30 @@ export const PIZZA_SIZE = width / 2;
 export const PIZZA_SIZE_HEIGHT = height;
 
 export const BREAD_PADDING = PIZZA_SIZE * 0.03;
-export const INGREDIENT_SCALE = 0.16;
+export const INGREDIENT_SCALE = getRandomNumber(0.16, 0.3);
+
 export const MIN_RADIUS = (PIZZA_SIZE / 2) * 0.3;
 export const MAX_RADIUS = (PIZZA_SIZE / 2) * 0.6;
+function getRandomNumber(min, max) {
+  // Generate a random number between 0 and 1
+  const random = Math.random();
 
+  // Scale the random number to the desired interval
+  const scaled = random * (max - min + 1);
+
+  // Shift the scaled number to the desired starting point
+  const result = Math.floor(scaled) + min;
+
+  return result;
+}
 export const assets = {
   basil: [
+    require("./../assets/basilic-animation/basilic01.png"),
+    require("./../assets/basilic-animation/basilic02.png"),
+    require("./../assets/basilic-animation/basilic03.png"),
+    require("./../assets/basilic-animation/basilic04.png"),
+    require("./../assets/basilic-animation/basilic05.png"),
+    require("./../assets/basilic-animation/basilic06.png"),
     require("./../assets/basilic-animation/basilic01.png"),
     require("./../assets/basilic-animation/basilic02.png"),
     require("./../assets/basilic-animation/basilic03.png"),
@@ -26,16 +45,35 @@ export const assets = {
     require("./../assets/munster/munster04.png"),
     require("./../assets/munster/munster05.png"),
     require("./../assets/munster/munster06.png"),
+    require("./../assets/munster/munster01.png"),
+    require("./../assets/munster/munster02.png"),
+    require("./../assets/munster/munster03.png"),
+    require("./../assets/munster/munster04.png"),
+    require("./../assets/munster/munster05.png"),
+    require("./../assets/munster/munster06.png"),
   ],
   Munster: [
-    require("./../assets/olive/olive01.png"),
-    require("./../assets/olive/olive02.png"),
-    require("./../assets/olive/olive03.png"),
-    require("./../assets/olive/olive04.png"),
-    require("./../assets/olive/olive05.png"),
-    require("./../assets/olive/olive06.png"),
+    require("./../assets/munster/munster01.png"),
+    require("./../assets/munster/munster02.png"),
+    require("./../assets/munster/munster03.png"),
+    require("./../assets/munster/munster04.png"),
+    require("./../assets/munster/munster05.png"),
+    require("./../assets/munster/munster06.png"),
+    require("./../assets/munster/munster01.png"),
+    require("./../assets/munster/munster02.png"),
+    require("./../assets/munster/munster03.png"),
+    require("./../assets/munster/munster04.png"),
+    require("./../assets/munster/munster05.png"),
+    require("./../assets/munster/munster06.png"),
   ],
   Gruyère: [
+    require("./../assets/gruyére/gruyére01.png"),
+    require("./../assets/gruyére/gruyére02.png"),
+    require("./../assets/gruyére/gruyére03.png"),
+    require("./../assets/gruyére/gruyére04.png"),
+    require("./../assets/gruyére/gruyére05.png"),
+    require("./../assets/gruyére/gruyére01.png"),
+    require("./../assets/gruyére/gruyére02.png"),
     require("./../assets/gruyére/gruyére01.png"),
     require("./../assets/gruyére/gruyére02.png"),
     require("./../assets/gruyére/gruyére03.png"),
@@ -51,6 +89,12 @@ export const assets = {
     require("./../assets/blue_cheese_pieces/blue_cheese_pieces04.png"),
     require("./../assets/blue_cheese_pieces/blue_cheese_pieces05.png"),
     require("./../assets/blue_cheese_pieces/blue_cheese_pieces06.png"),
+    require("./../assets/blue_cheese_pieces/blue_cheese_pieces01.png"),
+    require("./../assets/blue_cheese_pieces/blue_cheese_pieces02.png"),
+    require("./../assets/blue_cheese_pieces/blue_cheese_pieces03.png"),
+    require("./../assets/blue_cheese_pieces/blue_cheese_pieces04.png"),
+    require("./../assets/blue_cheese_pieces/blue_cheese_pieces05.png"),
+    require("./../assets/blue_cheese_pieces/blue_cheese_pieces06.png"),
   ],
   Brie: [
     require("./../assets/brie_cheese/brie_cheese01.png"),
@@ -60,8 +104,23 @@ export const assets = {
     require("./../assets/brie_cheese/brie_cheese05.png"),
     require("./../assets/brie_cheese/brie_cheese06.png"),
     require("./../assets/brie_cheese/brie_cheese07.png"),
+    require("./../assets/brie_cheese/brie_cheese01.png"),
+    require("./../assets/brie_cheese/brie_cheese02.png"),
+    require("./../assets/brie_cheese/brie_cheese03.png"),
+    require("./../assets/brie_cheese/brie_cheese04.png"),
+    require("./../assets/brie_cheese/brie_cheese05.png"),
+    require("./../assets/brie_cheese/brie_cheese06.png"),
+    require("./../assets/brie_cheese/brie_cheese07.png"),
+
   ],
   tuna: [
+    require("./../assets/thon2/thon2_01.png"),
+    require("./../assets/thon2/thon2_02.png"),
+    require("./../assets/thon2/thon2_03.png"),
+    require("./../assets/thon2/thon2_04.png"),
+    require("./../assets/thon2/thon2_05.png"),
+    require("./../assets/thon2/thon2_06.png"),
+    require("./../assets/thon2/thon2_07.png"),
     require("./../assets/thon2/thon2_01.png"),
     require("./../assets/thon2/thon2_02.png"),
     require("./../assets/thon2/thon2_03.png"),
@@ -78,8 +137,21 @@ export const assets = {
     require("./../assets/basilic-animation/basilic05.png"),
     require("./../assets/basilic-animation/basilic06.png"),
     require("./../assets/basilic-animation/basilic07.png"),
+    require("./../assets/basilic-animation/basilic01.png"),
+    require("./../assets/basilic-animation/basilic02.png"),
+    require("./../assets/basilic-animation/basilic03.png"),
+    require("./../assets/basilic-animation/basilic04.png"),
+    require("./../assets/basilic-animation/basilic05.png"),
+    require("./../assets/basilic-animation/basilic06.png"),
+    require("./../assets/basilic-animation/basilic07.png"),
   ],
   pepperoni: [
+    require("./../assets/pepperoni/pepperoni01.png"),
+    require("./../assets/pepperoni/pepperoni02.png"),
+    require("./../assets/pepperoni/pepperoni03.png"),
+    require("./../assets/pepperoni/pepperoni04.png"),
+    require("./../assets/pepperoni/pepperoni05.png"),
+    require("./../assets/pepperoni/pepperoni01.png"),
     require("./../assets/pepperoni/pepperoni01.png"),
     require("./../assets/pepperoni/pepperoni02.png"),
     require("./../assets/pepperoni/pepperoni03.png"),
@@ -94,8 +166,20 @@ export const assets = {
     require("./../assets/felfil/felfil04.png"),
     require("./../assets/felfil/felfil05.png"),
     require("./../assets/felfil/felfil06.png"),
+    require("./../assets/felfil/felfil01.png"),
+    require("./../assets/felfil/felfil02.png"),
+    require("./../assets/felfil/felfil03.png"),
+    require("./../assets/felfil/felfil04.png"),
+    require("./../assets/felfil/felfil05.png"),
+    require("./../assets/felfil/felfil06.png"),
   ],
   onion: [
+    require("./../assets/onion/onion01.png"),
+    require("./../assets/onion/onion02.png"),
+    require("./../assets/onion/onion03.png"),
+    require("./../assets/onion/onion04.png"),
+    require("./../assets/onion/onion05.png"),
+    require("./../assets/onion/onion06.png"),
     require("./../assets/onion/onion01.png"),
     require("./../assets/onion/onion02.png"),
     require("./../assets/onion/onion03.png"),
@@ -156,16 +240,15 @@ export const assets = {
     require("./../assets/panne/panne02.png"),
     require("./../assets/panne/panne03.png"),
     require("./../assets/panne/panne04.png"),
-    require("./../assets/panne/panne05.png"),
-    require("./../assets/panne/panne06.png"),
-    require("./../assets/panne/panne07.png"),
-    require("./../assets/panne/panne08.png"),
+    require("./../assets/panne/panne01.png"),
+    require("./../assets/panne/panne02.png"),
     require("./../assets/panne/panne03.png"),
     require("./../assets/panne/panne04.png"),
-    require("./../assets/panne/panne05.png"),
-    require("./../assets/panne/panne06.png"),
-    require("./../assets/panne/panne07.png"),
-    require("./../assets/panne/panne08.png"),
+    require("./../assets/panne/panne01.png"),
+    require("./../assets/panne/panne02.png"),
+    require("./../assets/panne/panne03.png"),
+    require("./../assets/panne/panne04.png"),
+
   ],
   shrimp: [
     require("./../assets/shrimp/shrimp01.png"),

@@ -20,6 +20,8 @@ import ModalNotification from "./modals/ModalNotification";
 import ModalNotificationError from "./modals/ModalNotificationError";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import * as Location from "expo-location";
+
 const CELL_COUNT = 6;
 
 interface props {
@@ -44,10 +46,24 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
-
+  const [LocationPermission, setLocationPermission] = useState<Boolean>();
   const navigation: any = React.useContext(NavigationContext);
 
+  async function getLocation() {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+
+    if (status !== "granted") {
+      console.log("Permission to access location was denied");
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   useEffect(() => {
+    getLocation().then((response) => {
+      setLocationPermission(response);
+    });
     const confirmedCode = () => {
       setShowLoading(false);
       if (value.length > 5) {
@@ -57,13 +73,13 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
           .then((response) => {
             if (response.status == 500) {
               setNetworkError(true);
-              setScreenRedirection("VerificationCode")
+              setScreenRedirection("VerificationCode");
               return;
             }
             if (response.status == 200) {
               onSocketConnect();
 
-              setShowSuccess(true);
+              // setShowSuccess(true);
               saveToSecureStorage("phoneNumber", phoneNumber);
               saveToSecureStorage("publicKey", response.content.publicKey);
               saveToSecureStorage("privateKey", response.content.privateKey);
@@ -84,7 +100,11 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
                 );
               }
               setValue("");
-              navigation.navigate("Autorisation");
+              if (LocationPermission) {
+                navigation.navigate("DrawerNavigation");
+              } else {
+                navigation.navigate("Autorisation");
+              }
             } else {
               setShowError(true);
               setValue("");

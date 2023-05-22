@@ -4,20 +4,19 @@
     "slug": "pizza-app-mobile-client",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/LogoApp.png",
-    "resizeMode": "contain",
+    "icon": "./assets/runner-icon-andriod.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.gif",
-      "resizeMode": "contain",
+      "image": "./assets/BackgroundImage.png",
+      "resizeMode": "cover",
       "backgroundColor": "#ffffff",
       "android": {
-        "image": "./assets/splash.gif",
-        "resizeMode": "contain",
+        "image": "./assets/BackgroundImage.png",
+        "resizeMode": "cover",
         "backgroundColor": "#ffffff"
       },
       "ios": {
-        "image": "./assets/splash.gif",
+        "image": "./assets/BackgroundImage.png",
         "resizeMode": "contain",
         "backgroundColor": "#ffffff"
       }
@@ -36,9 +35,13 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/LogoApp.png",
-        "backgroundColor": "#FFFFFF",
-        "resizeMode" : "contain"
+        "resizeMode" : "contain",
+        "backgroundColor": "#FFFFFF"
       },
+      "icon": "./assets/LogoApp.png",
+      "foregroundImage": "./assets/LogoApp.png",
+      "backgroundColor": "#FFFFFF",
+      "resizeMode" : "contain",
       "package": "com.imaxeam01.pizzaappmobileclient"
     },
     

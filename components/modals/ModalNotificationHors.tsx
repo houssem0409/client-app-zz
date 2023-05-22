@@ -27,14 +27,11 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
-  console.log("navigation ====>", navigation);
 
   const closeModal = () => {
     if (title == "Réseau") {
       getPizzaCatalogue()
         .then((response) => {
-          console.log(response);
-
           if (!response.success && response.status == 500) {
             return;
           } else {
@@ -73,8 +70,8 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
 
               case NavigationList.PROFILE_FORM_EDIT:
                 navigation.replace("RootPizzaCycle", { screen: "Home" });
-                case NavigationList.COMMANDES:
-                  navigation.replace("Commandes");
+              case NavigationList.COMMANDES:
+                navigation.replace("Commandes");
 
               default:
                 navigation.replace("RootPizzaCycle", { screen: "Home" });

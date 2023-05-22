@@ -59,10 +59,8 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
     (state: Storage) => state.entities.basketSlice.product
   );
   const handlePizzaSize = (value: any) => {
-    console.log("yess");
 
     if (value.size == "Small" && pizzaArray.length > 0 && Boolean(smallPizza)) {
-      console.log("small");
 
       const currentPizza = pizzaArray[0];
 

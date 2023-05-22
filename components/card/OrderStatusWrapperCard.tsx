@@ -338,18 +338,6 @@ const OrderStatusWrapperCard = ({
     typeof moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format("HH:mm")
   );
 
-  console.log(
-    "1",
-    confirmedStatus,
-    "2",
-    readyStatus,
-    "3",
-    pickedUp,
-    "4",
-    delivered,
-    LastStatus
-  );
-
   return (
     <View>
       {toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) ||
