@@ -48,7 +48,7 @@ function AppTextInputSpecial({
           styles.input,
           style,
           {
-            backgroundColor: themeColors.whiteColor,
+            backgroundColor: "#FDFDFD",
             color: themeColors.TextColor,
           },
         ]}
@@ -83,8 +83,13 @@ const styles = StyleSheet.create({
     textAlign: "left",
     height: 50,
     paddingLeft: 15,
-    borderRadius: 12,
+    // borderRadius: 12,
+    borderTopLeftRadius : 9,
+    borderBottomLeftRadius : 9,
+    borderBottomRightRadius : 9,
+    borderWidth : 1,
     fontSize: 16,
+    borderColor : "#F5F5F5"
   },
   iconStyle: {
     position: "absolute",

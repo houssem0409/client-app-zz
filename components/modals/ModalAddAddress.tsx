@@ -388,13 +388,11 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     borderRadius: 9,
-    backgroundColor: "red",
   },
   mapWrapper: {
     height: "100%",
     width: "100%",
     alignSelf: "center",
-    backgroundColor: "pink",
     marginTop: 90,
     borderRadius: 9,
     overflow: "hidden",

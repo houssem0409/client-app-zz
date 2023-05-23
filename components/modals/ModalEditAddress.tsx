@@ -21,15 +21,20 @@ import CloseIcon from "react-native-vector-icons/Ionicons";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
+import CirclePlusIcon from "react-native-vector-icons/Feather";
+
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
 }
 
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const store = useStore() as Store;
-  const { networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const [showSuccess, setShowSuccess] = useState<Boolean>(false);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState<Boolean>(false);
@@ -46,7 +51,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
-          setScreenRedirection("Home")
+          setScreenRedirection("Home");
 
           // setShowError(true);
           setErrorMessage(response?.message);
@@ -83,7 +88,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setLoading(false);
-          setScreenRedirection('Home');
+          setScreenRedirection("Home");
           setNetworkError(true);
           return;
         }
@@ -110,7 +115,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     updateAddress(id, { phoneNumber: phone }, token)
       .then((response) => {
         if (!response?.success && response.status == 500) {
-          setScreenRedirection("Home")
+          setScreenRedirection("Home");
           setNetworkError(true);
           setLoading(false);
           return;
@@ -222,7 +227,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               }}
             />
           </View>
-        ) : (
+        ) : listAddresses.length > 0 ? (
           <View style={[styles.container]}>
             <ListAddress
               data={listAddresses}
@@ -231,6 +236,23 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               doUpdateStatusAddress={doUpdateStatusAddress}
             />
           </View>
+        ) : (
+          <Pressable style={{height : "50%" , justifyContent : "center" , alignItems : "center"}}
+          onPress={() => setModelHiddenAddAddress(true)}
+          >
+            <AppText fontSize={22}>Ajouter une adresse</AppText>
+            <AnimatedLottieView
+            source={require("./../../assets/lottie-animations/AddAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "50%",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          />
+          </Pressable>
         )}
       </View>
 

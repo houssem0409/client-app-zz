@@ -8,7 +8,6 @@ import { BlurView } from "@react-native-community/blur";
 
 import IconCard from "../cards/iconCard/IconCard";
 
-
 import { PopUpButtonPropsType } from "../../utils/interfaces/PopUpButtonPropsType";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
@@ -62,14 +61,14 @@ const PopUp: React.FC<PopUpProps> = ({
       <BlurView
         blurType={"chromeMaterialLight"}
         style={styles.blurViewStyle}
-        blurAmount={100}
+        blurAmount={15}
         testID="blur-view-pop-up"
       />
 
       <View style={styles.container} testID="pop-up-content-container">
         <View style={[styles.closeIconContainer]}>
           <IconCard
-            iconName="close-circle"
+            iconName="close"
             color={"white"}
             onPress={onClosePress}
             size={phoneHeigth * 0.035}
@@ -78,33 +77,33 @@ const PopUp: React.FC<PopUpProps> = ({
         </View>
 
         <View style={styles.allModalContainer}>
-          <View style={styles.popUpIcon}>
+          {/* <View style={styles.popUpIcon}>
             <IconCard
               iconName={iconName}
               color={iconColor}
               size={(phoneHeigth + phoneHeigth) * 0.033}
               testID="pop-up-content-icon"
             />
-          </View>
+          </View> */}
           <View
             style={[
               styles.modalContainer,
               {
                 backgroundColor: themeColors.profileInputBgColor,
               },
-             {
+              {
                 borderColor: themeColors.grayBorderInput,
                 borderWidth: 2,
               },
             ]}
           >
             <AppText
-              fontSize={20}
+              fontSize={18}
               style={styles.titleStyle}
-              fontWeight={900}
+              fontWeight={700}
               testID="pop-up-title-text"
             >
-              {title.toUpperCase()}
+              {title}
             </AppText>
             <View
               style={styles.contentContainer}
@@ -214,12 +213,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 6,
     width: "94%",
-    minHeight: phoneHeigth * 0.1,
+    height: phoneHeigth * 0.45,
   },
   titleStyle: {
     textAlign: "center",
     paddingHorizontal: 40,
-    marginTop: phoneHeigth * 0.1,
+    marginTop: phoneHeigth * 0.03,
   },
   contentContainer: {
     marginTop: 20,

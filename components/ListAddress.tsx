@@ -8,7 +8,7 @@ import Address from "../utils/interfaces/Address";
 import { useState } from "react";
 import AppButton from "./Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-
+import CirclePlusIcon from "react-native-vector-icons/Feather";
 interface props {
   data: Address[];
   setModelHiddenAddAddress: (args: boolean) => void;
@@ -25,8 +25,7 @@ const ListAddress = ({
   const [selectedAddress, setSelectedAddress] = useState<string>();
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
-     
-      <View style={{ height: "70%", marginTop: 25 }}>
+      <View style={{ height: "85%", marginTop: 25 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View testID="data-count-test-id">
             {data?.length > 0 ? (
@@ -42,13 +41,23 @@ const ListAddress = ({
               <></>
             )}
             <View style={{ marginTop: 15 }}>
-              <AppText
-                fontSize={16}
-                fontWeight={400}
-                color={themeColors.TextColor}
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                }}
               >
-                Autre adresses
-              </AppText>
+                <AppText
+                  fontSize={16}
+                  fontWeight={400}
+                  color={themeColors.TextColor}
+                >
+                  Autre adresses
+                </AppText>
+                <Pressable onPress={() => setModelHiddenAddAddress(true)}>
+                  <CirclePlusIcon name="plus" size={30} />
+                </Pressable>
+              </View>
               {data?.length > 0 ? (
                 data.map(
                   (addr, index) =>
@@ -71,7 +80,7 @@ const ListAddress = ({
           </View>
         </ScrollView>
       </View>
-      <AppButton
+      {/* <AppButton
         // onPress={() => submitAddress()}
         onPress={() => setModelHiddenAddAddress(true)}
         title="Ajouter une adresse"
@@ -79,7 +88,7 @@ const ListAddress = ({
         fontSize={16}
         fontWeigth={600}
         textColor={themeColors.whiteColor}
-      />
+      /> */}
     </View>
   );
 };

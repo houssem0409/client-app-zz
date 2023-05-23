@@ -18,6 +18,9 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { useSelector } from "react-redux";
 import AnimatedLottieView from "lottie-react-native";
+import MapViewDirections from "react-native-maps-directions";
+import { themeColors } from "../utils/Theme/Colors";
+
 const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
@@ -41,10 +44,14 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
-   const [loading , setLoading] = useState(false)
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
+  const [loading, setLoading] = useState(false);
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
@@ -52,33 +59,33 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     longitudeDelta: 0.0421,
   });
   const handleSheetChanges = useCallback((index: number) => {}, []);
-  
+
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
 
   const doGetAllStores = () => {
-    setLoading(true)
+    setLoading(true);
     getAllStores()
       .then((response) => {
-        if(response.status == 500){
-          setLoading(false)
-          setScreenRedirection("PizzaStore")
-          setNetworkError(true)
-          return
+        if (response.status == 500) {
+          setLoading(false);
+          setScreenRedirection("PizzaStore");
+          setNetworkError(true);
+          return;
         }
-        if(!response.success){
-          setLoading(false)
-          setError(true)
-          return
+        if (!response.success) {
+          setLoading(false);
+          setError(true);
+          return;
         }
         if (response.success) {
-          setLoading(false)
+          setLoading(false);
           setStoreList(response.content);
           setSuccess(true);
         }
       })
       .catch((error) => {
-        setLoading(false)
-        
+        setLoading(false);
+
         console.log(error);
       });
   };
@@ -101,6 +108,22 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const CurrentLocation = useSelector(
     (state: Storage) => state.entities.locationSlice.user
   );
+
+  const originPlace = () => {
+    if (Boolean(addressSelected?.name)) {
+      const org = {
+        latitude: addressSelected.latitude,
+        longitude: addressSelected.longtitude,
+      };
+      return org;
+    } else if (Boolean(CurrentLocation?.latitude)) {
+      const orgCurrent = {
+        latitude: CurrentLocation.latitude,
+        longitude: CurrentLocation.longtitude,
+      };
+      return orgCurrent;
+    }
+  };
   const coordinatesTrack = (currentStore: any) => {
     if (Boolean(addressSelected?.name)) {
       return [
@@ -157,6 +180,23 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                 storeList.map((store, index) => {
                   return (
                     <View key={index}>
+                      <MapViewDirections
+                        origin={originPlace()}
+                        destination={{latitude : store?.store?.adresses?.latitude , longitude : store?.store?.adresses?.longtitude}}
+                        apikey="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"
+                        strokeWidth={3}
+                        strokeColor="#0E7EC2"
+                        mode="DRIVING"
+                        optimizeWaypoints={true}
+                        resetOnChange={true}
+                        precision={"high"}
+                        splitWaypoints={true}
+                        tappable={true}
+                        geodesic={true}
+                        language="fr"
+                        timePrecision="now"
+                        region="Tunisia"
+                      />
                       <Marker
                         key={index}
                         coordinate={{
@@ -177,11 +217,11 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                           }}
                         />
                       </Marker>
-                      <Polyline
+                      {/* <Polyline
                         coordinates={coordinatesTrack(store)}
                         strokeWidth={4}
                         strokeColor="#edaabb"
-                      />
+                      /> */}
                     </View>
                   );
                 })
@@ -207,38 +247,35 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.5%" }}
       >
         {loading ? (
-              <AnimatedLottieView
-              source={require("./../assets/lottie-animations/LoadingAnimation.json")}
-              autoPlay
-              loop
-              style={{
-                alignSelf: "center",
-                width: "50%",
-                height: "60%",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            />
-        ): (
-
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {storeList.length > 0 ? (
-            storeList?.map((currentStore: CStore, index: any) => (
-              <View testID="Stores-container-test-id" key={index}>
-                <CardStore
-                  currentStore={currentStore}
-                  setInitialRegionMap={setInitialRegionMap}
-                />
-              </View>
-            ))
-          ) : (
-            <></>
-          )}
-        </ScrollView>
+          <AnimatedLottieView
+            source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "50%",
+              height: "60%",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          />
+        ) : (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {storeList.length > 0 ? (
+              storeList?.map((currentStore: CStore, index: any) => (
+                <View testID="Stores-container-test-id" key={index}>
+                  <CardStore
+                    currentStore={currentStore}
+                    setInitialRegionMap={setInitialRegionMap}
+                  />
+                </View>
+              ))
+            ) : (
+              <></>
+            )}
+          </ScrollView>
         )}
       </BottomSheet>
-
-  
     </View>
   );
 };

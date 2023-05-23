@@ -74,6 +74,7 @@ const WalletScreen = () => {
         onPress={handleShowNotifClick}
         style={{ textAlign: "center", marginTop: "10%" }}
         fontSize={18}
+        fontWeight={400}
       >
         Solde
       </AppText>
@@ -81,13 +82,22 @@ const WalletScreen = () => {
       <View style={styles.walletDetailsContainer}>
         <View style={styles.walletMoneyContainer}>
           <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
-            {convertToShortNumber(walletSold)}
+            <AppText fontSize={72} fontWeight={600}>
+              {convertToShortNumber(walletSold).split(".")[0]}
+              <AppText fontSize={50} fontWeight={500}>
+                ,{convertToShortNumber(walletSold).split(".")[1].substring(0)}{" "}
+              </AppText>
+            </AppText>
           </AppText>
           <AppText fontWeight={600} fontSize={30}>
             DT
           </AppText>
         </View>
-        <AppText fontWeight={400} fontSize={14} style={styles.walletDescriptionTextStyle}>
+        <AppText
+          fontWeight={400}
+          fontSize={14}
+          style={styles.walletDescriptionTextStyle}
+        >
           Vous pouvez recharger ou transférer vos crédits ici
         </AppText>
       </View>
@@ -145,7 +155,7 @@ const styles = StyleSheet.create({
   walletDescriptionTextStyle: {
     textAlign: "center",
     marginVertical: 15,
-    width : "50%"
+    width: "50%",
   },
   walletDetailsContainer: {
     flex: 1,
@@ -165,7 +175,7 @@ const styles = StyleSheet.create({
     width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
-    borderRadius: 5,
+    borderRadius: 9,
     color: "black",
     marginTop: 10,
     alignItems: "center",

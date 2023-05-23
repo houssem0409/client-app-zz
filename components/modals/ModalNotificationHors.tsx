@@ -40,41 +40,41 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
 
             switch (screenRedirection) {
               case NavigationList.AUTORISATION:
-                navigation.replace("Autorisation");
+                navigation.navigate("Autorisation");
               case NavigationList.HOME:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PIZZA_SIZE:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PIZZA_TOPPING:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PIZZA_ORDER:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PANIER_HOME:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PROFILE:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PROFILE_FORM_EDIT:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PROFILE_FORM_EDIT:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PROFILE_FORM_EDIT:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
               case NavigationList.PROFILE_FORM_EDIT:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
               case NavigationList.COMMANDES:
-                navigation.replace("Commandes");
+                navigation.navigate("Commandes");
 
               default:
-                navigation.replace("RootPizzaCycle", { screen: "Home" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
             }
           }
         })

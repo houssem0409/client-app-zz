@@ -117,13 +117,10 @@ function SendFundsScreen({
 
                 {showConfirmPopUp && isValid && (
                   <PopUp
-                    iconProps={{
-                      iconName: "alert",
-                      iconColor: themeColors.primaryColor,
-                    }}
+                    iconProps={{}}
                     visible={true}
                     onClosePress={hideConfirmPopUp}
-                    title="Attention !"
+                    title="Transfert"
                   >
                     <ConfirmSendFundsPopUp
                       contactsFromSelector={contactsFromSelector}
@@ -149,18 +146,6 @@ function SendFundsScreen({
                     <View testID="input-container">
                       {editable ? (
                         <>
-                          <AppText
-                            fontSize={18}
-                            fontWeight={600}
-                            style={{ textAlign: "center" }}
-                            color={themeColors.primaryColor}
-                          >
-                            {contactsFromSelector?.find(
-                              (c) =>
-                                c?.publicKey?.toString() ===
-                                values?.storeAddress?.toString()
-                            )?.name ?? ""}
-                          </AppText>
                           <View style={styles.textInputContainer}>
                             <TextInput
                               placeholder="0.0"
@@ -214,10 +199,50 @@ function SendFundsScreen({
                           </AppText>
                         </View>
                       )}
-
-                      <AppText style={styles.recieverTextStyle} fontWeight={400} fontSize={16}>
-                        Récepteur
-                      </AppText>
+                      <View
+                        style={{
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          alignItems: "flex-end",
+                        }}
+                      >
+                        <AppText
+                          style={styles.recieverTextStyle}
+                          fontWeight={400}
+                          fontSize={16}
+                        >
+                          Récepteur
+                        </AppText>
+                        {Boolean(
+                          contactsFromSelector?.find(
+                            (c) =>
+                              c?.publicKey?.toString() ===
+                              values?.storeAddress?.toString()
+                          )?.name
+                        ) ? (
+                          <AppText
+                            style={{
+                              backgroundColor: "#E9E9E9",
+                              width: "20%",
+                              borderTopLeftRadius: 9,
+                              borderTopRightRadius: 9,
+                              textAlign: "center",
+                              justifyContent: "center",
+                            }}
+                            fontWeight={500}
+                            fontSize={18}
+                            color="#1EA182"
+                          >
+                            {contactsFromSelector?.find(
+                              (c) =>
+                                c?.publicKey?.toString() ===
+                                values?.storeAddress?.toString()
+                            )?.name ?? ""}
+                          </AppText>
+                        ) : (
+                          <></>
+                        )}
+                      </View>
 
                       <View style={styles.codeInputContainer}>
                         <AppTextInputSpecial
@@ -239,11 +264,11 @@ function SendFundsScreen({
                               },
                             values.storeAddress && values.storeAddress.length
                               ? {
-                                  borderColor: themeColors.TextColor,
+                                  borderColor: "#F5F5F5",
                                   borderWidth: 1,
                                 }
                               : {
-                                  borderColor: themeColors.grayBorderInput,
+                                  borderColor: "#F5F5F5",
                                   borderWidth: 1,
                                 },
                           ]}
@@ -340,7 +365,9 @@ function SendFundsScreen({
                     </View>
 
                     <View style={styles.recentScannedTextStyle}>
-                      <AppText fontWeight={400} fontSize={16}>Mes Contacts</AppText>
+                      <AppText fontWeight={400} fontSize={16}>
+                        Mes Contacts
+                      </AppText>
                     </View>
                     <ContactList />
                   </View>
@@ -352,6 +379,8 @@ function SendFundsScreen({
                     title="Transférer"
                     textColor={themeColors.whiteColor}
                     onPress={handleSubmit}
+                    fontSize={14}
+                    fontWeigth={600}
                   />
                 </View>
               </>
@@ -387,7 +416,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   codeInputContainer: {
-    marginTop: 10,
+    paddingBottom: 10,
   },
   recentScannedTextStyle: {
     marginTop: 15,
@@ -440,6 +469,7 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     color: "black",
     alignItems: "center",
+  
   },
 });
 

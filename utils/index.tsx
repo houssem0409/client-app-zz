@@ -96,7 +96,7 @@ export function totalPricePickup(ProductListState: Pizza[]) {
     total = total + totalPizza;
   });
 
-  return total;
+  return total.toFixed(3);
 }
 export function OnepizzaPriceCaluculate(prod: Product) {
   if (!prod.ingrediant) {

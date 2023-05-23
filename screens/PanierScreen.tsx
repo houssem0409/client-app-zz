@@ -352,7 +352,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     }
   };
-console.log("profileInfo?.phoneNumber" , profileInfo?.phoneNumber);
 
   const addOrderWithOutWallet = async () => {
     const token = await getFromSecureStorage("token");

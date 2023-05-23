@@ -73,13 +73,13 @@ function RecieveFundsScreen(): React.ReactElement {
           scrollEnabled={false}
         >
           <View style={styles.titleTextContainer}>
-            <AppText style={styles.textCenter}>
+            <AppText fontSize={14} fontWeight={400} style={styles.textCenter}>
               Laissez le caissier scanner votre code QR après avoir payé au
               magasin .
             </AppText>
-            <AppText fontSize={12} style={styles.textCenter}>
+            {/* <AppText fontSize={14} fontWeight={400} style={styles.textCenter}>
               pour le prototype merci d'appuyer sur le code qr
-            </AppText>
+            </AppText> */}
           </View>
           <View style={styles.codeQrContainer}>
             <QRCode
@@ -122,6 +122,7 @@ function RecieveFundsScreen(): React.ReactElement {
             },
           ]}
           onPress={handleCreditCardPress}
+          disabled={true}
         >
           <AppText fontSize={16}>Credit Card</AppText>
           <View style={styles.imagesContainer}>
