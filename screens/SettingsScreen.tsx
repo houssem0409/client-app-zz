@@ -120,8 +120,13 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               justifyContent: "flex-end",
               flex: 1,
             }}
-            onPress={() =>
-              navigation.navigate("RootPizzaCycle", { screen: "Home" })
+            onPress={() =>{
+              sellingType == "delivery" ?
+
+              navigation.navigate("RootPizzaCycle", { screen: "Home" }):
+              navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" })
+            }
+
             }
           >
             <IconBack name="chevron-left" size={24} />

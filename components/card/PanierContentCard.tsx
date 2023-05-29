@@ -19,7 +19,12 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
 
   return (
     <View
-      style={{ height: "100%", width : "100%", justifyContent: "center", alignItems: "center" }}
+      style={{
+        height: "100%",
+        width: "100%",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
     >
       <ScrollView
         testID="items-wrapper-id"
@@ -46,7 +51,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
           >
             Delivery{" "}
           </AppText>
-          <AppText
+          {/* <AppText
             fontSize={16}
             fontWeight={600}
             style={styles.deliveryPriceText}
@@ -54,7 +59,64 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
           >
             {deliveryDistance > 7 ? 7 : 3}
             dt
-          </AppText>
+          </AppText> */}
+          {deliveryDistance > 7 ? (
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "center",
+              }}
+            >
+              <View
+                style={{
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <AppText fontSize={16} fontWeight={600}>
+                  7
+                  <AppText fontSize={12} fontWeight={500}>
+                    , 000
+                  </AppText>
+                </AppText>
+              </View>
+              <AppText
+                fontSize={10}
+                fontWeight={600}
+                style={{ alignSelf: "flex-start" }}
+              >
+                DT
+              </AppText>
+            </View>
+          ) : (
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "center",
+              }}
+            >
+              <View
+                style={{
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <AppText fontSize={16} fontWeight={600}>
+                  3
+                  <AppText fontSize={12} fontWeight={500}>
+                    , 000
+                  </AppText>
+                </AppText>
+              </View>
+              <AppText
+                fontSize={10}
+                fontWeight={600}
+                style={{ alignSelf: "flex-start" }}
+              >
+                DT
+              </AppText>
+            </View>
+          )}
         </View>
       ) : (
         <></>
@@ -76,13 +138,31 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
         <AppText fontWeight={600} fontSize={16} testID="total">
           Totale
         </AppText>
-        <AppText fontWeight={600} fontSize={16} testID="totalvalue">
-          {sellingType == "delivery"
-            ? totalPrice(ProductListState , deliveryDistance)
-            : totalPricePickup(ProductListState)
-               }{" "}
-          DT
-        </AppText>
+        <View style={{ flexDirection: "row", justifyContent: "space-evenly" }}>
+          <View
+            style={{
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <AppText fontSize={16} fontWeight={600}>
+              {totalPrice(ProductListState, deliveryDistance).split(".")[0]}
+              <AppText fontSize={12} fontWeight={500}>
+                ,
+                {totalPrice(ProductListState, deliveryDistance)
+                  .split(".")[1]
+                  .substring(0, 3)}{" "}
+              </AppText>
+            </AppText>
+          </View>
+          <AppText
+            fontSize={10}
+            fontWeight={600}
+            style={{ alignSelf: "flex-start" }}
+          >
+            DT
+          </AppText>
+        </View>
       </View>
     </View>
   );

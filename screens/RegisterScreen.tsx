@@ -24,6 +24,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import ModalNotification from "../components/modals/ModalNotification";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import AnimatedLottieView from "lottie-react-native";
 const data = [{ address: "dfgtgtdgtdg", selcted: true }];
 interface dataProps {
   phoneNumber: string;
@@ -34,6 +35,7 @@ function RegisterScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
+  const [loading, setLoading] = useState(false);
   const {
     sellingType,
     networkError,
@@ -43,23 +45,30 @@ function RegisterScreen(): React.ReactElement {
   } = React.useContext(TodoContext) as TodoContextType;
   const doAddProfileInfo = async (data: dataProps) => {
     const token = await getFromSecureStorage("token");
-
+    setLoading(true);
     addInfoProfile(data, token)
       .then((response) => {
         if (response.status == 500) {
-          setScreenRedirection("Register")
+          setLoading(false);
+
+          setScreenRedirection("Register");
           setNetworkError(true);
           return;
         }
         if (!response.success) {
+          setLoading(false);
+
           setShowError(true);
           return;
         }
         if (response.success) {
+          setLoading(false);
+
           setShowSuccess(true);
         }
       })
       .catch((error) => {
+        setLoading(false);
         console.log(error.message);
       });
   };
@@ -98,7 +107,7 @@ function RegisterScreen(): React.ReactElement {
             >
               <AppText
                 fontSize={16}
-                fontWeight={500}
+                fontWeight={400}
                 style={{ alignSelf: "center" }}
               >
                 Passer
@@ -247,17 +256,32 @@ function RegisterScreen(): React.ReactElement {
                         justifyContent: "center",
                       }}
                     >
-                      <AppButton
-                        testID="submit-button-test-id"
-                        onPress={() => handleSubmit()}
-                        title={"Terminer"}
-                        color={themeColors.btnGreen}
-                        textColor={themeColors.whiteColor}
-                        fontSize={20}
-                        fontWeigth="700"
-                        style={styles.sauvegardecontainer}
-                        width="49%"
-                      />
+                      {loading ? (
+                        <AnimatedLottieView
+                          source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                          autoPlay
+                          loop
+                          style={{
+                            alignSelf: "center",
+                            width: "50%",
+                            height: "60%",
+                            justifyContent: "center",
+                            alignItems: "center",
+                          }}
+                        />
+                      ) : (
+                        <AppButton
+                          testID="submit-button-test-id"
+                          onPress={() => handleSubmit()}
+                          title={"Terminer"}
+                          color={themeColors.btnGreen}
+                          textColor={themeColors.whiteColor}
+                          fontSize={16}
+                          fontWeigth={600}
+                          style={styles.sauvegardecontainer}
+                          width="49%"
+                        />
+                      )}
                     </View>
                   </View>
                 )}
@@ -369,7 +393,7 @@ const styles = StyleSheet.create({
     height: 480,
   },
   sauvegardecontainer: {
-    height: WINDOW_HEIGHT * 0.075,
+    height: WINDOW_HEIGHT * 0.065,
     width: "90%",
     borderStyle: "solid",
     borderRadius: 10,

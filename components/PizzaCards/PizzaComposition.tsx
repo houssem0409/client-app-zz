@@ -278,6 +278,21 @@ const PizzaComposition = () => {
       ) : (
         <></>
       )}
+        {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Tomate" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.tomate}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
     </View>
   );
 };

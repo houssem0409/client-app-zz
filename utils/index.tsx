@@ -112,7 +112,7 @@ export function OnepizzaZZPriceCaluculate(prod: any) {
   if (!prod?.toppings) {
     return prod.quantity * prod?.doughPrice;
   }
-  let total: number = prod?.doughPrice;
+  let total: any = prod?.doughPrice;
   prod?.toppings.map((ing: any) => {
     total = total + ing?.price * ing?.quantity;
   });
@@ -233,8 +233,6 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/Poivre.png");
     case "Champinion":
       return require("./../assets/Champinion.png");
-    case "Munster":
-      return require("./../assets/cheeseCarre.png");
     case "Chawarma":
       return require("./../assets/Chawarma.png");
     case "Scalope":
@@ -255,8 +253,10 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/moule.png");
     case "Shrimp":
       return require("./../assets/shrimp.png");
-    case "Tomato Sauce":
-      return require("./../assets/sauce-tomate.png");
+    case "Tomate":
+      return require("./../assets/tomato.png");
+      case "Munster":
+        return require("./../assets/munsterr.png");  
     default:
       return require("./../assets/Basillic.png");
   }

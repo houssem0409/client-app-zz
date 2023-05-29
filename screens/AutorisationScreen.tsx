@@ -89,7 +89,7 @@ function AutorisationScreen(): React.ReactElement {
     }
   }
   const passerClick = () => {
-    if (Boolean(profileInfo.Email)) {
+    if (Boolean(profileInfo?.Email)) {
       navigation.navigate("DrawerNavigation");
     } else {
       navigation.navigate("Register");

@@ -13,10 +13,15 @@ import { RadioButton } from "react-native-paper";
 interface props {
   setModePayement: (arg: boolean) => void;
   modePayement: boolean;
+  deliveryDistance: any;
 }
 
-const ModePayementCard = ({ setModePayement, modePayement }: props) => {
-  const [totalCoast, setTotalCoast] = useState<number>(0);
+const ModePayementCard = ({
+  setModePayement,
+  modePayement,
+  deliveryDistance,
+}: props) => {
+  const [totalCoast, setTotalCoast] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
   const [checked, setChecked] = React.useState("first");
 
@@ -29,7 +34,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   );
   useEffect(() => {
     if (state.length > 0) {
-      setTotalCoast(totalPrice(state));
+      setTotalCoast(totalPrice(state, deliveryDistance));
     }
   }, [state]);
 
@@ -39,7 +44,6 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
   const walletPay = () => {
     setModePayement(false);
   };
-  
 
   return (
     <View>
@@ -103,7 +107,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
               </AppText>
             </View>
             <View style={styles.iconContainer}>
-            <RadioButton
+              <RadioButton
                 value="first"
                 status={!modePayement ? "checked" : "unchecked"}
                 onPress={() => setChecked("first")}
@@ -136,11 +140,11 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             </AppText>
           </View>
           <View style={styles.iconContainer}>
-          <RadioButton
-                value="first"
-                status={modePayement ? "checked" : "unchecked"}
-                onPress={() => setChecked("first")}
-              />
+            <RadioButton
+              value="first"
+              status={modePayement ? "checked" : "unchecked"}
+              onPress={() => setChecked("first")}
+            />
           </View>
         </Pressable>
       </View>
@@ -158,7 +162,7 @@ const ModePayementCard = ({ setModePayement, modePayement }: props) => {
             name="exclamation"
             color="#FFDF9F"
             size={14}
-            style={{alignSelf : "center"}}
+            style={{ alignSelf: "center" }}
           />
           <AppText
             fontSize={12}

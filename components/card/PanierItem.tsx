@@ -91,16 +91,32 @@ const PanierItem = ({ prod }: CProd) => {
         </View>
 
         <View style={{ width: "50%" , justifyContent : "flex-end" }}>
-          <AppText
+        <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+          <View
             style={{
-              textAlign: "right",
+              justifyContent: "center",
+              alignItems: "center",
             }}
-            fontWeight={600}
-            fontSize={18}
-            testID="price-test-id"
           >
-            {OnepizzaZZPriceCaluculate(prod)} DT
+            <AppText fontSize={16} fontWeight={600}>
+              {OnepizzaZZPriceCaluculate(prod).split(".")[0]}
+              <AppText fontSize={12} fontWeight={500}>
+                ,
+                {OnepizzaZZPriceCaluculate(prod)
+                  .split(".")[1]
+                  .substring(0, 3)}{" "}
+              </AppText>
+            </AppText>
+          </View>
+          <AppText
+            fontSize={10}
+            fontWeight={600}
+            style={{ alignSelf: "flex-start" }}
+          >
+            DT
           </AppText>
+        </View>
+         
           <View style={styles.quantityView}>
             <MinusImg onPress={() => doDecreaseQuantity()} />
             <AppText

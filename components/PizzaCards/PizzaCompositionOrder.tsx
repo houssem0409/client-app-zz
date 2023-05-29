@@ -21,7 +21,7 @@ const PizzaCompositionOrder = () => {
         style={[{ resizeMode: "contain" }, styles.pizza]}
         source={require("./../../assets/Bread_1.png")}
       />
-      {state.length > 0 ? (
+     {state.length > 0 ? (
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Munster" &&
@@ -29,7 +29,7 @@ const PizzaCompositionOrder = () => {
               <Ingredients
                 key={index}
                 zIndex={ing.quantity}
-                assets={assets.cheese}
+                assets={assets. Munster}
               />
             )
         )
@@ -236,7 +236,7 @@ const PizzaCompositionOrder = () => {
       {state.length > 0 ? (
         state[0].toppings.map(
           (ing: Topping, index: any) =>
-            ing.toppingName == "Gruyére" &&
+            ing.toppingName == "Gruyère" &&
             ing.quantity > 0 && (
               <Ingredients
                 key={index}
@@ -272,6 +272,21 @@ const PizzaCompositionOrder = () => {
                 key={index}
                 zIndex={ing.quantity}
                 assets={assets.Blue}
+              />
+            )
+        )
+      ) : (
+        <></>
+      )}
+        {state.length > 0 ? (
+        state[0].toppings.map(
+          (ing: Topping, index: any) =>
+            ing.toppingName == "Tomate" &&
+            ing.quantity > 0 && (
+              <Ingredients
+                key={index}
+                zIndex={ing.quantity}
+                assets={assets.tomate}
               />
             )
         )

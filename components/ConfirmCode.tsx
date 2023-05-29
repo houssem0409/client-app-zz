@@ -61,9 +61,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
   }
 
   useEffect(() => {
-    getLocation().then((response) => {
-      setLocationPermission(response);
-    });
+
     const confirmedCode = () => {
       setShowLoading(false);
       if (value.length > 5) {
@@ -78,8 +76,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
             }
             if (response.status == 200) {
               onSocketConnect();
-
-              // setShowSuccess(true);
               saveToSecureStorage("phoneNumber", phoneNumber);
               saveToSecureStorage("publicKey", response.content.publicKey);
               saveToSecureStorage("privateKey", response.content.privateKey);
@@ -100,11 +96,13 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
                 );
               }
               setValue("");
-              if (LocationPermission) {
-                navigation.navigate("DrawerNavigation");
-              } else {
-                navigation.navigate("Autorisation");
-              }
+              getLocation().then((response) => {
+                if (response) {
+                  navigation.navigate("DrawerNavigation");
+                } else {
+                  navigation.navigate("Autorisation");
+                }
+              });
             } else {
               setShowError(true);
               setValue("");

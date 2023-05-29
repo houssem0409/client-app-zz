@@ -114,7 +114,10 @@ const Facture = ({ order, setModalHidden }: any) => {
   };
   return (
     <View style={[styles.container]}>
-      <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" , padding : 5 }}>
+      <View
+        testID="close-btn-test-id"
+        style={{ alignSelf: "flex-end", padding: 5 }}
+      >
         <Pressable onPress={() => setModalHidden(false)}>
           <CloseIcon name="close" size={22} />
         </Pressable>
@@ -126,8 +129,7 @@ const Facture = ({ order, setModalHidden }: any) => {
           flexDirection: "row",
           justifyContent: "space-between",
           marginTop: 25,
-          paddingHorizontal : 10 
-
+          paddingHorizontal: 10,
         }}
       >
         <AppText
@@ -175,9 +177,34 @@ const Facture = ({ order, setModalHidden }: any) => {
               <AppText fontSize={18} fontWeight={400}>
                 Livraison
               </AppText>
-              <AppText fontSize={20} fontWeight={400}>
-                {order?.order?.Order?.deliveryFees}.000
-              </AppText>
+              <View
+                style={{ flexDirection: "row", justifyContent: "flex-end" }}
+              >
+                <View
+                  style={{
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <AppText fontSize={16} fontWeight={600}>
+                    {order?.order?.Order?.deliveryFees.toFixed(3).split(".")[0]}
+                    <AppText fontSize={12} fontWeight={500}>
+                      ,
+                      {order?.order?.Order?.deliveryFees
+                        .toFixed(3)
+                        .split(".")[1]
+                        .substring(0, 3)}{" "}
+                    </AppText>
+                  </AppText>
+                </View>
+                <AppText
+                  fontSize={10}
+                  fontWeight={600}
+                  style={{ alignSelf: "flex-start" }}
+                >
+                  DT
+                </AppText>
+              </View>
             </View>
           </View>
         </ScrollView>
@@ -205,9 +232,33 @@ const Facture = ({ order, setModalHidden }: any) => {
           <AppText fontSize={18} fontWeight={600}>
             Total
           </AppText>
-          <AppText testID="total-test-id" fontSize={18} fontWeight={600}>
-            {order?.order?.Order?.totalCost.toFixed(3)} DT
-          </AppText>
+          <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+            <View
+              style={{
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <AppText fontSize={16} fontWeight={600}>
+                {order?.order?.Order?.totalCost.toFixed(3).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,
+                  {order?.order?.Order?.totalCost
+                    .toFixed(3)
+                    .split(".")[1]
+                    .substring(0, 3)}{" "}
+                </AppText>
+              </AppText>
+            </View>
+            <AppText
+              fontSize={10}
+              fontWeight={600}
+              style={{ alignSelf: "flex-start" }}
+            >
+              DT
+            </AppText>
+          </View>
+          
         </View>
         <View
           style={{

@@ -109,10 +109,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   );
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
-  const getStatusAccount = async (): Promise<string> => {
-    const data = await getFromSecureStorage("accountStatus");
-    return data;
-  };
+
 
   const status = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -604,6 +601,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                           <ModePayementCard
                             setModePayement={setModePayement}
                             modePayement={modePayement}
+                            deliveryDistance={distanceToStore}
+
                           />
                         </View>
                         <View
@@ -729,9 +728,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     <AppButton
                       testID="submit-button-test-id"
                       onPress={() =>
-                        navigation.navigate("RootPizzaCycle", {
-                          screen: "Home",
-                        })
+                        sellingType == "delivery"
+                        ? navigation.navigate("RootPizzaCycle", { screen: "Home" })
+                        : navigation.navigate("RootPizzaCycle", {
+                            screen: "PizzaStore",
+                          })
                       }
                       title={"Commander"}
                       color={themeColors.primaryColor}

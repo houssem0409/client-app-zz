@@ -3,7 +3,7 @@ import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 
 interface CIng {
-  ing : Topping
+  ing: Topping;
 }
 const IngrediantFactureItem = ({ ing }: CIng) => {
   return (
@@ -19,16 +19,51 @@ const IngrediantFactureItem = ({ ing }: CIng) => {
         {ing?.quantity} X {ing?.toppingName}
       </AppText>
       {ing?.price.toString().includes(".") ? (
-
-      <AppText testID="price-test-id" fontSize={20} fontWeight={400}>
-        {ing?.price}00
-      </AppText>
-
-      ): (
-        <AppText testID="price-test-id" fontSize={20} fontWeight={400}>
-        {ing?.price}.000
-      </AppText>
-        
+        <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+          <View
+            style={{
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <AppText fontSize={16} fontWeight={600}>
+              {ing?.price.toFixed(3).split(".")[0]}
+              <AppText fontSize={12} fontWeight={500}>
+                ,{ing?.price.toFixed(3).split(".")[1].substring(0, 3)}{" "}
+              </AppText>
+            </AppText>
+          </View>
+          <AppText
+            fontSize={10}
+            fontWeight={600}
+            style={{ alignSelf: "flex-start" }}
+          >
+            DT
+          </AppText>
+        </View>
+      ) : (
+        <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+          <View
+            style={{
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <AppText fontSize={16} fontWeight={600}>
+              {ing?.price.toFixed(3).split(".")[0]}
+              <AppText fontSize={12} fontWeight={500}>
+                ,{ing?.price.toFixed(3).split(".")[1].substring(0, 3)}{" "}
+              </AppText>
+            </AppText>
+          </View>
+          <AppText
+            fontSize={10}
+            fontWeight={600}
+            style={{ alignSelf: "flex-start" }}
+          >
+            DT
+          </AppText>
+        </View>
       )}
     </View>
   );

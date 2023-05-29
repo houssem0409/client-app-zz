@@ -1,6 +1,6 @@
 import React from "react";
 
-import { View, StyleSheet, Dimensions } from "react-native";
+import { View, StyleSheet, Dimensions, Pressable } from "react-native";
 
 import Modal from "react-native-modal";
 
@@ -111,50 +111,62 @@ const PopUp: React.FC<PopUpProps> = ({
             >
               {children}
             </View>
-          </View>
-
-          {buttonProps?.twoButtons ? (
-            <View style={styles.buttonsContainer}>
-              <AppButton
-                testID="pop-up-first-button"
-                withShadow={true}
+            {buttonProps?.twoButtons ? (
+              <View
                 style={{
-                  ...buttonProps?.twoButtons?.leftButton?.style,
+                  height: "40%",
+                  width: "100%",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  paddingHorizontal: 15,
                 }}
-                title={buttonProps?.twoButtons?.leftButton?.title}
-                color={buttonProps?.twoButtons?.leftButton?.color}
-                onPress={buttonProps?.twoButtons?.leftButton?.onPress}
-                textColor={buttonProps?.twoButtons?.leftButton?.textColor}
-                width={"49%"}
-              />
-              <AppButton
-                testID="pop-up-second-button"
-                width={"49%"}
-                withShadow={true}
-                style={{
-                  ...buttonProps?.twoButtons?.rightButton?.style,
-                }}
-                title={buttonProps?.twoButtons?.rightButton?.title}
-                color={buttonProps?.twoButtons?.rightButton?.color}
-                onPress={buttonProps?.twoButtons?.rightButton?.onPress}
-                textColor={buttonProps?.twoButtons?.rightButton?.textColor}
-              />
-            </View>
-          ) : (
-            buttonProps?.oneButton && (
-              <View style={styles.buttonsContainer}>
-                <AppButton
-                  testID="pop-up-one-button"
-                  withShadow={true}
-                  style={buttonProps.oneButton.style}
-                  title={buttonProps.oneButton.title}
-                  color={buttonProps.oneButton.color}
-                  onPress={buttonProps.oneButton.onPress}
-                  textColor={buttonProps.oneButton.textColor}
-                />
+              >
+                <Pressable
+                  style={{
+                    height: "45%",
+                    width: "45%",
+                    backgroundColor: "#F0F0F0",
+                    justifyContent: "center",
+                    borderRadius: 9,
+                  }}
+                  onPress={buttonProps?.twoButtons?.leftButton?.onPress}
+                >
+                  <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+                    Refuser
+                  </AppText>
+                </Pressable>
+                <Pressable
+                  onPress={buttonProps?.twoButtons?.rightButton?.onPress}
+                  style={{
+                    height: "45%",
+                    width: "45%",
+                    backgroundColor: themeColors.yellowGold,
+                    justifyContent: "center",
+                    borderRadius: 9,
+                  }}
+                >
+                  <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+                    Accepter
+                  </AppText>
+                </Pressable>
               </View>
-            )
-          )}
+            ) : (
+              buttonProps?.oneButton && (
+                <View style={styles.buttonsContainer}>
+                  <AppButton
+                    testID="pop-up-one-button"
+                    withShadow={true}
+                    style={buttonProps.oneButton.style}
+                    title={buttonProps.oneButton.title}
+                    color={buttonProps.oneButton.color}
+                    onPress={buttonProps.oneButton.onPress}
+                    textColor={buttonProps.oneButton.textColor}
+                  />
+                </View>
+              )
+            )}
+          </View>
         </View>
       </View>
     </Modal>
@@ -166,6 +178,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     marginTop: -40,
+    height: "20%",
   },
   modalStyle: {
     margin: 0,
@@ -213,7 +226,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 6,
     width: "94%",
-    height: phoneHeigth * 0.45,
+    // height: phoneHeigth * 0.45,
   },
   titleStyle: {
     textAlign: "center",
@@ -221,17 +234,17 @@ const styles = StyleSheet.create({
     marginTop: phoneHeigth * 0.03,
   },
   contentContainer: {
-    marginTop: 20,
+    // marginTop: 20,
     maxHeight: "62%",
     width: "94%",
     paddingHorizontal: 20,
-    paddingBottom: 20,
+    // paddingBottom: 20,
   },
   buttonsContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: "94%",
-    marginTop: 10,
+    // marginTop: 10,
     alignSelf: "center",
   },
 });

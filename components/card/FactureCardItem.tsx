@@ -31,9 +31,32 @@ const FactureCardItem = ({ pizza }: CPizza) => {
           <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
             prix de base
           </AppText>
-          <AppText fontSize={14} fontWeight={600} style={{ marginRight: 20 }}>
-            {pizza?.doughPrice}.000
+          <View style={{ flexDirection: "row", justifyContent: "flex-end" , paddingRight : 20 }}>
+          <View
+            style={{
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <AppText fontSize={16} fontWeight={600}>
+              {pizza?.doughPrice.toFixed(3).split(".")[0]}
+              <AppText fontSize={12} fontWeight={500}>
+                ,
+                {pizza?.doughPrice.toFixed(3)
+                  .split(".")[1]
+                  .substring(0, 3)}{" "}
+              </AppText>
+            </AppText>
+          </View>
+          <AppText
+            fontSize={10}
+            fontWeight={600}
+            style={{ alignSelf: "flex-start" }}
+          >
+            DT
           </AppText>
+        </View>
+       
         </View>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
           Topping :

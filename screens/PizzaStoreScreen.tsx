@@ -100,7 +100,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   };
   useEffect(() => {
     doGetAllStores();
-  }, [isFocused, networkError]);
+  }, [ ]);
 
   const addressSelected = useSelector(
     (state: Storage) => state.entities.addressSlice.address
@@ -151,8 +151,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       return [];
     }
   };
-  useEffect(() => {}, []);
 
+  
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
@@ -178,6 +178,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             <MapView style={styles.map} region={initialRegionMap}>
               {storeList.length > 0 ? (
                 storeList.map((store, index) => {
+                                    
                   return (
                     <View key={index}>
                       <MapViewDirections

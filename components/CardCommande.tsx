@@ -221,9 +221,37 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
                       )}
                     </View>
                     <View style={{}}>
-                      <AppText fontSize={16} fontWeight={600}>
-                        {prod.Price.toFixed(3)}
-                      </AppText>
+                      <View
+                        style={{
+                          flexDirection: "row",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <View
+                          style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                          }}
+                        >
+                          <AppText fontSize={16} fontWeight={600}>
+                            {prod.Price.toFixed(3).split(".")[0]}
+                            <AppText fontSize={12} fontWeight={500}>
+                              ,
+                              {prod.Price.toFixed(3)
+                                .split(".")[1]
+                                .substring(0, 3)}{" "}
+                            </AppText>
+                          </AppText>
+                        </View>
+                        <AppText
+                          fontSize={10}
+                          fontWeight={600}
+                          style={{ alignSelf: "flex-start" }}
+                        >
+                          DT
+                        </AppText>
+                      </View>
+                    
                     </View>
                   </View>
                 );
@@ -232,7 +260,11 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
               }
             })}
             <View
-              style={{ justifyContent: "space-between", flexDirection: "row"  , paddingHorizontal : 5 }}
+              style={{
+                justifyContent: "space-between",
+                flexDirection: "row",
+                paddingHorizontal: 5,
+              }}
             >
               <Pressable style={{}} onPress={() => showModalInvoiceAction()}>
                 <AppText
@@ -242,16 +274,39 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
                   style={{ textDecorationLine: "underline" }}
                 >
                   voir facture
-                  {/* {orderr?.orderLine[0]?.product.length > 3
-                  ? `${
-                      orderr?.orderLine[0]?.product.length - 3
-                    } autres commndes`
-                  : "voir details"} */}
                 </AppText>
               </Pressable>
-              <AppText style={{ textAlign: "right" }}>
-                Totale: {orderr?.totalCost.toFixed(3)}
-              </AppText>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                }}
+              >
+                <View
+                  style={{
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <AppText fontSize={16} fontWeight={600}>
+                    Totale: {orderr?.totalCost.toFixed(3).split(".")[0]}
+                    <AppText fontSize={12} fontWeight={500}>
+                      ,
+                      {orderr?.totalCost
+                        .toFixed(3)
+                        .split(".")[1]
+                        .substring(0, 3)}{" "}
+                    </AppText>
+                  </AppText>
+                </View>
+                <AppText
+                  fontSize={10}
+                  fontWeight={600}
+                  style={{ alignSelf: "flex-start" }}
+                >
+                  DT
+                </AppText>
+              </View>
             </View>
             <View
               style={{

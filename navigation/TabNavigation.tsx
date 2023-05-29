@@ -67,6 +67,8 @@ export default function TabNavigation() {
     }
   }, []);
 
+  console.log("seling ===>", sellingType);
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -88,22 +90,50 @@ export default function TabNavigation() {
       }}
       initialRouteName="RootPizzaCycle"
     >
-      <Tab.Screen
-        name="RootPizzaCycle"
-        component={RootPizzaCycle}
-        options={{
-          tabBarHideOnKeyboard: true,
-          tabBarLabelPosition: "beside-icon",
-          tabBarLabel: "Acceuil",
-          tabBarActiveTintColor:
-            sellingType == "delivery"
-              ? themeColors.btnGreen
-              : themeColors.primaryRedColor,
-          tabBarIcon: ({ color, size }) => (
-            <IconHome name="ios-home" color={color} size={26} />
-          ),
-        }}
-      />
+      {sellingType == "delivery" ? (
+        <Tab.Screen
+          name="RootPizzaCycle"
+          component={RootPizzaCycle}
+          options={{
+            tabBarHideOnKeyboard: true,
+            tabBarLabelPosition: "beside-icon",
+            tabBarLabel: "Acceuil",
+            tabBarActiveTintColor:
+              sellingType == "delivery"
+                ? themeColors.btnGreen
+                : themeColors.primaryRedColor,
+            tabBarIcon: ({ color, size }) => (
+              <IconHome name="ios-home" color={color} size={26} />
+            ),
+          }}
+        />
+      ) : (
+        <Tab.Screen
+          name="RootPizzaCycle"
+          component={RootPizzaCycle}
+          listeners={{
+            tabPress: (e) => {
+               e.preventDefault();
+              navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" });
+              // add your conditions here
+              // e.preventDefault(); // <-- this function blocks navigating to screen
+            },
+          }}
+          options={{
+            tabBarHideOnKeyboard: true,
+            tabBarLabelPosition: "beside-icon",
+            tabBarLabel: "Acceuil",
+            tabBarActiveTintColor:
+              sellingType == "delivery"
+                ? themeColors.btnGreen
+                : themeColors.primaryRedColor,
+            tabBarIcon: ({ color, size }) => (
+              <IconHome name="ios-home" color={color} size={26} />
+            ),
+          }}
+        />
+      )}
+
       <Tab.Screen
         name="RootTabPanierCycleHome"
         component={RootPanierCycle}

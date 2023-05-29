@@ -293,7 +293,7 @@ const DefaultPizzaCommande = ({
                     <AppText
                       fontSize={18}
                       fontWeight={600}
-                      style={{ width: 20, textAlign: "center" }}
+                      style={{ width : "50%", textAlign: "center" }}
                     >
                       {myQuantity}
                     </AppText>

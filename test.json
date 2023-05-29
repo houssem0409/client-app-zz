@@ -1,25 +1,32 @@
 {
-  "order": {
-    "Order": {
-      "Client": [],
-      "OrderType": "delivery",
-      "Status": "notAssigned",
-      "Store": [],
-      "createdAt": "2023-05-17T14:33:40.981Z",
-      "deliveredBy": "",
-      "deliveryFees": 7,
-      "estimatedDeliverytime": 21.016666666666666,
-      "id": "6464e5c405f444473fa520b2",
-      "isPaid": false,
-      "orderLine": [],
-      "orderNumber": "000188",
-      "totalCost": 59.3,
-      "updatedAt": "2023-05-17T14:33:40.981Z"
+  "Client": {
+    "FullName": "Houssem dallah",
+    "address": {
+      "latitude": 35.81441914065749,
+      "longtitude": 10.620663408190012,
+      "name": "J7C+WH2, Rue El Khalife El Maamoun, Sousse, "
     },
-    "Orderline": {
-      "id": "6464e5c405f444473fa520b2",
-      "orderNumber": "000188",
-      "product": []
-    }
-  }
+    "phoneNumber": "58621294"
+  },
+  "OrderType": "delivery",
+  "Status": "assigned",
+  "Store": {
+    "address": {
+      "latitude": 35.803013,
+      "longtitude": 10.603472,
+      "name": "sahloul 4 "
+    },
+    "name": "Pizza Store",
+    "phoneNumber": "55998877",
+    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1bp4nbaU29GGrJzXfqSIqLoDtASP7Y+kIu73Usthes9j1llvK9YEckwqLH7Kpa9x48dMGlgU7XPeOKZbJm1ipSGyeYE1rA17EMLSQSOP3lNvw89+NooSlcyCMm1u90ltHg74H9P6Jf36hSTmi6sf3z6DzmQXwUChHg2wgSXS6+1FEfZ4ZdptBvVl1twNgdl6yz1F0L5qSmEDeS5hVPZzVs5/FjZsc4B1javS7RV6k7TsAoV838yx9hkPju7rYsE3E7IMAgi2rpVuk2uQ50ATqy+dInbzXCVgL/ATkOm5btl/+9dMkDyWuVk3Ei7iqf0LwZ4yojfrz1KKST55MmDl/QIDAQAB"
+  },
+  "_id": "6474a33ebf6b24069dde5988",
+  "createdAt": "2023-05-29T13:06:06.400Z",
+  "deliveredBy": "20202020",
+  "deliveryFees": 3,
+  "estimatedDeliverytime": 7.816666666666666,
+  "isPaid": false,
+  "orderNumber": "000225",
+  "totalCost": 17.5,
+  "updatedAt": "2023-05-29T13:06:06.400Z"
 }

@@ -117,7 +117,7 @@ const ContactCards = ({
           }}
           visible={true}
           onClosePress={hideDeletePopUp}
-          title={"Delete Contact"}
+          title={"Supprimer Contact"}
         >
           <AppText style={{ textAlign: "center" }}>
             Êtes-vous sûr de vouloir supprimer le contact

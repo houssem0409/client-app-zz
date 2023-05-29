@@ -59,24 +59,21 @@ export function Root() {
   );
 }
 
-export const RootPizzaCycle = ({selling} : any) => {
+export const RootPizzaCycle = ({ selling }: any) => {
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
-  React.useContext(TodoContext) as TodoContextType;
+    React.useContext(TodoContext) as TodoContextType;
   const isFocused = useIsFocused();
-  const [initialRouteName , setInitialRouteName] = useState('Home')
+  const [initialRouteName, setInitialRouteName] = useState("Home");
 
   useEffect(() => {
-    if(sellingType == "delivery"){
-      setInitialRouteName("Home")
-    }else{
-      setInitialRouteName('PizzaStore')
+    if (sellingType == "delivery") {
+      setInitialRouteName("Home");
+    } else {
+      setInitialRouteName("PizzaStore");
     }
-    OrderStatus
   }, [isFocused]);
   return (
-    <StackInnerHome.Navigator 
-    
-    initialRouteName={initialRouteName}>
+    <StackInnerHome.Navigator initialRouteName={initialRouteName}>
       <StackInnerHome.Screen
         name="PizzaStore"
         component={PizzaStoreScreen}

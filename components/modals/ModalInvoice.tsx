@@ -120,7 +120,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
       <View style={[styles.container]}>
         <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
           <Pressable onPress={() => setModalHidden(false)}>
-            <CloseIcon name="close" size={22}/>
+            <CloseIcon name="close" size={22} />
           </Pressable>
         </View>
         <View
@@ -180,9 +180,38 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                 <AppText fontSize={18} fontWeight={400}>
                   Livraison
                 </AppText>
-                <AppText fontSize={20} fontWeight={400}>
-                  {order?.order?.Order?.deliveryFees}.000
-                </AppText>
+                <View
+                  style={{ flexDirection: "row", justifyContent: "flex-end" }}
+                >
+                  <View
+                    style={{
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <AppText fontSize={16} fontWeight={600}>
+                      {
+                        order?.order?.Order?.deliveryFees
+                          .toFixed(3)
+                          .split(".")[0]
+                      }
+                      <AppText fontSize={12} fontWeight={500}>
+                        ,
+                        {order?.order?.Order?.deliveryFees
+                          .toFixed(3)
+                          .split(".")[1]
+                          .substring(0, 3)}{" "}
+                      </AppText>
+                    </AppText>
+                  </View>
+                  <AppText
+                    fontSize={10}
+                    fontWeight={600}
+                    style={{ alignSelf: "flex-start" }}
+                  >
+                    DT
+                  </AppText>
+                </View>
               </View>
               <View
                 style={{
@@ -211,9 +240,40 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
           <AppText fontSize={18} fontWeight={600}>
             Total
           </AppText>
-          <AppText testID="total-test-id" fontSize={18} fontWeight={600}>
+          {/* <AppText testID="total-test-id" fontSize={18} fontWeight={600}>
             {order?.order?.Order?.totalCost.toFixed(3)} DT
-          </AppText>
+          </AppText> */}
+             <View
+                  style={{ flexDirection: "row", justifyContent: "flex-end" }}
+                >
+                  <View
+                    style={{
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <AppText fontSize={16} fontWeight={600}>
+                      {
+                        order?.order?.Order?.totalCost.toFixed(3)
+                          .split(".")[0]
+                      }
+                      <AppText fontSize={12} fontWeight={500}>
+                        ,
+                        {order?.order?.Order?.totalCost
+                          .toFixed(3)
+                          .split(".")[1]
+                          .substring(0, 3)}{" "}
+                      </AppText>
+                    </AppText>
+                  </View>
+                  <AppText
+                    fontSize={10}
+                    fontWeight={600}
+                    style={{ alignSelf: "flex-start" }}
+                  >
+                    DT
+                  </AppText>
+                </View>
         </View>
         <View
           style={{
@@ -248,7 +308,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     backgroundColor: "white",
     padding: 10,
-
   },
 
   moinsBtn: {

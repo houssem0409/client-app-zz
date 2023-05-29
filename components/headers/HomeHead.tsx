@@ -104,6 +104,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response) => {
+      
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -178,7 +179,7 @@ const HomeHead = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     }
 
     const location = await Location.getLastKnownPositionAsync({});
-
+     
     return location;
   }
 

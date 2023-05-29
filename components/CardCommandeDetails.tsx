@@ -222,9 +222,39 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
                       )}
                     </View>
                     <View style={{}}>
-                      <AppText fontSize={16} fontWeight={600}>
+                      <View
+                        style={{
+                          flexDirection: "row",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <View
+                          style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                          }}
+                        >
+                          <AppText fontSize={16} fontWeight={600}>
+                            {OnepizzaZZPriceCaluculate(prod).split(".")[0]}
+                            <AppText fontSize={12} fontWeight={500}>
+                              ,
+                              {OnepizzaZZPriceCaluculate(prod)
+                                .split(".")[1]
+                                .substring(0, 3)}{" "}
+                            </AppText>
+                          </AppText>
+                        </View>
+                        <AppText
+                          fontSize={10}
+                          fontWeight={600}
+                          style={{ alignSelf: "flex-start" }}
+                        >
+                          DT
+                        </AppText>
+                      </View>
+                      {/* <AppText fontSize={16} fontWeight={600}>
                         {OnepizzaZZPriceCaluculate(prod)}
-                      </AppText>
+                      </AppText> */}
                     </View>
                   </View>
                 );
@@ -233,7 +263,11 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
               }
             })}
             <View
-              style={{ justifyContent: "space-between", flexDirection: "row" ,  paddingHorizontal : 5 }}
+              style={{
+                justifyContent: "space-between",
+                flexDirection: "row",
+                paddingHorizontal: 5,
+              }}
             >
               <Pressable style={{}} onPress={() => showModalInvoiceAction()}>
                 <AppText
@@ -250,9 +284,40 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
                     : "voir details"} */}
                 </AppText>
               </Pressable>
-              <AppText style={{ textAlign: "right" }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                }}
+              >
+                <View
+                  style={{
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <AppText fontSize={16} fontWeight={600}>
+                    Totale: {orderr?.totalCost.toFixed(3).split(".")[0]}
+                    <AppText fontSize={12} fontWeight={500}>
+                      ,
+                      {orderr?.totalCost
+                        .toFixed(3)
+                        .split(".")[1]
+                        .substring(0, 3)}{" "}
+                    </AppText>
+                  </AppText>
+                </View>
+                <AppText
+                  fontSize={10}
+                  fontWeight={600}
+                  style={{ alignSelf: "flex-start" }}
+                >
+                  DT
+                </AppText>
+              </View>
+              {/* <AppText style={{ textAlign: "right" }}>
                 Totale: {orderr?.totalCost.toFixed(3)}
-              </AppText>
+              </AppText> */}
             </View>
             <View
               style={{
