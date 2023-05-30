@@ -1,6 +1,6 @@
 const walletSlice = {
   initialState: {
-    sold: 0,
+    sold: 0.000,
   },
   reducers: {
     setSolde: (dataSet, action) => {

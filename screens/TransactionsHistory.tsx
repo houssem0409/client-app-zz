@@ -67,7 +67,6 @@ const TransactionsHistory = (): JSX.Element => {
     });
   }, [page]);
 
-
   return (
     <View
       style={[
@@ -106,15 +105,25 @@ const TransactionsHistory = (): JSX.Element => {
             </AppText>
 
             <View style={styles.rowContainer}>
-              <AppText fontSize={16} fontWeight={600}>
-                {convertToShortNumber(walletSold).split(".")[0]}
-                <AppText fontSize={12} fontWeight={500}>
-                  ,
-                  {convertToShortNumber(walletSold)
-                    .split(".")[1]
-                    .substring(0, 3)}{" "}
+              {walletSold == 0 ? (
+                <AppText fontSize={16} fontWeight={600}>
+                  0
+                  <AppText fontSize={12} fontWeight={500}>
+                    ,000
+                  </AppText>
                 </AppText>
-              </AppText>
+              ) : (
+                <AppText fontSize={16} fontWeight={600}>
+                  {convertToShortNumber(walletSold).split(".")[0]}
+                  <AppText fontSize={12} fontWeight={500}>
+                    ,
+                    {convertToShortNumber(walletSold)
+                      .split(".")[1]
+                      .substring(0, 3)}{" "}
+                  </AppText>
+                </AppText>
+              )}
+
               <View style={styles.currencyContainer}>
                 <AppText fontSize={10} fontWeight={400}>
                   DT
@@ -149,11 +158,11 @@ const TransactionsHistory = (): JSX.Element => {
             ]}
           >
             <View style={styles.transactionDateAndFeesContainer}>
-            <AppText fontWeight={500} fontSize={16}>
-              {item?.type?.toUpperCase() === "SEND"
-                ? "Vous avez envoyé"
-                : "Vous avez reçu"}
-            </AppText>
+              <AppText fontWeight={500} fontSize={16}>
+                {item?.type?.toUpperCase() === "SEND"
+                  ? "Vous avez envoyé"
+                  : "Vous avez reçu"}
+              </AppText>
               <View style={styles.transactionDateAndFeesContainer}>
                 <AppText
                   fontSize={16}
@@ -193,7 +202,7 @@ const TransactionsHistory = (): JSX.Element => {
                 </View>
               </View>
             </View>
-           
+
             <AppText fontWeight={400} fontSize={14}>
               {item?.phoneNumber}
             </AppText>
@@ -205,11 +214,14 @@ const TransactionsHistory = (): JSX.Element => {
             ) : null}
             <View style={styles.transactionDateAndFeesContainer}>
               <View style={styles.rowContainer}>
-                <AppText fontSize={14} fontWeight={400} style={styles.timeStyle}>
+                <AppText
+                  fontSize={14}
+                  fontWeight={400}
+                  style={styles.timeStyle}
+                >
                   {moment(item?.CreationDate).format("DD/MM/YYYY HH:mm:ss")}
                 </AppText>
               </View>
-            
             </View>
           </View>
         )}
@@ -256,7 +268,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 0.8,
     marginBottom: 10,
-    backgroundColor : "#FFFBF6"
+    backgroundColor: "#FFFBF6",
   },
   notesStyle: {
     marginTop: 4,

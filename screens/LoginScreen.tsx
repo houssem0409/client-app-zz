@@ -1,24 +1,20 @@
 import React, { useEffect, useState } from "react";
 
-import {
-  View,
-  ImageBackground,
-  KeyboardAvoidingView,
-} from "react-native";
+import { View, ImageBackground, KeyboardAvoidingView } from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 
 function LoginScreen(): React.ReactElement {
   const [showLoading, setShowLoading] = useState<boolean>(false);
-//just to rebuild
+  //just to rebuild
   const navigation: any = React.useContext(NavigationContext);
 
   const state = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const isFocused = useIsFocused();
-  
+
   useEffect(() => {
     if (Boolean(state)) {
       navigation.navigate("DrawerNavigation");
@@ -45,6 +41,5 @@ function LoginScreen(): React.ReactElement {
     </ImageBackground>
   );
 }
-
 
 export default LoginScreen;

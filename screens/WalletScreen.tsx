@@ -40,7 +40,9 @@ const WalletScreen = () => {
       },
     });
   };
-
+  console.log("====================================");
+  console.log(walletSold);
+  console.log("====================================");
   function convertToShortNumber(num) {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(3) + "k";
@@ -78,14 +80,25 @@ const WalletScreen = () => {
 
       <View style={styles.walletDetailsContainer}>
         <View style={styles.walletMoneyContainer}>
-          <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
-            <AppText fontSize={72} fontWeight={600}>
-              {convertToShortNumber(walletSold).split(".")[0]}
-              <AppText fontSize={50} fontWeight={500}>
-                ,{convertToShortNumber(walletSold).split(".")[1].substring(0)}{" "}
+          {walletSold == 0 ? (
+            <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
+              <AppText fontSize={72} fontWeight={600}>
+                0
+                <AppText fontSize={50} fontWeight={500}>
+                  ,000
+                </AppText>
               </AppText>
             </AppText>
-          </AppText>
+          ) : (
+            <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
+              <AppText fontSize={72} fontWeight={600}>
+                {convertToShortNumber(walletSold).split(".")[0]}
+                <AppText fontSize={50} fontWeight={500}>
+                  ,{convertToShortNumber(walletSold).split(".")[1].substring(0)}{" "}
+                </AppText>
+              </AppText>
+            </AppText>
+          )}
           <AppText fontWeight={600} fontSize={30}>
             DT
           </AppText>

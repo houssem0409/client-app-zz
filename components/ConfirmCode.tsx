@@ -8,16 +8,17 @@ import {
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
 import Spinner from "react-native-loading-spinner-overlay/lib";
-import { verifCode } from "../services/User.service";
+import { getProfileInfo, verifCode } from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import { onSocketConnect } from "../utils/socket/socketEvents";
 import AppText from "./Buttons/AppText";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import * as Location from "expo-location";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 
 const CELL_COUNT = 6;
 
@@ -35,10 +36,9 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
     value,
     setValue,
   });
-  const {
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
 
@@ -52,6 +52,52 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
       return true;
     }
   }
+  const [profileInfo, setProfileInfo] = useState({
+    FullName: "",
+    phoneNumber: "",
+    Email: "",
+    adresses: [],
+  });
+
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
+
+  const doGetProfileInfo = async () => {
+    const phone = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    setLoading(true);
+    getProfileInfo(phone, token)
+      .then((response) => {
+        if (!response?.success && response.status == 500) {
+          setNetworkError(true);
+          setScreenRedirection("Autorisation");
+          setLoading(false);
+          return;
+        }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
+        if (response.success) {
+          setProfileInfo(response.content.client);
+          setLoading(false);
+          if (!Boolean(response.content.client.Email)) {
+            navigation.navigate("Register");
+          } else {
+            navigation.navigate("DrawerNavigation");
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+        setLoading(false);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   useEffect(() => {
     const confirmedCode = () => {
@@ -63,7 +109,7 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
           .then((response) => {
             if (response.status == 500) {
               setNetworkError(true);
-              setScreenRedirection("VerificationCode");
+              setScreenRedirection("VerficationCode");
               return;
             }
             if (response.status == 200) {
@@ -89,10 +135,10 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
               }
               setValue("");
               getLocation().then((response) => {
-                if (response) {
-                  navigation.navigate("DrawerNavigation");
-                } else {
+                if (!response) {
                   navigation.navigate("Autorisation");
+                } else {
+                  doGetProfileInfo();
                 }
               });
             } else {
@@ -109,6 +155,9 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
     };
     confirmedCode();
   }, [value]);
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
 
   return (
     <KeyboardAwareScrollView
