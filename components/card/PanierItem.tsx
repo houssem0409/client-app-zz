@@ -1,7 +1,5 @@
 import { View, StyleSheet } from "react-native";
 import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
-import { themeColors } from "../../utils/Theme/Colors";
-import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
 import MinusImg from "./../../assets/MinusIconCheese.svg";

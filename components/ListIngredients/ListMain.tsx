@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, ScrollView, Pressable } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 
 import MainIngredientCard from "../ingredients/MainIngredientCard";
 import { getListIngrediant } from "../../services/Ingrediant.service";
@@ -17,15 +17,11 @@ interface CProps {
 }
 const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListMeats, setNewListMeats] = useState<Topping[]>([]);
-  const [showError, setShowError] = useState<Boolean>(false);
-  const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const {
-    sellingType,
     networkError,
     setNetworkError,
-    screenRedirection,
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const doGetListCheese = () => {
@@ -55,8 +51,6 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
       })
       .catch((error) => {
         setLoading(false);
-        setShowError(true);
-        setErrorMessage(error.message);
         console.log(error.message);
       })
       .finally(() => {
@@ -98,7 +92,6 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   };
 
   const boxWidth = 140; // Adjust this value according to your box size
-  const numBoxes = 10; // Adjust this value based on your box count
 
   return (
     <GestureScrollView

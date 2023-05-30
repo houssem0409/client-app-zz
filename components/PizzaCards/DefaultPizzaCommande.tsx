@@ -3,13 +3,11 @@ import { Text, StyleSheet, View, Pressable, Modal } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-import AppButton from "../Buttons/AppButton";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
 import { pizzaCompositionData } from "../../utils";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import IconMoins from "react-native-vector-icons/Ionicons";
 import ModalNotification from "../modals/ModalNotification";
 import MinusImg from "./../../assets/minus.svg";
 import PlusImg from "./../../assets/plusIcon.svg";
@@ -18,7 +16,6 @@ import AnimatedLottieView from "lottie-react-native";
 import Pizza from "../../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { color } from "react-native-reanimated";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface props {
   setModalHidden: (args: boolean) => void;
@@ -42,17 +39,12 @@ const DefaultPizzaCommande = ({
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const {
-    sellingType,
-    networkError,
     setNetworkError,
-    screenRedirection,
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
-  const [showError, setShowError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
   const startAnimation = () => {
     setAnimation(true);
     setTimeout(() => {
@@ -90,8 +82,6 @@ const DefaultPizzaCommande = ({
           return;
         }
         if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
           return;
         }
         if (response.success) {
@@ -117,8 +107,6 @@ const DefaultPizzaCommande = ({
           return;
         }
         if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
           return;
         }
         if (response.success) {
@@ -144,8 +132,6 @@ const DefaultPizzaCommande = ({
           return;
         }
         if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
           return;
         }
         if (response.success) {
@@ -473,17 +459,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
   },
-  // container: {
-  //   marginTop: "70%",
-  //   width: "98%",
-  //   justifyContent: "flex-start",
-  //   alignSelf: "center",
-  //   height: WINDOW_HEIGHT * 0.55,
-  //   borderRadius: 15,
-  //   borderStyle: "solid",
-  //   borderColor: themeColors.TextColor,
-  //   backgroundColor: "white",
-  // },
+
   closebtn: {
     height: 25,
     justifyContent: "center",

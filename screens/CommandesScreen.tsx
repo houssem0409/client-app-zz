@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Text, Modal, Image } from "react-native";
-import Icon from "react-native-vector-icons/AntDesign";
+import { StyleSheet, View, Image } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import ListCommandesHistorique from "../components/ListCommandesHistorique";
@@ -11,23 +10,17 @@ import {
 } from "../services/Order.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
-import Spinner from "react-native-loading-spinner-overlay/lib";
-import ModalNotificationError from "../components/modals/ModalNotificationError";
 import AnimatedLottieView from "lottie-react-native";
-import PanierHeader from "../components/headers/PanierHeader";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import TrackHeader from "../components/headers/TrackHeader";
 
-export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
+export const CommandesScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
   const [onTheWayOrders, setOnTheWayOrders] = useState([]);
   const [historyOrders, setHistoryOrders] = useState([]);
-  const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<string>("");
   const [historyLoading, setHistoryLoading] = useState(false);
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
+  const { setNetworkError, setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const getAllNotAsseignedOrder = async (): Promise<void> => {
@@ -37,25 +30,21 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
 
     getOrderNotAssignedByLimit(phone, 50, 1, token)
       .then((response) => {
-        if(response.status == 500){
-          setNetworkError(true)
-          setScreenRedirection('Commandes')
+        if (response.status == 500) {
+          setNetworkError(true);
+          setScreenRedirection("Commandes");
         }
         if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
           setLoading(false);
           return;
         }
         if (response.success) {
-          setOnTheWayOrders((onTheWayOrders) => response.content.orders);
+          setOnTheWayOrders(response.content.orders);
           setLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
-        setShowError(true);
-        setErrorMessage(error);
         setLoading(false);
       })
       .finally(() => {
@@ -72,13 +61,11 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
       .then((response) => {
         if (!response?.success) {
           setNetworkError(true);
-          setShowError(true);
-          setErrorMessage(response?.message);
           setHistoryLoading(false);
           return;
         }
         if (response.success) {
-          setHistoryOrders((historyOrders) => response.content.orders);
+          setHistoryOrders(response.content.orders);
           setHistoryLoading(false);
         }
       })
@@ -98,13 +85,6 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
   return (
     <View style={{ backgroundColor: "white", flex: 1 }}>
       <View testID="container-commandes-test-id" style={styles.container}>
-        {/* {showError ? (
-          <ModalNotificationError
-            title="error"
-            message={errorMessage}
-            setShowError={setShowError}
-          />
-        ) : null} */}
         <View style={{ height: "10%" }}>
           <TrackHeader title="Commandes" />
         </View>
@@ -131,7 +111,11 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
               <View>
                 {onTheWayOrders.length > 0 ? (
                   <View style={styles.HistoriqueText}>
-                    <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
+                    <AppText
+                      fontSize={16}
+                      fontWeight={400}
+                      style={{ textAlign: "left" }}
+                    >
                       En route
                     </AppText>
                   </View>
@@ -158,9 +142,13 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
                   testID="commandes-screen-historique-head-test-id"
                   style={styles.HistoriqueText}
                 >
-                 <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
-                     Historique
-                    </AppText>
+                  <AppText
+                    fontSize={16}
+                    fontWeight={400}
+                    style={{ textAlign: "left" }}
+                  >
+                    Historique
+                  </AppText>
                 </View>
                 {historyOrders.length > 0 ? (
                   <View testID="commandes-screen-historique-components-test-id">
@@ -197,7 +185,6 @@ export const CommandesScreen = ({ navigation }: any): React.ReactElement => {
           )}
         </ScrollView>
       </View>
-     
     </View>
   );
 };
@@ -212,7 +199,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "400",
     alignSelf: "flex-start",
-    paddingLeft : 15
+    paddingLeft: 15,
   },
   spinnerTextStyle: {
     color: "#FFF",

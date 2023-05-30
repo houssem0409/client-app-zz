@@ -1,6 +1,5 @@
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
-import React, { memo, useEffect, useState } from "react";
-import { View, Image } from "react-native";
+import React, { memo } from "react";
+import {  Image } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import { mix, polar2Canvas } from "react-native-redash";
 import {

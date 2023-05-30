@@ -1,12 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, View, Modal, Text, Pressable, Image } from "react-native";
+import { StyleSheet, View, Modal, Image } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
-import { Dimensions } from "react-native";
-import ModalEditAddress from "../components/modals/ModalEditAddress";
-// import SVGImg from "./../assets/pizza.svg";
-import MapView, { Marker, Polyline } from "react-native-maps";
-import IconCircle from "react-native-vector-icons/FontAwesome";
+import MapView, { Marker } from "react-native-maps";
 import CardStore from "../components/card/CardStore";
 import { useCallback, useMemo } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
@@ -15,13 +11,11 @@ import { useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../services/Store.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { useSelector } from "react-redux";
 import AnimatedLottieView from "lottie-react-native";
 import MapViewDirections from "react-native-maps-directions";
-import { themeColors } from "../utils/Theme/Colors";
+import { LinearGradient } from "expo-linear-gradient";
 
-const windowWidth = Dimensions.get("window").width;
 
 interface CStore {
   publicKey: string;
@@ -45,11 +39,9 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
   const {
-    sellingType,
-    networkError,
     setNetworkError,
     setScreenRedirection,
-    screenRedirection,
+    sellingType
   } = React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
@@ -89,15 +81,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
-  const handleButtonPress = () => {
-    const newRegion = {
-      latitude: 40.7128,
-      longitude: -74.006,
-      latitudeDelta: 0.015,
-      longitudeDelta: 0.0121,
-    };
-    setInitialRegionMap(newRegion);
-  };
+ 
   useEffect(() => {
     doGetAllStores();
   }, [ ]);
@@ -124,53 +108,37 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       return orgCurrent;
     }
   };
-  const coordinatesTrack = (currentStore: any) => {
-    if (Boolean(addressSelected?.name)) {
-      return [
-        {
-          latitude: addressSelected.latitude,
-          longitude: addressSelected.longtitude,
-        },
-        {
-          latitude: currentStore.store.adresses.latitude,
-          longitude: currentStore.store.adresses.longtitude,
-        },
-      ];
-    } else if (Boolean(CurrentLocation?.latitude)) {
-      return [
-        {
-          latitude: CurrentLocation.latitude,
-          longitude: CurrentLocation.longtitude,
-        },
-        {
-          latitude: currentStore.store.adresses.latitude,
-          longitude: currentStore.store.adresses.longtitude,
-        },
-      ];
-    } else {
-      return [];
-    }
-  };
+ 
 
   
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
-          <View testID="Pizza-store-header-test-id" style={styles.header}>
-            <HomeHeader
-              showTotal={false}
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
-          </View>
-          <View testID="Pizza-store-head-test-id" style={styles.head}>
-            <HomeHead
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
-          </View>
-
+        
+     <LinearGradient
+            // Button Linear Gradient
+            colors={
+              sellingType == "delivery"
+                ? ["#C6F4E9", "#ffffff"]
+                : ["#FEE3AC", "#ffffff"]
+            }
+            style={{ height: "17%" }}
+          >
+            <View testID="Pizza-default-header-test-id" style={styles.header}>
+              <HomeHeader
+                showTotal={false}
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
+            </View>
+            <View testID="Pizza-default-head-test-id" style={styles.head}>
+              <HomeHead
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
+            </View>
+          </LinearGradient>
           <View
             testID="Pizza-store-mapView-test-id"
             style={{ height: "90%", width: "100%" }}
@@ -218,11 +186,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                           }}
                         />
                       </Marker>
-                      {/* <Polyline
-                        coordinates={coordinatesTrack(store)}
-                        strokeWidth={4}
-                        strokeColor="#edaabb"
-                      /> */}
+                    
                     </View>
                   );
                 })
@@ -232,6 +196,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             </MapView>
           </View>
         </View>
+     
       </View>
 
       <View testID="Pizza-order-screen-modal-switch-test-id">
@@ -245,7 +210,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         index={1}
         snapPoints={snapPoints}
         onChange={handleSheetChanges}
-        style={{ width: "97%", alignSelf: "center", marginHorizontal: "1.5%" }}
+        style={{ width: "100%", alignSelf: "center" }}
       >
         {loading ? (
           <AnimatedLottieView
@@ -287,10 +252,10 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
   },
   header: {
-    height: "7%",
+    height: "47%",
   },
   head: {
-    height: "9%",
+    height: "53%",
   },
   modelPizza: {
     height: "100%",

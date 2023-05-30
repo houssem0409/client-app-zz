@@ -15,7 +15,6 @@ import PopUp from "../pop-up/PopUp";
 
 import ContactsDataTypes  from "../../utils/interfaces/ContactsDataTypes";
 
-import { useTranslation } from "react-i18next";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
@@ -28,7 +27,6 @@ type ContactCardsProps = {
 const ContactCards = ({
   singleContactData,
   onSelect,
-  selected,
 }: ContactCardsProps): JSX.Element => {
 
 

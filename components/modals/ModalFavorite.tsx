@@ -1,11 +1,10 @@
 import React from "react";
-import { Text, StyleSheet, View, Pressable, ScrollView } from "react-native";
+import {  StyleSheet, View, Pressable, ScrollView } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconDelete from "react-native-vector-icons/MaterialCommunityIcons";
 import {
   OnepizzaZZFavPriceCaluculate,
-  OnepizzaZZPriceCaluculate,
   pizzaCompositionData,
 } from "../../utils";
 import { useSelector, useStore } from "react-redux";

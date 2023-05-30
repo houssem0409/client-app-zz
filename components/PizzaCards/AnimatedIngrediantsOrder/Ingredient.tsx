@@ -1,6 +1,5 @@
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
-import React, { memo, useEffect, useState } from "react";
-import { View, Image } from "react-native";
+import React, { memo } from "react";
+import {  Image } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import { mix, polar2Canvas } from "react-native-redash";
 import {
@@ -27,18 +26,7 @@ const Ingredient = ({
   zIndex,
 }: IngredientProps) => {
   const dimension = Image.resolveAssetSource(asset);
-  function getRandomNumber(min, max) {
-    // Generate a random number between 0 and 1
-    const random = Math.random();
-  
-    // Scale the random number to the desired interval
-    const scaled = random * (max - min + 1);
-  
-    // Shift the scaled number to the desired starting point
-    const result = Math.floor(scaled) + min;
-  
-    return result;
-  }
+
   const width = dimension.width * INGREDIENT_SCALE;
   const height = dimension.height * INGREDIENT_SCALE;
   

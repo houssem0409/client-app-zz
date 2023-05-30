@@ -1,4 +1,4 @@
-import { Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconAnt from "react-native-vector-icons/AntDesign";
@@ -7,11 +7,9 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
-import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-import { Props } from "react-native-confirmation-code-field/esm/CodeField";
 import { cancelOrderRefund } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
@@ -25,14 +23,12 @@ interface props {
 
 const ModalCancelOrder = ({ setModalSwitch , setErrorCancel , setErrorMessage , setSuccess , setSuccessMessage }: props) => {
     React.useContext(TodoContext) as TodoContextType;
-  const navigation: any = React.useContext(NavigationContext);
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
+  const {  setNetworkError , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
-  const store = useStore() as Store;
   const cancelOrder = async () => {
     const token = await getFromSecureStorage("token");
 

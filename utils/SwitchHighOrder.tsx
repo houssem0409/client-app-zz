@@ -2,8 +2,8 @@ import React from "react";
 import { View } from "react-native";
 import { TodoContext, TodoContextType } from "./Theme/ThemeContext";
 
-const SwitchHighOrder = ({ WrappedComponent, type }: any) => {
-  const { setSellingType, sellingType, selectedTab, setSelectedTab } =
+const SwitchHighOrder = ({ WrappedComponent }: any) => {
+  const { sellingType } =
     React.useContext(TodoContext) as TodoContextType;
 
   return <View>{sellingType == "pickup" ? <WrappedComponent /> : <></>}</View>;

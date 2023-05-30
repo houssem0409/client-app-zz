@@ -1,17 +1,15 @@
-import { Pressable, Text, View, StyleSheet, Image } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
 import Icon from "react-native-vector-icons/Entypo";
 import IconBack from "react-native-vector-icons/Ionicons";
-import ReToppingIcon from "react-native-vector-icons/Feather";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-import { useSelector, useStore } from "react-redux";
-import { Store } from "redux";
+import { useSelector } from "react-redux";
 import AppText from "./Buttons/AppText";
-import { totalPriceInHeader, totalPriceInHeaderNumber } from "../utils";
+import { totalPriceInHeader } from "../utils";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
@@ -28,7 +26,6 @@ const SizeToppingBar = ({
   screenName,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-  const store = useStore() as Store;
 
   const goBackNav = () => {
     console.log("tesss");
@@ -43,32 +40,10 @@ const SizeToppingBar = ({
       null;
     }
   };
-  function convertToShortNumber(num: number): string {
-    if (num >= 1000 && num < 1000000) {
-      return (num / 1000).toFixed(1) + "k";
-    } else if (num >= 1000000 && num < 1000000000) {
-      return (num / 1000000).toFixed(1) + "m";
-    } else if (num >= 1000000000 && num < 1000000000000) {
-      return (num / 1000000000).toFixed(1) + "b";
-    } else {
-      return num.toString();
-    }
-  }
 
-  const resetStore = () => {
-    try {
-      store.dispatch({
-        type: "basketSlice/reset",
-        payload: { selectedPiza: {} },
-      });
-    } catch (error) {
-      console.log("error redux store", error);
-    }
-  };
   const price = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
- 
 
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
@@ -148,36 +123,6 @@ const SizeToppingBar = ({
                   />
                 )}
               </Pressable>
-              {/* {state == "topping" ? (
-                <Pressable
-                  style={{
-                    height: WINDOW_HEIGHT * 0.06,
-                    width: WINDOW_HEIGHT * 0.06,
-                    backgroundColor: themeColors.yellowGold,
-                    borderRadius: 500,
-                    alignSelf: "flex-end",
-                    justifyContent: "center",
-                  }}
-                  onPress={() => resetStore()}
-                >
-                  <ReToppingIcon
-                    name="rotate-ccw"
-                    size={20}
-                    style={{ alignSelf: "center" }}
-                  />
-                </Pressable>
-              ) : (
-                <View
-                  style={{
-                    height: WINDOW_HEIGHT * 0.06,
-                    width: WINDOW_HEIGHT * 0.06,
-                    marginBottom: 5,
-                    borderRadius: 20,
-                    alignSelf: "flex-end",
-                    justifyContent: "center",
-                  }}
-                ></View>
-              )} */}
             </View>
           </View>
           <View

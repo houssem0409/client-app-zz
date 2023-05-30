@@ -38,6 +38,7 @@ import { log } from "react-native-reanimated";
 import { quantityInBasket } from "../utils";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrder";
+import { LinearGradient } from "expo-linear-gradient";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -45,9 +46,13 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const { sellingType, networkError, setNetworkError , setScreenRedirection , screenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    screenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,
@@ -132,10 +137,10 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const doGetPizzaByType = (name, size) => {
     getPizzaBySize(name, size)
       .then((response) => {
-        if(response.status == 500){
-          setScreenRedirection("PizzaOrder")
-          setNetworkError(true)
-          return
+        if (response.status == 500) {
+          setScreenRedirection("PizzaOrder");
+          setNetworkError(true);
+          return;
         }
         if (response.success) {
           response.content.pizzas.quantity = 1;
@@ -165,11 +170,21 @@ export const PizzaOrderScreen = (): React.ReactElement => {
               testID="Pizza-order-screen-header-test-id"
               style={styles.header}
             >
-              <HomeHeader
-                showTotal={false}
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
+              <LinearGradient
+                // Button Linear Gradient
+                colors={
+                  sellingType == "delivery"
+                    ? ["#C6F4E9", "#ffffff"]
+                    : ["#FEE3AC", "#ffffff"]
+                }
+                // style={{ height: "17%" }}
+              >
+                <HomeHeader
+                  showTotal={false}
+                  setModelHiddenAddress={setModelHiddenAddress}
+                  setModalSwitch={setModalSwitch}
+                />
+              </LinearGradient>
             </View>
 
             <LottieView
@@ -189,11 +204,22 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                 testID="Pizza-order-screen-header-test-id"
                 style={styles.header}
               >
+                 <LinearGradient
+                // Button Linear Gradient
+                colors={
+                  sellingType == "delivery"
+                    ? ["#C6F4E9", "#ffffff"]
+                    : ["#FEE3AC", "#ffffff"]
+                }
+                // style={{ height: "17%" }}
+              >
+
                 <HomeHeader
                   showTotal={false}
                   setModelHiddenAddress={setModelHiddenAddress}
                   setModalSwitch={setModalSwitch}
                 />
+              </LinearGradient>
               </View>
 
               <SizeToppingBar
@@ -230,13 +256,15 @@ export const PizzaOrderScreen = (): React.ReactElement => {
                   </AppText>
                 </View>
               </View>
-              <View style={{ height: "24%" ,justifyContent: "flex-end"  , bottom : 0 }}>
+              <View
+                style={{ height: "24%", justifyContent: "flex-end", bottom: 0 }}
+              >
                 <View
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-between",
                     paddingHorizontal: 15,
-                    bottom : 65,
+                    bottom: 65,
                   }}
                 >
                   <AppButton
@@ -457,7 +485,7 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     paddingVertical: 10,
-    height : "15%"
+    height: "15%",
   },
   pizzaWrapper: {
     width: "100%",

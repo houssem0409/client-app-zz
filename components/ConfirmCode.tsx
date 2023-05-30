@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet, View } from "react-native";
+import { SafeAreaView, Text, StyleSheet } from "react-native";
 import {
   CodeField,
   Cursor,
@@ -11,13 +11,10 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import { verifCode } from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import { onSocketConnect } from "../utils/socket/socketEvents";
-import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
-import ModalNotification from "./modals/ModalNotification";
-import ModalNotificationError from "./modals/ModalNotificationError";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import * as Location from "expo-location";
@@ -30,7 +27,7 @@ interface props {
   setShowSuccess: (args: boolean) => void;
 }
 
-const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
+const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
   const [showLoading, setShowLoading] = useState(false);
   const [value, setValue] = useState("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -39,14 +36,10 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
     setValue,
   });
   const {
-    sellingType,
-    networkError,
     setNetworkError,
-    screenRedirection,
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
-  const [LocationPermission, setLocationPermission] = useState<Boolean>();
   const navigation: any = React.useContext(NavigationContext);
 
   async function getLocation() {
@@ -61,7 +54,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setShowSuccess }: props) => {
   }
 
   useEffect(() => {
-
     const confirmedCode = () => {
       setShowLoading(false);
       if (value.length > 5) {
@@ -175,7 +167,7 @@ const styles = StyleSheet.create({
   },
   focusCell: {
     textAlign: "center",
-    borderColor: "#000",
+    borderColor: "#FF0909",
     textAlignVertical: "center",
   },
   spinnerTextStyle: {

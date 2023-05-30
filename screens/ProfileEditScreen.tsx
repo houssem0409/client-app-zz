@@ -8,25 +8,20 @@ import {
   Pressable,
   ScrollView,
   Text,
-  Modal,
   KeyboardAvoidingView,
-  Keyboard,
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import Spinner from "react-native-loading-spinner-overlay/lib";
 import Icon from "react-native-vector-icons/AntDesign";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
-import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 
-import { addInfoProfile, getAddresses } from "../services/User.service";
+import { addInfoProfile } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
 import IconBack from "react-native-vector-icons/Entypo";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 
@@ -49,13 +44,9 @@ interface routeProp {
 
 export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const navigation: any = React.useContext(NavigationContext);
-  const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [successMessage, setSuccessMessage] = useState<string>("");
-  const [fullName, setFullName] = useState<string>("");
-  const [email, setEmail] = useState<string>("");
 
   const [initialeValues, setInitialValues] = useState({
     fullName: route.params.FullName,
@@ -64,13 +55,9 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const inputRef = useRef(null);
 
   const isFocused = useIsFocused();
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-    screenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
     setLoading(true);
@@ -79,7 +66,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       .then((response) => {
         if (response.status == 500) {
           setScreenRedirection("ProfileEdit");
-          setLoading(false)
+          setLoading(false);
           setNetworkError(true);
           return;
         }
@@ -91,16 +78,14 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
         }
         if (response.success) {
           setLoading(false);
-          setShowSuccess(true);
-          setSuccessMessage(response?.message);
         }
       })
       .catch((error) => {
-        setLoading(false)
+        setLoading(false);
         console.log(error);
       })
       .finally(() => {
-        setLoading(false)
+        setLoading(false);
         navigation.goBack();
       });
   };
@@ -111,17 +96,11 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       email: route?.params?.Email,
     });
     inputRef.current.focus();
-    // Keyboard.addListener()
   }, [route.params, isFocused, setInitialValues]);
 
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
-        {/* <Spinner
-          visible={loading}
-          textContent={"Loading..."}
-          textStyle={styles.spinnerTextStyle}
-        /> */}
         <View
           style={{
             width: "100%",
@@ -446,20 +425,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
           </KeyboardAvoidingView>
         </View>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
+     
     </View>
   );
 };

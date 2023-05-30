@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
-import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
-import { pizzaCompositionData } from "../utils";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -11,7 +9,6 @@ import Pizza from "../utils/interfaces/Pizza";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
-import Facture from "./Facture";
 import ModalInvoice from "./modals/ModalInvoice";
 
 interface CStore {
@@ -61,7 +58,7 @@ interface props {
   orderr: order;
 }
 
-const CardCommande = ({ onTheWay, orderr }: props) => {
+const CardCommande = ({ orderr }: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInvoice, setShowModalInvoice] = useState(false);
@@ -86,11 +83,10 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
   const store = useStore() as Store;
 
   const dateStr = formattedDate;
-  const [day, monthNum, year] = dateStr.split("/");
+  const [ monthNum] = dateStr.split("/");
 
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
-  const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
 
   const showModalInvoiceAction = () => {
     setShowModalInvoice(true);
@@ -113,7 +109,6 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
     }
   };
 
-  const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
     <View>
       <Pressable
@@ -251,7 +246,6 @@ const CardCommande = ({ onTheWay, orderr }: props) => {
                           DT
                         </AppText>
                       </View>
-                    
                     </View>
                   </View>
                 );

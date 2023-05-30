@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, FlatList, ScrollView } from "react-native";
+import { Text, StyleSheet, View, FlatList } from "react-native";
 import { useSelector } from "react-redux";
 import { useIsFocused } from "@react-navigation/native";
 
@@ -7,7 +7,6 @@ import { themeColors } from "../../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import Topping from "../../utils/interfaces/Topping";
 
-const ITEM_WIDTH = 150;
 interface CTopping {
   item: {
     id: string;

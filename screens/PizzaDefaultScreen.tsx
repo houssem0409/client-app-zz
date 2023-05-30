@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Modal,
-  Pressable,
-  Text,
-  Animated,
-} from "react-native";
+import { StyleSheet, View, Modal, Pressable, Animated } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -21,19 +14,15 @@ import { Store } from "redux";
 import Icon from "react-native-vector-icons/AntDesign";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaCatalogue } from "../services/Pizza.service";
-import { log } from "react-native-reanimated";
 import AppText from "../components/Buttons/AppText";
-import { themeColors } from "../utils/Theme/Colors";
-import AppButton from "../components/Buttons/AppButton";
 import AnimatedLottieView from "lottie-react-native";
 import { quantityInBasket } from "../utils";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { useRoute } from "@react-navigation/native";
+import { LinearGradient } from "expo-linear-gradient";
 
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
@@ -42,13 +31,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    screenRedirection,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { networkError, setNetworkError, setScreenRedirection, sellingType } =
+    React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const [modalFavoriteHidden, setModalFavoriteHidden] =
@@ -59,11 +43,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [animation, setAnimation] = useState(false);
-  const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
-  );
-  const route = useRoute();
-  const currentScreen = route.name;
 
   const [position] = useState(new Animated.Value(90));
 
@@ -215,8 +194,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
-    if(Boolean(stateAccount)){
-
+    if (Boolean(stateAccount)) {
       gettWalletSolde();
     }
   }, [isFocused, networkError]);
@@ -235,24 +213,33 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           />
         ) : null}
         <View style={{ height: "100%", width: "100%" }}>
-          <View testID="Pizza-default-header-test-id" style={styles.header}>
-            <HomeHeader
-              showTotal={false}
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
-          </View>
-          <View testID="Pizza-default-head-test-id" style={styles.head}>
-            <HomeHead
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
-          </View>
+          <LinearGradient
+            // Button Linear Gradient
+            colors={
+              sellingType == "delivery"
+                ? ["#C6F4E9", "#ffffff"]
+                : ["#FEE3AC", "#ffffff"]
+            }
+            style={{ height: "17%" }}
+          >
+            <View testID="Pizza-default-header-test-id" style={styles.header}>
+              <HomeHeader
+                showTotal={false}
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
+            </View>
+            <View testID="Pizza-default-head-test-id" style={styles.head}>
+              <HomeHead
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
+            </View>
+          </LinearGradient>
 
           <View
             testID="Pizza-default-list-test-id"
             style={[
-              // productsOrder.length <= 0 && { paddingBottom: 60 },
               {
                 flex: 1,
                 justifyContent: "center",
@@ -290,7 +277,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     alignItems: "center",
                   }}
                 >
-                  <AppText fontSize={14} fontWeight={300}>
+                  <AppText fontSize={14} fontWeight={600} >
                     Favoris
                   </AppText>
                 </View>
@@ -387,21 +374,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
-      {/* {productsOrder.length > 0 ? ( */}
+
       <Animated.View
         style={[
           productsOrder.length > 0
@@ -423,7 +396,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           style={{
             height: "100%",
             width: "100%",
-            backgroundColor: "#FEBF3F",
+            backgroundColor: "#CC4242",
             position: "absolute",
             bottom: 0,
             zIndex: 1,
@@ -433,11 +406,15 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             style={{ marginTop: 10, marginLeft: 10 }}
             onPress={() => navigation.navigate("RootTabPanierCycleHome")}
           >
-            <AppText>Voir le panier</AppText>
-            <AppText>{`(${quantityInBasket(productsOrder)} produit)`}</AppText>
+            <AppText color="#ffffff">Voir le panier</AppText>
+            <AppText
+              color="#ffffff"
+              fontSize={14}
+              fontWeight={400}
+            >{`(${quantityInBasket(productsOrder)} produit)`}</AppText>
           </Pressable>
         </View>
-        <View
+        <Pressable
           style={{
             height: "100%",
             width: "10%",
@@ -447,6 +424,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             top: 0,
             justifyContent: "flex-start",
           }}
+          onPress={() => navigation.navigate("RootTabPanierCycleHome")}
         >
           <AnimatedLottieView
             source={require("./../assets/lottie-animations/pickup-order")}
@@ -459,12 +437,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               right: 0,
               top: -26,
             }}
+            
           />
-        </View>
+        </Pressable>
       </Animated.View>
-      {/* ) : (
-        <></>
-      )} */}
     </View>
   );
 };
@@ -476,10 +452,10 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   header: {
-    height: "8%",
+    height: "48%",
   },
   head: {
-    height: "9%",
+    height: "52%",
   },
   spinnerTextStyle: {
     color: "#FFF",

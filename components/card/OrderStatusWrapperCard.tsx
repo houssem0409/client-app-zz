@@ -1,4 +1,4 @@
-import { last, toUpper } from "lodash";
+import { toUpper } from "lodash";
 import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
@@ -16,7 +16,6 @@ interface CStatus {
 }
 
 const OrderStatusWrapperCard = ({
-  cancelled,
   setCancelled,
   LastStatus,
   setLastStatus,

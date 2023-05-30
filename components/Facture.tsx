@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, StyleSheet, View, Image, Pressable } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../utils/Theme/Colors";
@@ -89,7 +89,7 @@ interface props {
   setModalHidden: (args: boolean) => void;
 }
 
-const Facture = ({ order, setModalHidden }: any) => {
+const Facture = ({ order, setModalHidden }: props) => {
   const printToFile = async () => {
     const { uri } = await Print.printToFileAsync({
       html: getInvoiceHtml(
@@ -208,16 +208,7 @@ const Facture = ({ order, setModalHidden }: any) => {
             </View>
           </View>
         </ScrollView>
-        {/* <View
-          style={{
-            height: "0%",
-            width: "90%",
-            borderWidth: 1,
-            borderColor: "#e2e2e2",
-            borderStyle: "solid",
-            alignSelf: "center",
-          }}
-        ></View> */}
+      
       </View>
       <View style={{ backgroundColor: "#FAFAFA", flex: 1 }}>
         <View
@@ -258,7 +249,6 @@ const Facture = ({ order, setModalHidden }: any) => {
               DT
             </AppText>
           </View>
-          
         </View>
         <View
           style={{

@@ -1,6 +1,6 @@
-import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image, Modal, Pressable } from "react-native";
+import { StyleSheet, View, Modal, Pressable } from "react-native";
 import { useSelector } from "react-redux";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
@@ -8,24 +8,16 @@ import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
 import QRCode from "react-native-qrcode-svg";
 
 import Facture from "../components/Facture";
-import HomeHeader from "../components/headers/HomeHeader";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import {
-  cancelOrderRefund,
-  cancelOrderStatus,
-  getOrderHistoryById,
-} from "../services/Order.service";
-import PanierHeader from "../components/headers/PanierHeader";
+import { getOrderHistoryById } from "../services/Order.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import socket from "../utils/socket/socket";
 import { toUpper } from "lodash";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 interface CStatus {
@@ -41,77 +33,18 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
 
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-    screenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
 
-  const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [assigned, setAssignedStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-
-  const [confirmedStatus, setConfirmedStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-
-  const [readyStatus, setRedayStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [pickedUp, setPickedUp] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [delivered, setDelivered] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
   const [LastStatus, setLastStatus] = useState<CStatus>({
     date: "",
     status: "",
   });
 
-  // const cancelOrder = async (): Promise<void> => {
-  //   const token = await getFromSecureStorage("token");
-
-  //   cancelOrderRefund(token, state?.order?.Order?.id)
-  //     .then((response) => {
-  //       if (!response?.success && response.status == 500) {
-  //         setScreenRedirection("OrderAccepted")
-  //         setNetworkError(true);
-
-  //         return;
-  //       }
-  //       if (!response?.success) {
-  //         setErrorCancel(true);
-  //         setErrorMessage("error while canceling order");
-  //         return;
-  //       }
-  //       if (response.success) {
-  //         setSuccess(true);
-  //         setSuccessMessage(response.message);
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       console.log("error catch cancelling", error);
-  //     });
-  // };
-
   const cancelOrder = () => {
-    setShowModalCancelOrder(true)
+    setShowModalCancelOrder(true);
   };
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
@@ -144,93 +77,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
               .slice(-1)[0]
           );
         }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setNotAssignedStatus(
-            response.content.order.status
-              .filter(
-                (obj) =>
-                  toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setAssignedStatus(
-            response.content.order.status
-              .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) == toUpper(OrderStatus.CONFIRMED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setConfirmedStatus(
-            response.content.order.status
-              .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.CONFIRMED)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.READY))
-            .slice(-1)[0] != "undefined"
-        ) {
-          setRedayStatus(
-            response.content.order.status
-              .filter(
-                (obj) => toUpper(obj.status) == toUpper(OrderStatus.READY)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED))
-            .slice(-1)[0] != "undefined"
-        ) {
-          setPickedUp(
-            response.content.order.status
-              .filter(
-                (obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED)
-              )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setDelivered(
-            response.content.order.status
-              .filter(
-                (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
-              )
-              .slice(-1)[0]
-          );
-        }
       }
     });
   };
@@ -255,101 +101,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
               data?.status
                 .filter(
                   (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-                )
-                .slice(-1)[0]
-            );
-          }
-          if (
-            data?.status
-              .filter(
-                (obj) =>
-                  toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
-              )
-              .slice(-1)[0] != "undefined"
-          ) {
-            setNotAssignedStatus(
-              data?.status
-                .filter(
-                  (obj) =>
-                    toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
-                )
-                .slice(-1)[0]
-            );
-          }
-          if (
-            data?.status
-              .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-              )
-              .slice(-1)[0] != "undefined"
-          ) {
-            setAssignedStatus(
-              data?.status
-                .filter(
-                  (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-                )
-                .slice(-1)[0]
-            );
-          }
-          if (
-            data?.status.filter(
-              (status) =>
-                toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
-            ) != "undefined"
-          ) {
-            setConfirmedStatus(
-              data?.status
-                .filter(
-                  (status) =>
-                    toUpper(status.status) == toUpper(OrderStatus.CONFIRMED)
-                )
-                .slice(-1)[0]
-            );
-          }
-          if (
-            data?.status.filter(
-              (status) => toUpper(status.status) == toUpper(OrderStatus.READY)
-            ) != "undefined"
-          ) {
-            setRedayStatus(
-              data?.status
-                .filter(
-                  (status) =>
-                    toUpper(status.status) == toUpper(OrderStatus.READY)
-                )
-                .slice(-1)[0]
-            );
-          }
-          if (
-            data?.status
-              .filter(
-                (status) =>
-                  toUpper(status.status) == toUpper(OrderStatus.PICKED)
-              )
-              .slice(-1)[0] != "undefined"
-          ) {
-            setPickedUp(
-              data?.status
-                .filter(
-                  (status) =>
-                    toUpper(status.status) == toUpper(OrderStatus.PICKED)
-                )
-                .slice(-1)[0]
-            );
-          }
-          if (
-            data?.status
-              .filter(
-                (status) =>
-                  toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
-              )
-              .slice(-1)[0] != "undefined"
-          ) {
-            setDelivered(
-              data?.status
-                .filter(
-                  (status) =>
-                    toUpper(status.status) == toUpper(OrderStatus.DELIVERED)
                 )
                 .slice(-1)[0]
             );

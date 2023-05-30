@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, ScrollView, Pressable } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 
 import LegumeCard from "../ingredients/LegumeCard";
 import { getListIngrediant } from "../../services/Ingrediant.service";
@@ -18,10 +18,7 @@ interface CProps {
 const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
   const {
-    sellingType,
-    networkError,
     setNetworkError,
-    screenRedirection,
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
@@ -60,9 +57,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const state = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.product
   );
-  const state2 = useSelector(
-    (state: Storage) => state?.entities?.basketSlice?.product?.[0]?.toppings
-  );
+
 
   const getQuantityFromStore = (
     state: Pizza[],
@@ -98,7 +93,6 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   };
 
   const boxWidth = 140; // Adjust this value according to your box size
-  const numBoxes = 10; // Adjust this value based on your box count
 
   return (
     <GestureScrollView

@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, StyleSheet, View, Image, Pressable } from "react-native";
+import {  StyleSheet, View, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -240,40 +240,33 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
           <AppText fontSize={18} fontWeight={600}>
             Total
           </AppText>
-          {/* <AppText testID="total-test-id" fontSize={18} fontWeight={600}>
-            {order?.order?.Order?.totalCost.toFixed(3)} DT
-          </AppText> */}
-             <View
-                  style={{ flexDirection: "row", justifyContent: "flex-end" }}
-                >
-                  <View
-                    style={{
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <AppText fontSize={16} fontWeight={600}>
-                      {
-                        order?.order?.Order?.totalCost.toFixed(3)
-                          .split(".")[0]
-                      }
-                      <AppText fontSize={12} fontWeight={500}>
-                        ,
-                        {order?.order?.Order?.totalCost
-                          .toFixed(3)
-                          .split(".")[1]
-                          .substring(0, 3)}{" "}
-                      </AppText>
-                    </AppText>
-                  </View>
-                  <AppText
-                    fontSize={10}
-                    fontWeight={600}
-                    style={{ alignSelf: "flex-start" }}
-                  >
-                    DT
-                  </AppText>
-                </View>
+
+          <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+            <View
+              style={{
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <AppText fontSize={16} fontWeight={600}>
+                {order?.order?.Order?.totalCost.toFixed(3).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,
+                  {order?.order?.Order?.totalCost
+                    .toFixed(3)
+                    .split(".")[1]
+                    .substring(0, 3)}{" "}
+                </AppText>
+              </AppText>
+            </View>
+            <AppText
+              fontSize={10}
+              fontWeight={600}
+              style={{ alignSelf: "flex-start" }}
+            >
+              DT
+            </AppText>
+          </View>
         </View>
         <View
           style={{

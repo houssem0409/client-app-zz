@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, StyleSheet, View, Pressable } from "react-native";
+import {  StyleSheet, View, Pressable } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import MapView from "react-native-maps";
@@ -10,7 +10,6 @@ interface props {
 }
 
 const ModalPosition = ({ setModelHiddenAddress }: props) => {
-  const [value, onChangeText] = React.useState("Useless Multiline Placeholder");
   return (
     <View style={[styles.container]}>
       <View style={{ alignSelf: "flex-end" }}>

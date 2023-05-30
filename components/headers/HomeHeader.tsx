@@ -1,25 +1,19 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Pressable, Image, Animated } from "react-native";
+import { StyleSheet, View, Pressable, Animated } from "react-native";
 
-import Icon from "react-native-vector-icons/Feather";
 import IconWallet from "react-native-vector-icons/Entypo";
 
 import IconPhone from "react-native-vector-icons/FontAwesome";
-import IconMoney from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { totalPriceInHeader } from "../../utils";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
-import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
-import App from "../../App";
-import { TouchableOpacity } from "react-native-gesture-handler";
 interface address {
   name: string;
   isSelected: boolean;
@@ -33,15 +27,10 @@ interface props {
   setModalSwitch: (args: boolean) => void;
 }
 const HomeHeader = ({
-  showTotal,
-  setModelHiddenAddress,
   setModalSwitch,
 }: props) => {
-  const [status, setStatus] = React.useState<string>("");
-  const [myToken, setMyToken] = useState<string>("");
   const navigation: any = React.useContext(NavigationContext);
 
-  const [selectedAddress, setSelectedAddress] = useState<address>();
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
 
@@ -53,7 +42,6 @@ const HomeHeader = ({
   const toggleSwitch = () => {
     if (orderState.length > 0) {
       setModalSwitch(true);
-      // setToggleValue((current) => !toggleValue);
     } else {
       setIsOn(!isOn);
       Animated.spring(translateX, {
@@ -71,25 +59,14 @@ const HomeHeader = ({
       }
     }
   };
-  const delivery: string = "Delivery";
-  const pickup: string = "Pickup";
-  const location = useSelector(
-    (state: Storage) => state.entities.locationSlice.user
-  );
-  const addressStore = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
-  );
+
 
   const getStatusAccount = async () => {
     const data: string | null = await getFromSecureStorage("accountStatus");
 
     return data;
   };
-  const gettokenAccount = async () => {
-    const data: string | null = await getFromSecureStorage("token");
-
-    return data;
-  };
+  
   function convertToShortNumber(num: number): string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";
@@ -112,7 +89,6 @@ const HomeHeader = ({
           if (res != null) {
             if (data?.phoneNumber == res) {
               saveToSecureStorage("accountStatus", data?.Status);
-              setStatus(data?.Status);
             }
           }
         });
@@ -120,25 +96,14 @@ const HomeHeader = ({
     });
     getStatusAccount().then((res: string | null) => {
       if (res?.toUpperCase() == "VALID") {
-        setStatus("Valid");
       } else if (res?.toUpperCase() == "BLOCKED") {
-        setStatus("Blocked");
       } else {
-        setStatus("");
       }
     });
-    gettokenAccount().then((res: string | null) => {
-      if (res != null) {
-        setMyToken(res);
-      } else {
-        setMyToken("");
-      }
-    });
+ 
   }, []);
 
-  const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
-  );
+
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
@@ -147,9 +112,9 @@ const HomeHeader = ({
   return (
     <View
       style={[
-        sellingType == "delivery"
-          ? { backgroundColor: themeColors.quaternary }
-          : { backgroundColor: "#FFF0D2" },
+        // sellingType == "delivery"
+        //   ? { backgroundColor: themeColors.quaternary }
+        //   : { backgroundColor: "#FFF0D2" },
         {
           width: "100%",
           height: "100%",

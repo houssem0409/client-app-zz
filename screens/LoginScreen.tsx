@@ -1,14 +1,11 @@
-import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
 
 import {
   View,
-  StyleSheet,
   ImageBackground,
   KeyboardAvoidingView,
 } from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 
@@ -49,14 +46,5 @@ function LoginScreen(): React.ReactElement {
   );
 }
 
-const styles = StyleSheet.create({
-  policy: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    height: "5%",
-    bottom: 0,
-  },
-});
+
 export default LoginScreen;

@@ -22,14 +22,13 @@ import { Store } from "redux";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
   const navigation: any = React.useContext(NavigationContext);
-  const [auth, setAuth] = React.useState<boolean>();
   const store = useStore() as Store;
   const stateAccount = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -67,7 +66,6 @@ export default function TabNavigation() {
     }
   }, []);
 
-  console.log("seling ===>", sellingType);
 
   return (
     <Tab.Navigator
@@ -102,7 +100,7 @@ export default function TabNavigation() {
               sellingType == "delivery"
                 ? themeColors.btnGreen
                 : themeColors.primaryRedColor,
-            tabBarIcon: ({ color, size }) => (
+            tabBarIcon: ({ color }) => (
               <IconHome name="ios-home" color={color} size={26} />
             ),
           }}
@@ -113,7 +111,7 @@ export default function TabNavigation() {
           component={RootPizzaCycle}
           listeners={{
             tabPress: (e) => {
-               e.preventDefault();
+              e.preventDefault();
               navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" });
               // add your conditions here
               // e.preventDefault(); // <-- this function blocks navigating to screen
@@ -127,7 +125,7 @@ export default function TabNavigation() {
               sellingType == "delivery"
                 ? themeColors.btnGreen
                 : themeColors.primaryRedColor,
-            tabBarIcon: ({ color, size }) => (
+            tabBarIcon: ({ color }) => (
               <IconHome name="ios-home" color={color} size={26} />
             ),
           }}
@@ -147,7 +145,7 @@ export default function TabNavigation() {
               ? themeColors.btnGreen
               : themeColors.primaryRedColor,
 
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <Pressable
               onPress={() =>
                 navigation.navigate("RootTabPanierCycleHome", {
@@ -192,7 +190,7 @@ export default function TabNavigation() {
           name="RootTabHome"
           component={Root}
           listeners={{
-            tabPress: (e) => {
+            tabPress: () => {
               // add your conditions here
               // e.preventDefault(); // <-- this function blocks navigating to screen
               navigation.navigate("Login");
@@ -248,7 +246,7 @@ export default function TabNavigation() {
             tabBarHideOnKeyboard: true,
             tabBarActiveTintColor: "white",
 
-            tabBarIcon: ({ color, size }) => (
+            tabBarIcon: ({ color }) => (
               <Pressable>
                 {!Boolean(stateAccount) ? (
                   <IconExclamation

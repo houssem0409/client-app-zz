@@ -1,4 +1,4 @@
-import { Pressable, View, StyleSheet, Text } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import Icon from "react-native-vector-icons/Entypo";

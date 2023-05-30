@@ -1,10 +1,7 @@
-import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import { Pressable,View, StyleSheet } from "react-native";
 
 import IconPhone from "react-native-vector-icons/Feather";
-import IconMessage from "react-native-vector-icons/MaterialCommunityIcons";
-import { themeColors } from "../../utils/Theme/Colors";
 import { Linking } from "react-native";
 import socket from "../../utils/socket/socket";
 import { useSelector } from "react-redux";
@@ -13,19 +10,14 @@ import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorag
 import AppText from "../Buttons/AppText";
 
 const ContactWrapperCard = () => {
-  const navigation: any = React.useContext(NavigationContext);
   const [deliveredByNumber, setDeliveredBy] = useState("");
-  const phoneNumber = "58621294";
-  const message = "Hello pizzaie";
   const handleCallDeliveryAgent = () => {
     Linking.openURL(`tel:${deliveredByNumber}`);
   };
   const handleCallStore = () => {
     Linking.openURL(`tel:${state.Order.Store.phoneNumber}`);
   };
-  const handleMessaging = () => {
-    Linking.openURL(`sms:${phoneNumber}&body=${message}`);
-  };
+
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
   );

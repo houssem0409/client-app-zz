@@ -1,6 +1,5 @@
 import React from 'react';
-import { ScrollView, View, TouchableOpacity, Text } from 'react-native';
-import { useScrollToTop } from '@react-navigation/native';
+import {  View, TouchableOpacity, Text } from 'react-native';
 import { ScrollView as GestureScrollView } from 'react-native-gesture-handler';
 
 const BoxList = () => {

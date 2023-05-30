@@ -1,12 +1,10 @@
 import { Pressable, ScrollView, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
-import PlusIcon from "react-native-vector-icons/AntDesign";
 import SelectedAddressCard from "./card/SelectedAddressCard";
 import UnselectedAddressCard from "./card/UnselectedAddressCard";
 import Address from "../utils/interfaces/Address";
 import { useState } from "react";
-import AppButton from "./Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import CirclePlusIcon from "react-native-vector-icons/Feather";
 interface props {

@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
-import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
-import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../utils";
+import { OnepizzaZZPriceCaluculate } from "../utils";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -11,8 +10,6 @@ import Pizza from "../utils/interfaces/Pizza";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
-import ModalResetIngrediants from "./modals/ModalResetIngrediants";
-import Facture from "./Facture";
 import ModalInvoice from "./modals/ModalInvoice";
 
 interface CStore {
@@ -63,7 +60,7 @@ interface props {
   orderr: order;
 }
 
-const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
+const CardCommandeDetails = ({  orderr }: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInvoice, setShowModalInvoice] = useState(false);
@@ -87,11 +84,10 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
   const store = useStore() as Store;
 
   const dateStr = formattedDate;
-  const [day, monthNum, year] = dateStr.split("/");
+  const [ monthNum] = dateStr.split("/");
 
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
-  const minutes = Math.floor(orderr?.estimatedDeliverytime / 60);
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 
   const showModalInvoiceAction = () => {
@@ -114,7 +110,6 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
     }
   };
 
-  const remainingSeconds = orderr?.estimatedDeliverytime % 60;
   return (
     <View>
       <Pressable
@@ -252,9 +247,7 @@ const CardCommandeDetails = ({ onTheWay, orderr }: any) => {
                           DT
                         </AppText>
                       </View>
-                      {/* <AppText fontSize={16} fontWeight={600}>
-                        {OnepizzaZZPriceCaluculate(prod)}
-                      </AppText> */}
+                     
                     </View>
                   </View>
                 );

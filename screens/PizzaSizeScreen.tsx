@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image, Modal } from "react-native";
-import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
@@ -16,26 +15,22 @@ import { Store } from "redux";
 
 import SizeButtons from "../components/SizeButtons";
 import ModalSwitch from "../components/modals/ModalSwitch";
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaBySize } from "../services/Pizza.service";
-import AppText from "../components/Buttons/AppText";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
-import AnimatedLottieView from "lottie-react-native";
 import Pizza from "../utils/interfaces/Pizza";
+import { LinearGradient } from "expo-linear-gradient";
 const windowHeight = Dimensions.get("window").height;
-export const PizzaSizeScreen = ({ route }): React.ReactElement => {
+export const PizzaSizeScreen = (): React.ReactElement => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({
     size: "Small",
     price: 4,
   });
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [selectedPizza, setSelectedPizza] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [showError, setShowError] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const store = useStore() as Store;
@@ -51,7 +46,6 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
     networkError,
     setNetworkError,
     setScreenRedirection,
-    screenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const [LoadSmall, setLoadSmall] = useState(false);
 
@@ -83,7 +77,6 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       Boolean(mediumPizza)
     ) {
       const currentPizza = pizzaArray[0];
-      const newPizza = mediumPizza;
 
       try {
         const newPizza = { ...mediumPizza };
@@ -101,7 +94,6 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
     }
     if (value.size == "Large" && pizzaArray.length > 0 && Boolean(largePizza)) {
       const currentPizza = pizzaArray[0];
-      const newPizza = largePizza;
 
       try {
         const newPizza = { ...largePizza };
@@ -118,93 +110,9 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
       }
     }
   };
-  const dataAvailable =
-    Boolean(smallPizza) && Boolean(mediumPizza) && Boolean(largePizza);
 
-  // const handlePizzaSize = (value: any) => {
-  //   setLoading(true);
-  //   if (value.size == "Small" && pizzaArray.length > 0) {
-  //     const currentPizza = pizzaArray[0];
 
-  //   } else if (value.size == "Medium" && pizzaArray.length > 0) {
-  //     const currentPizza = pizzaArray[0];
-  //     getPizzaBySize(currentPizza.name, value.size)
-  //       .then((response) => {
-  //         if (!response?.success && response.status == 500) {
-  //           setLoading(false);
-  //           setScreenRedirection("PizzaSize")
-
-  //           setNetworkError(true);
-  //           return;
-  //         }
-  //         if (!response?.success) {
-  //           setLoading(false);
-  //           setShowError(true);
-  //           setErrorMessage("error while canceling order");
-  //           return;
-  //         }
-  //         if (response.success) {
-  //           setLoading(false);
-  //           setPizzaPriceSize(value);
-
-  //           const newPizza = response.content.pizzas;
-  //           try {
-  //             newPizza.quantity = currentPizza.quantity;
-
-  //             store.dispatch({
-  //               type: "basketSlice/updatePizza",
-  //               payload: { currentPizza, newPizza },
-  //             });
-  //           } catch (error) {
-  //             setLoading(false);
-  //             console.log("error redux store", error);
-  //           }
-  //         }
-  //       })
-  //       .catch((error) => {
-  //         setLoading(false);
-  //         console.log(error);
-  //       });
-  //   }
-  //   if (value.size == "Large" && pizzaArray.length > 0) {
-  //     const currentPizza = pizzaArray[0];
-  //     getPizzaBySize(currentPizza.name, value.size)
-  //       .then((response) => {
-  //         if (!response?.success && response.status == 500) {
-  //           setLoading(false);
-  //            setScreenRedirection("PizzaSize")
-
-  //           setNetworkError(true);
-  //           return;
-  //         }
-  //         if (!response?.success) {
-  //           setLoading(false);
-  //           setShowError(true);
-  //           setErrorMessage("problème lors de l'annulation de la commande");
-  //           return;
-  //         }
-  //         if (response.success) {
-  //           setLoading(false);
-  //           setPizzaPriceSize(value);
-
-  //           const newPizza = response.content.pizzas;
-  //           try {
-  //             newPizza.quantity = currentPizza.quantity;
-  //             store.dispatch({
-  //               type: "basketSlice/updatePizza",
-  //               payload: { currentPizza, newPizza },
-  //             });
-  //           } catch (error) {
-  //             console.log("error redux store", error);
-  //           }
-  //         }
-  //       })
-  //       .catch((error) => {
-  //         setLoading(false);
-  //         console.log(error);
-  //       });
-  //   }
-  // };
+ 
   const isFocused = useIsFocused();
 
   useEffect(() => {
@@ -296,7 +204,6 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
-      setSelectedPizza(pizzaArray[0]);
       if (pizzaArray[0].size == "Small") {
         setPizzaPriceSize({ size: "Small", price: 4 });
       } else if (pizzaArray[0].size == "Medium") {
@@ -305,7 +212,6 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         setPizzaPriceSize({ size: "Large", price: 8 });
       }
     } else {
-      setSelectedPizza({});
     }
   }, [networkError, isFocused]);
 
@@ -321,19 +227,23 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
         ) : null}
         <View style={{ height: "90%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
+          <LinearGradient
+            // Button Linear Gradient
+            colors={
+              sellingType == "delivery"
+                ? ["#C6F4E9", "#ffffff"]
+                : ["#FEE3AC", "#ffffff"]
+            }
+            // style={{ height: "17%" }}
+          >
             <HomeHeader
               showTotal={false}
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
+            </LinearGradient>
           </View>
-          {/* <View testID="Pizza-size-head-test-id" style={styles.head}>
-            <HomeHead
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
-          </View> */}
-
+        
           <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
@@ -470,20 +380,7 @@ export const PizzaSizeScreen = ({ route }): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
+    
     </View>
   );
 };

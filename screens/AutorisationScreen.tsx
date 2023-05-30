@@ -12,7 +12,6 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
 import Icon from "react-native-vector-icons/Entypo";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -24,7 +23,7 @@ function AutorisationScreen(): React.ReactElement {
     Email: "",
     adresses: [],
   });
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
+  const { setNetworkError  , setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
 
@@ -135,10 +134,10 @@ function AutorisationScreen(): React.ReactElement {
         </View>
         <View testID="body-test-id" style={{ height: "15%", width: "100%" }}>
           <View style={styles.ViewLogo}>
-            <Image
+            {/* <Image
               style={styles.Logo}
               source={require("./../assets/PizzaFactoryLogo.png")}
-            />
+            /> */}
           </View>
         </View>
 
@@ -153,7 +152,7 @@ function AutorisationScreen(): React.ReactElement {
             <AppText
               fontSize={18}
               fontWeight={600}
-              style={{ textAlign: "center" }}
+              style={{ textAlign: "center" , width : "65%" }}
             >
               Autoriser Pizzaie à accéder à votre position ?
             </AppText>
@@ -173,20 +172,7 @@ function AutorisationScreen(): React.ReactElement {
           </View>
         </View>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
+    
     </View>
   );
 }
@@ -252,13 +238,13 @@ const styles = StyleSheet.create({
   },
   button: {
     justifyContent: "center",
-    backgroundColor: themeColors.btnGreen,
+    backgroundColor: "#CC4242",
     borderColor: themeColors.btnGreen,
     height: WINDOW_HEIGHT * 0.075,
     width: "90%",
     alignSelf: "center",
     borderStyle: "solid",
-    borderWidth: 2,
+    // borderWidth: 2,
     borderRadius: 9,
     color: "black",
     marginTop: 30,

@@ -19,9 +19,6 @@ const WalletScreen = () => {
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
 
-  const [showNotification, setshowNotification] =
-    React.useState<boolean>(false);
-
   const handleReloadWalletClick = () =>
     navigation.navigate("RecieveFundsScreen");
 

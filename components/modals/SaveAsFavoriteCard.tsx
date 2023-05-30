@@ -1,15 +1,12 @@
 import {
-  Pressable,
   Text,
   TextInput,
   View,
   StyleSheet,
-  ScrollView,
   KeyboardAvoidingView,
 } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/Entypo";
 import IconSave from "react-native-vector-icons/Ionicons";
 
 import { useStore } from "react-redux";
@@ -21,7 +18,6 @@ import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { object } from "yup";
 
 interface props {
   setModalSaveHidden: (arg: boolean) => void;
@@ -31,7 +27,6 @@ interface props {
 
 const SaveAsFavoriteCard = ({
   setModalSaveHidden,
-  sellingType,
   pizza,
 }: props) => {
   const store = useStore() as Store;

@@ -1,22 +1,17 @@
-import { Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import IconAnt from "react-native-vector-icons/AntDesign";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
-import Pizza from "../../utils/interfaces/Pizza";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-import { Props } from "react-native-confirmation-code-field/esm/CodeField";
-import { addOrder, addOrderWithPayement } from "../../services/Order.service";
+import {  addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { totalPrice, totalPricePickup } from "../../utils";
-import { transferToStore } from "../../services/Store.service";
-import Geocoder from "react-native-geocoding";
 interface props {
   setValidation: (arg: boolean) => void;
   transfer: () => void;
@@ -26,10 +21,8 @@ const ModalPayementPermission = ({
   setValidation,
   setErrorState,
   setErrorMessage,
-  setErrorZone,
   profileInfo,
   shortestLoaction,
-  setSuccessOrder,
   currentStore,
   setPayementSuccess,
   selectedAddress,
@@ -39,13 +32,9 @@ const ModalPayementPermission = ({
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
-  const stateOrder = useSelector(
-    (state: Storage) => state.entities.invoiceSlice.product.order
-  );
-  const statusUser = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
-  );
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+
+
+  const { sellingType, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
 

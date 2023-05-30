@@ -1,6 +1,5 @@
 import { View } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
-import CardCommande from "./CardCommande";
 import CardCommandeDetails from "./CardCommandeDetails";
 
 

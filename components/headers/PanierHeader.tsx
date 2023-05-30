@@ -1,8 +1,6 @@
-import { Image, Pressable, View, StyleSheet } from "react-native";
+import {  Pressable, View, StyleSheet } from "react-native";
 import AppText from "../Buttons/AppText";
 
-import Icon from "react-native-vector-icons/Entypo";
-import IconPhone from "react-native-vector-icons/FontAwesome";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector } from "react-redux";

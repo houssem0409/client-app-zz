@@ -2,14 +2,12 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Modal, Pressable } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { Panier, Product } from "../utils/mock/PizzaClientDataList";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import ModePayementCard from "../components/card/ModePayementCard";
 import PanierContentCard from "../components/card/PanierContentCard";
-import { user } from "../utils/mock/IngrediantFakeData";
-import { addOrder, addOrderWithPayement } from "../services/Order.service";
+import { addOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
@@ -18,29 +16,24 @@ import {
   quantityInBasket,
   totalPrice,
   totalPricePickup,
-  totalPriceWithFee,
 } from "../utils";
 import * as Location from "expo-location";
 
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
 import { Store } from "redux";
-import HomeHeader from "../components/headers/HomeHeader";
 import ModalSwitch from "../components/modals/ModalSwitch";
-import { getAllStores, transferToStore } from "../services/Store.service";
+import { getAllStores } from "../services/Store.service";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import LottieView from "lottie-react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
-import Address from "../utils/interfaces/Address";
 import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
 import PanierHeader from "../components/headers/PanierHeader";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import ModalPayementPermission from "../components/modals/ModalPayementPermission";
-import { flatMap } from "lodash";
-import HomeHead from "../components/headers/HomeHead";
 import ValidateAddress from "../components/card/ValidateAddress";
 interface CStore {
   publicKey: string;
@@ -80,18 +73,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-    screenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
-  const [panierState, setPanierState] = useState<Panier>(user.panier);
-  const [ProductListState, setProductListState] = useState<Product[]>(
-    panierState.product
-  );
-  const [successOrder, setSuccessOrder] = useState(false);
+  const { sellingType, setNetworkError, setScreenRedirection } =
+    React.useContext(TodoContext) as TodoContextType;
+
   const [modalSwitch, setModalSwitch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [errorState, setErrorState] = useState(false);
@@ -99,17 +83,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
-  const [accountStatus, setAccountStatus] = useState("");
   const [errorZone, setErrorZone] = useState(false);
   const currentStore = useSelector(
     (state: Storage) => state.entities.storeSlice.store
   );
-  const location = useSelector(
-    (state: Storage) => state.entities.locationSlice.user
-  );
+
+  
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
-
-
 
   const status = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -119,7 +99,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response: any) => {
-
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -131,7 +110,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-
         getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
         try {
           store.dispatch({
@@ -252,7 +230,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const addressStor = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
-  
+
   function getTheNearestStore(): void {
     let shortestDistance = Infinity;
     let closestLocation = null;
@@ -293,12 +271,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               closestLocation = location;
             }
           } else {
-            // setErrorState(true);
-            // setErrorMessage("activer localisation !");
             return;
           }
         });
-        
+
         setDistanceToStore(shortestDistance);
         setShortestLoaction(closestLocation);
       }
@@ -310,7 +286,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       doGetProfileInfo();
       doGetLocation();
       gettWalletSolde();
-      setProductListState(state);
       getTheNearestStore();
     }
 
@@ -320,7 +295,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     if (Boolean(statusUser)) {
       doGetLocation();
-      setProductListState(state);
       getTheNearestStore();
     }
   }, [currentAddress, isFocused]);
@@ -602,7 +576,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                             setModePayement={setModePayement}
                             modePayement={modePayement}
                             deliveryDistance={distanceToStore}
-
                           />
                         </View>
                         <View
@@ -729,10 +702,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       testID="submit-button-test-id"
                       onPress={() =>
                         sellingType == "delivery"
-                        ? navigation.navigate("RootPizzaCycle", { screen: "Home" })
-                        : navigation.navigate("RootPizzaCycle", {
-                            screen: "PizzaStore",
-                          })
+                          ? navigation.navigate("RootPizzaCycle", {
+                              screen: "Home",
+                            })
+                          : navigation.navigate("RootPizzaCycle", {
+                              screen: "PizzaStore",
+                            })
                       }
                       title={"Commander"}
                       color={themeColors.primaryColor}

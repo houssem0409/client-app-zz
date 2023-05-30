@@ -1,4 +1,4 @@
-import { Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconAnt from "react-native-vector-icons/AntDesign";
@@ -7,20 +7,14 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
-import Pizza from "../../utils/interfaces/Pizza";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
-import { NavigationContext } from "@react-navigation/native";
-import { Props } from "react-native-confirmation-code-field/esm/CodeField";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
 }
 
 const ModalResetIngrediants = ({ setModalSwitch }: props) => {
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
-  const navigation: any = React.useContext(NavigationContext);
+ 
 
   const store = useStore() as Store;
   const resetStore = () => {

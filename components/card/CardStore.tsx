@@ -107,6 +107,7 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
           style={{
             width: "20%",
             justifyContent: "flex-end",
+            alignItems : "flex-end"
           }}
           onPress={() => {
             const newRegion = {

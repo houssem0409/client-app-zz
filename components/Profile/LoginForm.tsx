@@ -1,34 +1,22 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useState } from "react";
-import { Text, View, StyleSheet, Image, Pressable } from "react-native";
-import Spinner from "react-native-loading-spinner-overlay/lib";
+import { View, StyleSheet, Image, Pressable } from "react-native";
 import { postPhoneNumber } from "../../services/User.service";
-import { onSocketConnect } from "../../utils/socket/socketEvents";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
 import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
-import ModalNotification from "../modals/ModalNotification";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
-import {
-  ENV_MODE,
-  PHONE_NUMBER,
-  PRIVATE_KEY,
-  PUBLIC_KEY,
-  TOKEN,
-  PRIVATE,
-  REACT_NATIVE_API,
-} from "@env";
+import { ENV_MODE, PHONE_NUMBER, PUBLIC_KEY, TOKEN, PRIVATE } from "@env";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
-import { log } from "react-native-reanimated";
 import AnimatedLottieView from "lottie-react-native";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 interface props {
@@ -38,17 +26,14 @@ interface props {
 
 const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [showError, setShowError] = useState<boolean>(false);
-  const [showSuccess, setShowSuccess] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
-  const { height, width } = useWindowDimensions();
+  const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
-   
-   console.log("ENV_MODE ffff",ENV_MODE);
-   
+  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
+
+  console.log("ENV_MODE ffff", ENV_MODE);
+
   return (
     <View>
       <View style={{ height: "100%" }}>
@@ -56,7 +41,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
           <View style={styles.ViewLogo}>
             <Image
               style={styles.Logo}
-              source={require("./../../assets/PizzaFactoryLogo.png")}
+              source={require("./../../assets/LogoPizzaie.png")}
             />
           </View>
         </View>
@@ -86,7 +71,6 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 TOKEN
               );
               await saveToSecureStorage("accountStatus", "Valid");
-              setShowSuccess(true);
               setShowLoading(false);
               try {
                 store.dispatch({
@@ -115,13 +99,12 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             }
             postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
               .then((response) => {
-                if(response.status == 500){
-                  setNetworkError(true)
-                  return
+                if (response.status == 500) {
+                  setNetworkError(true);
+                  return;
                 }
                 if (response.success) {
                   setShowLoading(false);
-                  // setShowSuccess(true);
                   navigation.navigate("VerficationCode", {
                     phoneNumber: values.phoneNumber,
                   });
@@ -134,20 +117,14 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               })
               .catch((error) => {
                 setShowError(true);
+                console.log("error", error);
               })
               .finally(() => {
                 setShowLoading(false);
               });
           }}
         >
-          {({
-            handleChange,
-            handleBlur,
-            handleSubmit,
-            values,
-            errors,
-            touched,
-          }) => (
+          {({ handleChange, handleSubmit, values, errors, touched }) => (
             <>
               {showError ? (
                 <ModalNotificationError
@@ -157,8 +134,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 />
               ) : null}
               <View style={styles.content}>
-                <View style={{ alignSelf: "center", marginBottom: 20 }}>
-                  <AppText fontSize={18} fontWeight={600}>
+                <View style={{ alignSelf: "center", marginBottom: 10 }}>
+                  <AppText fontSize={18} fontWeight={600} color="#ffffff">
                     Entrez votre numéro de téléphone
                   </AppText>
                 </View>
@@ -193,17 +170,12 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
               </View>
               <View style={styles.footer}>
                 <Pressable
-                  style={{ alignSelf: "center" }}
+                  style={{ alignSelf: "center", marginBottom: 25 }}
                   onPress={() => {
-                    console.log("pressed");
                     navigation.navigate("DrawerNavigation");
                   }}
                 >
-                  <AppText
-                    fontSize={16}
-                    fontWeigth={600}
-                    color={themeColors.DiscoverTextColor}
-                  >
+                  <AppText fontSize={16} fontWeigth={600} color="#ffffff">
                     Découvrir en invité
                   </AppText>
                 </Pressable>
@@ -243,7 +215,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                     <View style={styles.policy}>
                       <AppText
                         fontWeight={400}
-                        color="#100D10"
+                        color="#ffffff"
                         fontSize={12}
                         style={{ textAlign: "center" }}
                       >
@@ -251,28 +223,28 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                       </AppText>
                       <AppText
                         fontSize={12}
-                        color="#239DE1"
-                        fontWeight={400}
+                        color="#ffffff"
+                        fontWeight={600}
                         style={{ textAlign: "center" }}
                       >
                         conditions
                       </AppText>
                       <AppText
                         fontWeight={400}
-                        color="#100D10"
+                        color="#ffffff"
                         fontSize={12}
                         style={{ textAlign: "center" }}
                       >
                         ,
                       </AppText>
-                      <AppText fontSize={12} fontWeight={400} color="#239DE1">
+                      <AppText fontSize={12} fontWeight={600} color="#ffffff">
                         Politique de confidentialité
                       </AppText>
 
-                      <AppText fontWeight={400} color="#100D10" fontSize={12}>
+                      <AppText fontWeight={400} color="#ffffff" fontSize={12}>
                         , et{" "}
                       </AppText>
-                      <AppText fontWeight={400} color="#239DE1" fontSize={12}>
+                      <AppText fontWeight={600} color="#ffffff" fontSize={12}>
                         utilisation de cookies
                       </AppText>
                     </View>
@@ -299,13 +271,13 @@ const styles = StyleSheet.create({
   },
   content: {
     width: "100%",
-    height: "25%",
+    height: "15%",
     justifyContent: "center",
   },
   footer: {
     width: "100%",
-    height: "33%",
-    justifyContent: "space-evenly",
+    height: "50%",
+    justifyContent: "flex-end",
   },
   text: {
     fontSize: 16,
@@ -324,14 +296,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     padding: 5,
-
     textAlign: "center",
   },
   Logo: {
     justifyContent: "center",
     alignSelf: "center",
-    height: 180,
-    width: 180,
+    height: 100,
+    width: 100,
     resizeMode: "contain",
   },
   textButton: {
@@ -361,7 +332,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   ViewLogo: {
-    justifyContent: "flex-end",
+    justifyContent: "center",
     alignSelf: "center",
     height: 180,
     width: 180,

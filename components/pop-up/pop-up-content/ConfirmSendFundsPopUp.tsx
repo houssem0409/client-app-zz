@@ -2,7 +2,6 @@ import { StyleSheet, Dimensions, View, Pressable } from "react-native";
 import React from "react";
 import ContactsDataTypes from "../../../utils/interfaces/ContactsDataTypes";
 import { useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
 import AppText from "../../Buttons/AppText";
 import AppTextInput from "../../Buttons/AppTextInput";
 import sendFunds from "../../../services/wallet-steps/send-funds";

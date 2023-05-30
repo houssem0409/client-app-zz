@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Text, StyleSheet, View, Pressable, Modal } from "react-native";
+import { StyleSheet, View, Pressable, Modal } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -15,13 +15,11 @@ import ModalNotification from "./ModalNotification";
 import Address from "../../utils/interfaces/Address";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import Spinner from "react-native-loading-spinner-overlay/lib";
 import ModalNotificationError from "./ModalNotificationError";
 import CloseIcon from "react-native-vector-icons/Ionicons";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
-import CirclePlusIcon from "react-native-vector-icons/Feather";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -30,10 +28,8 @@ interface props {
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const store = useStore() as Store;
   const {
-    networkError,
     setNetworkError,
     setScreenRedirection,
-    screenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const [showSuccess, setShowSuccess] = useState<Boolean>(false);
@@ -163,11 +159,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      {/* <Spinner
-        visible={loading}
-        textContent={"Loading..."}
-        textStyle={styles.spinnerTextStyle}
-      /> */}
+    
       {showSuccess && (
         <ModalNotification
           title="success"

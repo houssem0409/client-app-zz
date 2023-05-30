@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Text, View, StyleSheet, Button, Pressable } from "react-native";
+import {  View, StyleSheet, Button, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { BarCodeScanner } from "expo-barcode-scanner";
 import Icon from "react-native-vector-icons/AntDesign";

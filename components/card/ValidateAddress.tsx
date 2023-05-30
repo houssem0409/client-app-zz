@@ -1,12 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   View,
   Pressable,
-  Text,
-  Modal,
-  TouchableOpacity,
-  Image,
 } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
@@ -16,18 +12,14 @@ import LocationPin from "react-native-vector-icons/MaterialIcons";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
-import AppSwitch from "../Buttons/AppSwitchButton";
-import { isAuthenticated } from "../../utils";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { Animated, Button } from "react-native";
+import { Animated } from "react-native";
 
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import IconDelivery from "react-native-vector-icons/MaterialIcons";
-import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;

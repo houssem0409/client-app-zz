@@ -56,10 +56,14 @@ interface COrder {
       };
     };
   };
+  LastStatus : {
+    status : string,
+    date : string
+  }
   
 }
 
-const OrderAcceptedCard = ({ order , LastStatus }: any) => {
+const OrderAcceptedCard = ({ order , LastStatus }: COrder) => {
   const navigation: any = React.useContext(NavigationContext);
 
 

@@ -1,13 +1,10 @@
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet } from "react-native";
 
 import AppText from "../Buttons/AppText";
-import IconClose from "react-native-vector-icons/AntDesign";
-import React, { useEffect } from "react";
+import React from "react";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
-import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { getVerifNetwork } from "../../services/VerifNetwork.service";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import { getPizzaCatalogue } from "../../services/Pizza.service";
 import { NavigationContext } from "@react-navigation/native";
@@ -20,11 +17,8 @@ interface props {
 }
 const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
   const {
-    sellingType,
-    networkError,
     setNetworkError,
     screenRedirection,
-    setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
 

@@ -1,20 +1,27 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Image, Pressable } from "react-native";
-import AppText from "../components/Buttons/AppText";
+import { StyleSheet, View, Image, Pressable, ImageBackground } from "react-native";
 import ConfirmCode from "../components/ConfirmCode";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import Icon from "react-native-vector-icons/AntDesign";
 import { NavigationContext } from "@react-navigation/native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 export const VerficationCodeScreen = ({ route }: any) => {
-  const { phoneNumber } = route.params;
+  const { phoneNumber } = Boolean(route?.params) ? route?.params : "58621294";
   const navigation: any = React.useContext(NavigationContext);
 
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   return (
+    <ImageBackground
+    resizeMode="cover"
+    style={{
+      justifyContent: "center",
+      flex: 1,
+      height: "100%",
+    }}
+    source={require("./../assets/VerificationBgg.png")}
+  >
 
     <View testID="VerificationCode-container-test-id" style={styles.container}>
        {showSuccess ? (
@@ -36,10 +43,10 @@ export const VerficationCodeScreen = ({ route }: any) => {
         </Pressable>
       <View testID="VerificationCode-header-test-id" style={styles.header}>
         <View style={styles.ViewLogo}>
-          <Image
+          {/* <Image
             style={styles.Logo}
             source={require("./../assets/PizzaFactoryLogo.png")}
-          />
+          /> */}
         </View>
       </View>
       <View testID="VerificationCode-body-test-id" style={styles.boddy}>
@@ -50,12 +57,13 @@ export const VerficationCodeScreen = ({ route }: any) => {
       </View>
      
     </View>
+    </ImageBackground>
   );
 };
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    // backgroundColor: "#fff",
     height: "100%",
   },
   header: {
@@ -90,7 +98,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "flex-start",
      marginLeft : 10 ,
-     backgroundColor : "white"
   },
   viewinput: {
     display: "flex",

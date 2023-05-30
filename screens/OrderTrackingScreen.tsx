@@ -2,26 +2,15 @@ import React, { useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
-import AppButton from "../components/Buttons/AppButton";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
-import HomeHeader from "../components/headers/HomeHeader";
-import { useSelector } from "react-redux";
 
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import {
-  cancelOrderRefund,
-  cancelOrderStatus,
-} from "../services/Order.service";
-import PanierHeader from "../components/headers/PanierHeader";
+
 import AppText from "../components/Buttons/AppText";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
-import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 interface CStatus {
   date: string;
@@ -33,12 +22,8 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
-  const state = useSelector(
-    (state: Storage) => state.entities.invoiceSlice.product
-  );
-  const { sellingType, networkError, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+
+  
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
     status: "",
@@ -78,7 +63,6 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           </View>
           <View testID="order-status-test-id" style={styles.OrderStatusWrapper}>
             <OrderStatusWrapperCard
-              cancelled={cancelled}
               setCancelled={setCancelled}
               LastStatus={LastStatus}
               setLastStatus={setLastStatus}
@@ -119,20 +103,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
             <></>
           )}
         </View>
-        {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-          <Modal
-            visible={networkError}
-            transparent={true}
-            animationType="fade"
-            testID="ModalPicker"
-          >
-            <ModalNotificationHors
-              title="Réseau"
-              message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-              setShowModal={setNetworkError}
-            />
-          </Modal>
-        </View> */}
+       
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal

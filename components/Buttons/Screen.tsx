@@ -1,6 +1,6 @@
 import React from "react";
 
-import { StyleSheet, SafeAreaView, View, ViewStyle } from "react-native";
+import { StyleSheet, SafeAreaView, View } from "react-native";
 
 type ScreenProps = {
   style?: any; //ViewStyle

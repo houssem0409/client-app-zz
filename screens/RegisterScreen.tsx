@@ -1,16 +1,14 @@
 import { NavigationContext } from "@react-navigation/native";
-import { Formik, setNestedObjectValues } from "formik";
+import { Formik } from "formik";
 import React, { useEffect, useState } from "react";
 import {
   View,
   StyleSheet,
   Text,
   Image,
-  ScrollView,
   Pressable,
   KeyboardAvoidingView,
 } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
 import AppTextInput from "../components/Buttons/AppTextInput";
@@ -19,13 +17,12 @@ import { infoProfileValidationSchema } from "../utils/Validation";
 import Icon from "react-native-vector-icons/Entypo";
 
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { addInfoProfile, getAddresses } from "../services/User.service";
+import { addInfoProfile } from "../services/User.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import ModalNotification from "../components/modals/ModalNotification";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
-const data = [{ address: "dfgtgtdgtdg", selcted: true }];
 interface dataProps {
   phoneNumber: string;
   FullName: string;
@@ -36,13 +33,10 @@ function RegisterScreen(): React.ReactElement {
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
   const [loading, setLoading] = useState(false);
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    screenRedirection,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
+
   const doAddProfileInfo = async (data: dataProps) => {
     const token = await getFromSecureStorage("token");
     setLoading(true);
@@ -161,10 +155,10 @@ function RegisterScreen(): React.ReactElement {
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
                       <View style={styles.ViewLogo}>
-                        <Image
+                        {/* <Image
                           style={styles.Logo}
                           source={require("./../assets/PizzaFactoryLogo.png")}
-                        />
+                        /> */}
                       </View>
                       <View
                         style={{
@@ -182,17 +176,7 @@ function RegisterScreen(): React.ReactElement {
                           Complétez votre profile
                         </AppText>
                       </View>
-                      <View
-                        // showsVerticalScrollIndicator={false}
-                        style={{ height: "55%" }}
-                      >
-                        {/* <AppText
-                          fontWeight={400}
-                          fontSize={14}
-                          style={styles.textDsec}
-                        >
-                          Nom et Prénom
-                        </AppText> */}
+                      <View style={{ height: "55%" }}>
                         <AppTextInput
                           testID="input-fullname-test-id"
                           textAlignVertical="center"
@@ -215,13 +199,6 @@ function RegisterScreen(): React.ReactElement {
                             {errors.fullName}
                           </Text>
                         )}
-                        {/* <AppText
-                          fontWeight={400}
-                          fontSize={12}
-                          style={styles.textDsec}
-                        >
-                          Email
-                        </AppText> */}
 
                         <AppTextInput
                           testID="email-test-id"
@@ -401,7 +378,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
-    backgroundColor: themeColors.btnGreen,
+    backgroundColor: "#CC4242",
   },
   submitsauvgarde: {
     fontSize: 20,

@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, Modal } from "react-native";
-import IconPencil from "react-native-vector-icons/FontAwesome";
 
-import Icon from "react-native-vector-icons/AntDesign";
 import IconBack from "react-native-vector-icons/Entypo";
 
 import { themeColors } from "../utils/Theme/Colors";
-import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
@@ -14,16 +11,12 @@ import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import Spinner from "react-native-loading-spinner-overlay/lib";
-import { DrawerItemList } from "@react-navigation/drawer";
 import IconRight from "react-native-vector-icons/Entypo";
-import deleteFromSecureStorage from "../utils/secure-storage/deleteFromSecureStorage";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
-import { onSocketDisconnect } from "../utils/socket/socketEvents";
-import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
 import ModalDisconnect from "../components/modals/ModalDisconnect";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { useRoute } from '@react-navigation/native';
+import { useRoute } from "@react-navigation/native";
 
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
@@ -37,46 +30,13 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [modalDisconnect, setModalDisconnect] = useState(false);
   const isFocused = useIsFocused();
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
-  const route = useRoute();
-  const currentScreen = route.name;
+  const {
+    sellingType,
+  } = React.useContext(TodoContext) as TodoContextType;
 
-  const doGetProfileInfo = async () => {
-    const phone = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-    setLoading(true);
-    getProfileInfo(phone, token)
-      .then((response) => {
-        if(response.status == 500){
-          setScreenRedirection("Settings")
-          setNetworkError(true)
-          return
-        }
-        if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
-          setLoading(false);
-          return;
-        }
-        if (response.success) {
-          setProfileInfo(response.content.client);
-          setLoading(false);
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-  const store = useStore() as Store;
 
-  const numberWithSpaces = (num: string) => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  };
+
+
   const disconnectClick = async () => {
     setModalDisconnect(true);
   };
@@ -85,7 +45,6 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   );
 
   useEffect(() => {
-    // doGetProfileInfo();
   }, [isFocused]);
   return (
     <View style={{ flex: 1 }}>
@@ -120,14 +79,13 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               justifyContent: "flex-end",
               flex: 1,
             }}
-            onPress={() =>{
-              sellingType == "delivery" ?
-
-              navigation.navigate("RootPizzaCycle", { screen: "Home" }):
-              navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" })
-            }
-
-            }
+            onPress={() => {
+              sellingType == "delivery"
+                ? navigation.navigate("RootPizzaCycle", { screen: "Home" })
+                : navigation.navigate("RootPizzaCycle", {
+                    screen: "PizzaStore",
+                  });
+            }}
           >
             <IconBack name="chevron-left" size={24} />
           </Pressable>

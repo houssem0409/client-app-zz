@@ -33,13 +33,11 @@ const { height: phoneHeigth, width: phoneWidth } = Dimensions.get("window");
 const PopUp: React.FC<PopUpProps> = ({
   visible = true,
   children,
-  iconProps,
   buttonProps,
   onClosePress = () => {},
   title,
   testID,
 }) => {
-  const { iconName = "help", iconColor = "black" } = iconProps;
 
   return (
     <Modal
@@ -77,14 +75,7 @@ const PopUp: React.FC<PopUpProps> = ({
         </View>
 
         <View style={styles.allModalContainer}>
-          {/* <View style={styles.popUpIcon}>
-            <IconCard
-              iconName={iconName}
-              color={iconColor}
-              size={(phoneHeigth + phoneHeigth) * 0.033}
-              testID="pop-up-content-icon"
-            />
-          </View> */}
+        
           <View
             style={[
               styles.modalContainer,

@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, ScrollView, Pressable } from "react-native";
-import { TouchableOpacity, Text } from "react-native";
-import { useScrollToTop } from "@react-navigation/native";
+import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
 
-import CheeseCard from "../ingredients/CheeseCard";
 import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
@@ -21,11 +18,7 @@ interface CProps {
 const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
   const {
-    sellingType,
-    networkError,
     setNetworkError,
-    screenRedirection,
-    setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
 
@@ -97,7 +90,6 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   };
 
   const boxWidth = 100; // Adjust this value according to your box size
-  const numBoxes = 10; // Adjust this value based on your box count
 
   return (
     <GestureScrollView

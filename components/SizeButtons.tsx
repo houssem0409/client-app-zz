@@ -1,12 +1,8 @@
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import AnimatedLottieView from "lottie-react-native";
-import React, { useEffect, useState } from "react";
-import { Pressable, Text, View, StyleSheet } from "react-native";
-import { useSelector } from "react-redux";
-import { getPizzaBySize } from "../services/Pizza.service";
-import Pizza from "../utils/interfaces/Pizza";
+import React from "react";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import AppText from "./Buttons/AppText";
 
 interface CPriceSize {
@@ -27,22 +23,9 @@ const SizeButtons = ({
   pizzaPriceSize,
   LoadSmall,
 }: props) => {
-  const [smallPizza, setSmallPizza] = useState<Pizza>();
-  const [mediumPizza, setMediumPizza] = useState<Pizza>();
-  const [largePizza, setLargePizza] = useState<Pizza>();
-  const {
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-    screenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
-  const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
-  );
-  const [LoadMedium, setLoadMedium] = useState(false);
-  const [LoadLarge, setLoadLarge] = useState(false);
-  const [showError, setShowError] = useState(false);
-  const [ErrorMessage, setErrorMessage] = useState("");
+
+
+
 
 
   return (

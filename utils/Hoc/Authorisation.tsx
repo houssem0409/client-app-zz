@@ -1,9 +1,8 @@
 import { NavigationContext } from "@react-navigation/native";
-import React, { useContext } from "react";
-import { View } from "react-native";
+import React from "react";
 import { useSelector } from "react-redux";
 
-const Authorization = () => (props) => {
+const Authorization = () => () => {
     const navigation: any = React.useContext(NavigationContext);
 
   const state = useSelector(

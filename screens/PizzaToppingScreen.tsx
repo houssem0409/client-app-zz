@@ -6,7 +6,6 @@ import {
   Modal,
   Pressable,
 } from "react-native";
-import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import ListCheese from "../components/ListIngredients/ListCheese";
 import { Dimensions } from "react-native";
@@ -19,24 +18,19 @@ import { themeColors } from "../utils/Theme/Colors";
 import ListMain from "../components/ListIngredients/ListMain";
 import AppButton from "../components/Buttons/AppButton";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { IngrediantStocked } from "../utils/mock/PizzaClientDataList";
 import SizeToppingBar from "../components/SizeToppingBar";
 import ReToppingIcon from "react-native-vector-icons/Feather";
 
 import SelectedIngrediantButtons from "../components/SelectedIngrediantButtons";
-import { listIngrediants } from "../utils/mock/IngrediantFakeData";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Topping from "../utils/interfaces/Topping";
-import { useSelector, useStore } from "react-redux";
-import { Store } from "redux";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
-import BoxList from "../components/ListIngredients/BoxList";
+import { useSelector } from "react-redux";
 import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
+import { LinearGradient } from "expo-linear-gradient";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
-  const [state, setState] = useState("Topping");
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [clickedCheese, setClickedCheese] = useState<Topping>();
   const [ingrediantType, setIngrediantType] = useState("légumes");
@@ -44,10 +38,9 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalResetIngrediants, setModalResetIngrediants] = useState(false);
   const [toppingsEmpty, setToppingsEmpty] = useState(false);
-  const store = useStore() as Store;
 
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+  const { sellingType } = React.useContext(
     TodoContext
   ) as TodoContextType;
   const resetStore = () => {
@@ -75,18 +68,23 @@ export const PizzaToppingScreen = (): React.ReactElement => {
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "95%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
+          <LinearGradient
+            // Button Linear Gradient
+            colors={
+              sellingType == "delivery"
+                ? ["#C6F4E9", "#ffffff"]
+                : ["#FEE3AC", "#ffffff"]
+            }
+            // style={{ height: "17%" }}
+          >
             <HomeHeader
               showTotal={false}
               setModelHiddenAddress={setModelHiddenAddress}
               setModalSwitch={setModalSwitch}
             />
+            </LinearGradient>
           </View>
-          {/* <View testID="Pizza-topping-head-test-id" style={styles.head}>
-            <HomeHead
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
-          </View> */}
+        
           <View style={{ height: "100%", width: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
@@ -234,20 +232,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
+    
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={modalResetIngrediants}
