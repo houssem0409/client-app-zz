@@ -35,6 +35,8 @@ import PanierHeader from "../components/headers/PanierHeader";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import ModalPayementPermission from "../components/modals/ModalPayementPermission";
 import ValidateAddress from "../components/card/ValidateAddress";
+import ModalHorsZone from "../components/modals/ModalHorsZone";
+import ModePayementCardPickup from "../components/card/ModePayementCardPickup";
 interface CStore {
   publicKey: string;
   store: {
@@ -58,7 +60,7 @@ interface address {
 
 export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [modePayement, setModePayement] = useState<boolean>(true);
+  const [modePayement, setModePayement] = useState<boolean>(false);
   const [successTransfer, setSuccessTransfer] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [distanceToStore, setDistanceToStore] = useState(0);
@@ -88,7 +90,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state.entities.storeSlice.store
   );
 
-  
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
   const status = useSelector(
@@ -311,8 +312,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const payer = () => {
-    console.log(statusUser);
-
     if (!Boolean(statusUser)) {
       navigation.navigate("Login");
     } else {
@@ -323,8 +322,19 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     }
   };
+  const payerPickup = () => {
+    if (!Boolean(statusUser)) {
+      navigation.navigate("Login");
+    } else {
+      setValidPayement(true);
+    }
+  };
 
   const addOrderWithOutWallet = async () => {
+    if (distanceToStore > 15) {
+      setErrorZone(true);
+      return;
+    }
     const token = await getFromSecureStorage("token");
     addOrder(
       {
@@ -553,7 +563,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       <View
                         style={{
                           height: "100%",
-
                           paddingVertical: 15,
                           borderRadius: 16,
                           zIndex: 2,
@@ -572,17 +581,25 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                             justifyContent: "flex-start",
                           }}
                         >
-                          <ModePayementCard
-                            setModePayement={setModePayement}
-                            modePayement={modePayement}
-                            deliveryDistance={distanceToStore}
-                          />
+                          {sellingType == "delivery" ? (
+                            <ModePayementCard
+                              setModePayement={setModePayement}
+                              modePayement={modePayement}
+                              deliveryDistance={distanceToStore}
+                            />
+                          ) : (
+                            <ModePayementCardPickup
+                              setModePayement={setModePayement}
+                              modePayement={modePayement}
+                              deliveryDistance={distanceToStore}
+                            />
+                          )}
                         </View>
                         <View
                           testID="btn-next-test-id"
                           style={{
                             justifyContent: "center",
-                            height: "20%",
+                            height: "30%",
                           }}
                         >
                           <AppButton
@@ -820,27 +837,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               animationType="fade"
               testID="ModalPicker"
             >
-              <ModalNotificationHors
+              <ModalHorsZone
                 title="Attention"
                 message="votre position est hors la zone de livraison"
                 setShowModal={setErrorZone}
               />
             </Modal>
           </View>
-          {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-            <Modal
-              visible={networkError}
-              transparent={true}
-              animationType="fade"
-              testID="ModalPicker"
-            >
-              <ModalNotificationHors
-                title="Réseau"
-                message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-                setShowModal={setNetworkError}
-              />
-            </Modal>
-          </View> */}
+
           <View testID="Pizza-order-screen-modal-switch-test-id">
             <Modal
               visible={validPayement}

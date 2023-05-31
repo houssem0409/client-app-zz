@@ -89,49 +89,47 @@ const TransactionsHistory = (): JSX.Element => {
           style={styles.headerContainer}
           overlayColor="transparent"
           reducedTransparencyFallbackColor=""
-          autoUpdate={true}
           enabled={true}
+        />
+        <View
+          style={[
+            styles.header,
+            {
+              backgroundColor: "#F1FFFC",
+            },
+          ]}
         >
-          <View
-            style={[
-              styles.header,
-              {
-                backgroundColor: "#F1FFFC",
-              },
-            ]}
-          >
-            <AppText fontSize={18} fontWeight={400}>
-              Balance
-            </AppText>
+          <AppText fontSize={18} fontWeight={400}>
+            Balance
+          </AppText>
 
-            <View style={styles.rowContainer}>
-              {walletSold == 0 ? (
-                <AppText fontSize={16} fontWeight={600}>
-                  0
-                  <AppText fontSize={12} fontWeight={500}>
-                    ,000
-                  </AppText>
+          <View style={styles.rowContainer}>
+            {walletSold == 0 ? (
+              <AppText fontSize={16} fontWeight={600}>
+                0
+                <AppText fontSize={12} fontWeight={500}>
+                  ,000
                 </AppText>
-              ) : (
-                <AppText fontSize={16} fontWeight={600}>
-                  {convertToShortNumber(walletSold).split(".")[0]}
-                  <AppText fontSize={12} fontWeight={500}>
-                    ,
-                    {convertToShortNumber(walletSold)
-                      .split(".")[1]
-                      .substring(0, 3)}{" "}
-                  </AppText>
+              </AppText>
+            ) : (
+              <AppText fontSize={16} fontWeight={600}>
+                {convertToShortNumber(walletSold).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,
+                  {convertToShortNumber(walletSold)
+                    .split(".")[1]
+                    .substring(0, 3)}{" "}
                 </AppText>
-              )}
+              </AppText>
+            )}
 
-              <View style={styles.currencyContainer}>
-                <AppText fontSize={10} fontWeight={400}>
-                  DT
-                </AppText>
-              </View>
+            <View style={styles.currencyContainer}>
+              <AppText fontSize={10} fontWeight={400}>
+                DT
+              </AppText>
             </View>
           </View>
-        </BlurView>
+        </View>
       </SafeAreaView>
       <FlatList
         refreshControl={
@@ -232,6 +230,7 @@ const TransactionsHistory = (): JSX.Element => {
         )}
       />
     </View>
+    // <View></View>
   );
 };
 

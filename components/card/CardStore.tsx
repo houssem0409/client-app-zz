@@ -22,9 +22,10 @@ interface CStore {
       };
     };
   };
-  setInitialRegionMap: (args: any) => void;
+  setInitialRegionMap?: (args: any) => void;
+  setModalHiden?: any
 }
-const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
+const CardStore = ({ currentStore, setInitialRegionMap , setModalHiden }: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
@@ -35,7 +36,12 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
         type: "storeSlice/setStore",
         payload: { currentStore: currentStore },
       });
-      navigation.navigate("Home");
+      if(Boolean(setInitialRegionMap)){
+        navigation.navigate("Home");
+
+      }else{
+        setModalHiden(false)
+      }
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
@@ -56,7 +62,6 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
         currentStore.store.adresses.longtitude
       );
     } else if (Boolean(CurrentLocation?.latitude)) {
-
       return distance(
         CurrentLocation.latitude,
         CurrentLocation.longtitude,
@@ -103,29 +108,37 @@ const CardStore = ({ currentStore, setInitialRegionMap }: CStore) => {
             {currentStore?.store?.adresses.name}
           </AppText>
         </View>
-        <Pressable
-          style={{
-            width: "20%",
-            justifyContent: "flex-end",
-            alignItems : "flex-end"
-          }}
-          onPress={() => {
-            const newRegion = {
-              latitude: currentStore?.store?.adresses.latitude,
-              longitude: currentStore?.store?.adresses.longtitude,
-              latitudeDelta: 0.01,
-              longitudeDelta: 0.01,
-            };
-            setInitialRegionMap(newRegion);
-          }}
-        >
-          <Icon name="eye" size={24} />
+        {Boolean(setInitialRegionMap) ? (
+          <Pressable
+            style={{
+              width: "20%",
+              justifyContent: "flex-end",
+              alignItems: "flex-end",
+            }}
+            onPress={() => {
+              const newRegion = {
+                latitude: currentStore?.store?.adresses.latitude,
+                longitude: currentStore?.store?.adresses.longtitude,
+                latitudeDelta: 0.01,
+                longitudeDelta: 0.01,
+              };
+              setInitialRegionMap(newRegion);
+            }}
+          >
+            <Icon name="eye" size={24} />
+            <View>
+              <AppText fontSize={14} fontWeight={400}>
+                {calculDistance().toFixed(1)} km
+              </AppText>
+            </View>
+          </Pressable>
+        ) : (
           <View>
             <AppText fontSize={14} fontWeight={400}>
-             {calculDistance().toFixed(1)} km
+              {calculDistance().toFixed(1)} km
             </AppText>
           </View>
-        </Pressable>
+        )}
       </View>
       <View
         style={{

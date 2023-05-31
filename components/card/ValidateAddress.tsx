@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Pressable,
-} from "react-native";
+import { StyleSheet, View, Pressable, Modal } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -20,6 +16,8 @@ import { Animated } from "react-native";
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import ModalFavorite from "../modals/ModalFavorite";
+import ModalChooseStore from "../modals/ModalChooseStore";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -36,7 +34,7 @@ interface address {
 
 const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-
+ const [showModalInfo , setShowModalInfo] = useState(false)
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
   const {
@@ -96,7 +94,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response) => {
-      
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -112,7 +109,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     getProfileInfo(phone, token)
       .then((response) => {
         if (response.status == 500) {
-          setScreenRedirection("RootPanierCycle")
+          setScreenRedirection("RootPanierCycle");
           setNetworkError(true);
           return;
         }
@@ -147,8 +144,8 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        console.log("res ===>" ,res);
-        
+        console.log("res ===>", res);
+
         getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
         try {
           store.dispatch({
@@ -174,7 +171,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     }
 
     const location = await Location.getLastKnownPositionAsync({});
-    
+
     return location;
   }
 
@@ -198,7 +195,9 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     if (sellingType == "delivery") {
       setModelHiddenAddress(true);
     } else {
-      navigation.navigate("PizzaStore");
+      // HERE
+      setShowModalInfo(true)
+      // navigation.navigate("PizzaStore");
     }
   };
   const isFocused = useIsFocused();
@@ -240,6 +239,8 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   );
 
   return (
+    <View>
+
     <View>
       {Boolean(stateStatus) ? (
         <View>
@@ -622,6 +623,17 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
           )}
         </View>
       )}
+    </View>
+    <View testID="Pizza-topping-favorite-modal-test-id">
+        <Modal
+          visible={showModalInfo}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalChooseStore setModelHiddenAddress={setShowModalInfo} />
+        </Modal>
+      </View>
     </View>
   );
 };

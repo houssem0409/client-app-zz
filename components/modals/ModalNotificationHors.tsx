@@ -9,6 +9,7 @@ import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import { getPizzaCatalogue } from "../../services/Pizza.service";
 import { NavigationContext } from "@react-navigation/native";
 import { NavigationList } from "../../utils/interfaces/OrdersStatus";
+import { getVerifNetwork } from "../../services/VerifNetwork.service";
 
 interface props {
   setShowModal: (args: boolean) => void;
@@ -24,7 +25,7 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
 
   const closeModal = () => {
     if (title == "Réseau") {
-      getPizzaCatalogue()
+      getVerifNetwork()
         .then((response) => {
           if (!response.success && response.status == 500) {
             return;

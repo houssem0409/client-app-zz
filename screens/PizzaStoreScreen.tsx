@@ -16,7 +16,6 @@ import AnimatedLottieView from "lottie-react-native";
 import MapViewDirections from "react-native-maps-directions";
 import { LinearGradient } from "expo-linear-gradient";
 
-
 interface CStore {
   publicKey: string;
   store: {
@@ -38,11 +37,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
-  const {
-    setNetworkError,
-    setScreenRedirection,
-    sellingType
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection, sellingType } =
+    React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
@@ -81,10 +77,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
- 
+
   useEffect(() => {
     doGetAllStores();
-  }, [ ]);
+  }, []);
 
   const addressSelected = useSelector(
     (state: Storage) => state.entities.addressSlice.address
@@ -108,15 +104,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       return orgCurrent;
     }
   };
- 
 
-  
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
-        
-     <LinearGradient
+          <LinearGradient
             // Button Linear Gradient
             colors={
               sellingType == "delivery"
@@ -146,12 +139,14 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             <MapView style={styles.map} region={initialRegionMap}>
               {storeList.length > 0 ? (
                 storeList.map((store, index) => {
-                                    
                   return (
                     <View key={index}>
                       <MapViewDirections
                         origin={originPlace()}
-                        destination={{latitude : store?.store?.adresses?.latitude , longitude : store?.store?.adresses?.longtitude}}
+                        destination={{
+                          latitude: store?.store?.adresses?.latitude,
+                          longitude: store?.store?.adresses?.longtitude,
+                        }}
                         apikey="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"
                         strokeWidth={3}
                         strokeColor="#0E7EC2"
@@ -186,7 +181,6 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                           }}
                         />
                       </Marker>
-                    
                     </View>
                   );
                 })
@@ -196,7 +190,6 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             </MapView>
           </View>
         </View>
-     
       </View>
 
       <View testID="Pizza-order-screen-modal-switch-test-id">

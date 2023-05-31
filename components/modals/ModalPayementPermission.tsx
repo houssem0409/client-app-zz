@@ -27,6 +27,7 @@ const ModalPayementPermission = ({
   setPayementSuccess,
   selectedAddress,
   distanceToStore,
+  setErrorZone
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const state = useSelector(
@@ -151,6 +152,11 @@ const ModalPayementPermission = ({
     setValidation(false);
   };
   const doAggree = () => {
+    if(sellingType == "delivery" && distanceToStore > 15){
+      setValidation(false)
+      setErrorZone(true)
+      return
+     }
     addOrderWithWallet();
   };
 

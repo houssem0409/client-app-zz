@@ -12,7 +12,7 @@ type DataFromFetchType = {
 
 export const getVerifNetwork = (): Promise<DataFromFetchType> => {
   
-    return fetch(`${API}/Pizza/Catalogue`, {
+    return fetch(`${API}/check-connectivity`, {
       method: "GET",
       headers: {
         Accept: "application/json",
