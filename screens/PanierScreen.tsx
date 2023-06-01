@@ -37,6 +37,7 @@ import ModalPayementPermission from "../components/modals/ModalPayementPermissio
 import ValidateAddress from "../components/card/ValidateAddress";
 import ModalHorsZone from "../components/modals/ModalHorsZone";
 import ModePayementCardPickup from "../components/card/ModePayementCardPickup";
+import { LinearGradient } from "expo-linear-gradient";
 interface CStore {
   publicKey: string;
   store: {
@@ -232,6 +233,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state.entities.addressSlice.address
   );
 
+  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+
   function getTheNearestStore(): void {
     let shortestDistance = Infinity;
     let closestLocation = null;
@@ -290,7 +293,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       getTheNearestStore();
     }
 
-    return () => setPayementSuccess(false);
+    return () => {
+      setTimeout(() => {
+        setPayementSuccess(false);
+      }, 2000);
+    };
   }, [isFocused]);
 
   useEffect(() => {
@@ -315,10 +322,27 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     if (!Boolean(statusUser)) {
       navigation.navigate("Login");
     } else {
-      if (!modePayement) {
-        setValidPayement(true);
+      if (sellingType == "delivery") {
+        if (!modePayement) {
+          if (totalPricePickup(state) > sold) {
+            setModePayement(true);
+            return;
+          } else {
+            setValidPayement(true);
+          }
+        } else {
+          addOrderWithOutWallet();
+        }
       } else {
-        addOrderWithOutWallet();
+        if (!modePayement) {
+          if (totalPricePickup(state) > sold) {
+            return;
+          } else {
+            setValidPayement(true);
+          }
+        } else {
+          setModePayement(false);
+        }
       }
     }
   };
@@ -433,6 +457,29 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
+  useEffect(() => {
+   
+    
+      if (sellingType == "delivery") {
+        if (!modePayement) {
+          if (totalPrice(state, distanceToStore) > sold) {
+            setModePayement(true);
+            return;
+          }
+        } else {
+          return;
+        }
+      } else {
+        if (!modePayement) {
+          if (totalPricePickup(state) > sold) {
+            return;
+          }
+        } else {
+          setModePayement(false);
+        }
+      }
+    
+  }, [isFocused, totalPricePickup(state)]);
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -546,7 +593,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   {Boolean(statusUser) &&
                   (Boolean(addressStore?.name) ||
                     Boolean(selectedAddress?.name)) ? (
-                    <View
+                    <LinearGradient
+                      colors={
+                        sellingType == "delivery"
+                          ? ["#CC4242", "#972020"]
+                          : ["#CC4242", "#972020"]
+                      }
                       style={[
                         Boolean(statusUser) &&
                         (Boolean(addressStore?.name) ||
@@ -606,38 +658,41 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                             onPress={() => payer()}
                             title={"Passer la commande"}
                             color={themeColors.primaryColor}
-                            textColor="#44AF95"
+                            textColor={
+                              sellingType != "delivery" &&
+                              totalPricePickup(state) > sold
+                                ? "#AAAAAA"
+                                : "#CC4242"
+                            }
                             fontSize={16}
                             fontWeigth={600}
-                            style={styles.nextbtn}
+                            style={[
+                              totalPricePickup(state) > sold ? {} : {},
+                              styles.nextbtn,
+                            ]}
                             width="49%"
                           />
                         </View>
                       </View>
-                    </View>
+                    </LinearGradient>
                   ) : (
-                    <View
+                    <LinearGradient
+                      // Button Linear Gradient
+                      colors={
+                        sellingType == "delivery"
+                          ? ["#CC4242", "#972020"]
+                          : ["#CC4242", "#972020"]
+                      }
                       style={{
                         height: "50%",
-                        backgroundColor: "rgba(21, 155, 123, 0.8)",
+                        // backgroundColor: "rgba(21, 155, 123, 0.8)",
                         paddingVertical: 15,
                         borderRadius: 16,
                         zIndex: 0,
                         justifyContent: "flex-start",
                       }}
                     >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={400}
-                        style={{
-                          textAlign: "center",
-                          marginVertical: 15,
-                          width: "65%",
-                          justifyContent: "center",
-                          alignSelf: "center",
-                        }}
-                        color="#fff"
-                      >
+                      <AppText>
                         Ajouter l'adresse de la livraison pour passer la
                         commande!{" "}
                       </AppText>
@@ -684,7 +739,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                           </AppText>
                         </Pressable>
                       </View>
-                    </View>
+                    </LinearGradient>
                   )}
                 </View>
               ) : (

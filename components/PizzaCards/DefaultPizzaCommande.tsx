@@ -38,10 +38,9 @@ const DefaultPizzaCommande = ({
   setSelectedPizza,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-  const {
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
@@ -177,251 +176,242 @@ const DefaultPizzaCommande = ({
       animationType="fade"
       testID="ModalPicker"
     >
-      {animation ? (
-        <View
-          testID="ModalbackgroundTouch"
-          style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-        >
-          <View style={styles.highContainer}>
-            <View testID="container-test-id" style={[styles.container]}>
-              <View style={{ flex: 1 }}>
-                <AnimatedLottieView
-                  source={require("./../../assets/lottie-animations/order-to-cart.json")}
-                  autoPlay
-                  loop
-                  duration={1500}
-                  style={{ alignSelf: "center", width: "80%" }}
-                />
-              </View>
+      <View
+        testID="ModalbackgroundTouch"
+        style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+      >
+        {showSuccess && (
+          <ModalNotification
+            title="success"
+            message="order passed successfuly :D ! "
+            setShowSuccess={setShowSuccess}
+          />
+        )}
 
+        <View style={styles.highContainer}>
+          <View testID="container-test-id" style={[styles.container]}>
+            <View style={{ width: "100%", paddingHorizontal: 10, flex: 2 }}>
               <View
                 style={{
-                  justifyContent: "center",
-                  alignSelf: "center",
-                  flex: 1,
-                  width: "80%",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  height: "10%",
                 }}
               >
-                <AppText fontSize={24} style={{ textAlign: "center" }}>
-                  votre commande a été ajoutée au panier
+                <View style={{ flex: 0.5 }}></View>
+                <View style={{ flex: 2, justifyContent: "center" }}>
+                  <AppText
+                    fontSize={18}
+                    fontWeight={600}
+                    style={{ textAlign: "center" }}
+                  >
+                    {" "}
+                    Pizza {selectedPizza?.name?.substring(4)}
+                  </AppText>
+                </View>
+                <View style={{ justifyContent: "center", flex: 0.5 }}>
+                  <Pressable
+                    style={styles.closebtn}
+                    onPress={() => {
+                      setModalHidden(false);
+                      setPizzaSize("Medium");
+                      dosetMyQuantity(1);
+                    }}
+                  >
+                    <Icon name="close" size={18} />
+                  </Pressable>
+                </View>
+              </View>
+              <View style={styles.defaultpizzawrapper}>
+                <PizzaDetailImage selectedPizza={selectedPizza} />
+              </View>
+              <View style={styles.pizzaDetails}>
+                <AppText
+                  fontSize={16}
+                  fontWeight={600}
+                  style={{ marginLeft: 5, alignSelf: "center" }}
+                >
+                  Quantité
+                </AppText>
+
+                <View style={styles.ViewPizzaQuantity}>
+                  <Pressable>
+                    <MinusImg
+                      disabled={myQuantity == 1 ? true : false}
+                      onPress={() => dosetMyQuantity(myQuantity - 1)}
+                    />
+                  </Pressable>
+
+                  <AppText
+                    fontSize={18}
+                    fontWeight={600}
+                    style={{ width: "50%", textAlign: "center" }}
+                  >
+                    {myQuantity}
+                  </AppText>
+
+                  <PlusImg onPress={() => dosetMyQuantity(myQuantity + 1)} />
+                </View>
+              </View>
+              <View style={{ marginLeft: 5, height: "18%" }}>
+                <AppText
+                  fontWeight={400}
+                  fontSize={14}
+                  style={styles.descriptionText}
+                >
+                  {pizzaCompositionData(selectedPizza)}
                 </AppText>
               </View>
-            </View>
-          </View>
-        </View>
-      ) : (
-        <View
-          testID="ModalbackgroundTouch"
-          style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-        >
-          {showSuccess && (
-            <ModalNotification
-              title="success"
-              message="order passed successfuly :D ! "
-              setShowSuccess={setShowSuccess}
-            />
-          )}
-
-          <View style={styles.highContainer}>
-            <View testID="container-test-id" style={[styles.container]}>
-              <View style={{ width: "100%", paddingHorizontal: 10, flex: 2 }}>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    height: "10%",
-                  }}
-                >
-                  <View style={{ flex: 0.5 }}></View>
-                  <View style={{ flex: 2, justifyContent: "center" }}>
-                    <AppText
-                      fontSize={18}
-                      fontWeight={600}
-                      style={{ textAlign: "center" }}
-                    >
-                      {" "}
-                      Pizza {selectedPizza?.name?.substring(4)}
-                    </AppText>
-                  </View>
-                  <View style={{ justifyContent: "center", flex: 0.5 }}>
-                    <Pressable
-                      style={styles.closebtn}
-                      onPress={() => {
-                        setModalHidden(false);
-                        setPizzaSize("Medium");
-                        dosetMyQuantity(1);
-                      }}
-                    >
-                      <Icon name="close" size={18} />
-                    </Pressable>
-                  </View>
-                </View>
-                <View style={styles.defaultpizzawrapper}>
-                  <PizzaDetailImage selectedPizza={selectedPizza} />
-                </View>
-                <View style={styles.pizzaDetails}>
-                  <AppText
-                    fontSize={16}
-                    fontWeight={600}
-                    style={{ marginLeft: 5, alignSelf: "center" }}
+              <View style={styles.pizzaSelectSizePersonaliserView}>
+                <Pressable style={styles.smallMediumLargebtn}>
+                  <Pressable
+                    testID="S-btn-test-id"
+                    onPress={() => doGetSmallType()}
+                    style={[
+                      pizzaSize == "Small" && {
+                        backgroundColor: themeColors.yellowGold,
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 500,
+                      },
+                      {
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 30,
+                      },
+                    ]}
                   >
-                    Quantité
-                  </AppText>
-
-                  <View style={styles.ViewPizzaQuantity}>
-                    <Pressable>
-                      <MinusImg
-                        disabled={myQuantity == 1 ? true : false}
-                        onPress={() => dosetMyQuantity(myQuantity - 1)}
-                      />
-                    </Pressable>
-
-                    <AppText
-                      fontSize={18}
-                      fontWeight={600}
-                      style={{ width : "50%", textAlign: "center" }}
-                    >
-                      {myQuantity}
-                    </AppText>
-
-                    <PlusImg onPress={() => dosetMyQuantity(myQuantity + 1)} />
-                  </View>
-                </View>
-                <View style={{ marginLeft: 5, height: "18%" }}>
-                  <AppText
-                    fontWeight={400}
-                    fontSize={14}
-                    style={styles.descriptionText}
-                  >
-                    {pizzaCompositionData(selectedPizza)}
-                  </AppText>
-                </View>
-                <View style={styles.pizzaSelectSizePersonaliserView}>
-                  <Pressable style={styles.smallMediumLargebtn}>
-                    <Pressable
-                      testID="S-btn-test-id"
-                      onPress={() => doGetSmallType()}
-                      style={[
-                        pizzaSize == "Small" && {
-                          backgroundColor: themeColors.yellowGold,
-                          height: 34,
-                          width: 34,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: 500,
-                        },
-                        {
-                          height: 34,
-                          width: 34,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: 30,
-                        },
-                      ]}
-                    >
-                      <Text style={styles.smlText}>S</Text>
-                    </Pressable>
-                    <Pressable
-                      testID="M-btn-test-id"
-                      onPress={() => doGetMediumType()}
-                      style={[
-                        pizzaSize == "Medium" && {
-                          backgroundColor: themeColors.yellowGold,
-                          height: 34,
-                          width: 34,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: 500,
-                        },
-                        {
-                          height: 34,
-                          width: 34,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: 30,
-                        },
-                      ]}
-                    >
-                      <Text style={styles.smlText}>M</Text>
-                    </Pressable>
-                    <Pressable
-                      testID="L-btn-test-id"
-                      onPress={() => doGetLargeType()}
-                      style={[
-                        pizzaSize == "Large" && {
-                          backgroundColor: themeColors.yellowGold,
-                          height: 34,
-                          width: 34,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: 500,
-                        },
-                        {
-                          height: 34,
-                          width: 34,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: 30,
-                        },
-                      ]}
-                    >
-                      <Text style={styles.smlText}>L</Text>
-                    </Pressable>
+                    <Text style={styles.smlText}>S</Text>
                   </Pressable>
                   <Pressable
-                    style={styles.personaliserBtn}
-                    onPress={personaliserAction}
+                    testID="M-btn-test-id"
+                    onPress={() => doGetMediumType()}
+                    style={[
+                      pizzaSize == "Medium" && {
+                        backgroundColor: themeColors.yellowGold,
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 500,
+                      },
+                      {
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 30,
+                      },
+                    ]}
                   >
-                    <AppText
-                      fontSize={14}
-                      fontWeight={500}
-                      style={{ lineHeight: 24 }}
-                    >
-                      Personaliser
-                    </AppText>
+                    <Text style={styles.smlText}>M</Text>
                   </Pressable>
-                </View>
+                  <Pressable
+                    testID="L-btn-test-id"
+                    onPress={() => doGetLargeType()}
+                    style={[
+                      pizzaSize == "Large" && {
+                        backgroundColor: themeColors.yellowGold,
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 500,
+                      },
+                      {
+                        height: 34,
+                        width: 34,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 30,
+                      },
+                    ]}
+                  >
+                    <Text style={styles.smlText}>L</Text>
+                  </Pressable>
+                </Pressable>
+                <Pressable
+                  style={styles.personaliserBtn}
+                  onPress={personaliserAction}
+                >
+                  <AppText
+                    fontSize={14}
+                    fontWeight={500}
+                    style={{ lineHeight: 24 }}
+                  >
+                    Personaliser
+                  </AppText>
+                </Pressable>
               </View>
+            </View>
+            <View
+              style={{
+                // height: "50%",
+                flex: 1,
+                width: "100%",
+                justifyContent: "flex-end",
+                alignItems: "center",
+                bottom: 0,
+              }}
+            >
               <View
                 style={{
-                  // height: "50%",
-                  flex: 1,
                   width: "100%",
-                  justifyContent: "flex-end",
+                  justifyContent: "center",
                   alignItems: "center",
+                  backgroundColor: "#FFF5E1",
+                  paddingVertical: 20,
                   bottom: 0,
                 }}
               >
-                <View
-                  style={{
-                    width: "100%",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    backgroundColor: "#FFF5E1",
-                    paddingVertical: 20,
-                    bottom: 0,
-                  }}
-                >
-                  <View style={styles.priceView}>
-                    <AppText fontSize={24} fontWeight={600}>
-                      {selectedPizza?.Price} DT
-                    </AppText>
-                    <Pressable style={styles.commanderBtn} onPress={doAddOrder}>
-                      <AppText
-                        fontSize={16}
-                        fontWeight={600}
-                        style={styles.commanderText}
-                      >
-                        Ajouter au panier
+                <View style={styles.priceView}>
+                  <View
+                    style={{ flexDirection: "row", justifyContent: "flex-end" }}
+                  >
+                    <View
+                      style={{
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    >
+                      <AppText fontSize={24} fontWeight={600}>
+                        {selectedPizza?.Price.toFixed(3).split(".")[0]}
+                        <AppText fontSize={16} fontWeight={400}>
+                          ,
+                          {selectedPizza?.Price.toFixed(3)
+                            .split(".")[1]
+                            .substring(0, 3)}{" "}
+                        </AppText>
                       </AppText>
-                    </Pressable>
+                    </View>
+                    <AppText
+                      fontSize={10}
+                      fontWeight={600}
+                      style={{ alignSelf: "flex-start" }}
+                    >
+                      DT
+                    </AppText>
                   </View>
+                 
+                  <Pressable style={styles.commanderBtn} onPress={doAddOrder}>
+                    <AppText
+                      fontSize={16}
+                      fontWeight={600}
+                      style={styles.commanderText}
+                    >
+                      Ajouter au panier
+                    </AppText>
+                  </Pressable>
                 </View>
               </View>
             </View>
           </View>
         </View>
-      )}
+      </View>
     </Modal>
   );
 };

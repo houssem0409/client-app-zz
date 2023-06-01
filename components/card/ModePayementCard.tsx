@@ -1,14 +1,11 @@
 import AppText from "../Buttons/AppText";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Image } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";
-import { themeColors } from "../../utils/Theme/Colors";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
-import AppButton from "../Buttons/AppButton";
 import { NavigationContext } from "@react-navigation/native";
-import { RadioButton } from "react-native-paper";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -23,7 +20,6 @@ const ModePayementCard = ({
 }: props) => {
   const [totalCoast, setTotalCoast] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
-  const [checked, setChecked] = React.useState("first");
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const stateStatus = useSelector(
@@ -49,136 +45,116 @@ const ModePayementCard = ({
     <View>
       <View style={styles.container}>
         {sold < totalCoast ? (
-          <Pressable
-            onPress={() => {
-              stateStatus.toUpperCase() != ""
-                ? navigation.navigate("RootWallet")
-                : navigation.navigate("Login");
-            }}
-            style={[
-              !modePayement
-                ? {
-                    backgroundColor: "#FFDF9F",
-                    borderStyle: "solid",
-                  }
-                : { backgroundColor: "#FFDF9F" },
-              styles.cashContainer,
-            ]}
-          >
-            <View style={styles.textContainer}>
-              <AppText
-                fontWeight={600}
-                fontSize={12}
-                style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
-              >
-                Recharger
-              </AppText>
-            </View>
-            <View style={styles.iconContainer}>
-              <RadioButton
-                value="first"
-                status={!modePayement ? "checked" : "unchecked"}
-                onPress={() => setChecked("first")}
-              />
-            </View>
-          </Pressable>
-        ) : (
-          <Pressable
-            onPress={() => walletPay()}
-            style={[
-              !modePayement
-                ? {
-                    backgroundColor: "#E1F2EE",
-                    borderColor: "#04E8B1",
-                    borderWidth: 2,
-                    borderStyle: "solid",
-                  }
-                : { backgroundColor: "#E1F2EE" },
-              styles.cashContainer,
-            ]}
-          >
-            <View style={styles.textContainer}>
-              <AppText
-                fontWeight={600}
-                fontSize={12}
-                style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
-              >
-                Payer par wallet
-              </AppText>
-            </View>
-            <View style={styles.iconContainer}>
-              <RadioButton
-                value="first"
-                status={!modePayement ? "checked" : "unchecked"}
-                onPress={() => setChecked("first")}
-              />
-            </View>
-          </Pressable>
-        )}
-
-        <Pressable
-          onPress={() => cashPay()}
-          style={[
-            modePayement
-              ? {
-                  backgroundColor: "#E1F2EE",
-                  borderColor: "#04E8B1",
-                  borderWidth: 2,
-                  borderStyle: "solid",
-                }
-              : { backgroundColor: "#E1F2EE" },
-            styles.cashContainer,
-          ]}
-        >
-          <View style={styles.textContainer}>
-            <AppText
-              fontWeight={600}
-              fontSize={12}
-              style={{ lineHeight: 16, textAlign: "center", width: "100%" }}
+          <View style={{ width: "48%" }}>
+            <Pressable
+              onPress={() => {
+                stateStatus.toUpperCase() != ""
+                  ? navigation.navigate("RootWallet")
+                  : navigation.navigate("Login");
+              }}
+              style={[
+                !modePayement
+                  ? {
+                      backgroundColor: "#FFAAAA",
+                      borderStyle: "solid",
+                    }
+                  : { backgroundColor: "#FFAAAA" },
+                styles.cashContainer,
+              ]}
             >
-              Payer à la livraison
-            </AppText>
+              <View style={styles.textContainer}>
+                <AppText
+                  fontWeight={600}
+                  fontSize={12}
+                  style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
+                >
+                  Recharger
+                </AppText>
+              </View>
+            </Pressable>
+            {sold < totalCoast ? (
+              <View
+                testID="soldeInsuffissant-test-id"
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignSelf: "flex-start",
+                  marginLeft: 20,
+                }}
+              >
+                <IconExclamation
+                  name="exclamation"
+                  color="#FFDF9F"
+                  size={14}
+                  style={{ alignSelf: "center" }}
+                />
+                <AppText
+                  fontSize={12}
+                  fontWeight={600}
+                  style={{
+                    color: "#FFDF9F",
+                    marginLeft: 8,
+                  }}
+                  color="#FFDF9F"
+                >
+                  Solde insuffisant
+                </AppText>
+              </View>
+            ) : (
+              <></>
+            )}
           </View>
-          <View style={styles.iconContainer}>
-            <RadioButton
-              value="first"
-              status={modePayement ? "checked" : "unchecked"}
-              onPress={() => setChecked("first")}
-            />
+        ) : (
+          <View style={{ width: "48%" }}>
+            <Pressable
+              onPress={() => walletPay()}
+              style={[
+                !modePayement
+                  ? {
+                      backgroundColor: "#FEBF3F",
+                    }
+                  : { borderColor: "#FEBF3F", borderWidth: 2 },
+                styles.cashContainer,
+              ]}
+            >
+              <View style={styles.textContainer}>
+                <AppText
+                  fontWeight={600}
+                  fontSize={12}
+                  color={!modePayement ? "#000" : "#FEBF3F"}
+                  style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
+                >
+                  Payer par wallet
+                </AppText>
+              </View>
+            </Pressable>
           </View>
-        </Pressable>
-      </View>
-      {sold < totalCoast ? (
-        <View
-          testID="soldeInsuffissant-test-id"
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignSelf: "flex-start",
-            marginLeft: 40,
-          }}
-        >
-          <IconExclamation
-            name="exclamation"
-            color="#FFDF9F"
-            size={14}
-            style={{ alignSelf: "center" }}
-          />
-          <AppText
-            fontSize={12}
-            fontWeight={600}
-            style={{
-              color: "#FFDF9F",
-              marginLeft: 8,
-            }}
-            color="#FFDF9F"
+        )}
+        <View style={{ width: "48%" }}>
+          <Pressable
+            onPress={() => cashPay()}
+            style={[
+              modePayement
+                ? {
+                    backgroundColor: "#FEBF3F",
+                  }
+                : { borderColor: "#FEBF3F", borderWidth: 2 },
+              styles.cashContainer,
+            ]}
           >
-            Solde insuffisant
-          </AppText>
+            <View style={styles.textContainer}>
+              <AppText
+                fontWeight={600}
+                fontSize={12}
+                color={modePayement ? "#000" : "#FEBF3F"}
+                style={{ lineHeight: 16, textAlign: "center", width: "100%" }}
+              >
+                Payer à la livraison
+              </AppText>
+            </View>
+          </Pressable>
         </View>
-      ) : (
-        <></>
-      )}
+      </View>
     </View>
   );
 };
@@ -193,10 +169,10 @@ const styles = StyleSheet.create({
   },
   cashContainer: {
     height: 44,
-    width: "48%",
+    width: "100%",
     borderRadius: 500,
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "center",
     alignContent: "center",
     alignItems: "center",
   },

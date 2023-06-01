@@ -60,7 +60,7 @@ interface props {
   orderr: order;
 }
 
-const CardCommandeDetails = ({  orderr }: props) => {
+const CardCommandeDetails = ({ orderr }: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInvoice, setShowModalInvoice] = useState(false);
@@ -84,7 +84,7 @@ const CardCommandeDetails = ({  orderr }: props) => {
   const store = useStore() as Store;
 
   const dateStr = formattedDate;
-  const [ monthNum] = dateStr.split("/");
+  const [monthNum] = dateStr.split("/");
 
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
@@ -111,7 +111,7 @@ const CardCommandeDetails = ({  orderr }: props) => {
   };
 
   return (
-    <View>
+    <View >
       <Pressable
         testID="container"
         style={[styles.wrapperViewContain]}
@@ -247,7 +247,6 @@ const CardCommandeDetails = ({  orderr }: props) => {
                           DT
                         </AppText>
                       </View>
-                     
                     </View>
                   </View>
                 );
@@ -373,6 +372,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 10,
     marginTop: 10,
+    borderWidth : 1 , borderColor : "#eee",
+    borderRadius : 9
   },
   dateView: {
     height: "100%",

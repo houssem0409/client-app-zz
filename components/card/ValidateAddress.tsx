@@ -34,7 +34,7 @@ interface address {
 
 const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
- const [showModalInfo , setShowModalInfo] = useState(false)
+  const [showModalInfo, setShowModalInfo] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
   const {
@@ -196,7 +196,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       setModelHiddenAddress(true);
     } else {
       // HERE
-      setShowModalInfo(true)
+      setShowModalInfo(true);
       // navigation.navigate("PizzaStore");
     }
   };
@@ -240,129 +240,238 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 
   return (
     <View>
-
-    <View>
-      {Boolean(stateStatus) ? (
-        <View>
-          {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
-            <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
-              <View
-                style={{
-                  flexDirection: "row",
-                  height: 34,
-                  width: "90%",
-                  alignItems: "flex-end",
-                  justifyContent: "space-between",
-                }}
-              >
-                {sellingType == "delivery" ? (
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      flexDirection: "row",
-                      borderRadius: 50,
-                    }}
-                  >
-                    {Boolean(addressStore?.name) ? (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                          color={themeColors.whiteColor}
-                        >
-                          Delivery
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                          color={themeColors.whiteColor}
-                        >
-                          {addressStore?.name}
-                        </AppText>
-                      </View>
-                    ) : (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                          color={themeColors.whiteColor}
-                        >
-                          Delivery
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                          color={themeColors.whiteColor}
-                        >
-                          {selectedAddress?.name}
-                        </AppText>
-                      </View>
-                    )}
+      <View>
+        {Boolean(stateStatus) ? (
+          <View>
+            {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
+              <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    height: 34,
+                    width: "90%",
+                    alignItems: "flex-end",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  {sellingType == "delivery" ? (
                     <Pressable
                       style={{
-                        borderRadius: 500,
-                        justifyContent: "center",
-                        alignItems: "center",
-                        height: 40,
-                        width: 40,
-                        backgroundColor: "#E1F2EE",
+                        width: "100%",
+                        flexDirection: "row",
+                        borderRadius: 50,
                       }}
-                      onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} />
+                      {Boolean(addressStore?.name) ? (
+                        <View
+                          style={{
+                            flex: 4,
+                            borderRadius: 50,
+                          }}
+                        >
+                          <AppText
+                            fontSize={14}
+                            fontWeight={600}
+                            style={{ textAlign: "left" }}
+                            color={themeColors.whiteColor}
+                          >
+                            Delivery
+                          </AppText>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={{ textAlign: "left", lineHeight: 18 }}
+                            numberOfLines={1}
+                            color={themeColors.whiteColor}
+                          >
+                            {addressStore?.name}
+                          </AppText>
+                        </View>
+                      ) : (
+                        <View
+                          style={{
+                            flex: 4,
+                            borderRadius: 50,
+                          }}
+                        >
+                          <AppText
+                            fontSize={14}
+                            fontWeight={600}
+                            style={{ textAlign: "left" }}
+                            color={themeColors.whiteColor}
+                          >
+                            Delivery
+                          </AppText>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={{ textAlign: "left", lineHeight: 18 }}
+                            numberOfLines={1}
+                            color={themeColors.whiteColor}
+                          >
+                            {selectedAddress?.name}
+                          </AppText>
+                        </View>
+                      )}
+                      <Pressable
+                        style={{
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                          height: 40,
+                          width: 40,
+                          backgroundColor: "#E1F2EE",
+                        }}
+                        onPress={() => localisationPress()}
+                      >
+                        <LocationPin
+                          name="location-pin"
+                          size={22}
+                          color="#CC4242"
+                        />
+                      </Pressable>
                     </Pressable>
-                  </Pressable>
-                ) : (
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      flexDirection: "row",
-                      borderRadius: 50,
-                    }}
-                  >
-                    {!isObjEmpty(storelist) ? (
+                  ) : (
+                    <Pressable
+                      style={{
+                        width: "100%",
+                        flexDirection: "row",
+                        borderRadius: 50,
+                      }}
+                    >
+                      {!isObjEmpty(storelist) ? (
+                        <View
+                          style={{
+                            flex: 4,
+                            borderRadius: 50,
+                          }}
+                        >
+                          <AppText
+                            fontSize={14}
+                            fontWeight={600}
+                            style={{ textAlign: "left" }}
+                            color={themeColors.whiteColor}
+                          >
+                            Pickup
+                          </AppText>
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={{ textAlign: "left", lineHeight: 18 }}
+                            numberOfLines={1}
+                            color={themeColors.whiteColor}
+                          >
+                            {storelist?.store?.name}{" "}
+                            {storelist?.store?.adresses?.name}
+                          </AppText>
+                        </View>
+                      ) : (
+                        <View
+                          style={{
+                            flex: 4,
+                            borderRadius: 50,
+                          }}
+                        >
+                          <AppText
+                            fontSize={14}
+                            fontWeight={600}
+                            style={{ textAlign: "left" }}
+                            color={themeColors.whiteColor}
+                          >
+                            Pickup
+                          </AppText>
+                          <AppText
+                            color={themeColors.whiteColor}
+                            fontSize={12}
+                            fontWeight={400}
+                            style={{ textAlign: "left", lineHeight: 18 }}
+                            numberOfLines={1}
+                          >
+                            Veiller selectionez un store
+                          </AppText>
+                        </View>
+                      )}
+                      <Pressable
+                        style={{
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                          height: 40,
+                          width: 40,
+                          backgroundColor: "#E1F2EE",
+                        }}
+                        onPress={() => localisationPress()}
+                      >
+                        <LocationPin
+                          name="location-pin"
+                          size={22}
+                          color="#CC4242"
+                        />
+                      </Pressable>
+                    </Pressable>
+                  )}
+                </View>
+              </View>
+            ) : (
+              <View testID="toggleWrapper-test-id" style={[styles.guestCase]}>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    width: "90%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {sellingType == "delivery" ? (
+                    <Pressable
+                      style={{
+                        width: "100%",
+                        backgroundColor: "white",
+                        height: 34,
+                        flexDirection: "row",
+                        borderRadius: 50,
+                        borderColor: "#FFACAC",
+                        borderWidth: 1.5,
+                        justifyContent: "center",
+                      }}
+                      onPress={() => doGetLocation()}
+                    >
                       <View
                         style={{
-                          flex: 4,
                           borderRadius: 50,
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginRight: 5,
                         }}
                       >
                         <AppText
                           fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                          color={themeColors.whiteColor}
-                        >
-                          Pickup
-                        </AppText>
-                        <AppText
-                          fontSize={12}
                           fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                          color={themeColors.whiteColor}
+                          style={{ textAlign: "center" }}
                         >
-                          {storelist?.store?.name}{" "}
-                          {storelist?.store?.adresses?.name}
+                          Autoriser la localisation
                         </AppText>
                       </View>
-                    ) : (
+                      <View
+                        style={{
+                          justifyContent: "center",
+                        }}
+                      >
+                        <LocationPin
+                          name="location-pin"
+                          size={22}
+                          color="#CC4242"
+                        />
+                      </View>
+                    </Pressable>
+                  ) : (
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        width: "100%",
+                        justifyContent: "space-between",
+                      }}
+                    >
                       <View
                         style={{
                           flex: 4,
@@ -373,12 +482,10 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                           fontSize={14}
                           fontWeight={600}
                           style={{ textAlign: "left" }}
-                          color={themeColors.whiteColor}
                         >
                           Pickup
                         </AppText>
                         <AppText
-                          color={themeColors.whiteColor}
                           fontSize={12}
                           fontWeight={400}
                           style={{ textAlign: "left", lineHeight: 18 }}
@@ -387,26 +494,32 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                           Veiller selectionez un store
                         </AppText>
                       </View>
-                    )}
-                    <Pressable
-                      style={{
-                        borderRadius: 500,
-                        justifyContent: "center",
-                        alignItems: "center",
-                        height: 40,
-                        width: 40,
-                        backgroundColor: "#E1F2EE",
-                      }}
-                      onPress={() => localisationPress()}
-                    >
-                      <LocationPin name="location-pin" size={22} />
-                    </Pressable>
-                  </Pressable>
-                )}
+                      <Pressable
+                        style={{
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                          height: 40,
+                          width: 40,
+                          backgroundColor: "#E1F2EE",
+                        }}
+                        onPress={() => localisationPress()}
+                      >
+                        <LocationPin
+                          name="location-pin"
+                          size={22}
+                          color="#CC4242"
+                        />
+                      </Pressable>
+                    </View>
+                  )}
+                </View>
               </View>
-            </View>
-          ) : (
-            <View testID="toggleWrapper-test-id" style={[styles.guestCase]}>
+            )}
+          </View>
+        ) : (
+          <View testID="toggleWrapper-test-id" style={[styles.guestCase]}>
+            {sellingType == "delivery" ? (
               <View
                 style={{
                   flexDirection: "row",
@@ -415,216 +528,123 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                   justifyContent: "center",
                 }}
               >
-                {sellingType == "delivery" ? (
-                  <Pressable
+                <Pressable
+                  style={{
+                    width: "100%",
+                    backgroundColor: "white",
+                    height: 34,
+                    flexDirection: "row",
+                    borderRadius: 50,
+                    borderColor: "#FFACAC",
+                    borderWidth: 1.5,
+                    justifyContent: "center",
+                  }}
+                  onPress={() => navigation.navigate("Login")}
+                >
+                  <View
                     style={{
-                      width: "100%",
-                      backgroundColor: "white",
-                      height: 34,
-                      flexDirection: "row",
                       borderRadius: 50,
-                      borderColor: "#FFACAC",
-                      borderWidth: 1.5,
+                      justifyContent: "center",
+                      alignItems: "center",
+                      marginRight: 5,
+                    }}
+                  >
+                    <AppText
+                      fontSize={14}
+                      fontWeight={400}
+                      style={{ textAlign: "center" }}
+                    >
+                      Autoriser la localisation
+                    </AppText>
+                  </View>
+                  <View
+                    style={{
                       justifyContent: "center",
                     }}
-                    onPress={() => doGetLocation()}
                   >
-                    <View
-                      style={{
-                        borderRadius: 50,
-                        justifyContent: "center",
-                        alignItems: "center",
-                        marginRight: 5,
-                      }}
+                    <LocationPin
+                      name="location-pin"
+                      size={22}
+                      color="#CC4242"
+                    />
+                  </View>
+                </Pressable>
+              </View>
+            ) : (
+              <Pressable
+                style={{
+                  width: "90%",
+                  flexDirection: "row",
+                  borderRadius: 50,
+                }}
+              >
+                {!isObjEmpty(storelist) ? (
+                  <View
+                    style={{
+                      flex: 4,
+                      borderRadius: 50,
+                    }}
+                  >
+                    <AppText
+                      fontSize={14}
+                      fontWeight={600}
+                      style={{ textAlign: "left" }}
                     >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={400}
-                        style={{ textAlign: "center" }}
-                      >
-                        Autoriser la localisation
-                      </AppText>
-                    </View>
-                    <View
-                      style={{
-                        justifyContent: "center",
-                      }}
+                      Pickup
+                    </AppText>
+                    <AppText
+                      fontSize={12}
+                      fontWeight={400}
+                      style={{ textAlign: "left", lineHeight: 18 }}
+                      numberOfLines={1}
                     >
-                      <LocationPin name="location-pin" size={22} />
-                    </View>
-                  </Pressable>
+                      {storelist?.store?.name}{" "}
+                      {storelist?.store?.adresses?.name}
+                    </AppText>
+                  </View>
                 ) : (
                   <View
                     style={{
-                      flexDirection: "row",
-                      width: "100%",
-                      justifyContent: "space-between",
+                      flex: 4,
+                      borderRadius: 50,
                     }}
                   >
-                    <View
-                      style={{
-                        flex: 4,
-                        borderRadius: 50,
-                      }}
+                    <AppText
+                      fontSize={14}
+                      fontWeight={600}
+                      style={{ textAlign: "left" }}
                     >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={600}
-                        style={{ textAlign: "left" }}
-                      >
-                        Pickup
-                      </AppText>
-                      <AppText
-                        fontSize={12}
-                        fontWeight={400}
-                        style={{ textAlign: "left", lineHeight: 18 }}
-                        numberOfLines={1}
-                      >
-                        Veiller selectionez un store
-                      </AppText>
-                    </View>
-                    <Pressable
-                      style={{
-                        borderRadius: 500,
-                        justifyContent: "center",
-                        alignItems: "center",
-                        height: 40,
-                        width: 40,
-                        backgroundColor: "#E1F2EE",
-                      }}
-                      onPress={() => localisationPress()}
+                      Pickup
+                    </AppText>
+                    <AppText
+                      fontSize={12}
+                      fontWeight={400}
+                      style={{ textAlign: "left", lineHeight: 18 }}
+                      numberOfLines={1}
                     >
-                      <LocationPin name="location-pin" size={22} />
-                    </Pressable>
+                      Veiller selectionez un store
+                    </AppText>
                   </View>
                 )}
-              </View>
-            </View>
-          )}
-        </View>
-      ) : (
-        <View testID="toggleWrapper-test-id" style={[styles.guestCase]}>
-          {sellingType == "delivery" ? (
-            <View
-              style={{
-                flexDirection: "row",
-                width: "90%",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Pressable
-                style={{
-                  width: "100%",
-                  backgroundColor: "white",
-                  height: 34,
-                  flexDirection: "row",
-                  borderRadius: 50,
-                  borderColor: "#FFACAC",
-                  borderWidth: 1.5,
-                  justifyContent: "center",
-                }}
-                onPress={() => navigation.navigate("Login")}
-              >
-                <View
+                <Pressable
                   style={{
-                    borderRadius: 50,
+                    borderRadius: 500,
                     justifyContent: "center",
                     alignItems: "center",
-                    marginRight: 5,
+                    height: 40,
+                    width: 40,
+                    backgroundColor: "#E1F2EE",
                   }}
+                  onPress={() => localisationPress()}
                 >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={400}
-                    style={{ textAlign: "center" }}
-                  >
-                    Autoriser la localisation
-                  </AppText>
-                </View>
-                <View
-                  style={{
-                    justifyContent: "center",
-                  }}
-                >
-                  <LocationPin name="location-pin" size={22} />
-                </View>
+                  <LocationPin name="location-pin" size={22} color="#CC4242" />
+                </Pressable>
               </Pressable>
-            </View>
-          ) : (
-            <Pressable
-              style={{
-                width: "90%",
-                flexDirection: "row",
-                borderRadius: 50,
-              }}
-            >
-              {!isObjEmpty(storelist) ? (
-                <View
-                  style={{
-                    flex: 4,
-                    borderRadius: 50,
-                  }}
-                >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={600}
-                    style={{ textAlign: "left" }}
-                  >
-                    Pickup
-                  </AppText>
-                  <AppText
-                    fontSize={12}
-                    fontWeight={400}
-                    style={{ textAlign: "left", lineHeight: 18 }}
-                    numberOfLines={1}
-                  >
-                    {storelist?.store?.name} {storelist?.store?.adresses?.name}
-                  </AppText>
-                </View>
-              ) : (
-                <View
-                  style={{
-                    flex: 4,
-                    borderRadius: 50,
-                  }}
-                >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={600}
-                    style={{ textAlign: "left" }}
-                  >
-                    Pickup
-                  </AppText>
-                  <AppText
-                    fontSize={12}
-                    fontWeight={400}
-                    style={{ textAlign: "left", lineHeight: 18 }}
-                    numberOfLines={1}
-                  >
-                    Veiller selectionez un store
-                  </AppText>
-                </View>
-              )}
-              <Pressable
-                style={{
-                  borderRadius: 500,
-                  justifyContent: "center",
-                  alignItems: "center",
-                  height: 40,
-                  width: 40,
-                  backgroundColor: "#E1F2EE",
-                }}
-                onPress={() => localisationPress()}
-              >
-                <LocationPin name="location-pin" size={22} />
-              </Pressable>
-            </Pressable>
-          )}
-        </View>
-      )}
-    </View>
-    <View testID="Pizza-topping-favorite-modal-test-id">
+            )}
+          </View>
+        )}
+      </View>
+      <View testID="Pizza-topping-favorite-modal-test-id">
         <Modal
           visible={showModalInfo}
           transparent={true}

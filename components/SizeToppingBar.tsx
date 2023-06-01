@@ -191,7 +191,7 @@ const SizeToppingBar = ({
                   },
                 ]}
                 onPress={() => {
-                  state == "order"
+                  state == "order" || state =="size"
                     ? navigation.navigate("RootPizzaCycle", {
                         screen: "PizzaTopping",
                       })

@@ -60,10 +60,10 @@ const ModePayementCardPickup = ({
               style={[
                 !modePayement
                   ? {
-                      backgroundColor: "#FFDF9F",
+                      backgroundColor: "#FFAAAA",
                       borderStyle: "solid",
                     }
-                  : { backgroundColor: "#FFDF9F" },
+                  : { backgroundColor: "#FFAAAA" },
                 styles.cashContainer,
               ]}
             >
@@ -118,12 +118,9 @@ const ModePayementCardPickup = ({
               style={[
                 !modePayement
                   ? {
-                      backgroundColor: "#E1F2EE",
-                      borderColor: "#04E8B1",
-                      borderWidth: 2,
-                      borderStyle: "solid",
+                      backgroundColor: "#FEBF3F",
                     }
-                  : { backgroundColor: "#E1F2EE" },
+                  : { borderColor: "#FEBF3F", borderWidth: 2 },
                 styles.cashContainer,
               ]}
             >

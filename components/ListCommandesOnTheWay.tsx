@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
+import AppText from "./Buttons/AppText";
 import CardCommandeDetails from "./CardCommandeDetails";
 
 
@@ -46,19 +47,22 @@ interface order {
   estimatedDeliverytime: number;
 }
 interface props {
-  data : order[]
+  data : order[],
 }
 
-const ListCommandesOnTheWay = ({ data }: props) => {
+const ListCommandesOnTheWay = ({ data  }: props) => {
   return (
-
+     
+    
     <View testID="container-list-commandes-test-id">
       {data.length > 0 ? data.map((od, index) => (
         <View testID="historique-components-test-id" key={index}>
      
           <CardCommandeDetails onTheWay={true} orderr={od} />
         </View>
-      )) : (<></>)}
+      )) : (<View>
+        <AppText>pas de commande en route </AppText>
+      </View>)}
     </View>
     
   );

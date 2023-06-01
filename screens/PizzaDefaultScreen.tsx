@@ -411,7 +411,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               color="#ffffff"
               fontSize={14}
               fontWeight={400}
-            >{`(${quantityInBasket(productsOrder)} produit)`}</AppText>
+            >{`(${quantityInBasket(productsOrder)} produits)`}</AppText>
           </Pressable>
         </View>
         <Pressable

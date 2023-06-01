@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Image, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import ListCommandesHistorique from "../components/ListCommandesHistorique";
@@ -13,6 +13,7 @@ import { useIsFocused } from "@react-navigation/native";
 import AnimatedLottieView from "lottie-react-native";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
+import { useSelector } from "react-redux";
 
 export const CommandesScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -20,6 +21,7 @@ export const CommandesScreen = (): React.ReactElement => {
   const [historyOrders, setHistoryOrders] = useState([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [historyLoading, setHistoryLoading] = useState(false);
+  const [orderTypeView, setOrderTypeView] = useState("onTheWay");
   const { setNetworkError, setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
@@ -77,9 +79,15 @@ export const CommandesScreen = (): React.ReactElement => {
       });
   };
 
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
+
   useEffect(() => {
-    getAllNotAsseignedOrder();
-    getAllDeliveredOrder();
+    if (Boolean(stateAccount)) {
+      getAllNotAsseignedOrder();
+      getAllDeliveredOrder();
+    }
   }, [isFocused]);
 
   return (
@@ -88,101 +96,102 @@ export const CommandesScreen = (): React.ReactElement => {
         <View style={{ height: "10%" }}>
           <TrackHeader title="Commandes" />
         </View>
+        <View style={{ flexDirection: "row", marginVertical: 10 }}>
+          <Pressable
+            style={[
+              orderTypeView == "onTheWay"
+                ? {
+                    borderWidth: 2,
+                    borderColor: "#159B7B",
+                    backgroundColor: "#EEFFFB",
+                  }
+                : { backgroundColor: "#F7F7F7", borderColor: "#159B7B00" ,                     borderWidth: 2,
+              },
+              {
+                paddingVertical: 5,
+                marginHorizontal: 10,
+                paddingHorizontal: 10,
+                borderRadius: 24,
+              },
+            ]}
+            onPress={() => setOrderTypeView("onTheWay")}
+          >
+            <AppText>En route</AppText>
+          </Pressable>
+          <Pressable
+            style={[
+              orderTypeView == "history"
+                ? {
+                    borderWidth: 2,
+                    borderColor: "#159B7B",
+                    backgroundColor: "#EEFFFB",
+                  }
+                : { backgroundColor: "#F7F7F7" , borderColor: "#159B7B00" ,                     borderWidth: 2,
+              },
+              {
+                paddingVertical: 5,
+                marginHorizontal: 10,
+                paddingHorizontal: 10,
+                borderRadius: 24,
+              },
+            ]}
+            onPress={() => setOrderTypeView("history")}
+          >
+            <AppText>Historique</AppText>
+          </Pressable>
+        </View>
+
         <ScrollView showsVerticalScrollIndicator={false}>
-          {historyLoading || loading ? (
-            <AnimatedLottieView
-              source={require("./../assets/lottie-animations/LoadingAnimation.json")}
-              autoPlay
-              loop
-              style={{
-                alignSelf: "center",
-                width: "100%",
-                height: "60%",
-                justifyContent: "center",
-              }}
-            />
-          ) : (
-            <View
-              style={{
-                height: "100%",
-                width: "100%",
-              }}
-            >
+          <View
+            style={{
+              height: "100%",
+              width: "100%",
+            }}
+          >
+            {orderTypeView == "onTheWay" ? (
               <View>
-                {onTheWayOrders.length > 0 ? (
-                  <View style={styles.HistoriqueText}>
-                    <AppText
-                      fontSize={16}
-                      fontWeight={400}
-                      style={{ textAlign: "left" }}
-                    >
-                      En route
-                    </AppText>
-                  </View>
-                ) : (
-                  <></>
-                )}
-
-                {onTheWayOrders.length > 0 ? (
-                  <View testID="commandes-screen-on-the-way-component-test-id">
-                    <ListCommandesOnTheWay data={onTheWayOrders} />
-                  </View>
-                ) : (
-                  <View
-                    style={{
-                      height: 100,
-                      width: "100%",
-                      alignSelf: "center",
-                      justifyContent: "center",
-                    }}
-                  ></View>
-                )}
-
-                <View
-                  testID="commandes-screen-historique-head-test-id"
-                  style={styles.HistoriqueText}
-                >
-                  <AppText
-                    fontSize={16}
-                    fontWeight={400}
-                    style={{ textAlign: "left" }}
-                  >
-                    Historique
-                  </AppText>
-                </View>
-                {historyOrders.length > 0 ? (
-                  <View testID="commandes-screen-historique-components-test-id">
-                    <ListCommandesHistorique data={historyOrders} />
-                  </View>
-                ) : (
-                  <View
-                    style={{
-                      height: 100,
-                      width: "100%",
-                      alignSelf: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <Image
+                {loading ? (
+                  <View>
+                    <AnimatedLottieView
+                      source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                      autoPlay
+                      loop
                       style={{
-                        height: "60%",
-                        width: "100%",
-                        resizeMode: "contain",
+                        alignSelf: "center",
+                        width: "50%",
+                        height: "100%",
+                        justifyContent: "center",
+                        alignItems: "center",
                       }}
-                      source={require("./../assets/EmptyList.png")}
                     />
-                    <AppText
-                      fontSize={14}
-                      fontWeight={500}
-                      style={{ textAlign: "center" }}
-                    >
-                      Aucune commande en historique{" "}
-                    </AppText>
                   </View>
+                ) : (
+                  <ListCommandesOnTheWay data={onTheWayOrders} />
                 )}
               </View>
-            </View>
-          )}
+            ) : (
+              <View>
+                {historyLoading ? (
+                  <View>
+                    <AnimatedLottieView
+                      source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                      autoPlay
+                      loop
+                      style={{
+                        alignSelf: "center",
+                        width: "50%",
+                        height: "100%",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  </View>
+                ) : (
+                  <ListCommandesHistorique data={historyOrders} />
+                )}
+              </View>
+            )}
+          </View>
         </ScrollView>
       </View>
     </View>

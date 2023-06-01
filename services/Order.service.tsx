@@ -6,6 +6,19 @@ type DataFromFetchType = {
   content: any;
   error?: { message?: string };
 };
+// Create an AbortController instance
+const controller = new AbortController();
+const { signal } = controller;
+
+// Set a timeout duration
+const timeoutDuration = 2000; // Timeout of 5 seconds
+
+// Start the timeout
+const timeoutId = setTimeout(() => {
+  // Abort the Fetch request when the timeout expires
+  controller.abort();
+}, timeoutDuration);
+
 export const addOrder = (
   data: object,
   token: string
@@ -154,6 +167,7 @@ export const getOrderByLimit = (
     },
   })
     .then((response: Response) => {
+      clearTimeout(timeoutId)
       return response.json();
     })
     .catch((error: Error) => {

@@ -23,11 +23,17 @@ interface CStore {
     };
   };
   setInitialRegionMap?: (args: any) => void;
-  setModalHiden?: any
+  setModalHiden?: any;
 }
-const CardStore = ({ currentStore, setInitialRegionMap , setModalHiden }: CStore) => {
+const CardStore = ({
+  currentStore,
+  setInitialRegionMap,
+  setModalHiden,
+}: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
-
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
   const store = useStore() as Store;
 
   const doChooseStore = () => {
@@ -36,11 +42,10 @@ const CardStore = ({ currentStore, setInitialRegionMap , setModalHiden }: CStore
         type: "storeSlice/setStore",
         payload: { currentStore: currentStore },
       });
-      if(Boolean(setInitialRegionMap)){
+      if (Boolean(setInitialRegionMap)) {
         navigation.navigate("Home");
-
-      }else{
-        setModalHiden(false)
+      } else {
+        setModalHiden(false);
       }
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
@@ -72,6 +77,8 @@ const CardStore = ({ currentStore, setInitialRegionMap , setModalHiden }: CStore
       return 0;
     }
   };
+  console.log(Boolean(stateAccount));
+  
   return (
     <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
       <View style={styles.storeWrapper}>
@@ -127,16 +134,28 @@ const CardStore = ({ currentStore, setInitialRegionMap , setModalHiden }: CStore
           >
             <Icon name="eye" size={24} />
             <View>
+            {Boolean(stateAccount) ? (
               <AppText fontSize={14} fontWeight={400}>
                 {calculDistance().toFixed(1)} km
               </AppText>
+            ) : (
+              <AppText fontSize={14} fontWeight={400}>
+                --:-- km
+              </AppText>
+            )}
             </View>
           </Pressable>
         ) : (
           <View>
-            <AppText fontSize={14} fontWeight={400}>
-              {calculDistance().toFixed(1)} km
-            </AppText>
+            {Boolean(stateAccount) ? (
+              <AppText fontSize={14} fontWeight={400}>
+                {calculDistance().toFixed(1)} km
+              </AppText>
+            ) : (
+              <AppText fontSize={14} fontWeight={400}>
+                --:-- km
+              </AppText>
+            )}
           </View>
         )}
       </View>
