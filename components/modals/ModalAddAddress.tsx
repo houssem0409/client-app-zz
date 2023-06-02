@@ -17,6 +17,7 @@ import { Polygon } from "react-native-maps";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import ModalNotificationError from "./ModalNotificationError";
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
@@ -29,9 +30,14 @@ const ModalAddAddress = ({
   const mapRef = useRef(null);
   const ref = useRef<any>();
   const store = useStore() as Store;
-  const { sellingType, networkError, setNetworkError , screenRedirection , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const [btnSave, setBtnSave] = useState<boolean>(true);
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    screenRedirection,
+    setScreenRedirection,
+  } = React.useContext(TodoContext) as TodoContextType;
 
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const [region, setRegion] = useState({
@@ -60,12 +66,35 @@ const ModalAddAddress = ({
         setLoading(false);
       });
   };
+  function isLocationInTunisia(latitude, longitude) {
+    const tunisiaBounds = {
+      minLatitude: 35.725603,
+      maxLatitude: 35.995603,
+      minLongitude: 10.4288,
+      maxLongitude: 10.7288,
+    };
+
+    if (
+      latitude >= tunisiaBounds.minLatitude &&
+      latitude <= tunisiaBounds.maxLatitude &&
+      longitude >= tunisiaBounds.minLongitude &&
+      longitude <= tunisiaBounds.maxLongitude
+    ) {
+      return true;
+    }
+
+    return false;
+  }
 
   const submitAddress = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
     if (listAddresses.length > 0) {
+      if (!isLocationInTunisia(region.latitude, region.longitude)) {
+        setShowError(true);
+        return;
+      }
       addAddress(
         {
           phoneNumber: phone,
@@ -81,10 +110,10 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
-          if(response.status == 500){
-            setScreenRedirection("Home")
-            setNetworkError(true)
-            return
+          if (response.status == 500) {
+            setScreenRedirection("Home");
+            setNetworkError(true);
+            return;
           }
           if (response.success) {
             setShowSuccess(true);
@@ -101,7 +130,10 @@ const ModalAddAddress = ({
         });
     } else {
       const token = await getFromSecureStorage("token");
-
+      if (!isLocationInTunisia(region.latitude, region.longitude)) {
+        setShowError(true);
+        return;
+      }
       addAddress(
         {
           phoneNumber: phone,
@@ -117,10 +149,10 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
-          if(response.status == 500){
-            setScreenRedirection("Home")
-            setNetworkError(true)
-            return
+          if (response.status == 500) {
+            setScreenRedirection("Home");
+            setNetworkError(true);
+            return;
           }
           if (response.success) {
             const selected = {
@@ -203,26 +235,13 @@ const ModalAddAddress = ({
     }
   }, [showSuccess]);
 
-  const errorMessage = () => {
-    return (
-      <View
-        style={{
-          position: "absolute",
-          height: "5%",
-          width: "90%",
-          backgroundColor: themeColors.secondaryColor,
-          borderRadius: 20,
-          alignItems: "center",
-          justifyContent: "center",
-          alignSelf: "center",
-        }}
-      >
-        <AppText fontSize={12} fontWeight={600}>
-          Problème d'ajout d'adresse
-        </AppText>
-      </View>
-    );
-  };
+  useEffect(() => {
+    if (!isLocationInTunisia(region?.latitude, region?.longitude)) {
+      setBtnSave(false);
+    } else {
+      setBtnSave(true);
+    }
+  }, [region?.latitude, region?.longitude]);
 
   return (
     <View testID="ModalbackgroundTouch-edit-address-test-id">
@@ -233,7 +252,13 @@ const ModalAddAddress = ({
           setShowSuccess={setShowSuccess}
         />
       )}
-      {showError && errorMessage()}
+      {showError && (
+        <ModalNotificationError
+          title="Ouups"
+          message="Veillez selectionner une adresse "
+          setShowError={setShowError}
+        />
+      )}
 
       <View style={styles.highContainer}>
         <View style={{ height: 40, marginBottom: 10 }}>
@@ -258,6 +283,7 @@ const ModalAddAddress = ({
                 zIndex: 2,
               }}
             >
+              <View style={{flexDirection : "row"}}>
               <AppText
                 fontSize={16}
                 fontWeight={400}
@@ -265,14 +291,27 @@ const ModalAddAddress = ({
               >
                 Adresse{" "}
               </AppText>
+              {!btnSave ? (
+
+                <AppText color="#CD4444">Hors zone</AppText>
+              ): (
+                 <></>
+              )}
+
+              </View>
 
               <View
-                style={{
+                style={[ btnSave ? {
                   flexDirection: "row",
                   borderWidth: 2,
                   borderRadius: 9,
-                  borderColor: "#F5F5F5",
-                }}
+                  borderColor:"#F5F5F5",
+                }: {
+                  flexDirection: "row",
+                  borderWidth: 2,
+                  borderRadius: 9,
+                  borderColor:"#CD4444",
+                }]}
               >
                 <View style={{ width: "100%", justifyContent: "center" }}>
                   <GooglePlacesAutocomplete
@@ -342,10 +381,10 @@ const ModalAddAddress = ({
                 />
                 <Polygon
                   coordinates={[
-                    { latitude: 35.725603, longitude: 10.6188 },
-                    { latitude: 35.825603, longitude: 10.4288 },
-                    { latitude: 35.945603, longitude: 10.5998 },
-                    { latitude: 35.825603, longitude: 10.7288 },
+                    { latitude: 35.725603, longitude: 10.788 },
+                    { latitude: 35.725603, longitude: 10.4288 },
+                    { latitude: 35.995603, longitude: 10.4288 },
+                    { latitude: 35.995603, longitude: 10.788 },
                   ]}
                   fillColor="rgba(0, 200, 0, 0.1)"
                 />
@@ -368,12 +407,22 @@ const ModalAddAddress = ({
                 textColor={themeColors.TextColor}
               />
               <AppButton
+              disabled={!btnSave}
                 onPress={() => submitAddress()}
                 title="Sauvegarder"
-                style={styles.btnSavePressable}
+                style={[
+                  btnSave
+                    ? {
+                        backgroundColor: themeColors.btnGreen,
+                        borderColor: themeColors.btnGreen,
+                        borderWidth: 2,
+                      }
+                    : { backgroundColor: "#EAEAEA" },
+                  styles.btnSavePressable,
+                ]}
                 fontSize={16}
                 fontWeigth={600}
-                textColor={themeColors.whiteColor}
+                textColor={btnSave ? themeColors.whiteColor : "#ACABAB"}
               />
             </View>
           </View>
@@ -407,14 +456,12 @@ const styles = StyleSheet.create({
   btnSavePressable: {
     alignSelf: "center",
     justifyContent: "center",
-    backgroundColor: themeColors.btnGreen,
+    // backgroundColor: themeColors.btnGreen,
     bottom: 0,
     borderRadius: 9,
-    borderColor: themeColors.btnGreen,
     borderStyle: "solid",
     alignItems: "center",
     marginTop: 15,
-    borderWidth: 2,
     width: "49%",
     height: WINDOW_HEIGHT * 0.075,
   },

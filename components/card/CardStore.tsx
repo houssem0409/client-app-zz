@@ -24,11 +24,13 @@ interface CStore {
   };
   setInitialRegionMap?: (args: any) => void;
   setModalHiden?: any;
+  handleButtonClick: any;
 }
 const CardStore = ({
   currentStore,
   setInitialRegionMap,
   setModalHiden,
+  handleButtonClick,
 }: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateAccount = useSelector(
@@ -78,7 +80,7 @@ const CardStore = ({
     }
   };
   console.log(Boolean(stateAccount));
-  
+
   return (
     <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
       <View style={styles.storeWrapper}>
@@ -130,19 +132,20 @@ const CardStore = ({
                 longitudeDelta: 0.01,
               };
               setInitialRegionMap(newRegion);
+              handleButtonClick(0);
             }}
           >
             <Icon name="eye" size={24} />
             <View>
-            {Boolean(stateAccount) ? (
-              <AppText fontSize={14} fontWeight={400}>
-                {calculDistance().toFixed(1)} km
-              </AppText>
-            ) : (
-              <AppText fontSize={14} fontWeight={400}>
-                --:-- km
-              </AppText>
-            )}
+              {Boolean(stateAccount) ? (
+                <AppText fontSize={14} fontWeight={400}>
+                  {calculDistance().toFixed(1)} km
+                </AppText>
+              ) : (
+                <AppText fontSize={14} fontWeight={400}>
+                  --:-- km
+                </AppText>
+              )}
             </View>
           </Pressable>
         ) : (

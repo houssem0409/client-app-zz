@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, View, Modal, Image } from "react-native";
+import { StyleSheet, View, Modal, Image, Pressable } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import MapView, { Marker } from "react-native-maps";
@@ -15,6 +15,9 @@ import { useSelector } from "react-redux";
 import AnimatedLottieView from "lottie-react-native";
 import MapViewDirections from "react-native-maps-directions";
 import { LinearGradient } from "expo-linear-gradient";
+import { distance } from "../utils";
+import AppText from "../components/Buttons/AppText";
+import PinStore from "./../assets/PinStore.svg";
 
 interface CStore {
   publicKey: string;
@@ -46,10 +49,16 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
   });
+  const [distanceToStore, setDistanceToStore] = useState<number>();
+  const [shortestLoaction, setShortestLoaction] = useState();
   const handleSheetChanges = useCallback((index: number) => {}, []);
-
+  const [storeShownInMap, setStoreShownInMap] = useState([]);
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
+  const handleButtonClick = (index) => {
+    console.log("index =>=>", index);
 
+    bottomSheetRef.current.snapToIndex(index);
+  };
   const doGetAllStores = () => {
     setLoading(true);
     getAllStores()
@@ -88,6 +97,69 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const CurrentLocation = useSelector(
     (state: Storage) => state.entities.locationSlice.user
   );
+  function getTheNearestStore(storeList): void {
+    let shortestDistance = Infinity;
+    let closestLocation = null;
+
+    storeList.forEach((location: any) => {
+      if (Boolean(addressSelected?.name)) {
+        const d = distance(
+          addressSelected?.latitude,
+          addressSelected?.longtitude,
+          location.store?.adresses.latitude,
+          location.store?.adresses.longtitude
+        );
+        if (d < shortestDistance) {
+          shortestDistance = d;
+          closestLocation = location;
+        }
+      } else if (Boolean(CurrentLocation?.latitude)) {
+        const d = distance(
+          CurrentLocation.latitude,
+          CurrentLocation.longtitude,
+          location.store.adresses.latitude,
+          location.store.adresses.longtitude
+        );
+        if (d < shortestDistance) {
+          shortestDistance = d;
+          closestLocation = location;
+        }
+      } else {
+        return;
+      }
+    });
+
+    setDistanceToStore(shortestDistance);
+    setShortestLoaction(closestLocation);
+  }
+  function getTheListStoreToShowTraject(storeList): void {
+    storeList.forEach((location: any) => {
+      if (Boolean(addressSelected?.name)) {
+        const d = distance(
+          addressSelected?.latitude,
+          addressSelected?.longtitude,
+          location.store?.adresses.latitude,
+          location.store?.adresses.longtitude
+        );
+
+        if (d < 900) {
+          setStoreShownInMap((prevStoreList) => [...prevStoreList, location]);
+        }
+      } else if (Boolean(CurrentLocation?.latitude)) {
+        const d = distance(
+          CurrentLocation.latitude,
+          CurrentLocation.longtitude,
+          location.store.adresses.latitude,
+          location.store.adresses.longtitude
+        );
+        if (d < 900) {
+          setStoreShownInMap((prevStoreList) => [...prevStoreList, location]);
+        }
+      } else {
+        return;
+      }
+    });
+  }
 
   const originPlace = () => {
     if (Boolean(addressSelected?.name)) {
@@ -105,12 +177,19 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     }
   };
 
+  useEffect(() => {
+    if (storeList.length > 0) {
+      getTheNearestStore(storeList);
+      getTheListStoreToShowTraject(storeList);
+    }
+    return () => setStoreShownInMap([]);
+  }, [isFocused, storeList.length]);
+
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
           <LinearGradient
-            // Button Linear Gradient
             colors={
               sellingType == "delivery"
                 ? ["#C6F4E9", "#ffffff"]
@@ -141,26 +220,35 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                 storeList.map((store, index) => {
                   return (
                     <View key={index}>
-                      <MapViewDirections
-                        origin={originPlace()}
-                        destination={{
-                          latitude: store?.store?.adresses?.latitude,
-                          longitude: store?.store?.adresses?.longtitude,
-                        }}
-                        apikey="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"
-                        strokeWidth={3}
-                        strokeColor="#0E7EC2"
-                        mode="DRIVING"
-                        optimizeWaypoints={true}
-                        resetOnChange={true}
-                        precision={"high"}
-                        splitWaypoints={true}
-                        tappable={true}
-                        geodesic={true}
-                        language="fr"
-                        timePrecision="now"
-                        region="Tunisia"
-                      />
+                      {!Boolean(CurrentLocation?.latitude) &&
+                      !Boolean(addressSelected?.name) ? (
+                        <></>
+                      ) : (
+                        storeShownInMap.map((storemap, index) => (
+                          <MapViewDirections
+                            key={index}
+                            origin={originPlace()}
+                            destination={{
+                              latitude: storemap?.store?.adresses?.latitude,
+                              longitude: storemap?.store?.adresses?.longtitude,
+                            }}
+                            apikey="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"
+                            strokeWidth={3}
+                            strokeColor="#0E7EC2"
+                            mode="DRIVING"
+                            optimizeWaypoints={true}
+                            resetOnChange={true}
+                            precision={"high"}
+                            splitWaypoints={true}
+                            tappable={true}
+                            geodesic={true}
+                            language="fr"
+                            timePrecision="now"
+                            region="Tunisia"
+                          />
+                        ))
+                      )}
+
                       <Marker
                         key={index}
                         coordinate={{
@@ -170,16 +258,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                         title={store?.store?.name}
                         description={store?.store?.adresses?.name}
                         pinColor="green"
-                        style={{ height: 20, width: 20 }}
+                        
                       >
-                        <Image
-                          source={require("./../assets/pin-store.png")}
-                          style={{
-                            height: "100%",
-                            width: "100%",
-                            resizeMode: "contain",
-                          }}
-                        />
+                        <View style={{height: 50, width: 50 , alignSelf : "center" , justifyContent : "center"   }}>
+
+                        <PinStore fontSize={12} />
+                        </View>
                       </Marker>
                     </View>
                   );
@@ -187,6 +271,42 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               ) : (
                 <></>
               )}
+              <Marker
+                coordinate={
+                  addressSelected?.name
+                    ? {
+                        latitude: addressSelected?.latitude,
+                        longitude: addressSelected?.longtitude,
+                      }
+                    : {
+                        latitude: CurrentLocation?.latitude,
+                        longitude: CurrentLocation.longtitude,
+                      }
+                }
+              >
+                <View
+                  style={{
+                    height: 50,
+                    width: 50,
+                    alignSelf: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <AnimatedLottieView
+                    source={require("./../assets/lottie-animations/PinMe.json")}
+                    autoPlay
+                    loop
+                    style={{
+                      alignSelf: "center",
+                      width: "100%",
+                      height: "100%",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  />
+                  {/* <PinMe fontSize={12} /> */}
+                </View>
+              </Marker>
             </MapView>
           </View>
         </View>
@@ -222,12 +342,13 @@ export const PizzaStoreScreen = (): React.ReactElement => {
           <ScrollView showsVerticalScrollIndicator={false}>
             {storeList.length > 0 ? (
               storeList?.map((currentStore: CStore, index: any) => (
-                <View testID="Stores-container-test-id" key={index}>
+                <Pressable testID="Stores-container-test-id" key={index}>
                   <CardStore
                     currentStore={currentStore}
                     setInitialRegionMap={setInitialRegionMap}
+                    handleButtonClick={handleButtonClick}
                   />
-                </View>
+                </Pressable>
               ))
             ) : (
               <></>

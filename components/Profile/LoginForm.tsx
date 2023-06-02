@@ -1,7 +1,7 @@
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { Formik } from "formik";
-import React, { useState } from "react";
-import { View, StyleSheet, Image, Pressable } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { View, StyleSheet, Image, Pressable, Button } from "react-native";
 import { postPhoneNumber } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
@@ -94,6 +94,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                   error
                 );
               }
+
               navigation.navigate("Autorisation");
               return;
             }

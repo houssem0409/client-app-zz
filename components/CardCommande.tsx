@@ -83,7 +83,7 @@ const CardCommande = ({ orderr }: props) => {
   const store = useStore() as Store;
 
   const dateStr = formattedDate;
-  const [ monthNum] = dateStr.split("/");
+  const [ monthNum] = dateStr.split("/")[1];
 
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];

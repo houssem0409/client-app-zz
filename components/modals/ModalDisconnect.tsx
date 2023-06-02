@@ -11,13 +11,16 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { onSocketDisconnect } from "../../utils/socket/socketEvents";
 import deleteFromSecureStorage from "../../utils/secure-storage/deleteFromSecureStorage";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
 }
 
 const ModalDisconnect = ({ setModalSwitch }: props) => {
-
+  
+  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+  React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
@@ -62,6 +65,7 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     }
      setModalSwitch(false)
     onSocketDisconnect();
+    setSellingType('delivery')
     navigation.navigate("Login");
   };
   const doDisAgree = () => {

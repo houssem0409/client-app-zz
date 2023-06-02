@@ -84,9 +84,13 @@ const CardCommandeDetails = ({ orderr }: props) => {
   const store = useStore() as Store;
 
   const dateStr = formattedDate;
-  const [monthNum] = dateStr.split("/");
+  const [monthNum] = dateStr.split("/")[1];
 
+console.log("formarttedDate" , formattedDate);
+
+  
   const monthName = months[parseInt(monthNum) - 1];
+  console.log("mounth name ===>" , monthName);
   const dayNum = dateStr.split("/")[0];
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 

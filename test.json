@@ -1,32 +1,20 @@
-{
-  "Client": {
-    "FullName": "Houssem dallah",
-    "address": {
-      "latitude": 35.81441914065749,
-      "longtitude": 10.620663408190012,
-      "name": "J7C+WH2, Rue El Khalife El Maamoun, Sousse, "
-    },
-    "phoneNumber": "58621294"
+[
+  {
+    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8NCnpEROmDrDWn4/bxEUS+4VEjfUGhSI4Q7XZNfdN7+xoM+pjW4HnQWBX2frwuzPars9F0ENAQlp+9F0zOSo3QCrSguPqMhW0+zStzCDVRuxIPOI3HglcDlcnTNzLm0wMDm1veLQD8J2GuaVN31PbniXRNBWzsn7fkrrJ/YIWVojkf5XmpVbqICA38ddb+fLHhMYYf0/LFCMsbpePdzqd2GN8IlXJcawFmfK286kkXraidQa2cMD62oDP6DbeAFsO+JQiTKVgxGagQH25xyqrROiFtmLv/HYkTwdY6BfmVsW1HxKMu8BgofI4zcds6K0i3X/Etxpq2pexudSheABxQIDAQAB",
+    "store": {
+      "adresses": [],
+      "id": "641453464b105f2bdc5cffc7",
+      "name": "store Pizzaie khzema",
+      "phoneNumber": "94407369"
+    }
   },
-  "OrderType": "delivery",
-  "Status": "assigned",
-  "Store": {
-    "address": {
-      "latitude": 35.803013,
-      "longtitude": 10.603472,
-      "name": "sahloul 4 "
-    },
-    "name": "Pizza Store",
-    "phoneNumber": "55998877",
-    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1bp4nbaU29GGrJzXfqSIqLoDtASP7Y+kIu73Usthes9j1llvK9YEckwqLH7Kpa9x48dMGlgU7XPeOKZbJm1ipSGyeYE1rA17EMLSQSOP3lNvw89+NooSlcyCMm1u90ltHg74H9P6Jf36hSTmi6sf3z6DzmQXwUChHg2wgSXS6+1FEfZ4ZdptBvVl1twNgdl6yz1F0L5qSmEDeS5hVPZzVs5/FjZsc4B1javS7RV6k7TsAoV838yx9hkPju7rYsE3E7IMAgi2rpVuk2uQ50ATqy+dInbzXCVgL/ATkOm5btl/+9dMkDyWuVk3Ei7iqf0LwZ4yojfrz1KKST55MmDl/QIDAQAB"
-  },
-  "_id": "6474a33ebf6b24069dde5988",
-  "createdAt": "2023-05-29T13:06:06.400Z",
-  "deliveredBy": "20202020",
-  "deliveryFees": 3,
-  "estimatedDeliverytime": 7.816666666666666,
-  "isPaid": false,
-  "orderNumber": "000225",
-  "totalCost": 17.5,
-  "updatedAt": "2023-05-29T13:06:06.400Z"
-}
+  {
+    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8NCnpEROmDrDWn4/bxEUS+4VEjfUGhSI4Q7XZNfdN7+xoM+pjW4HnQWBX2frwuzPars9F0ENAQlp+9F0zOSo3QCrSguPqMhW0+zStzCDVRuxIPOI3HglcDlcnTNzLm0wMDm1veLQD8J2GuaVN31PbniXRNBWzsn7fkrrJ/YIWVojkf5XmpVbqICA38ddb+fLHhMYYf0/LFCMsbpePdzqd2GN8IlXJcawFmfK286kkXraidQa2cMD62oDP6DbeAFsO+JQiTKVgxGagQH25xyqrROiFtmLv/HYkTwdY6BfmVsW1HxKMu8BgofI4zcds6K0i3X/Etxpq2pexudSheABxQIDAQAB",
+    "store": {
+      "adresses": [],
+      "id": "641453464b105f2bdc5cffc7",
+      "name": "store Pizzaie khzema",
+      "phoneNumber": "94407369"
+    }
+  }
+]
