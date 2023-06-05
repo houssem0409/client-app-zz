@@ -44,7 +44,7 @@ const ModePayementCard = ({
   return (
     <View>
       <View style={styles.container}>
-        {sold < totalCoast ? (
+        {sold < totalPrice(state, deliveryDistance) ? (
           <View style={{ width: "48%" }}>
             <Pressable
               onPress={() => {
@@ -72,7 +72,7 @@ const ModePayementCard = ({
                 </AppText>
               </View>
             </Pressable>
-            {sold < totalCoast ? (
+            {sold < totalPrice(state, deliveryDistance) ? (
               <View
                 testID="soldeInsuffissant-test-id"
                 style={{

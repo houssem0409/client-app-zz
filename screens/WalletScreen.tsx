@@ -40,9 +40,7 @@ const WalletScreen = () => {
       },
     });
   };
-  console.log("====================================");
-  console.log(walletSold);
-  console.log("====================================");
+
   function convertToShortNumber(num) {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(3) + "k";

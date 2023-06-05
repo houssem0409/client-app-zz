@@ -75,7 +75,7 @@ const ModalResetIngrediants = ({ setModalSwitch }: props) => {
               }}
             >
               <IconAnt name="warning" size={16} /> {"  "}
-              Reset topping!
+              Réinitialiser topping!
             </AppText>
           </View>
           <View style={{ flex: 1, width: "80%", alignSelf: "center" }}>

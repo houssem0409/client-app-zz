@@ -86,11 +86,8 @@ const CardCommandeDetails = ({ orderr }: props) => {
   const dateStr = formattedDate;
   const [monthNum] = dateStr.split("/")[1];
 
-console.log("formarttedDate" , formattedDate);
 
-  
   const monthName = months[parseInt(monthNum) - 1];
-  console.log("mounth name ===>" , monthName);
   const dayNum = dateStr.split("/")[0];
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 
@@ -115,7 +112,7 @@ console.log("formarttedDate" , formattedDate);
   };
 
   return (
-    <View >
+    <View>
       <Pressable
         testID="container"
         style={[styles.wrapperViewContain]}
@@ -376,8 +373,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 10,
     marginTop: 10,
-    borderWidth : 1 , borderColor : "#eee",
-    borderRadius : 9
+    borderWidth: 1,
+    borderColor: "#eee",
+    borderRadius: 9,
   },
   dateView: {
     height: "100%",

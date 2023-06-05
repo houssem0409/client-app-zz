@@ -27,10 +27,9 @@ interface props {
 
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const store = useStore() as Store;
-  const {
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const [showSuccess, setShowSuccess] = useState<Boolean>(false);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState<Boolean>(false);
@@ -154,12 +153,45 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     }
   }, [setListAddresses]);
 
+  const doDeleteSelectedAddress = async (id) => {
+    const token: string | null = await getFromSecureStorage("token");
+    const phoneNumber: string | null = await getFromSecureStorage(
+      "phoneNumber"
+    );
+    deleteAddress(id, phoneNumber, token)
+      .then((response) => {
+        if (response.status == 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (!response.success) {
+          return;
+        }
+        if (response.success) {
+          setListAddresses([]);
+
+          try {
+            const selected = "";
+            store.dispatch({
+              type: "addressSlice/setAddress",
+              payload: {
+                selected,
+              },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      })
+      .catch((error) => {
+        console.log("errorrrrr", error);
+      });
+  };
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-    
       {showSuccess && (
         <ModalNotification
           title="success"
@@ -226,24 +258,30 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               setModelHiddenAddAddress={setModelHiddenAddAddress}
               doDeleteAddress={doDeleteAddress}
               doUpdateStatusAddress={doUpdateStatusAddress}
+              doDeleteSelectedAddress={doDeleteSelectedAddress}
             />
           </View>
         ) : (
-          <Pressable style={{height : "50%" , justifyContent : "center" , alignItems : "center"}}
-          onPress={() => setModelHiddenAddAddress(true)}
-          >
-            <AppText fontSize={22}>Ajouter une adresse</AppText>
-            <AnimatedLottieView
-            source={require("./../../assets/lottie-animations/AddAnimation.json")}
-            autoPlay
-            loop
+          <Pressable
             style={{
-              alignSelf: "center",
-              width: "50%",
+              height: "50%",
               justifyContent: "center",
               alignItems: "center",
             }}
-          />
+            onPress={() => setModelHiddenAddAddress(true)}
+          >
+            <AppText fontSize={22}>Ajouter une adresse</AppText>
+            <AnimatedLottieView
+              source={require("./../../assets/lottie-animations/AddAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "50%",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            />
           </Pressable>
         )}
       </View>

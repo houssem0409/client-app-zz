@@ -1,8 +1,8 @@
-import { View } from "react-native";
+import AnimatedLottieView from "lottie-react-native";
+import { Image, View } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
 import AppText from "./Buttons/AppText";
 import CardCommandeDetails from "./CardCommandeDetails";
-
 
 interface CStore {
   currentStore: {
@@ -47,24 +47,46 @@ interface order {
   estimatedDeliverytime: number;
 }
 interface props {
-  data : order[],
+  data: order[];
 }
 
-const ListCommandesOnTheWay = ({ data  }: props) => {
+const ListCommandesOnTheWay = ({ data }: props) => {
   return (
-     
-    
     <View testID="container-list-commandes-test-id">
-      {data.length > 0 ? data.map((od, index) => (
-        <View testID="historique-components-test-id" key={index}>
-     
-          <CardCommandeDetails onTheWay={true} orderr={od} />
+      {data.length > 0 ? (
+        data.map((od, index) => (
+          <View testID="historique-components-test-id" key={index}>
+            <CardCommandeDetails onTheWay={true} orderr={od} />
+          </View>
+        ))
+      ) : (
+        <View>
+          <View
+            style={{
+              width: "100%",
+              height: "100%",
+              justifyContent: "center",
+              alignItems: "center",
+              paddingVertical: 60,
+            }}
+          >
+            {/* <Image source={require("./../assets/EmptyList.png")} /> */}
+            <AnimatedLottieView
+              source={require("./../assets/lottie-animations/EmptyListAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "80%",
+                justifyContent: "center",
+              }}
+            />
+            <AppText>pas de commande en route </AppText>
+          </View>
         </View>
-      )) : (<View>
-        <AppText>pas de commande en route </AppText>
-      </View>)}
+      )}
     </View>
-    
   );
 };
 

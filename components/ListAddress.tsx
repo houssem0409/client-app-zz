@@ -12,6 +12,7 @@ interface props {
   setModelHiddenAddAddress: (args: boolean) => void;
   doDeleteAddress: (args: string) => void;
   doUpdateStatusAddress: (args: string) => void;
+  doDeleteSelectedAddress : any
 }
 
 const ListAddress = ({
@@ -19,8 +20,10 @@ const ListAddress = ({
   setModelHiddenAddAddress,
   doDeleteAddress,
   doUpdateStatusAddress,
+  doDeleteSelectedAddress
 }: props) => {
   const [selectedAddress, setSelectedAddress] = useState<string>();
+  const [selectedAddressSelected , setSelectedAddressSelected] = useState(false)
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
       <View style={{ height: "85%", marginTop: 25 }}>
@@ -31,7 +34,7 @@ const ListAddress = ({
                 (add, index) =>
                   add.isSelected && (
                     <View key={index}>
-                      <SelectedAddressCard add={add} />
+                      <SelectedAddressCard addr={add} selectedAddressSelected={selectedAddressSelected} setSelectAddressSelected={setSelectedAddressSelected} data={data} doDeleteSelectedAddress={doDeleteSelectedAddress} />
                     </View>
                   )
               )

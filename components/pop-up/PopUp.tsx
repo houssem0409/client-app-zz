@@ -38,7 +38,6 @@ const PopUp: React.FC<PopUpProps> = ({
   title,
   testID,
 }) => {
-
   return (
     <Modal
       testID={testID ?? "pop-up-modal-container"}
@@ -75,7 +74,6 @@ const PopUp: React.FC<PopUpProps> = ({
         </View>
 
         <View style={styles.allModalContainer}>
-        
           <View
             style={[
               styles.modalContainer,
@@ -226,9 +224,9 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     // marginTop: 20,
-    maxHeight: "62%",
     width: "94%",
     paddingHorizontal: 20,
+    paddingVertical : 20
     // paddingBottom: 20,
   },
   buttonsContainer: {

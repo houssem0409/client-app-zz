@@ -458,29 +458,27 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state.entities.addressSlice.address
   );
   useEffect(() => {
-   
-    
-      if (sellingType == "delivery") {
-        if (!modePayement) {
-          if (totalPrice(state, distanceToStore) > sold) {
-            setModePayement(true);
-            return;
-          }
-        } else {
+    if (sellingType == "delivery") {
+      if (!modePayement) {
+        if (totalPrice(state, distanceToStore) > sold) {
+          setModePayement(true);
           return;
         }
       } else {
-        if (!modePayement) {
-          if (totalPricePickup(state) > sold) {
-            return;
-          }
-        } else {
-          setModePayement(false);
-        }
+        return;
       }
-    
-  }, [isFocused, totalPricePickup(state)]);
+    } else {
+      if (!modePayement) {
+        if (totalPricePickup(state) > sold) {
+          return;
+        }
+      } else {
+        setModePayement(false);
+      }
+    }
+  }, [isFocused, totalPricePickup(state), totalPrice(state, distanceToStore)]);
 
+  
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (

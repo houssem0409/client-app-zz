@@ -18,9 +18,8 @@ interface props {
 }
 
 const ModalDisconnect = ({ setModalSwitch }: props) => {
-  
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
-  React.useContext(TodoContext) as TodoContextType;
+    React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
@@ -63,9 +62,9 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
-     setModalSwitch(false)
+    setModalSwitch(false);
     onSocketDisconnect();
-    setSellingType('delivery')
+    setSellingType("delivery");
     navigation.navigate("Login");
   };
   const doDisAgree = () => {
@@ -73,7 +72,7 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
   };
 
   const doAggree = () => {
-    disconnectClick()
+    disconnectClick();
   };
 
   return (

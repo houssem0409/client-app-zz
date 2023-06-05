@@ -32,7 +32,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const store = useStore() as Store;
   const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
 
-  console.log("ENV_MODE fffxxddddddxf", ENV_MODE);
+  console.log("ENV_MODE fffxxddddddssxf", ENV_MODE);
 
   return (
     <View>

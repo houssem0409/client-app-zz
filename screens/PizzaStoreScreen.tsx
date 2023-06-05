@@ -258,11 +258,16 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                         title={store?.store?.name}
                         description={store?.store?.adresses?.name}
                         pinColor="green"
-                        
                       >
-                        <View style={{height: 50, width: 50 , alignSelf : "center" , justifyContent : "center"   }}>
-
-                        <PinStore fontSize={12} />
+                        <View
+                          style={{
+                            height: 50,
+                            width: 50,
+                            alignSelf: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <PinStore fontSize={12} />
                         </View>
                       </Marker>
                     </View>
@@ -271,16 +276,24 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               ) : (
                 <></>
               )}
+              {
+                !Boolean(addressSelected?.name) && !Boolean(CurrentLocation?.name) ?
+                (<></>)
+                : (
+                  
               <Marker
                 coordinate={
-                  addressSelected?.name
+                  Boolean(addressSelected?.name)
                     ? {
                         latitude: addressSelected?.latitude,
                         longitude: addressSelected?.longtitude,
-                      }
-                    : {
+                      } 
+                    : Boolean(CurrentLocation?.name) ? {
                         latitude: CurrentLocation?.latitude,
                         longitude: CurrentLocation.longtitude,
+                      }: {
+                        latitude: 0,
+                        longitude: 0,
                       }
                 }
               >
@@ -307,6 +320,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                   {/* <PinMe fontSize={12} /> */}
                 </View>
               </Marker>
+                )
+              }
             </MapView>
           </View>
         </View>

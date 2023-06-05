@@ -1,4 +1,10 @@
-import { StyleSheet, Dimensions, View, Pressable } from "react-native";
+import {
+  StyleSheet,
+  Dimensions,
+  View,
+  Pressable,
+  KeyboardAvoidingView,
+} from "react-native";
 import React from "react";
 import ContactsDataTypes from "../../../utils/interfaces/ContactsDataTypes";
 import { useSelector } from "react-redux";
@@ -28,7 +34,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
   );
   const navigation = React.useContext(NavigationContext);
 
-
   function convertToShortNumber(num: number): string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";
@@ -41,7 +46,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
     }
   }
   return (
-    <View>
+    <KeyboardAvoidingView behavior="height">
       <View style={styles.descriptionContainer}>
         <AppText style={styles.textCenterStyle} fontSize={16} fontWeight={400}>
           Vous allez transférer
@@ -125,17 +130,17 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
       />
       <View
         style={{
-          height: "40%",
-          width: "100%",
+          minWidth: phoneWidth * 0.8,
+          height: 50,
+          borderRadius: 9,
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems: "center",
+        
         }}
       >
         <Pressable
           onPress={props.hideConfirmPopUp}
           style={{
-            height: "50%",
             width: "45%",
             backgroundColor: "#F0F0F0",
             justifyContent: "center",
@@ -156,7 +161,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
             })
           }
           style={{
-            height: "50%",
             width: "45%",
             backgroundColor: themeColors.yellowGold,
             justifyContent: "center",
@@ -168,7 +172,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           </AppText>
         </Pressable>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
@@ -203,6 +207,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
     height: 50,
     backgroundColor: "#F5F5F5",
-    borderRadius : 9
+    borderRadius: 9,
+    marginBottom : 10
   },
 });

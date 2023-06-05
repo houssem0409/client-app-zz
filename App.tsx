@@ -11,7 +11,6 @@ import { injectStore } from "./store/storeInterceptor";
 import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
-
 import {
   useFonts,
   Montserrat_100Thin,
@@ -32,7 +31,7 @@ import {
   Montserrat_700Bold_Italic,
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
-} from '@expo-google-fonts/montserrat';
+} from "@expo-google-fonts/montserrat";
 import { ToastProvider } from "react-native-toast-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
@@ -53,6 +52,22 @@ export default function App() {
     }
   }, [appStore]);
 
+  // const fetchData = () => {
+  //   fetch("https://3.144.217.39:3002//Pizza/Catalogue", {
+  //     method: "GET",
+  //     timeoutInterval: 10000,
+  //     sslPinning: {
+  //       certs: ["expcert"]
+  //     }
+  //   })
+  //     .then(response => {
+  //       console.log(JSON.stringify(response.bodyString, null, "\t"))
+  //     })
+  //     .catch(err => {
+  //       console.log(`error: ${err}`)
+  //     });
+  // }
+  // fetchData();
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
     return data;
@@ -79,6 +94,7 @@ export default function App() {
 
     getInitialRoute();
   }, []);
+
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_200ExtraLight,
