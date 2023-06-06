@@ -144,7 +144,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        console.log("res ===>", res);
 
         getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
         try {

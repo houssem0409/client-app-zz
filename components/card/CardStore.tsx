@@ -24,7 +24,7 @@ interface CStore {
   };
   setInitialRegionMap?: (args: any) => void;
   setModalHiden?: any;
-  handleButtonClick: any;
+  handleButtonClick?: any;
 }
 const CardStore = ({
   currentStore,

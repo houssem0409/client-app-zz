@@ -1,14 +1,13 @@
 import AppText from "../Buttons/AppText";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Image } from "react-native";
+import { StyleSheet, View, Pressable, Image, Modal } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";
-import { themeColors } from "../../utils/Theme/Colors";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
-import AppButton from "../Buttons/AppButton";
 import { NavigationContext } from "@react-navigation/native";
-import { RadioButton } from "react-native-paper";
+import ModalSwitch from "../modals/ModalSwitch";
+import ModalInfo from "../modals/ModalInfo";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -24,7 +23,7 @@ const ModePayementCardPickup = ({
   const [totalCoast, setTotalCoast] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
   const [checked, setChecked] = React.useState("first");
-
+  const [showModalInfo, setShowModalInfo] = useState(false);
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -45,8 +44,11 @@ const ModePayementCardPickup = ({
     setModePayement(false);
   };
 
+  const showInfo = () => {
+    setShowModalInfo(true);
+  };
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <View style={styles.container}>
         {sold < totalCoast ? (
           // <View style={styles.cashContainer}>
@@ -196,11 +198,21 @@ const ModePayementCardPickup = ({
             >
               Non autorisé{"  "}
             </AppText>
-            <AppText fontSize={12} fontWeight={600} color="#FFDF9F">
+            <AppText
+              fontSize={12}
+              fontWeight={600}
+              color="#FFDF9F"
+              onPress={() => showInfo()}
+            >
               Pourquoi ?{" "}
             </AppText>
           </View>
         </View>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal visible={showModalInfo} transparent={true} animationType="fade">
+          <ModalInfo setShowModal={setShowModalInfo} />
+        </Modal>
       </View>
     </View>
   );

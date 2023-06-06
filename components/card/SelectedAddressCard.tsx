@@ -17,7 +17,7 @@ interface CAddress {
   selectedAddressSelected: boolean;
   setSelectAddressSelected: (args: boolean) => void;
   data: Address[];
-  doDeleteSelectedAddress
+  doDeleteSelectedAddress;
 }
 
 const SelectedAddressCard = ({
@@ -25,7 +25,7 @@ const SelectedAddressCard = ({
   selectedAddressSelected,
   setSelectAddressSelected,
   data,
-  doDeleteSelectedAddress
+  doDeleteSelectedAddress,
 }: CAddress) => {
   const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
   const store = useStore() as Store;
@@ -34,34 +34,20 @@ const SelectedAddressCard = ({
     if (data.length > 1) {
       return;
     } else {
-      setSelectAddressSelected(true);
+
+      setSelectAddressSelected(!selectedAddressSelected);
     }
   };
 
-  
- 
+  console.log("fffff", selectedAddressSelected);
 
   return (
-    // <View>
-    //   <AppText
-    //     fontSize={16}
-    //     fontWeight={400}
-
-    //     color={themeColors.TextColor}
-    //   >
-    //     Adresse sélectionné
-    //   </AppText>
-    //   <Pressable style={styles.container}>
-    //     <View>
-
-    //     </View>
-    //     <AppText fontSize={14} fontWeight={400}>
-    //       {add.name}
-    //     </AppText>
-    //   </Pressable>
-    // </View>
     <Pressable style={styles.container} onPress={() => onPressAction()}>
-      <View style={[{ alignSelf: "center", justifyContent: "flex-start" }]}>
+      <View
+        style={[
+          { alignSelf: "center", justifyContent: "flex-start", width: "85%" },
+        ]}
+      >
         <AppText
           fontSize={14}
           color="#000000"
@@ -72,50 +58,27 @@ const SelectedAddressCard = ({
           {addr.name}
         </AppText>
       </View>
-      <View
-        style={{
-          width: "30%",
-          height: "100%",
-          flexDirection: "row",
-          justifyContent: "flex-end",
-          borderRadius: 9,
-        }}
-      >
-        {selectedAddressSelected ? (
-          <Pressable
-            style={{
-              width: "50%",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "100%",
-              backgroundColor: "#FFECEC",
-              borderTopRightRadius: 9,
-              borderBottomRightRadius: 9,
-            }}
-            onPress={() => doDeleteSelectedAddress(addr.id)}
-          >
-            <DeleteIcon
-              style={{ alignSelf: "center" }}
-              name="delete"
-              size={24}
-            />
-          </Pressable>
-        ) : (
-          <></>
-        )}
-        {/* <Pressable
+
+      {selectedAddressSelected ? (
+        <Pressable
           style={{
-            width: "50%",
+            width: "15%",
             justifyContent: "center",
             alignItems: "center",
             height: "100%",
-            backgroundColor: "#DBFFF6",
+            backgroundColor: "#FFECEC",
+            borderTopRightRadius: 9,
+            borderBottomRightRadius: 9,
+            alignContent: "center",
+            paddingHorizontal: 15,
           }}
-          // onPress={() => doUpdateStatusAddress(addr.id)}
+          onPress={() => doDeleteSelectedAddress(addr.id)}
         >
-          <Icon style={{ alignSelf: "center" }} name="check" size={20} />
-        </Pressable> */}
-      </View>
+          <DeleteIcon style={{ alignSelf: "center" }} name="delete" size={24} />
+        </Pressable>
+      ) : (
+        <></>
+      )}
     </Pressable>
   );
 };

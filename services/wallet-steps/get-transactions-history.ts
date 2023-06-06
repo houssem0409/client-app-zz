@@ -7,6 +7,7 @@ import { getInjectedStore } from "../../store/storeInterceptor";
 type Args = {
   page: number;
   callback: (data: any) => void;
+  setLoading: (args: boolean) => void;
 };
 
 type DataFromAxiosType = {
@@ -20,6 +21,7 @@ type DataFromAxiosType = {
 type RequestBody = {
   publicKey: string;
   page: number;
+  setLoading?: (args: boolean) => void;
 };
 
 async function getTransactionsHistory(args: Args): Promise<void> {
@@ -27,6 +29,7 @@ async function getTransactionsHistory(args: Args): Promise<void> {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/setLoading",
     });
+    args.setLoading(true);
 
     const publicKeyFromSecureStorage = await getFromSecureStorage("publicKey");
     const tokenFromSecureStorage = await getFromSecureStorage("token");
@@ -43,6 +46,7 @@ async function getTransactionsHistory(args: Args): Promise<void> {
     const body: RequestBody = {
       publicKey: publicKeyFromSecureStorage,
       page: args.page,
+    
     };
 
     const { data }: DataFromAxiosType = await postRequest(
@@ -70,10 +74,13 @@ async function getTransactionsHistory(args: Args): Promise<void> {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/unsetLoading",
     });
+    args.setLoading(false);
+
   } catch (error) {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/unsetLoading",
     });
+    args.setLoading(false);
 
     console.error("Error in getTransactionsHistory function : ", error.message);
 
@@ -87,6 +94,9 @@ async function getTransactionsHistory(args: Args): Promise<void> {
         showCurrencyNextToTitle: false,
       },
     });
+  } finally{
+    args.setLoading(false);
+
   }
 }
 

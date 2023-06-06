@@ -52,22 +52,7 @@ export default function App() {
     }
   }, [appStore]);
 
-  // const fetchData = () => {
-  //   fetch("https://3.144.217.39:3002//Pizza/Catalogue", {
-  //     method: "GET",
-  //     timeoutInterval: 10000,
-  //     sslPinning: {
-  //       certs: ["expcert"]
-  //     }
-  //   })
-  //     .then(response => {
-  //       console.log(JSON.stringify(response.bodyString, null, "\t"))
-  //     })
-  //     .catch(err => {
-  //       console.log(`error: ${err}`)
-  //     });
-  // }
-  // fetchData();
+
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
     return data;

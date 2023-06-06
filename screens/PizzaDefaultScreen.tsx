@@ -23,6 +23,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { useRoute } from "@react-navigation/native";
 import { LinearGradient } from "expo-linear-gradient";
+import { log } from "react-native-reanimated";
 
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
@@ -78,6 +79,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   const doGetPizzaCatalogue = () => {
     setLoading(true);
+
     getPizzaCatalogue()
       .then((response) => {
         if (!response?.success && response.status == 500) {
@@ -277,7 +279,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     alignItems: "center",
                   }}
                 >
-                  <AppText fontSize={14} fontWeight={600} >
+                  <AppText fontSize={14} fontWeight={600}>
                     Favoris
                   </AppText>
                 </View>
@@ -437,7 +439,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               right: 0,
               top: -26,
             }}
-            
           />
         </Pressable>
       </Animated.View>

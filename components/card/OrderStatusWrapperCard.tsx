@@ -326,16 +326,7 @@ const OrderStatusWrapperCard = ({
       return;
     }
   }, []);
-  console.log(
-    (Boolean(confirmedStatus?.status) &&
-      LastStatus.status.toUpperCase() == OrderStatus.CONFIRMED.toUpperCase()) ||
-      LastStatus.status.toUpperCase() == OrderStatus.READY.toUpperCase() ||
-      LastStatus.status.toUpperCase() == OrderStatus.PICKED.toUpperCase() ||
-      LastStatus.status.toUpperCase() == OrderStatus.DELIVERED.toUpperCase()
-  );
-  console.log(
-    typeof moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format("HH:mm")
-  );
+
 
   return (
     <View>

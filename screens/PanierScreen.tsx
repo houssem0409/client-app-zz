@@ -38,6 +38,7 @@ import ValidateAddress from "../components/card/ValidateAddress";
 import ModalHorsZone from "../components/modals/ModalHorsZone";
 import ModePayementCardPickup from "../components/card/ModePayementCardPickup";
 import { LinearGradient } from "expo-linear-gradient";
+import ModalViderBasket from "../components/modals/ModalViderBasket";
 interface CStore {
   publicKey: string;
   store: {
@@ -71,6 +72,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
+  const [emptyBasketModal , setEmptyBasketModal] = useState(false)
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
   const [selectedAddress, setSelectedAddress] = useState<any>();
   const store = useStore() as Store;
@@ -307,16 +309,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [currentAddress, isFocused]);
 
-  const viderPanier = (): void => {
-    try {
-      store.dispatch({
-        type: "orderSlice/delete",
-        payload: { selectedPiza: {} },
-      });
-    } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
-    }
-  };
+ 
+  const viderPanierAction = () => {
+    setEmptyBasketModal(true)
+  }
 
   const payer = () => {
     if (!Boolean(statusUser)) {
@@ -478,7 +474,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [isFocused, totalPricePickup(state), totalPrice(state, distanceToStore)]);
 
-  
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (
@@ -556,20 +551,16 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                         justifyContent: "space-between",
                         alignItems: "center",
                       }}
-                      onPress={viderPanier}
+                      onPress={viderPanierAction}
                     >
-                      <View
-                        style={{
-                          height: 30,
-                          width: 30,
-                          borderRadius: 500,
-                          backgroundColor: "#F6F2DD",
-                          justifyContent: "center",
-                          alignItems: "center",
-                        }}
+                      <AppText
+                        color="#CC4242"
+                        fontSize={12}
+                        fontWeight={400}
+                        style={{ lineHeight: 18 }}
                       >
-                        <DeleteIcon name="delete" size={22} />
-                      </View>
+                        vider le panier
+                      </AppText>
                     </Pressable>
                   </View>
                   <View
@@ -929,6 +920,15 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
             </Modal>
           </View>
+          <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={emptyBasketModal}
+          transparent={true}
+          animationType="fade"
+        >
+          <ModalViderBasket setModalSwitch={setEmptyBasketModal}  />
+        </Modal>
+      </View>
         </View>
       )}
     </View>

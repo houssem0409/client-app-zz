@@ -20,22 +20,23 @@ const UnselectedAddressCard = ({
   selectedAddress,
   setSelectedAddress,
 }: props) => {
-
   return (
     <Pressable
       style={styles.container}
       onPress={() => setSelectedAddress(addr?.id)}
     >
       <View
-        style={[ addr.id == selectedAddress ? {width : "70%"} : {} ,  { alignSelf: "center", justifyContent: "flex-start" }]}
+        style={[
+          addr.id == selectedAddress ? { width: "70%" } : {},
+          { alignSelf: "center", justifyContent: "flex-start" },
+        ]}
       >
         <AppText
           fontSize={14}
           color="#000000"
           fontWeight={400}
-          style={{ lineHeight: 24 , textAlign : "left"  }}
+          style={{ lineHeight: 24, textAlign: "left" }}
           numberOfLines={1}
-          
         >
           {addr.name}
         </AppText>

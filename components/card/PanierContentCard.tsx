@@ -51,15 +51,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
           >
             Delivery{" "}
           </AppText>
-          {/* <AppText
-            fontSize={16}
-            fontWeight={600}
-            style={styles.deliveryPriceText}
-            color={themeColors.validPayement}
-          >
-            {deliveryDistance > 7 ? 7 : 3}
-            dt
-          </AppText> */}
+        
           {deliveryDistance > 7 ? (
             <View
               style={{

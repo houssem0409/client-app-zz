@@ -168,6 +168,31 @@ const orderSlice = {
       );
       return { ...dataSet, product: filteredDataSet };
     },
+    deleteOneProduct: (dataSet, action) => {
+      const { productToFind, newQuantity } = action.payload;
+
+      const filteredDataSet = dataSet.product.filter(
+        (product) => !_.isEqual(productToFind, product)
+      );
+
+      return { ...dataSet, product: filteredDataSet };
+    },
+    // deleteOneProduct: (dataSet, action) => {
+    //   const { productToFind, newQuantity } = action.payload;
+
+    //   const deletedDataSet = dataSet.product.map((product) => {
+    //     if (_.isEqual(productToFind, product)) {
+    //       const filteredDataSet = deletedDataSet.filter(
+    //         (product) => product != productToFind
+    //       );
+    //       return { ...dataSet, product: filteredDataSet };
+    //     } else {
+    //       return product;
+    //     }
+    //   });
+
+    //   return { ...dataSet, product: deletedDataSet };
+    // },
 
     unsetLoading: (dataSet, action) => {
       return { ...dataSet, loading: false };

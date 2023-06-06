@@ -28,7 +28,6 @@ const SizeToppingBar = ({
   const navigation: any = React.useContext(NavigationContext);
 
   const goBackNav = () => {
-    console.log("tesss");
 
     if (screenName == "PizzaOrder") {
       navigation.navigate("RootPizzaCycle", { screen: "PizzaTopping" });

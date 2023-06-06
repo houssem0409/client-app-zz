@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import {
   StyleSheet,
@@ -22,11 +22,13 @@ import getTransactionsHistory from "../services/wallet-steps/get-transactions-hi
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import moment from "moment";
+import AnimatedLottieView from "lottie-react-native";
 
 const TransactionsHistory = (): JSX.Element => {
   const walletSold: number = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
+  const [loading, setLoading] = useState(false);
   function convertToShortNumber(num: number): string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";
@@ -56,6 +58,7 @@ const TransactionsHistory = (): JSX.Element => {
     getTransactionsHistory({
       page,
       callback: setTransactionHisotyData,
+      setLoading: setLoading,
     });
     setListSize(transactionHistoryData.length);
   }
@@ -64,6 +67,7 @@ const TransactionsHistory = (): JSX.Element => {
     getTransactionsHistory({
       page,
       callback: setTransactionHisotyData,
+      setLoading: setLoading,
     });
   }, [page]);
 
@@ -131,63 +135,55 @@ const TransactionsHistory = (): JSX.Element => {
           </View>
         </View>
       </SafeAreaView>
-      <FlatList
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-        onEndReached={() => {
-          if (listSize !== transactionHistoryData.length) {
-            setListSize(transactionHistoryData.length);
-            setPage((oldData) => oldData + 1);
+      {loading ? (
+        <View style={{ height: "100%", width: "100%" }}>
+          <AnimatedLottieView
+            source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "50%",
+              height: "60%",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          />
+        </View>
+      ) : (
+        <FlatList
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
-        }}
-        onEndReachedThreshold={0.5}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
-        data={transactionHistoryData}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View
-            style={[
-              styles.transactionsCardContainer,
-              {
-                borderColor: themeColors.profileInputBgColor,
-              },
-            ]}
-          >
-            <View style={styles.transactionDateAndFeesContainer}>
-              <AppText fontWeight={500} fontSize={16}>
-                {item?.type?.toUpperCase() === "SEND"
-                  ? "Vous avez envoyé"
-                  : "Vous avez reçu"}
-              </AppText>
+          onEndReached={() => {
+            if (listSize !== transactionHistoryData.length) {
+              setListSize(transactionHistoryData.length);
+              setPage((oldData) => oldData + 1);
+            }
+          }}
+          onEndReachedThreshold={0.5}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          data={transactionHistoryData}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <View
+              style={[
+                styles.transactionsCardContainer,
+                {
+                  borderColor: themeColors.profileInputBgColor,
+                },
+              ]}
+            >
               <View style={styles.transactionDateAndFeesContainer}>
-                <AppText
-                  fontSize={16}
-                  fontWeight={600}
-                  color={
-                    item?.type?.toUpperCase() === "SEND"
-                      ? themeColors.yellowGold
-                      : "#159B7B"
-                  }
-                >
-                  {item?.type?.toUpperCase() === "SEND" ? " " : "+"}
-                  {item?.Amount?.toFixed(3)?.toString()?.split(".")?.[0]}
+                <AppText fontWeight={500} fontSize={16}>
+                  {item?.type?.toUpperCase() === "SEND"
+                    ? "Vous avez envoyé"
+                    : "Vous avez reçu"}
                 </AppText>
-                <AppText
-                  fontSize={13}
-                  fontWeight={600}
-                  color={
-                    item?.type?.toUpperCase() === "SEND"
-                      ? themeColors.yellowGold
-                      : "#159B7B"
-                  }
-                >
-                  .{item?.Amount?.toFixed(3)?.toString()?.split(".")?.[1]}
-                </AppText>
-                <View style={styles.currencyContainer}>
+                <View style={styles.transactionDateAndFeesContainer}>
                   <AppText
-                    fontSize={8}
+                    fontSize={16}
                     fontWeight={600}
                     color={
                       item?.type?.toUpperCase() === "SEND"
@@ -195,40 +191,69 @@ const TransactionsHistory = (): JSX.Element => {
                         : "#159B7B"
                     }
                   >
-                    DT
+                    {item?.type?.toUpperCase() === "SEND" ? " " : "+"}
+                    {item?.Amount?.toFixed(3)?.toString()?.split(".")?.[0]}
+                  </AppText>
+                  <AppText
+                    fontSize={13}
+                    fontWeight={600}
+                    color={
+                      item?.type?.toUpperCase() === "SEND"
+                        ? themeColors.yellowGold
+                        : "#159B7B"
+                    }
+                  >
+                    .{item?.Amount?.toFixed(3)?.toString()?.split(".")?.[1]}
+                  </AppText>
+                  <View style={styles.currencyContainer}>
+                    <AppText
+                      fontSize={8}
+                      fontWeight={600}
+                      color={
+                        item?.type?.toUpperCase() === "SEND"
+                          ? themeColors.yellowGold
+                          : "#159B7B"
+                      }
+                    >
+                      DT
+                    </AppText>
+                  </View>
+                </View>
+              </View>
+
+              <AppText fontWeight={400} fontSize={14}>
+                {item?.phoneNumber}
+              </AppText>
+
+              {item?.note && item?.note?.length ? (
+                <AppText
+                  style={styles.notesStyle}
+                  fontWeight={400}
+                  fontSize={12}
+                >
+                  {item?.note}
+                </AppText>
+              ) : null}
+              <View style={styles.transactionDateAndFeesContainer}>
+                <View style={styles.rowContainer}>
+                  <AppText
+                    fontSize={14}
+                    fontWeight={400}
+                    style={styles.timeStyle}
+                  >
+                    {moment(item?.CreationDate).format("DD/MM/YYYY HH:mm:ss")}
                   </AppText>
                 </View>
               </View>
             </View>
-
-            <AppText fontWeight={400} fontSize={14}>
-              {item?.phoneNumber}
-            </AppText>
-
-            {item?.note && item?.note?.length ? (
-              <AppText style={styles.notesStyle} fontWeight={400} fontSize={12}>
-                {item?.note}
-              </AppText>
-            ) : null}
-            <View style={styles.transactionDateAndFeesContainer}>
-              <View style={styles.rowContainer}>
-                <AppText
-                  fontSize={14}
-                  fontWeight={400}
-                  style={styles.timeStyle}
-                >
-                  {moment(item?.CreationDate).format("DD/MM/YYYY HH:mm:ss")}
-                </AppText>
-              </View>
-            </View>
-          </View>
-        )}
-        ListHeaderComponent={() => (
-          <>
-            <View style={styles.extraViewStyle} />
-          </>
-        )}
-      />
+          )}
+          ListHeaderComponent={() => (
+            <>
+              <View style={styles.extraViewStyle} />
+            </>
+          )}
+        />
+      )}
     </View>
     // <View></View>
   );
