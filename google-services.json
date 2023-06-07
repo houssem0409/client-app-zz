@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "383593695669",
+    "project_id": "pizzai-edbc9",
+    "storage_bucket": "pizzai-edbc9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:383593695669:android:e2555b7358f55dd85931fc",
+        "android_client_info": {
+          "package_name": "com.imaxeam01.pizzaappmobileclient"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "383593695669-3tk6ulqjut0ljlusgpb73kbngi4pugau.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbqmWh_zNtBuNP4IDAkU7jihRO8N8w9Yw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "383593695669-3tk6ulqjut0ljlusgpb73kbngi4pugau.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

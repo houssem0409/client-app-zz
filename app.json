@@ -24,27 +24,28 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "icon": "./assets/LogoAppIos.png"
-
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/LogoApp.png",
-        "resizeMode" : "contain",
+        "resizeMode": "contain",
         "backgroundColor": "#FFFFFF"
       },
       "icon": "./assets/LogoApp.png",
       "foregroundImage": "./assets/LogoApp.png",
       "backgroundColor": "#FFFFFF",
-      "resizeMode" : "contain",
-      "package": "com.imaxeam01.pizzaappmobileclient"
+      "resizeMode": "contain",
+      "package": "com.imaxeam01.pizzaappmobileclient",
+      "useNextNotificationsApi": true,
+      "googleServicesFile": "./google-services.json"
+
+
     },
-    
+
     "web": {
       "favicon": "./assets/favicon.png"
     }
@@ -52,16 +53,20 @@
   "name": "pizzaïe",
   "plugins": [
     [
-      "expo-community-flipper"
+      "expo-notifications",
+      {
+        "icon": "./local/path/to/myNotificationIcon.png",
+        "color": "#ffffff",
+        "sounds": [
+          "./local/path/to/mySound.wav",
+          "./local/path/to/myOtherSound.wav"
+        ],
+        "mode": "production"
+      }
     ],
-    [
-      "@react-native-community/blur"
-    ],
-    [
-      "react-native-localize"
-    ],
-    [
-      "react-native-otp-verify"
-    ]
+    ["expo-community-flipper"],
+    ["@react-native-community/blur"],
+    ["react-native-localize"],
+    ["react-native-otp-verify"]
   ]
 }

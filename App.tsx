@@ -11,6 +11,10 @@ import { injectStore } from "./store/storeInterceptor";
 import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
+import { initializeApp , FirebaseApp} from "firebase/app";
+
+import * as Notifications from "expo-notifications";
+import * as Permissions from "expo-permissions";
 import {
   useFonts,
   Montserrat_100Thin,
@@ -37,6 +41,7 @@ import { ToastProvider } from "react-native-toast-notifications";
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { themeColors } from "./utils/Theme/Colors";
+import { getNotification } from "./services/User.service";
 const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
@@ -46,12 +51,29 @@ export default function App() {
     React.useState<string>();
   const [token, setToken] = React.useState<string>();
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
+
+    authDomain: "pizzai-edbc9.firebaseapp.com",
+
+    projectId: "pizzai-edbc9",
+
+    storageBucket: "pizzai-edbc9.appspot.com",
+
+    messagingSenderId: "383593695669",
+
+    appId: "1:383593695669:web:1cd3e853a497b0145931fc",
+
+    measurementId: "G-YRX2BBHVYP",
+  };
   useEffect(() => {
+    console.log("yess");
+    
+    initializeApp(firebaseConfig)
     if (appStore) {
       injectStore(appStore);
     }
   }, [appStore]);
-
 
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");

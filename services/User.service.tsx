@@ -244,3 +244,30 @@ export const getSolde = (
     });
 };
 
+export const getNotification = (
+  data: object,
+): Promise<DataFromFetchType> => {
+  console.log("data ==>" , data);
+  
+  return fetch(`${API}/notifications`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      // Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  })
+    .then((response: Response) => {
+      return response.json();
+    })
+    .catch((error: Error) => {
+      console.log(error);
+      return {
+        success: false,
+        message: "problème de connexion ! ",
+        status: 500,
+        content: {},
+      };
+    });
+};
