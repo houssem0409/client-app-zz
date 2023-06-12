@@ -66,7 +66,16 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
     });
   }, []);
   useEffect(() => {
-    Notifications.addNotificationReceivedListener((notification) => {
+    Notifications.addNotificationReceivedListener((notification: any) => {
+
+      console.log(
+        "data0",
+        JSON.parse(notification.request.trigger.remoteMessage.data.orderData)
+      );
+      console.log(
+        "data0",
+        notification.request.trigger.remoteMessage.notification
+      );
       console.log(
         "data",
         notification.request.trigger.remoteMessage.notification.body

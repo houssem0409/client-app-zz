@@ -1,5 +1,5 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, Text, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
@@ -49,17 +49,11 @@ export default function App() {
 
   const firebaseConfig = {
     apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
-
     authDomain: "pizzai-edbc9.firebaseapp.com",
-
     projectId: "pizzai-edbc9",
-
     storageBucket: "pizzai-edbc9.appspot.com",
-
     messagingSenderId: "383593695669",
-
     appId: "1:383593695669:web:1cd3e853a497b0145931fc",
-
     measurementId: "G-YRX2BBHVYP",
   };
   useEffect(() => {
@@ -128,7 +122,59 @@ export default function App() {
         <TodoProvider>
           <Provider store={appStore.store}>
             <PersistGate loading={null} persistor={appStore.persistor}>
-              <NavigationContainer>
+              <NavigationContainer
+              // linking={{
+              //   config: {
+              //     // Configuration for linking
+              //   },
+              //   async getInitialURL() {
+              //     // First, you may want to do the default deep link handling
+              //     // Check if app was opened from a deep link
+              //     const url = await Linking.getInitialURL();
+
+              //     if (url != null) {
+              //       return url;
+              //     }
+
+              //     // Handle URL from expo push notifications
+              //     const response =
+              //       await Notifications.getLastNotificationResponseAsync();
+
+              //     return response?.notification.request.content.data.url;
+              //   },
+              //   subscribe(listener) {
+              //     const onReceiveURL = ({ url }: { url: string }) =>
+              //       listener(url);
+
+              //     // Listen to incoming links from deep linking
+              //     const eventListenerSubscription = Linking.addEventListener(
+              //       "url",
+              //       onReceiveURL
+              //     );
+
+              //     // Listen to expo push notifications
+              //     const subscription =
+              //       Notifications.addNotificationResponseReceivedListener(
+              //         (response) => {
+              //           const url =
+              //             response.notification.request.content.data.url;
+
+              //           // Any custom logic to see whether the URL needs to be handled
+              //           //...
+
+              //           // Let React Navigation handle the URL
+              //           listener(url);
+              //         }
+              //       );
+
+              //     return () => {
+              //       // Clean up the event listeners
+              //       eventListenerSubscription.remove();
+              //       subscription.remove();
+              //     };
+              //   },
+              // }}
+              >
                 <View style={{ marginTop: Constants.statusBarHeight, flex: 1 }}>
                   <AppNavigator
                     initialRoute={accountStatusStatus}
