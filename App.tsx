@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
 import { initializeApp, FirebaseApp } from "firebase/app";
+import { NavigationContainerRef } from "@react-navigation/native";
 
 import * as Notifications from "expo-notifications";
 import * as Permissions from "expo-permissions";
@@ -39,6 +40,7 @@ import {
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
+import { navigationRef } from "./navigationRef";
 
 /**revert chqnges */
 export default function App() {
@@ -122,59 +124,7 @@ export default function App() {
         <TodoProvider>
           <Provider store={appStore.store}>
             <PersistGate loading={null} persistor={appStore.persistor}>
-              <NavigationContainer
-              // linking={{
-              //   config: {
-              //     // Configuration for linking
-              //   },
-              //   async getInitialURL() {
-              //     // First, you may want to do the default deep link handling
-              //     // Check if app was opened from a deep link
-              //     const url = await Linking.getInitialURL();
-
-              //     if (url != null) {
-              //       return url;
-              //     }
-
-              //     // Handle URL from expo push notifications
-              //     const response =
-              //       await Notifications.getLastNotificationResponseAsync();
-
-              //     return response?.notification.request.content.data.url;
-              //   },
-              //   subscribe(listener) {
-              //     const onReceiveURL = ({ url }: { url: string }) =>
-              //       listener(url);
-
-              //     // Listen to incoming links from deep linking
-              //     const eventListenerSubscription = Linking.addEventListener(
-              //       "url",
-              //       onReceiveURL
-              //     );
-
-              //     // Listen to expo push notifications
-              //     const subscription =
-              //       Notifications.addNotificationResponseReceivedListener(
-              //         (response) => {
-              //           const url =
-              //             response.notification.request.content.data.url;
-
-              //           // Any custom logic to see whether the URL needs to be handled
-              //           //...
-
-              //           // Let React Navigation handle the URL
-              //           listener(url);
-              //         }
-              //       );
-
-              //     return () => {
-              //       // Clean up the event listeners
-              //       eventListenerSubscription.remove();
-              //       subscription.remove();
-              //     };
-              //   },
-              // }}
-              >
+              <NavigationContainer ref={navigationRef}>
                 <View style={{ marginTop: Constants.statusBarHeight, flex: 1 }}>
                   <AppNavigator
                     initialRoute={accountStatusStatus}

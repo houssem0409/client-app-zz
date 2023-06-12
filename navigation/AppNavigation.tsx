@@ -10,6 +10,7 @@ import AutorisationScreen from "../screens/AutorisationScreen";
 import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
 import { useStore } from "react-redux";
+import * as navigationRef from "./../navigationRef";
 
 import { Store } from "redux";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
@@ -67,11 +68,10 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
   }, []);
   useEffect(() => {
     Notifications.addNotificationReceivedListener((notification: any) => {
-
-      console.log(
-        "data0",
-        JSON.parse(notification.request.trigger.remoteMessage.data.orderData)
-      );
+      // console.log(
+      //   "data0",
+      //   JSON.parse(notification.request.trigger.remoteMessage.data.orderData)
+      // );
       console.log(
         "data0",
         notification.request.trigger.remoteMessage.notification
@@ -80,6 +80,7 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
         "data",
         notification.request.trigger.remoteMessage.notification.body
       );
+      navigationRef.navigate("Settings" , {})
     });
 
     return () => {
