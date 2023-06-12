@@ -1,5 +1,11 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Image, Pressable, ImageBackground } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Image,
+  Pressable,
+  ImageBackground,
+} from "react-native";
 import ConfirmCode from "../components/ConfirmCode";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
@@ -9,54 +15,60 @@ import { NavigationContext } from "@react-navigation/native";
 export const VerficationCodeScreen = ({ route }: any) => {
   const { phoneNumber } = Boolean(route?.params) ? route?.params : "58621294";
   const navigation: any = React.useContext(NavigationContext);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
   return (
     <ImageBackground
-    resizeMode="cover"
-    style={{
-      justifyContent: "center",
-      flex: 1,
-      height: "100%",
-    }}
-    source={require("./../assets/VerificationBgg.png")}
-  >
-
-    <View testID="VerificationCode-container-test-id" style={styles.container}>
-       {showSuccess ? (
-        <ModalNotification
-          title="success"
-          message="verification done"
-          setShowSuccess={setShowSuccess}
-        />
-      ) : null}
-      {showError ? (
-        <ModalNotificationError
-          title="error"
-          message="code de verification incorrect"
-          setShowError={setShowError}
-        />
-      ) : null}
-         <Pressable style={styles.viewtext} onPress={() => navigation.goBack()}>
+      resizeMode="cover"
+      style={{
+        justifyContent: "center",
+        flex: 1,
+        height: "100%",
+      }}
+      source={require("./../assets/VerificationBgg.png")}
+    >
+      <View
+        testID="VerificationCode-container-test-id"
+        style={styles.container}
+      >
+        {showSuccess ? (
+          <ModalNotification
+            title="success"
+            message="verification done"
+            setShowSuccess={setShowSuccess}
+          />
+        ) : null}
+        {showError ? (
+          <ModalNotificationError
+            title="error"
+            message={errorMessage}
+            setShowError={setShowError}
+          />
+        ) : null}
+        <Pressable style={styles.viewtext} onPress={() => navigation.goBack()}>
           <Icon name="left" size={18} />
         </Pressable>
-      <View testID="VerificationCode-header-test-id" style={styles.header}>
-        <View style={styles.ViewLogo}>
-          {/* <Image
+        <View testID="VerificationCode-header-test-id" style={styles.header}>
+          <View style={styles.ViewLogo}>
+            {/* <Image
             style={styles.Logo}
             source={require("./../assets/PizzaFactoryLogo.png")}
           /> */}
+          </View>
+        </View>
+        <View testID="VerificationCode-body-test-id" style={styles.boddy}>
+          <View style={styles.viewinput}>
+            <ConfirmCode
+              phoneNumber={phoneNumber}
+              setShowError={setShowError}
+              setShowSuccess={setShowSuccess}
+              setErrorMessage={setErrorMessage}
+            />
+          </View>
         </View>
       </View>
-      <View testID="VerificationCode-body-test-id" style={styles.boddy}>
-     
-        <View style={styles.viewinput}>
-          <ConfirmCode phoneNumber={phoneNumber} setShowError={setShowError} setShowSuccess={setShowSuccess}/>
-        </View>
-      </View>
-     
-    </View>
     </ImageBackground>
   );
 };
@@ -97,7 +109,7 @@ const styles = StyleSheet.create({
     height: "10%",
     justifyContent: "center",
     alignItems: "flex-start",
-     marginLeft : 10 ,
+    marginLeft: 10,
   },
   viewinput: {
     display: "flex",

@@ -11,7 +11,7 @@ import { injectStore } from "./store/storeInterceptor";
 import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
-import { initializeApp , FirebaseApp} from "firebase/app";
+import { initializeApp, FirebaseApp } from "firebase/app";
 
 import * as Notifications from "expo-notifications";
 import * as Permissions from "expo-permissions";
@@ -36,13 +36,9 @@ import {
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
-import { ToastProvider } from "react-native-toast-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
-import { themeColors } from "./utils/Theme/Colors";
-import { getNotification } from "./services/User.service";
-const Drawer = createDrawerNavigator();
 
 /**revert chqnges */
 export default function App() {
@@ -67,9 +63,8 @@ export default function App() {
     measurementId: "G-YRX2BBHVYP",
   };
   useEffect(() => {
-    console.log("yess");
-    
-    initializeApp(firebaseConfig)
+    initializeApp(firebaseConfig);
+
     if (appStore) {
       injectStore(appStore);
     }

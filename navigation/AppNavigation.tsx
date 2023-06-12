@@ -20,8 +20,17 @@ import { CommandesScreen } from "../screens/CommandesScreen";
 import { Modal, View } from "react-native";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { NavigationContext } from "@react-navigation/native";
+import * as Notifications from "expo-notifications";
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
+
 interface prop {
   initialRoute: string;
   token: string;
@@ -32,7 +41,10 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
   ) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
-
+  const [expoPushToken, setExpoPushToken] = useState("");
+  const [notification, setNotification] = useState(false);
+  const notificationListener = useRef();
+  const responseListener = useRef();
   socket.on("ClientUpdate", (data) => {
     if (data) {
       try {
@@ -45,7 +57,34 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
       }
     }
   });
-// 
+  //
+
+  useEffect(() => {
+    Notifications.addNotificationReceivedListener(async (notification) => {
+      const data: any = await notification;
+      console.log("data", data.request.trigger.remoteMessage.notification.body);
+    });
+  }, []);
+  useEffect(() => {
+    Notifications.addNotificationReceivedListener((notification) => {
+      console.log(
+        "data",
+        notification.request.trigger.remoteMessage.notification.body
+      );
+    });
+
+    return () => {
+      if (notificationListener.current) {
+        Notifications.removeNotificationSubscription(
+          notificationListener.current
+        );
+      }
+
+      if (responseListener.current) {
+        Notifications.removeNotificationSubscription(responseListener.current);
+      }
+    };
+  }, []);
 
   return (
     <View style={{ flex: 1 }}>
@@ -121,19 +160,19 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
         />
       </Stack.Navigator>
       <View testID="Pizza-order-screen-modal-switch-test-id">
-          <Modal
-            visible={networkError}
-            transparent={true}
-            animationType="fade"
-            testID="ModalPicker"
-          >
-            <ModalNotificationHors
-              title="Réseau"
-              message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-              setShowModal={setNetworkError}
-            />
-          </Modal>
-        </View>
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
+          <ModalNotificationHors
+            title="Réseau"
+            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
+            setShowModal={setNetworkError}
+          />
+        </Modal>
+      </View>
     </View>
   );
 };

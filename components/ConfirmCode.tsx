@@ -8,7 +8,12 @@ import {
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
 import Spinner from "react-native-loading-spinner-overlay/lib";
-import { getProfileInfo, verifCode } from "../services/User.service";
+import {
+  getNotification,
+  getProfileInfo,
+  registerToNotifications,
+  verifCode,
+} from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import { onSocketConnect } from "../utils/socket/socketEvents";
 import AppText from "./Buttons/AppText";
@@ -19,16 +24,38 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import * as Location from "expo-location";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { ENV_MODE, PHONE_NUMBER, PRIVATE, PUBLIC_KEY, TOKEN } from "@env";
+import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
+import * as Notifications from "expo-notifications";
+import Constants from "expo-constants";
+import { initializeApp } from "firebase/app";
+const firebaseConfig = {
+  apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
+  authDomain: "pizzai-edbc9.firebaseapp.com",
+
+  projectId: "pizzai-edbc9",
+
+  storageBucket: "pizzai-edbc9.appspot.com",
+
+  messagingSenderId: "383593695669",
+
+  appId: "1:383593695669:web:1cd3e853a497b0145931fc",
+
+  measurementId: "G-YRX2BBHVYP",
+};
+
+initializeApp(firebaseConfig);
 const CELL_COUNT = 6;
 
 interface props {
   phoneNumber: string;
   setShowError: (args: boolean) => void;
   setShowSuccess: (args: boolean) => void;
+  setErrorMessage: (args: string) => void;
 }
 
-const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
+const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
   const [showLoading, setShowLoading] = useState(false);
   const [value, setValue] = useState("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -60,8 +87,6 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
   });
 
   const [loading, setLoading] = useState<boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<string>("");
-
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -98,51 +123,148 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
         setLoading(false);
       });
   };
+  //**register for push notification getting token device */
+  async function registerForPushNotificationsAsync() {
+    initializeApp(firebaseConfig);
 
+    try {
+      const { status: existingStatus } =
+        await Notifications.getPermissionsAsync();
+      let finalStatus = existingStatus;
+
+      if (existingStatus !== "granted") {
+        console.log("yess 1111");
+
+        const { status } = await Notifications.requestPermissionsAsync();
+        finalStatus = status;
+      }
+
+      const experienceId = "pizzai-edbc9";
+      const projectId = "pizzai-edbc9";
+
+      console.log("final staus ===>", finalStatus);
+
+      // const expoToken =
+      //   finalStatus === "granted"
+      //     ? (await Notifications.getExpoPushTokenAsync({ experienceId })).data
+      //     : "";
+      console.log("finalStatus", finalStatus);
+
+      const deviceToken =
+        finalStatus === "granted"
+          ? (await Notifications.getDevicePushTokenAsync()).data
+          : "";
+      console.log("expoToken , deviceToken", deviceToken);
+
+      return { deviceToken };
+    } catch (error) {
+      console.log("error", error);
+    }
+  }
+  /********************************************** */
+
+  /**action notif for sending the token and the phone number  */
+  const actionNotif = (phoneNumber) => {
+    registerForPushNotificationsAsync()
+      .then((token) => {
+        // You can store the token for later use or send it to your server
+        registerToNotifications({
+          deviceToken: token.deviceToken,
+          phoneNumber: phoneNumber,
+        })
+          .then(async (response) => {
+            if (response.status == 500) {
+              setShowLoading(false);
+              setNetworkError(true);
+              return;
+            }
+            if (!response.success) {
+              setShowError(true);
+              setShowLoading(false);
+              setErrorMessage(response.message);
+              return;
+            }
+            if (response.success) {
+              if (ENV_MODE == "DEV") {
+                await saveToSecureStorage(
+                  SecureStorageVariablesEnum.PHONE_NUMBER,
+                  PHONE_NUMBER
+                );
+                await saveToSecureStorage(
+                  SecureStorageVariablesEnum.PUBLIC_KEY,
+                  PUBLIC_KEY
+                );
+                await saveToSecureStorage(
+                  SecureStorageVariablesEnum.PRIVATE_KEY,
+                  PRIVATE
+                );
+                await saveToSecureStorage(
+                  SecureStorageVariablesEnum.TOKEN,
+                  TOKEN
+                );
+                await saveToSecureStorage("accountStatus", "Valid");
+                setShowLoading(false);
+                try {
+                  store.dispatch({
+                    type: "accountStatusSlice/setStatus",
+                    payload: { status: "Valid" },
+                  });
+                } catch (error) {
+                  console.log(
+                    "errorrrr ------------------------------------",
+                    error
+                  );
+                }
+                try {
+                  store.dispatch({
+                    type: "accountStatusSlice/setStatus",
+                    payload: { status: "Valid" },
+                  });
+                } catch (error) {
+                  console.log(
+                    "errorrrr ------------------------------------",
+                    error
+                  );
+                }
+                doGetProfileInfo();
+                return;
+              }
+              doGetProfileInfo();
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  //******************************************************** */
   useEffect(() => {
-    const confirmedCode = () => {
-      setShowLoading(false);
+    const confirmedCode = async () => {
       if (value.length > 5) {
         setShowLoading(true);
-
+        // navigation.navigate("Autorisation");
+        if (ENV_MODE == "DEV") {
+          setValue("");
+          actionNotif(phoneNumber);
+          return;
+        }
         verifCode({ otp: value, phoneNumber: phoneNumber })
           .then((response) => {
             if (response.status == 500) {
+              console.log(response);
+              setShowLoading(false);
               setNetworkError(true);
               setScreenRedirection("VerficationCode");
               return;
             }
             if (response.status == 200) {
-              onSocketConnect();
-              saveToSecureStorage("phoneNumber", phoneNumber);
-              saveToSecureStorage("publicKey", response.content.publicKey);
-              saveToSecureStorage("privateKey", response.content.privateKey);
-              saveToSecureStorage("token", response.content.token);
-              saveToSecureStorage(
-                "accountStatus",
-                response.content.AccountStatus
-              );
-              try {
-                store.dispatch({
-                  type: "accountStatusSlice/setStatus",
-                  payload: { status: response.content.AccountStatus },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              setValue("");
-              getLocation().then((response) => {
-                if (!response) {
-                  navigation.navigate("Autorisation");
-                } else {
-                  doGetProfileInfo();
-                }
-              });
+              actionNotif(phoneNumber);
             } else {
               setShowError(true);
+              setErrorMessage(response.message);
               setValue("");
             }
             setShowLoading(false);
@@ -150,6 +272,7 @@ const ConfirmCode = ({ phoneNumber, setShowError }: props) => {
           })
           .catch((error) => {
             console.log(error.message);
+            setShowLoading(false);
           });
       }
     };

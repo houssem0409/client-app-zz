@@ -2,7 +2,7 @@ import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useEffect, useRef, useState } from "react";
 import { View, StyleSheet, Image, Pressable, Button } from "react-native";
-import { postPhoneNumber } from "../../services/User.service";
+import { getNotification, postPhoneNumber } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
@@ -19,6 +19,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
@@ -32,7 +33,42 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const store = useStore() as Store;
   const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
 
-  console.log("ENV_MODE ", ENV_MODE);
+  const loginAction = async (values) => {
+    setShowLoading(true);
+
+    if (ENV_MODE == "DEV") {
+      setShowLoading(false);
+      navigation.navigate("VerficationCode", {
+        phoneNumber: values.phoneNumber,
+      });
+      return;
+    }
+    postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
+      .then((response) => {
+        if (response.status == 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (response.success) {
+          setShowLoading(false);
+          navigation.navigate("VerficationCode", {
+            phoneNumber: values.phoneNumber,
+          });
+        } else {
+          setShowLoading(false);
+
+          setShowError(true);
+          setErrorMessage(response?.message);
+        }
+      })
+      .catch((error) => {
+        setShowError(true);
+        console.log("error", error);
+      })
+      .finally(() => {
+        setShowLoading(false);
+      });
+  };
 
   return (
     <View>
@@ -52,77 +88,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
             phoneNumber: "",
           }}
           onSubmit={async (values) => {
-            setShowLoading(true);
-            if (ENV_MODE == "DEV") {
-              await saveToSecureStorage(
-                SecureStorageVariablesEnum.PHONE_NUMBER,
-                PHONE_NUMBER
-              );
-              await saveToSecureStorage(
-                SecureStorageVariablesEnum.PUBLIC_KEY,
-                PUBLIC_KEY
-              );
-              await saveToSecureStorage(
-                SecureStorageVariablesEnum.PRIVATE_KEY,
-                PRIVATE
-              );
-              await saveToSecureStorage(
-                SecureStorageVariablesEnum.TOKEN,
-                TOKEN
-              );
-              await saveToSecureStorage("accountStatus", "Valid");
-              setShowLoading(false);
-              try {
-                store.dispatch({
-                  type: "accountStatusSlice/setStatus",
-                  payload: { status: "Valid" },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-              try {
-                store.dispatch({
-                  type: "accountStatusSlice/setStatus",
-                  payload: { status: "Valid" },
-                });
-              } catch (error) {
-                console.log(
-                  "errorrrr ------------------------------------",
-                  error
-                );
-              }
-
-              navigation.navigate("Autorisation");
-              return;
-            }
-            postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
-              .then((response) => {
-                if (response.status == 500) {
-                  setNetworkError(true);
-                  return;
-                }
-                if (response.success) {
-                  setShowLoading(false);
-                  navigation.navigate("VerficationCode", {
-                    phoneNumber: values.phoneNumber,
-                  });
-                } else {
-                  setShowLoading(false);
-
-                  setShowError(true);
-                  setErrorMessage(response?.message);
-                }
-              })
-              .catch((error) => {
-                setShowError(true);
-                console.log("error", error);
-              })
-              .finally(() => {
-                setShowLoading(false);
-              });
+            loginAction(values);
           }}
         >
           {({ handleChange, handleSubmit, values, errors, touched }) => (

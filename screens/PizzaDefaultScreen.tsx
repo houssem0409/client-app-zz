@@ -21,11 +21,8 @@ import AnimatedLottieView from "lottie-react-native";
 import { quantityInBasket } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getNotification, getSolde } from "../services/User.service";
-import { useRoute } from "@react-navigation/native";
 import { LinearGradient } from "expo-linear-gradient";
-import { log } from "react-native-reanimated";
 import * as Notifications from "expo-notifications";
-import * as Permissions from "expo-permissions";
 import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
 const firebaseConfig = {
@@ -221,147 +218,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }
   }, [isFocused, networkError]);
 
-  // const registerForPushNotificationsAsync = async () => {
-  //   let token;
+ 
 
-  //   try {
-  //     const { status: existingStatus } = await Notifications.getPermissionsAsync();
 
-  //     let finalStatus = existingStatus;
-
-  //     if (existingStatus !== 'granted') {
-  //       const { status } = await Notifications.requestPermissionsAsync();
-  //       finalStatus = status;
-  //     }
-
-  //     if (finalStatus !== 'granted') {
-  //       console.log('Permission to receive notifications has been denied');
-  //       return;
-  //     }
-
-  //     token = (await Notifications.getExpoPushTokenAsync()).data;
-
-  //     console.log("token ===>",token);
-  //     // Store or send the token to your server for later use
-  //   } catch (error) {
-  //     console.log('Error getting push token:', error.message);
-  //   }
-
-  //   return token;
-  // };
-  // const registerForPushNotificationsAsyncy = async () => {
-  //   try {
-  //     const { status: existingStatus } = await Notifications.getPermissionsAsync();
-
-  //     let finalStatus = existingStatus;
-
-  //     if (existingStatus !== 'granted') {
-  //       const { status } = await Notifications.requestPermissionsAsync();
-  //       finalStatus = status;
-  //     }
-
-  //     if (finalStatus !== 'granted') {
-  //       console.log('Permission to receive notifications has been denied');
-  //       return;
-  //     }
-
-  //     const { data: token } = await Notifications.getExpoPushTokenAsync();
-  //     console.log("token" ,token);
-  //     return token
-  //     // Store or send the token to your server for later use
-  //   } catch (error) {
-  //     console.log('Error getting push token:', error);
-  //   }
-  // };
-  const registerForPushNotificationsAsyncy = async () => {
-    try {
-      const { status: existingStatus } =
-        await Notifications.getPermissionsAsync();
-      let finalStatus = existingStatus;
-
-      if (existingStatus !== "granted") {
-        const { status } = await Notifications.requestPermissionsAsync();
-        finalStatus = status;
-      }
-
-      if (finalStatus !== "granted") {
-        console.log("Permission to receive notifications has been denied");
-        return;
-      }
-
-      const { data: token } = await Notifications.getExpoPushTokenAsync();
-      console.log(token);
-      // Store or send the token to your server for later use
-    } catch (error) {
-      console.log("Error getting push token:", error);
-    }
-  };
-
-  async function registerForPushNotificationsAsync() {
-    console.log("yess");
-    initializeApp(firebaseConfig);
-
-    try {
-      const { status: existingStatus } =
-        await Notifications.getPermissionsAsync();
-      let finalStatus = existingStatus;
-      console.log("existingStatus", existingStatus);
-
-      if (existingStatus !== "granted") {
-        console.log("nooo");
-
-        const { status } = await Notifications.requestPermissionsAsync();
-        finalStatus = status;
-      }
-      console.log("step 1");
-
-      const experienceId = "pizzai-edbc9";
-      console.log("step 5");
-
-      const expoToken =
-        finalStatus === "granted"
-          ? (await Notifications.getExpoPushTokenAsync({ experienceId })).data
-          : "";
-      console.log("finalStatus", finalStatus);
-
-      const deviceToken =
-        finalStatus === "granted"
-          ? (await Notifications.getDevicePushTokenAsync({ experienceId })).data
-          : "";
-      console.log("expoToken , deviceToken", expoToken, deviceToken);
-
-      return { expoToken, deviceToken };
-    } catch (error) {
-      console.log("error", error);
-
-      // appLogger.error("getPushNotificationToken error", error);
-      // ToastErrorHandler(error, "toast");
-      // return { expoToken: "", deviceToken: "" };
-      // return errorHandler(error);
-    }
-  }
-
-  const actionNotif = () => {
-    registerForPushNotificationsAsync()
-      .then((token) => {
-        console.log("token", token);
-        // You can store the token for later use or send it to your server
-        getNotification({
-          token: token.deviceToken,
-          title: "first notif",
-          body: "hello",
-        })
-          .then((response) => {
-            console.log("res noti ===>", response);
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
   return (
     <View style={{ flex: 1 }}>
       <View
@@ -472,8 +331,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   borderRadius: 40,
                   alignItems: "center",
                 }}
-                // onPress={() => setModalFavoriteHidden(true)}
-                onPress={() => actionNotif()}
+                onPress={() => setModalFavoriteHidden(true)}
+                // onPress={() => actionNotif()}
               >
                 <Icon name="star" size={22} color="white" />
               </Pressable>
