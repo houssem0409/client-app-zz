@@ -60,27 +60,27 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
   });
   //
 
-  useEffect(() => {
-    Notifications.addNotificationReceivedListener(async (notification) => {
-      const data: any = await notification;
-      console.log("data", data.request.trigger.remoteMessage.notification.body);
-    });
-  }, []);
+  // useEffect(() => {
+  //   Notifications.addNotificationReceivedListener(async (notification) => {
+  //     const data: any = await notification;
+  //     console.log("data", data.request.trigger.remoteMessage.notification.body);
+  //   });
+  // }, []);
   useEffect(() => {
     Notifications.addNotificationReceivedListener((notification: any) => {
       // console.log(
       //   "data0",
       //   JSON.parse(notification.request.trigger.remoteMessage.data.orderData)
       // );
-      console.log(
-        "data0",
-        notification.request.trigger.remoteMessage.notification
-      );
-      console.log(
-        "data",
-        notification.request.trigger.remoteMessage.notification.body
-      );
-      navigationRef.navigate("Settings" , {})
+      // console.log(
+      //   "data0",
+      //   notification.request.trigger.remoteMessage.notification
+      // );
+      // console.log(
+      //   "data",
+      //   notification.request.trigger.remoteMessage.notification.body
+      // );
+      // navigationRef.navigate("Commandes", "TrackingScreen", {});
     });
 
     return () => {
@@ -96,6 +96,17 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
     };
   }, []);
 
+  // useEffect(() => {
+  //   const notificationListener = Notifications.addNotificationReceivedListener((notification) => {
+  //     const { title, body } = notification.request.content;
+  //     // Update your app's UI with the received notification content (title and body)
+  //     console.log('Foreground notification received:', title, body);
+  //   });
+
+  //   return () => {
+  //     Notifications.removeNotificationSubscription(notificationListener);
+  //   };
+  // }, []);
   return (
     <View style={{ flex: 1 }}>
       <Stack.Navigator

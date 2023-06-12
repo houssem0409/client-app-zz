@@ -14,7 +14,6 @@ import Constants from "expo-constants";
 import { initializeApp, FirebaseApp } from "firebase/app";
 import { NavigationContainerRef } from "@react-navigation/native";
 
-import * as Notifications from "expo-notifications";
 import * as Permissions from "expo-permissions";
 import {
   useFonts,
@@ -37,6 +36,8 @@ import {
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
+import * as TaskManager from "expo-task-manager";
+import * as Notifications from "expo-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
@@ -91,6 +92,37 @@ export default function App() {
     };
 
     getInitialRoute();
+  }, []);
+
+  TaskManager.defineTask("notificationClickedTask", ({ data, error }) => {
+    if (error) {
+      console.error("Error handling notification click:", error);
+      return;
+    }
+
+    // Access the notification data
+    const notificationData = data;
+
+    // Perform the desired action based on the notification data
+    console.log("Notification clicked:", notificationData);
+
+    // Finish the task
+    return TaskManager?.TaskExecution?.Finished;
+  });
+  useEffect(() => {
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const { notification } = response;
+        const notificationData = notification.request.content.data;
+
+        // Call the task to handle the notification click
+        TaskManager.isTaskRegisteredAsync("notificationClickedTask")
+      }
+    );
+
+    return () => {
+      subscription.remove();
+    };
   }, []);
 
   let [fontsLoaded] = useFonts({
