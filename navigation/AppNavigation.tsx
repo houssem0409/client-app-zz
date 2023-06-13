@@ -11,6 +11,8 @@ import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
 import { useStore } from "react-redux";
 import * as navigationRef from "./../navigationRef";
+import { Audio } from 'expo-av';
+import * as TaskManager from "expo-task-manager";
 
 import { Store } from "redux";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
@@ -18,7 +20,7 @@ import { ProfileScreen } from "../screens/ProfileScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 import { CommandesScreen } from "../screens/CommandesScreen";
-import { Modal, View } from "react-native";
+import { Linking, Modal, View } from "react-native";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import React, { useEffect, useRef, useState } from "react";
@@ -66,16 +68,44 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
   //     console.log("data", data.request.trigger.remoteMessage.notification.body);
   //   });
   // }, []);
+  const playNotificationSound = async () => {
+    try {
+      const soundObject = new Audio.Sound();
+      await soundObject.loadAsync(require('./../assets/sound/tortiou2.mp3'));
+      await soundObject.playAsync();
+      // Remember to unload the sound when you're done to release resources
+      // await soundObject.unloadAsync();
+    } catch (error) {
+      // Handle error if sound cannot be played
+      console.error('Error playing notification sound:', error);
+    }
+  };
+
+  function handleNotification(notification) {
+    console.log('Notification received:', notification);
+  
+    // Extract the link from the notification payload
+    const link = notification.data.clickAction;
+  
+    // Handle the onPress action
+    if (link) {
+      Linking.openURL(link);
+    }
+  }
   useEffect(() => {
+    // Notifications.
+  
     Notifications.addNotificationReceivedListener((notification: any) => {
-      // console.log(
-      //   "data0",
-      //   JSON.parse(notification.request.trigger.remoteMessage.data.orderData)
-      // );
-      // console.log(
-      //   "data0",
-      //   notification.request.trigger.remoteMessage.notification
-      // );
+      console.log(notification);
+        playNotificationSound()
+
+     
+      console.log(
+        "data0",
+        notification.request.trigger.remoteMessage
+      );
+      Linking.openURL(notification.request.trigger.remoteMessage.data.clickAction)
+      // handleNotification(notification.request.trigger.remoteMessage)
       // console.log(
       //   "data",
       //   notification.request.trigger.remoteMessage.notification.body
@@ -107,6 +137,21 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
   //     Notifications.removeNotificationSubscription(notificationListener);
   //   };
   // }, []);
+  const BACKGROUND_NOTIFICATION_TASK = "BACKGROUND-NOTIFICATION-TASK";
+
+  TaskManager.defineTask(
+    BACKGROUND_NOTIFICATION_TASK,
+    ({ data, error, executionInfo }: any) => {
+      console.log("hhhhhhhhhhh dta => " , data);
+      navigationRef.navigate("Commandes", {});
+
+
+      // Do something with the notification data
+    }
+  );
+
+  Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK);
+
   return (
     <View style={{ flex: 1 }}>
       <Stack.Navigator

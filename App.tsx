@@ -42,6 +42,7 @@ import * as Notifications from "expo-notifications";
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
+import SplashScreen from "./screens/SplashScreen";
 
 /**revert chqnges */
 export default function App() {
@@ -49,6 +50,7 @@ export default function App() {
   const [accountStatusStatus, setaccountStatusStatus] =
     React.useState<string>();
   const [token, setToken] = React.useState<string>();
+  const [appReady, setAppReady] = React.useState(false);
 
   const firebaseConfig = {
     apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
@@ -66,6 +68,13 @@ export default function App() {
       injectStore(appStore);
     }
   }, [appStore]);
+
+  useEffect(() => {
+    // Simulate an asynchronous task, such as fetching data or initializing the app
+    setTimeout(() => {
+      setAppReady(true);
+    }, 5000);
+  }, []);
 
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
@@ -94,36 +103,7 @@ export default function App() {
     getInitialRoute();
   }, []);
 
-  TaskManager.defineTask("notificationClickedTask", ({ data, error }) => {
-    if (error) {
-      console.error("Error handling notification click:", error);
-      return;
-    }
 
-    // Access the notification data
-    const notificationData = data;
-
-    // Perform the desired action based on the notification data
-    console.log("Notification clicked:", notificationData);
-
-    // Finish the task
-    return TaskManager?.TaskExecution?.Finished;
-  });
-  useEffect(() => {
-    const subscription = Notifications.addNotificationResponseReceivedListener(
-      (response) => {
-        const { notification } = response;
-        const notificationData = notification.request.content.data;
-
-        // Call the task to handle the notification click
-        TaskManager.isTaskRegisteredAsync("notificationClickedTask")
-      }
-    );
-
-    return () => {
-      subscription.remove();
-    };
-  }, []);
 
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
@@ -148,7 +128,11 @@ export default function App() {
 
   if (!fontsLoaded) {
     return null;
-  } else {
+  } else if(!appReady){
+    return(
+    <SplashScreen/>
+    )
+     } else{
     return (
       <>
         <StatusBar translucent={true} />
@@ -156,7 +140,41 @@ export default function App() {
         <TodoProvider>
           <Provider store={appStore.store}>
             <PersistGate loading={null} persistor={appStore.persistor}>
-              <NavigationContainer ref={navigationRef}>
+              <NavigationContainer
+                ref={navigationRef}
+                linking={{
+                  prefixes: [],
+                  config: {
+                    screens: {
+                      Login: "login",
+                      VerficationCode: "verification-code",
+                      Register: "register",
+                      Autorisation: "autorisation",
+                      ProfileForm: "profile-form",
+                      DrawerNavigation: "drawer",
+                      Profile: "profile",
+                      ProfileEdit: "profile-edit",
+                      Settings: "settings",
+                      RootWallet: "wallet",
+                      Commandes: "commandes",
+                    },
+                  },
+                  async getInitialURL() {
+                    // First, you may want to do the default deep link handling
+                    const url = await Linking.getInitialURL();
+                    if (url !== null) {
+                      return url;
+                    }
+
+                    // Handle URL from expo push notifications
+                    console.log("yess");
+
+                    const response =
+                      await Notifications.getLastNotificationResponseAsync();
+                    return response?.notification.request.content.data.url;
+                  },
+                }}
+              >
                 <View style={{ marginTop: Constants.statusBarHeight, flex: 1 }}>
                   <AppNavigator
                     initialRoute={accountStatusStatus}

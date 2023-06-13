@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet } from "react-native";
+import { SafeAreaView, Text, StyleSheet, Linking } from "react-native";
 import {
   CodeField,
   Cursor,
@@ -18,6 +18,7 @@ import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import { onSocketConnect } from "../utils/socket/socketEvents";
 import AppText from "./Buttons/AppText";
 import { useSelector, useStore } from "react-redux";
+import * as TaskManager from "expo-task-manager";
 
 import { Store } from "redux";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
@@ -29,6 +30,7 @@ import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorag
 import * as Notifications from "expo-notifications";
 import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
+import { navigate, navigationRef } from "../navigationRef";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -44,7 +46,24 @@ const firebaseConfig = {
 
   measurementId: "G-YRX2BBHVYP",
 };
+const handleNotificationClick = () => {
+  // navigationRef.navigate("Commandes", "TrackingScreen", {});
+  console.log("cliking");
+};
 
+function handleNotification(notification) {
+  console.log("cliking");
+
+  // console.log("Notification received:", notification);
+
+  // // Extract the link from the notification payload
+  // const link = notification.request.content.data.link;
+
+  // // Handle the onPress action
+  // if (link) {
+  //   Linking.openURL(link);
+  // }
+}
 initializeApp(firebaseConfig);
 const CELL_COUNT = 6;
 
@@ -124,6 +143,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
       });
   };
   //**register for push notification getting token device */
+
   async function registerForPushNotificationsAsync() {
     initializeApp(firebaseConfig);
 
@@ -149,7 +169,15 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
       //     ? (await Notifications.getExpoPushTokenAsync({ experienceId })).data
       //     : "";
       console.log("finalStatus", finalStatus);
-
+      Notifications.addNotificationReceivedListener(handleNotification);
+      TaskManager.defineTask("notificationClick", handleNotificationClick);
+      Notifications.setNotificationHandler({
+        handleNotification: async () => ({
+          shouldShowAlert: true,
+          shouldPlaySound: false,
+          shouldSetBadge: false,
+        }),
+      });
       const deviceToken =
         finalStatus === "granted"
           ? (await Notifications.getDevicePushTokenAsync()).data
