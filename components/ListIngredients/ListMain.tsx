@@ -117,6 +117,8 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
               height: "50%",
               justifyContent: "center",
             }}
+            speed={3}
+
           />
         </View>
       ) : (

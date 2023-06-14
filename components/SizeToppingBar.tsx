@@ -1,7 +1,7 @@
 import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 
-import Icon from "react-native-vector-icons/Entypo";
+import Icon from "react-native-vector-icons/AntDesign";
 import IconBack from "react-native-vector-icons/Ionicons";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 
@@ -28,7 +28,6 @@ const SizeToppingBar = ({
   const navigation: any = React.useContext(NavigationContext);
 
   const goBackNav = () => {
-
     if (screenName == "PizzaOrder") {
       navigation.navigate("RootPizzaCycle", { screen: "PizzaTopping" });
     } else if (screenName == "PizzaTopping") {
@@ -190,7 +189,7 @@ const SizeToppingBar = ({
                   },
                 ]}
                 onPress={() => {
-                  state == "order" || state =="size"
+                  state == "order" || state == "size"
                     ? navigation.navigate("RootPizzaCycle", {
                         screen: "PizzaTopping",
                       })

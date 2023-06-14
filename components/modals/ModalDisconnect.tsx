@@ -18,7 +18,7 @@ interface props {
 }
 
 const ModalDisconnect = ({ setModalSwitch }: props) => {
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
+  const { setSellingType} =
     React.useContext(TodoContext) as TodoContextType;
   const navigation: any = React.useContext(NavigationContext);
 

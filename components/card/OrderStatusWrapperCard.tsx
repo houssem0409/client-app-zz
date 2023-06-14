@@ -10,6 +10,13 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import moment from "moment";
 import { useIsFocused } from "@react-navigation/native";
+import {
+  verifyAssignedStatus,
+  verifyConfirmedStatus,
+  verifyPickedStatus,
+  verifyReadyStatus,
+} from "../../utils";
+import AnimatedLottieView from "lottie-react-native";
 interface CStatus {
   date: string;
   status: string;
@@ -20,6 +27,7 @@ const OrderStatusWrapperCard = ({
   LastStatus,
   setLastStatus,
 }) => {
+  const [loading, setLoading] = useState(false);
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -57,131 +65,153 @@ const OrderStatusWrapperCard = ({
   );
 
   const doGetOrderHistoryById = async () => {
+    setLoading(true);
     const token = await getFromSecureStorage("token");
-    getOrderHistoryById(state.Order.id, token).then((response) => {
-      if (response.success) {
-        if (response.content.order.status.length > 0) {
-          setLastStatus(response.content.order.status.slice(-1)[0]);
+    getOrderHistoryById(state.Order.id, token)
+      .then((response) => {
+        if (response.status == 500) {
+          setLoading(false);
+          console.log("network error");
+          return;
         }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setCancelled(
+        if (!response.success) {
+          setLoading(false);
+          console.log(response.error);
+          return;
+        }
+        if (response.success) {
+          setLoading(false);
+          if (response.content.order.status.length > 0) {
+            setLastStatus(response.content.order.status.slice(-1)[0]);
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setNotAssignedStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setCancelled(
+              response.content.order.status
+                .filter(
+                  (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) =>
                   toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setAssignedStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setNotAssignedStatus(
+              response.content.order.status
+                .filter(
+                  (obj) =>
+                    toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) == toUpper(OrderStatus.CONFIRMED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setConfirmedStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setAssignedStatus(
+              response.content.order.status
+                .filter(
+                  (obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.CONFIRMED)
+                (obj) => toUpper(obj.status) == toUpper(OrderStatus.CONFIRMED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.READY))
-            .slice(-1)[0] != "undefined"
-        ) {
-          setRedayStatus(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setConfirmedStatus(
+              response.content.order.status
+                .filter(
+                  (obj) =>
+                    toUpper(obj.status) === toUpper(OrderStatus.CONFIRMED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) => toUpper(obj.status) == toUpper(OrderStatus.READY)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED))
-            .slice(-1)[0] != "undefined"
-        ) {
-          setPickedUp(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setRedayStatus(
+              response.content.order.status
+                .filter(
+                  (obj) => toUpper(obj.status) == toUpper(OrderStatus.READY)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setDelivered(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setPickedUp(
+              response.content.order.status
+                .filter(
+                  (obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
               )
-              .slice(-1)[0]
-          );
-        }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setRejected(
+              .slice(-1)[0] != "undefined"
+          ) {
+            setDelivered(
+              response.content.order.status
+                .filter(
+                  (obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED)
+                )
+                .slice(-1)[0]
+            );
+          }
+          if (
             response.content.order.status
               .filter(
                 (obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED)
               )
-              .slice(-1)[0]
-          );
+              .slice(-1)[0] != "undefined"
+          ) {
+            setRejected(
+              response.content.order.status
+                .filter(
+                  (obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED)
+                )
+                .slice(-1)[0]
+            );
+          }
         }
-      }
-    });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
   const isFocused = useIsFocused();
 
@@ -327,268 +357,237 @@ const OrderStatusWrapperCard = ({
     }
   }, []);
 
-
   return (
-    <View>
-      {toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) ||
-      toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-        <View style={styles.OrderStatusView}>
-          <View testID="status1" style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              {
-              (toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) || toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)  ) ? (
-                <View style={styles.OrderStatusCancelCircle}></View>
-              ) : (
-                <View style={styles.OrderStatusInactiveCircle}></View>
-              )}
-              {LastStatus?.status != "" ? (
-                <AppText style={styles.OrderStatusActiveTimeText}>
-                  {moment(LastStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
-                    "HH:mm"
-                  )}
-                </AppText>
-             
-              ): (
-                <Text style={styles.OrderStatusActiveTimeText}></Text>
-              )}
-            </View>
-            <View>
-              <AppText
-                fontSize={16}
-                fontWeight={600}
-                style={styles.OrderStatusActiveDescription}
-              >
-                La commande est annulée
-              </AppText>
-            </View>
-          </View>
-        </View>
+    <>
+      {loading ? (
+        <AnimatedLottieView
+          source={require("./../../assets/lottie-animations/EmptyListHistoryAnimated.json")}
+          autoPlay
+          loop
+          style={{
+            alignSelf: "center",
+            width: "100%",
+            height: "80%",
+            justifyContent: "center",
+          }}
+        />
       ) : (
-        <View style={styles.OrderStatusView}>
-          <View testID="status1" style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              {notAssigned != undefined ? (
-                <View style={styles.OrderStatusCircleActive}></View>
-              ) : (
-                <View style={styles.OrderStatusInactiveCircle}></View>
-              )}
-              {notAssigned?.status != "" ? (
-                <AppText style={styles.OrderStatusActiveTimeText}>
-                  {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-                    "HH:mm"
-                  ) == "Invalid date"
-                    ? "-- : --"
-                    : moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+        <View>
+          {toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) ||
+          toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
+            <View style={styles.OrderStatusView}>
+              <View testID="status1" style={styles.OrderStatusLine}>
+                <View style={styles.OrderStatusTimeCircleWrapper}>
+                  {toUpper(LastStatus.status) ==
+                    toUpper(OrderStatus.CANCELED) ||
+                  toUpper(LastStatus.status) ==
+                    toUpper(OrderStatus.REJECTED) ? (
+                    <View style={styles.OrderStatusCancelCircle}></View>
+                  ) : (
+                    <View style={styles.OrderStatusInactiveCircle}></View>
+                  )}
+                  {LastStatus?.status != "" ? (
+                    <AppText style={styles.OrderStatusActiveTimeText}>
+                      {moment(LastStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
                         "HH:mm"
                       )}
-                </AppText>
-              ) : (
-                <Text style={styles.OrderStatusActiveTimeText}></Text>
-              )}
-            </View>
-            <View>
-              <AppText
-                fontSize={16}
-                fontWeight={600}
-                style={styles.OrderStatusActiveDescription}
-              >
-                Commande placée
-              </AppText>
-            </View>
-          </View>
-          {state.Order?.OrderType == "delivery" && (
-            <View testID="status2" style={styles.OrderStatusLine}>
-              <View style={styles.OrderStatusTimeCircleWrapper}>
-                {(assigned != undefined &&
-                  toUpper(LastStatus.status) ==
-                    toUpper(OrderStatus.ASSIGNED)) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                  <View style={styles.OrderStatusCircleActive}></View>
-                ) : (
-                  <View style={styles.OrderStatusInactiveCircle}></View>
-                )}
-                {(assigned?.status != "" &&
-                  toUpper(LastStatus.status) ==
-                    toUpper(OrderStatus.ASSIGNED)) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                  <AppText style={styles.OrderStatusActiveTimeText}>
-                    {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-                      "HH:mm"
-                    ) == "Invalid date"
-                      ? "-- : --"
-                      : moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-                          "HH:mm"
-                        )}
+                    </AppText>
+                  ) : (
+                    <Text style={styles.OrderStatusActiveTimeText}></Text>
+                  )}
+                </View>
+                <View>
+                  <AppText
+                    fontSize={16}
+                    fontWeight={600}
+                    style={styles.OrderStatusActiveDescription}
+                  >
+                    La commande est annulée
                   </AppText>
-                ) : (
-                  <Text style={styles.OrderStatusActiveTimeText}></Text>
-                )}
+                </View>
               </View>
-              <AppText fontSize={16} fontWeight={400}>
-                La commande est acceptée
-              </AppText>
             </View>
-          )}
-          <View testID="status3" style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              {(Boolean(confirmedStatus?.status) &&
-                LastStatus.status.toUpperCase() ==
-                  OrderStatus.CONFIRMED.toUpperCase()) ||
-              LastStatus.status.toUpperCase() ==
-                OrderStatus.READY.toUpperCase() ||
-              LastStatus.status.toUpperCase() ==
-                OrderStatus.PICKED.toUpperCase() ||
-              LastStatus.status.toUpperCase() ==
-                OrderStatus.DELIVERED.toUpperCase() ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                <View style={styles.OrderStatusCircleActive}></View>
-              ) : (
-                <View style={styles.OrderStatusInactiveCircle}></View>
+          ) : (
+            <View style={styles.OrderStatusView}>
+              <View testID="status1" style={styles.OrderStatusLine}>
+                <View style={styles.OrderStatusTimeCircleWrapper}>
+                  {notAssigned != undefined ? (
+                    <View style={styles.OrderStatusCircleActive}></View>
+                  ) : (
+                    <View style={styles.OrderStatusInactiveCircle}></View>
+                  )}
+                  {notAssigned?.status != "" ? (
+                    <AppText style={styles.OrderStatusActiveTimeText}>
+                      {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                        "HH:mm"
+                      ) == "Invalid date"
+                        ? "-- : --"
+                        : moment(
+                            notAssigned?.date,
+                            "DD/MM/YYYY HH:mm:ss"
+                          ).format("HH:mm")}
+                    </AppText>
+                  ) : (
+                    <Text style={styles.OrderStatusActiveTimeText}></Text>
+                  )}
+                </View>
+                <View>
+                  <AppText
+                    fontSize={16}
+                    fontWeight={600}
+                    style={styles.OrderStatusActiveDescription}
+                  >
+                    Commande placée
+                  </AppText>
+                </View>
+              </View>
+              {state.Order?.OrderType == "delivery" && (
+                <View testID="status2" style={styles.OrderStatusLine}>
+                  <View style={styles.OrderStatusTimeCircleWrapper}>
+                    {verifyAssignedStatus(assigned, LastStatus) ? (
+                      <View style={styles.OrderStatusCircleActive}></View>
+                    ) : (
+                      <View style={styles.OrderStatusInactiveCircle}></View>
+                    )}
+                    {verifyAssignedStatus(assigned, LastStatus) ? (
+                      <AppText style={styles.OrderStatusActiveTimeText}>
+                        {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        ) == "Invalid date"
+                          ? "-- : --"
+                          : moment(
+                              assigned?.date,
+                              "DD/MM/YYYY HH:mm:ss"
+                            ).format("HH:mm")}
+                      </AppText>
+                    ) : (
+                      <Text style={styles.OrderStatusActiveTimeText}></Text>
+                    )}
+                  </View>
+                  <AppText fontSize={16} fontWeight={400}>
+                    La commande est acceptée
+                  </AppText>
+                </View>
               )}
-              {(Boolean(confirmedStatus?.status) &&
-                LastStatus.status.toUpperCase() ==
-                  OrderStatus.CONFIRMED.toUpperCase()) ||
-              LastStatus.status.toUpperCase() ==
-                OrderStatus.READY.toUpperCase() ||
-              LastStatus.status.toUpperCase() ==
-                OrderStatus.PICKED.toUpperCase() ||
-              LastStatus.status.toUpperCase() ==
-                OrderStatus.DELIVERED.toUpperCase() ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                <AppText style={styles.OrderStatusActiveTimeText}>
-                  {moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
-                    "HH:mm"
-                  ) == "Invalid date"
-                    ? "-- : --"
-                    : moment(
+              <View testID="status3" style={styles.OrderStatusLine}>
+                <View style={styles.OrderStatusTimeCircleWrapper}>
+                  {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                    <View style={styles.OrderStatusCircleActive}></View>
+                  ) : (
+                    <View style={styles.OrderStatusInactiveCircle}></View>
+                  )}
+                  {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                    <AppText style={styles.OrderStatusActiveTimeText}>
+                      {moment(
                         confirmedStatus?.date,
                         "DD/MM/YYYY HH:mm:ss"
-                      ).format("HH:mm")}
-                </AppText>
-              ) : (
-                <Text style={styles.OrderStatusActiveTimeText}></Text>
-              )}
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={400}>
-                En cours de préparation
-              </AppText>
-            </View>
-          </View>
-          <View testID="status4" style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              {(Boolean(readyStatus?.status) &&
-                toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                <View style={styles.OrderStatusCircleActive}></View>
-              ) : (
-                <View style={styles.OrderStatusInactiveCircle}></View>
-              )}
-              {(Boolean(readyStatus?.status) &&
-                toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-              toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                <AppText style={styles.OrderStatusActiveTimeText}>
-                  {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
-                    "HH:mm"
-                  ) == "Invalid date"
-                    ? "-- : --"
-                    : moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
-                        "HH:mm"
-                      )}
-                </AppText>
-              ) : (
-                <Text style={styles.OrderStatusActiveTimeText}></Text>
-              )}
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={400}>
-                Prête à être livré
-              </AppText>
-            </View>
-          </View>
-          {state.Order?.OrderType == "delivery" && (
-            <View testID="status5" style={styles.OrderStatusLine}>
-              <View style={styles.OrderStatusTimeCircleWrapper}>
-                {Boolean(pickedUp) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                  <View style={styles.OrderStatusCircleActive}></View>
-                ) : (
-                  <View style={styles.OrderStatusInactiveCircle}></View>
-                )}
-                {Boolean(pickedUp?.status) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-                toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED) ? (
-                  <AppText style={styles.OrderStatusActiveTimeText}>
-                    {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
-                      "HH:mm"
-                    ) == "Invalid date"
-                      ? "-- : --"
-                      : moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
-                          "HH:mm"
-                        )}
+                      ).format("HH:mm") == "Invalid date"
+                        ? "-- : --"
+                        : moment(
+                            confirmedStatus?.date,
+                            "DD/MM/YYYY HH:mm:ss"
+                          ).format("HH:mm")}
+                    </AppText>
+                  ) : (
+                    <Text style={styles.OrderStatusActiveTimeText}></Text>
+                  )}
+                </View>
+                <View>
+                  <AppText fontSize={16} fontWeight={400}>
+                    En cours de préparation
                   </AppText>
-                ) : (
-                  <Text style={styles.OrderStatusActiveTimeText}></Text>
-                )}
+                </View>
               </View>
-              <View>
-                <AppText fontSize={16} fontWeight={400}>
-                  Prise en charge par le livreur
-                </AppText>
+              <View testID="status4" style={styles.OrderStatusLine}>
+                <View style={styles.OrderStatusTimeCircleWrapper}>
+                  {verifyReadyStatus(readyStatus, LastStatus) ? (
+                    <View style={styles.OrderStatusCircleActive}></View>
+                  ) : (
+                    <View style={styles.OrderStatusInactiveCircle}></View>
+                  )}
+                  {verifyReadyStatus(readyStatus, LastStatus) ? (
+                    <AppText style={styles.OrderStatusActiveTimeText}>
+                      {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                        "HH:mm"
+                      ) == "Invalid date"
+                        ? "-- : --"
+                        : moment(
+                            readyStatus?.date,
+                            "DD/MM/YYYY HH:mm:ss"
+                          ).format("HH:mm")}
+                    </AppText>
+                  ) : (
+                    <Text style={styles.OrderStatusActiveTimeText}></Text>
+                  )}
+                </View>
+                <View>
+                  <AppText fontSize={16} fontWeight={400}>
+                    Prête à être livré
+                  </AppText>
+                </View>
+              </View>
+              {state.Order?.OrderType == "delivery" && (
+                <View testID="status5" style={styles.OrderStatusLine}>
+                  <View style={styles.OrderStatusTimeCircleWrapper}>
+                    {verifyPickedStatus(pickedUp, LastStatus) ? (
+                      <View style={styles.OrderStatusCircleActive}></View>
+                    ) : (
+                      <View style={styles.OrderStatusInactiveCircle}></View>
+                    )}
+                    {verifyPickedStatus(pickedUp, LastStatus) ? (
+                      <AppText style={styles.OrderStatusActiveTimeText}>
+                        {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        ) == "Invalid date"
+                          ? "-- : --"
+                          : moment(
+                              pickedUp?.date,
+                              "DD/MM/YYYY HH:mm:ss"
+                            ).format("HH:mm")}
+                      </AppText>
+                    ) : (
+                      <Text style={styles.OrderStatusActiveTimeText}></Text>
+                    )}
+                  </View>
+                  <View>
+                    <AppText fontSize={16} fontWeight={400}>
+                      Prise en charge par le livreur
+                    </AppText>
+                  </View>
+                </View>
+              )}
+              <View testID="status5" style={styles.OrderStatusLine}>
+                <View style={styles.OrderStatusTimeCircleWrapper}>
+                  {Boolean(delivered) ? (
+                    <View style={styles.OrderStatusCircleActive}></View>
+                  ) : (
+                    <View style={styles.OrderStatusInactiveCircle}></View>
+                  )}
+                  {Boolean(delivered?.status) ? (
+                    <AppText style={styles.OrderStatusActiveTimeText}>
+                      {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                        "HH:mm"
+                      ) == "Invalid date"
+                        ? "-- : --"
+                        : moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                            "HH:mm"
+                          )}
+                    </AppText>
+                  ) : (
+                    <Text style={styles.OrderStatusActiveTimeText}></Text>
+                  )}
+                </View>
+                <View>
+                  <AppText fontSize={16} fontWeight={400}>
+                    La commande est livré
+                  </AppText>
+                </View>
               </View>
             </View>
           )}
-          <View testID="status5" style={styles.OrderStatusLine}>
-            <View style={styles.OrderStatusTimeCircleWrapper}>
-              {Boolean(delivered) ? (
-                <View style={styles.OrderStatusCircleActive}></View>
-              ) : (
-                <View style={styles.OrderStatusInactiveCircle}></View>
-              )}
-              {Boolean(delivered?.status) ? (
-                <AppText style={styles.OrderStatusActiveTimeText}>
-                  {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
-                    "HH:mm"
-                  ) == "Invalid date"
-                    ? "-- : --"
-                    : moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
-                        "HH:mm"
-                      )}
-                </AppText>
-              ) : (
-                <Text style={styles.OrderStatusActiveTimeText}></Text>
-              )}
-            </View>
-            <View>
-              <AppText fontSize={16} fontWeight={400}>
-                La commande est livré
-              </AppText>
-            </View>
-          </View>
         </View>
       )}
-    </View>
+    </>
   );
 };
 

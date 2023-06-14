@@ -3,29 +3,25 @@ const Stack = createNativeStackNavigator();
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import { VerficationCodeScreen } from "../screens/VerficationCodeScreen";
-import ConfirmCode from "../components/ConfirmCode";
 import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
-// import DrawerNavigation from "./DrawerNavigation";
 import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 import * as navigationRef from "./../navigationRef";
-import { Audio } from 'expo-av';
-import * as TaskManager from "expo-task-manager";
+// import { Audio } from "expo-av";
 
 import { Store } from "redux";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 import { ProfileScreen } from "../screens/ProfileScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
-import { CommandesScreen } from "../screens/CommandesScreen";
-import { Linking, Modal, View } from "react-native";
+import { Modal, View } from "react-native";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import React, { useEffect, useRef, useState } from "react";
-import { NavigationContext } from "@react-navigation/native";
+import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
+import { safeJsonParse } from "../utils";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -38,16 +34,11 @@ interface prop {
   initialRoute: string;
   token: string;
 }
-const AppNavigator = ({ initialRoute, token }: prop) => {
-  const { sellingType, networkError, setNetworkError } = React.useContext(
+const AppNavigator = ({ initialRoute }: prop) => {
+  const { networkError, setNetworkError } = React.useContext(
     TodoContext
   ) as TodoContextType;
-  const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
-  const [expoPushToken, setExpoPushToken] = useState("");
-  const [notification, setNotification] = useState(false);
-  const notificationListener = useRef();
-  const responseListener = useRef();
   socket.on("ClientUpdate", (data) => {
     if (data) {
       try {
@@ -60,97 +51,48 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
       }
     }
   });
-  //
 
-  // useEffect(() => {
-  //   Notifications.addNotificationReceivedListener(async (notification) => {
-  //     const data: any = await notification;
-  //     console.log("data", data.request.trigger.remoteMessage.notification.body);
-  //   });
-  // }, []);
-  const playNotificationSound = async () => {
+  // const playNotificationSound = async () => {
+  //   try {
+  //     const soundObject = new Audio.Sound();
+  //     await soundObject.loadAsync(require("./../assets/sound/tortiou2.mp3"));
+  //     await soundObject.playAsync();
+
+  //   } catch (error) {
+  //     console.error("Error playing notification sound:", error);
+  //   }
+  // };
+  const trackOrder = (orderr: any) => {
     try {
-      const soundObject = new Audio.Sound();
-      await soundObject.loadAsync(require('./../assets/sound/tortiou2.mp3'));
-      await soundObject.playAsync();
-      // Remember to unload the sound when you're done to release resources
-      // await soundObject.unloadAsync();
+      const order = { Order: orderr, Orderline: orderr.orderLine[0] };
+      store.dispatch({
+        type: "invoiceSlice/setInvoice",
+        payload: { order },
+      });
     } catch (error) {
-      // Handle error if sound cannot be played
-      console.error('Error playing notification sound:', error);
+      console.log("errorrrr ---------------", error);
+    } finally {
+      navigationRef.navigate("Commandes", "", {
+        screen: "TrackingScreen",
+        params: { fromWhere: "commandes" },
+      });
     }
   };
-
-  function handleNotification(notification) {
-    console.log('Notification received:', notification);
-  
-    // Extract the link from the notification payload
-    const link = notification.data.clickAction;
-  
-    // Handle the onPress action
-    if (link) {
-      Linking.openURL(link);
-    }
-  }
-  useEffect(() => {
-    // Notifications.
-  
-    Notifications.addNotificationReceivedListener((notification: any) => {
-      console.log(notification);
-        playNotificationSound()
-
-     
-      console.log(
-        "data0",
-        notification.request.trigger.remoteMessage
-      );
-      Linking.openURL(notification.request.trigger.remoteMessage.data.clickAction)
-      // handleNotification(notification.request.trigger.remoteMessage)
-      // console.log(
-      //   "data",
-      //   notification.request.trigger.remoteMessage.notification.body
-      // );
-      // navigationRef.navigate("Commandes", "TrackingScreen", {});
-    });
-
-    return () => {
-      if (notificationListener.current) {
-        Notifications.removeNotificationSubscription(
-          notificationListener.current
-        );
-      }
-
-      if (responseListener.current) {
-        Notifications.removeNotificationSubscription(responseListener.current);
-      }
-    };
-  }, []);
-
-  // useEffect(() => {
-  //   const notificationListener = Notifications.addNotificationReceivedListener((notification) => {
-  //     const { title, body } = notification.request.content;
-  //     // Update your app's UI with the received notification content (title and body)
-  //     console.log('Foreground notification received:', title, body);
-  //   });
-
-  //   return () => {
-  //     Notifications.removeNotificationSubscription(notificationListener);
-  //   };
-  // }, []);
-  const BACKGROUND_NOTIFICATION_TASK = "BACKGROUND-NOTIFICATION-TASK";
-
-  TaskManager.defineTask(
-    BACKGROUND_NOTIFICATION_TASK,
-    ({ data, error, executionInfo }: any) => {
-      console.log("hhhhhhhhhhh dta => " , data);
-      navigationRef.navigate("Commandes", {});
-
-
-      // Do something with the notification data
-    }
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
   );
+  useEffect(() => {
+    Notifications.addNotificationResponseReceivedListener((response: any) => {
+      const order = safeJsonParse(
+        response.notification.request.trigger.remoteMessage.data.orderData
+      );
 
-  Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK);
+      if (!Boolean(stateStatus)) {
+        return;
+      }
+      trackOrder(order);
+    });
+  }, []);
 
   return (
     <View style={{ flex: 1 }}>
@@ -194,11 +136,7 @@ const AppNavigator = ({ initialRoute, token }: prop) => {
           component={TabNavigation}
           options={{ headerShown: false }}
         />
-        {/* <Stack.Screen
-        name="TabNavigation"
-        component={TabNavigation}
-        options={{ headerShown: false }}
-      /> */}
+
         <Stack.Screen
           name="Profile"
           component={ProfileScreen}

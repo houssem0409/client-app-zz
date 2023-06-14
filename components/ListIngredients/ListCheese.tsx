@@ -27,6 +27,8 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
       getQuantityFromStore(state, newListCheese);
       setLoading(false);
       return;
+    } else {
+      setLoading(true);
     }
     getListIngrediant("cheese")
       .then((response) => {
@@ -116,6 +118,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
               height: "50%",
               justifyContent: "center",
             }}
+            speed={3}
           />
         </View>
       ) : (

@@ -1,3 +1,4 @@
+import { toUpper } from "lodash";
 import { OrderStatus } from "./interfaces/OrdersStatus";
 import Pizza from "./interfaces/Pizza";
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
@@ -255,8 +256,8 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/shrimp.png");
     case "Tomate":
       return require("./../assets/tomato.png");
-      case "Munster":
-        return require("./../assets/munsterr.png");  
+    case "Munster":
+      return require("./../assets/munsterr.png");
     default:
       return require("./../assets/Basillic.png");
   }
@@ -331,3 +332,72 @@ export const orderStatusMessage = (status) => {
       return "Status not found";
   }
 };
+
+export function safeJsonParse(data: any): string {
+  try {
+    return JSON.parse(data);
+  } catch (error) {
+    console.error("Error parsing JSON:", error);
+    return ""; // Return an empty string if parsing fails
+  }
+}
+
+export const verifyNotAssignedStatus = (LastStatus) => {};
+
+export const verifyAssignedStatus = (assigned, LastStatus): boolean => {
+  if (
+    (assigned != undefined &&
+      toUpper(LastStatus.status) == toUpper(OrderStatus.ASSIGNED)) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.CONFIRMED) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.READY) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)
+  ) {
+    return true;
+  } else {
+    return false;
+  }
+};
+export const verifyConfirmedStatus = (confirmedStatus, LastStatus) => {
+  if (
+    (Boolean(confirmedStatus?.status) &&
+      LastStatus.status.toUpperCase() == OrderStatus.CONFIRMED.toUpperCase()) ||
+    LastStatus.status.toUpperCase() == OrderStatus.READY.toUpperCase() ||
+    LastStatus.status.toUpperCase() == OrderStatus.PICKED.toUpperCase() ||
+    LastStatus.status.toUpperCase() == OrderStatus.DELIVERED.toUpperCase() ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)
+  ) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+export const verifyReadyStatus = (readyStatus, LastStatus) => {
+  if (
+    (Boolean(readyStatus?.status) &&
+      toUpper(LastStatus.status) == toUpper(OrderStatus.READY)) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)
+  ) {
+    return true;
+  } else {
+    return false;
+  }
+};
+export const verifyPickedStatus = (pickedUp , LastStatus) => { 
+  if(Boolean(pickedUp) ||
+  toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+  toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+  toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)){
+    return true
+  }else{
+    return false
+  }
+};
+export const verifyDeliveredStatus = (LastStatus) => {};

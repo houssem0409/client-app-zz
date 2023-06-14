@@ -2,13 +2,11 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, ScrollView } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import { useSelector, useStore } from "react-redux";
+import { useSelector } from "react-redux";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 import LocationPin from "react-native-vector-icons/MaterialIcons";
 
-import { Store } from "redux";
 import AppText from "../Buttons/AppText";
-import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../../services/Store.service";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import CardStore from "../card/CardStore";
@@ -34,17 +32,14 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
   const state = useSelector(
     (state: Storage) => state.entities.favoriteSlice.product
   );
-  const isFocused = useIsFocused();
   const [storeList, setStoreList] = useState<CStore[]>([]);
   const [error, setError] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
   // const bottomSheetRef = useRef<BottomSheet>(null);
-  const { setNetworkError, setScreenRedirection, sellingType } =
+  const { setNetworkError, setScreenRedirection } =
     React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);
-  const navigation: any = React.useContext(NavigationContext);
 
-  const store = useStore() as Store;
   const doGetAllStores = () => {
     setLoading(true);
     getAllStores()

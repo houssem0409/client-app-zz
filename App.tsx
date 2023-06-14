@@ -36,13 +36,12 @@ import {
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
-import * as TaskManager from "expo-task-manager";
 import * as Notifications from "expo-notifications";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
-import SplashScreen from "./screens/SplashScreen";
+import SplashScreen from "./components/SplashScreen";
 
 /**revert chqnges */
 export default function App() {
@@ -69,12 +68,12 @@ export default function App() {
     }
   }, [appStore]);
 
-  useEffect(() => {
-    // Simulate an asynchronous task, such as fetching data or initializing the app
-    setTimeout(() => {
-      setAppReady(true);
-    }, 5000);
-  }, []);
+  // useEffect(() => {
+  //   // Simulate an asynchronous task, such as fetching data or initializing the app
+  //   setTimeout(() => {
+  //     setAppReady(true);
+  //   }, 5000);
+  // }, []);
 
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
@@ -130,7 +129,7 @@ export default function App() {
     return null;
   } else if(!appReady){
     return(
-    <SplashScreen/>
+    <SplashScreen setAppReady={setAppReady}/>
     )
      } else{
     return (

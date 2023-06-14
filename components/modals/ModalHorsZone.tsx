@@ -5,10 +5,6 @@ import React from "react";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
-import { NavigationContext } from "@react-navigation/native";
-import { NavigationList } from "../../utils/interfaces/OrdersStatus";
-import { getVerifNetwork } from "../../services/VerifNetwork.service";
 
 interface props {
   setShowModal: (args: boolean) => void;
@@ -17,7 +13,6 @@ interface props {
 }
 const ModalHorsZone = ({ setShowModal, title, message }: props) => {
 
-  const navigation: any = React.useContext(NavigationContext);
 
   const closeModal = () => {
    

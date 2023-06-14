@@ -1,7 +1,6 @@
 import { Pressable, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import IconAnt from "react-native-vector-icons/AntDesign";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -9,16 +8,12 @@ import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-import { onSocketDisconnect } from "../../utils/socket/socketEvents";
-import deleteFromSecureStorage from "../../utils/secure-storage/deleteFromSecureStorage";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
 }
 
 const ModalViderBasket = ({ setModalSwitch }: props) => {
-  const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
   const doViderBasket = async () => {

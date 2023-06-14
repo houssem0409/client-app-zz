@@ -2,14 +2,12 @@ import { Pressable, View } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconAnt from "react-native-vector-icons/AntDesign";
-import { useSelector, useStore } from "react-redux";
+import { useSelector } from "react-redux";
 
-import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
-import { NavigationContext } from "@react-navigation/native";
 import { cancelOrderRefund } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 

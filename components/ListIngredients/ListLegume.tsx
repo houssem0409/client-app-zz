@@ -17,10 +17,9 @@ interface CProps {
 }
 const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListVegtables, setNewListVegtables] = useState<Topping[]>([]);
-  const {
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [loading, setLoading] = useState(false);
 
   const doGetListCheese = () => {
@@ -29,6 +28,8 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
       getQuantityFromStore(state, newListVegtables);
 
       return;
+    } else {
+      setLoading(true);
     }
     getListIngrediant("vegtables")
       .then((response) => {
@@ -57,7 +58,6 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const state = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.product
   );
-
 
   const getQuantityFromStore = (
     state: Pizza[],
@@ -118,6 +118,8 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
               height: "50%",
               justifyContent: "center",
             }}
+            speed={3}
+
           />
         </View>
       ) : (

@@ -6,7 +6,6 @@ import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
-import { getPizzaCatalogue } from "../../services/Pizza.service";
 import { NavigationContext } from "@react-navigation/native";
 import { NavigationList } from "../../utils/interfaces/OrdersStatus";
 import { getVerifNetwork } from "../../services/VerifNetwork.service";

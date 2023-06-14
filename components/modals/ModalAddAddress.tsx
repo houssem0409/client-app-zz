@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import {  View, StyleSheet } from "react-native";
 import MapView, { Marker } from "react-native-maps";
-import { useSelector } from "react-redux";
 import { addAddress } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
@@ -10,7 +9,6 @@ import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplet
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import Geocoder from "react-native-geocoding";
 import IconClose from "react-native-vector-icons/AntDesign";
-import Spinner from "react-native-loading-spinner-overlay/lib";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Polygon } from "react-native-maps";
@@ -26,16 +24,12 @@ const ModalAddAddress = ({
   const [address, setAddress] = useState("");
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
-  const [loading, setLoading] = useState(false);
   const mapRef = useRef(null);
   const ref = useRef<any>();
   const store = useStore() as Store;
   const [btnSave, setBtnSave] = useState<boolean>(true);
   const {
-    sellingType,
-    networkError,
     setNetworkError,
-    screenRedirection,
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
 
@@ -48,7 +42,6 @@ const ModalAddAddress = ({
   });
 
   const handleSelect = async (data, details) => {
-    setLoading(true);
     Geocoder.from(data.description)
       .then((response) => {
         const { lat, lng } = response.results[0].geometry.location;
@@ -63,7 +56,6 @@ const ModalAddAddress = ({
         console.log(error);
       })
       .finally(() => {
-        setLoading(false);
       });
   };
   function isLocationInTunisia(latitude, longitude) {
@@ -187,7 +179,6 @@ const ModalAddAddress = ({
     }
   };
   const getAddressFromApi = () => {
-    setLoading(true);
     return fetch(
       `https://maps.googleapis.com/maps/api/geocode/json?latlng=${region.latitude},${region.longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`,
       {
@@ -203,7 +194,6 @@ const ModalAddAddress = ({
         return err;
       })
       .finally(() => {
-        setLoading(false);
       });
   };
 
