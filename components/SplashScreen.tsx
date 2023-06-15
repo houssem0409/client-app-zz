@@ -3,7 +3,7 @@ import { View } from "react-native";
 
 import AnimatedLottieView from "lottie-react-native";
 
-const SplashScreen = ({ setAppReady }: any) => {
+const SplashScreenComponent = ({ setAppReady }: any) => {
   return (
     <View style={{ flex: 1  , backgroundColor : "white"}}>
       <AnimatedLottieView
@@ -27,4 +27,4 @@ const SplashScreen = ({ setAppReady }: any) => {
   );
 }
 
-export default SplashScreen;
+export default SplashScreenComponent;

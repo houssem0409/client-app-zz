@@ -45,6 +45,8 @@ export const addOrder = (
       };
     });
 };
+console.log(API);
+
 
 
 export const addOrderWithPayement = (

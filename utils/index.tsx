@@ -390,14 +390,135 @@ export const verifyReadyStatus = (readyStatus, LastStatus) => {
     return false;
   }
 };
-export const verifyPickedStatus = (pickedUp , LastStatus) => { 
-  if(Boolean(pickedUp) ||
-  toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
-  toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
-  toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)){
-    return true
-  }else{
-    return false
+export const verifyPickedStatus = (pickedUp, LastStatus) => {
+  if (
+    Boolean(pickedUp) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
+    toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)
+  ) {
+    return true;
+  } else {
+    return false;
   }
 };
 export const verifyDeliveredStatus = (LastStatus) => {};
+
+interface propsTrack {
+  status?: any;
+  setLastStatus: (args: object) => void;
+  setCancelled: (args: object) => void;
+  setAssignedStatus: (args: object) => void;
+  setConfirmedStatus: (args: object) => void;
+  setPickedUp: (args: object) => void;
+  setRedayStatus: (args: object) => void;
+  setNotAssignedStatus: (args: object) => void;
+  setDelivered: (args: object) => void;
+  setRejected: (args: object) => void;
+}
+export const doSetStatusTrack = (
+  status,
+  setLastStatus,
+  setCancelled,
+  setAssignedStatus,
+  setConfirmedStatus,
+  setPickedUp,
+  setRedayStatus,
+  setNotAssignedStatus,
+  setDelivered,
+  setRejected,
+) => {
+  if (status.length > 0) {
+    setLastStatus(status.slice(-1)[0]);
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setCancelled(
+      status
+        .filter((obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED))
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setNotAssignedStatus(
+      status
+        .filter(
+          (obj) => toUpper(obj.status) === toUpper(OrderStatus.NOTASSIGNED)
+        )
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setAssignedStatus(
+      status
+        .filter((obj) => toUpper(obj.status) === toUpper(OrderStatus.ASSIGNED))
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.CONFIRMED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setConfirmedStatus(
+      status
+        .filter((obj) => toUpper(obj.status) === toUpper(OrderStatus.CONFIRMED))
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.READY))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setRedayStatus(
+      status
+        .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.READY))
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setPickedUp(
+      status
+        .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.PICKED))
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setDelivered(
+      status
+        .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.DELIVERED))
+        .slice(-1)[0]
+    );
+  }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setRejected(
+      status
+        .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED))
+        .slice(-1)[0]
+    );
+  }
+};

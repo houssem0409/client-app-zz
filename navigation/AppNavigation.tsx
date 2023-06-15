@@ -22,6 +22,10 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
 import { safeJsonParse } from "../utils";
+import OnBoardingFirstScreen from "../screens/OnBoardingFirstScreen";
+import OnBoardingSecondScreen from "../screens/OnBoardingSecondScreen";
+import OnBoardingLastScreen from "../screens/OnBoardingLastScreen";
+import OnBoardingThirdScreen from "../screens/OnBoardingThirdScreen";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -87,7 +91,12 @@ const AppNavigator = ({ initialRoute }: prop) => {
         response.notification.request.trigger.remoteMessage.data.orderData
       );
 
-      if (!Boolean(stateStatus)) {
+      if (
+        !Boolean(stateStatus) &&
+        Boolean(
+          response.notification.request.trigger.remoteMessage.data.orderData
+        )
+      ) {
         return;
       }
       trackOrder(order);
@@ -110,6 +119,28 @@ const AppNavigator = ({ initialRoute }: prop) => {
           component={LoginScreen}
           options={{ headerShown: false }}
         />
+        <Stack.Screen
+          name="OnBoardingFirstScreen"
+          component={OnBoardingFirstScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="OnBoardingSecondScreen"
+          component={OnBoardingSecondScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="OnBoardingThirdScreen"
+          component={OnBoardingThirdScreen}
+          options={{ headerShown: false }}
+        />
+
+        <Stack.Screen
+          name="OnBoardingLastScreen"
+          component={OnBoardingLastScreen}
+          options={{ headerShown: false }}
+        />
+
         <Stack.Screen
           name="VerficationCode"
           component={VerficationCodeScreen}

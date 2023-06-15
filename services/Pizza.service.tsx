@@ -21,6 +21,7 @@ const timeoutId = setTimeout(() => {
 }, timeoutDuration);
 
 console.log("API +++>", API);
+console.log(API);
 
 export const getPizzaCatalogue = (): Promise<DataFromFetchType> => {
 

@@ -1,9 +1,8 @@
 import { StatusBar } from "expo-status-bar";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
-import { createDrawerNavigator } from "@react-navigation/drawer";
 import TodoProvider from "./utils/Theme/ThemeContext";
 import { defaultStore } from "./store";
 import { Provider } from "react-redux";
@@ -11,10 +10,8 @@ import { injectStore } from "./store/storeInterceptor";
 import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
-import { initializeApp, FirebaseApp } from "firebase/app";
-import { NavigationContainerRef } from "@react-navigation/native";
+import { initializeApp } from "firebase/app";
 
-import * as Permissions from "expo-permissions";
 import {
   useFonts,
   Montserrat_100Thin,
@@ -37,11 +34,12 @@ import {
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
 import * as Notifications from "expo-notifications";
+import * as SplashScreen from "expo-splash-screen";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
-import SplashScreen from "./components/SplashScreen";
+import SplashScreenComponent from "./components/SplashScreen";
 
 /**revert chqnges */
 export default function App() {
@@ -67,13 +65,6 @@ export default function App() {
       injectStore(appStore);
     }
   }, [appStore]);
-
-  // useEffect(() => {
-  //   // Simulate an asynchronous task, such as fetching data or initializing the app
-  //   setTimeout(() => {
-  //     setAppReady(true);
-  //   }, 5000);
-  // }, []);
 
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
@@ -102,8 +93,6 @@ export default function App() {
     getInitialRoute();
   }, []);
 
-
-
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_200ExtraLight,
@@ -127,11 +116,9 @@ export default function App() {
 
   if (!fontsLoaded) {
     return null;
-  } else if(!appReady){
-    return(
-    <SplashScreen setAppReady={setAppReady}/>
-    )
-     } else{
+  } else if (!appReady) {
+    return <SplashScreenComponent setAppReady={setAppReady} />;
+  } else {
     return (
       <>
         <StatusBar translucent={true} />
@@ -159,14 +146,10 @@ export default function App() {
                     },
                   },
                   async getInitialURL() {
-                    // First, you may want to do the default deep link handling
                     const url = await Linking.getInitialURL();
                     if (url !== null) {
                       return url;
                     }
-
-                    // Handle URL from expo push notifications
-                    console.log("yess");
 
                     const response =
                       await Notifications.getLastNotificationResponseAsync();
@@ -188,12 +171,3 @@ export default function App() {
     );
   }
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});

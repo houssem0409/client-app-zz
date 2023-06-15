@@ -9,6 +9,7 @@ type DataFromFetchType = {
   content: any;
   error?: { message?: string };
 };
+console.log(API);
 
 export const getVerifNetwork = (): Promise<DataFromFetchType> => {
   

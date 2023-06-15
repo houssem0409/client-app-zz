@@ -271,6 +271,7 @@ export const getNotification = (
       };
     });
 };
+console.log(API);
 
 
 export const registerToNotifications = (

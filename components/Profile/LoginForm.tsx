@@ -19,6 +19,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import Constants from "expo-constants";
 
 interface props {
   setShowLoading: (args: boolean) => void;
@@ -32,7 +33,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const [errorMessage, setErrorMessage] = useState("");
   const store = useStore() as Store;
   const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
-
+   console.log("hhhggggh" , typeof Constants.expoConfig?.extra?.IS_COMPLETED);
+   
   const loginAction = async (values) => {
     setShowLoading(true);
 

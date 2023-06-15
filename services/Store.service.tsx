@@ -16,6 +16,8 @@ type tranferProps = {
   transactionId? : string;
   note? : string
 };
+console.log(API);
+
 export const getAllStores = (): Promise<DataFromFetchType> => {
   return fetch(`${API}/all/pizza-stores`, {
     method: "GET",
