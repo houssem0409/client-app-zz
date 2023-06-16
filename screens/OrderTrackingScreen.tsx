@@ -23,7 +23,6 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const [successMessage, setSuccessMessage] = useState("");
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
 
-  
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
     status: "",
@@ -73,37 +72,56 @@ export const OrderTrackingScreen = (): React.ReactElement => {
             testID="contact-wrapped-card-test-id"
             style={styles.ContactWrapper}
           >
-            <ContactWrapperCard />
-          </View>
-          {LastStatus?.status.toUpperCase() !=
-            OrderStatus.CONFIRMED.toUpperCase() &&
-          LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
-          LastStatus?.status.toUpperCase() !=
-            OrderStatus.PICKED.toUpperCase() &&
-          LastStatus?.status.toUpperCase() !=
-            OrderStatus.DELIVERED.toUpperCase() &&
-          LastStatus?.status.toUpperCase() !=
-            OrderStatus.CANCELED.toUpperCase() ? (
-            <Pressable
-              onPress={cancelOrder}
-              disabled={Boolean(cancelled) ? true : false}
-              testID="btn-cancel-wrapper-test-id"
-              style={styles.CancelOrderWrapper}
-            >
-              <AppText
-                fontSize={14}
-                fontWeight={500}
-                color="#FF8686"
-                style={{ textAlign: "center" }}
+            {/* <ContactWrapperCard /> */}
+            <View style={{  height : "100%" , width : "60%" }}>
+              {LastStatus?.status.toUpperCase() !=
+                OrderStatus.CONFIRMED.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.READY.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.PICKED.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.DELIVERED.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.CANCELED.toUpperCase() ? (
+                <Pressable
+                  onPress={cancelOrder}
+                  disabled={Boolean(cancelled) ? true : false}
+                  testID="btn-cancel-wrapper-test-id"
+                  style={styles.CancelOrderWrapper}
+                >
+                  <AppText
+                    fontSize={14}
+                    fontWeight={500}
+                    color="#FF8686"
+                    style={{ textAlign: "center" }}
+                  >
+                    Annuler la commande
+                  </AppText>
+                </Pressable>
+              ) : (
+                <Pressable
+                onPress={cancelOrder}
+                disabled={Boolean(cancelled) ? true : false}
+                testID="btn-cancel-wrapper-test-id"
+                style={styles.CancelOrderWrapper}
               >
-                Annuler la commande
-              </AppText>
-            </Pressable>
-          ) : (
-            <></>
-          )}
+                <AppText
+                  fontSize={14}
+                  fontWeight={500}
+                  color="#FF8686"
+                  style={{ textAlign: "center" }}
+                >
+                  Annuler la commande
+                </AppText>
+              </Pressable>
+              )}
+            </View>
+            <View style={{width : "30%"}}>
+
+            </View>
+          </View>
         </View>
-       
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
@@ -128,7 +146,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    height: "90%",
+    // height: "100%",
     width: "100%",
   },
   header: {
@@ -137,7 +155,7 @@ const styles = StyleSheet.create({
   head: {
     height: "9%",
   },
-  OrderStatusWrapper: { height: "45%", width: "100%" },
+  OrderStatusWrapper: { height: "70%", width: "100%"  },
   OrderTrackingView: {
     display: "flex",
     flexDirection: "row",
@@ -183,8 +201,8 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
   },
   CancelOrderWrapper: {
-    height: "5%",
-    width: "50%",
+    height: "30%",
+    width: "100%",
     justifyContent: "center",
     alignSelf: "center",
   },
@@ -203,13 +221,14 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   ContactWrapper: {
-    height: "30%",
+    height: "40%",
     width: "100%",
-    alignSelf: "flex-end",
     borderRadius: 6,
-    justifyContent: "flex-end",
-    alignItems: "flex-end",
-    display: "flex",
+    justifyContent: "space-evenly",
+    alignItems: "center",
+    bottom : 0,
+    backgroundColor : "white",
+    flexDirection : "row"
   },
   ContactDeliveryBtn: {
     height: "30%",

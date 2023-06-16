@@ -243,7 +243,8 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                 }
 
                 if (firstTime) {
-                  navigation.navigate("OnBoardingFirstScreen");
+                  navigation.navigate("OnBoardingScreens");
+                  return;
                 } else {
                   getLocation().then((response) => {
                     if (!response) {
@@ -260,7 +261,8 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                 return;
               }
               if (firstTime) {
-                navigation.navigate("OnBoardingFirstScreen");
+                navigation.navigate("OnBoardingScreens");
+                return;
               } else {
                 getLocation().then((response) => {
                   if (!response) {
@@ -292,7 +294,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
         navigation.navigate("Autorisation");
         if (ENV_MODE == "DEV") {
           setValue("");
-          actionNotif(phoneNumber , true ,true);
+          actionNotif(phoneNumber, true, true);
           return;
         }
 

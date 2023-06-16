@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, Animated } from "react-native";
 
 import IconWallet from "react-native-vector-icons/Entypo";
@@ -9,11 +9,15 @@ import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { useSelector } from "react-redux";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
+import getWalletSolde from "../../services/wallet-steps/get-wallet-solde";
+import { getSolde } from "../../services/User.service";
+import { useSelector, useStore } from "react-redux";
+import { Store } from "redux";
+import AnimatedLottieView from "lottie-react-native";
 interface address {
   name: string;
   isSelected: boolean;
@@ -26,14 +30,12 @@ interface props {
   setModelHiddenAddress: (args: boolean) => void;
   setModalSwitch: (args: boolean) => void;
 }
-const HomeHeader = ({
-  setModalSwitch,
-}: props) => {
+const HomeHeader = ({ setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-
+  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
     React.useContext(TodoContext) as TodoContextType;
-
+  const [loadingMoney, setLoadingMoney] = useState(false);
   const [isOn, setIsOn] = useState(false);
   const translateX = new Animated.Value(toggleValue ? 15 : -15);
   const orderState = useSelector(
@@ -60,13 +62,14 @@ const HomeHeader = ({
     }
   };
 
+  const store = useStore() as Store;
 
   const getStatusAccount = async () => {
     const data: string | null = await getFromSecureStorage("accountStatus");
 
     return data;
   };
-  
+
   function convertToShortNumber(num: number): string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";
@@ -100,15 +103,46 @@ const HomeHeader = ({
       } else {
       }
     });
- 
   }, []);
-
 
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
+  const gettWalletSolde = async () => {
+    setLoadingMoney(true);
+    const publicKey = await getFromSecureStorage("publicKey");
+    const token = await getFromSecureStorage("token");
+    getSolde({ publicKey: publicKey }, token)
+      .then((response) => {
+        if (response.status == 500) {
+          setLoadingMoney(false);
+          setNetworkError(true);
+          return;
+        }
+        if (response.success) {
+          setLoadingMoney(false);
+          const sold = response.content.sold;
+
+          try {
+            store.dispatch({
+              type: "walletSlice/setSolde",
+              payload: sold,
+            });
+          } catch (error) {
+            console.log("errorrrr --------------", error);
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
+  };
+
+  useEffect(() => {
+    gettWalletSolde();
+  }, []);
   return (
     <View
       style={[
@@ -128,11 +162,17 @@ const HomeHeader = ({
           style={{
             width: "25%",
             justifyContent: "flex-start",
-            alignItems : "flex-start",
-            paddingLeft : 15
+            alignItems: "flex-start",
+            paddingLeft: 15,
           }}
         >
-          <View style={{ flexDirection: "row", justifyContent: "center" , alignItems : "center" }}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
             <View
               style={{
                 flexDirection: "row",
@@ -259,63 +299,79 @@ const HomeHeader = ({
                 alignSelf: "flex-end",
               }}
             >
-              <Pressable
-                testID="btn-wallet-test-id"
-                style={styles.card}
-                onPress={() => navigation.navigate("RootWallet")}
-              >
-                <View
-                  style={{
-                    alignItems: "flex-end",
-                    justifyContent: "flex-start",
-                    flexDirection: "row",
-                  }}
-                >
-                  <AppText
-                    fontSize={16}
-                    fontWeight={400}
-                    style={styles.WalletTotalText}
-                  >
-                    {sold == 0 ? (
-                      <AppText fontSize={16} fontWeight={600}>
-                        0,
-                        <AppText fontSize={12} fontWeight={500}>
-                          000
-                        </AppText>
-                      </AppText>
-                    ) : (
-                      <AppText fontSize={16} fontWeight={600}>
-                        {convertToShortNumber(sold).split(".")[0]}
-                        <AppText fontSize={12} fontWeight={500}>
-                          ,
-                          {convertToShortNumber(sold)
-                            .split(".")[1]
-                            .substring(0, 3)}{" "}
-                        </AppText>
-                      </AppText>
-                    )}
-                  </AppText>
-                  <AppText
-                    fontSize={8}
+              {loadingMoney ? (
+                <View style={styles.card}>
+                  <AnimatedLottieView
+                    source={require("./../../assets/lottie-animations/WalletMoneyLoad.json")}
+                    autoPlay
+                    loop
                     style={{
+                      alignSelf: "center",
+                      justifyContent: "center",
+                      height: "100%",
+                      width: "70%",
+                    }}
+                  />
+                </View>
+              ) : (
+                <Pressable
+                  testID="btn-wallet-test-id"
+                  style={styles.card}
+                  onPress={() => navigation.navigate("RootWallet")}
+                >
+                  <View
+                    style={{
+                      alignItems: "flex-end",
                       justifyContent: "flex-start",
-                      alignSelf: "flex-start",
+                      flexDirection: "row",
                     }}
                   >
-                    DT
-                  </AppText>
-                </View>
-                <View
-                  style={{
-                    marginLeft: 3,
-                    height: "100%",
-                    alignItems: "flex-end",
-                    justifyContent: "center",
-                  }}
-                >
-                  <IconWallet name="wallet" size={24} />
-                </View>
-              </Pressable>
+                    <AppText
+                      fontSize={16}
+                      fontWeight={400}
+                      style={styles.WalletTotalText}
+                    >
+                      {sold == 0 ? (
+                        <AppText fontSize={16} fontWeight={600}>
+                          0,
+                          <AppText fontSize={12} fontWeight={500}>
+                            000
+                          </AppText>
+                        </AppText>
+                      ) : (
+                        <AppText fontSize={16} fontWeight={600}>
+                          {convertToShortNumber(sold).split(".")[0]}
+                          <AppText fontSize={12} fontWeight={500}>
+                            ,
+                            {convertToShortNumber(sold)
+                              .split(".")[1]
+                              .substring(0, 3)}{" "}
+                          </AppText>
+                        </AppText>
+                      )}
+                    </AppText>
+                    <AppText
+                      fontSize={8}
+                      style={{
+                        justifyContent: "flex-start",
+                        alignSelf: "flex-start",
+                      }}
+                    >
+                      DT
+                    </AppText>
+                  </View>
+                  <View
+                    style={{
+                      marginLeft: 3,
+                      height: "100%",
+                      alignItems: "flex-end",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <IconWallet name="wallet" size={24} />
+                  </View>
+                </Pressable>
+              )}
             </View>
           ) : stateStatus.toUpperCase() == "BLOCKED" ? (
             <View

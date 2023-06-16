@@ -22,10 +22,7 @@ import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
 import { safeJsonParse } from "../utils";
-import OnBoardingFirstScreen from "../screens/OnBoardingFirstScreen";
-import OnBoardingSecondScreen from "../screens/OnBoardingSecondScreen";
-import OnBoardingLastScreen from "../screens/OnBoardingLastScreen";
-import OnBoardingThirdScreen from "../screens/OnBoardingThirdScreen";
+import OnBoardingScreens from "../screens/OnBoardingScreens";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -120,24 +117,8 @@ const AppNavigator = ({ initialRoute }: prop) => {
           options={{ headerShown: false }}
         />
         <Stack.Screen
-          name="OnBoardingFirstScreen"
-          component={OnBoardingFirstScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="OnBoardingSecondScreen"
-          component={OnBoardingSecondScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="OnBoardingThirdScreen"
-          component={OnBoardingThirdScreen}
-          options={{ headerShown: false }}
-        />
-
-        <Stack.Screen
-          name="OnBoardingLastScreen"
-          component={OnBoardingLastScreen}
+          name="OnBoardingScreens"
+          component={OnBoardingScreens}
           options={{ headerShown: false }}
         />
 
