@@ -24,7 +24,9 @@ import { getNotification, getSolde } from "../services/User.service";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Notifications from "expo-notifications";
 import Constants from "expo-constants";
+import SvgDinner from "../assets/Dinner.svg";
 import { initializeApp } from "firebase/app";
+import SwipperTrack from "../components/SwipperTrack";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -61,7 +63,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [animation, setAnimation] = useState(false);
-
+  const [displayIncommingOrder, setDisplayIncommingOrder] = useState(false);
   const [position] = useState(new Animated.Value(90));
 
   const moveViewToTop = () => {
@@ -218,9 +220,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }
   }, [isFocused, networkError]);
 
- 
-
-
   return (
     <View style={{ flex: 1 }}>
       <View
@@ -337,15 +336,44 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 <Icon name="star" size={22} color="white" />
               </Pressable>
             </View>
+            <View
+              style={{
+                height: WINDOW_HEIGHT * 0.06,
+                width: WINDOW_HEIGHT * 0.06,
+                position: "absolute",
+                zIndex: 3,
+                justifyContent: "center",
+                alignContent: "flex-end",
+                alignSelf: "flex-end",
+                marginLeft: 10,
+                left: 5,
+                top: 10,
+              }}
+            >
+              <Pressable
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  backgroundColor: "#FEBF3F",
+                  justifyContent: "center",
+                  borderRadius: 40,
+                  alignItems: "center",
+                }}
+                onPress={() => setDisplayIncommingOrder(true)}
+              >
+                <SvgDinner />
+              </Pressable>
+            </View>
+
             {loading ? (
               <AnimatedLottieView
-                source={require("./.././assets/lottie-animations/LoadingAnimation.json")}
+                source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
                 autoPlay
                 loop
                 style={{
                   alignSelf: "center",
                   width: "100%",
-                  height: "50%",
+                  height: "70%",
                   justifyContent: "center",
                 }}
               />
@@ -358,6 +386,51 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               />
             )}
           </View>
+          {displayIncommingOrder ? (
+            <>
+              <Pressable
+                style={[
+                  productsOrder.length > 0 ? {
+                    bottom: WINDOW_HEIGHT * 0.26,
+
+                  }: {
+                    bottom: WINDOW_HEIGHT * 0.3,
+
+                  },
+                  {
+                  height: 30,
+                  width: 30,
+                  backgroundColor: "#fff",
+                  right: 15,
+                  position: "absolute",
+                  zIndex: 3,
+                  borderRadius: 500,
+                  shadowColor: "#FEBF3F",
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.4,
+                  shadowRadius: 4,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }]}
+                onPress={() => setDisplayIncommingOrder(false)}
+              >
+                <Icon name="close" size={20} />
+              </Pressable>
+              <View
+                style={[
+                  {
+                    height: "35%",
+                    width: "100%",
+                    bottom: WINDOW_HEIGHT * 0.001,
+                    // position: "absolute",
+                    // zIndex: 2,
+                  },
+                ]}
+              >
+                <SwipperTrack />
+              </View>
+            </>
+          ) : null}
         </View>
       </View>
       <Pressable style={{ width: "100%" }} testID="Pizza-default-modal-test-id">

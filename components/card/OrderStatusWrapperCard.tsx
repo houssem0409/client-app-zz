@@ -10,6 +10,12 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import moment from "moment";
 import DashedLine from "react-native-dashed-line";
+import SVGImgPlaced from "./../../assets/PlacedImage.svg";
+import SVGImgAccepted from "./../../assets/AcceptedImage.svg";
+import SVGImgConfirmed from "./../../assets/ConfirmedImage.svg";
+import SVGImgReady from "./../../assets/ReadyImage.svg";
+import SVGImgPicked from "./../../assets/PickedImage.svg";
+import SVGImgDelivered from "./../../assets/DeliveredImage.svg";
 
 import { useIsFocused } from "@react-navigation/native";
 import DashedBorder from "react-native-dashed-border";
@@ -551,7 +557,6 @@ const OrderStatusWrapperCard = ({
                   style={{
                     width: "85%",
                     height: "100%",
-                    backgroundColor: "yellow",
                     paddingVertical: 15,
                     justifyContent: "center",
                   }}
@@ -565,14 +570,7 @@ const OrderStatusWrapperCard = ({
                     }}
                   >
                     <View style={{ width: "40%", backgroundColor: "white" }}>
-                      <Image
-                        style={{
-                          height: "90%",
-                          width: "100%",
-                          resizeMode: "contain",
-                        }}
-                        source={require("./../../assets/OrderPlacedImage.png")}
-                      />
+                      <SVGImgPlaced style={{ alignSelf: "center" }} />
                     </View>
                     <View style={{ width: "60%", backgroundColor: "#fff" }}>
                       <AppText fontSize={12} fontWeight={700} color="black">
@@ -612,16 +610,15 @@ const OrderStatusWrapperCard = ({
                     }}
                   >
                     <View style={{ width: "40%", backgroundColor: "white" }}>
-                      <Image
-                        style={{
-                          height: "90%",
-                          width: "100%",
-                          resizeMode: "contain",
-                        }}
-                        source={require("./../../assets/OrderDeliveryAcceptImage.png")}
-                      />
+                      <SVGImgAccepted style={{ alignSelf: "center" }} />
                     </View>
-                    <View style={{ width: "60%", backgroundColor: "#fff" }}>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "flex-end",
+                      }}
+                    >
                       <AppText fontSize={12} fontWeight={700} color="black">
                         COMMANDE ACCEPTEE
                       </AppText>
@@ -657,17 +654,16 @@ const OrderStatusWrapperCard = ({
                       flexDirection: "row",
                     }}
                   >
-                    <View style={{ width: "40%", backgroundColor: "white" }}>
-                      <Image
-                        style={{
-                          height: "90%",
-                          width: "100%",
-                          resizeMode: "contain",
-                        }}
-                        source={require("./../../assets/BeingPreparedImage.png")}
-                      />
+                    <View style={[ !Boolean(verifyConfirmedStatus(confirmedStatus , LastStatus)) ? {opacity : 0.4} : {opacity: 1}, { width: "40%", backgroundColor: "white"  }]}>
+                      <SVGImgConfirmed style={{ alignSelf: "center" }} />
                     </View>
-                    <View style={{ width: "60%", backgroundColor: "#fff" }}>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "flex-end",
+                      }}
+                    >
                       <AppText fontSize={12} fontWeight={700} color="black">
                         EN COURS DE PREPARATION
                       </AppText>
@@ -704,17 +700,22 @@ const OrderStatusWrapperCard = ({
                       flexDirection: "row",
                     }}
                   >
-                    <View style={{ width: "40%", backgroundColor: "white" }}>
-                      <Image
-                        style={{
-                          height: "90%",
-                          width: "100%",
-                          resizeMode: "contain",
-                        }}
-                        source={require("./../../assets/OrderReadyImage.png")}
-                      />
+                    <View
+                      style={[ !Boolean(verifyReadyStatus(readyStatus , LastStatus)) ? {opacity : 0.4} : {opacity: 1},{
+                        width: "40%",
+                        backgroundColor: "white",
+                        justifyContent: "center",
+                      }]}
+                    >
+                      <SVGImgReady style={{ alignSelf: "center" }} />
                     </View>
-                    <View style={{ width: "60%", backgroundColor: "#fff" }}>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "flex-end",
+                      }}
+                    >
                       <AppText fontSize={12} fontWeight={700} color="black">
                         PRETE
                       </AppText>
@@ -746,22 +747,24 @@ const OrderStatusWrapperCard = ({
                   <View
                     style={{
                       width: "100%",
-                      height: "18%",
+                      height: "20%",
                       backgroundColor: "white",
                       flexDirection: "row",
                     }}
                   >
-                    <View style={{ width: "40%", backgroundColor: "white" }}>
-                      <Image
-                        style={{
-                          height: "90%",
-                          width: "100%",
-                          resizeMode: "contain",
-                        }}
-                        source={require("./../../assets/OrderPickedImage.png")}
+                    <View
+                      style={[ !Boolean(verifyPickedStatus(pickedUp , LastStatus)) ? {opacity : 0.4} : {opacity: 1},{
+                        width: "40%",
+                        backgroundColor: "white",
+                        justifyContent: "center",
+                      }]}
+                    >
+                      <SVGImgPicked
+                        fontSize={10}
+                        style={{ alignSelf: "center" }}
                       />
                     </View>
-                    <View style={{ width: "60%", backgroundColor: "#fff" }}>
+                    <View style={{ width: "60%", justifyContent: "flex-end" }}>
                       <AppText fontSize={12} fontWeight={700} color="black">
                         RECUPEREE PAR LE LIVREUR
                       </AppText>
@@ -798,17 +801,19 @@ const OrderStatusWrapperCard = ({
                       flexDirection: "row",
                     }}
                   >
-                    <View style={{ width: "40%", backgroundColor: "white" }}>
-                      <Image
-                        style={{
-                          height: "90%",
-                          width: "100%",
-                          resizeMode: "contain",
-                        }}
-                        source={require("./../../assets/OrderDeliveredImage.png")}
+                    <View style={[ !Boolean(delivered) ? {opacity : 0.4}: { opacity : 1} ,{ width: "40%", backgroundColor: "white" }]}>
+                      <SVGImgDelivered
+                        fontSize={10}
+                        style={{ alignSelf: "center" }}
                       />
                     </View>
-                    <View style={{ width: "60%", backgroundColor: "#fff" }}>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "center",
+                      }}
+                    >
                       <AppText fontSize={12} fontWeight={700} color="black">
                         LIVREE
                       </AppText>
@@ -839,7 +844,6 @@ const OrderStatusWrapperCard = ({
                   </View>
                 </View>
               </View>
-              
             </View>
             // <View style={styles.OrderStatusView}>
             //   <View testID="status1" style={styles.OrderStatusLine}>

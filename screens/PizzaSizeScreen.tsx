@@ -20,6 +20,7 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import { getPizzaBySize } from "../services/Pizza.service";
 import Pizza from "../utils/interfaces/Pizza";
 import { LinearGradient } from "expo-linear-gradient";
+import AnimatedLottieView from "lottie-react-native";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = (): React.ReactElement => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({
@@ -217,6 +218,8 @@ export const PizzaSizeScreen = (): React.ReactElement => {
 
   return (
     <View style={{ flex: 1 }}>
+     
+
       <View testID="Pizza-size-container-test-id" style={[styles.container]}>
         {showError ? (
           <ModalNotificationError
@@ -244,6 +247,21 @@ export const PizzaSizeScreen = (): React.ReactElement => {
             </LinearGradient>
           </View>
         
+        {LoadSmall ? (
+             <AnimatedLottieView
+             source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
+             autoPlay
+             loop
+             style={{
+               alignSelf: "center",
+               width: "100%",
+               height: "70%",
+               justifyContent: "center",
+             }}
+           />
+        ): 
+        (
+
           <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
@@ -353,8 +371,10 @@ export const PizzaSizeScreen = (): React.ReactElement => {
               />
             </View>
           </View>
+        )}
         </View>
       </View>
+    
       <View testID="Pizza-size-edit-address-test-id">
         <Modal
           visible={modelHiddenAddress}

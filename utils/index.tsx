@@ -236,11 +236,11 @@ export const getIngrediantImage = (ingrediantName: any) => {
       return require("./../assets/Champinion.png");
     case "Chawarma":
       return require("./../assets/Chawarma.png");
-    case "Scalope":
+    case "escalope":
       return require("./../assets/scalope.png");
     case "Cordon Blue":
       return require("./../assets/Cordon.png");
-    case "Scalope panée":
+    case "escalope panée":
       return require("./../assets/Panée.png");
     case "Onion":
       return require("./../assets/onion.png");

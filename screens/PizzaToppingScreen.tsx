@@ -40,9 +40,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [toppingsEmpty, setToppingsEmpty] = useState(false);
 
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const resetStore = () => {
     setModalResetIngrediants(true);
   };
@@ -64,27 +62,24 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   }, [isFocused, toppingsEmpty, PizzaState]);
   return (
     <View style={{ flex: 1 }}>
-      {/* <BoxList/> */}
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>
         <View style={{ height: "95%" }}>
           <View testID="Pizza-topping-header-test-id" style={styles.header}>
-          <LinearGradient
-            // Button Linear Gradient
-            colors={
-              sellingType == "delivery"
-                ? ["#C6F4E9", "#ffffff"]
-                : ["#FEE3AC", "#ffffff"]
-            }
-            // style={{ height: "17%" }}
-          >
-            <HomeHeader
-              showTotal={false}
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
+            <LinearGradient
+              colors={
+                sellingType == "delivery"
+                  ? ["#C6F4E9", "#ffffff"]
+                  : ["#FEE3AC", "#ffffff"]
+              }
+            >
+              <HomeHeader
+                showTotal={false}
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
             </LinearGradient>
           </View>
-        
+
           <View style={{ height: "100%", width: "100%" }}>
             <SizeToppingBar
               setModalFavoriteHidden={setModalFavoriteHidden}
@@ -232,7 +227,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-    
+
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal
           visible={modalResetIngrediants}

@@ -4,7 +4,7 @@ import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
-
+import IconCall from "react-native-vector-icons/Ionicons";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
@@ -17,6 +17,7 @@ interface CStatus {
   status: string;
 }
 export const OrderTrackingScreen = (): React.ReactElement => {
+  const [selectedCall, setSelectedCall] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorCancel, setErrorCancel] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -37,7 +38,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <Pressable style={{ flex: 1 }} onPress={() => setSelectedCall(false)}>
       <View style={{ flex: 1, backgroundColor: "white" }}>
         {success ? (
           <ModalNotification
@@ -73,7 +74,14 @@ export const OrderTrackingScreen = (): React.ReactElement => {
             style={styles.ContactWrapper}
           >
             {/* <ContactWrapperCard /> */}
-            <View style={{  height : "100%" , width : "60%" }}>
+            <View
+              style={{
+                height: "100%",
+                width: "60%",
+                justifyContent: "center",
+                alignItems: "flex-start",
+              }}
+            >
               {LastStatus?.status.toUpperCase() !=
                 OrderStatus.CONFIRMED.toUpperCase() &&
               LastStatus?.status.toUpperCase() !=
@@ -100,27 +108,103 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                   </AppText>
                 </Pressable>
               ) : (
-                <Pressable
-                onPress={cancelOrder}
-                disabled={Boolean(cancelled) ? true : false}
-                testID="btn-cancel-wrapper-test-id"
-                style={styles.CancelOrderWrapper}
-              >
-                <AppText
-                  fontSize={14}
-                  fontWeight={500}
-                  color="#FF8686"
-                  style={{ textAlign: "center" }}
-                >
-                  Annuler la commande
-                </AppText>
-              </Pressable>
+                <></>
               )}
             </View>
-            <View style={{width : "30%"}}>
-
-            </View>
           </View>
+          {/* <View
+            style={{
+              width: "30%",
+              alignItems: "center",
+              justifyContent: "center",
+              position: "absolute",
+              zIndex: 2,
+              right: 0,
+              bottom: "5%",
+            }}
+          >
+            {selectedCall ? (
+              <View
+                style={{
+                  height: 60,
+                  width: 120,
+                  shadowColor: "#159B7B",
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.44,
+                  shadowRadius: 4,
+                  elevation: 4,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  backgroundColor: "#159B7B",
+                  borderRadius: 500,
+                  borderStyle: "solid",
+                  right: 20,
+                  marginVertical: 10,
+                }}
+              >
+                <AppText color="#fff">Livreur</AppText>
+              </View>
+            ) : (
+              <></>
+            )}
+            {selectedCall ? (
+              <View
+                style={{
+                  height: 60,
+                  width: 120,
+                  shadowColor: "#159B7B",
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.44,
+                  shadowRadius: 4,
+                  elevation: 4,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  backgroundColor: "#159B7B",
+                  borderRadius: 500,
+                  borderStyle: "solid",
+                  right: 20,
+                  marginVertical: 10,
+                }}
+              >
+                <AppText color="#fff">Support</AppText>
+              </View>
+            ) : (
+              <></>
+            )}
+            <Pressable
+              style={[
+                selectedCall
+                  ? {
+                      backgroundColor: "#fff",
+                      shadowColor: "#159B7B",
+                    }
+                  : {
+                      backgroundColor: "#159B7B",
+                      shadowColor: "#159B7B",
+                    },
+                {
+                  height: 60,
+                  width: 60,
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.44,
+                  shadowRadius: 4,
+                  elevation: 4,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  borderRadius: 500,
+                  borderStyle: "solid",
+                },
+              ]}
+              onPress={() => setSelectedCall(!selectedCall)}
+            >
+              <IconCall
+                name="call"
+                size={30}
+                color={selectedCall ? "#159B7B" : "#fff"}
+              />
+            </Pressable>
+          </View> */}
+          <ContactWrapperCard selectedCall={selectedCall} setSelectedCall={setSelectedCall}/>
         </View>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
@@ -138,7 +222,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
           />
         </Modal>
       </View>
-    </View>
+    </Pressable>
   );
 };
 
@@ -155,7 +239,7 @@ const styles = StyleSheet.create({
   head: {
     height: "9%",
   },
-  OrderStatusWrapper: { height: "70%", width: "100%"  },
+  OrderStatusWrapper: { height: "70%", width: "100%" },
   OrderTrackingView: {
     display: "flex",
     flexDirection: "row",
@@ -221,14 +305,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   ContactWrapper: {
-    height: "40%",
+    height: "20%",
     width: "100%",
     borderRadius: 6,
-    justifyContent: "space-evenly",
     alignItems: "center",
-    bottom : 0,
-    backgroundColor : "white",
-    flexDirection : "row"
+    bottom: 0,
+    backgroundColor: "white",
+    flexDirection: "row",
   },
   ContactDeliveryBtn: {
     height: "30%",
