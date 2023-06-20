@@ -392,7 +392,8 @@ export const verifyReadyStatus = (readyStatus, LastStatus) => {
 };
 export const verifyPickedStatus = (pickedUp, LastStatus) => {
   if (
-    Boolean(pickedUp) ||
+    (Boolean(pickedUp?.status) &&
+      toUpper(LastStatus.status) == toUpper(OrderStatus.PICKED)) ||
     toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ||
     toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED) ||
     toUpper(LastStatus.status) == toUpper(OrderStatus.REJECTED)
@@ -426,7 +427,7 @@ export const doSetStatusTrack = (
   setRedayStatus,
   setNotAssignedStatus,
   setDelivered,
-  setRejected,
+  setRejected
 ) => {
   if (status.length > 0) {
     setLastStatus(status.slice(-1)[0]);
@@ -520,5 +521,24 @@ export const doSetStatusTrack = (
         .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.REJECTED))
         .slice(-1)[0]
     );
+  }
+};
+
+export const progressPercent = (LastStatus) => {
+  switch (LastStatus?.status) {
+    case OrderStatus.NOTASSIGNED:
+      return 0;
+    case OrderStatus.ASSIGNED:
+      return 0.2;
+    case OrderStatus.CONFIRMED:
+      return 0.4;
+    case OrderStatus.READY:
+      return 0.6;
+    case OrderStatus.PICKED:
+      return 0.8;
+    case OrderStatus.DELIVERED:
+      return 1;
+    default:
+      return null;
   }
 };

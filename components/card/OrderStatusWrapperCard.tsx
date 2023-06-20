@@ -18,7 +18,6 @@ import SVGImgPicked from "./../../assets/PickedImage.svg";
 import SVGImgDelivered from "./../../assets/DeliveredImage.svg";
 
 import { useIsFocused } from "@react-navigation/native";
-import DashedBorder from "react-native-dashed-border";
 import {
   doSetStatusTrack,
   verifyAssignedStatus,
@@ -654,7 +653,16 @@ const OrderStatusWrapperCard = ({
                       flexDirection: "row",
                     }}
                   >
-                    <View style={[ !Boolean(verifyConfirmedStatus(confirmedStatus , LastStatus)) ? {opacity : 0.4} : {opacity: 1}, { width: "40%", backgroundColor: "white"  }]}>
+                    <View
+                      style={[
+                        !Boolean(
+                          verifyConfirmedStatus(confirmedStatus, LastStatus)
+                        )
+                          ? { opacity: 0.4 }
+                          : { opacity: 1 },
+                        { width: "40%", backgroundColor: "white" },
+                      ]}
+                    >
                       <SVGImgConfirmed style={{ alignSelf: "center" }} />
                     </View>
                     <View
@@ -701,11 +709,16 @@ const OrderStatusWrapperCard = ({
                     }}
                   >
                     <View
-                      style={[ !Boolean(verifyReadyStatus(readyStatus , LastStatus)) ? {opacity : 0.4} : {opacity: 1},{
-                        width: "40%",
-                        backgroundColor: "white",
-                        justifyContent: "center",
-                      }]}
+                      style={[
+                        !Boolean(verifyReadyStatus(readyStatus, LastStatus))
+                          ? { opacity: 0.4 }
+                          : { opacity: 1 },
+                        {
+                          width: "40%",
+                          backgroundColor: "white",
+                          justifyContent: "center",
+                        },
+                      ]}
                     >
                       <SVGImgReady style={{ alignSelf: "center" }} />
                     </View>
@@ -753,11 +766,16 @@ const OrderStatusWrapperCard = ({
                     }}
                   >
                     <View
-                      style={[ !Boolean(verifyPickedStatus(pickedUp , LastStatus)) ? {opacity : 0.4} : {opacity: 1},{
-                        width: "40%",
-                        backgroundColor: "white",
-                        justifyContent: "center",
-                      }]}
+                      style={[
+                        !Boolean(verifyPickedStatus(pickedUp, LastStatus))
+                          ? { opacity: 0.4 }
+                          : { opacity: 1 },
+                        {
+                          width: "40%",
+                          backgroundColor: "white",
+                          justifyContent: "center",
+                        },
+                      ]}
                     >
                       <SVGImgPicked
                         fontSize={10}
@@ -801,7 +819,12 @@ const OrderStatusWrapperCard = ({
                       flexDirection: "row",
                     }}
                   >
-                    <View style={[ !Boolean(delivered) ? {opacity : 0.4}: { opacity : 1} ,{ width: "40%", backgroundColor: "white" }]}>
+                    <View
+                      style={[
+                        !Boolean(delivered) ? { opacity: 0.4 } : { opacity: 1 },
+                        { width: "40%", backgroundColor: "white" },
+                      ]}
+                    >
                       <SVGImgDelivered
                         fontSize={10}
                         style={{ alignSelf: "center" }}
@@ -845,182 +868,6 @@ const OrderStatusWrapperCard = ({
                 </View>
               </View>
             </View>
-            // <View style={styles.OrderStatusView}>
-            //   <View testID="status1" style={styles.OrderStatusLine}>
-            //     <View style={styles.OrderStatusTimeCircleWrapper}>
-            //       {notAssigned != undefined ? (
-            //         <View style={styles.OrderStatusCircleActive}></View>
-            //       ) : (
-            //         <View style={styles.OrderStatusInactiveCircle}></View>
-            //       )}
-            //       {notAssigned?.status != "" ? (
-            //         <AppText style={styles.OrderStatusActiveTimeText}>
-            //           {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-            //             "HH:mm"
-            //           ) == "Invalid date"
-            //             ? "-- : --"
-            //             : moment(
-            //                 notAssigned?.date,
-            //                 "DD/MM/YYYY HH:mm:ss"
-            //               ).format("HH:mm")}
-            //         </AppText>
-            //       ) : (
-            //         <Text style={styles.OrderStatusActiveTimeText}></Text>
-            //       )}
-            //     </View>
-            //     <View>
-            //       <AppText
-            //         fontSize={16}
-            //         fontWeight={600}
-            //         style={styles.OrderStatusActiveDescription}
-            //       >
-            //         Commande placée
-            //       </AppText>
-            //     </View>
-            //   </View>
-            //   {state.Order?.OrderType == "delivery" && (
-            //     <View testID="status2" style={styles.OrderStatusLine}>
-            //       <View style={styles.OrderStatusTimeCircleWrapper}>
-            //         {verifyAssignedStatus(assigned, LastStatus) ? (
-            //           <View style={styles.OrderStatusCircleActive}></View>
-            //         ) : (
-            //           <View style={styles.OrderStatusInactiveCircle}></View>
-            //         )}
-            //         {verifyAssignedStatus(assigned, LastStatus) ? (
-            //           <AppText style={styles.OrderStatusActiveTimeText}>
-            //             {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
-            //               "HH:mm"
-            //             ) == "Invalid date"
-            //               ? "-- : --"
-            //               : moment(
-            //                   assigned?.date,
-            //                   "DD/MM/YYYY HH:mm:ss"
-            //                 ).format("HH:mm")}
-            //           </AppText>
-            //         ) : (
-            //           <Text style={styles.OrderStatusActiveTimeText}></Text>
-            //         )}
-            //       </View>
-            //       <AppText fontSize={16} fontWeight={400}>
-            //         La commande est acceptée
-            //       </AppText>
-            //     </View>
-            //   )}
-            //   <View testID="status3" style={styles.OrderStatusLine}>
-            //     <View style={styles.OrderStatusTimeCircleWrapper}>
-            //       {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
-            //         <View style={styles.OrderStatusCircleActive}></View>
-            //       ) : (
-            //         <View style={styles.OrderStatusInactiveCircle}></View>
-            //       )}
-            //       {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
-            //         <AppText style={styles.OrderStatusActiveTimeText}>
-            //           {moment(
-            //             confirmedStatus?.date,
-            //             "DD/MM/YYYY HH:mm:ss"
-            //           ).format("HH:mm") == "Invalid date"
-            //             ? "-- : --"
-            //             : moment(
-            //                 confirmedStatus?.date,
-            //                 "DD/MM/YYYY HH:mm:ss"
-            //               ).format("HH:mm")}
-            //         </AppText>
-            //       ) : (
-            //         <Text style={styles.OrderStatusActiveTimeText}></Text>
-            //       )}
-            //     </View>
-            //     <View>
-            //       <AppText fontSize={16} fontWeight={400}>
-            //         En cours de préparation
-            //       </AppText>
-            //     </View>
-            //   </View>
-            //   <View testID="status4" style={styles.OrderStatusLine}>
-            //     <View style={styles.OrderStatusTimeCircleWrapper}>
-            //       {verifyReadyStatus(readyStatus, LastStatus) ? (
-            //         <View style={styles.OrderStatusCircleActive}></View>
-            //       ) : (
-            //         <View style={styles.OrderStatusInactiveCircle}></View>
-            //       )}
-            //       {verifyReadyStatus(readyStatus, LastStatus) ? (
-            //         <AppText style={styles.OrderStatusActiveTimeText}>
-            //           {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
-            //             "HH:mm"
-            //           ) == "Invalid date"
-            //             ? "-- : --"
-            //             : moment(
-            //                 readyStatus?.date,
-            //                 "DD/MM/YYYY HH:mm:ss"
-            //               ).format("HH:mm")}
-            //         </AppText>
-            //       ) : (
-            //         <Text style={styles.OrderStatusActiveTimeText}></Text>
-            //       )}
-            //     </View>
-            //     <View>
-            //       <AppText fontSize={16} fontWeight={400}>
-            //         Prête à être livré
-            //       </AppText>
-            //     </View>
-            //   </View>
-            //   {state.Order?.OrderType == "delivery" && (
-            //     <View testID="status5" style={styles.OrderStatusLine}>
-            //       <View style={styles.OrderStatusTimeCircleWrapper}>
-            //         {verifyPickedStatus(pickedUp, LastStatus) ? (
-            //           <View style={styles.OrderStatusCircleActive}></View>
-            //         ) : (
-            //           <View style={styles.OrderStatusInactiveCircle}></View>
-            //         )}
-            //         {verifyPickedStatus(pickedUp, LastStatus) ? (
-            //           <AppText style={styles.OrderStatusActiveTimeText}>
-            //             {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
-            //               "HH:mm"
-            //             ) == "Invalid date"
-            //               ? "-- : --"
-            //               : moment(
-            //                   pickedUp?.date,
-            //                   "DD/MM/YYYY HH:mm:ss"
-            //                 ).format("HH:mm")}
-            //           </AppText>
-            //         ) : (
-            //           <Text style={styles.OrderStatusActiveTimeText}></Text>
-            //         )}
-            //       </View>
-            //       <View>
-            //         <AppText fontSize={16} fontWeight={400}>
-            //           Prise en charge par le livreur
-            //         </AppText>
-            //       </View>
-            //     </View>
-            //   )}
-            //   <View testID="status5" style={styles.OrderStatusLine}>
-            //     <View style={styles.OrderStatusTimeCircleWrapper}>
-            //       {Boolean(delivered) ? (
-            //         <View style={styles.OrderStatusCircleActive}></View>
-            //       ) : (
-            //         <View style={styles.OrderStatusInactiveCircle}></View>
-            //       )}
-            //       {Boolean(delivered?.status) ? (
-            //         <AppText style={styles.OrderStatusActiveTimeText}>
-            //           {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
-            //             "HH:mm"
-            //           ) == "Invalid date"
-            //             ? "-- : --"
-            //             : moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
-            //                 "HH:mm"
-            //               )}
-            //         </AppText>
-            //       ) : (
-            //         <Text style={styles.OrderStatusActiveTimeText}></Text>
-            //       )}
-            //     </View>
-            //     <View>
-            //       <AppText fontSize={16} fontWeight={400}>
-            //         La commande est livré
-            //       </AppText>
-            //     </View>
-            //   </View>
-            // </View>
           )}
         </View>
       )}

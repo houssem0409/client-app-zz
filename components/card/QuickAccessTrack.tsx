@@ -1,0 +1,556 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  ProgressBarAndroid,
+  Text,
+  View,
+  StyleSheet,
+  Image,
+} from "react-native";
+import IconInvoice from "react-native-vector-icons/Entypo";
+import OrderPlacedImageSmall from "../../assets/OrderPlacedImageSmall.svg";
+import OrderAcceptedImageSmall from "../../assets/OrderAcceptedImageSmall.svg";
+import OrderConfirmedImageSmall from "../../assets/OrderConfirmedImageSmall.svg";
+import OrderReadyImageSmall from "../../assets/OrderReadyImageSmall.svg";
+import OrderPickedImageSmall from "../../assets/OrderPickedImageSmall.svg";
+import OrderDeliveredImageSmall from "../../assets/OrderDeliveredImageSmall.svg";
+import AppText from "../Buttons/AppText";
+import { useIsFocused } from "@react-navigation/native";
+import {
+  doSetStatusTrack,
+  progressPercent,
+  verifyAssignedStatus,
+  verifyConfirmedStatus,
+  verifyDeliveredStatus,
+  verifyPickedStatus,
+  verifyReadyStatus,
+} from "../../utils";
+import { useSelector } from "react-redux";
+import { LinearProgress } from "react-native-elements";
+import { ProgressBar, MD3Colors } from "react-native-paper";
+
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { getOrderHistoryById } from "../../services/Order.service";
+import socket from "../../utils/socket/socket";
+import moment from "moment";
+import AnimatedLottieView from "lottie-react-native";
+import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
+interface CStatus {
+  date: string;
+  status: string;
+}
+const QuickAccessTrack = ({ order }: any) => {
+  const [loading, setLoading] = useState(true);
+
+  const [LastStatus, setLastStatus] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+  const [cancelled, setCancelled] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+  const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+  const [assigned, setAssignedStatus] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+
+  const [confirmedStatus, setConfirmedStatus] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+
+  const [readyStatus, setRedayStatus] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+  const [pickedUp, setPickedUp] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+  const [delivered, setDelivered] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+
+  const [rejected, setRejected] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
+
+  const doGetOrderHistoryById = async () => {
+    setLoading(true);
+
+    const token = await getFromSecureStorage("token");
+    getOrderHistoryById(order?.id, token)
+      .then((response) => {
+        if (response.status == 500) {
+          setLoading(false);
+          console.log("network error");
+          return;
+        }
+        if (!response.success) {
+          setLoading(false);
+          console.log(response.error);
+          return;
+        }
+        if (response.success) {
+          setLoading(false);
+
+          doSetStatusTrack(
+            response.content.order.status,
+            setLastStatus,
+            setCancelled,
+            setAssignedStatus,
+            setConfirmedStatus,
+            setPickedUp,
+            setRedayStatus,
+            setNotAssignedStatus,
+            setDelivered,
+            setRejected
+          );
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    doGetOrderHistoryById();
+
+    if (isFocused) {
+      socket.on("OrderStatusHistoryUpdate", (data) => {
+        console.log(data.orderId == order?.id);
+
+        if (data.orderId == order?.id) {
+          console.log("data.orderId == order?.id", data.orderId, order?.id);
+
+          doSetStatusTrack(
+            data.status,
+            setLastStatus,
+            setCancelled,
+            setAssignedStatus,
+            setConfirmedStatus,
+            setPickedUp,
+            setRedayStatus,
+            setNotAssignedStatus,
+            setDelivered,
+            setRejected
+          );
+        }
+      });
+    } else {
+      return;
+    }
+  }, [isFocused]);
+  const renderedJSX = useMemo(() => {
+    return (
+      <View
+        style={{
+          flex: 1,
+          height: "100%",
+          marginHorizontal: 10,
+        }}
+      >
+        {loading ? (
+          <View
+            style={[
+              Boolean(delivered)
+                ? { backgroundColor: "#FEBF3F" }
+                : { backgroundColor: "#FEBF3F" },
+              {
+                height: "70%",
+                borderRadius: 8,
+                shadowColor: "#000",
+                shadowOffset: {
+                  width: 0,
+                  height: 4,
+                },
+                shadowOpacity: 0.2,
+                shadowRadius: 16,
+                justifyContent: "center",
+              },
+              styles.greyedOutContainer,
+            ]}
+          >
+            <AnimatedLottieView
+              source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "50%",
+                justifyContent: "center",
+              }}
+              speed={3}
+            />
+          </View>
+        ) : (
+          <View
+            style={[
+              LastStatus.status == OrderStatus.DELIVERED
+                ? { backgroundColor: "#159B7B" }
+                : { backgroundColor: "#FEBF3F" },
+              {
+                height: "70%",
+
+                borderRadius: 8,
+                shadowColor: "#000",
+                shadowOffset: {
+                  width: 0,
+                  height: 4,
+                },
+                shadowOpacity: 0.2,
+                shadowRadius: 16,
+              },
+            ]}
+          >
+            <View
+              style={{
+                padding: 5,
+                paddingTop: 15,
+                flexDirection: "row",
+                justifyContent: "space-between",
+                paddingHorizontal: 35,
+                borderTopRightRadius: 8,
+                borderTopLeftRadius: 8,
+              }}
+            >
+              <AppText
+                color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                fontSize={10}
+                fontWeight={700}
+              >
+                ORDER N° {order?.orderNumber}
+              </AppText>
+              <View style={{ flexDirection: "row" }}>
+                <View style={{ marginHorizontal: 5 }}>
+                  <IconInvoice
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    name="text-document"
+                  />
+                </View>
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  fontSize={10}
+                  fontWeight={700}
+                >
+                  Facture
+                </AppText>
+              </View>
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-around",
+                marginTop: 10,
+              }}
+            >
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderPlacedImageSmall />
+                {/* <View style={{ height: 60, width: "15%" }}>
+                  <Image
+                    source={require("./../../assets/TrackSmallImages/Step1.png")}
+                    style={{ resizeMode: "contain" , height : "100%" , width : "100%" }}
+                  />
+                </View> */}
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  PLACEE
+                </AppText>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderAcceptedImageSmall />
+                {/* <View style={{ backgroundColor : "pink" }}>
+                  <Image
+                    source={require("./../../assets/TrackSmallImages/Step1.png")}
+                    style={{ resizeMode: "contain" , height : "50%" , width : "100%" }}
+                  />
+                </View> */}
+
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  ACCEPTEE
+                </AppText>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderConfirmedImageSmall />
+                {/* <View style={{ height: 60, width: "15%" }}>
+                  <Image
+                    source={require("./../../assets/TrackSmallImages/Step1.png")}
+                    style={{ resizeMode: "contain" , height : "100%" , width : "100%" }}
+                  />
+                </View> */}
+
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  EN COURS
+                </AppText>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderReadyImageSmall />
+                {/* <View style={{ height: 60, width: "15%" }}>
+                  <Image
+                    source={require("./../../assets/TrackSmallImages/Step1.png")}
+                    style={{ resizeMode: "contain" , height : "100%" , width : "100%" }}
+                  />
+                </View> */}
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  PRETE
+                </AppText>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderPickedImageSmall />
+                {/* <View style={{ height: 40, width: 40 }}>
+                  <Image
+                    source={require("./../../assets/TrackSmallImages/Step1.png")}
+                    style={{ resizeMode: "contain" }}
+                  />
+                </View> */}
+
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  EN ROUTE
+                </AppText>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                {/* <View style={{ height: 40, width: 40 }}>
+                  <Image
+                    source={require("./../../assets/TrackSmallImages/Step1.png")}
+                    style={{ resizeMode: "contain" }}
+                  />
+                </View> */}
+
+                <OrderDeliveredImageSmall />
+                <AppText
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  DELIVREE
+                </AppText>
+              </View>
+            </View>
+
+            <View>
+              <View
+                style={{
+                  width: "90%",
+                  alignSelf: "center",
+                  marginTop: 5,
+                  borderRadius: 5,
+                }}
+              >
+                <ProgressBar
+                  progress={
+                    progressPercent(LastStatus) != null
+                      ? progressPercent(LastStatus)
+                      : 0
+                  }
+                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#20F3C1" : "#159B7B"}
+                />
+              </View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-around",
+                  marginTop: 10,
+                }}
+              >
+                {notAssigned?.status != "" ? (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+                {verifyAssignedStatus(assigned, LastStatus) ? (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(assigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+                {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(
+                      confirmedStatus?.date,
+                      "DD/MM/YYYY HH:mm:ss"
+                    ).format("HH:mm") == "Invalid date"
+                      ? "-- : --"
+                      : moment(
+                          confirmedStatus?.date,
+                          "DD/MM/YYYY HH:mm:ss"
+                        ).format("HH:mm")}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+                {verifyReadyStatus(readyStatus, LastStatus) ? (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+                {verifyPickedStatus(pickedUp, LastStatus) ? (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(pickedUp?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+                {Boolean(delivered) && LastStatus?.status == OrderStatus.DELIVERED ? (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(delivered?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+              </View>
+            </View>
+          </View>
+        )}
+      </View>
+    );
+  }, [
+    LastStatus,
+    delivered,
+    assigned,
+    pickedUp,
+    readyStatus,
+    confirmedStatus,
+    notAssigned,
+  ]);
+
+  return renderedJSX;
+};
+
+const styles = StyleSheet.create({
+  greyedOutContainer: {
+    backgroundColor: "#C0C0C0",
+    opacity: 0.5,
+    borderRadius: 8,
+    padding: 16,
+  },
+});
+
+export default QuickAccessTrack;

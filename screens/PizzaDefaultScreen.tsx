@@ -27,6 +27,10 @@ import Constants from "expo-constants";
 import SvgDinner from "../assets/Dinner.svg";
 import { initializeApp } from "firebase/app";
 import SwipperTrack from "../components/SwipperTrack";
+import {
+  getOrderDeliveredByLimit,
+  getOrderNotAssignedByLimit,
+} from "../services/Order.service";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -65,7 +69,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [animation, setAnimation] = useState(false);
   const [displayIncommingOrder, setDisplayIncommingOrder] = useState(false);
   const [position] = useState(new Animated.Value(90));
-
+  const [incommingOrders, setIncommingOrders] = useState([]);
   const moveViewToTop = () => {
     Animated.timing(position, {
       toValue: 0, // change this value to adjust the distance from bottom to top
@@ -94,7 +98,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       setAnimation(false);
     }, 625);
   };
-  // console.log("navigation ====>" ,navigation);
 
   const doGetPizzaCatalogue = () => {
     setLoading(true);
@@ -195,6 +198,33 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.orderSlice.product
   );
 
+  const doGetIncommingOrders = async () => {
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    getOrderNotAssignedByLimit(phoneNumber, 20, 1, token)
+      .then((response) => {
+        console.log("res", response);
+
+        if (response.status == 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (!response.success) {
+          setShowError(true);
+          setErrorMessage(response.message);
+          return;
+        }
+        if (response.success) {
+          setIncommingOrders(response.content.orders);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  console.log("incommingOrders", incommingOrders.length);
+
   useEffect(() => {
     if (productsOrder.length > 0) {
       setAnimation(true);
@@ -217,8 +247,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     doGetPizzaCatalogue();
     if (Boolean(stateAccount)) {
       gettWalletSolde();
+      doGetIncommingOrders();
     }
   }, [isFocused, networkError]);
+
+  console.log(displayIncommingOrder);
 
   return (
     <View style={{ flex: 1 }}>
@@ -390,28 +423,29 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             <>
               <Pressable
                 style={[
-                  productsOrder.length > 0 ? {
-                    bottom: WINDOW_HEIGHT * 0.26,
-
-                  }: {
-                    bottom: WINDOW_HEIGHT * 0.3,
-
-                  },
+                  productsOrder.length > 0
+                    ? {
+                        bottom: WINDOW_HEIGHT * 0.26,
+                      }
+                    : {
+                        bottom: WINDOW_HEIGHT * 0.3,
+                      },
                   {
-                  height: 30,
-                  width: 30,
-                  backgroundColor: "#fff",
-                  right: 15,
-                  position: "absolute",
-                  zIndex: 3,
-                  borderRadius: 500,
-                  shadowColor: "#FEBF3F",
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.4,
-                  shadowRadius: 4,
-                  justifyContent: "center",
-                  alignItems: "center",
-                }]}
+                    height: 30,
+                    width: 30,
+                    backgroundColor: "#fff",
+                    right: 15,
+                    position: "absolute",
+                    zIndex: 3,
+                    borderRadius: 500,
+                    shadowColor: "#FEBF3F",
+                    shadowOffset: { width: 0, height: 4 },
+                    shadowOpacity: 0.4,
+                    shadowRadius: 4,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  },
+                ]}
                 onPress={() => setDisplayIncommingOrder(false)}
               >
                 <Icon name="close" size={20} />
@@ -422,12 +456,13 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     height: "35%",
                     width: "100%",
                     bottom: WINDOW_HEIGHT * 0.001,
+                    // backgroundColor : "gray"
                     // position: "absolute",
                     // zIndex: 2,
                   },
                 ]}
               >
-                <SwipperTrack />
+                <SwipperTrack incommingOrders={incommingOrders} />
               </View>
             </>
           ) : null}
