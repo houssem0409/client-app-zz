@@ -1,5 +1,5 @@
 import AnimatedLottieView from "lottie-react-native";
-import { Image, View } from "react-native";
+import {  View } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
 import AppText from "./Buttons/AppText";
 import CardCommandeDetails from "./CardCommandeDetails";
@@ -70,7 +70,6 @@ const ListCommandesOnTheWay = ({ data }: props) => {
               paddingVertical: 60,
             }}
           >
-            {/* <Image source={require("./../assets/EmptyList.png")} /> */}
             <AnimatedLottieView
               source={require("./../assets/lottie-animations/EmptyListAnimation.json")}
               autoPlay

@@ -17,15 +17,12 @@ import PublicKeyQrCodeScanner from "../components/qr-code-scanner/PublicKeyQrCod
 
 import ContactList from "../components/contacts/ContactList";
 
-import sendFunds from "../services/wallet-steps/send-funds";
-
 import sendFundsValidationSchema from "../utils/Validation/sendFundsValidationSchema";
 
 import ContactsDataTypes from "../utils/interfaces/ContactsDataTypes";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
-import { NavigationContext } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import AppTextInputSpecial from "../components/Buttons/AppTextInputSpecial";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
@@ -39,8 +36,6 @@ function SendFundsScreen({
   editable = true,
   moneyToSend = "742",
 }: SendFundsScreenProps): React.ReactElement {
-  const navigation = React.useContext(NavigationContext);
-
   const [contactEditName, setContactEditName] = React.useState<boolean>(false);
 
   const [showQrScanner, setShowQrScanner] = React.useState<boolean>(false);
@@ -108,7 +103,6 @@ function SendFundsScreen({
             return (
               <>
                 {showQrScanner && (
-                  // <View></View>
                   <PublicKeyQrCodeScanner
                     setShowQrScanner={setShowQrScanner}
                     setPublicKey={handleChange("storeAddress")}
@@ -389,7 +383,6 @@ function SendFundsScreen({
         </Formik>
       </Screen>
     </View>
-    // <View></View>
   );
 }
 
@@ -469,7 +462,6 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     color: "black",
     alignItems: "center",
-  
   },
 });
 

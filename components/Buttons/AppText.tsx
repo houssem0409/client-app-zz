@@ -4,7 +4,6 @@ import { Text, StyleProp, TextStyle } from "react-native";
 import font from "../../config/font";
 import { themeColors } from "../../utils/Theme/Colors";
 
-// import font from "../../config/font";
 
 type AppTextProps = {
   children: React.ReactNode;

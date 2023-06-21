@@ -86,7 +86,6 @@ const IngrediantsComposition = () => {
       />
     </View>
   );
-  const isTwoRows = separatedData.length > 4;
 
   return (
     <View style={styles.ingrediantComposition}>

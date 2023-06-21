@@ -30,9 +30,7 @@ import LottieView from "lottie-react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
-import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
 import PanierHeader from "../components/headers/PanierHeader";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import ModalPayementPermission from "../components/modals/ModalPayementPermission";
 import ValidateAddress from "../components/card/ValidateAddress";
 import ModalHorsZone from "../components/modals/ModalHorsZone";

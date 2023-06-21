@@ -1,6 +1,6 @@
 import React from "react";
 
-import { StyleSheet, TouchableWithoutFeedback, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { ToastProvider } from "react-native-toast-notifications";
 

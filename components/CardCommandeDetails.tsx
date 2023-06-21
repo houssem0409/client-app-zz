@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 import AppText from "./Buttons/AppText";
-import { OnepizzaZZPriceCaluculate } from "../utils";
+import { OnepizzaZZPriceCaluculate, orderStatusMessage } from "../utils";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -270,11 +270,7 @@ const CardCommandeDetails = ({ orderr }: props) => {
                   style={{ textDecorationLine: "underline" }}
                 >
                   voir facture
-                  {/* {orderr?.orderLine[0]?.product.length > 3
-                    ? `${
-                        orderr?.orderLine[0]?.product.length - 3
-                      } autres commndes`
-                    : "voir details"} */}
+                 
                 </AppText>
               </Pressable>
               <View
@@ -308,9 +304,7 @@ const CardCommandeDetails = ({ orderr }: props) => {
                   DT
                 </AppText>
               </View>
-              {/* <AppText style={{ textAlign: "right" }}>
-                Totale: {orderr?.totalCost.toFixed(3)}
-              </AppText> */}
+           
             </View>
             <View
               style={{
@@ -331,7 +325,7 @@ const CardCommandeDetails = ({ orderr }: props) => {
                 }}
               >
                 <AppText fontSize={10} fontWeight={400}>
-                  {orderr?.Status}
+                  {orderStatusMessage(orderr?.Status)} 
                 </AppText>
                 <AppText fontSize={10} fontWeight={600}>
                   N°{orderr?.orderNumber}

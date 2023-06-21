@@ -48,7 +48,6 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           setNetworkError(true);
           setScreenRedirection("Home");
 
-          // setShowError(true);
           setErrorMessage(response?.message);
           setLoading(false);
           return;

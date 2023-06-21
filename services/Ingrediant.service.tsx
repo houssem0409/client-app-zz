@@ -5,7 +5,6 @@ type DataFromFetchType = {
   status: number;
   content: any;
 };
-console.log(API);
 
 export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
   return fetch(`${API}/toppings/${type}`, {
@@ -13,7 +12,6 @@ export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
     },
   })
     .then((response: Response) => {

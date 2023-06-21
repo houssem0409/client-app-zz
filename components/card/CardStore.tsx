@@ -79,7 +79,6 @@ const CardStore = ({
       return 0;
     }
   };
-  console.log(Boolean(stateAccount));
 
   return (
     <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>

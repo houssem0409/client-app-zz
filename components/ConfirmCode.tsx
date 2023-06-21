@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet, Linking } from "react-native";
+import { SafeAreaView, Text, StyleSheet } from "react-native";
 import {
   CodeField,
   Cursor,
@@ -9,28 +9,21 @@ import {
 } from "react-native-confirmation-code-field";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import {
-  getNotification,
-  getProfileInfo,
   registerToNotifications,
   verifCode,
 } from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
-import { onSocketConnect } from "../utils/socket/socketEvents";
 import AppText from "./Buttons/AppText";
-import { useSelector, useStore } from "react-redux";
-import * as TaskManager from "expo-task-manager";
+import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import * as Location from "expo-location";
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { ENV_MODE, PHONE_NUMBER, PRIVATE, PUBLIC_KEY, TOKEN } from "@env";
 import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
 import * as Notifications from "expo-notifications";
-import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
-import { navigate, navigationRef } from "../navigationRef";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -81,55 +74,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
       return true;
     }
   }
-  const [profileInfo, setProfileInfo] = useState({
-    FullName: "",
-    phoneNumber: "",
-    Email: "",
-    adresses: [],
-  });
 
-  const [loading, setLoading] = useState<boolean>(false);
-  const doGetProfileInfo = async () => {
-    const phone = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-    setLoading(true);
-    getProfileInfo(phone, token)
-      .then((response) => {
-        if (!response?.success && response.status == 500) {
-          setNetworkError(true);
-          // setScreenRedirection("Autorisation");
-          setLoading(false);
-          return;
-        }
-        if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response?.message);
-          setLoading(false);
-          return;
-        }
-        if (response.success) {
-          setProfileInfo(response.content.client);
-          setLoading(false);
-          getLocation().then((response) => {
-            if (!response) {
-              navigation.navigate("Autorisation");
-            }
-          });
-          if (!Boolean(response.content.client.Email)) {
-            navigation.navigate("Register");
-          } else {
-            navigation.navigate("DrawerNavigation");
-          }
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-        setLoading(false);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
   //**register for push notification getting token device */
 
   async function registerForPushNotificationsAsync() {
@@ -407,9 +352,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
     };
     confirmedCode();
   }, [value]);
-  const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
-  );
+
 
   return (
     <KeyboardAwareScrollView

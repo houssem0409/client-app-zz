@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Image,
-  Pressable,
-  ImageBackground,
-} from "react-native";
+import { StyleSheet, View, Pressable, ImageBackground } from "react-native";
 import ConfirmCode from "../components/ConfirmCode";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
@@ -51,12 +45,7 @@ export const VerficationCodeScreen = ({ route }: any) => {
           <Icon name="left" size={18} />
         </Pressable>
         <View testID="VerificationCode-header-test-id" style={styles.header}>
-          <View style={styles.ViewLogo}>
-            {/* <Image
-            style={styles.Logo}
-            source={require("./../assets/PizzaFactoryLogo.png")}
-          /> */}
-          </View>
+          <View style={styles.ViewLogo}></View>
         </View>
         <View testID="VerificationCode-body-test-id" style={styles.boddy}>
           <View style={styles.viewinput}>
@@ -75,7 +64,6 @@ export const VerficationCodeScreen = ({ route }: any) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // backgroundColor: "#fff",
     height: "100%",
   },
   header: {

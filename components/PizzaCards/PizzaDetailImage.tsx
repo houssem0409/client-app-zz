@@ -2,7 +2,6 @@ import React from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { getpizzaImageDetail } from "../../utils";
 import Pizza from "../../utils/interfaces/Pizza";
-// import SVGImg from "./../assets/pizza.svg";
 
 interface props {
   selectedPizza: Pizza;

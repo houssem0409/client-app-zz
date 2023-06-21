@@ -9,7 +9,7 @@ import AppText from "../Buttons/AppText";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-import {  addOrderWithPayement } from "../../services/Order.service";
+import { addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { totalPrice, totalPricePickup } from "../../utils";
 interface props {
@@ -27,13 +27,12 @@ const ModalPayementPermission = ({
   setPayementSuccess,
   selectedAddress,
   distanceToStore,
-  setErrorZone
+  setErrorZone,
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
-
 
   const { sellingType, setNetworkError } = React.useContext(
     TodoContext
@@ -58,9 +57,15 @@ const ModalPayementPermission = ({
                 : "client",
             phoneNumber: profileInfo.phoneNumber,
             address: {
-              name: Boolean(addressStore?.name) ? addressStore?.name : selectedAddress?.name,
-              latitude: Boolean(addressStore?.name) ? addressStore?.latitude : selectedAddress?.latitude,
-              longtitude: Boolean(addressStore?.name) ? addressStore?.longtitude : selectedAddress?.longtitude,
+              name: Boolean(addressStore?.name)
+                ? addressStore?.name
+                : selectedAddress?.name,
+              latitude: Boolean(addressStore?.name)
+                ? addressStore?.latitude
+                : selectedAddress?.latitude,
+              longtitude: Boolean(addressStore?.name)
+                ? addressStore?.longtitude
+                : selectedAddress?.longtitude,
             },
           },
           Store: {
@@ -76,10 +81,10 @@ const ModalPayementPermission = ({
           OrderType: sellingType,
           deliveryFees:
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
-            totalCost:
+          totalCost:
             sellingType == "delivery"
-              ? totalPrice(state , distanceToStore)
-              : totalPricePickup(state),
+              ? totalPrice(state, distanceToStore)
+              : totalPrice(state),
           Status: "NOTASSIGNED",
           isPaid: false,
         },
@@ -107,17 +112,14 @@ const ModalPayementPermission = ({
           const order = response?.content;
 
           setPayementSuccess(true);
-          
+
           try {
             store.dispatch({
               type: "invoiceSlice/setInvoice",
               payload: { order },
             });
           } catch (error) {
-            console.log(
-              "errorrrr ------------------------------------",
-              error
-            );
+            console.log("errorrrr ------------------------------------", error);
           }
           try {
             store.dispatch({
@@ -125,18 +127,14 @@ const ModalPayementPermission = ({
               payload: { selectedPiza: {} },
             });
           } catch (error) {
-            console.log(
-              "errorrrr ------------------------------------",
-              error
-            );
+            console.log("errorrrr ------------------------------------", error);
           }
-          setValidation(false)
+          setValidation(false);
           setTimeout(() => {
             navigation.navigate("Commandes", {
               screen: "AcceptedScreen",
               params: { fromWhere: "Panier" },
             });
-           
           }, 2000);
         }
       })
@@ -152,11 +150,11 @@ const ModalPayementPermission = ({
     setValidation(false);
   };
   const doAggree = () => {
-    if(sellingType == "delivery" && distanceToStore > 15){
-      setValidation(false)
-      setErrorZone(true)
-      return
-     }
+    if (sellingType == "delivery" && distanceToStore > 15) {
+      setValidation(false);
+      setErrorZone(true);
+      return;
+    }
     addOrderWithWallet();
   };
 
@@ -249,7 +247,7 @@ const ModalPayementPermission = ({
             >
               Montant:{" "}
               <AppText style={{ color: "green" }} color="green">
-                {totalPrice(state , distanceToStore)} DT
+                {sellingType == "delivery" ?  totalPrice(state, distanceToStore) : totalPrice(state)} DT
               </AppText>
             </AppText>
           </View>

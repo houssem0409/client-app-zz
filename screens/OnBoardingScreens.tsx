@@ -2,7 +2,6 @@ import React from "react";
 import { View, StyleSheet, ImageBackground, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../components/Buttons/AppText";
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { useSelector } from "react-redux";
 import * as Location from "expo-location";
 import Swiper from "react-native-swiper";

@@ -1,8 +1,6 @@
-import { Store } from "redux";
 import { postRequest } from "../../utils/axios";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { getInjectedStore } from "../../store/storeInterceptor";
-
 
 type DataFromAxiosType = {
   data: {
@@ -17,7 +15,6 @@ type RequestBody = {
 };
 
 async function getWalletSolde(): Promise<void> {
-  
   try {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/setLoading",

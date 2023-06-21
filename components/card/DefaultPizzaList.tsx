@@ -1,5 +1,4 @@
-import { FlatList, Pressable, Text, View } from "react-native";
-import { themeColors } from "../../utils/Theme/Colors";
+import { FlatList, Pressable, View } from "react-native";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
 import React from "react";
@@ -7,7 +6,6 @@ import { NavigationContext } from "@react-navigation/native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import AppText from "../Buttons/AppText";
 interface ItemProp {
   item: Pizza;
 }

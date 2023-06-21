@@ -1,19 +1,13 @@
 import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
-  Text,
   View,
   Pressable,
   Modal,
-  Animated,
   KeyboardAvoidingView,
 } from "react-native";
-import Icon from "react-native-vector-icons/Entypo";
-import LottieView from "lottie-react-native";
 import IconSave from "react-native-vector-icons/MaterialCommunityIcons";
-import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
-import PizzaComposition from "../components/PizzaCards/PizzaComposition";
 import IngrediantsComposition from "../components/ListIngredients/IngrediantsComposition";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
@@ -28,15 +22,10 @@ import { Store } from "redux";
 import { number, string } from "yup";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import Pizza from "../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../services/Pizza.service";
 import SizeToppingBar from "../components/SizeToppingBar";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import AppText from "../components/Buttons/AppText";
-import AnimatedLottieView from "lottie-react-native";
-import { log } from "react-native-reanimated";
-import { quantityInBasket } from "../utils";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrder";
 import { LinearGradient } from "expo-linear-gradient";
 export const PizzaOrderScreen = (): React.ReactElement => {
@@ -46,13 +35,8 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-    screenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType, networkError, setNetworkError, setScreenRedirection } =
+    React.useContext(TodoContext) as TodoContextType;
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,
@@ -63,44 +47,17 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     toppings: [],
   });
   const store = useStore() as Store;
-  const [animation, setAnimation] = useState(false);
-  const [newAnimation, setNewAnimation] = useState(false);
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
-  const productsOrder = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
-  );
-
-  const [position] = useState(new Animated.Value(WINDOW_HEIGHT * 0.12));
-
-  const moveViewToTop = () => {
-    setNewAnimation(true);
-
-    Animated.timing(position, {
-      toValue: WINDOW_HEIGHT * 0.0003, // change this value to adjust the distance from bottom to top
-      duration: 500, // change this value to adjust the duration of the animation
-      useNativeDriver: true,
-    }).start();
-  };
 
   const equalsCheck = (a, b) => {
     return JSON.stringify(a) === JSON.stringify(b);
   };
-  const startAnimation = () => {
-    setNewAnimation(true);
-    moveViewToTop();
-    setTimeout(() => {
-      setAnimation(false);
-      navigation.navigate("RootPizzaCycle", {
-        screen: "Home",
-      });
-    }, 625);
-  };
+
   const doAddProductToBasket = () => {
-    // setNewAnimation(true);
-    if (state.length > 0) {
-      if (equalsCheck(pizza.toppings, state[0].toppings)) {
+    if (state?.length > 0) {
+      if (equalsCheck(pizza?.toppings, state?.[0]?.toppings)) {
         try {
           store.dispatch({
             type: "orderSlice/add",
@@ -112,7 +69,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           navigation.navigate("RootPizzaCycle", {
             screen: "Home",
           });
-          // startAnimation();
         }
       } else {
         const objCopy = { ...state[0] };
@@ -123,7 +79,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             type: "orderSlice/add",
             payload: { pizza: [objCopy] },
           });
-          // startAnimation();
         } catch (error) {
           console.log("errorrrr ------------------------------------", error);
         } finally {
@@ -155,17 +110,17 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    setNewAnimation(false);
-    doGetPizzaByType(state?.[0]?.name, state?.[0].size);
-
-    return () => setNewAnimation(false);
+    doGetPizzaByType(state?.[0]?.name, state?.[0]?.size);
   }, [networkError, isFocused]);
 
   return (
     <View style={{ height: "100%" }}>
       <View style={{ height: "100%", flex: 1, backgroundColor: "white" }}>
-        {animation ? (
-          <View style={[styles.container]}>
+        <View
+          testID="Pizza-order-screen-container-test-id"
+          style={[styles.container]}
+        >
+          <View style={{ height: "90%" }}>
             <View
               testID="Pizza-order-screen-header-test-id"
               style={styles.header}
@@ -187,123 +142,87 @@ export const PizzaOrderScreen = (): React.ReactElement => {
               </LinearGradient>
             </View>
 
-            <LottieView
-              source={require("./../assets/lottie-animations/order-to-cart.json")}
-              autoPlay
-              loop
-              style={{ alignSelf: "center" }}
+            <SizeToppingBar
+              setModalFavoriteHidden={setModalFavoriteHidden}
+              state="order"
+              sellingType={sellingType}
+              screenName="PizzaOrder"
             />
-          </View>
-        ) : (
-          <View
-            testID="Pizza-order-screen-container-test-id"
-            style={[styles.container]}
-          >
-            <View style={{ height: "90%" }}>
-              <View
-                testID="Pizza-order-screen-header-test-id"
-                style={styles.header}
-              >
-                 <LinearGradient
-                // Button Linear Gradient
-                colors={
-                  sellingType == "delivery"
-                    ? ["#C6F4E9", "#ffffff"]
-                    : ["#FEE3AC", "#ffffff"]
-                }
-                // style={{ height: "17%" }}
-              >
+            <View
+              testID="Pizza-order-screen-ingrediants-composition-test-id"
+              style={styles.ingrediantComposition}
+            >
+              <IngrediantsComposition />
+            </View>
+            <Pressable
+              testID="Pizza-order-screen-pizza-wrapper"
+              style={styles.pizzaWrapper}
+            >
+              <PizzaCompositionOrder />
+            </Pressable>
 
-                <HomeHeader
-                  showTotal={false}
-                  setModelHiddenAddress={setModelHiddenAddress}
-                  setModalSwitch={setModalSwitch}
+            <View
+              testID="Pizza-order-screen-add-to-basket-test-id"
+              style={styles.addToBasket}
+            >
+              <View style={styles.basketWrapper}>
+                <QuantityCard
+                  sellingType={sellingType}
+                  setMyQuantity={setMyQuantity}
+                  myQuantity={myQuantity}
                 />
-              </LinearGradient>
+                <AppText fontSize={14} fontWeight={400}>
+                  Quantité
+                </AppText>
               </View>
+            </View>
+            <View
+              style={{ height: "24%", justifyContent: "flex-end", bottom: 0 }}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  paddingHorizontal: 15,
+                  bottom: 65,
+                }}
+              >
+                <AppButton
+                  onPress={doAddProductToBasket}
+                  title={"Ajouter au panier"}
+                  color={themeColors.primaryColor}
+                  textColor={
+                    sellingType == "delivery"
+                      ? themeColors.TextColor
+                      : themeColors.TextColor
+                  }
+                  fontSize={16}
+                  fontWeigth={700}
+                  style={[
+                    sellingType == "delivery"
+                      ? {
+                          backgroundColor: themeColors.yellowGold,
+                          borderColor: themeColors.yellowGold,
+                        }
+                      : {
+                          backgroundColor: themeColors.yellowGold,
+                          borderColor: themeColors.yellowGold,
+                        },
+                    styles.addToBasketBtn,
+                  ]}
+                  width="49%"
+                />
 
-              <SizeToppingBar
-                setModalFavoriteHidden={setModalFavoriteHidden}
-                state="order"
-                sellingType={sellingType}
-                screenName="PizzaOrder"
-              />
-              <View
-                testID="Pizza-order-screen-ingrediants-composition-test-id"
-                style={styles.ingrediantComposition}
-              >
-                <IngrediantsComposition />
-              </View>
-              <Pressable
-                testID="Pizza-order-screen-pizza-wrapper"
-                style={styles.pizzaWrapper}
-              >
-                <PizzaCompositionOrder />
-              </Pressable>
-
-              <View
-                testID="Pizza-order-screen-add-to-basket-test-id"
-                style={styles.addToBasket}
-              >
-                <View style={styles.basketWrapper}>
-                  <QuantityCard
-                    sellingType={sellingType}
-                    setMyQuantity={setMyQuantity}
-                    myQuantity={myQuantity}
-                  />
-                  <AppText fontSize={14} fontWeight={400}>
-                    Quantité
-                  </AppText>
-                </View>
-              </View>
-              <View
-                style={{ height: "24%", justifyContent: "flex-end", bottom: 0 }}
-              >
-                <View
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    paddingHorizontal: 15,
-                    bottom: 65,
-                  }}
+                <Pressable
+                  style={styles.btnsauvgarder}
+                  onPress={() => setModalSaveHidden(true)}
                 >
-                  <AppButton
-                    onPress={doAddProductToBasket}
-                    title={"Ajouter au panier"}
-                    color={themeColors.primaryColor}
-                    textColor={
-                      sellingType == "delivery"
-                        ? themeColors.TextColor
-                        : themeColors.TextColor
-                    }
-                    fontSize={16}
-                    fontWeigth={700}
-                    style={[
-                      sellingType == "delivery"
-                        ? {
-                            backgroundColor: themeColors.yellowGold,
-                            borderColor: themeColors.yellowGold,
-                          }
-                        : {
-                            backgroundColor: themeColors.yellowGold,
-                            borderColor: themeColors.yellowGold,
-                          },
-                      styles.addToBasketBtn,
-                    ]}
-                    width="49%"
-                  />
-
-                  <Pressable
-                    style={styles.btnsauvgarder}
-                    onPress={() => setModalSaveHidden(true)}
-                  >
-                    <IconSave name="content-save" size={22} color="white" />
-                  </Pressable>
-                </View>
+                  <IconSave name="content-save" size={22} color="white" />
+                </Pressable>
               </View>
             </View>
           </View>
-        )}
+        </View>
       </View>
 
       <View testID="Pizza-order-screen-modal-saveFavorite-test-id">
@@ -347,20 +266,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
         </Modal>
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
     </View>
   );
 };

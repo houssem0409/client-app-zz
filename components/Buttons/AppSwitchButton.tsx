@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Image, Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Switch, View } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 import IconBox from "react-native-vector-icons/Octicons";

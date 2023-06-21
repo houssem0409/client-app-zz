@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Modal } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 import IconPencil from "react-native-vector-icons/FontAwesome";
 
-import Icon from "react-native-vector-icons/AntDesign";
 import IconBack from "react-native-vector-icons/Entypo";
 
 import { themeColors } from "../utils/Theme/Colors";
@@ -13,9 +12,6 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import Spinner from "react-native-loading-spinner-overlay/lib";
-import { DrawerItemList } from "@react-navigation/drawer";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 
@@ -26,8 +22,9 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
-  const { sellingType, networkError, setNetworkError, setScreenRedirection } =
-    React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -230,20 +227,6 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
           </ScrollView>
         )}
       </View>
-      {/* <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={networkError}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalNotificationHors
-            title="Réseau"
-            message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."
-            setShowModal={setNetworkError}
-          />
-        </Modal>
-      </View> */}
     </View>
   );
 };

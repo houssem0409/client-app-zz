@@ -60,20 +60,6 @@ const ListCommandesHistorique = ({ data }: props) => {
           </View>
         ))
       ) : (
-        // <View>
-        //   <View
-        //     style={{
-        //       width: "100%",
-        //       height: "100%",
-        //       justifyContent: "center",
-        //       alignItems: "center",
-        //       paddingVertical: 60,
-        //     }}
-        //   >
-        //     <Image source={require("./../assets/EmptyList.png")} />
-        //     <AppText>pas de commande en historique </AppText>
-        //   </View>
-        // </View>
         <View>
           <View
             style={{
@@ -84,7 +70,6 @@ const ListCommandesHistorique = ({ data }: props) => {
               paddingVertical: 60,
             }}
           >
-            {/* <Image source={require("./../assets/EmptyList.png")} /> */}
             <AnimatedLottieView
               source={require("./../assets/lottie-animations/EmptyListHistoryAnimated.json")}
               autoPlay
@@ -96,7 +81,7 @@ const ListCommandesHistorique = ({ data }: props) => {
                 justifyContent: "center",
               }}
             />
-            <AppText>pas de commande en route </AppText>
+            <AppText>pas de commandes en historique </AppText>
           </View>
         </View>
       )}

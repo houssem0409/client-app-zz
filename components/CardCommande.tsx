@@ -10,6 +10,7 @@ import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import ModalInvoice from "./modals/ModalInvoice";
+import { orderStatusMessage } from "../utils";
 
 interface CStore {
   currentStore: {
@@ -321,7 +322,7 @@ const CardCommande = ({ orderr }: props) => {
                 }}
               >
                 <AppText fontSize={10} fontWeight={400}>
-                  {orderr?.Status}
+                  {orderStatusMessage(orderr?.Status)}
                 </AppText>
                 <AppText fontSize={10} fontWeight={600}>
                   N°{orderr?.orderNumber}

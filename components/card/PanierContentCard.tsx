@@ -1,9 +1,8 @@
 import { ScrollView, View, StyleSheet } from "react-native";
-import { Product } from "../../utils/mock/PizzaClientDataList";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-import { totalPrice, totalPricePickup } from "../../utils";
+import { totalPrice } from "../../utils";
 import PanierItem from "./PanierItem";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
@@ -51,7 +50,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
           >
             Delivery{" "}
           </AppText>
-        
+
           {deliveryDistance > 7 ? (
             <View
               style={{
@@ -137,15 +136,24 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
               alignItems: "center",
             }}
           >
-            <AppText fontSize={16} fontWeight={600}>
-              {totalPrice(ProductListState, deliveryDistance).split(".")[0]}
-              <AppText fontSize={12} fontWeight={500}>
-                ,
-                {totalPrice(ProductListState, deliveryDistance)
-                  .split(".")[1]
-                  .substring(0, 3)}{" "}
+            {sellingType == "delivery" ? (
+              <AppText fontSize={16} fontWeight={600}>
+                {totalPrice(ProductListState, deliveryDistance).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,
+                  {totalPrice(ProductListState, deliveryDistance)
+                    .split(".")[1]
+                    .substring(0, 3)}{" "}
+                </AppText>
               </AppText>
-            </AppText>
+            ) : (
+              <AppText fontSize={16} fontWeight={600}>
+                {totalPrice(ProductListState).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,{totalPrice(ProductListState).split(".")[1].substring(0, 3)}{" "}
+                </AppText>
+              </AppText>
+            )}
           </View>
           <AppText
             fontSize={10}

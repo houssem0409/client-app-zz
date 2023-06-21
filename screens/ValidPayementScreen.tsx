@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect } from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 import Icon from "react-native-vector-icons/AntDesign";
 import AppText from "../components/Buttons/AppText";
 import { themeColors } from "../utils/Theme/Colors";
@@ -12,7 +12,7 @@ export const ValidPayementScreen = ({ route }) => {
 
   useEffect(() => {
     const timer: ReturnType<typeof setTimeout> = setTimeout(() => {
-      navigation.navigate("Commandes" , {screen : "AcceptedScreen"});
+      navigation.navigate("Commandes", { screen: "AcceptedScreen" });
     }, 3000);
 
     return () => {
@@ -42,12 +42,3 @@ export const ValidPayementScreen = ({ route }) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    height: "100%",
-    width: "100%",
-  },
-});

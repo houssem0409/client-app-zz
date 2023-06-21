@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Pressable,
-} from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -22,7 +18,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 
 interface props {
-  setModelHiddenAddress: (args: boolean) => void;
+  setModelHiddenAddress?: (args: boolean) => void;
   setModalSwitch: (args: boolean) => void;
 }
 
@@ -39,12 +35,9 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
 
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
-  const {
-    sellingType,
-    setNetworkError,
-  } = React.useContext(TodoContext) as TodoContextType;
-
-
+  const { sellingType, setNetworkError } = React.useContext(
+    TodoContext
+  ) as TodoContextType;
 
   const location = useSelector(
     (state: Storage) => state.entities.locationSlice.user
@@ -66,7 +59,6 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     getAddressFromApi(latitude, longitude).then((response) => {
-      
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -141,17 +133,13 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
     }
 
     const location = await Location.getLastKnownPositionAsync({});
-     
+
     return location;
   }
 
   const storelist = useSelector(
     (state: Storage) => state.entities.storeSlice.store
   );
-
-
-
-
 
   const localisationPress = () => {
     if (sellingType == "delivery") {
@@ -171,7 +159,6 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
     return Object.keys(obj).length === 0;
   }
 
-
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
@@ -181,15 +168,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
       {Boolean(stateStatus) ? (
         <View>
           {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
-            <View
-              testID="toggleWrapper-test-id"
-              style={[
-                // sellingType == "delivery"
-                //   ? { backgroundColor: themeColors.quaternary }
-                //   : { backgroundColor: "#FFF0D2" },
-                styles.validCase,
-              ]}
-            >
+            <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
               <View
                 style={{
                   flexDirection: "row",
@@ -263,7 +242,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       }}
                       onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} />
+                      <LocationPin name="location-pin" size={22} color="#159B7B" />
                     </Pressable>
                   </Pressable>
                 ) : (
@@ -331,7 +310,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       }}
                       onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} />
+                      <LocationPin name="location-pin" size={22} color="#159B7B" />
                     </Pressable>
                   </Pressable>
                 )}
@@ -392,7 +371,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                         alignItems: "flex-start",
                       }}
                     >
-                      <LocationPin name="location-pin" size={22} />
+                      <LocationPin name="location-pin" size={22} color="#159B7B" />
                     </View>
                   </Pressable>
                 ) : (
@@ -429,7 +408,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       style={{ height: "100%" }}
                       onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} />
+                      <LocationPin name="location-pin" size={22} color="#159B7B" />
                     </Pressable>
                   </View>
                 )}
@@ -492,7 +471,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                     alignItems: "flex-start",
                   }}
                 >
-                  <LocationPin name="location-pin" size={22} />
+                  <LocationPin name="location-pin" size={22} color=" #159B7B" />
                 </View>
               </Pressable>
             </View>
@@ -560,7 +539,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                 }}
                 onPress={() => localisationPress()}
               >
-                <LocationPin name="location-pin" size={22} />
+                <LocationPin name="location-pin" size={22} color="#159B7B" />
               </Pressable>
             </Pressable>
           )}

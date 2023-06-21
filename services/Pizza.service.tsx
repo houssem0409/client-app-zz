@@ -7,34 +7,24 @@ type DataFromFetchType = {
   content: any;
   error?: { message?: string };
 };
-// Create an AbortController instance
 const controller = new AbortController();
-const { signal } = controller;
 
-// Set a timeout duration
-const timeoutDuration = 5000; // Timeout of 5 seconds
+const timeoutDuration = 5000;
 
-// Start the timeout
 const timeoutId = setTimeout(() => {
-  // Abort the Fetch request when the timeout expires
   controller.abort();
 }, timeoutDuration);
 
-console.log("API +++>", API);
-console.log(API);
 
 export const getPizzaCatalogue = (): Promise<DataFromFetchType> => {
-
   return fetch(`${API}/Pizza/Catalogue`, {
     method: "GET",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
     },
   })
     .then((response: Response) => {
-
       clearTimeout(timeoutId);
       return response.json();
     })
@@ -58,7 +48,6 @@ export const getPizzaBySize = (
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
     },
   })
     .then((response: Response) => {

@@ -1,13 +1,8 @@
 import React from "react";
-
 import { View, StyleSheet, Dimensions, Pressable } from "react-native";
-
 import Modal from "react-native-modal";
-
 import { BlurView } from "@react-native-community/blur";
-
 import IconCard from "../cards/iconCard/IconCard";
-
 import { PopUpButtonPropsType } from "../../utils/interfaces/PopUpButtonPropsType";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
@@ -226,7 +221,7 @@ const styles = StyleSheet.create({
     // marginTop: 20,
     width: "94%",
     paddingHorizontal: 20,
-    paddingVertical : 20
+    paddingVertical: 20,
     // paddingBottom: 20,
   },
   buttonsContainer: {

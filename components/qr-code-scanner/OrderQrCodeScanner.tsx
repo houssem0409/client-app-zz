@@ -8,14 +8,12 @@ import {
   Pressable,
 } from "react-native";
 
-import { NavigationContext } from "@react-navigation/native";
 
 import { BarCodeScanner } from "expo-barcode-scanner";
 
 import IconCard from "../cards/iconCard/IconCard";
 
 import AnimatedLottieView from "lottie-react-native";
-import { useTranslation } from "react-i18next";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
@@ -35,7 +33,7 @@ export default function OrderQrCodeScanner({
     setHasPermission(status === "granted");
   };
 
-  const handleBarCodeScanned = ({ type, data }) => {
+  const handleBarCodeScanned = ({  data }) => {
     if (!data && !data.length) {
       return;
     }
@@ -44,9 +42,7 @@ export default function OrderQrCodeScanner({
 
 
 
-  const navigation = React.useContext(NavigationContext);
 
-  const { t } = useTranslation();
 
   const handleBackIconPress = () => {
     if (!setScanQrForPickUp) return;

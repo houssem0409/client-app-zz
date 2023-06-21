@@ -1,4 +1,4 @@
-import {  Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import AppText from "../Buttons/AppText";
 
 import React from "react";
@@ -36,7 +36,6 @@ const PanierHeader = ({ title }: any) => {
         borderBottomWidth: 0.2,
       }}
     >
-   
       <View
         style={{
           height: "100%",
@@ -83,7 +82,6 @@ const PanierHeader = ({ title }: any) => {
                     ,{convertToShortNumber(sold).split(".")[1].substring(0, 3)}{" "}
                   </AppText>
                 </AppText>
-                // convertToShortNumber(sold)
               )}
             </AppText>
             <AppText

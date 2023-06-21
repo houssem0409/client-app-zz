@@ -29,9 +29,7 @@ function AppPhoneNumberInput({
   style = {},
   onSubmitEditing,
   returnKeyType = "go",
-  withDarkTheme = false,
   isDarkKeybord = false,
-  testID,
 }: AppPhoneNumberInputProps) {
   const [textInputColor, updateTextInputColor] = React.useState({
     selected: false,

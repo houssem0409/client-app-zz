@@ -1,14 +1,8 @@
 import { NavigationContext } from "@react-navigation/native";
-import { toUpper } from "lodash";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Image, Pressable, Text, View, StyleSheet } from "react-native";
-import { useSelector } from "react-redux";
-import { getOrderHistoryById } from "../../services/Order.service";
 import { orderStatusMessage } from "../../utils";
-import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import Pizza from "../../utils/interfaces/Pizza";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import socket from "../../utils/socket/socket";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
@@ -75,9 +69,7 @@ const OrderAcceptedCard = ({ order , LastStatus }: COrder) => {
           {orderStatusMessage(LastStatus?.status)}
         </AppText>
       </View>
-      {/* <View style={{ marginLeft : "8%"}}>
-        <AppText fontSize={14} fontWeight={400} >Order N° {order?.order?.Order?.orderNumber}</AppText>
-      </View> */}
+     
       <View style={styles.OrderAcceptedAddress}>
         {order?.order?.Order.OrderType == "delivery" ? (
           <View>

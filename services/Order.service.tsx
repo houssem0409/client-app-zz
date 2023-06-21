@@ -36,7 +36,7 @@ export const addOrder = (
       return response.json();
     })
     .catch((error: Error) => {
-      console.log("errroooooooooooo", error);
+      console.log("error", error);
       return {
         success: false,
         message: "problème de connexion ! ",

@@ -5,37 +5,23 @@ import IconBack from "react-native-vector-icons/Entypo";
 
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
-import { getProfileInfo } from "../services/User.service";
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import Spinner from "react-native-loading-spinner-overlay/lib";
 import IconRight from "react-native-vector-icons/Entypo";
-import { useSelector, useStore } from "react-redux";
-import { Store } from "redux";
+import { useSelector } from "react-redux";
 import ModalDisconnect from "../components/modals/ModalDisconnect";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
-import { useRoute } from "@react-navigation/native";
 
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
-  const [profileInfo, setProfileInfo] = useState({
-    FullName: "",
-    phoneNumber: "",
-    Email: "",
-    adresses: [],
-  });
+
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [modalDisconnect, setModalDisconnect] = useState(false);
   const isFocused = useIsFocused();
-  const {
-    sellingType,
-  } = React.useContext(TodoContext) as TodoContextType;
-
-
-
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
 
   const disconnectClick = async () => {
     setModalDisconnect(true);
@@ -44,8 +30,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
-  useEffect(() => {
-  }, [isFocused]);
+  useEffect(() => {}, [isFocused]);
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
@@ -105,7 +90,6 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
             </AppText>
           </View>
           <Pressable
-            onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
             style={{
               height: 60,
               width: "100%",

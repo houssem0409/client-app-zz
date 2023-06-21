@@ -11,12 +11,10 @@ import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { Animated } from "react-native";
 
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import ModalFavorite from "../modals/ModalFavorite";
 import ModalChooseStore from "../modals/ModalChooseStore";
 
 interface props {
@@ -38,42 +36,12 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
   const {
-    setSellingType,
     sellingType,
-    toggleValue,
-    setToggleValue,
-    networkError,
     setNetworkError,
-    screenRedirection,
     setScreenRedirection,
   } = React.useContext(TodoContext) as TodoContextType;
 
-  const [isOn, setIsOn] = useState(false);
-  const translateX = new Animated.Value(toggleValue ? 15 : -15);
 
-  const toggleSwitch = () => {
-    if (orderState.length > 0) {
-      setModalSwitch(true);
-      // setToggleValue((current) => !toggleValue);
-    } else {
-      setIsOn(!isOn);
-      Animated.spring(translateX, {
-        toValue: !toggleValue ? -15 : 15,
-        useNativeDriver: true,
-      }).start();
-      if (sellingType == "delivery") {
-        setSellingType("pickup");
-        setToggleValue(!toggleValue);
-        navigation.navigate("PizzaStore");
-      } else {
-        setSellingType("delivery");
-        setToggleValue(!toggleValue);
-        navigation.navigate("Home");
-      }
-    }
-  };
-  const delivery: string = "Delivery";
-  const pickup: string = "Pickup";
   const location = useSelector(
     (state: Storage) => state.entities.locationSlice.user
   );
@@ -144,7 +112,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-
         getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
         try {
           store.dispatch({
@@ -178,25 +145,11 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.storeSlice.store
   );
 
-  const orderState = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
-  );
-
-  const pencilEditClick = () => {
-    if (sellingType == "delivery") {
-      setModelHiddenAddress(true);
-    } else {
-      navigation.navigate("PizzaStore");
-    }
-  };
-
   const localisationPress = () => {
     if (sellingType == "delivery") {
       setModelHiddenAddress(true);
     } else {
-      // HERE
       setShowModalInfo(true);
-      // navigation.navigate("PizzaStore");
     }
   };
   const isFocused = useIsFocused();
@@ -212,27 +165,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     return Object.keys(obj).length === 0;
   }
 
-  const togglePickupDelivery = () => {
-    if (orderState.length > 0) {
-      setModalSwitch(true);
-      // setToggleValue((current) => !toggleValue);
-    } else {
-      setToggleValue((current) => !toggleValue);
-
-      if (!toggleValue) {
-        navigation.navigate("PizzaStore");
-        setSellingType("pickup");
-      } else {
-        navigation.navigate("Home");
-        setSellingType("delivery");
-      }
-      setIsOn(!isOn);
-      Animated.spring(translateX, {
-        toValue: isOn ? -25 : 25,
-        useNativeDriver: true,
-      }).start();
-    }
-  };
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );

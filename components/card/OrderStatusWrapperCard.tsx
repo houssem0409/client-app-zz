@@ -68,6 +68,10 @@ const OrderStatusWrapperCard = ({
     date: "",
     status: "",
   });
+  const [taken, setTaken] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product.order
@@ -101,7 +105,8 @@ const OrderStatusWrapperCard = ({
             setRedayStatus,
             setNotAssignedStatus,
             setDelivered,
-            setRejected
+            setRejected,
+            setTaken
           );
         }
       })
@@ -126,11 +131,9 @@ const OrderStatusWrapperCard = ({
             setRedayStatus,
             setNotAssignedStatus,
             setDelivered,
-            setRejected
+            setRejected,
+            setTaken
           );
-          /****************************************** */
-
-          /************************************************************* */
         }
       });
     } else {
@@ -188,7 +191,7 @@ const OrderStatusWrapperCard = ({
                 </View>
               </View>
             </View>
-          ) : (
+          ) : state?.Order?.OrderType == "delivery" ? (
             <View style={styles.OrderStatusView}>
               <View
                 style={{
@@ -608,7 +611,14 @@ const OrderStatusWrapperCard = ({
                       flexDirection: "row",
                     }}
                   >
-                    <View style={{ width: "40%", backgroundColor: "white" }}>
+                    <View
+                      style={[
+                        !Boolean(verifyAssignedStatus(assigned, LastStatus))
+                          ? { opacity: 0.4 }
+                          : { opacity: 1 },
+                        { width: "40%", backgroundColor: "white" },
+                      ]}
+                    >
                       <SVGImgAccepted style={{ alignSelf: "center" }} />
                     </View>
                     <View
@@ -859,6 +869,463 @@ const OrderStatusWrapperCard = ({
                                 delivered?.date,
                                 "DD/MM/YYYY HH:mm:ss"
                               ).format("HH:mm")}
+                        </AppText>
+                      ) : (
+                        <Text style={styles.OrderStatusActiveTimeText}></Text>
+                      )}
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+          ) : (
+            <View style={styles.OrderStatusView}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  height: "100%",
+                }}
+              >
+                <View
+                  style={{
+                    height: "100%",
+                    width: "15%",
+                    justifyContent: "flex-start",
+                  }}
+                >
+                  <View
+                    style={{
+                      position: "absolute",
+                      zIndex: 1,
+                      height: "90%",
+                      alignSelf: "center",
+                    }}
+                  >
+                    <DashedLine
+                      dashLength={15}
+                      dashThickness={2}
+                      dashGap={5}
+                      dashColor="#159B7B"
+                      axis="vertical"
+                      style={{
+                        height: "33%",
+
+                        alignSelf: "center",
+                        marginVertical: 5,
+                      }}
+                    />
+
+                    {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                      <DashedLine
+                        dashLength={15}
+                        dashThickness={2}
+                        dashGap={5}
+                        dashColor="#159B7B"
+                        axis="vertical"
+                        style={{
+                          height: "33%",
+
+                          alignSelf: "center",
+                          marginVertical: 5,
+                        }}
+                      />
+                    ) : (
+                      <DashedLine
+                        dashLength={15}
+                        dashThickness={2}
+                        dashGap={5}
+                        dashColor="#e1e1e1"
+                        axis="vertical"
+                        style={{
+                          height: "33%",
+
+                          alignSelf: "center",
+                          marginVertical: 5,
+                        }}
+                      />
+                    )}
+                    {verifyReadyStatus(readyStatus, LastStatus) ? (
+                      <DashedLine
+                        dashLength={15}
+                        dashThickness={2}
+                        dashGap={5}
+                        dashColor="#159B7B"
+                        axis="vertical"
+                        style={{
+                          height: "33%",
+
+                          alignSelf: "center",
+                          marginVertical: 5,
+                        }}
+                      />
+                    ) : (
+                      <DashedLine
+                        dashLength={15}
+                        dashThickness={2}
+                        dashGap={5}
+                        dashColor="#e1e1e1"
+                        axis="vertical"
+                        style={{
+                          height: "33%",
+
+                          alignSelf: "center",
+                          marginVertical: 5,
+                        }}
+                      />
+                    )}
+                  </View>
+
+                  <View
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      position: "absolute",
+                      zIndex: 1,
+                    }}
+                  >
+                    {notAssigned?.status != "" ? (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#159B7B",
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Image
+                          style={{
+                            height: "70%",
+                            width: "70%",
+                            resizeMode: "contain",
+                          }}
+                          source={require("./../../assets/CheckedImage.png")}
+                        />
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#fff",
+                          borderRadius: 500,
+                          borderColor: "#159B7B",
+                          borderWidth: 2,
+                        }}
+                      ></View>
+                    )}
+
+                    {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#159B7B",
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Image
+                          style={{
+                            height: "70%",
+                            width: "70%",
+                            resizeMode: "contain",
+                          }}
+                          source={require("./../../assets/CheckedImage.png")}
+                        />
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#fff",
+                          borderRadius: 500,
+                          borderColor: "#159B7B",
+                          borderWidth: 2,
+                        }}
+                      ></View>
+                    )}
+
+                    {verifyReadyStatus(readyStatus, LastStatus) ? (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#159B7B",
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Image
+                          style={{
+                            height: "70%",
+                            width: "70%",
+                            resizeMode: "contain",
+                          }}
+                          source={require("./../../assets/CheckedImage.png")}
+                        />
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#fff",
+                          borderRadius: 500,
+                          borderColor: "#159B7B",
+                          borderWidth: 2,
+                        }}
+                      ></View>
+                    )}
+
+                    {Boolean(taken) &&
+                    toUpper(LastStatus.status) == toUpper(OrderStatus.TAKEN) ? (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#159B7B",
+                          borderRadius: 500,
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Image
+                          style={{
+                            height: "70%",
+                            width: "70%",
+                            resizeMode: "contain",
+                          }}
+                          source={require("./../../assets/CheckedImage.png")}
+                        />
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          height: 30,
+                          width: 30,
+                          backgroundColor: "#fff",
+                          borderRadius: 500,
+                          borderColor: "#159B7B",
+                          borderWidth: 2,
+                        }}
+                      ></View>
+                    )}
+                  </View>
+                </View>
+                <View
+                  style={{
+                    width: "85%",
+                    height: "100%",
+                    paddingVertical: 15,
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <View
+                    style={{
+                      width: "100%",
+                      backgroundColor: "white",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <View style={{ width: "40%", backgroundColor: "white" }}>
+                      <SVGImgPlaced style={{ alignSelf: "center" }} />
+                    </View>
+                    <View style={{ width: "60%", backgroundColor: "#fff" }}>
+                      <AppText fontSize={12} fontWeight={700} color="black">
+                        COMMANDE PLACEE
+                      </AppText>
+                      <AppText fontSize={12} fontWeight={500} color="gray">
+                        Nous Avons Récu Votre Commande Avec Succès
+                      </AppText>
+                      {notAssigned?.status != "" ? (
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          color="#159B7B"
+                          style={styles.OrderStatusActiveTimeText}
+                        >
+                          {moment(
+                            notAssigned?.date,
+                            "DD/MM/YYYY HH:mm:ss"
+                          ).format("HH:mm") == "Invalid date"
+                            ? "-- : --"
+                            : moment(
+                                notAssigned?.date,
+                                "DD/MM/YYYY HH:mm:ss"
+                              ).format("HH:mm")}
+                        </AppText>
+                      ) : (
+                        <Text style={styles.OrderStatusActiveTimeText}></Text>
+                      )}
+                    </View>
+                  </View>
+
+                  <View
+                    style={{
+                      width: "100%",
+                      backgroundColor: "white",
+                      flexDirection: "row",
+                    }}
+                  >
+                    <View
+                      style={[
+                        !Boolean(
+                          verifyConfirmedStatus(confirmedStatus, LastStatus)
+                        )
+                          ? { opacity: 0.4 }
+                          : { opacity: 1 },
+                        { width: "40%", backgroundColor: "white" },
+                      ]}
+                    >
+                      <SVGImgConfirmed style={{ alignSelf: "center" }} />
+                    </View>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "flex-end",
+                      }}
+                    >
+                      <AppText fontSize={12} fontWeight={700} color="black">
+                        EN COURS DE PREPARATION
+                      </AppText>
+                      <AppText fontSize={12} fontWeight={500} color="gray">
+                        Votre Pizza est en cours de preparation
+                      </AppText>
+                      {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          color="#159B7B"
+                          style={styles.OrderStatusActiveTimeText}
+                        >
+                          {moment(
+                            confirmedStatus?.date,
+                            "DD/MM/YYYY HH:mm:ss"
+                          ).format("HH:mm") == "Invalid date"
+                            ? "-- : --"
+                            : moment(
+                                confirmedStatus?.date,
+                                "DD/MM/YYYY HH:mm:ss"
+                              ).format("HH:mm")}
+                        </AppText>
+                      ) : (
+                        <Text style={styles.OrderStatusActiveTimeText}></Text>
+                      )}
+                    </View>
+                  </View>
+                  <View
+                    style={{
+                      width: "100%",
+                      backgroundColor: "white",
+                      flexDirection: "row",
+                    }}
+                  >
+                    <View
+                      style={[
+                        !Boolean(verifyReadyStatus(readyStatus, LastStatus))
+                          ? { opacity: 0.4 }
+                          : { opacity: 1 },
+                        {
+                          width: "40%",
+                          backgroundColor: "white",
+                          justifyContent: "center",
+                        },
+                      ]}
+                    >
+                      <SVGImgReady style={{ alignSelf: "center" }} />
+                    </View>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "flex-end",
+                      }}
+                    >
+                      <AppText fontSize={12} fontWeight={700} color="black">
+                        PRETE
+                      </AppText>
+                      <AppText fontSize={12} fontWeight={500} color="gray">
+                        Votre Pizza est Prete
+                      </AppText>
+                      {verifyReadyStatus(readyStatus, LastStatus) ? (
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          color="#159B7B"
+                          style={styles.OrderStatusActiveTimeText}
+                        >
+                          {moment(
+                            readyStatus?.date,
+                            "DD/MM/YYYY HH:mm:ss"
+                          ).format("HH:mm") == "Invalid date"
+                            ? "-- : --"
+                            : moment(
+                                readyStatus?.date,
+                                "DD/MM/YYYY HH:mm:ss"
+                              ).format("HH:mm")}
+                        </AppText>
+                      ) : (
+                        <Text style={styles.OrderStatusActiveTimeText}></Text>
+                      )}
+                    </View>
+                  </View>
+
+                  <View
+                    style={{
+                      width: "100%",
+                      backgroundColor: "white",
+                      flexDirection: "row",
+                      justifyContent: "flex-end",
+                    }}
+                  >
+                    <View
+                      style={[
+                        !Boolean(taken) ? { opacity: 0.4 } : { opacity: 1 },
+                        { width: "40%", backgroundColor: "white" },
+                      ]}
+                    >
+                      <SVGImgDelivered
+                        fontSize={10}
+                        style={{ alignSelf: "center" }}
+                      />
+                    </View>
+                    <View
+                      style={{
+                        width: "60%",
+                        backgroundColor: "#fff",
+                        justifyContent: "flex-end",
+                      }}
+                    >
+                      <AppText fontSize={12} fontWeight={700} color="black">
+                        iMPORTER
+                      </AppText>
+                      <AppText fontSize={12} fontWeight={500} color="gray">
+                        Bon Appetit
+                      </AppText>
+                      {Boolean(taken?.status) ? (
+                        <AppText
+                          fontSize={14}
+                          fontWeight={600}
+                          color="#159B7B"
+                          style={styles.OrderStatusActiveTimeText}
+                        >
+                          {moment(taken?.date, "DD/MM/YYYY HH:mm:ss").format(
+                            "HH:mm"
+                          ) == "Invalid date"
+                            ? "-- : --"
+                            : moment(taken?.date, "DD/MM/YYYY HH:mm:ss").format(
+                                "HH:mm"
+                              )}
                         </AppText>
                       ) : (
                         <Text style={styles.OrderStatusActiveTimeText}></Text>

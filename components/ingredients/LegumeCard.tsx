@@ -1,14 +1,13 @@
-import React, { useEffect } from "react";
-import { Text, StyleSheet, View, Image } from "react-native";
+import React from "react";
+import {  StyleSheet, View, Image } from "react-native";
 
 import { Dimensions } from "react-native";
 import { getIngrediantImage } from "../../utils";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
-import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
-import { useSelector, useStore } from "react-redux";
+import {  useStore } from "react-redux";
 import MinusImg from "./../../assets/MinusIconVegetables.svg";
 import PlusImg from "./../../assets/PlusIconVegetables.svg";
 import { Store } from "redux";
@@ -48,10 +47,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
-  const state = useSelector(
-    (state: Storage) => state?.entities?.basketSlice?.product
-  );
-  useEffect(() => {}, [props, state]);
+
   return (
    
     <View>

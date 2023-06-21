@@ -9,7 +9,6 @@ import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
 import { useSelector, useStore } from "react-redux";
 import * as navigationRef from "./../navigationRef";
-// import { Audio } from "expo-av";
 
 import { Store } from "redux";
 import { ProfileEditScreen } from "../screens/ProfileEditScreen";
@@ -53,16 +52,6 @@ const AppNavigator = ({ initialRoute }: prop) => {
     }
   });
 
-  // const playNotificationSound = async () => {
-  //   try {
-  //     const soundObject = new Audio.Sound();
-  //     await soundObject.loadAsync(require("./../assets/sound/tortiou2.mp3"));
-  //     await soundObject.playAsync();
-
-  //   } catch (error) {
-  //     console.error("Error playing notification sound:", error);
-  //   }
-  // };
   const trackOrder = (orderr: any) => {
     try {
       const order = { Order: orderr, Orderline: orderr.orderLine[0] };

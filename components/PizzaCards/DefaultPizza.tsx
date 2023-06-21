@@ -1,6 +1,5 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
-// import SVGImg from "./../assets/pizza.svg";
 import { getpizzaImage } from "../../utils";
 import AppText from "../Buttons/AppText";
 
@@ -16,16 +15,14 @@ const DefaultPizza = ({ pizzaName }: props) => {
           style={{ height: "90%", width: "100%", resizeMode: "contain" }}
           source={getpizzaImage(pizzaName)}
         />
-         <AppText
-            fontSize={14}
-            fontWeight={400}
-            style={{ textAlign: "center" , height : "15%" , marginBottom : 5 }}
-          >
-            Pizza{" "}
-            {pizzaName == "PZZ_Start"
-              ? "Personaliser"
-              : pizzaName.substring(4)}
-          </AppText>
+        <AppText
+          fontSize={14}
+          fontWeight={400}
+          style={{ textAlign: "center", height: "15%", marginBottom: 5 }}
+        >
+          Pizza{" "}
+          {pizzaName == "PZZ_Start" ? "Personaliser" : pizzaName.substring(4)}
+        </AppText>
       </View>
     </View>
   );

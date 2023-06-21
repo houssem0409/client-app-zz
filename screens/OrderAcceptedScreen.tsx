@@ -20,6 +20,7 @@ import socket from "../utils/socket/socket";
 import { toUpper } from "lodash";
 import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
+import ModalInvoice from "../components/modals/ModalInvoice";
 interface CStatus {
   date: string;
   status: string;
@@ -166,6 +167,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
         LastStatus?.status.toUpperCase() != OrderStatus.PICKED.toUpperCase() &&
         LastStatus?.status.toUpperCase() !=
           OrderStatus.DELIVERED.toUpperCase() &&
+          LastStatus?.status.toUpperCase() !=
+          OrderStatus.TAKEN.toUpperCase() &&
         LastStatus?.status.toUpperCase() !=
           OrderStatus.CANCELED.toUpperCase() ? (
           <Pressable onPress={cancelOrder}>
@@ -194,7 +197,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-            <Facture order={state} setModalHidden={setModalHidden} />
+            <ModalInvoice order={state} setModalHidden={setModalHidden} />
           </View>
         </Modal>
       </View>

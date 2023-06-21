@@ -42,7 +42,7 @@ export function totalPriceInHeaderNumber(ProductListState: Product[]) {
     return 0.0;
   }
 }
-export function totalPrice(ProductListState: Pizza[], deliveryDistance: any) {
+export function totalPrice(ProductListState: Pizza[], deliveryDistance?: any) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
     let totalPizza: number = prod?.doughPrice;
@@ -55,10 +55,15 @@ export function totalPrice(ProductListState: Pizza[], deliveryDistance: any) {
     }
     total = total + totalPizza;
   });
-  if (deliveryDistance > 7) {
-    return (total + 7).toFixed(3);
-  } else {
-    return (total + 3).toFixed(3);
+  if(Boolean(deliveryDistance)){
+
+    if (deliveryDistance > 7) {
+      return (total + 7).toFixed(3);
+    } else {
+      return (total + 3).toFixed(3);
+    }
+  }else {
+    return total.toFixed(3)
   }
 }
 
@@ -416,6 +421,8 @@ interface propsTrack {
   setNotAssignedStatus: (args: object) => void;
   setDelivered: (args: object) => void;
   setRejected: (args: object) => void;
+  setTaken: (args: object) => void;
+
 }
 export const doSetStatusTrack = (
   status,
@@ -427,7 +434,8 @@ export const doSetStatusTrack = (
   setRedayStatus,
   setNotAssignedStatus,
   setDelivered,
-  setRejected
+  setRejected,
+  setTaken
 ) => {
   if (status.length > 0) {
     setLastStatus(status.slice(-1)[0]);
@@ -522,6 +530,17 @@ export const doSetStatusTrack = (
         .slice(-1)[0]
     );
   }
+  if (
+    status
+      .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.TAKEN))
+      .slice(-1)[0] != "undefined"
+  ) {
+    setTaken(
+      status
+        .filter((obj) => toUpper(obj.status) == toUpper(OrderStatus.TAKEN))
+        .slice(-1)[0]
+    );
+  }
 };
 
 export const progressPercent = (LastStatus) => {
@@ -542,3 +561,22 @@ export const progressPercent = (LastStatus) => {
       return null;
   }
 };
+
+export const progressPercentPickup = (LastStatus) => {
+  switch (LastStatus?.status) {
+    case OrderStatus.NOTASSIGNED:
+      return 0;
+    case OrderStatus.ASSIGNED:
+      return ;
+    case OrderStatus.CONFIRMED:
+      return 0.33;
+    case OrderStatus.READY:
+      return 0.66;
+    case OrderStatus.PICKED:
+      return ;
+    case OrderStatus.DELIVERED:
+      return 1;
+    default:
+      return null;
+  }
+}

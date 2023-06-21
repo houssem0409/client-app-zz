@@ -1,11 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  ProgressBarAndroid,
-  Text,
-  View,
-  StyleSheet,
-  Image,
-} from "react-native";
+import { View, StyleSheet, Modal, Pressable } from "react-native";
 import IconInvoice from "react-native-vector-icons/Entypo";
 import OrderPlacedImageSmall from "../../assets/OrderPlacedImageSmall.svg";
 import OrderAcceptedImageSmall from "../../assets/OrderAcceptedImageSmall.svg";
@@ -18,15 +12,13 @@ import { useIsFocused } from "@react-navigation/native";
 import {
   doSetStatusTrack,
   progressPercent,
+  progressPercentPickup,
   verifyAssignedStatus,
   verifyConfirmedStatus,
-  verifyDeliveredStatus,
   verifyPickedStatus,
   verifyReadyStatus,
 } from "../../utils";
-import { useSelector } from "react-redux";
-import { LinearProgress } from "react-native-elements";
-import { ProgressBar, MD3Colors } from "react-native-paper";
+import { ProgressBar } from "react-native-paper";
 
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { getOrderHistoryById } from "../../services/Order.service";
@@ -34,11 +26,18 @@ import socket from "../../utils/socket/socket";
 import moment from "moment";
 import AnimatedLottieView from "lottie-react-native";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
+import { take, toUpper } from "lodash";
+import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import ModalInvoice from "../modals/ModalInvoice";
+import ModalInvoiceFullScreen from "../modals/ModalInvoiceFullScreen";
 interface CStatus {
   date: string;
   status: string;
 }
 const QuickAccessTrack = ({ order }: any) => {
+  const [showModalInvoice, setShowModalInvoice] = useState(false);
+  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
+
   const [loading, setLoading] = useState(true);
 
   const [LastStatus, setLastStatus] = useState<CStatus>({
@@ -80,6 +79,10 @@ const QuickAccessTrack = ({ order }: any) => {
     date: "",
     status: "",
   });
+  const [taken, setTaken] = useState<CStatus>({
+    date: "",
+    status: "",
+  });
 
   const doGetOrderHistoryById = async () => {
     setLoading(true);
@@ -89,6 +92,7 @@ const QuickAccessTrack = ({ order }: any) => {
       .then((response) => {
         if (response.status == 500) {
           setLoading(false);
+          setNetworkError(true);
           console.log("network error");
           return;
         }
@@ -110,7 +114,8 @@ const QuickAccessTrack = ({ order }: any) => {
             setRedayStatus,
             setNotAssignedStatus,
             setDelivered,
-            setRejected
+            setRejected,
+            setTaken
           );
         }
       })
@@ -125,11 +130,7 @@ const QuickAccessTrack = ({ order }: any) => {
 
     if (isFocused) {
       socket.on("OrderStatusHistoryUpdate", (data) => {
-        console.log(data.orderId == order?.id);
-
         if (data.orderId == order?.id) {
-          console.log("data.orderId == order?.id", data.orderId, order?.id);
-
           doSetStatusTrack(
             data.status,
             setLastStatus,
@@ -140,7 +141,8 @@ const QuickAccessTrack = ({ order }: any) => {
             setRedayStatus,
             setNotAssignedStatus,
             setDelivered,
-            setRejected
+            setRejected,
+            setTaken
           );
         }
       });
@@ -148,6 +150,8 @@ const QuickAccessTrack = ({ order }: any) => {
       return;
     }
   }, [isFocused]);
+  const orderr = { order: { Order: order, Orderline: order.orderLine[0] } };
+
   const renderedJSX = useMemo(() => {
     return (
       <View
@@ -191,7 +195,7 @@ const QuickAccessTrack = ({ order }: any) => {
               speed={3}
             />
           </View>
-        ) : (
+        ) : order?.OrderType == "delivery" ? (
           <View
             style={[
               LastStatus.status == OrderStatus.DELIVERED
@@ -223,27 +227,40 @@ const QuickAccessTrack = ({ order }: any) => {
               }}
             >
               <AppText
-                color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                color={
+                  LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                }
                 fontSize={10}
                 fontWeight={700}
               >
                 ORDER N° {order?.orderNumber}
               </AppText>
-              <View style={{ flexDirection: "row" }}>
+              <Pressable
+                style={{ flexDirection: "row" }}
+                onPress={() => {
+                  setShowModalInvoice(true);
+                }}
+              >
                 <View style={{ marginHorizontal: 5 }}>
                   <IconInvoice
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     name="text-document"
                   />
                 </View>
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   fontSize={10}
                   fontWeight={700}
                 >
                   Facture
                 </AppText>
-              </View>
+              </Pressable>
             </View>
             <View
               style={{
@@ -254,14 +271,11 @@ const QuickAccessTrack = ({ order }: any) => {
             >
               <View style={{ justifyContent: "flex-end" }}>
                 <OrderPlacedImageSmall />
-                {/* <View style={{ height: 60, width: "15%" }}>
-                  <Image
-                    source={require("./../../assets/TrackSmallImages/Step1.png")}
-                    style={{ resizeMode: "contain" , height : "100%" , width : "100%" }}
-                  />
-                </View> */}
+
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   style={{ marginTop: 5 }}
                   fontSize={7}
                   fontWeight={700}
@@ -270,16 +284,18 @@ const QuickAccessTrack = ({ order }: any) => {
                 </AppText>
               </View>
               <View style={{ justifyContent: "flex-end" }}>
-                <OrderAcceptedImageSmall />
-                {/* <View style={{ backgroundColor : "pink" }}>
-                  <Image
-                    source={require("./../../assets/TrackSmallImages/Step1.png")}
-                    style={{ resizeMode: "contain" , height : "50%" , width : "100%" }}
-                  />
-                </View> */}
+                <OrderAcceptedImageSmall
+                  style={[
+                    verifyAssignedStatus(assigned, LastStatus)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
 
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   style={{ marginTop: 5 }}
                   fontSize={7}
                   fontWeight={700}
@@ -288,16 +304,18 @@ const QuickAccessTrack = ({ order }: any) => {
                 </AppText>
               </View>
               <View style={{ justifyContent: "flex-end" }}>
-                <OrderConfirmedImageSmall />
-                {/* <View style={{ height: 60, width: "15%" }}>
-                  <Image
-                    source={require("./../../assets/TrackSmallImages/Step1.png")}
-                    style={{ resizeMode: "contain" , height : "100%" , width : "100%" }}
-                  />
-                </View> */}
+                <OrderConfirmedImageSmall
+                  style={[
+                    verifyConfirmedStatus(confirmedStatus, LastStatus)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
 
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   style={{ marginTop: 5 }}
                   fontSize={7}
                   fontWeight={700}
@@ -306,15 +324,18 @@ const QuickAccessTrack = ({ order }: any) => {
                 </AppText>
               </View>
               <View style={{ justifyContent: "flex-end" }}>
-                <OrderReadyImageSmall />
-                {/* <View style={{ height: 60, width: "15%" }}>
-                  <Image
-                    source={require("./../../assets/TrackSmallImages/Step1.png")}
-                    style={{ resizeMode: "contain" , height : "100%" , width : "100%" }}
-                  />
-                </View> */}
+                <OrderReadyImageSmall
+                  style={[
+                    verifyReadyStatus(readyStatus, LastStatus)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
+
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   style={{ marginTop: 5 }}
                   fontSize={7}
                   fontWeight={700}
@@ -323,16 +344,18 @@ const QuickAccessTrack = ({ order }: any) => {
                 </AppText>
               </View>
               <View style={{ justifyContent: "flex-end" }}>
-                <OrderPickedImageSmall />
-                {/* <View style={{ height: 40, width: 40 }}>
-                  <Image
-                    source={require("./../../assets/TrackSmallImages/Step1.png")}
-                    style={{ resizeMode: "contain" }}
-                  />
-                </View> */}
+                <OrderPickedImageSmall
+                  style={[
+                    verifyPickedStatus(pickedUp, LastStatus)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
 
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   style={{ marginTop: 5 }}
                   fontSize={7}
                   fontWeight={700}
@@ -341,16 +364,18 @@ const QuickAccessTrack = ({ order }: any) => {
                 </AppText>
               </View>
               <View style={{ justifyContent: "flex-end" }}>
-                {/* <View style={{ height: 40, width: 40 }}>
-                  <Image
-                    source={require("./../../assets/TrackSmallImages/Step1.png")}
-                    style={{ resizeMode: "contain" }}
-                  />
-                </View> */}
-
-                <OrderDeliveredImageSmall />
+                <OrderDeliveredImageSmall
+                  style={[
+                    Boolean(delivered) &&
+                    toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
                 <AppText
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
+                  }
                   style={{ marginTop: 5 }}
                   fontSize={7}
                   fontWeight={700}
@@ -375,7 +400,11 @@ const QuickAccessTrack = ({ order }: any) => {
                       ? progressPercent(LastStatus)
                       : 0
                   }
-                  color={ LastStatus.status == OrderStatus.DELIVERED ? "#20F3C1" : "#159B7B"}
+                  color={
+                    LastStatus.status == OrderStatus.DELIVERED
+                      ? "#20F3C1"
+                      : "#159B7B"
+                  }
                 />
               </View>
               <View
@@ -387,7 +416,11 @@ const QuickAccessTrack = ({ order }: any) => {
               >
                 {notAssigned?.status != "" ? (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -401,7 +434,11 @@ const QuickAccessTrack = ({ order }: any) => {
                   </AppText>
                 ) : (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -410,7 +447,11 @@ const QuickAccessTrack = ({ order }: any) => {
                 )}
                 {verifyAssignedStatus(assigned, LastStatus) ? (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -424,7 +465,11 @@ const QuickAccessTrack = ({ order }: any) => {
                   </AppText>
                 ) : (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -433,7 +478,11 @@ const QuickAccessTrack = ({ order }: any) => {
                 )}
                 {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -449,7 +498,11 @@ const QuickAccessTrack = ({ order }: any) => {
                   </AppText>
                 ) : (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -458,7 +511,11 @@ const QuickAccessTrack = ({ order }: any) => {
                 )}
                 {verifyReadyStatus(readyStatus, LastStatus) ? (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -472,7 +529,11 @@ const QuickAccessTrack = ({ order }: any) => {
                   </AppText>
                 ) : (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -481,7 +542,11 @@ const QuickAccessTrack = ({ order }: any) => {
                 )}
                 {verifyPickedStatus(pickedUp, LastStatus) ? (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -495,16 +560,25 @@ const QuickAccessTrack = ({ order }: any) => {
                   </AppText>
                 ) : (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
                     --:--
                   </AppText>
                 )}
-                {Boolean(delivered) && LastStatus?.status == OrderStatus.DELIVERED ? (
+                {Boolean(delivered) &&
+                LastStatus?.status == OrderStatus.DELIVERED ? (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -518,7 +592,336 @@ const QuickAccessTrack = ({ order }: any) => {
                   </AppText>
                 ) : (
                   <AppText
-                    color={ LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+              </View>
+            </View>
+          </View>
+        ) : (
+          <View
+            style={[
+              toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                ? { backgroundColor: "#159B7B" }
+                : { backgroundColor: "#FEBF3F" },
+              {
+                height: "70%",
+
+                borderRadius: 8,
+                shadowColor: "#000",
+                shadowOffset: {
+                  width: 0,
+                  height: 4,
+                },
+                shadowOpacity: 0.2,
+                shadowRadius: 16,
+              },
+            ]}
+          >
+            <View
+              style={{
+                padding: 5,
+                paddingTop: 15,
+                flexDirection: "row",
+                justifyContent: "space-between",
+                paddingHorizontal: 35,
+                borderTopRightRadius: 8,
+                borderTopLeftRadius: 8,
+              }}
+            >
+              <AppText
+                color={
+                  toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                    ? "#fff"
+                    : "#000"
+                }
+                fontSize={10}
+                fontWeight={700}
+              >
+                ORDER N° {order?.orderNumber}
+              </AppText>
+              <Pressable
+                style={{ flexDirection: "row" }}
+                onPress={() => {
+                  setShowModalInvoice((showModalInvoice) => true);
+                }}
+              >
+                <View style={{ marginHorizontal: 5 }}>
+                  <IconInvoice
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    name="text-document"
+                  />
+                </View>
+                <AppText
+                  color={
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? "#fff"
+                      : "#000"
+                  }
+                  fontSize={10}
+                  fontWeight={700}
+                >
+                  Facture
+                </AppText>
+              </Pressable>
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-around",
+                marginTop: 10,
+              }}
+            >
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderPlacedImageSmall />
+
+                <AppText
+                  color={
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? "#fff"
+                      : "#000"
+                  }
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  PLACEE
+                </AppText>
+              </View>
+
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderConfirmedImageSmall
+                  style={[
+                    verifyConfirmedStatus(confirmedStatus, LastStatus)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
+
+                <AppText
+                  color={
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? "#fff"
+                      : "#000"
+                  }
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  EN COURS
+                </AppText>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderReadyImageSmall
+                  style={[
+                    verifyReadyStatus(readyStatus, LastStatus)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
+
+                <AppText
+                  color={
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? "#fff"
+                      : "#000"
+                  }
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  PRETE
+                </AppText>
+              </View>
+
+              <View style={{ justifyContent: "flex-end" }}>
+                <OrderDeliveredImageSmall
+                  style={[
+                    Boolean(taken) &&
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? { opacity: 1 }
+                      : { opacity: 0.4 },
+                  ]}
+                />
+                <AppText
+                  color={
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? "#fff"
+                      : "#000"
+                  }
+                  style={{ marginTop: 5 }}
+                  fontSize={7}
+                  fontWeight={700}
+                >
+                  IMPORTER
+                </AppText>
+              </View>
+            </View>
+
+            <View>
+              <View
+                style={{
+                  width: "90%",
+                  alignSelf: "center",
+                  marginTop: 5,
+                  borderRadius: 5,
+                }}
+              >
+                <ProgressBar
+                  progress={
+                    progressPercentPickup(LastStatus) != null
+                      ? progressPercent(LastStatus)
+                      : 0
+                  }
+                  color={
+                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                      ? "#20F3C1"
+                      : "#159B7B"
+                  }
+                />
+              </View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-around",
+                  marginTop: 10,
+                }}
+              >
+                {notAssigned?.status != "" ? (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+
+                {verifyConfirmedStatus(confirmedStatus, LastStatus) ? (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(
+                      confirmedStatus?.date,
+                      "DD/MM/YYYY HH:mm:ss"
+                    ).format("HH:mm") == "Invalid date"
+                      ? "-- : --"
+                      : moment(
+                          confirmedStatus?.date,
+                          "DD/MM/YYYY HH:mm:ss"
+                        ).format("HH:mm")}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+                {verifyReadyStatus(readyStatus, LastStatus) ? (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={
+                      LastStatus.status == OrderStatus.DELIVERED
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    --:--
+                  </AppText>
+                )}
+
+                {Boolean(taken) &&
+                toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN) ? (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
+                    fontSize={8}
+                    fontWeight={700}
+                  >
+                    {moment(taken?.date, "DD/MM/YYYY HH:mm:ss").format(
+                      "HH:mm"
+                    ) == "Invalid date"
+                      ? "-- : --"
+                      : moment(taken?.date, "DD/MM/YYYY HH:mm:ss").format(
+                          "HH:mm"
+                        )}
+                  </AppText>
+                ) : (
+                  <AppText
+                    color={
+                      toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
+                        ? "#fff"
+                        : "#000"
+                    }
                     fontSize={8}
                     fontWeight={700}
                   >
@@ -529,6 +932,20 @@ const QuickAccessTrack = ({ order }: any) => {
             </View>
           </View>
         )}
+
+        <View testID="Pizza-order-screen-modal-switch-test-id">
+          <Modal
+            visible={showModalInvoice}
+            transparent={true}
+            animationType="fade"
+            testID="ModalPicker"
+          >
+            <ModalInvoiceFullScreen
+              order={orderr}
+              setModalHidden={setShowModalInvoice}
+            />
+          </Modal>
+        </View>
       </View>
     );
   }, [
@@ -539,6 +956,7 @@ const QuickAccessTrack = ({ order }: any) => {
     readyStatus,
     confirmedStatus,
     notAssigned,
+    showModalInvoice,
   ]);
 
   return renderedJSX;

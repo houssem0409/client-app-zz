@@ -6,14 +6,13 @@ import ContactCards from "./ContactCards";
 
 import { useSelector } from "react-redux";
 
-import ContactsDataTypes  from "../../utils/interfaces/ContactsDataTypes";
+import ContactsDataTypes from "../../utils/interfaces/ContactsDataTypes";
 import { useFormikContext } from "formik";
 import AppText from "../Buttons/AppText";
 
 type ContactListProps = {};
 
 const ContactList = ({}: ContactListProps): JSX.Element => {
-
   const contacts: ContactsDataTypes[] = useSelector(
     (state: Storage) => state?.entities?.zzContacts.contacts
   );
@@ -51,7 +50,6 @@ const ContactList = ({}: ContactListProps): JSX.Element => {
                 onSelect={setSelectedContact}
                 selected={selectedContact}
               />
-
             );
           })
       ) : contacts.length ? (
@@ -67,40 +65,19 @@ const ContactList = ({}: ContactListProps): JSX.Element => {
                 onSelect={setSelectedContact}
                 selected={selectedContact}
               />
-
             );
           })
       ) : (
-        <AppText style={{textAlign : "center" , marginTop : 15 }} fontSize={14} fontWeight={400}>Aucun contact pour le moment.</AppText>
+        <AppText
+          style={{ textAlign: "center", marginTop: 15 }}
+          fontSize={14}
+          fontWeight={400}
+        >
+          Aucun contact pour le moment.
+        </AppText>
       )}
     </>
   );
 };
 
 export default ContactList;
-
-const styles = StyleSheet.create({});
-// <FlatList
-//   style={{
-//     marginTop: 8,
-//   }}
-//   data={
-//     contactListData.length === 0
-//       ? contacts.sort((a, b) =>
-//           a?.name?.toUpperCase()?.localeCompare(b?.name?.toUpperCase())
-//         )
-//       : contactListData.sort((a, b) =>
-//           a?.name?.toUpperCase()?.localeCompare(b?.name?.toUpperCase())
-//         )
-//   }
-//   showsHorizontalScrollIndicator={false}
-//   showsVerticalScrollIndicator={false}
-//   keyExtractor={(item) => item.publicKey}
-//   renderItem={({ item }) => (
-//     <ContactCards
-//       singleContactData={item}
-//       handleChangeStoreAddress={handleChangeStoreAddress}
-//       hideCrudIcon={contactListData.length === 0}
-//     />
-//   )}
-// />

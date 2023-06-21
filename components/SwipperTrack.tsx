@@ -8,7 +8,6 @@ import AnimatedLottieView from "lottie-react-native";
 
 const SwipperTrack = ({ incommingOrders }: any) => {
   const navigation: any = React.useContext(NavigationContext);
-  console.log("length ===>", incommingOrders?.length);
 
   return (
     <View style={{ flex: 1 }}>

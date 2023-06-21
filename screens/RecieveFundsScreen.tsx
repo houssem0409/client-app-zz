@@ -24,18 +24,17 @@ function RecieveFundsScreen(): React.ReactElement {
   const onShare = async () => {
     try {
       const result = await Share.share({
-        message: "Runner App",
+        message: "Client Pizzaie App",
         url: "https://github.com/",
         title: "Client App",
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
-          // shared with activity type of result.activityType
         } else {
-          // shared
+          return
         }
       } else if (result.action === Share.dismissedAction) {
-        // dismissed
+          return
       }
     } catch (error) {
       alert(error.message);
@@ -77,16 +76,12 @@ function RecieveFundsScreen(): React.ReactElement {
               Laissez le caissier scanner votre code QR après avoir payé au
               magasin .
             </AppText>
-            {/* <AppText fontSize={14} fontWeight={400} style={styles.textCenter}>
-              pour le prototype merci d'appuyer sur le code qr
-            </AppText> */}
+          
           </View>
           <View style={styles.codeQrContainer}>
             <QRCode
               value={publicKey}
-              // logo={require("../../../assets/logo.png")}
-              // logoSize={30}
-              // logoBackgroundColor="transparent"
+             
               size={250}
               color={themeColors.TextColor}
               ecl="L"

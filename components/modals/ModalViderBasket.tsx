@@ -7,7 +7,6 @@ import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
 import React from "react";
-import { NavigationContext } from "@react-navigation/native";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;

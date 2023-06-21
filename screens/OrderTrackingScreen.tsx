@@ -4,7 +4,6 @@ import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
-import IconCall from "react-native-vector-icons/Ionicons";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
@@ -73,7 +72,6 @@ export const OrderTrackingScreen = (): React.ReactElement => {
             testID="contact-wrapped-card-test-id"
             style={styles.ContactWrapper}
           >
-            {/* <ContactWrapperCard /> */}
             <View
               style={{
                 height: "100%",
@@ -90,6 +88,8 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                 OrderStatus.PICKED.toUpperCase() &&
               LastStatus?.status.toUpperCase() !=
                 OrderStatus.DELIVERED.toUpperCase() &&
+                LastStatus?.status.toUpperCase() !=
+                OrderStatus.TAKEN.toUpperCase() &&
               LastStatus?.status.toUpperCase() !=
                 OrderStatus.CANCELED.toUpperCase() ? (
                 <Pressable
@@ -112,99 +112,11 @@ export const OrderTrackingScreen = (): React.ReactElement => {
               )}
             </View>
           </View>
-          {/* <View
-            style={{
-              width: "30%",
-              alignItems: "center",
-              justifyContent: "center",
-              position: "absolute",
-              zIndex: 2,
-              right: 0,
-              bottom: "5%",
-            }}
-          >
-            {selectedCall ? (
-              <View
-                style={{
-                  height: 60,
-                  width: 120,
-                  shadowColor: "#159B7B",
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.44,
-                  shadowRadius: 4,
-                  elevation: 4,
-                  justifyContent: "center",
-                  alignItems: "center",
-                  backgroundColor: "#159B7B",
-                  borderRadius: 500,
-                  borderStyle: "solid",
-                  right: 20,
-                  marginVertical: 10,
-                }}
-              >
-                <AppText color="#fff">Livreur</AppText>
-              </View>
-            ) : (
-              <></>
-            )}
-            {selectedCall ? (
-              <View
-                style={{
-                  height: 60,
-                  width: 120,
-                  shadowColor: "#159B7B",
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.44,
-                  shadowRadius: 4,
-                  elevation: 4,
-                  justifyContent: "center",
-                  alignItems: "center",
-                  backgroundColor: "#159B7B",
-                  borderRadius: 500,
-                  borderStyle: "solid",
-                  right: 20,
-                  marginVertical: 10,
-                }}
-              >
-                <AppText color="#fff">Support</AppText>
-              </View>
-            ) : (
-              <></>
-            )}
-            <Pressable
-              style={[
-                selectedCall
-                  ? {
-                      backgroundColor: "#fff",
-                      shadowColor: "#159B7B",
-                    }
-                  : {
-                      backgroundColor: "#159B7B",
-                      shadowColor: "#159B7B",
-                    },
-                {
-                  height: 60,
-                  width: 60,
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.44,
-                  shadowRadius: 4,
-                  elevation: 4,
-                  justifyContent: "center",
-                  alignItems: "center",
-                  borderRadius: 500,
-                  borderStyle: "solid",
-                },
-              ]}
-              onPress={() => setSelectedCall(!selectedCall)}
-            >
-              <IconCall
-                name="call"
-                size={30}
-                color={selectedCall ? "#159B7B" : "#fff"}
-              />
-            </Pressable>
-          </View> */}
-          <ContactWrapperCard selectedCall={selectedCall} setSelectedCall={setSelectedCall}/>
+
+          <ContactWrapperCard
+            selectedCall={selectedCall}
+            setSelectedCall={setSelectedCall}
+          />
         </View>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
@@ -230,7 +142,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    // height: "100%",
     width: "100%",
   },
   header: {

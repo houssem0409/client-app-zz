@@ -118,7 +118,6 @@ const SaveAsFavoriteCard = ({
           >
             <View
               style={{
-                // height: 248,
                 width: "100%",
                 backgroundColor: "#FDFDFD",
                 marginBottom: "70%",

@@ -18,7 +18,6 @@ const ModePayementCard = ({
   modePayement,
   deliveryDistance,
 }: props) => {
-  const [totalCoast, setTotalCoast] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
@@ -28,11 +27,7 @@ const ModePayementCard = ({
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
-  useEffect(() => {
-    if (state.length > 0) {
-      setTotalCoast(totalPrice(state, deliveryDistance));
-    }
-  }, [state]);
+
 
   const cashPay = () => {
     setModePayement(true);

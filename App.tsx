@@ -34,14 +34,13 @@ import {
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
 import * as Notifications from "expo-notifications";
-import * as SplashScreen from "expo-splash-screen";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
 import SplashScreenComponent from "./components/SplashScreen";
 
-/**revert chqnges */
+/**revert changes */
 export default function App() {
   const appStore = defaultStore;
   const [accountStatusStatus, setaccountStatusStatus] =

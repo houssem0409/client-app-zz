@@ -16,7 +16,6 @@ type tranferProps = {
   transactionId? : string;
   note? : string
 };
-console.log(API);
 
 export const getAllStores = (): Promise<DataFromFetchType> => {
   return fetch(`${API}/all/pizza-stores`, {
@@ -24,7 +23,6 @@ export const getAllStores = (): Promise<DataFromFetchType> => {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`
     },
   })
     .then((response: Response) => {

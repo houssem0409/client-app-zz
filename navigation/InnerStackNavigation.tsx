@@ -1,10 +1,9 @@
-import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "@react-navigation/native";
 import {
   CardStyleInterpolators,
   createStackNavigator,
 } from "@react-navigation/stack";
 import React, { useEffect, useState } from "react";
-import ChatScreen from "../screens/ChatScreen";
 import { CommandesScreen } from "../screens/CommandesScreen";
 import { OrderAcceptedScreen } from "../screens/OrderAcceptedScreen";
 import { OrderTrackingScreen } from "../screens/OrderTrackingScreen";
@@ -14,8 +13,6 @@ import { PizzaOrderScreen } from "../screens/PizzaOrderScreen";
 import { PizzaSizeScreen } from "../screens/PizzaSizeScreen";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { PizzaToppingScreen } from "../screens/PizzaToppingScreen";
-import { ProfileEditScreen } from "../screens/ProfileEditScreen";
-import { ProfileScreen } from "../screens/ProfileScreen";
 import { QrCodeScanner } from "../screens/QrCodeScanner";
 import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScreen";
 import RecieveFundsScreen from "../screens/RecieveFundsScreen";
@@ -24,8 +21,6 @@ import { SettingScreen } from "../screens/SettingsScreen";
 import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
-import { OrderStatus } from "../utils/interfaces/OrdersStatus";
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
 
 const StackInnerPanier = createStackNavigator();
@@ -34,20 +29,6 @@ const StackInnerHome = createStackNavigator();
 const StackInnerWallet = createStackNavigator();
 
 export function Root() {
-  const navigation: any = React.useContext(NavigationContext);
-
-  const actionAccount = async () => {
-    const phone = await getFromSecureStorage("phoneNumber");
-
-    phone == null
-      ? navigation.navigate("Login")
-      : navigation.navigate("RootTabHome", {
-          screen: "Profile",
-        });
-  };
-  useEffect(() => {
-    // actionAccount();
-  }, []);
   return (
     <StackInner.Navigator initialRouteName="Settings">
       <StackInner.Screen
@@ -59,9 +40,8 @@ export function Root() {
   );
 }
 
-export const RootPizzaCycle = ({ selling }: any) => {
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
+export const RootPizzaCycle = () => {
+  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
   const isFocused = useIsFocused();
   const [initialRouteName, setInitialRouteName] = useState("Home");
 
@@ -115,21 +95,6 @@ export function RootPanierCycle() {
         component={ValidPayementScreen}
         options={{ headerShown: false }}
       />
-      {/* <StackInnerPanier.Screen
-        name="OrderAccepted"
-        component={OrderAcceptedScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="OrderTracking"
-        component={OrderTrackingScreen}
-        options={{ headerShown: false }}
-      />
-      <StackInnerPanier.Screen
-        name="Chat"
-        component={ChatScreen}
-        options={{ headerShown: false }}
-      /> */}
     </StackInnerPanier.Navigator>
   );
 }

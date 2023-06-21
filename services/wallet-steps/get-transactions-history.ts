@@ -1,5 +1,3 @@
-import { TFunction } from "i18next";
-import { Store } from "redux";
 import { postRequest } from "../../utils/axios";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { getInjectedStore } from "../../store/storeInterceptor";
@@ -46,7 +44,6 @@ async function getTransactionsHistory(args: Args): Promise<void> {
     const body: RequestBody = {
       publicKey: publicKeyFromSecureStorage,
       page: args.page,
-    
     };
 
     const { data }: DataFromAxiosType = await postRequest(
@@ -75,7 +72,6 @@ async function getTransactionsHistory(args: Args): Promise<void> {
       type: "loadingSlice/unsetLoading",
     });
     args.setLoading(false);
-
   } catch (error) {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/unsetLoading",
@@ -94,9 +90,8 @@ async function getTransactionsHistory(args: Args): Promise<void> {
         showCurrencyNextToTitle: false,
       },
     });
-  } finally{
+  } finally {
     args.setLoading(false);
-
   }
 }
 

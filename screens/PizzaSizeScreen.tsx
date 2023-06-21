@@ -5,7 +5,6 @@ import { Dimensions } from "react-native";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
-// import SVGImg from "./../assets/pizza.svg";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
@@ -42,21 +41,15 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
   const [largePizza, setLargePizza] = useState<Pizza>();
-  const {
-    sellingType,
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType, networkError, setNetworkError, setScreenRedirection } =
+    React.useContext(TodoContext) as TodoContextType;
   const [LoadSmall, setLoadSmall] = useState(false);
 
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
   const handlePizzaSize = (value: any) => {
-
     if (value.size == "Small" && pizzaArray.length > 0 && Boolean(smallPizza)) {
-
       const currentPizza = pizzaArray[0];
 
       try {
@@ -112,14 +105,12 @@ export const PizzaSizeScreen = (): React.ReactElement => {
     }
   };
 
-
- 
   const isFocused = useIsFocused();
 
   useEffect(() => {
     if (state.length > 0) {
       setLoadSmall(true);
-      getPizzaBySize(state[0].name, "Small")
+      getPizzaBySize(state?.[0]?.name, "Small")
         .then((response) => {
           if (response.status == 500) {
             setScreenRedirection("PizzaSize");
@@ -145,7 +136,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
 
           console.log(error);
         });
-      getPizzaBySize(state[0].name, "Medium")
+      getPizzaBySize(state?.[0]?.name, "Medium")
         .then((response) => {
           if (response.status == 500) {
             setLoadSmall(false);
@@ -173,7 +164,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
 
           console.log(error);
         });
-      getPizzaBySize(state[0].name, "Large")
+      getPizzaBySize(state?.[0]?.name, "Large")
         .then((response) => {
           if (response.status == 500) {
             setScreenRedirection("PizzaSize");
@@ -218,8 +209,6 @@ export const PizzaSizeScreen = (): React.ReactElement => {
 
   return (
     <View style={{ flex: 1 }}>
-     
-
       <View testID="Pizza-size-container-test-id" style={[styles.container]}>
         {showError ? (
           <ModalNotificationError
@@ -230,151 +219,147 @@ export const PizzaSizeScreen = (): React.ReactElement => {
         ) : null}
         <View style={{ height: "90%" }}>
           <View testID="Pizza-size-header-test-id" style={styles.header}>
-          <LinearGradient
-            // Button Linear Gradient
-            colors={
-              sellingType == "delivery"
-                ? ["#C6F4E9", "#ffffff"]
-                : ["#FEE3AC", "#ffffff"]
-            }
-            // style={{ height: "17%" }}
-          >
-            <HomeHeader
-              showTotal={false}
-              setModelHiddenAddress={setModelHiddenAddress}
-              setModalSwitch={setModalSwitch}
-            />
+            <LinearGradient
+              colors={
+                sellingType == "delivery"
+                  ? ["#C6F4E9", "#ffffff"]
+                  : ["#FEE3AC", "#ffffff"]
+              }
+            >
+              <HomeHeader
+                showTotal={false}
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
             </LinearGradient>
           </View>
-        
-        {LoadSmall ? (
-             <AnimatedLottieView
-             source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
-             autoPlay
-             loop
-             style={{
-               alignSelf: "center",
-               width: "100%",
-               height: "70%",
-               justifyContent: "center",
-             }}
-           />
-        ): 
-        (
 
-          <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
-            <SizeToppingBar
-              setModalFavoriteHidden={setModalFavoriteHidden}
-              state="size"
-              sellingType={sellingType}
-              screenName="PizzaSize"
+          {LoadSmall ? (
+            <AnimatedLottieView
+              source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "70%",
+                justifyContent: "center",
+              }}
             />
-            <View style={{ height: "5%", width: "100%" }}></View>
-            <View style={styles.viewImage}>
-              <View
-                style={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                  alignSelf: "center",
-                  height: windowHeight * 0.38,
-                  width: windowHeight * 0.38,
-                  borderWidth: 1,
-                  borderColor: "#DADADA",
-                  borderRadius: 500,
-                }}
-              >
+          ) : (
+            <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
+              <SizeToppingBar
+                setModalFavoriteHidden={setModalFavoriteHidden}
+                state="size"
+                sellingType={sellingType}
+                screenName="PizzaSize"
+              />
+              <View style={{ height: "5%", width: "100%" }}></View>
+              <View style={styles.viewImage}>
                 <View
                   style={{
-                    height: windowHeight * 0.28,
-                    width: windowHeight * 0.28,
-                    borderWidth: 1,
-                    borderColor: "#DADADA",
-                    borderRadius: 500,
                     justifyContent: "center",
                     alignItems: "center",
                     alignSelf: "center",
+                    height: windowHeight * 0.38,
+                    width: windowHeight * 0.38,
+                    borderWidth: 1,
+                    borderColor: "#DADADA",
+                    borderRadius: 500,
                   }}
                 >
                   <View
-                    style={[
-                      pizzaPriceSize.size == "Small"
-                        ? {
-                            height: windowHeight * 0.25,
-                            width: windowHeight * 0.25,
-                          }
-                        : pizzaPriceSize.size == "Medium"
-                        ? {
-                            height: windowHeight * 0.36,
-                            width: windowHeight * 0.36,
-                          }
-                        : pizzaPriceSize.size == "Large" && {
-                            height: windowHeight * 0.48,
-                            width: windowHeight * 0.48,
-                          },
-                      {
-                        justifyContent: "center",
-                        alignItems: "center",
-                        alignSelf: "center",
-                      },
-                    ]}
+                    style={{
+                      height: windowHeight * 0.28,
+                      width: windowHeight * 0.28,
+                      borderWidth: 1,
+                      borderColor: "#DADADA",
+                      borderRadius: 500,
+                      justifyContent: "center",
+                      alignItems: "center",
+                      alignSelf: "center",
+                    }}
                   >
-                    <Image
-                      style={{ height: "100%", width: "100%" }}
-                      source={require("./../assets/Bread_1.png")}
-                    />
+                    <View
+                      style={[
+                        pizzaPriceSize.size == "Small"
+                          ? {
+                              height: windowHeight * 0.25,
+                              width: windowHeight * 0.25,
+                            }
+                          : pizzaPriceSize.size == "Medium"
+                          ? {
+                              height: windowHeight * 0.36,
+                              width: windowHeight * 0.36,
+                            }
+                          : pizzaPriceSize.size == "Large" && {
+                              height: windowHeight * 0.48,
+                              width: windowHeight * 0.48,
+                            },
+                        {
+                          justifyContent: "center",
+                          alignItems: "center",
+                          alignSelf: "center",
+                        },
+                      ]}
+                    >
+                      <Image
+                        style={{ height: "100%", width: "100%" }}
+                        source={require("./../assets/Bread_1.png")}
+                      />
+                    </View>
                   </View>
                 </View>
               </View>
-            </View>
 
-            <View style={styles.sizebtnView}>
-              <View style={{ justifyContent: "center", height: "100%" }}>
-                <SizeButtons
-                  pizzaPriceSize={pizzaPriceSize}
-                  sellingType={sellingType}
-                  handlePizzaSize={handlePizzaSize}
-                  LoadSmall={LoadSmall}
+              <View style={styles.sizebtnView}>
+                <View style={{ justifyContent: "center", height: "100%" }}>
+                  <SizeButtons
+                    pizzaPriceSize={pizzaPriceSize}
+                    sellingType={sellingType}
+                    handlePizzaSize={handlePizzaSize}
+                    LoadSmall={LoadSmall}
+                  />
+                </View>
+              </View>
+              <View
+                style={{
+                  width: "100%",
+                  paddingHorizontal: 15,
+                  height: "8%",
+                  justifyContent: "center",
+                }}
+              >
+                <AppButton
+                  onPress={() => navigation.navigate("PizzaTopping")}
+                  title={"Continuer au ingredients"}
+                  textColor={
+                    sellingType == "delivery"
+                      ? themeColors.whiteColor
+                      : themeColors.whiteColor
+                  }
+                  fontSize={16}
+                  fontWeigth={600}
+                  style={[
+                    sellingType == "delivery"
+                      ? {
+                          backgroundColor: themeColors.btnGreen,
+                          borderColor: themeColors.btnGreen,
+                        }
+                      : {
+                          backgroundColor: themeColors.btnGreen,
+                          borderColor: themeColors.btnGreen,
+                        },
+                    styles.startBtn,
+                  ]}
+                  width="49%"
                 />
               </View>
             </View>
-            <View
-              style={{
-                width: "100%",
-                paddingHorizontal: 15,
-                height: "8%",
-                justifyContent: "center",
-              }}
-            >
-              <AppButton
-                onPress={() => navigation.navigate("PizzaTopping")}
-                title={"Continuer au ingredients"}
-                textColor={
-                  sellingType == "delivery"
-                    ? themeColors.whiteColor
-                    : themeColors.whiteColor
-                }
-                fontSize={16}
-                fontWeigth={600}
-                style={[
-                  sellingType == "delivery"
-                    ? {
-                        backgroundColor: themeColors.btnGreen,
-                        borderColor: themeColors.btnGreen,
-                      }
-                    : {
-                        backgroundColor: themeColors.btnGreen,
-                        borderColor: themeColors.btnGreen,
-                      },
-                  styles.startBtn,
-                ]}
-                width="49%"
-              />
-            </View>
-          </View>
-        )}
+          )}
         </View>
       </View>
-    
+
       <View testID="Pizza-size-edit-address-test-id">
         <Modal
           visible={modelHiddenAddress}
@@ -400,7 +385,6 @@ export const PizzaSizeScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-    
     </View>
   );
 };

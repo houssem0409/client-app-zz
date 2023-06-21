@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, View, Modal, Image, Pressable } from "react-native";
+import { StyleSheet, View, Modal, Pressable } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import MapView, { Marker } from "react-native-maps";
@@ -16,7 +16,6 @@ import AnimatedLottieView from "lottie-react-native";
 import MapViewDirections from "react-native-maps-directions";
 import { LinearGradient } from "expo-linear-gradient";
 import { distance } from "../utils";
-import AppText from "../components/Buttons/AppText";
 import PinStore from "./../assets/PinStore.svg";
 
 interface CStore {
@@ -33,7 +32,6 @@ interface CStore {
   };
 }
 export const PizzaStoreScreen = (): React.ReactElement => {
-  const [modelHiddenAddress, setModelHiddenAddress] = useState<boolean>(false);
   const isFocused = useIsFocused();
   const [storeList, setStoreList] = useState<CStore[]>([]);
   const [error, setError] = useState<boolean>(false);
@@ -49,13 +47,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
   });
-  const [distanceToStore, setDistanceToStore] = useState<number>();
-  const [shortestLoaction, setShortestLoaction] = useState();
   const handleSheetChanges = useCallback((index: number) => {}, []);
   const [storeShownInMap, setStoreShownInMap] = useState([]);
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
   const handleButtonClick = (index) => {
-    console.log("index =>=>", index);
 
     bottomSheetRef.current.snapToIndex(index);
   };
@@ -129,8 +124,6 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       }
     });
 
-    setDistanceToStore(shortestDistance);
-    setShortestLoaction(closestLocation);
   }
   function getTheListStoreToShowTraject(storeList): void {
     storeList.forEach((location: any) => {
@@ -198,17 +191,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             style={{ height: "17%" }}
           >
             <View testID="Pizza-default-header-test-id" style={styles.header}>
-              <HomeHeader
-                showTotal={false}
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
+              <HomeHeader showTotal={false} setModalSwitch={setModalSwitch} />
             </View>
             <View testID="Pizza-default-head-test-id" style={styles.head}>
-              <HomeHead
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
+              <HomeHead setModalSwitch={setModalSwitch} />
             </View>
           </LinearGradient>
           <View
@@ -276,52 +262,51 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               ) : (
                 <></>
               )}
-              {
-                !Boolean(addressSelected?.name) && !Boolean(CurrentLocation?.name) ?
-                (<></>)
-                : (
-                  
-              <Marker
-                coordinate={
-                  Boolean(addressSelected?.name)
-                    ? {
-                        latitude: addressSelected?.latitude,
-                        longitude: addressSelected?.longtitude,
-                      } 
-                    : Boolean(CurrentLocation?.name) ? {
-                        latitude: CurrentLocation?.latitude,
-                        longitude: CurrentLocation.longtitude,
-                      }: {
-                        latitude: 0,
-                        longitude: 0,
-                      }
-                }
-              >
-                <View
-                  style={{
-                    height: 50,
-                    width: 50,
-                    alignSelf: "center",
-                    justifyContent: "center",
-                  }}
+              {!Boolean(addressSelected?.name) &&
+              !Boolean(CurrentLocation?.name) ? (
+                <></>
+              ) : (
+                <Marker
+                  coordinate={
+                    Boolean(addressSelected?.name)
+                      ? {
+                          latitude: addressSelected?.latitude,
+                          longitude: addressSelected?.longtitude,
+                        }
+                      : Boolean(CurrentLocation?.name)
+                      ? {
+                          latitude: CurrentLocation?.latitude,
+                          longitude: CurrentLocation.longtitude,
+                        }
+                      : {
+                          latitude: 0,
+                          longitude: 0,
+                        }
+                  }
                 >
-                  <AnimatedLottieView
-                    source={require("./../assets/lottie-animations/PinMe.json")}
-                    autoPlay
-                    loop
+                  <View
                     style={{
+                      height: 50,
+                      width: 50,
                       alignSelf: "center",
-                      width: "100%",
-                      height: "100%",
                       justifyContent: "center",
-                      alignItems: "center",
                     }}
-                  />
-                  {/* <PinMe fontSize={12} /> */}
-                </View>
-              </Marker>
-                )
-              }
+                  >
+                    <AnimatedLottieView
+                      source={require("./../assets/lottie-animations/PinMe.json")}
+                      autoPlay
+                      loop
+                      style={{
+                        alignSelf: "center",
+                        width: "100%",
+                        height: "100%",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    />
+                  </View>
+                </Marker>
+              )}
             </MapView>
           </View>
         </View>

@@ -5,7 +5,6 @@ import {
   View,
   StyleSheet,
   Text,
-  Image,
   Pressable,
   KeyboardAvoidingView,
 } from "react-native";

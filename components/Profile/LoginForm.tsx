@@ -1,8 +1,8 @@
-import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
-import React, { useEffect, useRef, useState } from "react";
-import { View, StyleSheet, Image, Pressable, Button } from "react-native";
-import { getNotification, postPhoneNumber } from "../../services/User.service";
+import React, { useState } from "react";
+import { View, StyleSheet, Image, Pressable } from "react-native";
+import { postPhoneNumber } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
 import AppButton from "../Buttons/AppButton";
@@ -10,16 +10,11 @@ import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
-import { ENV_MODE, PHONE_NUMBER, PUBLIC_KEY, TOKEN, PRIVATE } from "@env";
-import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
-import { SecureStorageVariablesEnum } from "../../utils/secure-storage/secureStorageVariables";
+import { ENV_MODE } from "@env";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { useStore } from "react-redux";
 
-import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
 import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
-import Constants from "expo-constants";
 
 interface props {
   setShowLoading: (args: boolean) => void;
@@ -31,10 +26,8 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
-  const store = useStore() as Store;
   const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
-   console.log("hhhggggh" , typeof Constants.expoConfig?.extra?.IS_COMPLETED);
-   
+
   const loginAction = async (values) => {
     setShowLoading(true);
 

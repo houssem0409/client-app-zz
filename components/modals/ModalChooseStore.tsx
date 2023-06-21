@@ -29,13 +29,10 @@ interface props {
 }
 
 const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
-  const state = useSelector(
-    (state: Storage) => state.entities.favoriteSlice.product
-  );
+
   const [storeList, setStoreList] = useState<CStore[]>([]);
   const [error, setError] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
-  // const bottomSheetRef = useRef<BottomSheet>(null);
   const { setNetworkError, setScreenRedirection } =
     React.useContext(TodoContext) as TodoContextType;
   const [loading, setLoading] = useState(false);

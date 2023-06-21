@@ -1,12 +1,11 @@
 import AppText from "../Buttons/AppText";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Image, Modal } from "react-native";
+import { StyleSheet, View, Pressable, Modal } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
 import { NavigationContext } from "@react-navigation/native";
-import ModalSwitch from "../modals/ModalSwitch";
 import ModalInfo from "../modals/ModalInfo";
 
 interface props {
@@ -22,7 +21,6 @@ const ModePayementCardPickup = ({
 }: props) => {
   const [totalCoast, setTotalCoast] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
-  const [checked, setChecked] = React.useState("first");
   const [showModalInfo, setShowModalInfo] = useState(false);
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const stateStatus = useSelector(
@@ -51,7 +49,6 @@ const ModePayementCardPickup = ({
     <View style={{ flex: 1 }}>
       <View style={styles.container}>
         {sold < totalCoast ? (
-          // <View style={styles.cashContainer}>
           <View style={{ width: "48%" }}>
             <Pressable
               onPress={() => {
@@ -164,13 +161,6 @@ const ModePayementCardPickup = ({
                 Payer à la livraison
               </AppText>
             </View>
-            {/* <View style={styles.iconContainer}>
-            <RadioButton
-              value="first"
-              status={modePayement ? "checked" : "unchecked"}
-              onPress={() => setChecked("first")}
-            />
-          </View> */}
           </Pressable>
 
           <View
@@ -230,7 +220,6 @@ const styles = StyleSheet.create({
     height: 44,
     width: "100%",
     borderRadius: 500,
-    // flexDirection: "row",
     justifyContent: "center",
     alignContent: "center",
     alignItems: "center",

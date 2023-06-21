@@ -13,21 +13,14 @@ import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
-import getWalletSolde from "../../services/wallet-steps/get-wallet-solde";
 import { getSolde } from "../../services/User.service";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
-interface address {
-  name: string;
-  isSelected: boolean;
-  latitude: number;
-  longtitude: number;
-  id?: string;
-}
+
 interface props {
   showTotal: boolean;
-  setModelHiddenAddress: (args: boolean) => void;
+  setModelHiddenAddress?: (args: boolean) => void;
   setModalSwitch: (args: boolean) => void;
 }
 const HomeHeader = ({ setModalSwitch }: props) => {
@@ -146,9 +139,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   return (
     <View
       style={[
-        // sellingType == "delivery"
-        //   ? { backgroundColor: themeColors.quaternary }
-        //   : { backgroundColor: "#FFF0D2" },
         {
           width: "100%",
           height: "100%",

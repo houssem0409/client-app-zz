@@ -1,6 +1,4 @@
 import { View, StyleSheet } from "react-native";
-import { themeColors } from "../../utils/Theme/Colors";
-import AppButton from "../Buttons/AppButton";
 import AppText from "../Buttons/AppText";
 
 import { useSelector, useStore } from "react-redux";
@@ -8,13 +6,12 @@ import MinusImg from "./../../assets/MinusIconCheese.svg";
 import PlusImg from "./../../assets/PlusIconCheese.svg";
 import { Store } from "redux";
 import { useEffect } from "react";
-import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 interface props {
   setMyQuantity: (arg: number) => void;
   sellingType: string;
   myQuantity: number;
 }
-const QuantityCard = ({ setMyQuantity, myQuantity, sellingType }: props) => {
+const QuantityCard = ({ setMyQuantity, myQuantity }: props) => {
   const store = useStore() as Store;
 
   const state = useSelector(

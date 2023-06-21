@@ -9,7 +9,6 @@ type DataFromFetchType = {
   content: any;
   error?: { message?: string };
 };
-console.log(API);
 
 export const getVerifNetwork = (): Promise<DataFromFetchType> => {
   
@@ -18,7 +17,6 @@ export const getVerifNetwork = (): Promise<DataFromFetchType> => {
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        // Authorization: `Bearer ${token}`
       },
     })
       .then((response: Response) => {

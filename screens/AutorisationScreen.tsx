@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, StyleSheet, Text, Image, Pressable, Modal } from "react-native";
+import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
@@ -23,7 +23,7 @@ function AutorisationScreen(): React.ReactElement {
     Email: "",
     adresses: [],
   });
-  const { setNetworkError  , setScreenRedirection } = React.useContext(
+  const { setNetworkError, setScreenRedirection } = React.useContext(
     TodoContext
   ) as TodoContextType;
 
@@ -39,17 +39,16 @@ function AutorisationScreen(): React.ReactElement {
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setNetworkError(true);
-          setScreenRedirection("Autorisation")
-           setLoading(false)
+          setScreenRedirection("Autorisation");
+          setLoading(false);
           return;
         }
-        if(!response?.success){
-           setShowError(true);
-           setErrorMessage(response?.message);
-           setLoading(false)
-           return;
-
-          }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          setLoading(false);
+          return;
+        }
         if (response.success) {
           setProfileInfo(response.content.client);
           setLoading(false);
@@ -57,7 +56,7 @@ function AutorisationScreen(): React.ReactElement {
       })
       .catch((error) => {
         console.log(error);
-        setLoading(false)
+        setLoading(false);
       })
       .finally(() => {
         setLoading(false);
@@ -133,12 +132,7 @@ function AutorisationScreen(): React.ReactElement {
           </View>
         </View>
         <View testID="body-test-id" style={{ height: "15%", width: "100%" }}>
-          <View style={styles.ViewLogo}>
-            {/* <Image
-              style={styles.Logo}
-              source={require("./../assets/PizzaFactoryLogo.png")}
-            /> */}
-          </View>
+          <View style={styles.ViewLogo}></View>
         </View>
 
         <View testID="body-test-id" style={styles.boddy}>
@@ -152,7 +146,7 @@ function AutorisationScreen(): React.ReactElement {
             <AppText
               fontSize={18}
               fontWeight={600}
-              style={{ textAlign: "center" , width : "65%" }}
+              style={{ textAlign: "center", width: "65%" }}
             >
               Autoriser Pizzaie à accéder à votre position ?
             </AppText>
@@ -172,7 +166,6 @@ function AutorisationScreen(): React.ReactElement {
           </View>
         </View>
       </View>
-    
     </View>
   );
 }

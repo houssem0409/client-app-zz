@@ -20,17 +20,12 @@ import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
 import { quantityInBasket } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { getNotification, getSolde } from "../services/User.service";
+import { getSolde } from "../services/User.service";
 import { LinearGradient } from "expo-linear-gradient";
-import * as Notifications from "expo-notifications";
-import Constants from "expo-constants";
 import SvgDinner from "../assets/Dinner.svg";
 import { initializeApp } from "firebase/app";
 import SwipperTrack from "../components/SwipperTrack";
-import {
-  getOrderDeliveredByLimit,
-  getOrderNotAssignedByLimit,
-} from "../services/Order.service";
+import { getOrderNotAssignedByLimit } from "../services/Order.service";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -203,8 +198,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     const token = await getFromSecureStorage("token");
     getOrderNotAssignedByLimit(phoneNumber, 20, 1, token)
       .then((response) => {
-        console.log("res", response);
-
         if (response.status == 500) {
           setNetworkError(true);
           return;
@@ -222,8 +215,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
-
-  console.log("incommingOrders", incommingOrders.length);
 
   useEffect(() => {
     if (productsOrder.length > 0) {
@@ -250,8 +241,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       doGetIncommingOrders();
     }
   }, [isFocused, networkError]);
-
-  console.log(displayIncommingOrder);
 
   return (
     <View style={{ flex: 1 }}>
@@ -383,19 +372,53 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 top: 10,
               }}
             >
-              <Pressable
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  backgroundColor: "#FEBF3F",
-                  justifyContent: "center",
-                  borderRadius: 40,
-                  alignItems: "center",
-                }}
-                onPress={() => setDisplayIncommingOrder(true)}
-              >
-                <SvgDinner />
-              </Pressable>
+              {incommingOrders.length > 0 ? (
+                <View>
+                  <View
+                    style={{
+                      height: 15,
+                      width: 15,
+                      backgroundColor: "#CC4242",
+                      borderRadius: 500,
+                      position: "absolute",
+                      zIndex: 2,
+                      right: 0,
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <AppText fontSize={10} fontWeight={600} color="#fff">
+                      {incommingOrders.length}
+                    </AppText>
+                  </View>
+                  <Pressable
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      backgroundColor: "#FEBF3F",
+                      justifyContent: "center",
+                      borderRadius: 40,
+                      alignItems: "center",
+                    }}
+                    onPress={() => setDisplayIncommingOrder(true)}
+                  >
+                    <SvgDinner fill="#000" />
+                  </Pressable>
+                </View>
+              ) : (
+                <Pressable
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    backgroundColor: "#eeeeee",
+                    justifyContent: "center",
+                    borderRadius: 40,
+                    alignItems: "center",
+                  }}
+                >
+                  <SvgDinner fill="#aaa" />
+                </Pressable>
+              )}
             </View>
 
             {loading ? (
@@ -446,7 +469,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     alignItems: "center",
                   },
                 ]}
-                onPress={() => setDisplayIncommingOrder(false)}
+                onPress={() => {
+                  setDisplayIncommingOrder(false);
+                  doGetIncommingOrders();
+                }}
               >
                 <Icon name="close" size={20} />
               </Pressable>

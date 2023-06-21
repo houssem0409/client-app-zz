@@ -12,7 +12,6 @@ import ModalNotification from "../modals/ModalNotification";
 import MinusImg from "./../../assets/minus.svg";
 import PlusImg from "./../../assets/plusIcon.svg";
 
-import AnimatedLottieView from "lottie-react-native";
 import Pizza from "../../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
@@ -350,7 +349,6 @@ const DefaultPizzaCommande = ({
             </View>
             <View
               style={{
-                // height: "50%",
                 flex: 1,
                 width: "100%",
                 justifyContent: "flex-end",
@@ -396,7 +394,7 @@ const DefaultPizzaCommande = ({
                       DT
                     </AppText>
                   </View>
-                 
+
                   <Pressable style={styles.commanderBtn} onPress={doAddOrder}>
                     <AppText
                       fontSize={16}

@@ -1,4 +1,3 @@
-import { user } from "../utils/mock/IngrediantFakeData";
 import { API } from "../config/baseApi";
 
 type DataFromFetchType = {
@@ -277,7 +276,6 @@ console.log(API);
 export const registerToNotifications = (
   data: object,
 ): Promise<DataFromFetchType> => {
-  console.log("data ==>" , data);
   
   return fetch(`${API}/notification-tokens`, {
     method: "POST",

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Text, StyleSheet, View, Image } from "react-native";
 import { useStore } from "react-redux";
 
@@ -10,7 +10,6 @@ import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
-import AppButton from "../Buttons/AppButton";
 import { getIngrediantImage } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
 

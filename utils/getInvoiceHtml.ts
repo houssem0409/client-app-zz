@@ -1,5 +1,4 @@
 
-// import "../../../assets/logo.png"
 function getInvoiceHtml(
   orderLine: any,
   deliveryFees: any,

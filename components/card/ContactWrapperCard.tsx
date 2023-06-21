@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View } from "react-native";
 import IconCall from "react-native-vector-icons/Ionicons";
 
-import IconPhone from "react-native-vector-icons/Feather";
 import { Linking } from "react-native";
 import socket from "../../utils/socket/socket";
 import { useSelector } from "react-redux";
@@ -161,39 +160,6 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
-  ContactDeliveryBtn: {
-    height: "30%",
-    width: "90%",
-    alignSelf: "center",
-    borderRadius: 6,
-    margin: 10,
-    justifyContent: "space-between",
-    alignItems: "center",
-    display: "flex",
-    flexDirection: "row",
-    paddingLeft: 10,
-  },
-  ContactSupportBtn: {
-    height: "30%",
-    width: "90%",
-    alignSelf: "center",
-    backgroundColor: "#E1F2EE",
-    borderRadius: 6,
-    margin: 10,
-    justifyContent: "space-between",
-    alignItems: "center",
-    display: "flex",
-    flexDirection: "row",
-    paddingLeft: 10,
-  },
-  IconsWrapper: {
-    height: "100%",
-    width: "20%",
-    justifyContent: "center",
 
-    alignItems: "center",
-  },
-});
 
 export default ContactWrapperCard;

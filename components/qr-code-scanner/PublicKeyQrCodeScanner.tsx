@@ -8,7 +8,6 @@ import {
   Pressable,
 } from "react-native";
 
-import { NavigationContext } from "@react-navigation/native";
 
 import { BarCodeScanner } from "expo-barcode-scanner";
 
@@ -33,7 +32,7 @@ export default function PublicKeyQrCodeScanner({
     setHasPermission(status === "granted");
   };
 
-  const handleBarCodeScanned = ({ type, data }) => {
+  const handleBarCodeScanned = ({ data }) => {
     if (!data && !data.length) {
       return;
     }
@@ -43,7 +42,6 @@ export default function PublicKeyQrCodeScanner({
   };
 
 
-  const navigation = React.useContext(NavigationContext);
 
 
   const handleBackIconPress = () => {

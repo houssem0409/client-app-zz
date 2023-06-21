@@ -8,8 +8,6 @@ import { Store } from "redux";
 import { useEffect, useState } from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
-import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
-import ModalSwitch from "../modals/ModalSwitch";
 import ModalDeleteItem from "../modals/ModalDeleteItem";
 import TrashIcon from "./../../assets/TrashIcon.svg";
 

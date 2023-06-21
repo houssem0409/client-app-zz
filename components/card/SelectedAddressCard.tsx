@@ -2,16 +2,9 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-import Icon from "react-native-vector-icons/Entypo";
 import Address from "../../utils/interfaces/Address";
 import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
-import { deleteAddress } from "../../services/User.service";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { useStore } from "react-redux";
-import { Store } from "redux";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
-import { log } from "react-native-reanimated";
 interface CAddress {
   addr: Address;
   selectedAddressSelected: boolean;
@@ -27,19 +20,13 @@ const SelectedAddressCard = ({
   data,
   doDeleteSelectedAddress,
 }: CAddress) => {
-  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
-  const store = useStore() as Store;
-
   const onPressAction = () => {
     if (data.length > 1) {
       return;
     } else {
-
       setSelectAddressSelected(!selectedAddressSelected);
     }
   };
-
-  console.log("fffff", selectedAddressSelected);
 
   return (
     <Pressable style={styles.container} onPress={() => onPressAction()}>
