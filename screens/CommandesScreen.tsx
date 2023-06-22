@@ -11,7 +11,7 @@ import {
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 import AnimatedLottieView from "lottie-react-native";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
 import { useSelector } from "react-redux";
 
@@ -23,8 +23,8 @@ export const CommandesScreen = (): React.ReactElement => {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [orderTypeView, setOrderTypeView] = useState("onTheWay");
   const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const getAllNotAsseignedOrder = async (): Promise<void> => {
     setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
@@ -105,8 +105,11 @@ export const CommandesScreen = (): React.ReactElement => {
                     borderColor: "#159B7B",
                     backgroundColor: "#EEFFFB",
                   }
-                : { backgroundColor: "#F7F7F7", borderColor: "#159B7B00" ,                     borderWidth: 2,
-              },
+                : {
+                    backgroundColor: "#F7F7F7",
+                    borderColor: "#159B7B00",
+                    borderWidth: 2,
+                  },
               {
                 paddingVertical: 5,
                 marginHorizontal: 10,
@@ -126,8 +129,11 @@ export const CommandesScreen = (): React.ReactElement => {
                     borderColor: "#159B7B",
                     backgroundColor: "#EEFFFB",
                   }
-                : { backgroundColor: "#F7F7F7" , borderColor: "#159B7B00" ,                     borderWidth: 2,
-              },
+                : {
+                    backgroundColor: "#F7F7F7",
+                    borderColor: "#159B7B00",
+                    borderWidth: 2,
+                  },
               {
                 paddingVertical: 5,
                 marginHorizontal: 10,

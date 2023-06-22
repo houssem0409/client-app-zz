@@ -11,7 +11,7 @@ export interface IColors {
 export interface Selling {
   selling: string;
 }
-export type TodoContextType = {
+export type AppContextType = {
   sellingType: string;
   setSellingType: React.Dispatch<React.SetStateAction<string>>;
   userData: User;
@@ -22,11 +22,14 @@ export type TodoContextType = {
   setToggleValue: React.Dispatch<React.SetStateAction<boolean>>;
   networkError: any;
   setNetworkError: React.Dispatch<React.SetStateAction<boolean>>;
-  screenRedirection : string;
-  setScreenRedirection: React.Dispatch<React.SetStateAction<string>>; 
+  screenRedirection: string;
+  setScreenRedirection: React.Dispatch<React.SetStateAction<string>>;
+  currentStatusLocation : boolean;
+  setCurrentStatusLocation : React.Dispatch<React.SetStateAction<boolean>>;
+
 };
 
-const TodoContextInit = {
+const AppContextInit = {
   sellingType: "delivery",
   setSellingType: () => {},
   userData: user,
@@ -37,25 +40,38 @@ const TodoContextInit = {
   setToggleValue: () => {},
   networkError: false,
   setNetworkError: () => {},
-  screenRedirection : "Home",
-  setScreenRedirection : () => {},
+  screenRedirection: "Home",
+  setScreenRedirection: () => {},
+  currentStatusLocation: false,
+  setCurrentStatusLocation: () => {},
 };
-export const TodoContext = React.createContext<TodoContextType | null>(
-  TodoContextInit
+export const AppContext = React.createContext<AppContextType | null>(
+  AppContextInit
 );
 
 const TodoProvider: React.FC<any> = ({ children }) => {
   const [toggleValue, setToggleValue] = React.useState<boolean>(false);
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
-  const [currentStatus, setCurrentStatus] = React.useState<string>("");
+  const [currentStatusLocation, setCurrentStatusLocation] = React.useState<boolean>(false);
   const [networkError, setNetworkError] = React.useState<boolean>(false);
-   const [screenRedirection , setScreenRedirection] = React.useState('Home')
+  const [screenRedirection, setScreenRedirection] = React.useState("Home");
 
   const [userData, setUserData] = React.useState<User>(user);
 
+  const handleLogin = (username, password) => {
+    // Perform authentication logic here (e.g., make an API request to validate credentials)
+    // if (username === 'admin' && password === 'password') {
+    //   setIsLoggedIn(true);
+    // }
+  };
+
+  const handleLogout = () => {
+    // setIsLoggedIn(false);
+  };
+
   return (
-    <TodoContext.Provider
+    <AppContext.Provider
       value={{
         sellingType,
         setSellingType,
@@ -68,11 +84,13 @@ const TodoProvider: React.FC<any> = ({ children }) => {
         networkError,
         setNetworkError,
         screenRedirection,
-        setScreenRedirection
+        setScreenRedirection,
+        currentStatusLocation,
+        setCurrentStatusLocation
       }}
     >
       {children}
-    </TodoContext.Provider>
+    </AppContext.Provider>
   );
 };
 

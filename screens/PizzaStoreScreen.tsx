@@ -10,7 +10,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
 import { getAllStores } from "../services/Store.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import { useSelector } from "react-redux";
 import AnimatedLottieView from "lottie-react-native";
 import MapViewDirections from "react-native-maps-directions";
@@ -39,7 +39,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
   const { setNetworkError, setScreenRedirection, sellingType } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const [loading, setLoading] = useState(false);
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,

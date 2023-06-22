@@ -11,6 +11,7 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import AppText from "../components/Buttons/AppText";
 import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
+import { showCancelButton } from "../utils";
 interface CStatus {
   date: string;
   status: string;
@@ -27,6 +28,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
     date: "",
     status: "",
   });
+  const [load, setLoad] = useState(false);
   const [LastStatus, setLastStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -65,58 +67,52 @@ export const OrderTrackingScreen = (): React.ReactElement => {
               setCancelled={setCancelled}
               LastStatus={LastStatus}
               setLastStatus={setLastStatus}
+              setLoad={setLoad}
             />
           </View>
-
-          <View
-            testID="contact-wrapped-card-test-id"
-            style={styles.ContactWrapper}
-          >
-            <View
-              style={{
-                height: "100%",
-                width: "60%",
-                justifyContent: "center",
-                alignItems: "flex-start",
-              }}
-            >
-              {LastStatus?.status.toUpperCase() !=
-                OrderStatus.CONFIRMED.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.READY.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.PICKED.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.DELIVERED.toUpperCase() &&
-                LastStatus?.status.toUpperCase() !=
-                OrderStatus.TAKEN.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.CANCELED.toUpperCase() ? (
-                <Pressable
-                  onPress={cancelOrder}
-                  disabled={Boolean(cancelled) ? true : false}
-                  testID="btn-cancel-wrapper-test-id"
-                  style={styles.CancelOrderWrapper}
+          {load ? (
+            <></>
+          ) : (
+            <>
+              <View
+                testID="contact-wrapped-card-test-id"
+                style={styles.ContactWrapper}
+              >
+                <View
+                  style={{
+                    height: "100%",
+                    width: "60%",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                  }}
                 >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={500}
-                    color="#FF8686"
-                    style={{ textAlign: "center" }}
-                  >
-                    Annuler la commande
-                  </AppText>
-                </Pressable>
-              ) : (
-                <></>
-              )}
-            </View>
-          </View>
-
-          <ContactWrapperCard
-            selectedCall={selectedCall}
-            setSelectedCall={setSelectedCall}
-          />
+                  {showCancelButton(LastStatus) ? (
+                    <Pressable
+                      onPress={cancelOrder}
+                      disabled={Boolean(cancelled) ? true : false}
+                      testID="btn-cancel-wrapper-test-id"
+                      style={styles.CancelOrderWrapper}
+                    >
+                      <AppText
+                        fontSize={14}
+                        fontWeight={500}
+                        color="#FF8686"
+                        style={{ textAlign: "center" }}
+                      >
+                        Annuler la commande
+                      </AppText>
+                    </Pressable>
+                  ) : (
+                    <></>
+                  )}
+                </View>
+              </View>
+              <ContactWrapperCard
+                selectedCall={selectedCall}
+                setSelectedCall={setSelectedCall}
+              />
+            </>
+          )}
         </View>
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">

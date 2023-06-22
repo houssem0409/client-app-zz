@@ -15,7 +15,7 @@ import PlusImg from "./../../assets/plusIcon.svg";
 import Pizza from "../../utils/interfaces/Pizza";
 import { getPizzaBySize } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 interface props {
   setModalHidden: (args: boolean) => void;
   myQuantity: number;
@@ -38,8 +38,8 @@ const DefaultPizzaCommande = ({
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);

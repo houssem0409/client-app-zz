@@ -5,8 +5,56 @@ import Swiper from "react-native-swiper";
 
 import QuickAccessTrack from "./card/QuickAccessTrack";
 import AnimatedLottieView from "lottie-react-native";
+import Pizza from "../utils/interfaces/Pizza";
+interface CStore {
+  publicKey: string;
+  store: {
+    id: string;
+    phoneNumber: string;
+    name: string;
+    adresses: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    };
+  };
+}
+interface order {
+  id: string;
+  orderNumber: string;
+  deliveredBy: string;
+  Client: {
+    FullName: string;
+    phoneNumber: string;
+    address: {
+      name: string;
+      latitude: number;
+      longtitude: number;
+    };
+  };
+  Store: CStore;
+  isPaid: boolean;
+  deliveryFees: number;
+  totalCost: number;
+  Status: string;
+  createdAt: string;
+  updatedAt: string;
+  orderLine: [
+    {
+      id: string;
+      orderNumber: string;
+      product: [Pizza];
+    }
+  ];
+  OrderType: string;
+  estimatedDeliverytime: number;
+}
 
-const SwipperTrack = ({ incommingOrders }: any) => {
+interface props {
+  incommingOrders : order[]
+}
+
+const SwipperTrack = ({ incommingOrders }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   return (

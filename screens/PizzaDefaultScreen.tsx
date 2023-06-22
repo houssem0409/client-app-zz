@@ -4,7 +4,7 @@ import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
@@ -51,7 +51,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
   const { networkError, setNetworkError, setScreenRedirection, sellingType } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const [modalFavoriteHidden, setModalFavoriteHidden] =
@@ -372,7 +372,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 top: 10,
               }}
             >
-              {incommingOrders.length > 0 ? (
+              {incommingOrders.length > 0 && Boolean(stateAccount) ? (
                 <View>
                   <View
                     style={{
@@ -406,18 +406,21 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   </Pressable>
                 </View>
               ) : (
-                <Pressable
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    backgroundColor: "#eeeeee",
-                    justifyContent: "center",
-                    borderRadius: 40,
-                    alignItems: "center",
-                  }}
-                >
-                  <SvgDinner fill="#aaa" />
-                </Pressable>
+                incommingOrders.length <= 0 &&
+                Boolean(stateAccount) && (
+                  <Pressable
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      backgroundColor: "#eeeeee",
+                      justifyContent: "center",
+                      borderRadius: 40,
+                      alignItems: "center",
+                    }}
+                  >
+                    <SvgDinner fill="#aaa" />
+                  </Pressable>
+                )
               )}
             </View>
 
@@ -481,8 +484,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   {
                     height: "35%",
                     width: "100%",
-                    bottom: WINDOW_HEIGHT * 0.001,
-                    // backgroundColor : "gray"
+                    bottom: 0,
+
+                    // backgroundColor : "gray",
                     // position: "absolute",
                     // zIndex: 2,
                   },

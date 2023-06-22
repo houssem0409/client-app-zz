@@ -11,7 +11,7 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { onSocketDisconnect } from "../../utils/socket/socketEvents";
 import deleteFromSecureStorage from "../../utils/secure-storage/deleteFromSecureStorage";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
@@ -19,7 +19,7 @@ interface props {
 
 const ModalDisconnect = ({ setModalSwitch }: props) => {
   const { setSellingType} =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;

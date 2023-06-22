@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable, Linking } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
 import LocationPin from "react-native-vector-icons/MaterialIcons";
 
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContextType, AppContext } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
 import { Animated } from "react-native";
+import * as Permissions from "react-native-permissions";
+import { Alert } from "react-native";
+import Geolocation from "react-native-geolocation-service";
 
 import * as Location from "expo-location";
 import { useStore } from "react-redux";
@@ -36,8 +39,8 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
   const { sellingType, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
 
   const location = useSelector(
     (state: Storage) => state.entities.locationSlice.user
@@ -129,10 +132,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
 
     if (status !== "granted") {
       console.log("Permission to access location was denied");
+      checkLocationServices()
       return;
     }
 
-    const location = await Location.getLastKnownPositionAsync({});
+    const location = await Location.getCurrentPositionAsync({});
 
     return location;
   }
@@ -148,8 +152,40 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
       navigation.navigate("PizzaStore");
     }
   };
+  const checkLocationServices = () => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        // Location services enabled
+        console.log("Location services are enabled");
+        // Do something with the position data if needed
+      },
+      (error) => {
+        if (error.code === 1) {
+          // Location services are disabled
+          Alert.alert(
+            "Location Services Disabled",
+            "Please enable location services for an optimal experience.",
+            [
+              {
+                text: "OK",
+                onPress: () => {
+                  // Open the location settings page
+                  Linking.openSettings();
+                },
+              },
+            ]
+          );
+        } else {
+          // Other error occurred
+          console.log("Error checking location services:", error);
+        }
+      }
+    );
+  };
 
   useEffect(() => {
+    // requestGPSPermission()
+    checkLocationServices()
     if (Boolean(stateStatus)) {
       doGetProfileInfo();
     }
@@ -242,7 +278,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       }}
                       onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} color="#159B7B" />
+                      <LocationPin
+                        name="location-pin"
+                        size={22}
+                        color="#159B7B"
+                      />
                     </Pressable>
                   </Pressable>
                 ) : (
@@ -310,7 +350,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       }}
                       onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} color="#159B7B" />
+                      <LocationPin
+                        name="location-pin"
+                        size={22}
+                        color="#159B7B"
+                      />
                     </Pressable>
                   </Pressable>
                 )}
@@ -371,7 +415,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                         alignItems: "flex-start",
                       }}
                     >
-                      <LocationPin name="location-pin" size={22} color="#159B7B" />
+                      <LocationPin
+                        name="location-pin"
+                        size={22}
+                        color="#159B7B"
+                      />
                     </View>
                   </Pressable>
                 ) : (
@@ -408,7 +456,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       style={{ height: "100%" }}
                       onPress={() => localisationPress()}
                     >
-                      <LocationPin name="location-pin" size={22} color="#159B7B" />
+                      <LocationPin
+                        name="location-pin"
+                        size={22}
+                        color="#159B7B"
+                      />
                     </Pressable>
                   </View>
                 )}
@@ -631,3 +683,6 @@ const styles = StyleSheet.create({
   },
 });
 export default HomeHead;
+function setErrorMsg(arg0: string) {
+  throw new Error("Function not implemented.");
+}

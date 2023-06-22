@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { useIsFocused } from "@react-navigation/native";
 
 import { themeColors } from "../../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import Topping from "../../utils/interfaces/Topping";
 
 interface CTopping {
@@ -19,7 +19,7 @@ interface CTopping {
 }
 
 const IngrediantsComposition = () => {
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
   const [toppings, setToppings] = useState<Topping[]>([]);
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product

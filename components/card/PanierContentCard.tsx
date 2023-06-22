@@ -2,9 +2,9 @@ import { ScrollView, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-import { totalPrice } from "../../utils";
+import { deliveryFeesCalculate, totalPrice } from "../../utils";
 import PanierItem from "./PanierItem";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 
@@ -14,7 +14,7 @@ interface props {
 }
 
 const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
 
   return (
     <View
@@ -51,7 +51,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
             Delivery{" "}
           </AppText>
 
-          {deliveryDistance > 7 ? (
+          {Boolean(deliveryDistance) ? (
             <View
               style={{
                 flexDirection: "row",
@@ -65,7 +65,7 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
                 }}
               >
                 <AppText fontSize={16} fontWeight={600}>
-                  7
+                  {deliveryFeesCalculate(deliveryDistance)}
                   <AppText fontSize={12} fontWeight={500}>
                     , 000
                   </AppText>
@@ -93,9 +93,9 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
                 }}
               >
                 <AppText fontSize={16} fontWeight={600}>
-                  3
+                  -
                   <AppText fontSize={12} fontWeight={500}>
-                    , 000
+                    , ---
                   </AppText>
                 </AppText>
               </View>

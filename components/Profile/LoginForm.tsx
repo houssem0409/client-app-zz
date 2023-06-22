@@ -14,7 +14,7 @@ import { ENV_MODE } from "@env";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 import AnimatedLottieView from "lottie-react-native";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 
 interface props {
   setShowLoading: (args: boolean) => void;
@@ -26,7 +26,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
-  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
   const loginAction = async (values) => {
     setShowLoading(true);
@@ -296,8 +296,7 @@ const styles = StyleSheet.create({
   ViewLogo: {
     justifyContent: "center",
     alignSelf: "center",
-    height: 180,
-    width: 180,
+   padding : 22
   },
   spinnerTextStyle: {
     color: "#FFF",

@@ -8,7 +8,7 @@ import LocationPin from "react-native-vector-icons/MaterialIcons";
 
 import AppText from "../Buttons/AppText";
 import { getAllStores } from "../../services/Store.service";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import CardStore from "../card/CardStore";
 import AnimatedLottieView from "lottie-react-native";
 interface CStore {
@@ -34,7 +34,7 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
   const [error, setError] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
   const { setNetworkError, setScreenRedirection } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const [loading, setLoading] = useState(false);
 
   const doGetAllStores = () => {

@@ -5,7 +5,7 @@ import { themeColors } from "../../utils/Theme/Colors";
 
 import LocationPin from "react-native-vector-icons/MaterialIcons";
 
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { getProfileInfo } from "../../services/User.service";
@@ -35,12 +35,8 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const [showModalInfo, setShowModalInfo] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
-  const {
-    sellingType,
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
-
+  const { sellingType, setNetworkError, setScreenRedirection } =
+    React.useContext(AppContext) as AppContextType;
 
   const location = useSelector(
     (state: Storage) => state.entities.locationSlice.user

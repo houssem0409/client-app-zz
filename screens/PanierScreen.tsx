@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal, Pressable } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Modal,
+  Pressable,
+  Alert,
+  Linking,
+} from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
@@ -18,6 +25,9 @@ import {
   totalPricePickup,
 } from "../utils";
 import * as Location from "expo-location";
+import Geolocation from "react-native-geolocation-service";
+
+import Permissions from "react-native-permissions";
 
 import { useSelector, useStore } from "react-redux";
 import Geocoder from "react-native-geocoding";
@@ -70,14 +80,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
-  const [emptyBasketModal , setEmptyBasketModal] = useState(false)
+  const [emptyBasketModal, setEmptyBasketModal] = useState(false);
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
   const [selectedAddress, setSelectedAddress] = useState<any>();
   const store = useStore() as Store;
 
   const [validPayement, setValidPayement] = useState(false);
   const { sellingType, setNetworkError, setScreenRedirection } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
 
   const [modalSwitch, setModalSwitch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -127,11 +137,37 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     });
   };
+  const checkLocationServices = () => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        console.log("Location services are enabled");
+      },
+      (error) => {
+        if (error.code === 1) {
+          Alert.alert(
+            "Location Services Disabled",
+            "Please enable location services for an optimal experience.",
+            [
+              {
+                text: "OK",
+                onPress: () => {
+                  Linking.openSettings();
+                },
+              },
+            ]
+          );
+        } else {
+          console.log("Error checking location services:", error);
+        }
+      }
+    );
+  };
   async function getLocation() {
     let { status } = await Location.requestForegroundPermissionsAsync();
 
     if (status !== "granted") {
       console.log("Permission to access location was denied");
+      checkLocationServices();
       return;
     }
 
@@ -307,10 +343,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [currentAddress, isFocused]);
 
- 
   const viderPanierAction = () => {
-    setEmptyBasketModal(true)
-  }
+    setEmptyBasketModal(true);
+  };
 
   const payer = () => {
     if (!Boolean(statusUser)) {
@@ -338,13 +373,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           setModePayement(false);
         }
       }
-    }
-  };
-  const payerPickup = () => {
-    if (!Boolean(statusUser)) {
-      navigation.navigate("Login");
-    } else {
-      setValidPayement(true);
     }
   };
 
@@ -679,7 +707,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                         justifyContent: "flex-start",
                       }}
                     >
-                      <AppText>
+                      <AppText
+                        style={{ textAlign: "center", marginBottom: 10 }}
+                      >
                         Ajouter l'adresse de la livraison pour passer la
                         commande!{" "}
                       </AppText>
@@ -919,14 +949,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             </Modal>
           </View>
           <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal
-          visible={emptyBasketModal}
-          transparent={true}
-          animationType="fade"
-        >
-          <ModalViderBasket setModalSwitch={setEmptyBasketModal}  />
-        </Modal>
-      </View>
+            <Modal
+              visible={emptyBasketModal}
+              transparent={true}
+              animationType="fade"
+            >
+              <ModalViderBasket setModalSwitch={setEmptyBasketModal} />
+            </Modal>
+          </View>
         </View>
       )}
     </View>

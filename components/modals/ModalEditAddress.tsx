@@ -18,7 +18,7 @@ import { Store } from "redux";
 import ModalNotificationError from "./ModalNotificationError";
 import CloseIcon from "react-native-vector-icons/Ionicons";
 import AppText from "../Buttons/AppText";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 
 interface props {
@@ -28,8 +28,8 @@ interface props {
 const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const store = useStore() as Store;
   const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const [listAddresses, setListAddresses] = useState<Address[]>([]);
   const [showSuccess, setShowSuccess] = useState<Boolean>(false);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState<Boolean>(false);

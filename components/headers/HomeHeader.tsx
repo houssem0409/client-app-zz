@@ -7,7 +7,7 @@ import IconPhone from "react-native-vector-icons/FontAwesome";
 import { themeColors } from "../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../Buttons/AppText";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import socket from "../../utils/socket/socket";
 import saveToSecureStorage from "../../utils/secure-storage/saveToSecureStorage";
@@ -25,9 +25,9 @@ interface props {
 }
 const HomeHeader = ({ setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError } = React.useContext(AppContext) as AppContextType;
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const [loadingMoney, setLoadingMoney] = useState(false);
   const [isOn, setIsOn] = useState(false);
   const translateX = new Animated.Value(toggleValue ? 15 : -15);

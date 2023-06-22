@@ -14,7 +14,7 @@ import { Text } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { quantityInBasket } from "../utils";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { useSelector, useStore } from "react-redux";
@@ -23,8 +23,8 @@ const Tab = createBottomTabNavigator();
 
 export default function TabNavigation() {
   const { sellingType, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
@@ -65,7 +65,6 @@ export default function TabNavigation() {
       gettWalletSolde();
     }
   }, []);
-
 
   return (
     <Tab.Navigator

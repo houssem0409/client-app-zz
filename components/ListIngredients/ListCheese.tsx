@@ -6,7 +6,7 @@ import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import BoxIngrediant from "../ingredients/BoxIngrediant";
@@ -17,9 +17,7 @@ interface CProps {
 
 const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
-  const {
-    setNetworkError,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError } = React.useContext(AppContext) as AppContextType;
   const [loading, setLoading] = useState(false);
 
   const doGetListCheese = () => {

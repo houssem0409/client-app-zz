@@ -27,7 +27,7 @@ import moment from "moment";
 import AnimatedLottieView from "lottie-react-native";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import { take, toUpper } from "lodash";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalInvoice from "../modals/ModalInvoice";
 import ModalInvoiceFullScreen from "../modals/ModalInvoiceFullScreen";
 interface CStatus {
@@ -36,7 +36,7 @@ interface CStatus {
 }
 const QuickAccessTrack = ({ order }: any) => {
   const [showModalInvoice, setShowModalInvoice] = useState(false);
-  const { setNetworkError } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
   const [loading, setLoading] = useState(true);
 

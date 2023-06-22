@@ -17,7 +17,7 @@ import { SettingScreen } from "../screens/SettingsScreen";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 import { Modal, View } from "react-native";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
 import { safeJsonParse } from "../utils";
@@ -36,8 +36,8 @@ interface prop {
 }
 const AppNavigator = ({ initialRoute }: prop) => {
   const { networkError, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const store = useStore() as Store;
   socket.on("ClientUpdate", (data) => {
     if (data) {

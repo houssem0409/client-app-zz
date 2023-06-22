@@ -6,7 +6,7 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { addOrderWithPayement } from "../../services/Order.service";
@@ -35,8 +35,8 @@ const ModalPayementPermission = ({
   );
 
   const { sellingType, setNetworkError } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const store = useStore() as Store;

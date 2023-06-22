@@ -35,6 +35,7 @@ const OrderStatusWrapperCard = ({
   setCancelled,
   LastStatus,
   setLastStatus,
+  setLoad
 }) => {
   const [loading, setLoading] = useState(false);
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
@@ -79,21 +80,28 @@ const OrderStatusWrapperCard = ({
 
   const doGetOrderHistoryById = async () => {
     setLoading(true);
+    setLoad(true)
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token)
       .then((response) => {
         if (response.status == 500) {
           setLoading(false);
+          setLoad(false);
+
           console.log("network error");
           return;
         }
         if (!response.success) {
           setLoading(false);
+          setLoad(false);
+
           console.log(response.error);
           return;
         }
         if (response.success) {
           setLoading(false);
+          setLoad(false);
+
 
           doSetStatusTrack(
             response.content.order.status,

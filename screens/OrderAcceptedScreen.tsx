@@ -21,6 +21,7 @@ import { toUpper } from "lodash";
 import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import ModalInvoice from "../components/modals/ModalInvoice";
+import AnimatedLottieView from "lottie-react-native";
 interface CStatus {
   date: string;
   status: string;
@@ -33,7 +34,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [errorCancel, setErrorCancel] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
-
+  const [loading, setLoading] = useState(false);
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
@@ -57,9 +58,24 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   );
 
   const doGetOrderHistoryById = async () => {
+    setLoading(true);
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state?.order?.Order?.id, token).then((response) => {
+      if (response.status == 500) {
+        setLoading(false);
+
+        console.log("network error");
+        return;
+      }
+      if (!response.success) {
+        setLoading(false);
+
+        console.log(response.error);
+        return;
+      }
       if (response.success) {
+        setLoading(false);
+
         if (response.content.order.status.length > 0) {
           setLastStatus(response.content.order.status.slice(-1)[0]);
         }
@@ -140,49 +156,67 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             fromWhere={route.params.fromWhere}
           />
         </View>
-        <View style={styles.OrderAcceptedWrapper}>
-          <OrderAcceptedCard order={state} LastStatus={LastStatus} />
-        </View>
-
-        <View style={styles.ImageQRcodeWrapper}>
-          <QRCode
-            value={`${state?.order?.Order?.id}`}
-            size={WINDOW_HEIGHT * 0.22}
-            color="black"
-            ecl="L"
-            backgroundColor={themeColors.whiteColor}
+        {loading ? (
+          <AnimatedLottieView
+            source={require("./../assets/lottie-animations/EmptyListHistoryAnimated.json")}
+            autoPlay
+            loop
+            style={{
+              alignSelf: "center",
+              width: "100%",
+              height: "80%",
+              justifyContent: "center",
+            }}
           />
-        </View>
-        <AppButton
-          testID="open-facture-test-id"
-          title="Voir Facture"
-          style={styles.FactureButton}
-          onPress={() => setModalHidden(true)}
-          fontSize={20}
-          fontWeigth={700}
-        />
-        {LastStatus?.status.toUpperCase() !=
-          OrderStatus.CONFIRMED.toUpperCase() &&
-        LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
-        LastStatus?.status.toUpperCase() != OrderStatus.PICKED.toUpperCase() &&
-        LastStatus?.status.toUpperCase() !=
-          OrderStatus.DELIVERED.toUpperCase() &&
-          LastStatus?.status.toUpperCase() !=
-          OrderStatus.TAKEN.toUpperCase() &&
-        LastStatus?.status.toUpperCase() !=
-          OrderStatus.CANCELED.toUpperCase() ? (
-          <Pressable onPress={cancelOrder}>
-            <AppText
-              color={themeColors.cancelOrderText}
-              fontSize={14}
-              fontWeight={400}
-              style={styles.CancelOrderText}
-            >
-              Annuler la commande
-            </AppText>
-          </Pressable>
         ) : (
-          <></>
+          <>
+            <View style={styles.OrderAcceptedWrapper}>
+              <OrderAcceptedCard order={state} LastStatus={LastStatus} />
+            </View>
+
+            <View style={styles.ImageQRcodeWrapper}>
+              <QRCode
+                value={`${state?.order?.Order?.id}`}
+                size={WINDOW_HEIGHT * 0.22}
+                color="black"
+                ecl="L"
+                backgroundColor={themeColors.whiteColor}
+              />
+            </View>
+            <AppButton
+              testID="open-facture-test-id"
+              title="Voir Facture"
+              style={styles.FactureButton}
+              onPress={() => setModalHidden(true)}
+              fontSize={20}
+              fontWeigth={700}
+            />
+            {LastStatus?.status.toUpperCase() !=
+              OrderStatus.CONFIRMED.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.READY.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.PICKED.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.DELIVERED.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.TAKEN.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.CANCELED.toUpperCase() ? (
+              <Pressable onPress={cancelOrder}>
+                <AppText
+                  color={themeColors.cancelOrderText}
+                  fontSize={14}
+                  fontWeight={400}
+                  style={styles.CancelOrderText}
+                >
+                  Annuler la commande
+                </AppText>
+              </Pressable>
+            ) : (
+              <></>
+            )}
+          </>
         )}
       </View>
 

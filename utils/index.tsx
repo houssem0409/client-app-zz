@@ -55,15 +55,14 @@ export function totalPrice(ProductListState: Pizza[], deliveryDistance?: any) {
     }
     total = total + totalPizza;
   });
-  if(Boolean(deliveryDistance)){
-
+  if (Boolean(deliveryDistance)) {
     if (deliveryDistance > 7) {
       return (total + 7).toFixed(3);
     } else {
       return (total + 3).toFixed(3);
     }
-  }else {
-    return total.toFixed(3)
+  } else {
+    return total.toFixed(3);
   }
 }
 
@@ -422,7 +421,6 @@ interface propsTrack {
   setDelivered: (args: object) => void;
   setRejected: (args: object) => void;
   setTaken: (args: object) => void;
-
 }
 export const doSetStatusTrack = (
   status,
@@ -567,16 +565,57 @@ export const progressPercentPickup = (LastStatus) => {
     case OrderStatus.NOTASSIGNED:
       return 0;
     case OrderStatus.ASSIGNED:
-      return ;
+      return;
     case OrderStatus.CONFIRMED:
       return 0.33;
     case OrderStatus.READY:
       return 0.66;
     case OrderStatus.PICKED:
-      return ;
+      return;
     case OrderStatus.DELIVERED:
       return 1;
     default:
       return null;
   }
-}
+};
+
+export const deliveryFeesCalculate = (distanceToStore: any) => {
+  if (distanceToStore < 1) {
+    return 1;
+  } else if (distanceToStore < 2) {
+    return 2;
+  } else if (distanceToStore < 3) {
+    return 3;
+  } else if (distanceToStore < 4) {
+    return 4;
+  } else if (distanceToStore < 5) {
+    return 5;
+  } else if (distanceToStore < 6) {
+    return 6;
+  } else if (distanceToStore < 7) {
+    return 7;
+  } else if (distanceToStore < 8) {
+    return 8;
+  } else if (distanceToStore < 9) {
+    return 9;
+  } else if (distanceToStore < 10) {
+    return 10;
+  } else {
+    return 10;
+  }
+};
+
+export const showCancelButton = (LastStatus) => {
+  if (
+    LastStatus?.status.toUpperCase() != OrderStatus.CONFIRMED.toUpperCase() &&
+    LastStatus?.status.toUpperCase() != OrderStatus.READY.toUpperCase() &&
+    LastStatus?.status.toUpperCase() != OrderStatus.PICKED.toUpperCase() &&
+    LastStatus?.status.toUpperCase() != OrderStatus.DELIVERED.toUpperCase() &&
+    LastStatus?.status.toUpperCase() != OrderStatus.TAKEN.toUpperCase() &&
+    LastStatus?.status.toUpperCase() != OrderStatus.CANCELED.toUpperCase()
+  ) {
+    return true;
+  } else {
+    return false;
+  }
+};

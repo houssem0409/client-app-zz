@@ -12,7 +12,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 
 export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
@@ -23,8 +23,8 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     adresses: [],
   });
   const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");

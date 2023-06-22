@@ -5,7 +5,7 @@ import React from "react";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import { NavigationContext } from "@react-navigation/native";
 import { NavigationList } from "../../utils/interfaces/OrdersStatus";
 import { getVerifNetwork } from "../../services/VerifNetwork.service";
@@ -19,7 +19,7 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
   const {
     setNetworkError,
     screenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  } = React.useContext(AppContext) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const closeModal = () => {

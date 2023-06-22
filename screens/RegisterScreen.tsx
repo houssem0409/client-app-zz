@@ -20,7 +20,7 @@ import { addInfoProfile } from "../services/User.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import ModalNotification from "../components/modals/ModalNotification";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 interface dataProps {
   phoneNumber: string;
@@ -33,8 +33,8 @@ function RegisterScreen(): React.ReactElement {
   const [showError, setShowError] = useState(false);
   const [loading, setLoading] = useState(false);
   const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
 
   const doAddProfileInfo = async (data: dataProps) => {
     const token = await getFromSecureStorage("token");

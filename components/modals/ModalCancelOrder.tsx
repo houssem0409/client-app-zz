@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 
 
 import AppText from "../Buttons/AppText";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { cancelOrderRefund } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
@@ -20,13 +20,13 @@ interface props {
 }
 
 const ModalCancelOrder = ({ setModalSwitch , setErrorCancel , setErrorMessage , setSuccess , setSuccessMessage }: props) => {
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
   const {  setNetworkError , setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const cancelOrder = async () => {
     const token = await getFromSecureStorage("token");
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import {  View, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 import { addAddress } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -14,7 +14,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Polygon } from "react-native-maps";
 import { useStore } from "react-redux";
 import { Store } from "redux";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalNotificationError from "./ModalNotificationError";
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -28,10 +28,9 @@ const ModalAddAddress = ({
   const ref = useRef<any>();
   const store = useStore() as Store;
   const [btnSave, setBtnSave] = useState<boolean>(true);
-  const {
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { setNetworkError, setScreenRedirection } = React.useContext(
+    AppContext
+  ) as AppContextType;
 
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const [region, setRegion] = useState({
@@ -55,8 +54,7 @@ const ModalAddAddress = ({
       .catch((error) => {
         console.log(error);
       })
-      .finally(() => {
-      });
+      .finally(() => {});
   };
   function isLocationInTunisia(latitude, longitude) {
     const tunisiaBounds = {
@@ -193,8 +191,7 @@ const ModalAddAddress = ({
       .catch((err) => {
         return err;
       })
-      .finally(() => {
-      });
+      .finally(() => {});
   };
 
   useEffect(() => {
@@ -273,35 +270,37 @@ const ModalAddAddress = ({
                 zIndex: 2,
               }}
             >
-              <View style={{flexDirection : "row"}}>
-              <AppText
-                fontSize={16}
-                fontWeight={400}
-                style={{ textAlign: "left", marginBottom: 5 }}
-              >
-                Adresse{" "}
-              </AppText>
-              {!btnSave ? (
-
-                <AppText color="#CD4444">Hors zone</AppText>
-              ): (
-                 <></>
-              )}
-
+              <View style={{ flexDirection: "row" }}>
+                <AppText
+                  fontSize={16}
+                  fontWeight={400}
+                  style={{ textAlign: "left", marginBottom: 5 }}
+                >
+                  Adresse{" "}
+                </AppText>
+                {!btnSave ? (
+                  <AppText color="#CD4444">Hors zone</AppText>
+                ) : (
+                  <></>
+                )}
               </View>
 
               <View
-                style={[ btnSave ? {
-                  flexDirection: "row",
-                  borderWidth: 2,
-                  borderRadius: 9,
-                  borderColor:"#F5F5F5",
-                }: {
-                  flexDirection: "row",
-                  borderWidth: 2,
-                  borderRadius: 9,
-                  borderColor:"#CD4444",
-                }]}
+                style={[
+                  btnSave
+                    ? {
+                        flexDirection: "row",
+                        borderWidth: 2,
+                        borderRadius: 9,
+                        borderColor: "#F5F5F5",
+                      }
+                    : {
+                        flexDirection: "row",
+                        borderWidth: 2,
+                        borderRadius: 9,
+                        borderColor: "#CD4444",
+                      },
+                ]}
               >
                 <View style={{ width: "100%", justifyContent: "center" }}>
                   <GooglePlacesAutocomplete
@@ -397,7 +396,7 @@ const ModalAddAddress = ({
                 textColor={themeColors.TextColor}
               />
               <AppButton
-              disabled={!btnSave}
+                disabled={!btnSave}
                 onPress={() => submitAddress()}
                 title="Sauvegarder"
                 style={[

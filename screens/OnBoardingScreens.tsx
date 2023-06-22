@@ -3,35 +3,26 @@ import { View, StyleSheet, ImageBackground, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import AppText from "../components/Buttons/AppText";
 import { useSelector } from "react-redux";
-import * as Location from "expo-location";
 import Swiper from "react-native-swiper";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 function OnBoardingScreens(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const completed = useSelector(
     (state: Storage) => state.entities.completedProfileSlice.completed
   );
-  async function getLocation() {
-    let { status } = await Location.requestForegroundPermissionsAsync();
-
-    if (status !== "granted") {
-      console.log("Permission to access location was denied");
-      return false;
-    } else {
-      return true;
-    }
-  }
+  const { currentStatusLocation } = React.useContext(
+    AppContext
+  ) as AppContextType;
 
   const doSkip = () => {
-    getLocation().then((response) => {
-      if (!response) {
-        navigation.navigate("Autorisation");
-      } else if (!completed) {
-        navigation.navigate("Register");
-      } else {
-        navigation.navigate("DrawerNavigation");
-      }
-    });
+    if (!currentStatusLocation) {
+      navigation.navigate("Autorisation");
+    } else if (!completed) {
+      navigation.navigate("Register");
+    } else {
+      navigation.navigate("DrawerNavigation");
+    }
   };
 
   return (

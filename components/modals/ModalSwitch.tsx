@@ -7,7 +7,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 
@@ -17,7 +17,7 @@ interface props {
 
 const ModalSwitch = ({ setModalSwitch }: props) => {
   const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;

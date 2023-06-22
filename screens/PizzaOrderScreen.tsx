@@ -13,7 +13,7 @@ import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import SaveAsFavoriteCard from "../components/modals/SaveAsFavoriteCard";
 import QuantityCard from "../components/card/QuantityCard";
 import { useSelector, useStore } from "react-redux";
@@ -36,7 +36,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalSwitch, setModalSwitch] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const { sellingType, networkError, setNetworkError, setScreenRedirection } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,

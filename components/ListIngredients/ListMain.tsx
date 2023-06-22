@@ -6,7 +6,7 @@ import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
 import Topping from "../../utils/interfaces/Topping";
 import Pizza from "../../utils/interfaces/Pizza";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
@@ -19,11 +19,8 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListMeats, setNewListMeats] = useState<Topping[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const {
-    networkError,
-    setNetworkError,
-    setScreenRedirection,
-  } = React.useContext(TodoContext) as TodoContextType;
+  const { networkError, setNetworkError, setScreenRedirection } =
+    React.useContext(AppContext) as AppContextType;
   const doGetListCheese = () => {
     if (newListMeats.length > 0) {
       setLoading(false);
@@ -118,7 +115,6 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
               justifyContent: "center",
             }}
             speed={3}
-
           />
         </View>
       ) : (

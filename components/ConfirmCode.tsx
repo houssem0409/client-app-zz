@@ -8,17 +8,14 @@ import {
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
 import Spinner from "react-native-loading-spinner-overlay/lib";
-import {
-  registerToNotifications,
-  verifCode,
-} from "../services/User.service";
+import { registerToNotifications, verifCode } from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import * as Location from "expo-location";
 import { ENV_MODE, PHONE_NUMBER, PRIVATE, PUBLIC_KEY, TOKEN } from "@env";
 import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
@@ -58,9 +55,12 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
     value,
     setValue,
   });
-  const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+  const {
+    setNetworkError,
+    setScreenRedirection,
+    setCurrentStatusLocation,
+    currentStatusLocation,
+  } = React.useContext(AppContext) as AppContextType;
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
 
@@ -191,12 +191,11 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                   navigation.navigate("OnBoardingScreens");
                   return;
                 } else {
-                  getLocation().then((response) => {
-                    if (!response) {
-                      navigation.navigate("Autorisation");
-                    }
+                  if (!currentStatusLocation) {
+                    navigation.navigate("Autorisation");
                     return;
-                  });
+                  }
+
                   if (!Boolean(completed)) {
                     navigation.navigate("Register");
                   } else {
@@ -209,12 +208,10 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                 navigation.navigate("OnBoardingScreens");
                 return;
               } else {
-                getLocation().then((response) => {
-                  if (!response) {
-                    navigation.navigate("Autorisation");
-                  }
+                if (!currentStatusLocation) {
+                  navigation.navigate("Autorisation");
                   return;
-                });
+                }
                 if (!Boolean(completed)) {
                   navigation.navigate("Register");
                 } else {
@@ -236,10 +233,9 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
     const confirmedCode = async () => {
       if (value.length > 5) {
         setShowLoading(true);
-        navigation.navigate("Autorisation");
         if (ENV_MODE == "DEV") {
           setValue("");
-          actionNotif(phoneNumber, true, true);
+          actionNotif("58621294", true, true);
           return;
         }
 
@@ -352,7 +348,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
     };
     confirmedCode();
   }, [value]);
-
 
   return (
     <KeyboardAwareScrollView

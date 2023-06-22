@@ -12,16 +12,15 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import IconRight from "react-native-vector-icons/Entypo";
 import { useSelector } from "react-redux";
 import ModalDisconnect from "../components/modals/ModalDisconnect";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
-
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [modalDisconnect, setModalDisconnect] = useState(false);
   const isFocused = useIsFocused();
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
 
   const disconnectClick = async () => {
     setModalDisconnect(true);

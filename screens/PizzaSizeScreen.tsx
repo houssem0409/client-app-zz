@@ -7,7 +7,7 @@ import ModalEditAddress from "../components/modals/ModalEditAddress";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import SizeToppingBar from "../components/SizeToppingBar";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
@@ -42,7 +42,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
   const [largePizza, setLargePizza] = useState<Pizza>();
   const { sellingType, networkError, setNetworkError, setScreenRedirection } =
-    React.useContext(TodoContext) as TodoContextType;
+    React.useContext(AppContext) as AppContextType;
   const [LoadSmall, setLoadSmall] = useState(false);
 
   const state = useSelector(

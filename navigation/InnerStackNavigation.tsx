@@ -21,7 +21,7 @@ import { SettingScreen } from "../screens/SettingsScreen";
 import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 const StackInnerPanier = createStackNavigator();
 const StackInner = createStackNavigator();
@@ -41,7 +41,7 @@ export function Root() {
 }
 
 export const RootPizzaCycle = () => {
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
   const isFocused = useIsFocused();
   const [initialRouteName, setInitialRouteName] = useState("Home");
 

@@ -22,7 +22,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 import { infoProfileValidationSchema } from "../utils/Validation";
 import IconBack from "react-native-vector-icons/Entypo";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 
 interface routeProp {
@@ -56,8 +56,8 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
 
   const isFocused = useIsFocused();
   const { setNetworkError, setScreenRedirection } = React.useContext(
-    TodoContext
-  ) as TodoContextType;
+    AppContext
+  ) as AppContextType;
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
     setLoading(true);

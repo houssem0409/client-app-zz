@@ -4,18 +4,40 @@ import { View, ImageBackground, KeyboardAvoidingView } from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
+import * as Location from "expo-location";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 function LoginScreen(): React.ReactElement {
   const [showLoading, setShowLoading] = useState<boolean>(false);
   //just to rebuild
   const navigation: any = React.useContext(NavigationContext);
-
+  const { setCurrentStatusLocation } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const state = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const isFocused = useIsFocused();
 
+  async function getLocation() {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+
+    if (status !== "granted") {
+      console.log("Permission to access location was denied");
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   useEffect(() => {
+    getLocation().then((response) => {
+      if(response){
+        setCurrentStatusLocation(true)
+      }else{
+        setCurrentStatusLocation(false)
+      }
+    })
     if (Boolean(state)) {
       navigation.navigate("DrawerNavigation");
     }

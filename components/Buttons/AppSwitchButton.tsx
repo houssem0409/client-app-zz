@@ -4,7 +4,7 @@ import { Image, Pressable, StyleSheet, Switch, View } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 import IconBox from "react-native-vector-icons/Octicons";
-import { TodoContext, TodoContextType } from "../../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 
 type AppSwitchProps = {
   onPress?: () => void;
@@ -14,7 +14,7 @@ type AppSwitchProps = {
 };
 
 const AppSwitch: React.FC<AppSwitchProps> = ({ onPress = () => {} }) => {
-  const { toggleValue } = React.useContext(TodoContext) as TodoContextType;
+  const { toggleValue } = React.useContext(AppContext) as AppContextType;
 
   return (
     <View>

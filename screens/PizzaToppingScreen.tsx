@@ -17,7 +17,7 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import { themeColors } from "../utils/Theme/Colors";
 import ListMain from "../components/ListIngredients/ListMain";
 import AppButton from "../components/Buttons/AppButton";
-import { TodoContext, TodoContextType } from "../utils/Theme/ThemeContext";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import SizeToppingBar from "../components/SizeToppingBar";
 import ReToppingIcon from "react-native-vector-icons/Feather";
 
@@ -40,7 +40,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [toppingsEmpty, setToppingsEmpty] = useState(false);
 
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType } = React.useContext(TodoContext) as TodoContextType;
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
   const resetStore = () => {
     setModalResetIngrediants(true);
   };
