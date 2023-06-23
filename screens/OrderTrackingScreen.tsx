@@ -12,6 +12,7 @@ import AppText from "../components/Buttons/AppText";
 import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import { showCancelButton } from "../utils";
+import AnimatedLottieView from "lottie-react-native";
 interface CStatus {
   date: string;
   status: string;
@@ -23,7 +24,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
-
+  const [loadingCancel, setLoadingCancel] = useState(false);
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
     status: "",
@@ -78,34 +79,51 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                 testID="contact-wrapped-card-test-id"
                 style={styles.ContactWrapper}
               >
-                <View
-                  style={{
-                    height: "100%",
-                    width: "60%",
-                    justifyContent: "center",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  {showCancelButton(LastStatus) ? (
-                    <Pressable
-                      onPress={cancelOrder}
-                      disabled={Boolean(cancelled) ? true : false}
-                      testID="btn-cancel-wrapper-test-id"
-                      style={styles.CancelOrderWrapper}
-                    >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={500}
-                        color="#FF8686"
-                        style={{ textAlign: "center" }}
+                {loadingCancel ? (
+                  <>
+                    <AnimatedLottieView
+                      source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                      autoPlay
+                      loop
+                      style={{
+                        alignSelf: "center",
+                        width: "50%",
+                        height: "50%",
+                        justifyContent: "center",
+                      }}
+                      speed={3}
+                    />
+                  </>
+                ) : (
+                  <View
+                    style={{
+                      height: "100%",
+                      width: "60%",
+                      justifyContent: "center",
+                      alignItems: "flex-start",
+                    }}
+                  >
+                    {showCancelButton(LastStatus) ? (
+                      <Pressable
+                        onPress={cancelOrder}
+                        disabled={Boolean(cancelled) ? true : false}
+                        testID="btn-cancel-wrapper-test-id"
+                        style={styles.CancelOrderWrapper}
                       >
-                        Annuler la commande
-                      </AppText>
-                    </Pressable>
-                  ) : (
-                    <></>
-                  )}
-                </View>
+                        <AppText
+                          fontSize={14}
+                          fontWeight={500}
+                          color="#FF8686"
+                          style={{ textAlign: "center" }}
+                        >
+                          Annuler la commande
+                        </AppText>
+                      </Pressable>
+                    ) : (
+                      <></>
+                    )}
+                  </View>
+                )}
               </View>
               <ContactWrapperCard
                 selectedCall={selectedCall}
@@ -127,6 +145,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
             setSuccessMessage={setSuccessMessage}
             setErrorCancel={setErrorCancel}
             setErrorMessage={setErrorMessage}
+            setLoadingCancel={setLoadingCancel}
           />
         </Modal>
       </View>

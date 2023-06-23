@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 
-import { View, ImageBackground, KeyboardAvoidingView } from "react-native";
+import { View, ImageBackground, KeyboardAvoidingView, Platform, PermissionsAndroid } from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import * as Location from "expo-location";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
+import { check, PERMISSIONS, RESULTS } from "react-native-permissions";
 
 function LoginScreen(): React.ReactElement {
   const [showLoading, setShowLoading] = useState<boolean>(false);
@@ -29,17 +30,39 @@ function LoginScreen(): React.ReactElement {
       return true;
     }
   }
+  const checkLocationPermission = async () => {
+    let permissionStatus ;
+  
+    if (Platform.OS === 'android') {
+      permissionStatus = await PermissionsAndroid.check(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
+      );
+    } else if (Platform.OS === 'ios') {
+      permissionStatus = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+    }
+  
+    if (permissionStatus === RESULTS.GRANTED) {
+      console.log('Location permission granted');
+      setCurrentStatusLocation(true)
+
+    } else {
+      console.log('Location permission not granted');
+      setCurrentStatusLocation(false)
+
+    }
+  };
 
   useEffect(() => {
-    getLocation().then((response) => {
-      if(response){
-        setCurrentStatusLocation(true)
-      }else{
-        setCurrentStatusLocation(false)
-      }
-    })
+    checkLocationPermission()
+    // getLocation().then((response) => {
+    //   if(response){
+    //     setCurrentStatusLocation(true)
+    //   }else{
+    //     setCurrentStatusLocation(false)
+    //   }
+    // })
     if (Boolean(state)) {
-      navigation.navigate("DrawerNavigation");
+      navigation.navigate("DrawerNavigation", {screen : "Home"});
     }
   }, [state, isFocused]);
   return (

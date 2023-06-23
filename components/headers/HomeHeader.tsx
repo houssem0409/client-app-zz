@@ -30,17 +30,18 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     React.useContext(AppContext) as AppContextType;
   const [loadingMoney, setLoadingMoney] = useState(false);
   const [isOn, setIsOn] = useState(false);
-  const translateX = new Animated.Value(toggleValue ? 15 : -15);
+  const translateX = new Animated.Value(sellingType != "delivery" ? 15 : -15);
   const orderState = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
+  
   const toggleSwitch = () => {
     if (orderState.length > 0) {
       setModalSwitch(true);
     } else {
       setIsOn(!isOn);
       Animated.spring(translateX, {
-        toValue: !toggleValue ? -15 : 15,
+        toValue: sellingType != "delivery" ? -15 : 15,
         useNativeDriver: true,
       }).start();
       if (sellingType == "delivery") {

@@ -21,7 +21,7 @@ function OnBoardingScreens(): React.ReactElement {
     } else if (!completed) {
       navigation.navigate("Register");
     } else {
-      navigation.navigate("DrawerNavigation");
+      navigation.navigate("DrawerNavigation" , {screen : "Home"});
     }
   };
 

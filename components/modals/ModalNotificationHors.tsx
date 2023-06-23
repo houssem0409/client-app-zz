@@ -16,68 +16,71 @@ interface props {
   message: string;
 }
 const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
-  const {
-    setNetworkError,
-    screenRedirection,
-  } = React.useContext(AppContext) as AppContextType;
+  const { setNetworkError, screenRedirection } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
 
   const closeModal = () => {
-    if (title == "Réseau") {
-      getVerifNetwork()
-        .then((response) => {
-          if (!response.success && response.status == 500) {
-            return;
-          } else {
-            setShowModal(false);
-            setNetworkError(false);
+    console.log("click ");
 
-            switch (screenRedirection) {
-              case NavigationList.AUTORISATION:
-                navigation.navigate("Autorisation");
-              case NavigationList.HOME:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+    getVerifNetwork()
+      .then((response) => {
+        if (!response.success && response.status == 500) {
+          return;
+        } else {
+          // console.log("click ");
 
-              case NavigationList.PIZZA_SIZE:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          setShowModal(false);
+          setNetworkError(false);
+          navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PIZZA_TOPPING:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          // switch (screenRedirection) {
+          //   case NavigationList.AUTORISATION:
+          //     navigation.navigate("Autorisation");
+          //   case NavigationList.HOME:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PIZZA_ORDER:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.PIZZA_SIZE:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PANIER_HOME:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.PIZZA_TOPPING:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PROFILE:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.PIZZA_ORDER:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PROFILE_FORM_EDIT:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.PANIER_HOME:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PROFILE_FORM_EDIT:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.PROFILE:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PROFILE_FORM_EDIT:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.PROFILE_FORM_EDIT:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              case NavigationList.PROFILE_FORM_EDIT:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
-              case NavigationList.COMMANDES:
-                navigation.navigate("Commandes");
+          //   case NavigationList.PROFILE_FORM_EDIT:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
 
-              default:
-                navigation.navigate("RootPizzaCycle", { screen: "Home" });
-            }
-          }
-        })
-        .catch((error) => {
-          console.log("error modalHors", error);
-        });
-    } else {
-      setShowModal(false);
-    }
+          //   case NavigationList.PROFILE_FORM_EDIT:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
+
+          //   case NavigationList.PROFILE_FORM_EDIT:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          //   case NavigationList.COMMANDES:
+          //     navigation.navigate("Commandes");
+
+          //   default:
+          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
+          // }
+        }
+      })
+      .catch((error) => {
+        console.log("error modalHors", error);
+      })
+      .finally(() => {
+        navigation.navigate("RootPizzaCycle", { screen: "Home" });
+      });
   };
   return (
     <View

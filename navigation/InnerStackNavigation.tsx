@@ -44,6 +44,8 @@ export const RootPizzaCycle = () => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
   const isFocused = useIsFocused();
   const [initialRouteName, setInitialRouteName] = useState("Home");
+  console.log("selling type ===>", sellingType);
+  console.log(initialRouteName);
 
   useEffect(() => {
     if (sellingType == "delivery") {

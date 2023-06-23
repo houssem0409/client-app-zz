@@ -18,7 +18,7 @@ interface props {
 }
 
 const ModalDisconnect = ({ setModalSwitch }: props) => {
-  const { setSellingType} =
+  const { setSellingType, setToggleValue, sellingType, toggleValue } =
     React.useContext(AppContext) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
 
@@ -64,7 +64,10 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     }
     setModalSwitch(false);
     onSocketDisconnect();
+      setToggleValue(!toggleValue);
+  
     setSellingType("delivery");
+
     navigation.navigate("Login");
   };
   const doDisAgree = () => {

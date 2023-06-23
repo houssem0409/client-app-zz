@@ -50,7 +50,7 @@ function AutorisationScreen(): React.ReactElement {
   }
   const passerClick = () => {
     if (CompletedStatus) {
-      navigation.navigate("DrawerNavigation");
+      navigation.navigate("DrawerNavigation" , {screen : "Home"});
     } else {
       navigation.navigate("Register");
     }

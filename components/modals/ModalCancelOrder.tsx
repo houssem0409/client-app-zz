@@ -4,7 +4,6 @@ import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import { useSelector } from "react-redux";
 
-
 import AppText from "../Buttons/AppText";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
@@ -13,46 +12,62 @@ import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorag
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
-  setErrorCancel : (arg : boolean) => void;
-  setErrorMessage : (arg : string) => void;
-  setSuccess : (arg : boolean) => void;
-  setSuccessMessage : (arg : string) => void;
+  setErrorCancel: (arg: boolean) => void;
+  setErrorMessage: (arg: string) => void;
+  setSuccess: (arg: boolean) => void;
+  setSuccessMessage: (arg: string) => void;
+  setLoadingCancel?: (arg: boolean) => void;
 }
 
-const ModalCancelOrder = ({ setModalSwitch , setErrorCancel , setErrorMessage , setSuccess , setSuccessMessage }: props) => {
-    React.useContext(AppContext) as AppContextType;
+const ModalCancelOrder = ({
+  setModalSwitch,
+  setErrorCancel,
+  setErrorMessage,
+  setSuccess,
+  setSuccessMessage,
+  setLoadingCancel,
+}: props) => {
+  React.useContext(AppContext) as AppContextType;
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
-  const {  setNetworkError , setScreenRedirection } = React.useContext(
+  const { setNetworkError, setScreenRedirection } = React.useContext(
     AppContext
   ) as AppContextType;
   const cancelOrder = async () => {
     const token = await getFromSecureStorage("token");
-
+    setLoadingCancel(true);
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
         if (!response?.success && response.status == 500) {
-          setModalSwitch(false)
-          setScreenRedirection("Commandes")
+          setModalSwitch(false);
+          setLoadingCancel(false);
+
+          setScreenRedirection("Commandes");
           setNetworkError(true);
           return;
         }
         if (!response?.success) {
-          setModalSwitch(false)
+          setLoadingCancel(false);
+
+          setModalSwitch(false);
           setErrorCancel(true);
           setErrorMessage("error while canceling order");
           return;
         }
         if (response.success) {
-          setModalSwitch(false)
+          setLoadingCancel(false);
+
+          setModalSwitch(false);
           setSuccess(true);
           setSuccessMessage("la commande est annulée");
         }
       })
       .catch((error) => {
+        setLoadingCancel(false);
+
         console.log("error catch cancelling", error);
-      })
+      });
   };
   const doDisAgree = () => {
     setModalSwitch(false);
@@ -60,7 +75,6 @@ const ModalCancelOrder = ({ setModalSwitch , setErrorCancel , setErrorMessage , 
 
   const doAggree = () => {
     cancelOrder();
-
   };
 
   return (
@@ -96,7 +110,7 @@ const ModalCancelOrder = ({ setModalSwitch , setErrorCancel , setErrorMessage , 
               style={{
                 alignSelf: "center",
                 marginTop: 20,
-                lineHeight : 18
+                lineHeight: 18,
               }}
             >
               <IconAnt name="warning" size={16} /> {"  "}

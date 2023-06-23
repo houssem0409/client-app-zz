@@ -47,6 +47,7 @@ import ModalHorsZone from "../components/modals/ModalHorsZone";
 import ModePayementCardPickup from "../components/card/ModePayementCardPickup";
 import { LinearGradient } from "expo-linear-gradient";
 import ModalViderBasket from "../components/modals/ModalViderBasket";
+import AnimatedLottieView from "lottie-react-native";
 interface CStore {
   publicKey: string;
   store: {
@@ -88,7 +89,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [validPayement, setValidPayement] = useState(false);
   const { sellingType, setNetworkError, setScreenRedirection } =
     React.useContext(AppContext) as AppContextType;
-
+  const [loading, setLoading] = useState(false);
   const [modalSwitch, setModalSwitch] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [errorState, setErrorState] = useState(false);
@@ -176,16 +177,20 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     return location;
   }
   const doGetProfileInfo = async (): Promise<void> => {
+    setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
     getProfileInfo(phone, token)
       .then((response) => {
         if (response.status == 500) {
+          setLoading(false);
           setScreenRedirection("RootPanierCycle");
           setNetworkError(true);
           return;
         }
         if (response.success) {
+          setLoading(false);
+
           setProfileInfo(response.content.client);
 
           if (response.content.client.adresses.length > 0) {
@@ -208,6 +213,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoading(false);
+
         console.log(error);
       });
   };
@@ -500,6 +507,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [isFocused, totalPricePickup(state), totalPrice(state, distanceToStore)]);
 
+  console.log(sellingType);
+
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
       {payementSuccess ? (
@@ -551,8 +560,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             <View testID="panier-header-test-id" style={styles.header}>
               <PanierHeader title="Panier" />
             </View>
-
-            {status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
+            
+            {
+            !loading ? 
+            
+            status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
               state.length > 0 ? (
                 <View style={{ width: "100%", alignSelf: "center" }}>
                   <View
@@ -889,7 +901,19 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   width="49%"
                 />
               </View>
-            )}
+            ) : <>
+                    <AnimatedLottieView
+              source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "50%",
+                justifyContent: "center",
+              }}
+            />
+            </>}
           </View>
 
           <View testID="Pizza-order-screen-modal-switch-test-id">

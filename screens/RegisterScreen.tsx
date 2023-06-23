@@ -96,7 +96,7 @@ function RegisterScreen(): React.ReactElement {
                 alignSelf: "flex-end",
                 justifyContent: "center",
               }}
-              onPress={() => navigation.navigate("DrawerNavigation")}
+              onPress={() => navigation.navigate("DrawerNavigation" , {screen : "Home"})}
             >
               <AppText
                 fontSize={16}

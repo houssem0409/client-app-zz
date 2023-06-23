@@ -134,7 +134,7 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 <Pressable
                   style={{ alignSelf: "center", marginBottom: 25 }}
                   onPress={() => {
-                    navigation.navigate("DrawerNavigation");
+                    navigation.navigate("DrawerNavigation", { screen: "RootPizzaCycle" });
                   }}
                 >
                   <AppText fontSize={16} fontWeigth={600} color="#ffffff">
@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
   ViewLogo: {
     justifyContent: "center",
     alignSelf: "center",
-   padding : 22
+    padding: 22,
   },
   spinnerTextStyle: {
     color: "#FFF",
