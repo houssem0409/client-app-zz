@@ -7,7 +7,6 @@ import AppText from "../components/Buttons/AppText";
 import OrderAcceptedCard from "../components/card/OrderAcceptedCard";
 import QRCode from "react-native-qrcode-svg";
 
-import Facture from "../components/Facture";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { themeColors } from "../utils/Theme/Colors";
 

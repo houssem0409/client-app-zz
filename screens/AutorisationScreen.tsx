@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
@@ -8,10 +8,7 @@ import * as Location from "expo-location";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { getProfileInfo } from "../services/User.service";
 import Icon from "react-native-vector-icons/Entypo";
-import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
@@ -50,7 +47,7 @@ function AutorisationScreen(): React.ReactElement {
   }
   const passerClick = () => {
     if (CompletedStatus) {
-      navigation.navigate("DrawerNavigation" , {screen : "Home"});
+      navigation.navigate("DrawerNavigation", { screen: "Home" });
     } else {
       navigation.navigate("Register");
     }

@@ -26,35 +26,13 @@ interface props {
 const HomeHeader = ({ setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
-  const { setSellingType, sellingType, toggleValue, setToggleValue } =
-    React.useContext(AppContext) as AppContextType;
+  const { sellingType, toggleSwitch, translateX } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const [loadingMoney, setLoadingMoney] = useState(false);
-  const [isOn, setIsOn] = useState(false);
-  const translateX = new Animated.Value(sellingType != "delivery" ? 15 : -15);
   const orderState = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
-  
-  const toggleSwitch = () => {
-    if (orderState.length > 0) {
-      setModalSwitch(true);
-    } else {
-      setIsOn(!isOn);
-      Animated.spring(translateX, {
-        toValue: sellingType != "delivery" ? -15 : 15,
-        useNativeDriver: true,
-      }).start();
-      if (sellingType == "delivery") {
-        setSellingType("pickup");
-        setToggleValue(!toggleValue);
-        navigation.navigate("PizzaStore");
-      } else {
-        setSellingType("delivery");
-        setToggleValue(!toggleValue);
-        navigation.navigate("Home");
-      }
-    }
-  };
 
   const store = useStore() as Store;
 
@@ -104,7 +82,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   );
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
 
-  const gettWalletSolde = async () => {
+  const gettWalletSolde = async (): Promise<void> => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
@@ -181,7 +159,9 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                   justifyContent: "center",
                   alignItems: "flex-start",
                 }}
-                onPress={toggleSwitch}
+                onPress={() =>
+                  toggleSwitch(orderState, navigation, setModalSwitch)
+                }
               >
                 <Animated.View
                   style={[

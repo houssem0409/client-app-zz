@@ -154,7 +154,7 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
           >
             <AppButton
               onPress={() => closeModal()}
-              title="Réessayer"
+              title="Compris"
               style={styles.btnSavePressable}
               fontSize={16}
               fontWeigth={700}

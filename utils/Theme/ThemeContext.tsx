@@ -1,6 +1,8 @@
 import * as React from "react";
 import { User } from "../mock/PizzaClientDataList";
 import { user } from "../mock/IngrediantFakeData";
+import { Animated } from "react-native";
+
 export interface IColors {
   primaryColor: string;
   secondaryColor: string;
@@ -24,9 +26,10 @@ export type AppContextType = {
   setNetworkError: React.Dispatch<React.SetStateAction<boolean>>;
   screenRedirection: string;
   setScreenRedirection: React.Dispatch<React.SetStateAction<string>>;
-  currentStatusLocation : boolean;
-  setCurrentStatusLocation : React.Dispatch<React.SetStateAction<boolean>>;
-
+  currentStatusLocation: boolean;
+  setCurrentStatusLocation: React.Dispatch<React.SetStateAction<boolean>>;
+  translateX: any;
+  toggleSwitch: any;
 };
 
 const AppContextInit = {
@@ -44,6 +47,8 @@ const AppContextInit = {
   setScreenRedirection: () => {},
   currentStatusLocation: false,
   setCurrentStatusLocation: () => {},
+  translateX: 15,
+  toggleSwitch: () => {},
 };
 export const AppContext = React.createContext<AppContextType | null>(
   AppContextInit
@@ -53,12 +58,34 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [toggleValue, setToggleValue] = React.useState<boolean>(false);
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
-  const [currentStatusLocation, setCurrentStatusLocation] = React.useState<boolean>(false);
+  const [currentStatusLocation, setCurrentStatusLocation] =
+    React.useState<boolean>(false);
   const [networkError, setNetworkError] = React.useState<boolean>(false);
   const [screenRedirection, setScreenRedirection] = React.useState("Home");
-
+  const [isOn, setIsOn] = React.useState(false);
+  const translateX = new Animated.Value(sellingType != "delivery" ? 15 : -15);
   const [userData, setUserData] = React.useState<User>(user);
 
+  const toggleSwitch = (orderState, navigation, setModalSwitch?) => {
+    if (orderState.length > 0) {
+      setModalSwitch(true);
+    } else {
+      setIsOn(!isOn);
+      Animated.spring(translateX, {
+        toValue: sellingType != "delivery" ? -15 : 15,
+        useNativeDriver: true,
+      }).start();
+      if (sellingType == "delivery") {
+        setSellingType("pickup");
+        setToggleValue(!toggleValue);
+        navigation.navigate("PizzaStore");
+      } else {
+        setSellingType("delivery");
+        setToggleValue(!toggleValue);
+        navigation.navigate("Home");
+      }
+    }
+  };
   const handleLogin = (username, password) => {
     // Perform authentication logic here (e.g., make an API request to validate credentials)
     // if (username === 'admin' && password === 'password') {
@@ -86,7 +113,9 @@ const TodoProvider: React.FC<any> = ({ children }) => {
         screenRedirection,
         setScreenRedirection,
         currentStatusLocation,
-        setCurrentStatusLocation
+        setCurrentStatusLocation,
+        translateX,
+        toggleSwitch,
       }}
     >
       {children}

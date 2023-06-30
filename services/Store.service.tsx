@@ -8,61 +8,102 @@ type DataFromFetchType = {
   error?: { message?: string };
 };
 
-type tranferProps = {
+type TransferProps = {
   senderPublicKey: string;
   senderPrivateKey: string;
   receiverPublicKey: string;
   amount: number;
-  transactionId? : string;
-  note? : string
+  transactionId?: string;
+  note?: string;
+};
+
+const timeoutDuration = 5000; // Timeout duration in milliseconds
+
+const createFetchRequest = (
+  url: string,
+  method: string,
+  token?: string,
+  body?: any
+) => {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, timeoutDuration);
+
+  const headers: HeadersInit = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  const request: RequestInit = {
+    method,
+    headers,
+    signal,
+  };
+
+  if (body) {
+    request.body = JSON.stringify(body);
+  }
+
+  return { url, request, timeoutId };
+};
+
+const handleFetchError = (error: any): DataFromFetchType => {
+  clearTimeout(error.timeoutId);
+
+  if (error.name === "AbortError") {
+    return {
+      success: false,
+      message: "Request timed out",
+      status: 500,
+      content: {},
+    };
+  } else {
+    console.log(error);
+    return {
+      success: false,
+      message: "Problème de connexion !",
+      status: 500,
+      content: {},
+    };
+  }
 };
 
 export const getAllStores = (): Promise<DataFromFetchType> => {
-  return fetch(`${API}/all/pizza-stores`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/all/pizza-stores`,
+    "GET"
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const transferToStore = (
-  data: tranferProps,
+  data: TransferProps,
   token: string
-
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/wallet/transfer`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/wallet/transfer`,
+    "POST",
+    token,
+    data
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };

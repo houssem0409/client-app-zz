@@ -1,4 +1,5 @@
 import { API } from "../config/baseApi";
+
 type DataFromFetchType = {
   success: boolean;
   message: string;
@@ -7,23 +8,40 @@ type DataFromFetchType = {
 };
 
 export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
-  return fetch(`${API}/toppings/${type}`, {
+  const abortController = new AbortController();
+  const signal = abortController.signal;
+
+  const timeoutId = setTimeout(() => {
+    abortController.abort();
+  }, 10000); // Abort after 15 seconds
+
+  const fetchPromise = fetch(`${API}/toppings/${type}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
     },
+    signal,
   })
     .then((response: Response) => {
+      clearTimeout(timeoutId); // Clear the timeout since the request was successful
       return response.json();
     })
     .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
+      clearTimeout(timeoutId); // Clear the timeout in case of error
+      if (error.name === "AbortError") {
+        // Request was aborted
+        throw new Error("Request timed out");
+      } else {
+        console.log(error);
+        return {
+          success: false,
+          message: "problème de connexion ! ",
+          status: 500,
+          content: {},
+        };
+      }
     });
+
+  return fetchPromise;
 };

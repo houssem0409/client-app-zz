@@ -1,4 +1,5 @@
 import { API } from "../config/baseApi";
+
 type DataFromFetchType = {
   success: boolean;
   message: string;
@@ -6,152 +7,149 @@ type DataFromFetchType = {
   content: any;
   error?: { message?: string };
 };
-// Create an AbortController instance
-const controller = new AbortController();
-const { signal } = controller;
 
-// Set a timeout duration
-const timeoutDuration = 2000; // Timeout of 5 seconds
+const timeoutDuration = 10000; // Timeout duration in milliseconds
 
-// Start the timeout
-const timeoutId = setTimeout(() => {
-  // Abort the Fetch request when the timeout expires
-  controller.abort();
-}, timeoutDuration);
+const createFetchRequest = (
+  url: string,
+  method: string,
+  token: string,
+  data?: object
+) => {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, timeoutDuration);
+
+  const headers: HeadersInit = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+
+  const request: RequestInit = {
+    method,
+    headers,
+    signal,
+    body: data ? JSON.stringify(data) : undefined,
+  };
+
+  return { url, request, timeoutId };
+};
+
+const handleFetchError = (error: any): DataFromFetchType => {
+  clearTimeout(error.timeoutId);
+
+  if (error.name === "AbortError") {
+    return {
+      success: false,
+      message: "Request timed out",
+      status: 500,
+      content: {},
+    };
+  } else {
+    console.log(error);
+    return {
+      success: false,
+      message: "Problème de connexion !",
+      status: 500,
+      content: {},
+    };
+  }
+};
 
 export const addOrder = (
   data: object,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Order/create`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Order/create`,
+    "POST",
+    token,
+    data
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log("error", error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
-console.log(API);
-
-
 
 export const addOrderWithPayement = (
   data: object,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Order/createWithTransaction`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Order/createWithTransaction`,
+    "POST",
+    token,
+    data
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log("errroooooooooooo", error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const getOrders = (
   phoneNumber: string,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Orders/Client/${phoneNumber}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Orders/Client/${phoneNumber}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const getOrderById = (
   id: string,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Order/${id}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Order/${id}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const getOrderHistoryById = (
   id: string,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/OrderStatusHistory/${id}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/OrderStatusHistory/${id}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const getOrderByLimit = (
@@ -160,27 +158,18 @@ export const getOrderByLimit = (
   page: number,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Orders/Client/${phoneNumber}/${limit}/${page}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Orders/Client/${phoneNumber}/${limit}/${page}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
-      clearTimeout(timeoutId)
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const getOrderDeliveredByLimit = (
@@ -189,26 +178,18 @@ export const getOrderDeliveredByLimit = (
   page: number,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Orders/Client/${phoneNumber}/history/${limit}/${page}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Orders/Client/${phoneNumber}/history/${limit}/${page}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const getOrderNotAssignedByLimit = (
@@ -217,29 +198,18 @@ export const getOrderNotAssignedByLimit = (
   page: number,
   token: string
 ): Promise<DataFromFetchType> => {
-  return fetch(
+  const { url, request, timeoutId } = createFetchRequest(
     `${API}/Orders/Client/${phoneNumber}/onTheWay/${limit}/${page}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  )
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const cancelOrderStatus = (
@@ -247,51 +217,35 @@ export const cancelOrderStatus = (
   token: string,
   id: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Order/${id}/update-status`, {
-    method: "PATCH",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Order/${id}/update-status`,
+    "PATCH",
+    token,
+    data
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };
 
 export const cancelOrderRefund = (
   token: string,
   id: string
 ): Promise<DataFromFetchType> => {
-  return fetch(`${API}/Wallet/${id}/refund`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Wallet/${id}/refund`,
+    "POST",
+    token
+  );
+
+  return fetch(url, request)
     .then((response: Response) => {
+      clearTimeout(timeoutId);
       return response.json();
     })
-    .catch((error: Error) => {
-      console.log(error);
-      return {
-        success: false,
-        message: "problème de connexion ! ",
-        status: 500,
-        content: {},
-      };
-    });
+    .catch(handleFetchError);
 };

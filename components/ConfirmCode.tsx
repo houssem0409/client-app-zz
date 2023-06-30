@@ -16,7 +16,6 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import * as Location from "expo-location";
 import { ENV_MODE, PHONE_NUMBER, PRIVATE, PUBLIC_KEY, TOKEN } from "@env";
 import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
 import * as Notifications from "expo-notifications";
@@ -48,8 +47,8 @@ interface props {
 }
 
 const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
-  const [showLoading, setShowLoading] = useState(false);
-  const [value, setValue] = useState("");
+  const [showLoading, setShowLoading] = useState<boolean>(false);
+  const [value, setValue] = useState<string>("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value,
@@ -64,20 +63,11 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
 
-  async function getLocation() {
-    let { status } = await Location.requestForegroundPermissionsAsync();
-
-    if (status !== "granted") {
-      console.log("Permission to access location was denied");
-      return false;
-    } else {
-      return true;
-    }
-  }
-
   //**register for push notification getting token device */
 
-  async function registerForPushNotificationsAsync() {
+  async function registerForPushNotificationsAsync(): Promise<{
+    deviceToken: string;
+  }> {
     initializeApp(firebaseConfig);
 
     try {
@@ -111,10 +101,10 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
 
   /**action notif for sending the token and the phone number  */
   const actionNotif = (
-    phoneNumber,
+    phoneNumber: string,
     completed?: boolean,
     firstTime?: boolean
-  ) => {
+  ): void => {
     registerForPushNotificationsAsync()
       .then((token) => {
         // You can store the token for later use or send it to your server
@@ -230,7 +220,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
   };
   //******************************************************** */
   useEffect(() => {
-    const confirmedCode = async () => {
+    const confirmedCode = async (): Promise<void> => {
       if (value.length > 5) {
         setShowLoading(true);
         if (ENV_MODE == "DEV") {
@@ -282,6 +272,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                   console.log("error redux store", error);
                 }
               }
+
               if (response.content.firstTime) {
                 try {
                   store.dispatch({

@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
   ingrediantComposition: {
     width: "100%",
     justifyContent: "center",
-    paddingVertical: 10,
+    paddingVertical: 5,
     height: "15%",
   },
   pizzaWrapper: {

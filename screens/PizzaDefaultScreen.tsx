@@ -45,8 +45,8 @@ const firebaseConfig = {
 initializeApp(firebaseConfig);
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
-  const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [myQuantity, setMyQuantity] = useState(1);
+  const [modelHiddenAddress, setModelHiddenAddress] = useState<boolean>(false);
+  const [myQuantity, setMyQuantity] = useState<number>(1);
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
@@ -61,8 +61,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [animation, setAnimation] = useState(false);
-  const [displayIncommingOrder, setDisplayIncommingOrder] = useState(false);
+  const [animation, setAnimation] = useState<boolean>(false);
+  const [displayIncommingOrder, setDisplayIncommingOrder] =
+    useState<boolean>(false);
   const [position] = useState(new Animated.Value(90));
   const [incommingOrders, setIncommingOrders] = useState([]);
   const moveViewToTop = () => {

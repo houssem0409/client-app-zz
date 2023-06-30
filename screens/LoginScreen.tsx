@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from "react";
 
-import { View, ImageBackground, KeyboardAvoidingView, Platform, PermissionsAndroid } from "react-native";
+import {
+  View,
+  ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
+  PermissionsAndroid,
+} from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
-import * as Location from "expo-location";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import { check, PERMISSIONS, RESULTS } from "react-native-permissions";
 
@@ -20,49 +25,31 @@ function LoginScreen(): React.ReactElement {
   );
   const isFocused = useIsFocused();
 
-  async function getLocation() {
-    let { status } = await Location.requestForegroundPermissionsAsync();
-
-    if (status !== "granted") {
-      console.log("Permission to access location was denied");
-      return false;
-    } else {
-      return true;
-    }
-  }
   const checkLocationPermission = async () => {
-    let permissionStatus ;
-  
-    if (Platform.OS === 'android') {
+    let permissionStatus;
+
+    if (Platform.OS === "android") {
       permissionStatus = await PermissionsAndroid.check(
         PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
       );
-    } else if (Platform.OS === 'ios') {
+    } else if (Platform.OS === "ios") {
       permissionStatus = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
     }
-  
+
     if (permissionStatus === RESULTS.GRANTED) {
-      console.log('Location permission granted');
-      setCurrentStatusLocation(true)
-
+      console.log("Location permission granted");
+      setCurrentStatusLocation(true);
     } else {
-      console.log('Location permission not granted');
-      setCurrentStatusLocation(false)
-
+      console.log("Location permission not granted");
+      setCurrentStatusLocation(false);
     }
   };
 
   useEffect(() => {
-    checkLocationPermission()
-    // getLocation().then((response) => {
-    //   if(response){
-    //     setCurrentStatusLocation(true)
-    //   }else{
-    //     setCurrentStatusLocation(false)
-    //   }
-    // })
+    checkLocationPermission();
+
     if (Boolean(state)) {
-      navigation.navigate("DrawerNavigation", {screen : "Home"});
+      navigation.navigate("DrawerNavigation", { screen: "Home" });
     }
   }, [state, isFocused]);
   return (

@@ -1,5 +1,3 @@
-
-
 import { API } from "../config/baseApi";
 
 type DataFromFetchType = {
@@ -10,27 +8,48 @@ type DataFromFetchType = {
   error?: { message?: string };
 };
 
-export const getVerifNetwork = (): Promise<DataFromFetchType> => {
-  
-    return fetch(`${API}/check-connectivity`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-    })
-      .then((response: Response) => {
-        
-        return response.json();
-      })
-      .catch((error: Error) => {
+const timeoutDuration = 5000; // Timeout duration in milliseconds
 
-        console.log(error);
-        return {
-          success: false,
-          message: "problème de connexion ! ",
-          status: 500,
-          content: {},
-        };
-      });
+const handleFetchError = (error: Error): DataFromFetchType => {
+  if (error.name === "AbortError") {
+    return {
+      success: false,
+      message: "Request timed out",
+      status: 500,
+      content: {},
+    };
+  } else {
+    console.log(error);
+    return {
+      success: false,
+      message: "Problème de connexion !",
+      status: 500,
+      content: {},
+    };
+  }
+};
+
+export const getVerifNetwork = (): Promise<DataFromFetchType> => {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, timeoutDuration);
+
+  const request: RequestInit = {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    signal,
   };
+
+  return fetch(`${API}/check-connectivity`, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

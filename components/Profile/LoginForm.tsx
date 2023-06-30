@@ -134,7 +134,9 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
                 <Pressable
                   style={{ alignSelf: "center", marginBottom: 25 }}
                   onPress={() => {
-                    navigation.navigate("DrawerNavigation", { screen: "RootPizzaCycle" });
+                    navigation.navigate("DrawerNavigation", {
+                      screen: "RootPizzaCycle",
+                    });
                   }}
                 >
                   <AppText fontSize={16} fontWeigth={600} color="#ffffff">
