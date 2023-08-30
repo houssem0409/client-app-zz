@@ -55,12 +55,9 @@ export function totalPrice(ProductListState: Pizza[], deliveryDistance?: any) {
     }
     total = total + totalPizza;
   });
+
   if (Boolean(deliveryDistance)) {
-    if (deliveryDistance > 7) {
-      return (total + 7).toFixed(3);
-    } else {
-      return (total + 3).toFixed(3);
-    }
+    return (total + deliveryFeesCalculate(deliveryDistance)).toFixed(3);
   } else {
     return total.toFixed(3);
   }
@@ -619,3 +616,16 @@ export const showCancelButton = (LastStatus) => {
     return false;
   }
 };
+
+
+export function getUrisByTopping(animationImages, toppingTarget) {
+  const targetTopping = animationImages.find(
+    image => image.toppingName === toppingTarget
+  );
+
+  if (targetTopping) {
+    return targetTopping.uris;
+  } else {
+    return [];
+  }
+}

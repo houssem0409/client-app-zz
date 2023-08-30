@@ -55,7 +55,6 @@ interface props {
 }
 
 const SwipperTrack = ({ incommingOrders }: props) => {
-  const navigation: any = React.useContext(NavigationContext);
 
   return (
     <View style={{ flex: 1 }}>

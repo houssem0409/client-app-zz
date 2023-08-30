@@ -263,3 +263,22 @@ export const registerToNotifications = (
     })
     .catch(handleFetchError);
 };
+
+
+export const validateOtpWithDeviceToken = (
+  data: object
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Client/validateOtpWithDeviceToken`,
+    "POST",
+    undefined,
+    data
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

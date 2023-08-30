@@ -1,5 +1,5 @@
-import React from "react";
-import {  StyleSheet, View, Image } from "react-native";
+import React, { useEffect, useState } from "react";
+import { StyleSheet, View, Image } from "react-native";
 
 import { Dimensions } from "react-native";
 import { getIngrediantImage } from "../../utils";
@@ -7,11 +7,12 @@ const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-import {  useStore } from "react-redux";
+import { useStore } from "react-redux";
 import MinusImg from "./../../assets/MinusIconVegetables.svg";
 import PlusImg from "./../../assets/PlusIconVegetables.svg";
 import { Store } from "redux";
 import Topping from "../../utils/interfaces/Topping";
+import { getIngredientIconImages } from "../../services/Ingrediant.service";
 
 interface Props {
   props: Topping;
@@ -21,7 +22,7 @@ interface Props {
 
 const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
   const store = useStore() as Store;
-
+  const [icon, setIcon] = useState();
   const doDecrease = (): void => {
     try {
       clickedCheese.quantity = clickedCheese.quantity - 1;
@@ -48,8 +49,31 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
     }
   };
 
+  const doGetIngredientIconImages = () => {
+    getIngredientIconImages(props?.toppingName)
+      .then((response: any) => {
+        if (response?.status === 500) {
+          return;
+        }
+        if (!response?.success) {
+          return;
+        }
+        if (response?.success) {
+          setIcon(response?.content?.icon);
+        }
+      })
+      .then((error) => {
+        console.log(error);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  useEffect(() => {
+    doGetIngredientIconImages();
+  }, []);
+
   return (
-   
     <View>
       <View
         style={{
@@ -104,7 +128,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
             right: 5,
           }}
         >
-          <Image
+          {/* <Image
             style={{
               height: "100%",
               width: "100%",
@@ -113,6 +137,16 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
               alignSelf: "flex-end",
             }}
             source={getIngrediantImage(props.toppingName)}
+          /> */}
+          <Image
+            style={{
+              height: "100%",
+              width: "100%",
+              resizeMode: "contain",
+              zIndex: 3,
+              alignSelf: "flex-end",
+            }}
+            source={{ uri: `data:image/png;base64,${icon}` }}
           />
         </View>
       </View>

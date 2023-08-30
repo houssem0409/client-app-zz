@@ -505,7 +505,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [isFocused, totalPricePickup(state), totalPrice(state, distanceToStore)]);
 
-  console.log(sellingType);
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>

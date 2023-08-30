@@ -20,9 +20,9 @@ import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 interface props {
-  setModalSaveHidden: (arg: boolean) => void;
-  sellingType: string;
-  pizza: Pizza;
+  setModalSaveHidden?: (arg: boolean) => void;
+  sellingType?: string;
+  pizza?: Pizza;
 }
 
 const SaveAsFavoriteCard = ({

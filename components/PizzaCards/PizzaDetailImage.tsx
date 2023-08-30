@@ -1,7 +1,9 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
+import { API } from "../../config/baseApi";
 import { getpizzaImageDetail } from "../../utils";
 import Pizza from "../../utils/interfaces/Pizza";
+
 
 interface props {
   selectedPizza: Pizza;
@@ -18,7 +20,9 @@ const PizzaDetailImage = ({ selectedPizza }: props) => {
             resizeMode: "cover",
             borderRadius: 9,
           }}
-          source={getpizzaImageDetail(selectedPizza?.name)}
+          source={{
+            uri: `${API}/photo?pizza=${selectedPizza?.name}`,
+          }}
         />
       </View>
     </View>

@@ -12,3 +12,4 @@ export { default as addressSlice } from "./addressSlice";
 export { default as accountStatusSlice } from "./accountStatusSlice";
 export { default as completedProfileSlice  } from "./completedProfileSlice";
 export { default as firstTimeConnectSlice  } from "./firstTimeConnectSlice";
+export { default as animationImagesSlice  } from "./animationImagesSlice";

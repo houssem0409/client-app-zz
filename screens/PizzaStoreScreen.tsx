@@ -339,7 +339,9 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             }}
           />
         ) : (
-          <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={{height : "85%"}}>
+
+          <ScrollView showsVerticalScrollIndicator={false} >
             {storeList.length > 0 ? (
               storeList?.map((currentStore: CStore, index: any) => (
                 <Pressable testID="Stores-container-test-id" key={index}>
@@ -354,6 +356,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
               <></>
             )}
           </ScrollView>
+          </View>
         )}
       </BottomSheet>
     </View>

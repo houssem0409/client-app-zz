@@ -19,9 +19,16 @@ import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
+  notificationPermission?: any;
+  setModalPermission: any;
 }
 
-const LoginForm = ({ setShowLoading, showLoading }: props) => {
+const LoginForm = ({
+  setShowLoading,
+  showLoading,
+  notificationPermission,
+  setModalPermission,
+}: props) => {
   const [showError, setShowError] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
   const { height } = useWindowDimensions();
@@ -29,40 +36,45 @@ const LoginForm = ({ setShowLoading, showLoading }: props) => {
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
   const loginAction = async (values) => {
-    setShowLoading(true);
-
-    if (ENV_MODE == "DEV") {
-      setShowLoading(false);
-      navigation.navigate("VerficationCode", {
-        phoneNumber: values.phoneNumber,
-      });
-      return;
-    }
-    postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
-      .then((response) => {
-        if (response.status == 500) {
-          setNetworkError(true);
-          return;
-        }
-        if (response.success) {
-          setShowLoading(false);
-          navigation.navigate("VerficationCode", {
-            phoneNumber: values.phoneNumber,
-          });
-        } else {
-          setShowLoading(false);
-
-          setShowError(true);
-          setErrorMessage(response?.message);
-        }
-      })
-      .catch((error) => {
-        setShowError(true);
-        console.log("error", error);
-      })
-      .finally(() => {
+    if (notificationPermission == "granted") {
+      setShowLoading(true);
+      if (ENV_MODE == "DEV") {
         setShowLoading(false);
-      });
+        navigation.navigate("VerficationCode", {
+          phoneNumber: values.phoneNumber,
+        });
+        return;
+      }
+      postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
+        .then((response) => {
+          console.log("response", response);
+
+          if (response.status == 500) {
+            setNetworkError(true);
+            return;
+          }
+          if (response.success) {
+            setShowLoading(false);
+            navigation.navigate("VerficationCode", {
+              phoneNumber: values.phoneNumber,
+            });
+          } else {
+            setShowLoading(false);
+
+            setShowError(true);
+            setErrorMessage(response?.message);
+          }
+        })
+        .catch((error) => {
+          setShowError(true);
+          console.log("error", error);
+        })
+        .finally(() => {
+          setShowLoading(false);
+        });
+    } else {
+      setModalPermission(true);
+    }
   };
 
   return (

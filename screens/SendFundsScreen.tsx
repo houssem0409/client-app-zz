@@ -217,14 +217,15 @@ function SendFundsScreen({
                           <AppText
                             style={{
                               backgroundColor: "#E9E9E9",
-                              width: "20%",
+                              paddingHorizontal : 10,
+                              paddingVertical : 5,
                               borderTopLeftRadius: 9,
                               borderTopRightRadius: 9,
                               textAlign: "center",
                               justifyContent: "center",
                             }}
                             fontWeight={500}
-                            fontSize={18}
+                            fontSize={16}
                             color="#1EA182"
                           >
                             {contactsFromSelector?.find(

@@ -1,17 +1,46 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { useSelector } from "react-redux";
 import { assets, BREAD_PADDING } from "../../config/animation";
+import { getAllIngrediant } from "../../services/Ingrediant.service";
+import { getUrisByTopping } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
 import Ingredients from "./AnimatedIngrediantsOrder/Ingredients";
 
 const PizzaCompositionOrder = () => {
+  const [listIngerediants, setListIngrediants] = useState([]);
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
 
-  useEffect(() => {}, []);
+  const doGetListIngrediants = () => {
+    getAllIngrediant()
+      .then((response) => {
+        if (response.status === 500) {
+          return;
+        }
+        if (!response?.success) {
+          return;
+        }
+        if (response?.success) {
+          setListIngrediants(response?.content?.toppings);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
+  useEffect(() => {
+    doGetListIngrediants();
+  }, []);
+
+  const stateAnimationImages = useSelector((state : Storage) => state.entities.animationImagesSlice.animationImages)
+
+
+useEffect(() => {
+  doGetListIngrediants()
+}, []);
   return (
     <View
       testID="container-details-image-test-id"
@@ -21,23 +50,31 @@ const PizzaCompositionOrder = () => {
         style={[{ resizeMode: "contain" }, styles.pizza]}
         source={require("./../../assets/Bread_1.png")}
       />
-     {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Munster" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets. Munster}
-              />
-            )
+      {state.length > 0 ? (
+        listIngerediants?.map((ingrediant, index) =>
+          state?.[0]?.toppings.map(
+            (ing: Topping, index: any) =>
+              ing?.toppingName == ingrediant?.toppingName &&
+              ing?.quantity > 0 && (
+                <Ingredients
+                  key={index}
+                  zIndex={
+                    ingrediant?.type == "cheese"
+                      ? ing?.quantity
+                      : ing?.type == "vegetables"
+                      ? ing?.quantity + 10
+                      : ing?.quantity + 20
+                  }
+                  assets={getUrisByTopping(stateAnimationImages , ing?.toppingName)}
+                />
+              )
+          )
         )
       ) : (
         <></>
       )}
 
-      {state.length > 0 ? (
+      {/* {state.length > 0 ? (
         state[0].toppings.map(
           (ing: Topping, index: any) =>
             ing.toppingName == "Thon" &&
@@ -292,7 +329,7 @@ const PizzaCompositionOrder = () => {
         )
       ) : (
         <></>
-      )}
+      )} */}
     </View>
   );
 };

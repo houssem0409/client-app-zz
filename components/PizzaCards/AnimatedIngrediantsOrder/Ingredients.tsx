@@ -13,6 +13,7 @@ const Basil = ({ assets, zIndex }: BasilProps) => {
   useEffect(() => {
     progress.value = withTiming(1);
   }, []);
+  
   return (
     <>
       {assets.map((asset, index) => (

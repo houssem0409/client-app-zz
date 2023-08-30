@@ -63,6 +63,8 @@ const DefaultPizzaCommande = ({
         type: "orderSlice/add",
         payload: { pizza: [objCopy] },
       });
+      setModalHidden(false);
+
       startAnimation();
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
@@ -377,10 +379,10 @@ const DefaultPizzaCommande = ({
                       }}
                     >
                       <AppText fontSize={24} fontWeight={600}>
-                        {selectedPizza?.Price.toFixed(3).split(".")[0]}
+                        {selectedPizza?.Price?.toFixed(3).split(".")[0]}
                         <AppText fontSize={16} fontWeight={400}>
                           ,
-                          {selectedPizza?.Price.toFixed(3)
+                          {selectedPizza?.Price?.toFixed(3)
                             .split(".")[1]
                             .substring(0, 3)}{" "}
                         </AppText>

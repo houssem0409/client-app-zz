@@ -54,41 +54,23 @@ function AutorisationScreen(): React.ReactElement {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: "white" }}>
+    <View style={styles.content}>
       <View testID="container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <View
-            style={{ flexDirection: "row", justifyContent: "space-between" }}
-          >
-            <View
-              style={{ height: "100%", width: "50%", justifyContent: "center" }}
-            >
+          <View style={styles.underHeader}>
+            <View style={styles.btnBackContent}>
               <Pressable onPress={() => navigation.goBack()}>
                 <Icon name="chevron-left" size={24} />
               </Pressable>
             </View>
-            <View
-              style={{
-                height: "100%",
-                width: "50%",
-                justifyContent: "center",
-              }}
-            >
-              <Pressable
-                style={{
-                  height: 80,
-                  width: "30%",
-                  alignSelf: "flex-end",
-                  justifyContent: "center",
-                }}
-                onPress={() => passerClick()}
-              >
+            <View style={styles.btnPassContent}>
+              <Pressable style={styles.btnPass} onPress={() => passerClick()}>
                 <Text style={{ alignSelf: "center" }}>Passer</Text>
               </Pressable>
             </View>
           </View>
         </View>
-        <View testID="body-test-id" style={{ height: "15%", width: "100%" }}>
+        <View testID="body-test-id" style={styles.logoContainer}>
           <View style={styles.ViewLogo}></View>
         </View>
 
@@ -103,7 +85,7 @@ function AutorisationScreen(): React.ReactElement {
             <AppText
               fontSize={18}
               fontWeight={600}
-              style={{ textAlign: "center", width: "65%" }}
+              style={styles.autorisationTextStyle}
             >
               Autoriser Pizzaie à accéder à votre position ?
             </AppText>
@@ -128,6 +110,11 @@ function AutorisationScreen(): React.ReactElement {
 }
 
 const styles = StyleSheet.create({
+  content: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+
   container: {
     width: "100%",
     height: "100%",
@@ -138,6 +125,35 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     paddingHorizontal: 10,
+  },
+  underHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  btnBackContent: {
+    height: "100%",
+    width: "50%",
+    justifyContent: "center",
+  },
+  btnPassContent: {
+    height: "100%",
+    width: "50%",
+    justifyContent: "center",
+  },
+  btnPass: {
+    height: 80,
+    width: "30%",
+    alignSelf: "flex-end",
+    justifyContent: "center",
+  },
+  logoContainer: {
+    height: "15%",
+    width: "100%",
+  },
+  autorisationTextStyle: {
+    height: "15%",
+    width: "100%",
+    textAlign : "center"
   },
   ViewLogo: {
     justifyContent: "flex-end",

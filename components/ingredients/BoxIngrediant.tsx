@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { useStore } from "react-redux";
 
@@ -12,6 +12,7 @@ const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
 import { getIngrediantImage } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
+import { getIngredientIconImages } from "../../services/Ingrediant.service";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -21,7 +22,8 @@ interface CProps {
 
 const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   const store = useStore() as Store;
-
+  const [images, setImages] = useState([]);
+  const [icon, setIcon] = useState();
   const doDecrease = () => {
     try {
       clickedCheese.quantity = clickedCheese.quantity - 1;
@@ -47,6 +49,31 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
+
+  const doGetIngredientIconImages = () => {
+    getIngredientIconImages(props?.toppingName)
+      .then((response: any) => {
+        if (response?.status === 500) {
+          return;
+        }
+        if (!response?.success) {
+          return;
+        }
+        if (response?.success) {
+          setIcon(response?.content?.icon);
+        }
+      })
+      .then((error) => {
+        console.log(error);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  useEffect(() => {
+    doGetIngredientIconImages();
+  }, []);
+
 
   return (
     <View>
@@ -103,6 +130,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             right: 5,
           }}
         >
+      
           <Image
             style={{
               height: "100%",
@@ -111,7 +139,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               zIndex: 3,
               alignSelf: "flex-end",
             }}
-            source={getIngrediantImage(props.toppingName)}
+            source={{ uri: `data:image/png;base64,${icon}` }}
           />
         </View>
       </View>

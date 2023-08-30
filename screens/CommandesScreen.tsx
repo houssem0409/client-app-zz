@@ -91,12 +91,12 @@ export const CommandesScreen = (): React.ReactElement => {
   }, [isFocused]);
 
   return (
-    <View style={{ backgroundColor: "white", flex: 1 }}>
+    <View style={styles.heightContainer}>
       <View testID="container-commandes-test-id" style={styles.container}>
         <View style={{ height: "10%" }}>
           <TrackHeader title="Commandes" />
         </View>
-        <View style={{ flexDirection: "row", marginVertical: 10 }}>
+        <View style={styles.header}>
           <Pressable
             style={[
               orderTypeView == "onTheWay"
@@ -162,13 +162,7 @@ export const CommandesScreen = (): React.ReactElement => {
                       source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                       autoPlay
                       loop
-                      style={{
-                        alignSelf: "center",
-                        width: "50%",
-                        height: "100%",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
+                      style={styles.animationStyle}
                     />
                   </View>
                 ) : (
@@ -183,13 +177,7 @@ export const CommandesScreen = (): React.ReactElement => {
                       source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                       autoPlay
                       loop
-                      style={{
-                        alignSelf: "center",
-                        width: "50%",
-                        height: "100%",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
+                      style={styles.animationStyle}
                     />
                   </View>
                 ) : (
@@ -204,11 +192,19 @@ export const CommandesScreen = (): React.ReactElement => {
   );
 };
 const styles = StyleSheet.create({
+  heightContainer: {
+    backgroundColor: "white",
+    flex: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: "#fff",
     height: "100%",
     width: "100%",
+  },
+  header: {
+    flexDirection: "row",
+    marginVertical: 10,
   },
   HistoriqueText: {
     fontSize: 12,
@@ -218,5 +214,12 @@ const styles = StyleSheet.create({
   },
   spinnerTextStyle: {
     color: "#FFF",
+  },
+  animationStyle: {
+    alignSelf: "center",
+    width: "50%",
+    height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

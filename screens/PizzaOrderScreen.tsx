@@ -89,6 +89,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
       }
     }
   };
+  /*************************************** */
   const doGetPizzaByType = (name, size) => {
     getPizzaBySize(name, size)
       .then((response) => {

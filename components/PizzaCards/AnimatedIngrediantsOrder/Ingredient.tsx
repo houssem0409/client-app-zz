@@ -1,5 +1,5 @@
-import React, { memo } from "react";
-import {  Image } from "react-native";
+import React, { memo, useEffect, useState } from "react";
+import { Image } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import { mix, polar2Canvas } from "react-native-redash";
 import {
@@ -25,18 +25,34 @@ const Ingredient = ({
   total,
   zIndex,
 }: IngredientProps) => {
-  const dimension = Image.resolveAssetSource(asset);
 
-  const width = dimension.width * INGREDIENT_SCALE;
-  const height = dimension.height * INGREDIENT_SCALE;
-  
-  const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS  );
+  const [imgDimension, setImgDimension] = useState<any>({
+    width: 160,
+    height: 150,
+  });
+
+  const width = imgDimension.width * INGREDIENT_SCALE;
+  const height = imgDimension.height * INGREDIENT_SCALE;
+
+  const radius = mix(Math.round(Math.random()), MIN_RADIUS, MAX_RADIUS);
 
   const theta = (index * 2 * Math.PI) / total;
   const { x, y } = polar2Canvas(
     { radius, theta },
     { x: PIZZA_SIZE / 1.6, y: PIZZA_SIZE_HEIGHT / 6.25 }
   );
+
+  const getDimensiony = () =>
+    Image.getSize(
+      asset,
+      (width, height) => {
+        setImgDimension({ width: width, height: height });
+        return width;
+      },
+      (error) => {
+        console.error("Error getting image dimensions:", error);
+      }
+    );
 
   const side1 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
   const side2 = Math.round(Math.random()) === 0 ? -1.5 : 1.5;
@@ -51,9 +67,12 @@ const Ingredient = ({
     ],
   }));
 
+  useEffect(() => {
+    getDimensiony();
+  }, []);
   return (
     <Animated.Image
-      source={asset}
+      source={{ uri: asset }}
       style={[
         {
           zIndex,

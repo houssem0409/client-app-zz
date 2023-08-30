@@ -5,7 +5,7 @@ import AppText from "../Buttons/AppText";
 import { deliveryFeesCalculate, totalPrice } from "../../utils";
 import PanierItem from "./PanierItem";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
-import React from "react";
+import React, { useEffect } from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 
 interface props {
@@ -15,6 +15,7 @@ interface props {
 
 const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
+
 
   return (
     <View

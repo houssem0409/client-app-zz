@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
+import { API } from "../../config/baseApi";
 import { getpizzaImage } from "../../utils";
 import AppText from "../Buttons/AppText";
 
@@ -13,7 +14,7 @@ const DefaultPizza = ({ pizzaName }: props) => {
       <View style={styles.viewImageTopping}>
         <Image
           style={{ height: "90%", width: "100%", resizeMode: "contain" }}
-          source={getpizzaImage(pizzaName)}
+          source={{uri :`${API}/photo?pizza=${pizzaName}`}}
         />
         <AppText
           fontSize={14}

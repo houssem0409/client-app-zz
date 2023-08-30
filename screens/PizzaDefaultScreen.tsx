@@ -11,6 +11,9 @@ import Pizza from "../utils/interfaces/Pizza";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
+import * as FileSystem from "expo-file-system";
+import Constants from "expo-constants";
+
 import Icon from "react-native-vector-icons/AntDesign";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
@@ -26,6 +29,8 @@ import SvgDinner from "../assets/Dinner.svg";
 import { initializeApp } from "firebase/app";
 import SwipperTrack from "../components/SwipperTrack";
 import { getOrderNotAssignedByLimit } from "../services/Order.service";
+import { getAllIngredientsUrls } from "../services/Ingrediant.service";
+import { isEqual } from "lodash";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -95,6 +100,120 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }, 625);
   };
 
+  /*************************************************** */
+
+
+  const imageAnimation = useSelector(
+    (state: Storage) => state.entities.animationImagesSlice.animationImages
+  );
+
+  const download = (yourImageArray) => {
+    yourImageArray.forEach((imageObject) => {
+      downloadAndStoreImage(imageObject);
+    });
+  };
+
+  async function downloadAndStoreImage(imageUrlObject) {
+    const { toppingName, urls } = imageUrlObject;
+
+    const uris = await Promise.all(
+      urls.map(async (url, index) => {
+        try {
+          const { uri } = await FileSystem.downloadAsync(
+            url,
+            FileSystem.documentDirectory +
+              toppingName +
+              url
+                .substring(url.lastIndexOf("/") + 1, url.lastIndexOf(".png"))
+                .slice(-3) +
+              index
+          );
+          return uri;
+        } catch (error) {
+          console.error("Error downloading and storing image:", error);
+          return null;
+        }
+      })
+    );
+
+    try {
+      const existingImage = imageAnimation.find(
+        (image) => image.toppingName === toppingName
+      );
+
+      if (!isEqual(existingImage.urls, urls)) {
+        store.dispatch({
+          type: "animationImagesSlice/updateAnimationImages",
+          payload: {
+            toppingName,
+            uris,
+            urls,
+          },
+        });
+      } else {
+
+        store.dispatch({
+          type: "animationImagesSlice/setAnimationImages",
+          payload: {
+            toppingName,
+            uris,
+            urls,
+          },
+        });
+      }
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  }
+  /*************************************************/
+
+  const ImagesAnimationDownload = () => {
+    setLoading(true);
+    getAllIngredientsUrls()
+      .then((response) => {
+        if (response?.status === 500) {
+          setNetworkError(true);
+          setLoading(false);
+
+          return;
+        }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response.message);
+          setLoading(false);
+          return;
+        }
+        if (response?.success) {
+          setLoading(false);
+          let imageAnimation = [];
+          response?.content?.map((urisArray) => {
+            let urlImages = { toppingName: urisArray.topping, urls: [] };
+            if (urisArray.topping == "Moule") {
+              urisArray?.urls.map((url) => {
+                const urlImage = `${Constants.expoConfig?.extra?.SERVER_URL}/download${url}`;
+                urlImages?.urls?.push(urlImage);
+              });
+            } else {
+              urisArray?.urls.map((url) => {
+                const urlImage = `${Constants.expoConfig?.extra?.SERVER_URL}/download${url}`;
+                urlImages?.urls?.push(urlImage, urlImage, urlImage);
+              });
+            }
+            imageAnimation.push(urlImages);
+          });
+
+          download(imageAnimation);
+        }
+      })
+      .catch((error) => {
+        setLoading(false);
+        setShowError(true);
+        setErrorMessage(error);
+      });
+  };
+
+  /************************************************* */
+
   const doGetPizzaCatalogue = () => {
     setLoading(true);
 
@@ -139,6 +258,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         setLoading(false);
       });
   };
+  /********************************************************** */
   const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
@@ -166,6 +286,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         console.log(error.message);
       });
   };
+  /*********************************************** */
   const isFocused = useIsFocused();
 
   const store = useStore() as Store;
@@ -194,6 +315,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state.entities.orderSlice.product
   );
 
+  /****************************************** */
+
   const doGetIncommingOrders = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -218,6 +341,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   useEffect(() => {
+    ImagesAnimationDownload();
+
     if (productsOrder.length > 0) {
       setAnimation(true);
       setTimeout(() => {
@@ -227,8 +352,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     } else {
       endAnimation();
     }
-
-    // return () => moveViewToBottom();
   }, [isFocused, productsOrder]);
   const stateAccount = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
@@ -354,7 +477,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   alignItems: "center",
                 }}
                 onPress={() => setModalFavoriteHidden(true)}
-                // onPress={() => actionNotif()}
               >
                 <Icon name="star" size={22} color="white" />
               </Pressable>
@@ -486,10 +608,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     height: "35%",
                     width: "100%",
                     bottom: 0,
-
-                    // backgroundColor : "gray",
-                    // position: "absolute",
-                    // zIndex: 2,
                   },
                 ]}
               >

@@ -2,6 +2,6 @@
 import { REACT_NATIVE_API ,API_URL } from "@env";
 import Constants from "expo-constants";
 
-console.log(REACT_NATIVE_API , API_URL , "tddt" , Constants.expoConfig?.extra?.SERVER_URL );
+console.log(REACT_NATIVE_API , API_URL , "tggg" , Constants.expoConfig?.extra?.SERVER_URL );
 
 export const API = Constants.expoConfig?.extra?.SERVER_URL

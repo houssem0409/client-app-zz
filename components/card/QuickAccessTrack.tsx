@@ -26,9 +26,8 @@ import socket from "../../utils/socket/socket";
 import moment from "moment";
 import AnimatedLottieView from "lottie-react-native";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
-import { take, toUpper } from "lodash";
+import { toUpper } from "lodash";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
-import ModalInvoice from "../modals/ModalInvoice";
 import ModalInvoiceFullScreen from "../modals/ModalInvoiceFullScreen";
 interface CStatus {
   date: string;
@@ -98,12 +97,10 @@ const QuickAccessTrack = ({ order }: any) => {
         }
         if (!response.success) {
           setLoading(false);
-          console.log(response.error);
           return;
         }
         if (response.success) {
           setLoading(false);
-
           doSetStatusTrack(
             response.content.order.status,
             setLastStatus,
