@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal, Pressable, Animated } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Modal,
+  Pressable,
+  Animated,
+  ScrollView,
+  Image,
+} from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -15,13 +23,15 @@ import * as FileSystem from "expo-file-system";
 import Constants from "expo-constants";
 
 import Icon from "react-native-vector-icons/AntDesign";
+import IconBasket from "react-native-vector-icons/SimpleLineIcons";
+
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { getPizzaCatalogue } from "../services/Pizza.service";
 import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
-import { quantityInBasket } from "../utils";
+import { getExtraImage, quantityInBasket } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { LinearGradient } from "expo-linear-gradient";
@@ -30,7 +40,8 @@ import { initializeApp } from "firebase/app";
 import SwipperTrack from "../components/SwipperTrack";
 import { getOrderNotAssignedByLimit } from "../services/Order.service";
 import { getAllIngredientsUrls } from "../services/Ingrediant.service";
-import { isEqual } from "lodash";
+import { forEach, isEqual } from "lodash";
+import ExtraCatalogue from "../components/card/ExtraCatalogue";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -67,6 +78,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [animation, setAnimation] = useState<boolean>(false);
+  const [catalogueType, setCatalogueType] = useState<string>("Pizzas");
   const [displayIncommingOrder, setDisplayIncommingOrder] =
     useState<boolean>(false);
   const [position] = useState(new Animated.Value(90));
@@ -101,7 +113,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   /*************************************************** */
-
 
   const imageAnimation = useSelector(
     (state: Storage) => state.entities.animationImagesSlice.animationImages
@@ -141,7 +152,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         (image) => image.toppingName === toppingName
       );
 
-      if (!isEqual(existingImage.urls, urls)) {
+      if (Boolean(existingImage) && !isEqual(existingImage?.urls, urls)) {
         store.dispatch({
           type: "animationImagesSlice/updateAnimationImages",
           payload: {
@@ -151,7 +162,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           },
         });
       } else {
-
         store.dispatch({
           type: "animationImagesSlice/setAnimationImages",
           payload: {
@@ -340,6 +350,20 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       });
   };
 
+  const extraState = useSelector(
+    (state: Storage) => state.entities.basketSlice.extra
+  );
+  const deleteExtra = (item: any) => {
+    try {
+      store.dispatch({
+        type: "basketSlice/decreaseQuantityExtra",
+        payload: { name : item?.name },
+      });
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  };
+
   useEffect(() => {
     ImagesAnimationDownload();
 
@@ -415,157 +439,206 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               },
             ]}
           >
-            {!hideTextFavoris ? (
-              <Pressable
+            <View
+              style={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "space-between",
+              }}
+            >
+              <View
                 style={{
-                  height: WINDOW_HEIGHT * 0.06,
-
-                  position: "absolute",
+                  width: "40%",
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-evenly",
+                  alignItems: "center",
+                }}
+              >
+                <AppText
+                  fontSize={12}
+                  fontWeight={catalogueType == "Pizzas" ? 800 : 600}
+                  color={catalogueType == "Pizzas" ? "#000" : "#939393"}
+                  style={{}}
+                  onPress={() => setCatalogueType("Pizzas")}
+                >
+                  Pizzas
+                </AppText>
+                <View
+                  style={{ width: 1.5, height: 20, backgroundColor: "#E2E2E2" }}
+                />
+                <AppText
+                  fontSize={12}
+                  fontWeight={catalogueType !== "Pizzas" ? 800 : 600}
+                  color={catalogueType !== "Pizzas" ? "#000" : "#939393"}
+                  style={{}}
+                  onPress={() => setCatalogueType("Extra")}
+                >
+                  Extra
+                </AppText>
+              </View>
+              <View
+                style={{
+                  paddingHorizontal: 10,
+                  paddingVertical: 5,
                   zIndex: 2,
-                  justifyContent: "flex-start",
+                  width: "60%",
+                  justifyContent: "flex-end",
                   alignContent: "flex-end",
                   alignSelf: "flex-start",
-                  paddingHorizontal: 25,
+                  flexDirection: "row",
                   right: WINDOW_HEIGHT * 0.02,
-                  top: 10,
                 }}
-                onPress={() => setModalFavoriteHidden(true)}
               >
                 <View
                   style={{
-                    height: "100%",
-                    backgroundColor: "#FFF5E1",
-                    justifyContent: "center",
-                    alignSelf: "center",
-                    borderBottomLeftRadius: 40,
-                    borderTopLeftRadius: 40,
-                    paddingLeft: 10,
-                    paddingRight: 10 + WINDOW_HEIGHT * 0.02,
-                    alignItems: "center",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
                   }}
                 >
-                  <AppText fontSize={14} fontWeight={600}>
-                    Favoris
-                  </AppText>
-                </View>
-              </Pressable>
-            ) : (
-              <></>
-            )}
-
-            <View
-              style={{
-                height: WINDOW_HEIGHT * 0.06,
-                width: WINDOW_HEIGHT * 0.06,
-                position: "absolute",
-                zIndex: 3,
-                justifyContent: "center",
-                alignContent: "flex-end",
-                alignSelf: "flex-end",
-                marginRight: 10,
-                right: 5,
-                top: 10,
-              }}
-            >
-              <Pressable
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  backgroundColor: "#FEBF3F",
-                  justifyContent: "center",
-                  borderRadius: 40,
-                  alignItems: "center",
-                }}
-                onPress={() => setModalFavoriteHidden(true)}
-              >
-                <Icon name="star" size={22} color="white" />
-              </Pressable>
-            </View>
-            <View
-              style={{
-                height: WINDOW_HEIGHT * 0.06,
-                width: WINDOW_HEIGHT * 0.06,
-                position: "absolute",
-                zIndex: 3,
-                justifyContent: "center",
-                alignContent: "flex-end",
-                alignSelf: "flex-end",
-                marginLeft: 10,
-                left: 5,
-                top: 10,
-              }}
-            >
-              {incommingOrders.length > 0 && Boolean(stateAccount) ? (
-                <View>
-                  <View
-                    style={{
-                      height: 15,
-                      width: 15,
-                      backgroundColor: "#CC4242",
-                      borderRadius: 500,
-                      position: "absolute",
-                      zIndex: 2,
-                      right: 0,
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <AppText fontSize={10} fontWeight={600} color="#fff">
-                      {incommingOrders.length}
-                    </AppText>
+                  <View style={{ display: "flex", flexDirection: "row" }}>
+                    <View
+                      style={{
+                        height: WINDOW_HEIGHT * 0.06,
+                        width: WINDOW_HEIGHT * 0.06,
+                        justifyContent: "center",
+                        alignContent: "flex-end",
+                      }}
+                    >
+                      <Pressable
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          backgroundColor: "#FEBF3F",
+                          justifyContent: "center",
+                          borderRadius: 40,
+                          alignItems: "center",
+                        }}
+                        onPress={() => setModalFavoriteHidden(true)}
+                      >
+                        <Icon name="star" size={22} color="white" />
+                      </Pressable>
+                    </View>
                   </View>
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      backgroundColor: "#FEBF3F",
-                      justifyContent: "center",
-                      borderRadius: 40,
-                      alignItems: "center",
-                    }}
-                    onPress={() => setDisplayIncommingOrder(true)}
-                  >
-                    <SvgDinner fill="#000" />
-                  </Pressable>
+                  <View>
+                    <View
+                      style={{
+                        height: WINDOW_HEIGHT * 0.06,
+                        width: WINDOW_HEIGHT * 0.06,
+                        justifyContent: "center",
+                        alignContent: "flex-end",
+                        alignSelf: "flex-end",
+                        marginLeft: 10,
+                      }}
+                    >
+                      {incommingOrders.length > 0 && Boolean(stateAccount) ? (
+                        <View>
+                          <View
+                            style={{
+                              height: 15,
+                              width: 15,
+                              backgroundColor: "#CC4242",
+                              borderRadius: 500,
+                              position: "absolute",
+                              zIndex: 2,
+                              right: 0,
+                              justifyContent: "center",
+                              alignItems: "center",
+                            }}
+                          >
+                            <AppText
+                              fontSize={10}
+                              fontWeight={600}
+                              color="#fff"
+                            >
+                              {incommingOrders.length}
+                            </AppText>
+                          </View>
+                          <Pressable
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              backgroundColor: "#FEBF3F",
+                              justifyContent: "center",
+                              borderRadius: 40,
+                              alignItems: "center",
+                            }}
+                            onPress={() => setDisplayIncommingOrder(true)}
+                          >
+                            <SvgDinner fill="#000" />
+                          </Pressable>
+                        </View>
+                      ) : (
+                        incommingOrders.length <= 0 &&
+                        Boolean(stateAccount) && (
+                          <Pressable
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              backgroundColor: "#eeeeee",
+                              justifyContent: "center",
+                              borderRadius: 40,
+                              alignItems: "center",
+                            }}
+                          >
+                            <SvgDinner fill="#aaa" />
+                          </Pressable>
+                        )
+                      )}
+                    </View>
+                  </View>
                 </View>
-              ) : (
-                incommingOrders.length <= 0 &&
-                Boolean(stateAccount) && (
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      backgroundColor: "#eeeeee",
-                      justifyContent: "center",
-                      borderRadius: 40,
-                      alignItems: "center",
-                    }}
-                  >
-                    <SvgDinner fill="#aaa" />
-                  </Pressable>
-                )
-              )}
+              </View>
             </View>
-
-            {loading ? (
-              <AnimatedLottieView
-                source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
-                autoPlay
-                loop
-                style={{
-                  alignSelf: "center",
-                  width: "100%",
-                  height: "70%",
-                  justifyContent: "center",
-                }}
-              />
+            {catalogueType === "Pizzas" ? (
+              <>
+                {loading ? (
+                  <AnimatedLottieView
+                    source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
+                    autoPlay
+                    loop
+                    style={{
+                      alignSelf: "center",
+                      width: "100%",
+                      height: "90%",
+                      justifyContent: "center",
+                    }}
+                  />
+                ) : (
+                  <DefaultPizzaList
+                    catalogue={catalogue}
+                    setModalHidden={setModalHidden}
+                    setSelectedPizza={setSelectedPizza}
+                    setHideTextFavoris={setHideTextFavoris}
+                  />
+                )}
+              </>
             ) : (
-              <DefaultPizzaList
-                catalogue={catalogue}
-                setModalHidden={setModalHidden}
-                setSelectedPizza={setSelectedPizza}
-                setHideTextFavoris={setHideTextFavoris}
-              />
+              <>
+                {loading ? (
+                  <AnimatedLottieView
+                    source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
+                    autoPlay
+                    loop
+                    style={{
+                      alignSelf: "center",
+                      width: "100%",
+                      height: "90%",
+                      justifyContent: "center",
+                    }}
+                  />
+                ) : (
+                  <View style={[extraState.length > 0 ? {height : "100%"} : {height : "90%"}]}>
+
+                    <ExtraCatalogue
+                      catalogue={catalogue}
+                      setModalHidden={setModalHidden}
+                      setSelectedPizza={setSelectedPizza}
+                      setHideTextFavoris={setHideTextFavoris}
+                    />
+                  </View>
+                )}
+              </>
             )}
           </View>
           {displayIncommingOrder ? (
@@ -654,72 +727,212 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-
-      <Animated.View
-        style={[
-          productsOrder.length > 0
-            ? {
-                height: WINDOW_HEIGHT * 0.17,
-              }
-            : {
-                height: WINDOW_HEIGHT * 0.075,
-              },
-          {
-            zIndex: 3,
-            width: "100%",
-            bottom: 0,
-            transform: [{ translateY: position }],
-          },
-        ]}
-      >
-        <View
-          style={{
-            height: "100%",
-            width: "100%",
-            backgroundColor: "#CC4242",
-            position: "absolute",
-            bottom: 0,
-            zIndex: 1,
-          }}
+      {catalogueType !== "Extra" ? (
+        <Animated.View
+          style={[
+            productsOrder.length > 0
+              ? {
+                  height: WINDOW_HEIGHT * 0.17,
+                }
+              : {
+                  height: WINDOW_HEIGHT * 0.075,
+                },
+            {
+              zIndex: 3,
+              width: "100%",
+              bottom: 0,
+              transform: [{ translateY: position }],
+            },
+          ]}
         >
+          <View
+            style={{
+              height: "100%",
+              width: "100%",
+              backgroundColor: "#CC4242",
+              position: "absolute",
+              bottom: 0,
+              zIndex: 1,
+            }}
+          >
+            <Pressable
+              style={{ marginTop: 10, marginLeft: 10 }}
+              onPress={() => navigation.navigate("RootTabPanierCycleHome")}
+            >
+              <AppText color="#ffffff">Voir le panier</AppText>
+              <AppText
+                color="#ffffff"
+                fontSize={14}
+                fontWeight={400}
+              >{`(${quantityInBasket(productsOrder)} produits)`}</AppText>
+            </Pressable>
+          </View>
           <Pressable
-            style={{ marginTop: 10, marginLeft: 10 }}
+            style={{
+              height: "100%",
+              width: "10%",
+              position: "absolute",
+              zIndex: 2,
+              right: 0,
+              top: 0,
+              justifyContent: "flex-start",
+            }}
             onPress={() => navigation.navigate("RootTabPanierCycleHome")}
           >
-            <AppText color="#ffffff">Voir le panier</AppText>
-            <AppText
-              color="#ffffff"
-              fontSize={14}
-              fontWeight={400}
-            >{`(${quantityInBasket(productsOrder)} produits)`}</AppText>
+            <AnimatedLottieView
+              source={require("./../assets/lottie-animations/pickup-order")}
+              autoPlay
+              loop
+              style={{
+                alignSelf: "center",
+                width: "100%",
+                height: "100%",
+                right: 0,
+                top: -26,
+              }}
+            />
           </Pressable>
-        </View>
-        <Pressable
-          style={{
-            height: "100%",
-            width: "10%",
-            position: "absolute",
-            zIndex: 2,
-            right: 0,
-            top: 0,
-            justifyContent: "flex-start",
-          }}
-          onPress={() => navigation.navigate("RootTabPanierCycleHome")}
-        >
-          <AnimatedLottieView
-            source={require("./../assets/lottie-animations/pickup-order")}
-            autoPlay
-            loop
-            style={{
-              alignSelf: "center",
-              width: "100%",
-              height: "100%",
-              right: 0,
-              top: -26,
-            }}
-          />
-        </Pressable>
-      </Animated.View>
+        </Animated.View>
+      ) : (
+        <>
+          {extraState.length > 0 ? (
+            <LinearGradient
+              colors={["#FEBF3F", "#FFF1D3"]}
+              start={{ x: 1, y: 1 }}
+              end={{ x: 0, y: 1 }}
+              style={[{  width: "100%" } ,  extraState.length > 0
+              ? {
+                  height: WINDOW_HEIGHT * 0.187,
+                }
+              : {
+                  height: WINDOW_HEIGHT * 0.075,
+                }]}
+            >
+              <View
+                style={{ height: "100%", width: "100%", flexDirection: "row" }}
+              >
+                <View
+                  style={{
+                    width: "65%",
+                    height: "100%",
+                    paddingHorizontal: 10,
+                  }}
+                >
+                  <ScrollView
+                    horizontal={true}
+                    style={{
+                      height: "100%",
+                      flexDirection: "row",
+                      paddingVertical: 3,
+                    }}
+                  >
+                    {extraState?.length > 0
+                      ? extraState?.map((ext, index) => {
+                          return Array.from(
+                            { length: ext?.quantity },
+                            (_, i) => (
+                              <View
+                                key={i}
+                                style={{
+                                  height: WINDOW_HEIGHT * 0.12,
+                                  justifyContent: "center",
+                                  alignItems: "center",
+                                  paddingHorizontal: 15,
+                                }}
+                              >
+                                <View
+                                  style={{
+                                    height: WINDOW_HEIGHT * 0.078,
+                                    width: WINDOW_HEIGHT * 0.078,
+                                    backgroundColor: "#fff",
+                                    borderRadius: 500,
+                                    marginRight: 5,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                  }}
+                                ></View>
+                                <Pressable
+                                  style={{
+                                    height: 18,
+                                    minWidth: 18,
+                                    paddingHorizontal: 5,
+                                    backgroundColor: "#CC4242",
+                                    position: "absolute",
+                                    borderRadius: 500,
+                                    right: 8,
+                                    top: "5%",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                  }}
+                                  onPress={() => deleteExtra(ext)}
+                                >
+                                  <Icon
+                                    name="close"
+                                    size={10}
+                                    color="#000"
+                                    style={{ fontWeight: "800" }}
+                                  />
+                                </Pressable>
+                                <Image
+                                  source={getExtraImage(ext?.name)}
+                                  style={{
+                                    height: "65%",
+                                    width: "65%",
+                                    position: "absolute",
+                                    top: 0,
+                                  }}
+                                />
+                              </View>
+                            )
+                          );
+                        })
+                      : null}
+                  </ScrollView>
+                </View>
+                <View
+                  style={{
+                    width: "35%",
+                    height: "100%",
+                    paddingTop: 20,
+                  }}
+                >
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      paddingHorizontal: 5,
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <View
+                      style={{
+                        height: "100%",
+                        width: 1.5,
+                        backgroundColor: "#EFB43F",
+                      }}
+                    />
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "space-evenly",
+                      }}
+                    >
+                      <IconBasket
+                        name="basket"
+                        size={24}
+                        style={{ marginRight: 5 }}
+                      />
+                      <AppText>Ajouter au panier</AppText>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </LinearGradient>
+          ) : (
+            <></>
+          )}
+        </>
+      )}
     </View>
   );
 };

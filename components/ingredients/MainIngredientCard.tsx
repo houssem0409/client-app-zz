@@ -52,7 +52,6 @@ const MainIngredientCard = ({
   const doGetIngredientIconImages = () => {
     getIngredientIconImages(props?.toppingName)
       .then((response: any) => {
-        
         if (response?.status === 500) {
           return;
         }
@@ -65,10 +64,10 @@ const MainIngredientCard = ({
       })
       .then((error) => {
         console.log(error);
-      }).catch((error) => {
-        console.log(error);
-        
       })
+      .catch((error) => {
+        console.log(error);
+      });
   };
   useEffect(() => {
     doGetIngredientIconImages();

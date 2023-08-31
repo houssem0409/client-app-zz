@@ -2,6 +2,7 @@ const basketSlice = {
   initialState: {
     status: "",
     product: [],
+    extra: [],
   },
   reducers: {
     increaseQuantity: (dataSet, action) => {
@@ -52,16 +53,17 @@ const basketSlice = {
       if (existingToppingIndex !== -1) {
         // If the topping exists, update its quantity
         const updatedToppings = [...existingProduct.toppings];
-      
-        if(updatedToppings[existingToppingIndex].quantity == 1){
-          updatedToppings.splice(existingToppingIndex,1)
-        }else{
+
+        if (updatedToppings[existingToppingIndex].quantity == 1) {
+          updatedToppings.splice(existingToppingIndex, 1);
+        } else {
           updatedToppings[existingToppingIndex] = {
             ...existingProduct.toppings[existingToppingIndex],
-            quantity: existingProduct.toppings[existingToppingIndex].quantity - 1,
+            quantity:
+              existingProduct.toppings[existingToppingIndex].quantity - 1,
           };
         }
-      
+
         return {
           ...dataSet,
           product: [
@@ -148,6 +150,65 @@ const basketSlice = {
 
     unsetLoading: (dataSet, action) => {
       return { ...dataSet, loading: false };
+    },
+    addExtra: (dataSet, action) => {
+      const { item } = action.payload;
+
+      const existingExtraIndex = dataSet.extra.findIndex(
+        (currentItem) => currentItem.name === item.name
+      );
+
+      if (existingExtraIndex !== -1) {
+        console.log("noo");
+
+        // If extra item exists, update its quantity
+        const updatedExtra = [...dataSet.extra];
+        updatedExtra[existingExtraIndex] = {
+          ...updatedExtra[existingExtraIndex],
+          quantity: updatedExtra[existingExtraIndex].quantity + 1,
+        };
+
+        return {
+          ...dataSet,
+          extra: updatedExtra,
+        };
+      } else {
+        console.log("yess");
+
+        // If extra item does not exist, add it to the array
+        return {
+          ...dataSet,
+          extra: [...dataSet.extra, { ...item, quantity: 1 }],
+        };
+      }
+    },
+    decreaseQuantityExtra: (dataSet, action) => {
+      const { name } = action.payload;
+      const existingExtraIndex = dataSet.extra.findIndex(
+        (item) => item.name === name
+      );
+
+      if (existingExtraIndex !== -1) {
+        // If the extra item exists, update its quantity or delete
+        const updatedExtra = [...dataSet.extra];
+
+        if (updatedExtra[existingExtraIndex].quantity === 1) {
+          updatedExtra.splice(existingExtraIndex, 1);
+        } else {
+          updatedExtra[existingExtraIndex] = {
+            ...updatedExtra[existingExtraIndex],
+            quantity: updatedExtra[existingExtraIndex].quantity - 1,
+          };
+        }
+
+        return {
+          ...dataSet,
+          extra: updatedExtra,
+        };
+      } else {
+        // Handle cases where extra item does not exist (if needed)
+        return dataSet;
+      }
     },
   },
 };

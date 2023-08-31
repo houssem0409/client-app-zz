@@ -170,16 +170,16 @@ export function pizzaCompositionData(prod: any) {
   return "No Ingredients";
 }
 
-export const getpizzaImage = (pizzaName: any) => {
-  switch (pizzaName) {
-    case "PZZ_Start":
-      return require("./../assets/personaliser.png");
-    case "PZZ_Tuna":
-      return require("./../assets/tuna.png");
-    case "PZZ_Margherita":
-      return require("./../assets//margherita.png");
-    case "PZZ_Vegetarian":
-      return require("./../assets/vegetarian.png");
+export const getExtraImage = (Name: any) => {
+  switch (Name) {
+    case "Eau minérale 1.5L":
+      return require("./../assets/eau.png");
+    case "Coca Cola 0.5L":
+      return require("./../assets/coca.png");
+    case "Frites":
+      return require("./../assets//frites.png");
+    case "Fanta 33CL":
+      return require("./../assets/fanta.png");
     case "PZZ_Mexican":
       return require("./../assets/mexicann.png");
     case "PZZ_Pepperoni":
@@ -189,7 +189,7 @@ export const getpizzaImage = (pizzaName: any) => {
     case "PZZ_Seafood":
       return require("./../assets/seafood.png");
     default:
-      return require("./../assets/tuna.png");
+      return require("./../assets/frites.png");
   }
 };
 export const getpizzaImageDetail = (pizzaName: any) => {

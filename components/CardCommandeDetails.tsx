@@ -86,7 +86,6 @@ const CardCommandeDetails = ({ orderr }: props) => {
   const dateStr = formattedDate;
   const [monthNum] = dateStr.split("/")[1];
 
-
   const monthName = months[parseInt(monthNum) - 1];
   const dayNum = dateStr.split("/")[0];
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
@@ -270,7 +269,6 @@ const CardCommandeDetails = ({ orderr }: props) => {
                   style={{ textDecorationLine: "underline" }}
                 >
                   voir facture
-                 
                 </AppText>
               </Pressable>
               <View
@@ -304,7 +302,6 @@ const CardCommandeDetails = ({ orderr }: props) => {
                   DT
                 </AppText>
               </View>
-           
             </View>
             <View
               style={{
@@ -325,7 +322,7 @@ const CardCommandeDetails = ({ orderr }: props) => {
                 }}
               >
                 <AppText fontSize={10} fontWeight={400}>
-                  {orderStatusMessage(orderr?.Status)} 
+                  {orderStatusMessage(orderr?.Status)}
                 </AppText>
                 <AppText fontSize={10} fontWeight={600}>
                   N°{orderr?.orderNumber}

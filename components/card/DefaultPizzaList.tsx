@@ -61,7 +61,10 @@ const DefaultPizzaList = ({
   };
   const Item = ({ item }: ItemProp) => {
     return (
-      <Pressable style={{ width: "100%" , paddingHorizontal : 5 , paddingVertical : 5}} onPress={() => pizzaClick(item)}>
+      <Pressable
+        style={{ width: "100%", paddingHorizontal: 5, paddingVertical: 5 }}
+        onPress={() => pizzaClick(item)}
+      >
         <View
           style={[
             item?.name == "PZZ_Start"
@@ -87,7 +90,6 @@ const DefaultPizzaList = ({
           ]}
         >
           <DefaultPizza pizzaName={item?.name} />
-         
         </View>
       </Pressable>
     );
@@ -109,7 +111,7 @@ const DefaultPizzaList = ({
         keyExtractor={(item: Pizza) => item?.id}
         numColumns={2}
         ListHeaderComponent={() => {
-          return <View style={{ height: WINDOW_HEIGHT * 0.06 + 10 }}></View>;
+          return <View></View>;
         }}
         columnWrapperStyle={{
           flex: 1,

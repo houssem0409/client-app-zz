@@ -13,7 +13,7 @@ type AppTextProps = {
   color?: string;
 };
 
-function AppText({
+function  AppText({
   children,
   style = {},
   fontWeight = 700,
