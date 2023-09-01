@@ -210,6 +210,12 @@ const basketSlice = {
         return dataSet;
       }
     },
+    emptyExtras: (dataSet, action) => {
+      return {
+        ...dataSet,
+        extra: [], // Empty the extra array
+      };
+    },
   },
 };
 

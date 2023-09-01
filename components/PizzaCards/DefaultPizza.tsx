@@ -1,7 +1,6 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { API } from "../../config/baseApi";
-import { getpizzaImage } from "../../utils";
 import AppText from "../Buttons/AppText";
 
 interface props {

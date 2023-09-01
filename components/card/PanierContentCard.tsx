@@ -7,15 +7,19 @@ import PanierItem from "./PanierItem";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React, { useEffect } from "react";
 import Pizza from "../../utils/interfaces/Pizza";
+import ExtraLine from "./ExtraLine";
 
 interface props {
   ProductListState: Pizza[];
   deliveryDistance: number;
 }
 
-const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
+const PanierContentCard = ({
+  ProductListState,
+  deliveryDistance,
+  ExtraListState,
+}: any) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
-
 
   return (
     <View
@@ -31,15 +35,45 @@ const PanierContentCard = ({ ProductListState, deliveryDistance }: props) => {
         showsVerticalScrollIndicator={false}
         style={{ height: "18%" }}
       >
-        {ProductListState.length ? (
-          ProductListState?.map((prod: Pizza, index: any) => (
-            <View key={index} testID="item-test">
-              <PanierItem prod={prod} />
-            </View>
-          ))
-        ) : (
-          <></>
-        )}
+        <>
+          {ProductListState.length ? (
+            ProductListState?.map((prod: Pizza, index: any) => (
+              <View key={index} testID="item-test">
+                <PanierItem prod={prod} />
+              </View>
+            ))
+          ) : (
+            <></>
+          )}
+        </>
+        <View
+          style={{
+            height: 30,
+            justifyContent: "center",
+            paddingHorizontal: 15,
+          }}
+        >
+          <View
+            style={{
+              width: "80%",
+              alignSelf: "center",
+              height: 1.5,
+              backgroundColor: "#e2e2e2e2",
+            }}
+          />
+          <AppText>Extra :</AppText>
+        </View>
+        <>
+          {ExtraListState?.length > 0 ? (
+            ExtraListState?.map((ext, index) => (
+                <View key={index}>
+                  <ExtraLine ext={ext} />
+                </View>
+            ))
+          ) : (
+            <></>
+          )}
+        </>
       </ScrollView>
       {sellingType == "delivery" ? (
         <View style={styles.deliveryView} testID="delivery-test-id">

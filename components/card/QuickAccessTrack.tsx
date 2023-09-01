@@ -29,11 +29,16 @@ import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import { toUpper } from "lodash";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalInvoiceFullScreen from "../modals/ModalInvoiceFullScreen";
+import Icon from "react-native-vector-icons/AntDesign";
 interface CStatus {
   date: string;
   status: string;
 }
-const QuickAccessTrack = ({ order }: any) => {
+const QuickAccessTrack = ({
+  order,
+  setDisplayIncommingOrder,
+  doGetIncommingOrders,
+}: any) => {
   const [showModalInvoice, setShowModalInvoice] = useState(false);
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
@@ -218,7 +223,7 @@ const QuickAccessTrack = ({ order }: any) => {
                 paddingTop: 15,
                 flexDirection: "row",
                 justifyContent: "space-between",
-                paddingHorizontal: 35,
+                paddingHorizontal: 15,
                 borderTopRightRadius: 8,
                 borderTopLeftRadius: 8,
               }}
@@ -232,32 +237,39 @@ const QuickAccessTrack = ({ order }: any) => {
               >
                 ORDER N° {order?.orderNumber}
               </AppText>
-              <Pressable
-                style={{ flexDirection: "row" }}
-                onPress={() => {
-                  setShowModalInvoice(true);
-                }}
-              >
-                <View style={{ marginHorizontal: 5 }}>
-                  <IconInvoice
+              <View style={{ flexDirection: "row" }}>
+                <Pressable
+                  style={{ flexDirection: "row", marginRight: 10 }}
+                  onPress={() => {
+                    setShowModalInvoice(true);
+                  }}
+                >
+                  <View style={{ marginHorizontal: 5 }}>
+                    <IconInvoice
+                      color={
+                        LastStatus.status == OrderStatus.DELIVERED
+                          ? "#fff"
+                          : "#000"
+                      }
+                      name="text-document"
+                    />
+                  </View>
+                  <AppText
                     color={
                       LastStatus.status == OrderStatus.DELIVERED
                         ? "#fff"
                         : "#000"
                     }
-                    name="text-document"
-                  />
-                </View>
-                <AppText
-                  color={
-                    LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"
-                  }
-                  fontSize={10}
-                  fontWeight={700}
-                >
-                  Facture
-                </AppText>
-              </Pressable>
+                    fontSize={10}
+                    fontWeight={700}
+                  >
+                    Facture
+                  </AppText>
+                </Pressable>
+                <Pressable style={{}} onPress={() => {setDisplayIncommingOrder(false) ; doGetIncommingOrders()}}>
+                  <Icon name="close" size={16} style={{ textAlign: "right" }} />
+                </Pressable>
+              </View>
             </View>
             <View
               style={{

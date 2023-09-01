@@ -92,7 +92,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [errorState, setErrorState] = useState<boolean>(false);
   const [shortestLoaction, setShortestLoaction] = useState<CStore>();
-  const state = useSelector(
+  const stateProducts = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
   const [errorZone, setErrorZone] = useState<boolean>(false);
@@ -358,7 +358,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     } else {
       if (sellingType == "delivery") {
         if (!modePayement) {
-          if (totalPricePickup(state) > sold) {
+          if (totalPricePickup(stateProducts) > sold) {
             setModePayement(true);
             return;
           } else {
@@ -369,7 +369,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         }
       } else {
         if (!modePayement) {
-          if (totalPricePickup(state) > sold) {
+          if (totalPricePickup(stateProducts) > sold) {
             return;
           } else {
             setValidPayement(true);
@@ -423,13 +423,13 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
           totalCost:
             sellingType == "delivery"
-              ? totalPrice(state, distanceToStore)
-              : totalPricePickup(state),
+              ? totalPrice(stateProducts, distanceToStore)
+              : totalPricePickup(stateProducts),
           Status: "NOTASSIGNED",
           isPaid: false,
         },
 
-        orderLine: { product: state },
+        orderLine: { product: stateProducts },
       },
       token
     )
@@ -484,10 +484,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
+  const extraStateSelector = useSelector(
+    (state: Storage) => state.entities.orderSlice.extra
+  );
+  
   useEffect(() => {
     if (sellingType == "delivery") {
       if (!modePayement) {
-        if (totalPrice(state, distanceToStore) > sold) {
+        if (totalPrice(stateProducts, distanceToStore) > sold) {
           setModePayement(true);
           return;
         }
@@ -496,15 +500,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     } else {
       if (!modePayement) {
-        if (totalPricePickup(state) > sold) {
+        if (totalPricePickup(stateProducts) > sold) {
           return;
         }
       } else {
         setModePayement(false);
       }
     }
-  }, [isFocused, totalPricePickup(state), totalPrice(state, distanceToStore)]);
-
+  }, [isFocused, totalPricePickup(stateProducts), totalPrice(stateProducts, distanceToStore)]);
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -560,7 +563,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
 
             {!loading ? (
               status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
-                state.length > 0 ? (
+                stateProducts?.length > 0 || extraStateSelector?.length > 0 ? (
                   <View style={{ width: "100%", alignSelf: "center" }}>
                     <View
                       style={{
@@ -576,7 +579,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                         fontWeight={400}
                         style={{ justifyContent: "center" }}
                       >
-                        {quantityInBasket(state)} Produits
+                        {quantityInBasket(stateProducts , extraStateSelector)} Produits
                       </AppText>
                       <Pressable
                         style={{
@@ -608,7 +611,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       ]}
                     >
                       <PanierContentCard
-                        ProductListState={state}
+                        ExtraListState={extraStateSelector}
+                        ProductListState={stateProducts}
                         deliveryDistance={distanceToStore}
                       />
                     </View>
@@ -682,14 +686,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                               color={themeColors.primaryColor}
                               textColor={
                                 sellingType != "delivery" &&
-                                totalPricePickup(state) > sold
+                                totalPricePickup(stateProducts) > sold
                                   ? "#AAAAAA"
                                   : "#CC4242"
                               }
                               fontSize={16}
                               fontWeigth={600}
                               style={[
-                                totalPricePickup(state) > sold ? {} : {},
+                                totalPricePickup(stateProducts) > sold ? {} : {},
                                 styles.nextbtn,
                               ]}
                               width="49%"

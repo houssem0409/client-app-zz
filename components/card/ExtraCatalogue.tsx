@@ -34,7 +34,6 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
   const store = useStore() as Store;
 
   const addExtra = (item) => {
-    console.log("yess");
 
     try {
       store.dispatch({
@@ -66,7 +65,7 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
               ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
             {
-              height: WINDOW_HEIGHT * 0.152,
+              minHeight: WINDOW_HEIGHT * 0.152,
               width: "100%",
               borderRadius: 9,
 
@@ -103,7 +102,7 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
       <FlatList
         onScroll={handleScroll}
         showsVerticalScrollIndicator={false}
-        data={data}
+        data={catalogue}
         renderItem={renderItem}
         keyExtractor={(item: any) => item?.id}
         numColumns={3}

@@ -42,6 +42,8 @@ import { getOrderNotAssignedByLimit } from "../services/Order.service";
 import { getAllIngredientsUrls } from "../services/Ingrediant.service";
 import { forEach, isEqual } from "lodash";
 import ExtraCatalogue from "../components/card/ExtraCatalogue";
+import { getExtraCatalogue } from "../services/Extra.service";
+import { API } from "../config/baseApi";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -69,7 +71,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const { networkError, setNetworkError, setScreenRedirection, sellingType } =
     React.useContext(AppContext) as AppContextType;
   const navigation: any = React.useContext(NavigationContext);
-
+  const [extraCatalogue, setExtraCatalogue] = useState([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] =
     useState<boolean>(false);
   const [modalSwitch, setModalSwitch] = useState<boolean>(false);
@@ -350,6 +352,27 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       });
   };
 
+  const doGetExtraCatalogue = () => {
+    getExtraCatalogue()
+      .then((response) => {
+        if (response?.status === 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response?.message);
+          return;
+        }
+        if (response?.success) {
+          setExtraCatalogue(response?.content);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const extraState = useSelector(
     (state: Storage) => state.entities.basketSlice.extra
   );
@@ -357,8 +380,25 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     try {
       store.dispatch({
         type: "basketSlice/decreaseQuantityExtra",
-        payload: { name : item?.name },
+        payload: { name: item?.name },
       });
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  };
+  const doAddExtraToBasket = () => {
+    try {
+      store.dispatch({
+        type: "orderSlice/setExtras",
+        payload: { extras: extraState },
+      });
+      try {
+        store.dispatch({
+          type: "basketSlice/emptyExtras",
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
     } catch (error) {
       console.log("error redux store", error);
     }
@@ -384,6 +424,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     doReset();
     setMyQuantity(1);
     doGetPizzaCatalogue();
+    doGetExtraCatalogue();
     if (Boolean(stateAccount)) {
       gettWalletSolde();
       doGetIncommingOrders();
@@ -620,18 +661,27 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
                     autoPlay
                     loop
-                    style={{
-                      alignSelf: "center",
-                      width: "100%",
-                      height: "90%",
-                      justifyContent: "center",
-                    }}
+                    style={[
+                      extraState.length > 0
+                        ? { height: "90%" }
+                        : { height: "90%" },
+                      {
+                        alignSelf: "center",
+                        width: "100%",
+                        justifyContent: "center",
+                      },
+                    ]}
                   />
                 ) : (
-                  <View style={[extraState.length > 0 ? {height : "100%"} : {height : "90%"}]}>
-
+                  <View
+                    style={[
+                      extraState.length > 0
+                        ? { height: "90%" }
+                        : { height: "90%" },
+                    ]}
+                  >
                     <ExtraCatalogue
-                      catalogue={catalogue}
+                      catalogue={extraCatalogue}
                       setModalHidden={setModalHidden}
                       setSelectedPizza={setSelectedPizza}
                       setHideTextFavoris={setHideTextFavoris}
@@ -643,38 +693,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           </View>
           {displayIncommingOrder ? (
             <>
-              <Pressable
-                style={[
-                  productsOrder.length > 0
-                    ? {
-                        bottom: WINDOW_HEIGHT * 0.26,
-                      }
-                    : {
-                        bottom: WINDOW_HEIGHT * 0.3,
-                      },
-                  {
-                    height: 30,
-                    width: 30,
-                    backgroundColor: "#fff",
-                    right: 15,
-                    position: "absolute",
-                    zIndex: 3,
-                    borderRadius: 500,
-                    shadowColor: "#FEBF3F",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 4,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  },
-                ]}
-                onPress={() => {
-                  setDisplayIncommingOrder(false);
-                  doGetIncommingOrders();
-                }}
-              >
-                <Icon name="close" size={20} />
-              </Pressable>
               <View
                 style={[
                   {
@@ -684,7 +702,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   },
                 ]}
               >
-                <SwipperTrack incommingOrders={incommingOrders} />
+                <SwipperTrack
+                  incommingOrders={incommingOrders}
+                  setDisplayIncommingOrder={setDisplayIncommingOrder}
+                  doGetIncommingOrders={doGetIncommingOrders}
+                />
               </View>
             </>
           ) : null}
@@ -800,13 +822,16 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               colors={["#FEBF3F", "#FFF1D3"]}
               start={{ x: 1, y: 1 }}
               end={{ x: 0, y: 1 }}
-              style={[{  width: "100%" } ,  extraState.length > 0
-              ? {
-                  height: WINDOW_HEIGHT * 0.187,
-                }
-              : {
-                  height: WINDOW_HEIGHT * 0.075,
-                }]}
+              style={[
+                { width: "100%" },
+                extraState.length > 0
+                  ? {
+                      height: WINDOW_HEIGHT * 0.187,
+                    }
+                  : {
+                      height: WINDOW_HEIGHT * 0.075,
+                    },
+              ]}
             >
               <View
                 style={{ height: "100%", width: "100%", flexDirection: "row" }}
@@ -873,13 +898,17 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                                     style={{ fontWeight: "800" }}
                                   />
                                 </Pressable>
+
                                 <Image
-                                  source={getExtraImage(ext?.name)}
                                   style={{
-                                    height: "65%",
-                                    width: "65%",
                                     position: "absolute",
                                     top: 0,
+                                    height: 60,
+                                    width: "80%",
+                                    resizeMode: "contain",
+                                  }}
+                                  source={{
+                                    uri: `${API}/extraPhoto?extra=${ext?.name}`,
                                   }}
                                 />
                               </View>
@@ -911,11 +940,12 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         backgroundColor: "#EFB43F",
                       }}
                     />
-                    <View
+                    <Pressable
                       style={{
                         flexDirection: "row",
                         justifyContent: "space-evenly",
                       }}
+                      onPress={() => doAddExtraToBasket()}
                     >
                       <IconBasket
                         name="basket"
@@ -923,7 +953,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         style={{ marginRight: 5 }}
                       />
                       <AppText>Ajouter au panier</AppText>
-                    </View>
+                    </Pressable>
                   </View>
                 </View>
               </View>

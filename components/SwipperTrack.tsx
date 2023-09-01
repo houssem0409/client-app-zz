@@ -51,11 +51,14 @@ interface order {
 }
 
 interface props {
-  incommingOrders : order[]
+  incommingOrders: order[];
 }
 
-const SwipperTrack = ({ incommingOrders }: props) => {
-
+const SwipperTrack = ({
+  incommingOrders,
+  doGetIncommingOrders,
+  setDisplayIncommingOrder,
+}: any) => {
   return (
     <View style={{ flex: 1 }}>
       <Swiper
@@ -107,7 +110,12 @@ const SwipperTrack = ({ incommingOrders }: props) => {
                 height: "100%",
               }}
             >
-              <QuickAccessTrack apiKey={index} order={order} />
+              <QuickAccessTrack
+                apiKey={index}
+                order={order}
+                setDisplayIncommingOrder={setDisplayIncommingOrder}
+                doGetIncommingOrders={doGetIncommingOrders}
+              />
               <View></View>
             </View>
           ))

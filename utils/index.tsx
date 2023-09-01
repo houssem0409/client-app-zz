@@ -293,16 +293,24 @@ const toRadians = (degrees) => {
   return (degrees * Math.PI) / 180;
 };
 
-export const quantityInBasket = (state) => {
+export const quantityInBasket = (state, extraStateSelector) => {
+  let totalQuantity = 0;
+
+  // Calculate quantity from the 'state' array
   if (state.length > 0) {
-    let totalQuantity = 0;
-    for (let i = 0; i < state.length; i++) {
-      totalQuantity += state[i].quantity;
+    for (let i = 0; i < state?.length; i++) {
+      totalQuantity += state[i]?.quantity;
     }
-    return totalQuantity;
-  } else {
-    return 0;
   }
+
+  // Calculate quantity from the 'extraState' array
+  if (extraStateSelector?.length > 0) {
+    for (let i = 0; i < extraStateSelector?.length; i++) {
+      totalQuantity += extraStateSelector?.[i]?.quantity;
+    }
+  }
+
+  return totalQuantity;
 };
 
 export const orderStatusMessage = (status) => {

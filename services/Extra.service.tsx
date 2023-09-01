@@ -1,0 +1,85 @@
+import { API } from "../config/baseApi";
+
+type DataFromFetchType = {
+  success: boolean;
+  message: string;
+  status: number;
+  content: any;
+  error?: { message?: string };
+};
+
+const timeoutDuration = 5000; // Timeout duration in milliseconds
+
+const createFetchRequest = (url: string, method: string) => {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, timeoutDuration);
+
+  const headers: HeadersInit = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+
+  const request: RequestInit = {
+    method,
+    headers,
+    signal,
+  };
+
+  return { url, request, timeoutId };
+};
+
+const handleFetchError = (error: any): DataFromFetchType => {
+  clearTimeout(error.timeoutId);
+
+  if (error.name === "AbortError") {
+    return {
+      success: false,
+      message: "Request timed out",
+      status: 500,
+      content: {},
+    };
+  } else {
+    console.log(error);
+    return {
+      success: false,
+      message: "Problème de connexion !",
+      status: 500,
+      content: {},
+    };
+  }
+};
+
+export const getExtraCatalogue = (): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/extras/catalogue`,
+    "GET"
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};
+
+export const getPizzaBySize = (
+  name: string,
+  size: string
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Pizza/${name}/${size}`,
+    "GET"
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};
