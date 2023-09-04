@@ -62,6 +62,39 @@ export function totalPrice(ProductListState: Pizza[], deliveryDistance?: any) {
     return total.toFixed(3);
   }
 }
+export function totalPriceInBasket(ProductListState: Pizza[],  extraStateList?: any[] , deliveryDistance?: any) {
+  let total: number = 0;
+
+  // Calculate total for the main ProductListState
+  ProductListState.map((prod: Pizza) => {
+    let totalPizza: number = prod?.doughPrice;
+
+    if (prod?.toppings) {
+      prod?.toppings?.map((ing: any) => {
+        totalPizza = totalPizza + ing?.price * ing?.quantity;
+      });
+
+      totalPizza = totalPizza * prod?.quantity;
+    }
+
+    total = total + totalPizza;
+  });
+
+  // Calculate total for the extraStateList
+  if (extraStateList && extraStateList.length > 0) {
+    extraStateList.map((extraItem: any) => {
+      let extraTotal: number = extraItem?.price * extraItem?.quantity;
+      total = total + extraTotal;
+    });
+  }
+
+  // Add delivery fees if deliveryDistance is provided
+  if (Boolean(deliveryDistance)) {
+    return (total + deliveryFeesCalculate(deliveryDistance)).toFixed(3);
+  } else {
+    return total.toFixed(3);
+  }
+}
 
 export function totalPriceWithFee(
   ProductListState: Pizza[],
@@ -84,7 +117,7 @@ export function totalPriceWithFee(
   return total + distance;
 }
 
-export function totalPricePickup(ProductListState: Pizza[]) {
+export function totalPricePickup(ProductListState: Pizza[] ) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
     let totalPizza: number = prod?.doughPrice;

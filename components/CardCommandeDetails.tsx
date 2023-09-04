@@ -117,20 +117,7 @@ const CardCommandeDetails = ({ orderr }: props) => {
         style={[styles.wrapperViewContain]}
         onPress={() => trackOrder()}
       >
-        <View
-          style={{
-            flexDirection: "row",
-            width: "100%",
-            shadowColor: "rgba(0, 0, 0, 0.2)",
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 1,
-            shadowRadius: 16,
-
-            elevation: 6,
-            borderTopRightRadius: 9,
-            borderBottomRightRadius: 9,
-          }}
-        >
+        <View style={styles.wrapperViewContent}>
           <View
             style={[
               orderr.Status.toLocaleUpperCase() ==
@@ -367,6 +354,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#eee",
     borderRadius: 9,
+  },
+  wrapperViewContent: {
+    flexDirection: "row",
+    width: "100%",
+    shadowColor: "rgba(0, 0, 0, 0.2)",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 16,
+
+    elevation: 6,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
   },
   dateView: {
     height: "100%",

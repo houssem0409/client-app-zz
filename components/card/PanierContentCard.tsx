@@ -2,12 +2,17 @@ import { ScrollView, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-import { deliveryFeesCalculate, totalPrice } from "../../utils";
+import {
+  deliveryFeesCalculate,
+  totalPrice,
+  totalPriceInBasket,
+} from "../../utils";
 import PanierItem from "./PanierItem";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React, { useEffect } from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 import ExtraLine from "./ExtraLine";
+import { useSelector } from "react-redux";
 
 interface props {
   ProductListState: Pizza[];
@@ -20,6 +25,10 @@ const PanierContentCard = ({
   ExtraListState,
 }: any) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
+
+  const extraStateList = useSelector(
+    (state: Storage) => state.entities.orderSlice.extra
+  );
 
   return (
     <View
@@ -66,9 +75,9 @@ const PanierContentCard = ({
         <>
           {ExtraListState?.length > 0 ? (
             ExtraListState?.map((ext, index) => (
-                <View key={index}>
-                  <ExtraLine ext={ext} />
-                </View>
+              <View key={index}>
+                <ExtraLine ext={ext} />
+              </View>
             ))
           ) : (
             <></>
@@ -173,19 +182,36 @@ const PanierContentCard = ({
           >
             {sellingType == "delivery" ? (
               <AppText fontSize={16} fontWeight={600}>
-                {totalPrice(ProductListState, deliveryDistance).split(".")[0]}
+                {
+                  totalPriceInBasket(
+                    ProductListState,
+                    extraStateList,
+                    deliveryDistance
+                  ).split(".")[0]
+                }
                 <AppText fontSize={12} fontWeight={500}>
                   ,
-                  {totalPrice(ProductListState, deliveryDistance)
+                  {totalPriceInBasket(
+                    ProductListState,
+                    extraStateList,
+                    deliveryDistance
+                  )
                     .split(".")[1]
                     .substring(0, 3)}{" "}
                 </AppText>
               </AppText>
             ) : (
               <AppText fontSize={16} fontWeight={600}>
-                {totalPrice(ProductListState).split(".")[0]}
+                {
+                  totalPriceInBasket(ProductListState, extraStateList).split(
+                    "."
+                  )[0]
+                }
                 <AppText fontSize={12} fontWeight={500}>
-                  ,{totalPrice(ProductListState).split(".")[1].substring(0, 3)}{" "}
+                  ,
+                  {totalPriceInBasket(ProductListState, extraStateList)
+                    .split(".")[1]
+                    .substring(0, 3)}{" "}
                 </AppText>
               </AppText>
             )}

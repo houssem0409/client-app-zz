@@ -376,6 +376,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const extraState = useSelector(
     (state: Storage) => state.entities.basketSlice.extra
   );
+  const extraStateInOrder = useSelector(
+    (state: Storage) => state.entities.orderSlice.extra
+  );
   const deleteExtra = (item: any) => {
     try {
       store.dispatch({
@@ -396,6 +399,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         store.dispatch({
           type: "basketSlice/emptyExtras",
         });
+        setCatalogueType("Pizzas");
+        startAnimation();
       } catch (error) {
         console.log("error redux store", error);
       }
@@ -405,9 +410,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   useEffect(() => {
+    setCatalogueType("Pizzas");
     ImagesAnimationDownload();
 
-    if (productsOrder.length > 0) {
+    if (productsOrder.length > 0 || extraStateInOrder.length > 0) {
       setAnimation(true);
       setTimeout(() => {
         startAnimation();
@@ -416,7 +422,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     } else {
       endAnimation();
     }
-  }, [isFocused, productsOrder]);
+  }, [isFocused, productsOrder, extraStateInOrder]);
   const stateAccount = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
@@ -685,6 +691,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                       setModalHidden={setModalHidden}
                       setSelectedPizza={setSelectedPizza}
                       setHideTextFavoris={setHideTextFavoris}
+                      startAnimation={startAnimation}
+                      setCatalogueType={setCatalogueType}
                     />
                   </View>
                 )}
@@ -749,10 +757,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <ModalSwitch setModalSwitch={setModalSwitch} />
         </Modal>
       </View>
-      {catalogueType !== "Extra" ? (
+      {catalogueType == "Pizzas" ? (
         <Animated.View
           style={[
-            productsOrder.length > 0
+            productsOrder.length > 0 || extraStateInOrder.length > 0
               ? {
                   height: WINDOW_HEIGHT * 0.17,
                 }
@@ -786,7 +794,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 color="#ffffff"
                 fontSize={14}
                 fontWeight={400}
-              >{`(${quantityInBasket(productsOrder)} produits)`}</AppText>
+              >{`(${quantityInBasket(
+                productsOrder,
+                extraStateInOrder
+              )} produits)`}</AppText>
             </Pressable>
           </View>
           <Pressable

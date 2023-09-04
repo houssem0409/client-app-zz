@@ -11,11 +11,10 @@ import React from "react";
 interface props {
   setModalSwitch: (arg: boolean) => void;
   prod: any;
+  isExtra: boolean;
 }
 
-const ModalDeleteItem = ({ setModalSwitch, prod }: props) => {
-
-
+const ModalDeleteItem = ({ setModalSwitch, prod, isExtra }: props) => {
   const store = useStore() as Store;
   const deleteOneItemAction = async (productToFind) => {
     try {
@@ -30,12 +29,29 @@ const ModalDeleteItem = ({ setModalSwitch, prod }: props) => {
       console.log("finaly");
     }
   };
+  const deleteOneItemExtraAction = async (extraToFind) => {
+    try {
+      store.dispatch({
+        type: "orderSlice/deleteOneExtra",
+        payload: { extraToFind },
+      });
+      setModalSwitch(false);
+    } catch (error) {
+      console.log("errorrrr ---------------", error);
+    } finally {
+      console.log("finaly");
+    }
+  };
   const doDisAgree = () => {
     setModalSwitch(false);
   };
 
   const doAggree = () => {
-    deleteOneItemAction(prod);
+    if (isExtra) {
+      deleteOneItemExtraAction(prod);
+    } else {
+      deleteOneItemAction(prod);
+    }
   };
 
   return (

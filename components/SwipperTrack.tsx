@@ -1,11 +1,10 @@
 import React from "react";
-import { View } from "react-native";
-import { NavigationContext } from "@react-navigation/native";
+import { View, StyleSheet } from "react-native";
 import Swiper from "react-native-swiper";
-
 import QuickAccessTrack from "./card/QuickAccessTrack";
 import AnimatedLottieView from "lottie-react-native";
 import Pizza from "../utils/interfaces/Pizza";
+
 interface CStore {
   publicKey: string;
   store: {
@@ -60,7 +59,7 @@ const SwipperTrack = ({
   setDisplayIncommingOrder,
 }: any) => {
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.container}>
       <Swiper
         activeDotColor="green"
         loop={false}
@@ -68,48 +67,18 @@ const SwipperTrack = ({
         activeDotStyle={{ marginTop: 100 }}
       >
         {incommingOrders?.length <= 0 ? (
-          <View
-            style={[
-              Boolean(true)
-                ? { backgroundColor: "#159B7B" }
-                : { backgroundColor: "#FEBF3F" },
-              {
-                height: "70%",
-
-                borderRadius: 8,
-                shadowColor: "#000",
-                shadowOffset: {
-                  width: 0,
-                  height: 4,
-                },
-                shadowOpacity: 0.2,
-                shadowRadius: 16,
-                justifyContent: "center",
-              },
-            ]}
-          >
+          <View style={styles.emptyOrderContainer}>
             <AnimatedLottieView
               source={require("./../assets/lottie-animations/LoadingAnimation.json")}
               autoPlay
               loop
-              style={{
-                alignSelf: "center",
-                width: "100%",
-                height: "50%",
-                justifyContent: "center",
-              }}
+              style={styles.loadingAnimation}
               speed={3}
             />
           </View>
         ) : (
           incommingOrders?.map((order: any, index: any) => (
-            <View
-              key={index}
-              style={{
-                flex: 1,
-                height: "100%",
-              }}
-            >
+            <View key={index} style={{ flex: 1, height: "100%" }}>
               <QuickAccessTrack
                 apiKey={index}
                 order={order}
@@ -124,5 +93,30 @@ const SwipperTrack = ({
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  emptyOrderContainer: {
+    backgroundColor: "#159B7B",
+    height: "70%",
+    borderRadius: 8,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    justifyContent: "center",
+  },
+  loadingAnimation: {
+    alignSelf: "center",
+    width: "100%",
+    height: "50%",
+    justifyContent: "center",
+  },
+});
 
 export default SwipperTrack;

@@ -1,12 +1,17 @@
-import { View } from "react-native";
+import { useState } from "react";
+import { Modal, Pressable, View } from "react-native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
+import ModalDeleteItem from "../modals/ModalDeleteItem";
 import MinusImg from "./../../assets/MinusIconItem.svg";
 import PlusImg from "./../../assets/PlusIconItem.svg";
 import TrashIcon from "./../../assets/TrashIcon.svg";
 
 const ExtraLine = ({ ext }: any) => {
+
+  const [deleteExtraModal , setDeleteExtraModal] = useState(false)
+
   const store = useStore() as Store;
 
   const doAddExtraQuantity = (item) => {
@@ -29,6 +34,9 @@ const ExtraLine = ({ ext }: any) => {
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
+  }
+  const deleteExtra = () => {
+    setDeleteExtraModal(true)
   }
 
   return (
@@ -103,15 +111,26 @@ const ExtraLine = ({ ext }: any) => {
 
             <PlusImg onPress={() => doAddExtraQuantity(ext)} />
           </View>
-          <View
+          <Pressable
             style={{
               width: "20%",
               height: 30,
             }}
+            onPress={() => deleteExtra()}
           >
             <TrashIcon />
-          </View>
+          </Pressable>
         </View>
+      </View>
+      <View testID="Pizza-order-screen-modal-switch-test-id">
+        <Modal
+          visible={deleteExtraModal}
+          transparent={true}
+          animationType="fade"
+        >
+          <ModalDeleteItem setModalSwitch={setDeleteExtraModal} prod={ext} isExtra={true} />
+
+        </Modal>
       </View>
     </View>
   );

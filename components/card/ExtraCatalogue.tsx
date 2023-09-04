@@ -13,6 +13,8 @@ interface props {
   setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
   setHideTextFavoris: (args: boolean) => void;
+  startAnimation? : any,
+  setCatalogueType ?: any
 }
 const data = [
   { id: "0000", name: "Frites", price: 4 },
@@ -30,16 +32,17 @@ const data = [
   { id: "0010", name: "Eau minérale 1.5L", price: 2 },
 ];
 
-const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
+const ExtraCatalogue = ({ catalogue, setHideTextFavoris , startAnimation , setCatalogueType }: props) => {
   const store = useStore() as Store;
 
   const addExtra = (item) => {
-
+    
     try {
       store.dispatch({
         type: "basketSlice/addExtra",
         payload: { item },
       });
+
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
@@ -98,7 +101,13 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
     (state: Storage) => state.entities.basketSlice.extra
   );
   return (
-    <View style={[  extraState.length > 0 ? { flex: 1, paddingHorizontal: 5 } : {height : WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 }]}>
+    <View
+      style={[
+        extraState.length > 0
+          ? { flex: 1, paddingHorizontal: 5 }
+          : { height: WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 },
+      ]}
+    >
       <FlatList
         onScroll={handleScroll}
         showsVerticalScrollIndicator={false}

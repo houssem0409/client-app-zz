@@ -43,6 +43,7 @@ const ModalPayementPermission = ({
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
+  const extraStateSelector = useSelector((state : Storage) => state.entities.orderSlice.extra)
   const addOrderWithWallet = async () => {
     const token = await getFromSecureStorage("token");
     const publicKey = await getFromSecureStorage("publicKey");
@@ -89,7 +90,8 @@ const ModalPayementPermission = ({
           isPaid: false,
         },
 
-        orderLine: { product: state },
+        orderLine: { product: state ,         extra : extraStateSelector,
+        },
         publicKey: publicKey,
         privateKey: privateKey,
       },

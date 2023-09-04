@@ -184,7 +184,11 @@ const PanierItem = ({ prod }: CProd) => {
           transparent={true}
           animationType="fade"
         >
-          <ModalDeleteItem setModalSwitch={setDeleteOneItemModal} prod={prod} />
+          <ModalDeleteItem
+            setModalSwitch={setDeleteOneItemModal}
+            prod={prod}
+            isExtra={false}
+          />
         </Modal>
       </View>
     </View>

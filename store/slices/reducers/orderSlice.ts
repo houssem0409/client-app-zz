@@ -124,6 +124,7 @@ const orderSlice = {
       return {
         ...dataSet,
         product: [],
+        extra: [],
       };
     },
     updatePizza: (dataSet, action) => {
@@ -176,22 +177,16 @@ const orderSlice = {
 
       return { ...dataSet, product: filteredDataSet };
     },
-    // deleteOneProduct: (dataSet, action) => {
-    //   const { productToFind, newQuantity } = action.payload;
+    deleteOneExtra: (dataSet, action) => {
+      const { extraToFind, newQuantity } = action.payload;
 
-    //   const deletedDataSet = dataSet.product.map((product) => {
-    //     if (_.isEqual(productToFind, product)) {
-    //       const filteredDataSet = deletedDataSet.filter(
-    //         (product) => product != productToFind
-    //       );
-    //       return { ...dataSet, product: filteredDataSet };
-    //     } else {
-    //       return product;
-    //     }
-    //   });
+      const filteredDataSet = dataSet.extra.filter(
+        (extra) => !_.isEqual(extraToFind, extra)
+      );
 
-    //   return { ...dataSet, product: deletedDataSet };
-    // },
+      return { ...dataSet, extra: filteredDataSet };
+    },
+ 
     setExtras: (dataSet, action) => {
       const { extras } = action.payload;
       return {
@@ -225,7 +220,6 @@ const orderSlice = {
           extra: updatedExtra,
         };
       } else {
-
         // If extra item does not exist, add it to the array
         return {
           ...dataSet,
@@ -267,6 +261,7 @@ const orderSlice = {
         extra: [], // Empty the extra array
       };
     },
+
   },
 };
 

@@ -60,6 +60,10 @@ export default function TabNavigation() {
       });
   };
 
+  const extraState = useSelector(
+    (state: Storage) => state.entities.orderSlice.extra
+  );
+
   React.useEffect(() => {
     if (Boolean(stateAccount)) {
       gettWalletSolde();
@@ -153,7 +157,7 @@ export default function TabNavigation() {
               }
             >
               <IconBasket name="basket" color={color} size={26} />
-              {state.length > 0 ? (
+              {state.length > 0 || extraState.length > 0 ? (
                 <View
                   style={{
                     height: 20,
@@ -174,7 +178,7 @@ export default function TabNavigation() {
                       color: "white",
                     }}
                   >
-                    {quantityInBasket(state)}
+                    {quantityInBasket(state, extraState)}
                   </Text>
                 </View>
               ) : (

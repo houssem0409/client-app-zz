@@ -22,6 +22,7 @@ import {
   distance,
   quantityInBasket,
   totalPrice,
+  totalPriceInBasket,
   totalPricePickup,
 } from "../utils";
 import * as Location from "expo-location";
@@ -423,13 +424,17 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
           totalCost:
             sellingType == "delivery"
-              ? totalPrice(stateProducts, distanceToStore)
-              : totalPricePickup(stateProducts),
+              ? totalPriceInBasket(
+                  stateProducts,
+                  extraStateSelector,
+                  distanceToStore
+                )
+              : totalPriceInBasket(stateProducts, extraStateSelector),
           Status: "NOTASSIGNED",
           isPaid: false,
         },
 
-        orderLine: { product: stateProducts },
+        orderLine: { product: stateProducts, extras: extraStateSelector },
       },
       token
     )
@@ -487,7 +492,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const extraStateSelector = useSelector(
     (state: Storage) => state.entities.orderSlice.extra
   );
-  
+
   useEffect(() => {
     if (sellingType == "delivery") {
       if (!modePayement) {
@@ -507,7 +512,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         setModePayement(false);
       }
     }
-  }, [isFocused, totalPricePickup(stateProducts), totalPrice(stateProducts, distanceToStore)]);
+  }, [
+    isFocused,
+    totalPricePickup(stateProducts),
+    totalPrice(stateProducts, distanceToStore),
+  ]);
 
   return (
     <View style={{ flex: 1, backgroundColor: "white" }}>
@@ -579,7 +588,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                         fontWeight={400}
                         style={{ justifyContent: "center" }}
                       >
-                        {quantityInBasket(stateProducts , extraStateSelector)} Produits
+                        {quantityInBasket(stateProducts, extraStateSelector)}{" "}
+                        Produits
                       </AppText>
                       <Pressable
                         style={{
@@ -693,7 +703,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                               fontSize={16}
                               fontWeigth={600}
                               style={[
-                                totalPricePickup(stateProducts) > sold ? {} : {},
+                                totalPricePickup(stateProducts) > sold
+                                  ? {}
+                                  : {},
                                 styles.nextbtn,
                               ]}
                               width="49%"

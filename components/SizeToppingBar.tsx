@@ -45,188 +45,92 @@ const SizeToppingBar = ({
 
   return (
     <View testID="container-test-id" style={styles.sizetoppingview}>
-      <View
-        style={{
-          width: "100%",
-          paddingHorizontal: "2%",
-          backgroundColor: "white",
-          height: "100%",
-        }}
-      >
-        <View
-          style={{ width: "100%", paddingTop: 5, justifyContent: "center" }}
-        >
-          <View
-            style={{
-              width: "100%",
-              flexDirection: "row",
-              justifyContent: "center",
-            }}
-          >
-            <View
-              style={{
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <AppText fontSize={16} fontWeight={600}>
-                Prix: {totalPriceInHeader(price).split(".")[0]}
-                <AppText fontSize={12} fontWeight={500}>
-                  ,{totalPriceInHeader(price).split(".")[1].substring(0, 3)}{" "}
-                </AppText>
+      <View style={styles.specifiedView}>
+        <View style={styles.priceContainer}>
+          <View style={styles.priceInnerContainer}>
+            <AppText style={styles.priceText}>
+              Prix: {totalPriceInHeader(price).split(".")[0]}
+              <AppText style={styles.priceDecimalText}>
+                ,{totalPriceInHeader(price).split(".")[1].substring(0, 3)}{" "}
               </AppText>
-            </View>
-            <AppText
-              fontSize={10}
-              fontWeight={600}
-              style={{ alignSelf: "flex-start" }}
-            >
-              DT
             </AppText>
           </View>
+          <AppText style={styles.currencyText}>DT</AppText>
         </View>
 
-        <View
-          style={{
-            width: "100%",
-            flexDirection: "row",
-            paddingBottom: 5,
-          }}
-        >
-          <View style={{ flex: 1 }}>
-            <View>
-              <Pressable
-                onPress={goBackNav}
-                style={{
-                  height: WINDOW_HEIGHT * 0.06,
-                  width: WINDOW_HEIGHT * 0.06,
-                  backgroundColor: themeColors.yellowGold,
-                  borderRadius: 500,
-                  alignSelf: "flex-start",
-                  justifyContent: "center",
-                  marginLeft: 5,
-                }}
-              >
-                {state == "topping" || state == "order" ? (
-                  <IconBack
-                    name="chevron-back"
-                    size={20}
-                    style={{ alignSelf: "center" }}
-                  />
-                ) : (
-                  <CloseIcon
-                    name="close"
-                    size={20}
-                    style={{ alignSelf: "center" }}
-                  />
-                )}
-              </Pressable>
-            </View>
+        <View style={styles.buttonsContainer}>
+          <View style={styles.goBackButtonContainer}>
+            <Pressable onPress={goBackNav} style={styles.goBackButton}>
+              {state == "topping" || state == "order" ? (
+                <IconBack
+                  name="chevron-back"
+                  size={20}
+                  style={styles.goBackIcon}
+                />
+              ) : (
+                <CloseIcon name="close" size={20} style={styles.goBackIcon} />
+              )}
+            </Pressable>
           </View>
-          <View
-            style={{
-              flex: 2,
-              backgroundColor: "white",
-              justifyContent: "center",
-            }}
-          >
-            <View
-              style={{
-                width: "100%",
-                flexDirection: "row",
-                justifyContent: "space-evenly",
+          <View style={styles.toppingButtonsContainer}>
+            <Pressable
+              style={[
+                styles.toppingButton,
+                state == "size" && styles.selectedButton,
+              ]}
+              onPress={() => {
+                state != "size"
+                  ? navigation.navigate("RootPizzaCycle", {
+                      screen: "PizzaSize",
+                    })
+                  : null;
               }}
             >
-              <Pressable
+              <AppText
                 style={[
-                  state == "size"
-                    ? {
-                        borderWidth: 1,
-                        borderColor: "#159B7B",
-                        paddingHorizontal: 5,
-                      }
-                    : {},
-                  {
-                    height: WINDOW_HEIGHT * 0.047,
-                    backgroundColor: "white",
-                    borderRadius: 20,
-                    justifyContent: "space-evenly",
-                    alignItems: "center",
-                    flexDirection: "row",
-                    padding: 5,
-                    paddingHorizontal: 10,
-                  },
+                  styles.buttonText,
+                  state == "size" && styles.selectedButtonText,
                 ]}
-                onPress={() => {
-                  state != "size"
-                    ? navigation.navigate("RootPizzaCycle", {
-                        screen: "PizzaSize",
-                      })
-                    : null;
-                }}
               >
-                <AppText fontWeight={state == "size" ? 500 : 300} fontSize={14}>
-                  Taille : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
-                </AppText>
-                {state != "size" && (
-                  <Icon name="check" size={16} color={themeColors.checkColor} />
-                )}
-              </Pressable>
-              <Pressable
+                Taille : <AppText>{price[0]?.size.substring(0, 1)}</AppText>
+              </AppText>
+              {state != "size" && (
+                <Icon name="check" size={16} style={styles.checkIcon} />
+              )}
+            </Pressable>
+            <Pressable
+              style={[
+                styles.toppingButton,
+                state == "topping" && styles.selectedButton,
+              ]}
+              onPress={() => {
+                state == "order" || state == "size"
+                  ? navigation.navigate("RootPizzaCycle", {
+                      screen: "PizzaTopping",
+                    })
+                  : null;
+              }}
+            >
+              <AppText
                 style={[
-                  state == "topping"
-                    ? { borderWidth: 1, borderColor: "#159B7B" }
-                    : {},
-                  {
-                    height: WINDOW_HEIGHT * 0.047,
-                    backgroundColor: "white",
-                    borderRadius: 20,
-                    justifyContent: "space-evenly",
-                    alignItems: "center",
-                    flexDirection: "row",
-                    padding: 5,
-                    paddingHorizontal: 10,
-                  },
+                  styles.buttonText,
+                  state == "topping" && styles.selectedButtonText,
                 ]}
-                onPress={() => {
-                  state == "order" || state == "size"
-                    ? navigation.navigate("RootPizzaCycle", {
-                        screen: "PizzaTopping",
-                      })
-                    : null;
-                }}
               >
-                <AppText fontSize={14} fontWeight={500}>
-                  Topping
-                </AppText>
-                {state == "order" && (
-                  <Icon
-                    name="check"
-                    size={16}
-                    color={themeColors.checkColor}
-                    style={{
-                      alignSelf: "center",
-                      justifyContent: "center",
-                      marginLeft: 5,
-                    }}
-                  />
-                )}
-              </Pressable>
-            </View>
+                Topping
+              </AppText>
+              {state == "order" && (
+                <Icon name="check" size={16} style={styles.checkIcon} />
+              )}
+            </Pressable>
           </View>
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: "white",
-              justifyContent: "center",
-            }}
-          >
+          <View style={styles.closeButtonContainer}>
             <Pressable
               testID="btn-close-modal-test-id"
               style={[
                 sellingType == "delivery"
-                  ? { backgroundColor: themeColors.yellowGold }
-                  : { backgroundColor: themeColors.yellowGold },
+                  ? styles.deliveryButton
+                  : styles.pickupButton,
                 styles.iconWrapper,
               ]}
               onPress={() => setModalFavoriteHidden(true)}
@@ -239,21 +143,104 @@ const SizeToppingBar = ({
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   sizetoppingview: {
-    display: "flex",
     flexDirection: "row",
-
     width: "100%",
     paddingBottom: 5,
   },
-
-  sizetopping: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    height: "100%",
+  specifiedView: {
     width: "100%",
+    paddingHorizontal: "2%",
+    backgroundColor: "white",
+    height: "100%",
+  },
+  priceContainer: {
+    width: "100%",
+    paddingTop: 5,
+    justifyContent: "center",
+    flexDirection: "row",
+  },
+  priceInnerContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  priceText: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  priceDecimalText: {
+    fontSize: 12,
+    fontWeight: "500",
+  },
+  currencyText: {
+    fontSize: 10,
+    fontWeight: "600",
+    alignSelf: "flex-start",
+  },
+  buttonsContainer: {
+    flexDirection: "row",
+    paddingBottom: 5,
+  },
+  goBackButtonContainer: {
+    flex: 1,
+  },
+  goBackButton: {
+    height: WINDOW_HEIGHT * 0.06,
+    width: WINDOW_HEIGHT * 0.06,
+    backgroundColor: themeColors.yellowGold,
+    borderRadius: 500,
+    alignSelf: "flex-start",
+    justifyContent: "center",
+    marginLeft: 5,
+  },
+  goBackIcon: {
+    alignSelf: "center",
+  },
+  toppingButtonsContainer: {
+    flex: 2,
+    backgroundColor: "white",
+    justifyContent: "center",
+    flexDirection: "row",
+  },
+  toppingButton: {
+    height: WINDOW_HEIGHT * 0.047,
+    backgroundColor: "white",
+    borderRadius: 20,
+    justifyContent: "space-evenly",
+    alignItems: "center",
+    flexDirection: "row",
+    padding: 5,
+    paddingHorizontal: 10,
+  },
+  selectedButton: {
+    borderWidth: 1,
+    borderColor: "#159B7B",
+    paddingHorizontal: 5,
+  },
+  buttonText: {
+    fontWeight: "300",
+    fontSize: 14,
+  },
+  selectedButtonText: {
+    fontWeight: "500",
+  },
+  checkIcon: {
+    alignSelf: "center",
+    justifyContent: "center",
+    marginLeft: 5,
+  },
+  closeButtonContainer: {
+    flex: 1,
+    backgroundColor: "white",
+    justifyContent: "center",
+  },
+  deliveryButton: {
+    backgroundColor: themeColors.yellowGold,
+  },
+  pickupButton: {
+    backgroundColor: themeColors.yellowGold,
   },
   iconWrapper: {
     height: WINDOW_HEIGHT * 0.06,
@@ -265,16 +252,6 @@ const styles = StyleSheet.create({
     marginRight: 7,
     marginBottom: 5,
   },
-
-  sizeText: {
-    color: "black",
-    fontSize: 12,
-    lineHeight: 18,
-    fontWeight: "700",
-  },
-  toppingText: {
-    fontSize: 12,
-    lineHeight: 18,
-  },
 });
+
 export default SizeToppingBar;
