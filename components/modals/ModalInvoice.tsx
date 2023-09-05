@@ -1,5 +1,5 @@
-import React from "react";
-import {  StyleSheet, View, Pressable } from "react-native";
+import React, { useEffect } from "react";
+import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -101,6 +101,8 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
       ),
     });
 
+
+
     const pdfName = `${uri.slice(0, uri.lastIndexOf("/") + 1)}invoice_${
       order?.order?.orderNumber
     }.pdf`;
@@ -112,6 +114,10 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
 
     await shareAsync(pdfName, { UTI: ".pdf", mimeType: "application/pdf" });
   };
+  useEffect(() => {
+      
+  } , [])
+
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
@@ -168,6 +174,78 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                     </View>
                   )
                 )}
+              </View>
+              {order?.order?.Orderline?.extras.length > 0 ? (
+                <View style={{ paddingVertical: 10 }}>
+                  <View
+                    style={{
+                      width: "80%",
+                      alignSelf: "center",
+                      height: 1.5,
+                      backgroundColor: "#e6e6e6",
+                    }}
+                  />
+                  <AppText>Extra :</AppText>
+                </View>
+              ) : (
+                <></>
+              )}
+              <View></View>
+              <View testID="container-products-test-id">
+                {order?.order?.Orderline?.extras.length > 0
+                  ? order?.order?.Orderline?.extras?.map(
+                      (extra: any, index) => (
+                        <View
+                          key={index}
+                          style={{
+                            flexDirection: "row",
+                            width: "100%",
+                            justifyContent: "space-between",
+                            paddingLeft: 5,
+                          }}
+                          testID="container-product-test-id"
+                        >
+                          <View>
+                            <AppText fontWeight={400} fontSize={16}>
+                              {extra?.quantity} X {extra?.name}
+                            </AppText>
+                          </View>
+                          <View
+                            style={{
+                              flexDirection: "row",
+                              justifyContent: "flex-end",
+                              paddingRight: 20,
+                            }}
+                          >
+                            <View
+                              style={{
+                                justifyContent: "center",
+                                alignItems: "center",
+                              }}
+                            >
+                              <AppText fontSize={16} fontWeight={600}>
+                                {extra?.price?.toFixed(3).split(".")[0]}
+                                <AppText fontSize={12} fontWeight={500}>
+                                  ,
+                                  {extra?.price
+                                    ?.toFixed(3)
+                                    .split(".")[1]
+                                    .substring(0, 3)}{" "}
+                                </AppText>
+                              </AppText>
+                            </View>
+                            <AppText
+                              fontSize={10}
+                              fontWeight={600}
+                              style={{ alignSelf: "flex-start" }}
+                            >
+                              DT
+                            </AppText>
+                          </View>
+                        </View>
+                      )
+                    )
+                  : null}
               </View>
               <View
                 style={{

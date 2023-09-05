@@ -49,6 +49,7 @@ interface order {
       id: string;
       orderNumber: string;
       product: [Pizza];
+      extras : []
     }
   ];
   OrderType: string;
@@ -94,6 +95,7 @@ const CardCommande = ({ orderr }: props) => {
   };
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 
+  
   const trackOrder = () => {
     try {
       const order = { Order: orderr, Orderline: orderr.orderLine[0] };
@@ -110,6 +112,8 @@ const CardCommande = ({ orderr }: props) => {
     }
   };
 
+  console.log("oreder ====>" , order);
+  
   return (
     <View>
       <Pressable

@@ -96,6 +96,19 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
       }
     });
   };
+
+  console.log('state'  ,  state?.order );
+  
+  // const order = {
+  //   order: {
+  //     Order:
+  //       Boolean(state?.order?.Order) ? state?.order?.Order : null,
+  //     Orderline: Boolean(state?.order?.OrderLine) ? state?.order?.OrderLine : null 
+  //   },
+  // };
+
+  const order = { order: { Order:  Boolean(state?.order?.Order) ? state?.order?.Order : state?.Order, Orderline:  Boolean(state?.order?.OrderLine) ? state?.order?.OrderLine : state?.order?.Orderline } };
+
   const isFocused = useIsFocused();
 
   useEffect(() => {
@@ -230,7 +243,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             testID="ModalbackgroundTouch"
             style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
           >
-            <ModalInvoice order={state} setModalHidden={setModalHidden} />
+            <ModalInvoice order={order} setModalHidden={setModalHidden} />
           </View>
         </Modal>
       </View>

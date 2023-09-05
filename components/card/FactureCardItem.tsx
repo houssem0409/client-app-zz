@@ -13,12 +13,14 @@ const FactureCardItem = ({ pizza }: CPizza) => {
     <View style={{ paddingTop: 30 }}>
       <View style={{ flexDirection: "row", marginLeft: 5 }}>
         {pizza?.quantity > 1 ? (
-          <Text
+          <AppText
             testID="quantity-test-id"
+            fontWeight={400}
+            fontSize={16}
             style={{ justifyContent: "center", alignSelf: "center" }}
           >
             {pizza.quantity} X
-          </Text>
+          </AppText>
         ) : (
           <></>
         )}
@@ -31,32 +33,34 @@ const FactureCardItem = ({ pizza }: CPizza) => {
           <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
             prix de base
           </AppText>
-          <View style={{ flexDirection: "row", justifyContent: "flex-end" , paddingRight : 20 }}>
           <View
             style={{
-              justifyContent: "center",
-              alignItems: "center",
+              flexDirection: "row",
+              justifyContent: "flex-end",
+              paddingRight: 20,
             }}
           >
-            <AppText fontSize={16} fontWeight={600}>
-              {pizza?.doughPrice.toFixed(3).split(".")[0]}
-              <AppText fontSize={12} fontWeight={500}>
-                ,
-                {pizza?.doughPrice.toFixed(3)
-                  .split(".")[1]
-                  .substring(0, 3)}{" "}
+            <View
+              style={{
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <AppText fontSize={16} fontWeight={600}>
+                {pizza?.doughPrice.toFixed(3).split(".")[0]}
+                <AppText fontSize={12} fontWeight={500}>
+                  ,{pizza?.doughPrice.toFixed(3).split(".")[1].substring(0, 3)}{" "}
+                </AppText>
               </AppText>
+            </View>
+            <AppText
+              fontSize={10}
+              fontWeight={600}
+              style={{ alignSelf: "flex-start" }}
+            >
+              DT
             </AppText>
           </View>
-          <AppText
-            fontSize={10}
-            fontWeight={600}
-            style={{ alignSelf: "flex-start" }}
-          >
-            DT
-          </AppText>
-        </View>
-       
         </View>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
           Topping :

@@ -779,7 +779,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             style={{
               height: "100%",
               width: "100%",
-              backgroundColor: "#CC4242",
+              backgroundColor: "#FEBF3F",
               position: "absolute",
               bottom: 0,
               zIndex: 1,
@@ -789,9 +789,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               style={{ marginTop: 10, marginLeft: 10 }}
               onPress={() => navigation.navigate("RootTabPanierCycleHome")}
             >
-              <AppText color="#ffffff">Voir le panier</AppText>
+              <AppText color="#000">Voir le panier</AppText>
               <AppText
-                color="#ffffff"
+                color="#000"
                 fontSize={14}
                 fontWeight={400}
               >{`(${quantityInBasket(

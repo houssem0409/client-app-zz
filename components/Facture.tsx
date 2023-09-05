@@ -51,6 +51,8 @@ interface COrder {
       id: string;
       orderNumber: string;
       product: [Pizza];
+      extras : []
+
     };
     Order: {
       id: string;
@@ -76,6 +78,7 @@ interface COrder {
         id: string;
         orderNumber: string;
         product: [Pizza];
+        extras : []
       };
       OrderType: string;
       estimatedDeliverytime: number;
@@ -166,6 +169,78 @@ const Facture = ({ order, setModalHidden }: props) => {
                 </View>
               ))}
             </View>
+            {order?.order?.Orderline?.extras.length > 0 ? (
+                <View style={{ paddingVertical: 10 }}>
+                  <View
+                    style={{
+                      width: "80%",
+                      alignSelf: "center",
+                      height: 1.5,
+                      backgroundColor: "#e6e6e6",
+                    }}
+                  />
+                  <AppText>Extra :</AppText>
+                </View>
+              ) : (
+                <></>
+              )}
+              <View></View>
+              <View testID="container-products-test-id">
+                {order?.order?.Orderline?.extras.length > 0
+                  ? order?.order?.Orderline?.extras?.map(
+                      (extra: any, index) => (
+                        <View
+                          key={index}
+                          style={{
+                            flexDirection: "row",
+                            width: "100%",
+                            justifyContent: "space-between",
+                            paddingLeft: 5,
+                          }}
+                          testID="container-product-test-id"
+                        >
+                          <View>
+                            <AppText fontWeight={400} fontSize={16}>
+                              {extra?.quantity} X {extra?.name}
+                            </AppText>
+                          </View>
+                          <View
+                            style={{
+                              flexDirection: "row",
+                              justifyContent: "flex-end",
+                              paddingRight: 20,
+                            }}
+                          >
+                            <View
+                              style={{
+                                justifyContent: "center",
+                                alignItems: "center",
+                              }}
+                            >
+                              <AppText fontSize={16} fontWeight={600}>
+                                {extra?.price?.toFixed(3).split(".")[0]}
+                                <AppText fontSize={12} fontWeight={500}>
+                                  ,
+                                  {extra?.price
+                                    ?.toFixed(3)
+                                    .split(".")[1]
+                                    .substring(0, 3)}{" "}
+                                </AppText>
+                              </AppText>
+                            </View>
+                            <AppText
+                              fontSize={10}
+                              fontWeight={600}
+                              style={{ alignSelf: "flex-start" }}
+                            >
+                              DT
+                            </AppText>
+                          </View>
+                        </View>
+                      )
+                    )
+                  : null}
+              </View>
             <View
               style={{
                 flexDirection: "row",

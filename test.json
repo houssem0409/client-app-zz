@@ -1,20 +1,33 @@
-[
-  {
-    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8NCnpEROmDrDWn4/bxEUS+4VEjfUGhSI4Q7XZNfdN7+xoM+pjW4HnQWBX2frwuzPars9F0ENAQlp+9F0zOSo3QCrSguPqMhW0+zStzCDVRuxIPOI3HglcDlcnTNzLm0wMDm1veLQD8J2GuaVN31PbniXRNBWzsn7fkrrJ/YIWVojkf5XmpVbqICA38ddb+fLHhMYYf0/LFCMsbpePdzqd2GN8IlXJcawFmfK286kkXraidQa2cMD62oDP6DbeAFsO+JQiTKVgxGagQH25xyqrROiFtmLv/HYkTwdY6BfmVsW1HxKMu8BgofI4zcds6K0i3X/Etxpq2pexudSheABxQIDAQAB",
-    "store": {
-      "adresses": [],
-      "id": "641453464b105f2bdc5cffc7",
-      "name": "store Pizzaie khzema",
-      "phoneNumber": "94407369"
-    }
+{
+  "Order": {
+    "Client": {
+      "FullName": "Houssem dalla",
+      "address": [],
+      "phoneNumber": "58621294"
+    },
+    "OrderType": "delivery",
+    "Status": "notAssigned",
+    "Store": {
+      "address": [],
+      "name": "Store Pizzaie 1",
+      "phoneNumber": "55998877",
+      "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1bp4nbaU29GGrJzXfqSIqLoDtASP7Y+kIu73Usthes9j1llvK9YEckwqLH7Kpa9x48dMGlgU7XPeOKZbJm1ipSGyeYE1rA17EMLSQSOP3lNvw89+NooSlcyCMm1u90ltHg74H9P6Jf36hSTmi6sf3z6DzmQXwUChHg2wgSXS6+1FEfZ4ZdptBvVl1twNgdl6yz1F0L5qSmEDeS5hVPZzVs5/FjZsc4B1javS7RV6k7TsAoV838yx9hkPju7rYsE3E7IMAgi2rpVuk2uQ50ATqy+dInbzXCVgL/ATkOm5btl/+9dMkDyWuVk3Ei7iqf0LwZ4yojfrz1KKST55MmDl/QIDAQAB"
+    },
+    "createdAt": "2023-09-05T15:18:08.787Z",
+    "deliveredBy": "",
+    "deliveryFees": 3,
+    "estimatedDeliverytime": 5.683333333333334,
+    "id": "64f746b0f857105bb841a313",
+    "isPaid": false,
+    "orderLine": [[]],
+    "orderNumber": "000022",
+    "totalCost": 30.9,
+    "updatedAt": "2023-09-05T15:18:08.787Z"
   },
-  {
-    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8NCnpEROmDrDWn4/bxEUS+4VEjfUGhSI4Q7XZNfdN7+xoM+pjW4HnQWBX2frwuzPars9F0ENAQlp+9F0zOSo3QCrSguPqMhW0+zStzCDVRuxIPOI3HglcDlcnTNzLm0wMDm1veLQD8J2GuaVN31PbniXRNBWzsn7fkrrJ/YIWVojkf5XmpVbqICA38ddb+fLHhMYYf0/LFCMsbpePdzqd2GN8IlXJcawFmfK286kkXraidQa2cMD62oDP6DbeAFsO+JQiTKVgxGagQH25xyqrROiFtmLv/HYkTwdY6BfmVsW1HxKMu8BgofI4zcds6K0i3X/Etxpq2pexudSheABxQIDAQAB",
-    "store": {
-      "adresses": [],
-      "id": "641453464b105f2bdc5cffc7",
-      "name": "store Pizzaie khzema",
-      "phoneNumber": "94407369"
-    }
+  "Orderline": {
+    "extras": [[], []],
+    "id": "64f746b0f857105bb841a313",
+    "orderNumber": "000022",
+    "product": [[]]
   }
-]
+}

@@ -55,23 +55,27 @@ const PanierContentCard = ({
             <></>
           )}
         </>
-        <View
-          style={{
-            height: 30,
-            justifyContent: "center",
-            paddingHorizontal: 15,
-          }}
-        >
+        {extraStateList.length > 0 ? (
           <View
             style={{
-              width: "80%",
-              alignSelf: "center",
-              height: 1.5,
-              backgroundColor: "#e2e2e2e2",
+              height: 30,
+              justifyContent: "center",
+              paddingHorizontal: 15,
             }}
-          />
-          <AppText>Extra :</AppText>
-        </View>
+          >
+            <View
+              style={{
+                width: "80%",
+                alignSelf: "center",
+                height: 1.5,
+                backgroundColor: "#e2e2e2e2",
+              }}
+            />
+            <AppText fontSize={16} fontWeight={600}>Extra :</AppText>
+          </View>
+        ) : (
+          <></>
+        )}
         <>
           {ExtraListState?.length > 0 ? (
             ExtraListState?.map((ext, index) => (

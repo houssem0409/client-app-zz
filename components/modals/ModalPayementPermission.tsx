@@ -11,7 +11,7 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { totalPrice, totalPricePickup } from "../../utils";
+import { totalPrice } from "../../utils";
 interface props {
   setValidation: (arg: boolean) => void;
   transfer: () => void;
@@ -43,7 +43,10 @@ const ModalPayementPermission = ({
   const addressStore = useSelector(
     (state: Storage) => state.entities.addressSlice.address
   );
-  const extraStateSelector = useSelector((state : Storage) => state.entities.orderSlice.extra)
+  const extraStateSelector = useSelector(
+    (state: Storage) => state.entities.orderSlice.extra
+  );
+
   const addOrderWithWallet = async () => {
     const token = await getFromSecureStorage("token");
     const publicKey = await getFromSecureStorage("publicKey");
@@ -90,14 +93,15 @@ const ModalPayementPermission = ({
           isPaid: false,
         },
 
-        orderLine: { product: state ,         extra : extraStateSelector,
-        },
+        orderLine: { product: state,  extras: Boolean(extraStateSelector) ? extraStateSelector : [] },
         publicKey: publicKey,
         privateKey: privateKey,
       },
       token
     )
       .then((response) => {
+        console.log("res ===========>" , response);
+        
         if (!response?.success && response.status == 500) {
           setValidation(false);
           setNetworkError(true);
@@ -249,7 +253,10 @@ const ModalPayementPermission = ({
             >
               Montant:{" "}
               <AppText style={{ color: "green" }} color="green">
-                {sellingType == "delivery" ?  totalPrice(state, distanceToStore) : totalPrice(state)} DT
+                {sellingType == "delivery"
+                  ? totalPrice(state, distanceToStore)
+                  : totalPrice(state)}{" "}
+                DT
               </AppText>
             </AppText>
           </View>

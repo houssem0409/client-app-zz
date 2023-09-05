@@ -434,7 +434,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           isPaid: false,
         },
 
-        orderLine: { product: stateProducts, extras: extraStateSelector },
+        orderLine: { product: stateProducts, extras: Boolean(extraStateSelector) ? extraStateSelector : [] },
       },
       token
     )
@@ -632,8 +632,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       <LinearGradient
                         colors={
                           sellingType == "delivery"
-                            ? ["#CC4242", "#972020"]
-                            : ["#CC4242", "#972020"]
+                            ? ["#156D58", "#159B7B"]
+                            : ["#156D58", "#159B7B"]
                         }
                         style={[
                           Boolean(statusUser) &&
@@ -718,8 +718,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                         // Button Linear Gradient
                         colors={
                           sellingType == "delivery"
-                            ? ["#CC4242", "#972020"]
-                            : ["#CC4242", "#972020"]
+                            ? ["#156D58", "#159B7B"]
+                            : ["#156D58", "#159B7B"]
                         }
                         style={{
                           height: "50%",
