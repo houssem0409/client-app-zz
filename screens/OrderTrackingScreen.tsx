@@ -4,7 +4,6 @@ import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import OrderStatusWrapperCard from "../components/card/OrderStatusWrapperCard";
 import ContactWrapperCard from "../components/card/ContactWrapperCard";
-import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 

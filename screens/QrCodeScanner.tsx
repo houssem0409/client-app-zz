@@ -67,7 +67,6 @@ export const QrCodeScanner = (): React.ReactElement => {
 };
 const styles = StyleSheet.create({
   container: {
-    // flex: 2,
     height: "80%",
     justifyContent: "center",
   },

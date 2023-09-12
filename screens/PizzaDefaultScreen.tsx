@@ -706,7 +706,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   {
                     height: "35%",
                     width: "100%",
-                    bottom: 0,
+                    bottom: catalogueType !== "Pizzas" && extraState.length <= 0 ? 43 : 0,
                   },
                 ]}
               >

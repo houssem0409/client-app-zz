@@ -21,7 +21,6 @@ const SplashScreenComponent = ({ setAppReady }: any) => {
         }}
         speed={1}
         
-        // duration={3000}
       />
     </View>
   );

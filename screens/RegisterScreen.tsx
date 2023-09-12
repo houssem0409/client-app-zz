@@ -154,10 +154,7 @@ function RegisterScreen(): React.ReactElement {
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
                       <View style={styles.ViewLogo}>
-                        {/* <Image
-                          style={styles.Logo}
-                          source={require("./../assets/PizzaFactoryLogo.png")}
-                        /> */}
+                    
                       </View>
                       <View
                         style={{

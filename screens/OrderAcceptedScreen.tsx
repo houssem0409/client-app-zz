@@ -97,17 +97,16 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     });
   };
 
-  console.log('state'  ,  state?.order );
-  
-  // const order = {
-  //   order: {
-  //     Order:
-  //       Boolean(state?.order?.Order) ? state?.order?.Order : null,
-  //     Orderline: Boolean(state?.order?.OrderLine) ? state?.order?.OrderLine : null 
-  //   },
-  // };
+  console.log("state", state?.order);
 
-  const order = { order: { Order:  Boolean(state?.order?.Order) ? state?.order?.Order : state?.Order, Orderline:  Boolean(state?.order?.OrderLine) ? state?.order?.OrderLine : state?.order?.Orderline } };
+  const order = {
+    order: {
+      Order: Boolean(state?.order?.Order) ? state?.order?.Order : state?.Order,
+      Orderline: Boolean(state?.order?.OrderLine)
+        ? state?.order?.OrderLine
+        : state?.order?.Orderline,
+    },
+  };
 
   const isFocused = useIsFocused();
 

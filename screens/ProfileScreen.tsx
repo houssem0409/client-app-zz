@@ -253,16 +253,10 @@ const styles = StyleSheet.create({
   textView: {
     height: WINDOW_HEIGHT * 0.08,
     width: "100%",
-    // // backgroundColor: themeColors.profileInputBgColor,
     margin: 10,
     justifyContent: "center",
     paddingHorizontal: 5,
     borderRadius: 6,
-    // shadowColor: "rgba(0, 0, 0, 0.160784)",
-    // shadowOffset: { width: -2, height: 4 },
-    // shadowOpacity: 0.1,
-    // shadowRadius: 3,
-    // elevation: 20,
   },
 
   textViewWrapper: {

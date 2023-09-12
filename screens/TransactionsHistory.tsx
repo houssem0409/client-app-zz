@@ -255,7 +255,6 @@ const TransactionsHistory = (): JSX.Element => {
         />
       )}
     </View>
-    // <View></View>
   );
 };
 
