@@ -146,8 +146,8 @@ const LoginForm = ({
                 <Pressable
                   style={{ alignSelf: "center", marginBottom: 25 }}
                   onPress={() => {
-                    navigation.navigate("DrawerNavigation", {
-                      screen: "RootPizzaCycle",
+                    navigation.navigate("RootPizzaCycle", {
+                      screen: "Home",
                     });
                   }}
                 >

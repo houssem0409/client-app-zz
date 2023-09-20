@@ -21,7 +21,7 @@ import NotificationPermission from "../components/modals/NotificationPermission"
 function LoginScreen(): React.ReactElement {
   const [notificationPermission, setNotificationPermission] = useState(null);
   const [modalPermission, setModalPermission] = useState<boolean>(false);
-
+  const { setSellingType } = React.useContext(AppContext) as AppContextType;
   useEffect(() => {
     // Check existing notification permissions when the component mounts
     if (notificationPermission == "granted") {
@@ -84,6 +84,7 @@ function LoginScreen(): React.ReactElement {
   };
 
   useEffect(() => {
+    setSellingType("delivery");
     checkLocationPermission();
 
     if (Boolean(state)) {

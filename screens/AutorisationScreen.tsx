@@ -47,7 +47,7 @@ function AutorisationScreen(): React.ReactElement {
   }
   const passerClick = () => {
     if (CompletedStatus) {
-      navigation.navigate("DrawerNavigation", { screen: "Home" });
+      navigation.navigate("RootPizzaCycle", { screen: "Home" });
     } else {
       navigation.navigate("Register");
     }
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   autorisationTextStyle: {
     height: "15%",
     width: "100%",
-    textAlign : "center"
+    textAlign: "center",
   },
   ViewLogo: {
     justifyContent: "flex-end",

@@ -24,6 +24,8 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
 
   const store = useStore() as Store;
   const disconnectClick = async () => {
+    setSellingType("delivery");
+    
     await deleteFromSecureStorage("token");
     await deleteFromSecureStorage("publicKey");
     await deleteFromSecureStorage("privateKey");
@@ -66,7 +68,6 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     onSocketDisconnect();
       setToggleValue(!toggleValue);
   
-    setSellingType("delivery");
 
     navigation.navigate("Login");
   };

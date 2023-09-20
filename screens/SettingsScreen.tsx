@@ -244,7 +244,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
                 justifyContent: "space-between",
                 alignItems: "center",
               }}
-              onPress={() => navigation.navigate("Login")}
+              onPress={() => {  navigation.navigate("Login") }}
             >
               <AppText fontSize={16} fontWeight={400} color="#CC4242">
                 Connecter
