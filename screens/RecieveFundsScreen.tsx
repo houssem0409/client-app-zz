@@ -42,7 +42,6 @@ function RecieveFundsScreen(): React.ReactElement {
   };
 
   const handleSharePress = () => {
-    console.log("Clicked the share Icon in Recieve funds Screen");
     onShare();
   };
 

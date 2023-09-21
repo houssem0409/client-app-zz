@@ -22,57 +22,15 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const closeModal = () => {
-    console.log("click ");
 
     getVerifNetwork()
       .then((response) => {
         if (!response.success && response.status == 500) {
           return;
         } else {
-          // console.log("click ");
-
           setShowModal(false);
           setNetworkError(false);
           navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          // switch (screenRedirection) {
-          //   case NavigationList.AUTORISATION:
-          //     navigation.navigate("Autorisation");
-          //   case NavigationList.HOME:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PIZZA_SIZE:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PIZZA_TOPPING:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PIZZA_ORDER:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PANIER_HOME:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PROFILE:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PROFILE_FORM_EDIT:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PROFILE_FORM_EDIT:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PROFILE_FORM_EDIT:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-
-          //   case NavigationList.PROFILE_FORM_EDIT:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-          //   case NavigationList.COMMANDES:
-          //     navigation.navigate("Commandes");
-
-          //   default:
-          //     navigation.navigate("RootPizzaCycle", { screen: "Home" });
-          // }
         }
       })
       .catch((error) => {

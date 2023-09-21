@@ -13,3 +13,4 @@ export { default as accountStatusSlice } from "./accountStatusSlice";
 export { default as completedProfileSlice  } from "./completedProfileSlice";
 export { default as firstTimeConnectSlice  } from "./firstTimeConnectSlice";
 export { default as animationImagesSlice  } from "./animationImagesSlice";
+export { default as activeStoresSlice  } from "./activeStoresSlice";

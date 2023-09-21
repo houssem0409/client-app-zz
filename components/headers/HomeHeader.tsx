@@ -17,6 +17,7 @@ import { getSolde } from "../../services/User.service";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
+import { checkIfActive } from "../../utils";
 
 interface props {
   showTotal: boolean;
@@ -32,6 +33,10 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   const [loadingMoney, setLoadingMoney] = useState(false);
   const orderState = useSelector(
     (state: Storage) => state.entities.orderSlice.product
+  );
+
+  const activeStores = useSelector(
+    (state: Storage) => state.entities.activeStoresSlice.activeStores
   );
 
   const store = useStore() as Store;
@@ -116,297 +121,480 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     gettWalletSolde();
   }, []);
   return (
-    <View
-      style={[
-        {
-          width: "100%",
-          height: "100%",
-          alignSelf: "center",
-          justifyContent: "center",
-        },
-      ]}
-    >
-      <View style={styles.container}>
+    <>
+      {checkIfActive(activeStores) && stateStatus.toUpperCase() != "BLOCKED" ? (
         <View
           style={{
-            width: "25%",
-            justifyContent: "flex-start",
-            alignItems: "flex-start",
-            paddingLeft: 15,
+            width: "100%",
+            height: "100%",
+            justifyContent: "center",
+            paddingHorizontal: 5,
+            flexDirection : "row",
+            alignItems : "center"
           }}
         >
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
+              width: "65%",
+              borderRadius: 40,
+              backgroundColor: "#CC4242",
+              padding: 6.5,
             }}
           >
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "flex-start",
-              }}
+            <AppText
+              color="#fff"
+              fontSize={12}
+              fontWeight={600}
+              style={{ textAlign: "center" }}
             >
-              <Pressable
-                style={{
-                  height: 35,
-                  alignSelf: "center",
-                  backgroundColor: "white",
-                  borderRadius: 18,
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                }}
-                onPress={() =>
-                  toggleSwitch(orderState, navigation, setModalSwitch)
-                }
-              >
-                <Animated.View
-                  style={[
-                    sellingType == "delivery"
-                      ? {
-                          backgroundColor: "#159B7B",
-                        }
-                      : {
-                          backgroundColor: "red",
-                        },
-                    styles.circle,
-                    {
-                      transform: [{ translateX }],
-                      justifyContent: "center",
-                      alignItems: "center",
-                      position: "absolute",
-                      marginLeft: "2.5%",
-                    },
-                  ]}
-                />
-                {sellingType == "delivery" ? (
-                  <IconDelivery
-                    name="delivery-dining"
-                    size={24}
-                    color="white"
-                    style={{
-                      alignSelf: "center",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      marginHorizontal: 5,
-                    }}
-                  />
-                ) : (
-                  <IconDelivery
-                    name="delivery-dining"
-                    size={24}
-                    color="black"
-                    style={{
-                      alignSelf: "center",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      marginHorizontal: 5,
-                    }}
-                  />
-                )}
-                {sellingType == "delivery" ? (
-                  <IconPickup
-                    name="store"
-                    size={24}
-                    color="black"
-                    style={{
-                      alignSelf: "center",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      marginHorizontal: 5,
-                    }}
-                  />
-                ) : (
-                  <IconPickup
-                    name="store"
-                    size={24}
-                    color="white"
-                    style={{
-                      alignSelf: "center",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      marginHorizontal: 5,
-                    }}
-                  />
-                )}
-              </Pressable>
-            </View>
+              Aucun magazin n'est disponible
+            </AppText>
           </View>
-        </View>
-        <View style={{ width: "35%" }}>
-          {stateStatus.toUpperCase() == "BLOCKED" && (
-            <View
+          <View
               style={{
-                height: 40,
+                width: "35%",
                 justifyContent: "center",
               }}
             >
-              <AppText
-                fontSize={12}
-                fontWeight={600}
-                color="#CC4242"
-                style={{ lineHeight: 18, textAlign: "left" }}
-              >
-                Compte est bloquée
-              </AppText>
-            </View>
-          )}
-        </View>
-        <View
-          style={{
-            width: "40%",
-            justifyContent: "center",
-          }}
-        >
-          {stateStatus.toUpperCase() == "VALID" ? (
-            <View
-              style={{
-                width: "100%",
-                height: "100%",
-                justifyContent: "center",
-                alignSelf: "flex-end",
-              }}
-            >
-              {loadingMoney ? (
-                <View style={styles.card}>
-                  <AnimatedLottieView
-                    source={require("./../../assets/lottie-animations/WalletMoneyLoad.json")}
-                    autoPlay
-                    loop
+              {stateStatus.toUpperCase() == "VALID" ? (
+                <View
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    justifyContent: "center",
+                    alignSelf: "flex-end",
+                  }}
+                >
+                  {loadingMoney ? (
+                    <View style={styles.card}>
+                      <AnimatedLottieView
+                        source={require("./../../assets/lottie-animations/WalletMoneyLoad.json")}
+                        autoPlay
+                        loop
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          height: "100%",
+                          width: "70%",
+                        }}
+                      />
+                    </View>
+                  ) : (
+                    <Pressable
+                      testID="btn-wallet-test-id"
+                      style={styles.card}
+                      onPress={() => navigation.navigate("RootWallet")}
+                    >
+                      <View
+                        style={{
+                          alignItems: "flex-end",
+                          justifyContent: "flex-start",
+                          flexDirection: "row",
+                        }}
+                      >
+                        <AppText
+                          fontSize={16}
+                          fontWeight={400}
+                          style={styles.WalletTotalText}
+                        >
+                          {sold == 0 ? (
+                            <AppText fontSize={16} fontWeight={600}>
+                              0,
+                              <AppText fontSize={12} fontWeight={500}>
+                                000
+                              </AppText>
+                            </AppText>
+                          ) : (
+                            <AppText fontSize={16} fontWeight={600}>
+                              {convertToShortNumber(sold).split(".")[0]}
+                              <AppText fontSize={12} fontWeight={500}>
+                                ,
+                                {convertToShortNumber(sold)
+                                  .split(".")[1]
+                                  .substring(0, 3)}{" "}
+                              </AppText>
+                            </AppText>
+                          )}
+                        </AppText>
+                        <AppText
+                          fontSize={8}
+                          style={{
+                            justifyContent: "flex-start",
+                            alignSelf: "flex-start",
+                          }}
+                        >
+                          DT
+                        </AppText>
+                      </View>
+                      <View
+                        style={{
+                          marginLeft: 3,
+                          height: "100%",
+                          alignItems: "flex-end",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <IconWallet name="wallet" size={24} />
+                      </View>
+                    </Pressable>
+                  )}
+                </View>
+              ) : stateStatus.toUpperCase() == "BLOCKED" ? (
+                <View
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Pressable
+                    testID="btn-wallet-test-id"
                     style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      height: 44,
+                      width: "100%",
                       alignSelf: "center",
-                      justifyContent: "center",
-                      height: "100%",
-                      width: "70%",
                     }}
-                  />
+                  >
+                    <View
+                      style={{
+                        alignItems: "center",
+                        justifyContent: "space-around",
+                        flexDirection: "row",
+                        backgroundColor: "white",
+                        height: "70%",
+                        borderRadius: 10,
+                        padding: 5,
+                      }}
+                    >
+                      <AppText
+                        fontSize={14}
+                        fontWeight={600}
+                        style={styles.contactus}
+                      >
+                        Contactez-nous
+                      </AppText>
+                      <IconPhone
+                        name="phone"
+                        size={18}
+                        color="#159B7B"
+                        style={{ borderRadius: 10 }}
+                      />
+                    </View>
+                  </Pressable>
                 </View>
               ) : (
                 <Pressable
-                  testID="btn-wallet-test-id"
-                  style={styles.card}
-                  onPress={() => navigation.navigate("RootWallet")}
+                  style={styles.connect}
+                  onPress={() => navigation.navigate("Login")}
                 >
-                  <View
-                    style={{
-                      alignItems: "flex-end",
-                      justifyContent: "flex-start",
-                      flexDirection: "row",
-                    }}
+                  <AppText
+                    color={themeColors.TextColor}
+                    fontSize={12}
+                    fontWeight={600}
                   >
-                    <AppText
-                      fontSize={16}
-                      fontWeight={400}
-                      style={styles.WalletTotalText}
-                    >
-                      {sold == 0 ? (
-                        <AppText fontSize={16} fontWeight={600}>
-                          0,
-                          <AppText fontSize={12} fontWeight={500}>
-                            000
-                          </AppText>
-                        </AppText>
-                      ) : (
-                        <AppText fontSize={16} fontWeight={600}>
-                          {convertToShortNumber(sold).split(".")[0]}
-                          <AppText fontSize={12} fontWeight={500}>
-                            ,
-                            {convertToShortNumber(sold)
-                              .split(".")[1]
-                              .substring(0, 3)}{" "}
-                          </AppText>
-                        </AppText>
-                      )}
-                    </AppText>
-                    <AppText
-                      fontSize={8}
-                      style={{
-                        justifyContent: "flex-start",
-                        alignSelf: "flex-start",
-                      }}
-                    >
-                      DT
-                    </AppText>
-                  </View>
-                  <View
-                    style={{
-                      marginLeft: 3,
-                      height: "100%",
-                      alignItems: "flex-end",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <IconWallet name="wallet" size={24} />
-                  </View>
+                    Se connecter
+                  </AppText>
                 </Pressable>
               )}
             </View>
-          ) : stateStatus.toUpperCase() == "BLOCKED" ? (
+        </View>
+      ) : (
+        <View
+          style={[
+            {
+              width: "100%",
+              height: "100%",
+              alignSelf: "center",
+              justifyContent: "center",
+            },
+          ]}
+        >
+          <View style={styles.container}>
             <View
               style={{
-                width: "100%",
-                height: "100%",
-                justifyContent: "center",
+                width: "25%",
+                justifyContent: "flex-start",
+                alignItems: "flex-start",
+                paddingLeft: 15,
               }}
             >
-              <Pressable
-                testID="btn-wallet-test-id"
+              <View
                 style={{
-                  display: "flex",
                   flexDirection: "row",
+                  justifyContent: "center",
                   alignItems: "center",
-                  height: 44,
-                  width: "100%",
-                  alignSelf: "center",
                 }}
               >
                 <View
                   style={{
-                    alignItems: "center",
-                    justifyContent: "space-around",
                     flexDirection: "row",
-                    backgroundColor: "white",
-                    height: "70%",
-                    borderRadius: 10,
-                    padding: 5,
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <Pressable
+                    style={{
+                      height: 35,
+                      alignSelf: "center",
+                      backgroundColor: "white",
+                      borderRadius: 18,
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "flex-start",
+                    }}
+                    onPress={() =>
+                      toggleSwitch(orderState, navigation, setModalSwitch)
+                    }
+                  >
+                    <Animated.View
+                      style={[
+                        sellingType == "delivery"
+                          ? {
+                              backgroundColor: "#159B7B",
+                            }
+                          : {
+                              backgroundColor: "red",
+                            },
+                        styles.circle,
+                        {
+                          transform: [{ translateX }],
+                          justifyContent: "center",
+                          alignItems: "center",
+                          position: "absolute",
+                          marginLeft: "2.5%",
+                        },
+                      ]}
+                    />
+                    {sellingType == "delivery" ? (
+                      <IconDelivery
+                        name="delivery-dining"
+                        size={24}
+                        color="white"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    ) : (
+                      <IconDelivery
+                        name="delivery-dining"
+                        size={24}
+                        color="black"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    )}
+                    {sellingType == "delivery" ? (
+                      <IconPickup
+                        name="store"
+                        size={24}
+                        color="black"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    ) : (
+                      <IconPickup
+                        name="store"
+                        size={24}
+                        color="white"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    )}
+                  </Pressable>
+                </View>
+              </View>
+            </View>
+            <View style={{ width: "35%" }}>
+              {stateStatus.toUpperCase() == "BLOCKED" && (
+                <View
+                  style={{
+                    height: 40,
+                    justifyContent: "center",
                   }}
                 >
                   <AppText
-                    fontSize={14}
+                    fontSize={12}
                     fontWeight={600}
-                    style={styles.contactus}
+                    color="#CC4242"
+                    style={{ lineHeight: 18, textAlign: "left" }}
                   >
-                    Contactez-nous
+                    Compte est bloquée
                   </AppText>
-                  <IconPhone
-                    name="phone"
-                    size={18}
-                    color="#159B7B"
-                    style={{ borderRadius: 10 }}
-                  />
                 </View>
-              </Pressable>
+              )}
             </View>
-          ) : (
-            <Pressable
-              style={styles.connect}
-              onPress={() => navigation.navigate("Login")}
+            <View
+              style={{
+                width: "40%",
+                justifyContent: "center",
+              }}
             >
-              <AppText
-                color={themeColors.TextColor}
-                fontSize={12}
-                fontWeight={600}
-              >
-                Se connecter
-              </AppText>
-            </Pressable>
-          )}
+              {stateStatus.toUpperCase() == "VALID" ? (
+                <View
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    justifyContent: "center",
+                    alignSelf: "flex-end",
+                  }}
+                >
+                  {loadingMoney ? (
+                    <View style={styles.card}>
+                      <AnimatedLottieView
+                        source={require("./../../assets/lottie-animations/WalletMoneyLoad.json")}
+                        autoPlay
+                        loop
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          height: "100%",
+                          width: "70%",
+                        }}
+                      />
+                    </View>
+                  ) : (
+                    <Pressable
+                      testID="btn-wallet-test-id"
+                      style={styles.card}
+                      onPress={() => navigation.navigate("RootWallet")}
+                    >
+                      <View
+                        style={{
+                          alignItems: "flex-end",
+                          justifyContent: "flex-start",
+                          flexDirection: "row",
+                        }}
+                      >
+                        <AppText
+                          fontSize={16}
+                          fontWeight={400}
+                          style={styles.WalletTotalText}
+                        >
+                          {sold == 0 ? (
+                            <AppText fontSize={16} fontWeight={600}>
+                              0,
+                              <AppText fontSize={12} fontWeight={500}>
+                                000
+                              </AppText>
+                            </AppText>
+                          ) : (
+                            <AppText fontSize={16} fontWeight={600}>
+                              {convertToShortNumber(sold).split(".")[0]}
+                              <AppText fontSize={12} fontWeight={500}>
+                                ,
+                                {convertToShortNumber(sold)
+                                  .split(".")[1]
+                                  .substring(0, 3)}{" "}
+                              </AppText>
+                            </AppText>
+                          )}
+                        </AppText>
+                        <AppText
+                          fontSize={8}
+                          style={{
+                            justifyContent: "flex-start",
+                            alignSelf: "flex-start",
+                          }}
+                        >
+                          DT
+                        </AppText>
+                      </View>
+                      <View
+                        style={{
+                          marginLeft: 3,
+                          height: "100%",
+                          alignItems: "flex-end",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <IconWallet name="wallet" size={24} />
+                      </View>
+                    </Pressable>
+                  )}
+                </View>
+              ) : stateStatus.toUpperCase() == "BLOCKED" ? (
+                <View
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Pressable
+                    testID="btn-wallet-test-id"
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      height: 44,
+                      width: "100%",
+                      alignSelf: "center",
+                    }}
+                  >
+                    <View
+                      style={{
+                        alignItems: "center",
+                        justifyContent: "space-around",
+                        flexDirection: "row",
+                        backgroundColor: "white",
+                        height: "70%",
+                        borderRadius: 10,
+                        padding: 5,
+                      }}
+                    >
+                      <AppText
+                        fontSize={14}
+                        fontWeight={600}
+                        style={styles.contactus}
+                      >
+                        Contactez-nous
+                      </AppText>
+                      <IconPhone
+                        name="phone"
+                        size={18}
+                        color="#159B7B"
+                        style={{ borderRadius: 10 }}
+                      />
+                    </View>
+                  </Pressable>
+                </View>
+              ) : (
+                <Pressable
+                  style={styles.connect}
+                  onPress={() => navigation.navigate("Login")}
+                >
+                  <AppText
+                    color={themeColors.TextColor}
+                    fontSize={12}
+                    fontWeight={600}
+                  >
+                    Se connecter
+                  </AppText>
+                </Pressable>
+              )}
+            </View>
+          </View>
         </View>
-      </View>
-    </View>
+      )}
+    </>
   );
 };
 

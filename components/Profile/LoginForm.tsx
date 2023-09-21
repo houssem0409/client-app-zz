@@ -47,7 +47,6 @@ const LoginForm = ({
       }
       postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
         .then((response) => {
-          console.log("response", response);
 
           if (response.status == 500) {
             setNetworkError(true);

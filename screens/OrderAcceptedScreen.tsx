@@ -97,7 +97,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     });
   };
 
-  console.log("state", state?.order);
 
   const order = {
     order: {

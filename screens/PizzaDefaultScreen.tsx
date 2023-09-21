@@ -31,7 +31,7 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import { getPizzaCatalogue } from "../services/Pizza.service";
 import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
-import { getExtraImage, quantityInBasket } from "../utils";
+import { checkIfActive, getExtraImage, quantityInBasket } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { LinearGradient } from "expo-linear-gradient";
@@ -44,6 +44,7 @@ import { forEach, isEqual } from "lodash";
 import ExtraCatalogue from "../components/card/ExtraCatalogue";
 import { getExtraCatalogue } from "../services/Extra.service";
 import { API } from "../config/baseApi";
+import socket from "../utils/socket/socket";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -85,6 +86,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     useState<boolean>(false);
   const [position] = useState(new Animated.Value(90));
   const [incommingOrders, setIncommingOrders] = useState([]);
+  const [activeStore, setActiveStore] = useState<boolean>(false);
   const moveViewToTop = () => {
     Animated.timing(position, {
       toValue: 0, // change this value to adjust the distance from bottom to top
@@ -437,6 +439,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }
   }, [isFocused, networkError]);
 
+  const activeStores = useSelector(
+    (state: Storage) => state.entities.activeStoresSlice.activeStores
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <View
@@ -454,7 +460,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           <LinearGradient
             // Button Linear Gradient
             colors={
-              sellingType == "delivery"
+              checkIfActive(activeStores) &&
+              stateAccount.toUpperCase() != "BLOCKED"
+                ? ["#FC8C8C", "#ffffff"]
+                : sellingType == "delivery"
                 ? ["#C6F4E9", "#ffffff"]
                 : ["#FEE3AC", "#ffffff"]
             }
@@ -637,6 +646,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 </View>
               </View>
             </View>
+
             {catalogueType === "Pizzas" ? (
               <>
                 {loading ? (
@@ -706,7 +716,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   {
                     height: "35%",
                     width: "100%",
-                    bottom: catalogueType !== "Pizzas" && extraState.length <= 0 ? 43 : 0,
+                    bottom:
+                      catalogueType !== "Pizzas" && extraState.length <= 0
+                        ? 43
+                        : 0,
                   },
                 ]}
               >

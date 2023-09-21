@@ -112,7 +112,6 @@ const CardCommande = ({ orderr }: props) => {
     }
   };
 
-  console.log("oreder ====>" , order);
   
   return (
     <View>

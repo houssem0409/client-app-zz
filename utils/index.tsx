@@ -670,3 +670,13 @@ export function getUrisByTopping(animationImages, toppingTarget) {
     return [];
   }
 }
+
+export function checkIfActive(data) {
+  for (let i = 0; i < data.length; i++) {
+    if (data[i].active === true) {
+      return false;
+    }
+  }
+  return true;
+}
+

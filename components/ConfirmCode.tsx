@@ -123,7 +123,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
               return;
             }
             if (response.success) {
-              console.log(response);
 
               if (ENV_MODE == "DEV") {
 

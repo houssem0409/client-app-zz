@@ -11,7 +11,7 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { totalPrice } from "../../utils";
+import { totalPrice, totalPriceInBasket } from "../../utils";
 interface props {
   setValidation: (arg: boolean) => void;
   transfer: () => void;
@@ -32,6 +32,9 @@ const ModalPayementPermission = ({
   const navigation: any = React.useContext(NavigationContext);
   const state = useSelector(
     (state: Storage) => state.entities.orderSlice.product
+  );
+  const extraState = useSelector(
+    (state: Storage) => state.entities.orderSlice.extra
   );
 
   const { sellingType, setNetworkError } = React.useContext(
@@ -93,15 +96,17 @@ const ModalPayementPermission = ({
           isPaid: false,
         },
 
-        orderLine: { product: state,  extras: Boolean(extraStateSelector) ? extraStateSelector : [] },
+        orderLine: {
+          product: state,
+          extras: Boolean(extraStateSelector) ? extraStateSelector : [],
+        },
         publicKey: publicKey,
         privateKey: privateKey,
       },
       token
     )
       .then((response) => {
-        console.log("res ===========>" , response);
-        
+
         if (!response?.success && response.status == 500) {
           setValidation(false);
           setNetworkError(true);
@@ -254,8 +259,8 @@ const ModalPayementPermission = ({
               Montant:{" "}
               <AppText style={{ color: "green" }} color="green">
                 {sellingType == "delivery"
-                  ? totalPrice(state, distanceToStore)
-                  : totalPrice(state)}{" "}
+                  ? totalPriceInBasket(state, extraState, distanceToStore)
+                  : totalPriceInBasket(state, extraState)}
                 DT
               </AppText>
             </AppText>

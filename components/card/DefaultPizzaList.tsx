@@ -3,9 +3,10 @@ import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
 import React from "react";
 import { NavigationContext } from "@react-navigation/native";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { checkIfActive } from "../../utils";
 interface ItemProp {
   item: Pizza;
 }
@@ -24,6 +25,14 @@ const DefaultPizzaList = ({
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
+
+  const activeStores = useSelector(
+    (state: Storage) => state.entities.activeStoresSlice.activeStores
+  );
+
+  const stateAccount = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
 
   const personaliserAction = (selectedPizza) => {
     if (typeof selectedPizza == "object") {
@@ -62,8 +71,17 @@ const DefaultPizzaList = ({
   const Item = ({ item }: ItemProp) => {
     return (
       <Pressable
-        style={{ width: "100%", paddingHorizontal: 5, paddingVertical: 5 }}
+        style={{
+          width: "100%",
+          paddingHorizontal: 5,
+          paddingVertical: 5,
+        }}
         onPress={() => pizzaClick(item)}
+        disabled={
+          checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
+            ? true
+            : false
+        }
       >
         <View
           style={[
@@ -74,19 +92,22 @@ const DefaultPizzaList = ({
               height: WINDOW_HEIGHT * 0.192,
               width: "100%",
               borderRadius: 9,
-              // padding: 10,
-              // margin: 5,
-              shadowColor: "#0000008C",
-
-              shadowOffset: {
-                width: -2,
-                height: 4,
-              },
-              shadowOpacity: 0.28,
-              shadowRadius: 6,
-
-              elevation: 6,
             },
+            checkIfActive(activeStores) &&
+            stateAccount.toUpperCase() != "BLOCKED"
+              ? {}
+              : {
+                  shadowColor: "#0000008C",
+
+                  shadowOffset: {
+                    width: -2,
+                    height: 4,
+                  },
+                  shadowOpacity: 0.28,
+                  shadowRadius: 6,
+
+                  elevation: 6,
+                },
           ]}
         >
           <DefaultPizza pizzaName={item?.name} />
@@ -102,7 +123,14 @@ const DefaultPizzaList = ({
     }
   };
   return (
-    <View style={{ flex: 1, paddingHorizontal: 5 }}>
+    <View
+      style={[
+        checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
+          ? { opacity: 0.5 }
+          : {},
+        { flex: 1, paddingHorizontal: 5 },
+      ]}
+    >
       <FlatList
         onScroll={handleScroll}
         showsVerticalScrollIndicator={false}

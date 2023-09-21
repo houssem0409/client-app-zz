@@ -19,7 +19,6 @@ function AutorisationScreen(): React.ReactElement {
     (state: Storage) => state.entities.completedProfileSlice.completed
   );
 
-  console.log(CompletedStatus);
 
   async function getLocation(): Promise<void> {
     let { status } = await Location.requestForegroundPermissionsAsync();

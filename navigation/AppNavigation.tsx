@@ -39,6 +39,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
     AppContext
   ) as AppContextType;
   const store = useStore() as Store;
+
   socket.on("ClientUpdate", (data) => {
     if (data) {
       try {
@@ -48,6 +49,18 @@ const AppNavigator = ({ initialRoute }: prop) => {
         });
       } catch (error) {
         console.log("errorrrr ------", error);
+      }
+    }
+  });
+  socket.on("PizzaStoreUpdate", (data) => {
+    if (data.length > 0) {
+      try {
+        store.dispatch({
+          type: "activeStoresSlice/setActiveStores",
+          payload: { activeStores: data },
+        });
+      } catch (error) {
+        console.log("error redux store", error);
       }
     }
   });
