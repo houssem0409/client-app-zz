@@ -22,6 +22,7 @@ import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
 import { safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
+import { getAllStores } from "../services/Store.service";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -99,6 +100,36 @@ const AppNavigator = ({ initialRoute }: prop) => {
         return;
       }
       trackOrder(order);
+    });
+  }, []);
+
+  useEffect(() => {
+    getAllStores().then((response) => {
+      if (response.status === 500) {
+        return;
+      }
+      if (!response.success) {
+        console.log(response.message);
+        return;
+      }
+      if (response.success) {
+        const data = response.content.map((item) => ({
+          id: item.store.id,
+          name: item.store.name,
+          active: item.store.active,
+        }));
+
+        if (data.length > 0) {
+          try {
+            store.dispatch({
+              type: "activeStoresSlice/setActiveStores",
+              payload: { activeStores: data },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      }
     });
   }, []);
 

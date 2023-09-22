@@ -24,11 +24,12 @@ const ThirdOnBoarding = ({ doSkip }) => {
       <View style={styles.emptySpace}></View>
       <View style={styles.descriptionContainer}>
         <View style={styles.descriptionTextContainer}>
-          <AppText style={styles.descriptionText}>
-            Utilisez notre fonctionnalité d'achat {"<<In-App>>"}.
+          <AppText fontSize={12} fontWeight={500} style={styles.descriptionText}>
+            Recevez chez vous nos pizzas chaudes en un temps
           </AppText>
-          <AppText style={styles.descriptionText}>
-            Simplifiez vos paiements et profitez d'une intégration fluide et de transactions sécurisées.
+          <AppText  fontSize={12} fontWeight={500} style={styles.descriptionText}> record grâce à notre service de livraison rapide.</AppText>
+          <AppText  fontSize={12} fontWeight={500} style={styles.descriptionText}>
+            Savourez l'équilibre parfait entre rapidité et qualité.{" "}
           </AppText>
         </View>
       </View>
@@ -69,14 +70,13 @@ const styles = StyleSheet.create({
   descriptionContainer: {
     alignItems: "center",
     flex: 1,
-    justifyContent : "center"
+    justifyContent: "center",
   },
   descriptionTextContainer: {
     width: "90%",
     marginBottom: 5,
   },
   descriptionText: {
-    fontSize: 14,
     textAlign: "center",
     width: "100%",
     marginBottom: 5,
