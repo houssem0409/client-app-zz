@@ -19,6 +19,7 @@ import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo, getSolde } from "../services/User.service";
 import {
+  checkIfActive,
   distance,
   quantityInBasket,
   totalPrice,
@@ -434,7 +435,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           isPaid: false,
         },
 
-        orderLine: { product: stateProducts, extras: Boolean(extraStateSelector) ? extraStateSelector : [] },
+        orderLine: {
+          product: stateProducts,
+          extras: Boolean(extraStateSelector) ? extraStateSelector : [],
+        },
       },
       token
     )
@@ -491,6 +495,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   );
   const extraStateSelector = useSelector(
     (state: Storage) => state.entities.orderSlice.extra
+  );
+
+  const activeStores = useSelector(
+    (state: Storage) => state.entities.activeStoresSlice.activeStores
   );
 
   useEffect(() => {
@@ -631,7 +639,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                       Boolean(selectedAddress?.name)) ? (
                       <LinearGradient
                         colors={
-                          sellingType == "delivery"
+                          checkIfActive(activeStores)
+                            ? ["#808080", "#D0D0D0"]
+                            : sellingType == "delivery"
                             ? ["#156D58", "#159B7B"]
                             : ["#156D58", "#159B7B"]
                         }
@@ -687,16 +697,20 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                             testID="btn-next-test-id"
                             style={{
                               justifyContent: "center",
-                              height: "30%",
+                              height: "35%",
                             }}
                           >
                             <AppButton
+                              disabled={
+                                checkIfActive(activeStores) ? true : false
+                              }
                               onPress={() => payer()}
                               title={"Passer la commande"}
                               color={themeColors.primaryColor}
                               textColor={
-                                sellingType != "delivery" &&
-                                totalPricePickup(stateProducts) > sold
+                                (sellingType != "delivery" &&
+                                  totalPricePickup(stateProducts) > sold) ||
+                                checkIfActive(activeStores)
                                   ? "#AAAAAA"
                                   : "#CC4242"
                               }
@@ -710,6 +724,21 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                               ]}
                               width="49%"
                             />
+                             {checkIfActive(activeStores) ? (
+
+                            <AppText
+                              style={{
+                                width: "100%",
+                                textAlign: "center",
+                                marginTop: 3,
+                              }}
+                              color="#CA4141"
+                            >
+                              Aucun store n'est disponible{" "}
+                            </AppText>
+                             ) : (
+                                <></>
+                             )}
                           </View>
                         </View>
                       </LinearGradient>

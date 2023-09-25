@@ -108,7 +108,7 @@ const MainIngredientCard = ({
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
               <AppText fontSize={14} fontWeight={400}>
-                {props.portion}
+                {props.portion} gr
               </AppText>
               <AppText fontSize={14} fontWeight={600}>
                 {" "}

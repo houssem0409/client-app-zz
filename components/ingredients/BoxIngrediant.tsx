@@ -22,7 +22,6 @@ interface CProps {
 
 const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   const store = useStore() as Store;
-  const [images, setImages] = useState([]);
   const [icon, setIcon] = useState();
   const doDecrease = () => {
     try {
@@ -110,7 +109,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
               <AppText fontSize={14} fontWeight={400}>
-                {props.portion}
+                {props.portion} gr
               </AppText>
               <AppText fontSize={14} fontWeight={600}>
                 {" "}
