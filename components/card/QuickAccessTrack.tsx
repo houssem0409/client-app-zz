@@ -266,7 +266,13 @@ const QuickAccessTrack = ({
                     Facture
                   </AppText>
                 </Pressable>
-                <Pressable style={{}} onPress={() => {setDisplayIncommingOrder(false) ; doGetIncommingOrders()}}>
+                <Pressable
+                  style={{}}
+                  onPress={() => {
+                    setDisplayIncommingOrder(false);
+                    doGetIncommingOrders();
+                  }}
+                >
                   <Icon name="close" size={16} style={{ textAlign: "right" }} />
                 </Pressable>
               </View>
@@ -657,34 +663,52 @@ const QuickAccessTrack = ({
               >
                 ORDER N° {order?.orderNumber}
               </AppText>
-              <Pressable
-                style={{ flexDirection: "row" }}
-                onPress={() => {
-                  setShowModalInvoice((showModalInvoice) => true);
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "flex-end",
+                  width: "75%",
                 }}
               >
-                <View style={{ marginHorizontal: 5 }}>
-                  <IconInvoice
+                <Pressable
+                  style={{ flexDirection: "row" }}
+                  onPress={() => {
+                    setShowModalInvoice((showModalInvoice) => true);
+                  }}
+                >
+                  <View style={{ marginHorizontal: 5 }}>
+                    <IconInvoice
+                      color={
+                        toUpper(LastStatus?.status) ==
+                        toUpper(OrderStatus.TAKEN)
+                          ? "#fff"
+                          : "#000"
+                      }
+                      name="text-document"
+                    />
+                  </View>
+                  <AppText
                     color={
                       toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
                         ? "#fff"
                         : "#000"
                     }
-                    name="text-document"
-                  />
-                </View>
-                <AppText
-                  color={
-                    toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-                      ? "#fff"
-                      : "#000"
-                  }
-                  fontSize={10}
-                  fontWeight={700}
+                    fontSize={10}
+                    fontWeight={700}
+                  >
+                    Facture
+                  </AppText>
+                </Pressable>
+                <Pressable
+                  style={{ marginLeft: 10 }}
+                  onPress={() => {
+                    setDisplayIncommingOrder(false);
+                    doGetIncommingOrders();
+                  }}
                 >
-                  Facture
-                </AppText>
-              </Pressable>
+                  <Icon name="close" size={16} style={{ textAlign: "right" }} />
+                </Pressable>
+              </View>
             </View>
             <View
               style={{

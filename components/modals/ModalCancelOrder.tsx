@@ -39,6 +39,8 @@ const ModalCancelOrder = ({
     setLoadingCancel(true);
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
+        console.log("res" , response);
+        
         if (!response?.success && response.status == 500) {
           setModalSwitch(false);
           setLoadingCancel(false);

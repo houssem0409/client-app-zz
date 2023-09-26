@@ -34,6 +34,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const [loadingCancel , setLoadingCancel] = useState<boolean>(false)
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
@@ -257,6 +258,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             setSuccessMessage={setSuccessMessage}
             setErrorCancel={setErrorCancel}
             setErrorMessage={setErrorMessage}
+            setLoadingCancel={setLoadingCancel}
           />
         </Modal>
       </View>
