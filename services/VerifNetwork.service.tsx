@@ -8,7 +8,7 @@ type DataFromFetchType = {
   error?: { message?: string };
 };
 
-const timeoutDuration = 5000; // Timeout duration in milliseconds
+const timeoutDuration = 35000; // Timeout duration in milliseconds
 
 const handleFetchError = (error: Error): DataFromFetchType => {
   if (error.name === "AbortError") {

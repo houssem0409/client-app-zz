@@ -9,12 +9,12 @@ const config = {
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 5000, // 5 seconds
+  timeout: 50000, // 50 seconds
 };
 
 export const getRequest = (url: string, configArg) =>
   api.get(url, {
-    timeout: 5000,
+    timeout: 50000,
     ...configArg,
   });
 
@@ -26,7 +26,7 @@ export const putRequest = (url: string, data: any) =>
 
 export const deleteRequest = (url: string) =>
   api.delete(url, {
-    timeout: 5000,
+    timeout: 50000,
   });
 
 export const patchRequest = (url: string, data: any, configArg?: any) =>

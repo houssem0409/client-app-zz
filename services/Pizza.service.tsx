@@ -8,7 +8,7 @@ type DataFromFetchType = {
   error?: { message?: string };
 };
 
-const timeoutDuration = 5000; // Timeout duration in milliseconds
+const timeoutDuration = 50000; // Timeout duration in milliseconds
 
 const createFetchRequest = (url: string, method: string) => {
   const controller = new AbortController();

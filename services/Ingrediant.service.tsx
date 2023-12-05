@@ -13,7 +13,7 @@ export const getAllIngrediant = (): Promise<DataFromFetchType> => {
 
   const timeoutId = setTimeout(() => {
     abortController.abort();
-  }, 10000); // Abort after 15 seconds
+  }, 50000); // Abort after 15 seconds
 
   const fetchPromise = fetch(`${API}/Alltoppings`, {
     method: "GET",
@@ -51,7 +51,7 @@ export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
 
   const timeoutId = setTimeout(() => {
     abortController.abort();
-  }, 10000); // Abort after 15 seconds
+  }, 50000); // Abort after 15 seconds
 
   const fetchPromise = fetch(`${API}/toppings/${type}`, {
     method: "GET",
@@ -90,7 +90,7 @@ export const getIngredientIconImages = (toppingName: string): Promise<DataFromFe
 
   const timeoutId = setTimeout(() => {
     abortController.abort();
-  }, 10000); // Abort after 15 seconds
+  }, 50000); // Abort after 15 seconds
 
   const fetchPromise = fetch(`${API}/photos-topping?Topping=${toppingName}`, {
     method: "GET",
@@ -130,7 +130,7 @@ export const getAllIngredientsUrls = (): Promise<DataFromFetchType> => {
 
   const timeoutId = setTimeout(() => {
     abortController.abort();
-  }, 10000); // Abort after 15 seconds
+  }, 50000); // Abort after 15 seconds
 
   const fetchPromise = fetch(`${API}/photos-topping/urls`, {
     method: "GET",
