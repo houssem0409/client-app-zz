@@ -16,10 +16,9 @@ interface props {
   message: string;
 }
 const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
-  const { setNetworkError, screenRedirection } = React.useContext(
+  const { setNetworkError } = React.useContext(
     AppContext
   ) as AppContextType;
-  const navigation: any = React.useContext(NavigationContext);
 
   const closeModal = () => {
 
@@ -30,14 +29,12 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
         } else {
           setShowModal(false);
           setNetworkError(false);
-          navigation.navigate("RootPizzaCycle", { screen: "Home" });
         }
       })
       .catch((error) => {
         console.log("error modalHors", error);
       })
       .finally(() => {
-        navigation.navigate("RootPizzaCycle", { screen: "Home" });
       });
   };
   return (
