@@ -40,7 +40,7 @@ const ModalAddAddress = ({
     longitudeDelta: 0.0421,
   });
 
-  const handleSelect = async (data, details) => {
+  const handleSelect = async (data) => {
     Geocoder.from(data.description)
       .then((response) => {
         const { lat, lng } = response.results[0].geometry.location;
@@ -79,12 +79,27 @@ const ModalAddAddress = ({
   const submitAddress = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
+    console.log("address add");
 
     if (listAddresses.length > 0) {
       if (!isLocationInTunisia(region.latitude, region.longitude)) {
         setShowError(true);
+        console.log("in tunisia");
+
         return;
       }
+      console.log("ttt", {
+        phoneNumber: phone,
+        adresses: [
+          {
+            name: address,
+            isSelected: false,
+            latitude: region.latitude,
+            longtitude: region.longitude,
+          },
+        ],
+      });
+
       addAddress(
         {
           phoneNumber: phone,
@@ -319,8 +334,8 @@ const ModalAddAddress = ({
                     }}
                     isRowScrollable
                     placeholder="Search"
-                    onPress={(data, details = null) => {
-                      handleSelect(data, details);
+                    onPress={(data = null) => {
+                      handleSelect(data);
                       setAddress(data.description);
                     }}
                     query={{

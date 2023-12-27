@@ -54,6 +54,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
     }
   });
   socket.on("PizzaStoreUpdate", (data) => {
+    
     if (data.length > 0) {
       try {
         store.dispatch({
@@ -104,33 +105,33 @@ const AppNavigator = ({ initialRoute }: prop) => {
   }, []);
 
   useEffect(() => {
-    getAllStores().then((response) => {
-      if (response.status === 500) {
-        return;
-      }
-      if (!response.success) {
-        console.log(response.message);
-        return;
-      }
-      if (response.success) {
-        const data = response.content.map((item) => ({
-          id: item.store.id,
-          name: item.store.name,
-          active: item.store.active,
-        }));
+    // getAllStores().then((response) => {
+    //   if (response.status === 500) {
+    //     return;
+    //   }
+    //   if (!response.success) {
+    //     console.log(response.message);
+    //     return;
+    //   }
+    //   if (response.success) {
+    //     const data = response.content.map((item) => ({
+    //       id: item.store.id,
+    //       name: item.store.name,
+    //       active: item.store.active,
+    //     }));
 
-        if (data.length > 0) {
-          try {
-            store.dispatch({
-              type: "activeStoresSlice/setActiveStores",
-              payload: { activeStores: data },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
-          }
-        }
-      }
-    });
+    //     if (data.length > 0) {
+    //       try {
+    //         store.dispatch({
+    //           type: "activeStoresSlice/setActiveStores",
+    //           payload: { activeStores: data },
+    //         });
+    //       } catch (error) {
+    //         console.log("error redux store", error);
+    //       }
+    //     }
+    //   }
+    // });
   }, []);
 
   return (

@@ -108,91 +108,94 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    if (state.length > 0) {
-      setLoadSmall(true);
-      getPizzaBySize(state?.[0]?.name, "Small")
-        .then((response) => {
-          if (response.status == 500) {
-            setScreenRedirection("PizzaSize");
+    if(isFocused){
+
+      if (state.length > 0) {
+        setLoadSmall(true);
+        getPizzaBySize(state?.[0]?.name, "Small")
+          .then((response) => {
+            if (response.status == 500) {
+              setScreenRedirection("PizzaSize");
+              setLoadSmall(false);
+              setNetworkError(true);
+              return;
+            }
+            if (!response.success) {
+              setShowError(true);
+              setLoadSmall(false);
+  
+              setErrorMessage(response.message);
+              return;
+            }
+            if (response.success) {
+              setLoadSmall(false);
+  
+              setSmallPizza(response.content.pizzas);
+            }
+          })
+          .catch((error) => {
             setLoadSmall(false);
-            setNetworkError(true);
-            return;
-          }
-          if (!response.success) {
-            setShowError(true);
+  
+            console.log(error);
+          });
+        getPizzaBySize(state?.[0]?.name, "Medium")
+          .then((response) => {
+            if (response.status == 500) {
+              setLoadSmall(false);
+  
+              setScreenRedirection("PizzaSize");
+              setNetworkError(true);
+  
+              return;
+            }
+            if (!response.success) {
+              setLoadSmall(false);
+  
+              setShowError(true);
+              setErrorMessage(response.message);
+              return;
+            }
+            if (response.success) {
+              setLoadSmall(false);
+  
+              setMediumPizza(response.content.pizzas);
+            }
+          })
+          .catch((error) => {
             setLoadSmall(false);
-
-            setErrorMessage(response.message);
-            return;
-          }
-          if (response.success) {
+  
+            console.log(error);
+          });
+        getPizzaBySize(state?.[0]?.name, "Large")
+          .then((response) => {
+            if (response.status == 500) {
+              setScreenRedirection("PizzaSize");
+              setLoadSmall(false);
+              setNetworkError(true);
+              return;
+            }
+            if (!response.success) {
+              setShowError(true);
+              setLoadSmall(false);
+  
+              setErrorMessage(response.message);
+  
+              return;
+            }
+            if (response.success) {
+              setLoadSmall(false);
+  
+              setLargePizza(response.content.pizzas);
+            }
+          })
+          .catch((error) => {
             setLoadSmall(false);
-
-            setSmallPizza(response.content.pizzas);
-          }
-        })
-        .catch((error) => {
-          setLoadSmall(false);
-
-          console.log(error);
-        });
-      getPizzaBySize(state?.[0]?.name, "Medium")
-        .then((response) => {
-          if (response.status == 500) {
-            setLoadSmall(false);
-
-            setScreenRedirection("PizzaSize");
-            setNetworkError(true);
-
-            return;
-          }
-          if (!response.success) {
-            setLoadSmall(false);
-
-            setShowError(true);
-            setErrorMessage(response.message);
-            return;
-          }
-          if (response.success) {
-            setLoadSmall(false);
-
-            setMediumPizza(response.content.pizzas);
-          }
-        })
-        .catch((error) => {
-          setLoadSmall(false);
-
-          console.log(error);
-        });
-      getPizzaBySize(state?.[0]?.name, "Large")
-        .then((response) => {
-          if (response.status == 500) {
-            setScreenRedirection("PizzaSize");
-            setLoadSmall(false);
-            setNetworkError(true);
-            return;
-          }
-          if (!response.success) {
-            setShowError(true);
-            setLoadSmall(false);
-
-            setErrorMessage(response.message);
-
-            return;
-          }
-          if (response.success) {
-            setLoadSmall(false);
-
-            setLargePizza(response.content.pizzas);
-          }
-        })
-        .catch((error) => {
-          setLoadSmall(false);
-
-          console.log(error);
-        });
+  
+            console.log(error);
+          });
+      }
     }
-  }, []);
+  }, [isFocused]);
 
   useEffect(() => {
     if (pizzaArray.length > 0) {

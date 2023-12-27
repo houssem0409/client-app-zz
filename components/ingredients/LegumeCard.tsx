@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Image, ActivityIndicator } from "react-native";
 
 import { Dimensions } from "react-native";
-import { getIngrediantImage } from "../../utils";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
@@ -13,6 +12,7 @@ import PlusImg from "./../../assets/PlusIconVegetables.svg";
 import { Store } from "redux";
 import Topping from "../../utils/interfaces/Topping";
 import { getIngredientIconImages } from "../../services/Ingrediant.service";
+import FastImage from "react-native-fast-image";
 
 interface Props {
   props: Topping;
@@ -23,6 +23,7 @@ interface Props {
 const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
   const store = useStore() as Store;
   const [icon, setIcon] = useState();
+  const [loadingImage, setLoadingImage] = useState(false);
   const doDecrease = (): void => {
     try {
       clickedCheese.quantity = clickedCheese.quantity - 1;
@@ -128,6 +129,41 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
             right: 5,
           }}
         >
+          {loadingImage && (
+            <View
+              style={{
+                position: "absolute",
+                zIndex: 2,
+                height: "80%",
+                width: "100%",
+              }}
+            >
+              <ActivityIndicator
+                size="large"
+                color="#159B7B" // Set the color you want for the loader
+                style={{
+                  height: "90%",
+                  width: "100%",
+                }}
+              />
+            </View>
+          )}
+          <FastImage
+            style={{ width: "100%", height: 85 }}
+            source={{
+              uri: `data:image/png;base64,${icon}`,
+              priority: FastImage.priority.normal,
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+            onLoadStart={() => {
+              console.log("load image");
+              setLoadingImage(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingImage(false);
+            }}
+            onError={() => console.log("errror image")}
+          />
           {/* <Image
             style={{
               height: "100%",
@@ -136,18 +172,8 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
               zIndex: 3,
               alignSelf: "flex-end",
             }}
-            source={getIngrediantImage(props.toppingName)}
-          /> */}
-          <Image
-            style={{
-              height: "100%",
-              width: "100%",
-              resizeMode: "contain",
-              zIndex: 3,
-              alignSelf: "flex-end",
-            }}
             source={{ uri: `data:image/png;base64,${icon}` }}
-          />
+          /> */}
         </View>
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (

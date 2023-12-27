@@ -2,14 +2,10 @@ import { ScrollView, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-import {
-  deliveryFeesCalculate,
-  totalPrice,
-  totalPriceInBasket,
-} from "../../utils";
+import { deliveryFeesCalculate, totalPriceInBasket } from "../../utils";
 import PanierItem from "./PanierItem";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
-import React, { useEffect } from "react";
+import React from "react";
 import Pizza from "../../utils/interfaces/Pizza";
 import ExtraLine from "./ExtraLine";
 import { useSelector } from "react-redux";
@@ -31,18 +27,11 @@ const PanierContentCard = ({
   );
 
   return (
-    <View
-      style={{
-        height: "100%",
-        width: "100%",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
+    <View style={styles.container}>
       <ScrollView
         testID="items-wrapper-id"
         showsVerticalScrollIndicator={false}
-        style={{ height: "18%" }}
+        style={styles.scrollviewStyle}
       >
         <>
           {ProductListState.length ? (
@@ -56,22 +45,11 @@ const PanierContentCard = ({
           )}
         </>
         {extraStateList.length > 0 ? (
-          <View
-            style={{
-              height: 30,
-              justifyContent: "center",
-              paddingHorizontal: 15,
-            }}
-          >
-            <View
-              style={{
-                width: "80%",
-                alignSelf: "center",
-                height: 1.5,
-                backgroundColor: "#e2e2e2e2",
-              }}
-            />
-            <AppText fontSize={16} fontWeight={600}>Extra :</AppText>
+          <View style={styles.extraListStyle}>
+            <View style={styles.extraTitle} />
+            <AppText fontSize={16} fontWeight={600}>
+              Extra :
+            </AppText>
           </View>
         ) : (
           <></>
@@ -100,18 +78,8 @@ const PanierContentCard = ({
           </AppText>
 
           {Boolean(deliveryDistance) ? (
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "center",
-              }}
-            >
-              <View
-                style={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
+            <View style={styles.deliveryFeesContainer}>
+              <View style={styles.deliveryFeesContent}>
                 <AppText fontSize={16} fontWeight={600}>
                   {deliveryFeesCalculate(deliveryDistance)}
                   <AppText fontSize={12} fontWeight={500}>
@@ -128,18 +96,8 @@ const PanierContentCard = ({
               </AppText>
             </View>
           ) : (
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "center",
-              }}
-            >
-              <View
-                style={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
+            <View style={styles.noDeliveryFeesContainer}>
+              <View style={styles.noDeliveryFeesContent}>
                 <AppText fontSize={16} fontWeight={600}>
                   -
                   <AppText fontSize={12} fontWeight={500}>
@@ -160,30 +118,13 @@ const PanierContentCard = ({
       ) : (
         <></>
       )}
-      <View
-        style={{
-          height: 0,
-          width: "100%",
-          backgroundColor: "#707070",
-          borderRadius: 0.4,
-          borderStyle: "solid",
-          borderColor: "#707070",
-          borderWidth: 0.5,
-          alignSelf: "center",
-          marginTop: 10,
-        }}
-      ></View>
+      <View style={styles.verticalLine} />
       <View style={styles.ViewTotal}>
         <AppText fontWeight={600} fontSize={16} testID="total">
           Totale
         </AppText>
-        <View style={{ flexDirection: "row", justifyContent: "space-evenly" }}>
-          <View
-            style={{
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
+        <View style={styles.totalContainer}>
+          <View style={styles.totalContent}>
             {sellingType == "delivery" ? (
               <AppText fontSize={16} fontWeight={600}>
                 {
@@ -273,6 +214,61 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 2,
     borderColor: "black",
+  },
+  container: {
+    height: "100%",
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  scrollviewStyle: {
+    height: "18%",
+  },
+  extraListStyle: {
+    height: 30,
+    justifyContent: "center",
+    paddingHorizontal: 15,
+  },
+  extraTitle: {
+    width: "80%",
+    alignSelf: "center",
+    height: 1.5,
+    backgroundColor: "#e2e2e2e2",
+  },
+  deliveryFeesContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  deliveryFeesContent: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  verticalLine: {
+    height: 0,
+    width: "100%",
+    backgroundColor: "#707070",
+    borderRadius: 0.4,
+    borderStyle: "solid",
+    borderColor: "#707070",
+    borderWidth: 0.5,
+    alignSelf: "center",
+    marginTop: 10,
+  },
+  totalContainer: {
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+  },
+  totalContent: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  noDeliveryFeesContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  noDeliveryFeesContent: {
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 export default PanierContentCard;

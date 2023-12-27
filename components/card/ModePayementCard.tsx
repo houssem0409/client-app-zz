@@ -1,5 +1,5 @@
 import AppText from "../Buttons/AppText";
-import React, { useEffect, useState } from "react";
+import React  from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";

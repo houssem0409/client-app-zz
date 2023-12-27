@@ -55,6 +55,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     bottomSheetRef.current.snapToIndex(index);
   };
   const doGetAllStores = () => {
+    console.log("inside store screen!!!");
+    
     setLoading(true);
     getAllStores()
       .then((response) => {

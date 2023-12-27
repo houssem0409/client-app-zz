@@ -142,6 +142,8 @@ export const getAllIngredientsUrls = (): Promise<DataFromFetchType> => {
   })
     .then((response: Response) => {
       clearTimeout(timeoutId); // Clear the timeout since the request was successful
+      console.log("toppings urls");
+      
       return response.json();
     })
     .catch((error: Error) => {

@@ -84,6 +84,8 @@ export const getAllStores = (): Promise<DataFromFetchType> => {
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
+      console.log("response get all stores ****!");
+      
       return response.json();
     })
     .catch(handleFetchError);

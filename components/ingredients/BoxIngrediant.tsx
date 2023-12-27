@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Image, ActivityIndicator } from "react-native";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
@@ -10,9 +10,9 @@ import { Dimensions } from "react-native";
 const windowWidth = Dimensions.get("window").width;
 const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
-import { getIngrediantImage } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
 import { getIngredientIconImages } from "../../services/Ingrediant.service";
+import FastImage from "react-native-fast-image";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -22,6 +22,8 @@ interface CProps {
 
 const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   const store = useStore() as Store;
+  const [loadingImage, setLoadingImage] = useState(false);
+
   const [icon, setIcon] = useState();
   const doDecrease = () => {
     try {
@@ -72,7 +74,6 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   useEffect(() => {
     doGetIngredientIconImages();
   }, []);
-
 
   return (
     <View>
@@ -129,8 +130,42 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             right: 5,
           }}
         >
-      
-          <Image
+          {loadingImage && (
+            <View
+              style={{
+                position: "absolute",
+                zIndex: 2,
+                height: "80%",
+                width: "100%",
+              }}
+            >
+              <ActivityIndicator
+                size="large"
+                color="#159B7B" // Set the color you want for the loader
+                style={{
+                  height: "90%",
+                  width: "100%",
+                }}
+              />
+            </View>
+          )}
+          <FastImage
+            style={{ width: "100%", height: 85 }}
+            source={{
+              uri: `data:image/png;base64,${icon}`,
+              priority: FastImage.priority.normal,
+            }}
+            resizeMode={FastImage.resizeMode.contain}
+            onLoadStart={() => {
+              console.log("load image");
+              setLoadingImage(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingImage(false);
+            }}
+            onError={() => console.log("errror image")}
+          />
+          {/* <Image
             style={{
               height: "100%",
               width: "100%",
@@ -139,7 +174,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               alignSelf: "flex-end",
             }}
             source={{ uri: `data:image/png;base64,${icon}` }}
-          />
+          /> */}
         </View>
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (

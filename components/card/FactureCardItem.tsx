@@ -1,4 +1,4 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Pizza from "../../utils/interfaces/Pizza";
 import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";

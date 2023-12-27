@@ -11,8 +11,6 @@ import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { Animated } from "react-native";
-import * as Permissions from "react-native-permissions";
 import { Alert } from "react-native";
 import Geolocation from "react-native-geolocation-service";
 
@@ -187,6 +185,8 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
     // requestGPSPermission()
     checkLocationServices()
     if (Boolean(stateStatus)) {
+      console.log("doGetProfileInfo in header ");
+      
       doGetProfileInfo();
     }
   }, []);
@@ -683,6 +683,4 @@ const styles = StyleSheet.create({
   },
 });
 export default HomeHead;
-function setErrorMsg(arg0: string) {
-  throw new Error("Function not implemented.");
-}
+

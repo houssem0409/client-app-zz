@@ -85,7 +85,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   const stateStatus = useSelector(
     (state: Storage) => state.entities.accountStatusSlice.status
   );
-  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+  let sold = useSelector((state: Storage) => state?.entities?.walletSlice?.sold);
 
   const gettWalletSolde = async (): Promise<void> => {
     setLoadingMoney(true);
@@ -206,7 +206,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                             </AppText>
                           ) : (
                             <AppText fontSize={16} fontWeight={600}>
-                              {convertToShortNumber(sold).split(".")[0]}
+                              {convertToShortNumber(sold)?.split(".")[0]}
                               <AppText fontSize={12} fontWeight={500}>
                                 ,
                                 {convertToShortNumber(sold)
@@ -602,7 +602,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "row",
-    // justifyContent: "space-evenly",
     alignItems: "center",
     height: "100%",
     width: "100%",

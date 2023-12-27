@@ -49,29 +49,16 @@ const PanierItem = ({ prod }: CProd) => {
     setProductQuantity(prod.quantity);
   }, []);
 
-  const deleteOneItem = (productToFind) => {
+  const deleteOneItem = () => {
     setDeleteOneItemModal(true);
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>
+    <View>
+      <View>
         <View style={styles.pizzaDescription}>
-          <View
-            style={{
-              alignItems: "center",
-              justifyContent: "flex-start",
-              paddingVertical: 5,
-            }}
-          >
-            <View
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                width: "100%",
-                justifyContent: "flex-start",
-              }}
-            >
+          <View style={styles.pizzaNameAndDescriptionContainer}>
+            <View style={styles.pizzaNameContainer}>
               {prod?.name.substring(4) == "Custum" ? (
                 <AppText fontWeight={600} fontSize={18}>
                   Pizza Personaliser
@@ -82,15 +69,7 @@ const PanierItem = ({ prod }: CProd) => {
                 </AppText>
               )}
             </View>
-            <View
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                width: "100%",
-                justifyContent: "flex-start",
-                marginTop: 5,
-              }}
-            >
+            <View style={styles.pizzaDescriptionContainer}>
               <AppText
                 fontWeight={400}
                 fontSize={16}
@@ -101,19 +80,9 @@ const PanierItem = ({ prod }: CProd) => {
             </View>
           </View>
 
-          <View
-            style={{
-              width: "50%",
-              justifyContent: "flex-end",
-            }}
-          >
-            <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
-              <View
-                style={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
+          <View style={styles.pizzaDetailContainer}>
+            <View style={styles.pizzaSoldContainer}>
+              <View style={styles.pizzaSoldContent}>
                 <AppText fontSize={16} fontWeight={600}>
                   {OnepizzaZZPriceCaluculate(prod).split(".")[0]}
                   <AppText fontSize={12} fontWeight={500}>
@@ -150,17 +119,8 @@ const PanierItem = ({ prod }: CProd) => {
                 <PlusImg onPress={() => doIncreaseQuantity()} />
               </View>
               <Pressable
-                style={{
-                  height: 30,
-                  width: 30,
-                  borderRadius: 500,
-                  backgroundColor: "#F6F2DD",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  marginLeft: 10,
-                  marginVertical: 5,
-                }}
-                onPress={() => deleteOneItem(prod)}
+                style={styles.trashBtnStyle}
+                onPress={() => deleteOneItem()}
               >
                 <TrashIcon />
               </Pressable>
@@ -228,6 +188,46 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "700",
     marginHorizontal: 10,
+  },
+  pizzaNameAndDescriptionContainer: {
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingVertical: 5,
+  },
+  pizzaNameContainer: {
+    display: "flex",
+    flexDirection: "row",
+    width: "100%",
+    justifyContent: "flex-start",
+  },
+  pizzaDescriptionContainer: {
+    display: "flex",
+    flexDirection: "row",
+    width: "100%",
+    justifyContent: "flex-start",
+    marginTop: 5,
+  },
+  pizzaDetailContainer: {
+    width: "50%",
+    justifyContent: "flex-end",
+  },
+  pizzaSoldContainer: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+  pizzaSoldContent: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  trashBtnStyle: {
+    height: 30,
+    width: 30,
+    borderRadius: 500,
+    backgroundColor: "#F6F2DD",
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 10,
+    marginVertical: 5,
   },
 });
 

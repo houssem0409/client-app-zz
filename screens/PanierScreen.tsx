@@ -97,6 +97,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const stateProducts = useSelector(
     (state: Storage) => state.entities.orderSlice.product
   );
+  const [loadingPayement, setLoadingPayement] = useState(false);
   const [errorZone, setErrorZone] = useState<boolean>(false);
   const currentStore = useSelector(
     (state: Storage) => state.entities.storeSlice.store
@@ -269,8 +270,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state.entities.locationSlice
   );
 
-  const currentAddress = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+  let currentAddressLatitude = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address?.latitude
+  );
+  let currentAddressLongtitude = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address?.longtitude
   );
   const addressStor = useSelector(
     (state: Storage) => state.entities.addressSlice.address
@@ -329,26 +333,21 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   }
 
   useEffect(() => {
-    if (Boolean(statusUser)) {
-      doGetProfileInfo();
-      doGetLocation();
-      gettWalletSolde();
-      getTheNearestStore();
-    }
+    if (isFocused) {
+      if (Boolean(statusUser)) {
+        doGetLocation();
+        gettWalletSolde();
+        getTheNearestStore();
+      }
 
-    return () => {
-      setTimeout(() => {
-        setPayementSuccess(false);
-      }, 2000);
-    };
-  }, [isFocused]);
-
-  useEffect(() => {
-    if (Boolean(statusUser)) {
-      doGetLocation();
-      getTheNearestStore();
+      return () => {
+        setTimeout(() => {
+          setPayementSuccess(false);
+        }, 2000);
+      };
     }
-  }, [currentAddress, isFocused]);
+  }, [currentAddressLongtitude, currentAddressLatitude, isFocused]);
+
 
   const viderPanierAction = () => {
     setEmptyBasketModal(true);
@@ -388,16 +387,21 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       setErrorZone(true);
       return;
     }
+
+    setLoadingPayement(true);
+
     const token = await getFromSecureStorage("token");
+    const phone = await getFromSecureStorage("phoneNumber");
+
     addOrder(
       {
         order: {
           Client: {
             FullName:
-              typeof profileInfo?.FullName != "undefined"
+              Boolean(profileInfo?.FullName)
                 ? profileInfo?.FullName
                 : "client",
-            phoneNumber: profileInfo?.phoneNumber,
+            phoneNumber: phone,
             address: {
               name: Boolean(addressStore?.name)
                 ? addressStore?.name
@@ -443,9 +447,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       token
     )
       .then((response) => {
+        setLoadingPayement(false);
+
         if (!response?.success && response.status == 500) {
           setScreenRedirection("RootPanierCycle");
-
           setNetworkError(true);
           return;
         }
@@ -486,6 +491,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoadingPayement(false);
+
         console.log(error);
       });
   };
@@ -700,45 +707,58 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                               height: "35%",
                             }}
                           >
-                            <AppButton
-                              disabled={
-                                checkIfActive(activeStores) ? true : false
-                              }
-                              onPress={() => payer()}
-                              title={"Passer la commande"}
-                              color={themeColors.primaryColor}
-                              textColor={
-                                (sellingType != "delivery" &&
-                                  totalPricePickup(stateProducts) > sold) ||
-                                checkIfActive(activeStores)
-                                  ? "#AAAAAA"
-                                  : "#CC4242"
-                              }
-                              fontSize={16}
-                              fontWeigth={600}
-                              style={[
-                                totalPricePickup(stateProducts) > sold
-                                  ? {}
-                                  : {},
-                                styles.nextbtn,
-                              ]}
-                              width="49%"
-                            />
-                             {checkIfActive(activeStores) ? (
-
-                            <AppText
-                              style={{
-                                width: "100%",
-                                textAlign: "center",
-                                marginTop: 3,
-                              }}
-                              color="#CA4141"
-                            >
-                              Aucun store n'est disponible{" "}
-                            </AppText>
-                             ) : (
-                                <></>
-                             )}
+                            {loadingPayement ? (
+                              <AnimatedLottieView
+                                source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                                autoPlay
+                                loop
+                                style={{
+                                  alignSelf: "center",
+                                  width: "100%",
+                                  height: "50%",
+                                  justifyContent: "center",
+                                }}
+                              />
+                            ) : (
+                              <AppButton
+                                disabled={
+                                  checkIfActive(activeStores) ? true : false
+                                }
+                                onPress={() => payer()}
+                                title={"Passer la commande"}
+                                color={themeColors.primaryColor}
+                                textColor={
+                                  (sellingType != "delivery" &&
+                                    totalPricePickup(stateProducts) > sold) ||
+                                  checkIfActive(activeStores)
+                                    ? "#AAAAAA"
+                                    : "#CC4242"
+                                }
+                                fontSize={16}
+                                fontWeigth={600}
+                                style={[
+                                  totalPricePickup(stateProducts) > sold
+                                    ? {}
+                                    : {},
+                                  styles.nextbtn,
+                                ]}
+                                width="49%"
+                              />
+                            )}
+                            {checkIfActive(activeStores) ? (
+                              <AppText
+                                style={{
+                                  width: "100%",
+                                  textAlign: "center",
+                                  marginTop: 3,
+                                }}
+                                color="#CA4141"
+                              >
+                                Aucun store n'est disponible{" "}
+                              </AppText>
+                            ) : (
+                              <></>
+                            )}
                           </View>
                         </View>
                       </LinearGradient>

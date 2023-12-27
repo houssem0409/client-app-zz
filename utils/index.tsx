@@ -203,99 +203,99 @@ export function pizzaCompositionData(prod: any) {
   return "No Ingredients";
 }
 
-export const getExtraImage = (Name: any) => {
-  switch (Name) {
-    case "Eau minérale 1.5L":
-      return require("./../assets/eau.png");
-    case "Coca Cola 0.5L":
-      return require("./../assets/coca.png");
-    case "Frites":
-      return require("./../assets//frites.png");
-    case "Fanta 33CL":
-      return require("./../assets/fanta.png");
-    case "PZZ_Mexican":
-      return require("./../assets/mexicann.png");
-    case "PZZ_Pepperoni":
-      return require("./../assets/pepperoni.png");
-    case "PZZ_4Season":
-      return require("./../assets/four-season.png");
-    case "PZZ_Seafood":
-      return require("./../assets/seafood.png");
-    default:
-      return require("./../assets/frites.png");
-  }
-};
-export const getpizzaImageDetail = (pizzaName: any) => {
-  switch (pizzaName) {
-    case "PZZ_Start":
-      return require("./../assets/pizzaTopping.png");
-    case "PZZ_Tuna":
-      return require("./../assets/pizza-details/tuna.png");
-    case "PZZ_Margherita":
-      return require("./../assets/pizza-details/margarita.png");
-    case "PZZ_Vegetarian":
-      return require("./../assets/pizza-details/veggie.png");
-    case "PZZ_Mexican":
-      return require("./../assets/pizza-details/mexican.png");
-    case "PZZ_Pepperoni":
-      return require("./../assets/pizza-details/pepperoni.png");
-    case "PZZ_4Season":
-      return require("./../assets/pizza-details/4seasons.png");
-    case "PZZ_Seafood":
-      return require("./../assets/pizza-details/seafoodDetail.png");
-    default:
-      return require("./../assets/tuna.png");
-  }
-};
+// export const getExtraImage = (Name: any) => {
+//   switch (Name) {
+//     case "Eau minérale 1.5L":
+//       return require("./../assets/eau.png");
+//     case "Coca Cola 0.5L":
+//       return require("./../assets/coca.png");
+//     case "Frites":
+//       return require("./../assets//frites.png");
+//     case "Fanta 33CL":
+//       return require("./../assets/fanta.png");
+//     case "PZZ_Mexican":
+//       return require("./../assets/mexicann.png");
+//     case "PZZ_Pepperoni":
+//       return require("./../assets/pepperoni.png");
+//     case "PZZ_4Season":
+//       return require("./../assets/four-season.png");
+//     case "PZZ_Seafood":
+//       return require("./../assets/seafood.png");
+//     default:
+//       return require("./../assets/frites.png");
+//   }
+// };
+// export const getpizzaImageDetail = (pizzaName: any) => {
+//   switch (pizzaName) {
+//     case "PZZ_Start":
+//       return require("./../assets/pizzaTopping.png");
+//     case "PZZ_Tuna":
+//       return require("./../assets/pizza-details/tuna.png");
+//     case "PZZ_Margherita":
+//       return require("./../assets/pizza-details/margarita.png");
+//     case "PZZ_Vegetarian":
+//       return require("./../assets/pizza-details/veggie.png");
+//     case "PZZ_Mexican":
+//       return require("./../assets/pizza-details/mexican.png");
+//     case "PZZ_Pepperoni":
+//       return require("./../assets/pizza-details/pepperoni.png");
+//     case "PZZ_4Season":
+//       return require("./../assets/pizza-details/4seasons.png");
+//     case "PZZ_Seafood":
+//       return require("./../assets/pizza-details/seafoodDetail.png");
+//     default:
+//       return require("./../assets/tuna.png");
+//   }
+// };
 
-export const getIngrediantImage = (ingrediantName: any) => {
-  switch (ingrediantName) {
-    case "Basilic":
-      return require("./../assets/basilic.png");
-    case "Carotte":
-      return require("./../assets/Carotte.png");
-    case "Poulpe":
-      return require("./../assets//Poulpe.png");
-    case "Thon":
-      return require("./../assets/thone.png");
-    case "Gruyère":
-      return require("./../assets/gruyéreCup.png");
-    case "Pepperoni":
-      return require("./../assets/peperoni.png");
-    case "Brie de Meaux":
-      return require("./../assets/briedemeaux.png");
-    case "Poivre":
-      return require("./../assets/Poivre.png");
-    case "Champinion":
-      return require("./../assets/Champinion.png");
-    case "Chawarma":
-      return require("./../assets/Chawarma.png");
-    case "escalope":
-      return require("./../assets/scalope.png");
-    case "Cordon Blue":
-      return require("./../assets/Cordon.png");
-    case "escalope panée":
-      return require("./../assets/Panée.png");
-    case "Onion":
-      return require("./../assets/onion.png");
-    case "Bleu d'Auvergne":
-      return require("./../assets/bleudauvergne.png");
-    case "olive":
-      return require("./../assets/olive.png");
-    case "viande hachée":
-      return require("./../assets/viande-hachée.png");
-    case "moule":
-      return require("./../assets/moule.png");
-    case "Shrimp":
-      return require("./../assets/shrimp.png");
-    case "Tomate":
-      return require("./../assets/tomato.png");
-    case "Munster":
-      return require("./../assets/munsterr.png");
-    default:
-      return require("./../assets/Basillic.png");
-  }
-};
+// export const getIngrediantImage = (ingrediantName: any) => {
+//   switch (ingrediantName) {
+//     case "Basilic":
+//       return require("./../assets/basilic.png");
+//     case "Carotte":
+//       return require("./../assets/Carotte.png");
+//     case "Poulpe":
+//       return require("./../assets//Poulpe.png");
+//     case "Thon":
+//       return require("./../assets/thone.png");
+//     case "Gruyère":
+//       return require("./../assets/gruyéreCup.png");
+//     case "Pepperoni":
+//       return require("./../assets/peperoni.png");
+//     case "Brie de Meaux":
+//       return require("./../assets/briedemeaux.png");
+//     case "Poivre":
+//       return require("./../assets/Poivre.png");
+//     case "Champinion":
+//       return require("./../assets/Champinion.png");
+//     case "Chawarma":
+//       return require("./../assets/Chawarma.png");
+//     case "escalope":
+//       return require("./../assets/scalope.png");
+//     case "Cordon Blue":
+//       return require("./../assets/Cordon.png");
+//     case "escalope panée":
+//       return require("./../assets/Panée.png");
+//     case "Onion":
+//       return require("./../assets/onion.png");
+//     case "Bleu d'Auvergne":
+//       return require("./../assets/bleudauvergne.png");
+//     case "olive":
+//       return require("./../assets/olive.png");
+//     case "viande hachée":
+//       return require("./../assets/viande-hachée.png");
+//     case "moule":
+//       return require("./../assets/moule.png");
+//     case "Shrimp":
+//       return require("./../assets/shrimp.png");
+//     case "Tomate":
+//       return require("./../assets/tomato.png");
+//     case "Munster":
+//       return require("./../assets/munsterr.png");
+//     default:
+//       return require("./../assets/Basillic.png");
+//   }
+// };
 
 export const isAuthenticated = async () => {
   const phone = await getFromSecureStorage("phoneNumber");

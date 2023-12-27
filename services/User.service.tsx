@@ -206,6 +206,8 @@ export const getProfileInfo = (
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
+      console.log("res get profile info inside !! ***");
+      
       return response.json();
     })
     .catch(handleFetchError);

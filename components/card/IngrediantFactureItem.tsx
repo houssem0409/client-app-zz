@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { View, StyleSheet } from "react-native";
 import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 
@@ -7,25 +7,13 @@ interface CIng {
 }
 const IngrediantFactureItem = ({ ing }: CIng) => {
   return (
-    <View
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "space-between",
-        marginHorizontal: 20,
-      }}
-    >
+    <View style={styles.container}>
       <AppText testID="count-name-test-id" fontSize={18} fontWeight={400}>
         {ing?.quantity} X {ing?.toppingName}
       </AppText>
       {ing?.price.toString().includes(".") ? (
-        <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
-          <View
-            style={{
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
+        <View style={styles.wrapper}>
+          <View style={styles.soldContainer}>
             <AppText fontSize={16} fontWeight={600}>
               {ing?.price.toFixed(3).split(".")[0]}
               <AppText fontSize={12} fontWeight={500}>
@@ -42,7 +30,7 @@ const IngrediantFactureItem = ({ ing }: CIng) => {
           </AppText>
         </View>
       ) : (
-        <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+        <View style={styles.wrapper}>
           <View
             style={{
               justifyContent: "center",
@@ -68,5 +56,21 @@ const IngrediantFactureItem = ({ ing }: CIng) => {
     </View>
   );
 };
+const styles = StyleSheet.create({
+  container: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginHorizontal: 20,
+  },
+  wrapper: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+  soldContainer: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
 
 export default IngrediantFactureItem;

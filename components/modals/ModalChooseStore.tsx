@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, ScrollView } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import { useSelector } from "react-redux";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 import LocationPin from "react-native-vector-icons/MaterialIcons";
 
@@ -38,6 +37,8 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
   const [loading, setLoading] = useState(false);
 
   const doGetAllStores = () => {
+    console.log("inside modal chose store !!!");
+    
     setLoading(true);
     getAllStores()
       .then((response) => {
@@ -132,7 +133,6 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
                   <View testID="Stores-container-test-id" key={index}>
                     <CardStore
                       currentStore={currentStore}
-                      // setInitialRegionMap={setModelHiddenAddress}
                       setModalHiden={setModelHiddenAddress}
                     />
                   </View>

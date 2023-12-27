@@ -30,7 +30,7 @@ interface address {
   id?: string;
 }
 
-const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
+const ValidateAddress = ({ setModelHiddenAddress }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInfo, setShowModalInfo] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<address>();
@@ -69,6 +69,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
+    console.log("doGetProfileInfo inside validate address");
 
     getProfileInfo(phone, token)
       .then((response) => {
@@ -151,9 +152,11 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    if (Boolean(stateStatus)) {
-      doGetProfileInfo();
-      doGetLocation();
+    if (isFocused) {
+      if (Boolean(stateStatus)) {
+        doGetProfileInfo();
+        doGetLocation();
+      }
     }
   }, [isFocused]);
 
@@ -586,68 +589,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    display: "flex",
-    flexDirection: "row",
-    height: "100%",
-    width: "100%",
-    justifyContent: "space-around",
-  },
-  circle: {
-    width: 35,
-    height: 35,
-    borderRadius: 18,
-  },
-
-  addressView: {
-    height: "80%",
-    width: "55%",
-    display: "flex",
-    flexDirection: "row",
-    alignSelf: "center",
-  },
-  editView: {
-    display: "flex",
-    flexDirection: "row",
-    width: "20%",
-    justifyContent: "center",
-    height: "100%",
-  },
-
-  pizzaView: {
-    height: 40,
-    width: 40,
-    justifyContent: "center",
-    borderRadius: 50,
-    display: "flex",
-    alignSelf: "flex-start",
-    padding: 3,
-  },
-
-  verticaleLine: {
-    height: "100%",
-    width: 1,
-    backgroundColor: "#909090",
-  },
-  title: {
-    fontSize: 10,
-    fontWeight: "700",
-    lineHeight: 16,
-    fontStyle: "normal",
-    color: "black",
-  },
-  paragraphe: {
-    fontSize: 10,
-    fontWeight: "400",
-  },
-  textView: {
-    justifyContent: "center",
-    alignSelf: "center",
-    marginLeft: 10,
-  },
-  pencilView: {
-    alignSelf: "center",
-  },
   guestCase: {
     display: "flex",
     flexDirection: "row",

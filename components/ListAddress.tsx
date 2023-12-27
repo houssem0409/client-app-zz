@@ -11,7 +11,7 @@ interface props {
   setModelHiddenAddAddress: (args: boolean) => void;
   doDeleteAddress: (args: string) => void;
   doUpdateStatusAddress: (args: string) => void;
-  doDeleteSelectedAddress: () => void;
+  doDeleteSelectedAddress: (args : any) => void;
 }
 
 const ListAddress = ({

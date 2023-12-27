@@ -31,6 +31,8 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
+    console.log("inside profile screen !!!");
+    
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
     setLoading(true);
@@ -66,7 +68,9 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   }, []);
 
   useEffect(() => {
-    doGetProfileInfo();
+    if (isFocused) {
+      doGetProfileInfo();
+    }
   }, [isFocused]);
 
   return (

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 
 import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
@@ -19,7 +20,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
   const [loading, setLoading] = useState(false);
-
+  const isFocused = useIsFocused();
   const doGetListCheese = () => {
     if (newListCheese.length > 0) {
       getQuantityFromStore(state, newListCheese);
@@ -82,8 +83,10 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   };
 
   useEffect(() => {
-    doGetListCheese();
-  }, [state]);
+    if (isFocused) {
+      doGetListCheese();
+    }
+  }, [state, isFocused]);
   const scrollViewRef = React.useRef(null);
   const onPressBox = (index) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });

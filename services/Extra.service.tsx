@@ -62,6 +62,8 @@ export const getExtraCatalogue = (): Promise<DataFromFetchType> => {
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
+      console.log("extra catalogue");
+      
       return response.json();
     })
     .catch(handleFetchError);

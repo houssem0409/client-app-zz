@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal, Pressable, View } from "react-native";
+import { Modal, Pressable, View, StyleSheet } from "react-native";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
@@ -20,7 +20,7 @@ const ExtraLine = ({ ext }: any) => {
         payload: { item },
       });
     } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+      console.log("errorrrr --------", error);
     }
   };
 
@@ -31,7 +31,7 @@ const ExtraLine = ({ ext }: any) => {
         payload: { name: name },
       });
     } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+      console.log("errorrrr -------", error);
     }
   };
   const deleteExtra = () => {
@@ -40,23 +40,9 @@ const ExtraLine = ({ ext }: any) => {
 
   return (
     <View>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          paddingHorizontal: 15,
-          paddingVertical: 10,
-        }}
-      >
-        <View
-          style={{
-            width: "60%",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            paddingRight: 10,
-          }}
-        >
-          <View style={{ width: "60%" }}>
+      <View style={styles.extraLineContainer}>
+        <View style={styles.extraNameContainer}>
+          <View style={styles.extraNameTxtWrapper}>
             <AppText
               style={{ lineHeight: 24, textAlign: "left" }}
               numberOfLines={1}
@@ -66,71 +52,28 @@ const ExtraLine = ({ ext }: any) => {
               {ext?.name}
             </AppText>
           </View>
-          <View>
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "center",
-              }}
-            >
-              <View
-                style={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <AppText fontSize={16} fontWeight={600}>
-                  {ext.price}
-                  <AppText fontSize={12} fontWeight={500}>
-                    , 000
-                  </AppText>
+          <View style={styles.priceContainer}>
+            <View style={styles.priceWrapper}>
+              <AppText fontSize={16} fontWeight={600}>
+                {ext.price}
+                <AppText fontSize={12} fontWeight={500}>
+                  , 000
                 </AppText>
-              </View>
-              <AppText
-                fontSize={10}
-                fontWeight={600}
-                style={{ alignSelf: "flex-start" }}
-              >
-                DT
               </AppText>
             </View>
+            <AppText
+              fontSize={10}
+              fontWeight={600}
+              style={{ alignSelf: "flex-start" }}
+            >
+              DT
+            </AppText>
           </View>
         </View>
-        <View
-          style={{
-            width: "40%",
-            justifyContent: "flex-end",
-            alignItems: "flex-end",
-            paddingRight: 15,
-          }}
-        >
-          <View
-            style={{
-              width: "100%",
-              justifyContent: "flex-end",
-              height: 30,
-              alignItems: "flex-end",
-              paddingRight: 5,
-            }}
-          >
-            <View
-              style={{
-                width: "50%",
-                height: 30,
-                flexDirection: "row",
-
-                justifyContent: "flex-end",
-              }}
-            >
-              <View
-                style={{
-                  width: "80%",
-                  height: 30,
-                  flexDirection: "row",
-                  justifyContent: "flex-end",
-                  marginRight: 10,
-                }}
-              >
+        <View style={styles.btnsWrapper}>
+          <View style={styles.btnsContainer}>
+            <View style={styles.btnsIncrease}>
+              <View style={styles.btnsIncreaseWrapper}>
                 <MinusImg
                   disabled={ext.quantity == 1 ? true : false}
                   onPress={() => doDecreaseQuantity(ext?.name)}
@@ -176,4 +119,56 @@ const ExtraLine = ({ ext }: any) => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  extraLineContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+  },
+  extraNameContainer: {
+    width: "60%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingRight: 10,
+  },
+  extraNameTxtWrapper: {
+    width: "60%",
+  },
+  priceContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  priceWrapper: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  btnsContainer: {
+    width: "100%",
+    justifyContent: "flex-end",
+    height: 30,
+    alignItems: "flex-end",
+    paddingRight: 5,
+  },
+  btnsWrapper: {
+    width: "40%",
+    justifyContent: "flex-end",
+    alignItems: "flex-end",
+    paddingRight: 15,
+  },
+  btnsIncrease: {
+    width: "50%",
+    height: 30,
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+  btnsIncreaseWrapper: {
+    width: "80%",
+    height: 30,
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    marginRight: 10,
+  },
+});
 export default ExtraLine;

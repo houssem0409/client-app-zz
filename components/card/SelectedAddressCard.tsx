@@ -30,11 +30,7 @@ const SelectedAddressCard = ({
 
   return (
     <Pressable style={styles.container} onPress={() => onPressAction()}>
-      <View
-        style={[
-          { alignSelf: "center", justifyContent: "flex-start", width: "85%" },
-        ]}
-      >
+      <View style={styles.addressNameContainer}>
         <AppText
           fontSize={14}
           color="#000000"
@@ -48,17 +44,7 @@ const SelectedAddressCard = ({
 
       {selectedAddressSelected ? (
         <Pressable
-          style={{
-            width: "15%",
-            justifyContent: "center",
-            alignItems: "center",
-            height: "100%",
-            backgroundColor: "#FFECEC",
-            borderTopRightRadius: 9,
-            borderBottomRightRadius: 9,
-            alignContent: "center",
-            paddingHorizontal: 15,
-          }}
+          style={styles.deleteBtn}
           onPress={() => doDeleteSelectedAddress(addr.id)}
         >
           <DeleteIcon style={{ alignSelf: "center" }} name="delete" size={24} />
@@ -81,6 +67,23 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     paddingLeft: 15,
     flexDirection: "row",
+  },
+
+  addressNameContainer: {
+    alignSelf: "center",
+    justifyContent: "flex-start",
+    width: "85%",
+  },
+  deleteBtn: {
+    width: "15%",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100%",
+    backgroundColor: "#FFECEC",
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+    alignContent: "center",
+    paddingHorizontal: 15,
   },
 });
 

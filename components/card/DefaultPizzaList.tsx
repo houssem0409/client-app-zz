@@ -1,4 +1,4 @@
-import { FlatList, Pressable, View } from "react-native";
+import { FlatList, Pressable, View, StyleSheet } from "react-native";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
 import React from "react";
@@ -21,7 +21,6 @@ const DefaultPizzaList = ({
   setModalHidden,
   setSelectedPizza,
   catalogue,
-  setHideTextFavoris,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
@@ -63,7 +62,7 @@ const DefaultPizzaList = ({
 
   const renderItem = ({ item }: ItemProp) => {
     return (
-      <View style={{ width: "80%", margin: 5 }}>
+      <View style={styles.itemContainer}>
         <Item item={item} />
       </View>
     );
@@ -71,11 +70,7 @@ const DefaultPizzaList = ({
   const Item = ({ item }: ItemProp) => {
     return (
       <Pressable
-        style={{
-          width: "100%",
-          paddingHorizontal: 5,
-          paddingVertical: 5,
-        }}
+        style={styles.Container}
         onPress={() => pizzaClick(item)}
         disabled={
           checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
@@ -88,11 +83,7 @@ const DefaultPizzaList = ({
             item?.name == "PZZ_Start"
               ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
-            {
-              height: WINDOW_HEIGHT * 0.192,
-              width: "100%",
-              borderRadius: 9,
-            },
+            styles.content,
             checkIfActive(activeStores) &&
             stateAccount.toUpperCase() != "BLOCKED"
               ? {}
@@ -115,24 +106,17 @@ const DefaultPizzaList = ({
       </Pressable>
     );
   };
-  const handleScroll = (event) => {
-    if (event.nativeEvent.contentOffset.y === 0) {
-      setHideTextFavoris(false);
-    } else {
-      setHideTextFavoris(true);
-    }
-  };
+
   return (
     <View
       style={[
         checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
           ? { opacity: 0.5 }
           : {},
-        { flex: 1, paddingHorizontal: 5 },
+        styles.flatListContainer,
       ]}
     >
       <FlatList
-        onScroll={handleScroll}
         showsVerticalScrollIndicator={false}
         data={catalogue}
         renderItem={renderItem}
@@ -141,14 +125,36 @@ const DefaultPizzaList = ({
         ListHeaderComponent={() => {
           return <View></View>;
         }}
-        columnWrapperStyle={{
-          flex: 1,
-          width: "58%",
-          height: "70%",
-        }}
+        columnWrapperStyle={styles.ColumnWrapperStyle}
+      
       />
     </View>
   );
 };
+const styles = StyleSheet.create({
+  Container: {
+    width: "100%",
+    paddingHorizontal: 5,
+    paddingVertical: 5,
+  },
+  content: {
+    height: WINDOW_HEIGHT * 0.192,
+    width: "100%",
+    borderRadius: 9,
+  },
+  flatListContainer: {
+    flex: 1,
+    paddingHorizontal: 5,
+  },
+  ColumnWrapperStyle: {
+    flex: 1,
+    width: "58%",
+    height: "70%",
+  },
+  itemContainer: {
+    width: "80%",
+    margin: 5,
+  },
+});
 
 export default DefaultPizzaList;

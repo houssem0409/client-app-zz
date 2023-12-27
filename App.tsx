@@ -39,7 +39,6 @@ import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
 import SplashScreenComponent from "./components/SplashScreen";
-import { getAllStores } from "./services/Store.service";
 
 /**revert changes */
 export default function App() {

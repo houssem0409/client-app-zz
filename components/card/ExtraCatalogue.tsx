@@ -1,4 +1,4 @@
-import { FlatList, Pressable, View } from "react-native";
+import { FlatList, Pressable, View, StyleSheet } from "react-native";
 import Pizza from "../../utils/interfaces/Pizza";
 import React from "react";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
@@ -17,28 +17,8 @@ interface props {
   startAnimation?: any;
   setCatalogueType?: any;
 }
-const data = [
-  { id: "0000", name: "Frites", price: 4 },
-  { id: "0001", name: "Coca Cola 0.5L", price: 2 },
-  { id: "0002", name: "Eau minérale 1.5L", price: 2 },
-  { id: "0011", name: "Fanta 33CL", price: 2 },
-  { id: "0003", name: "Frites", price: 4 },
-  { id: "0004", name: "Coca Cola 0.5L", price: 2 },
-  { id: "0004", name: "Eau minérale 1.5L", price: 2 },
-  { id: "0005", name: "Frites", price: 4 },
-  { id: "0006", name: "Coca Cola 0.5L", price: 2 },
-  { id: "0007", name: "Eau minérale 1.5L", price: 2 },
-  { id: "0008", name: "Frites", price: 4 },
-  { id: "0009", name: "Coca Cola 0.5L", price: 2 },
-  { id: "0010", name: "Eau minérale 1.5L", price: 2 },
-];
 
-const ExtraCatalogue = ({
-  catalogue,
-  setHideTextFavoris,
-  startAnimation,
-  setCatalogueType,
-}: props) => {
+const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
   const store = useStore() as Store;
   const activeStores = useSelector(
     (state: Storage) => state.entities.activeStoresSlice.activeStores
@@ -54,13 +34,13 @@ const ExtraCatalogue = ({
         payload: { item },
       });
     } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+      console.log("errorrrr ----------", error);
     }
   };
 
   const renderItem = ({ item }: ItemProp) => {
     return (
-      <View style={{ width: "80%", margin: 5 }}>
+      <View style={styles.renderItemContainer}>
         <Item item={item} />
       </View>
     );
@@ -69,7 +49,7 @@ const ExtraCatalogue = ({
   const Item = ({ item }: ItemProp) => {
     return (
       <Pressable
-        style={{ width: "100%", paddingHorizontal: 5, paddingVertical: 5 }}
+        style={styles.itemContainer}
         onPress={() => addExtra(item)}
         disabled={
           checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
@@ -142,14 +122,33 @@ const ExtraCatalogue = ({
         ListHeaderComponent={() => {
           return <View></View>;
         }}
-        columnWrapperStyle={{
-          flex: 1,
-          width: "38%",
-          height: "70%",
-        }}
+        columnWrapperStyle={styles.ColumnWrapperStyle}
       />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  Container: {
+    width: "100%",
+    paddingHorizontal: 5,
+    paddingVertical: 5,
+  },
+
+  ColumnWrapperStyle: {
+    flex: 1,
+    width: "38%",
+    height: "70%",
+  },
+  renderItemContainer: {
+    width: "80%",
+    margin: 5,
+  },
+  itemContainer: {
+    width: "100%",
+    paddingHorizontal: 5,
+    paddingVertical: 5,
+  },
+});
 
 export default ExtraCatalogue;

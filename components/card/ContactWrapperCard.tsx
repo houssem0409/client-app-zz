@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import IconCall from "react-native-vector-icons/Ionicons";
 
 import { Linking } from "react-native";
@@ -55,41 +55,19 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
   }, [deliveredByNumber]);
 
   return (
-   
-    <View
-      style={{
-        width: "30%",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "absolute",
-        zIndex: 2,
-        right: 0,
-        bottom: "5%",
-      }}
-    >
+    <View style={styles.contactWrapperContainer}>
       {selectedCall ? (
         <Pressable
           style={[
-            Boolean(deliveredByNumber) ? {
-              backgroundColor: "#159B7B",
-            }: {
-               backgroundColor : "#e2e2e2"
-            },
-            {
-            height: 60,
-            width: 120,
-            shadowColor: "#159B7B",
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.44,
-            shadowRadius: 4,
-            elevation: 4,
-            justifyContent: "center",
-            alignItems: "center",
-            borderRadius: 500,
-            borderStyle: "solid",
-            right: 20,
-            marginVertical: 10,
-          }]}
+            Boolean(deliveredByNumber)
+              ? {
+                  backgroundColor: "#159B7B",
+                }
+              : {
+                  backgroundColor: "#e2e2e2",
+                },
+            styles.btnStyle,
+          ]}
           disabled={Boolean(deliveredByNumber) ? false : true}
           onPress={() => handleCallDeliveryAgent()}
         >
@@ -100,24 +78,9 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
       )}
       {selectedCall ? (
         <Pressable
-          style={{
-            height: 60,
-            width: 120,
-            shadowColor: "#159B7B",
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.44,
-            shadowRadius: 4,
-            elevation: 4,
-            justifyContent: "center",
-            alignItems: "center",
-            backgroundColor: "#159B7B",
-            borderRadius: 500,
-            borderStyle: "solid",
-            right: 20,
-            marginVertical: 10,
-          }}
+          style={styles.btnSupportStyle}
           disabled={Boolean(state?.Order?.Store?.phoneNumber) ? false : true}
-         onPress={() => handleCallStore()}
+          onPress={() => handleCallStore()}
         >
           <AppText color="#fff">Support</AppText>
         </Pressable>
@@ -135,18 +98,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
                 backgroundColor: "#159B7B",
                 shadowColor: "#159B7B",
               },
-          {
-            height: 60,
-            width: 60,
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.44,
-            shadowRadius: 4,
-            elevation: 4,
-            justifyContent: "center",
-            alignItems: "center",
-            borderRadius: 500,
-            borderStyle: "solid",
-          },
+          styles.callBtn,
         ]}
         onPress={() => setSelectedCall(!selectedCall)}
       >
@@ -159,7 +111,59 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
     </View>
   );
 };
-
-
+const styles = StyleSheet.create({
+  contactWrapperContainer: {
+    width: "30%",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "absolute",
+    zIndex: 2,
+    right: 0,
+    bottom: "5%",
+  },
+  btnStyle: {
+    height: 60,
+    width: 120,
+    shadowColor: "#159B7B",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.44,
+    shadowRadius: 4,
+    elevation: 4,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 500,
+    borderStyle: "solid",
+    right: 20,
+    marginVertical: 10,
+  },
+  btnSupportStyle: {
+    height: 60,
+    width: 120,
+    shadowColor: "#159B7B",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.44,
+    shadowRadius: 4,
+    elevation: 4,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#159B7B",
+    borderRadius: 500,
+    borderStyle: "solid",
+    right: 20,
+    marginVertical: 10,
+  },
+  callBtn: {
+    height: 60,
+    width: 60,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.44,
+    shadowRadius: 4,
+    elevation: 4,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 500,
+    borderStyle: "solid",
+  },
+});
 
 export default ContactWrapperCard;

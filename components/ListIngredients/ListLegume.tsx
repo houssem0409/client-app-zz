@@ -10,6 +10,7 @@ import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
+import { useIsFocused } from "@react-navigation/native";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -21,6 +22,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
     AppContext
   ) as AppContextType;
   const [loading, setLoading] = useState(false);
+  const isFocused = useIsFocused()
 
   const doGetListCheese = () => {
     if (newListVegtables.length > 0) {
@@ -85,14 +87,17 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   };
 
   useEffect(() => {
-    doGetListCheese();
-  }, [state, newListVegtables, getQuantityFromStore]);
+    if(isFocused){
+      
+      doGetListCheese();
+    }
+  }, [state, isFocused]);
   const scrollViewRef = React.useRef(null);
   const onPressBox = (index) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
   };
 
-  const boxWidth = 140; // Adjust this value according to your box size
+  const boxWidth = 140; 
 
   return (
     <GestureScrollView
