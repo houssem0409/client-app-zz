@@ -18,10 +18,8 @@ echo "Cleaning yarn cache ======= DONE"
 
 echo "Installing dependencies ======= IN PROGRESS"
 yarn install
-yarn add --dev sharp-cli
 echo "Installing dependencies ======= DONE"
 
-yarn add chalk
 echo "Ejecting ======= IN PROGRESS"
 yes Y | npx expo prebuild --clean
 echo "Ejecting ======= DONE"
