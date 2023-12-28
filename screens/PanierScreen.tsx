@@ -95,18 +95,18 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [errorState, setErrorState] = useState<boolean>(false);
   const [shortestLoaction, setShortestLoaction] = useState<CStore>();
   const stateProducts = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
+    (state: Storage) => state?.entities?.orderSlice?.product
   );
   const [loadingPayement, setLoadingPayement] = useState(false);
   const [errorZone, setErrorZone] = useState<boolean>(false);
   const currentStore = useSelector(
-    (state: Storage) => state.entities.storeSlice.store
+    (state: Storage) => state?.entities?.storeSlice?.store
   );
 
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
 
   const status = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
   const isFocused = useIsFocused();
@@ -235,7 +235,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   };
   const statusUser = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
   const gettWalletSolde = async (): Promise<void> => {
@@ -267,7 +267,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       });
   };
   const stateLocation = useSelector(
-    (state: Storage) => state.entities.locationSlice
+    (state: Storage) => state?.entities?.locationSlice
   );
 
   let currentAddressLatitude = useSelector(
@@ -277,10 +277,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state?.entities?.addressSlice?.address?.longtitude
   );
   const addressStor = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
 
-  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+  const sold = useSelector(
+    (state: Storage) => state?.entities?.walletSlice?.sold
+  );
 
   function getTheNearestStore(): void {
     let shortestDistance = Infinity;
@@ -348,7 +350,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [currentAddressLongtitude, currentAddressLatitude, isFocused]);
 
-
   const viderPanierAction = () => {
     setEmptyBasketModal(true);
   };
@@ -397,10 +398,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       {
         order: {
           Client: {
-            FullName:
-              Boolean(profileInfo?.FullName)
-                ? profileInfo?.FullName
-                : "client",
+            FullName: Boolean(profileInfo?.FullName)
+              ? profileInfo?.FullName
+              : "client",
             phoneNumber: phone,
             address: {
               name: Boolean(addressStore?.name)
@@ -498,14 +498,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const addressStore = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
   const extraStateSelector = useSelector(
-    (state: Storage) => state.entities.orderSlice.extra
+    (state: Storage) => state?.entities?.orderSlice?.extra
   );
 
   const activeStores = useSelector(
-    (state: Storage) => state.entities.activeStoresSlice.activeStores
+    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
   useEffect(() => {

@@ -22,7 +22,7 @@ const IngrediantsComposition = () => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
   const [toppings, setToppings] = useState<Topping[]>([]);
   const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
   const isFocused = useIsFocused();
 

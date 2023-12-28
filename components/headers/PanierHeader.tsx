@@ -9,9 +9,9 @@ import IconWallet from "react-native-vector-icons/Entypo";
 const PanierHeader = ({ title }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
-  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+  const sold = useSelector((state: Storage) => state?.entities?.walletSlice?.sold);
   function convertToShortNumber(num: number): string {
     if (num >= 1000 && num < 1000000) {
       return (num / 1000).toFixed(1) + "k";

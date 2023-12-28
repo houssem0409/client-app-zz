@@ -89,10 +89,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   }, []);
 
   const addressSelected = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
   const CurrentLocation = useSelector(
-    (state: Storage) => state.entities.locationSlice.user
+    (state: Storage) => state?.entities?.locationSlice?.user
   );
   function getTheNearestStore(storeList): void {
     let shortestDistance = Infinity;

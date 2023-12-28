@@ -48,7 +48,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   });
   const store = useStore() as Store;
   const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
 
   const equalsCheck = (a, b) => {

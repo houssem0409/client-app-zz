@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { useSelector } from "react-redux";
-import { assets, BREAD_PADDING } from "../../config/animation";
+import { BREAD_PADDING } from "../../config/animation";
 import {
   getAllIngrediant,
   getListIngrediant,
@@ -13,7 +13,7 @@ import Ingredients from "./AnimatedIngrediants/Ingredients";
 const PizzaComposition = () => {
   const [listIngerediants, setListIngrediants] = useState([]);
   const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
 
   const doGetListIngrediants = () => {
@@ -38,9 +38,10 @@ const PizzaComposition = () => {
     doGetListIngrediants();
   }, []);
 
-  const stateAnimationImages = useSelector((state : Storage) => state.entities.animationImagesSlice.animationImages)
-   
-  
+  const stateAnimationImages = useSelector(
+    (state: Storage) => state?.entities?.animationImagesSlice?.animationImages
+  );
+
   return (
     <View
       testID="container-details-image-test-id"
@@ -66,7 +67,10 @@ const PizzaComposition = () => {
                       ? ing?.quantity + 10
                       : ing?.quantity + 20
                   }
-                  assets={getUrisByTopping(stateAnimationImages , ing?.toppingName)}
+                  assets={getUrisByTopping(
+                    stateAnimationImages,
+                    ing?.toppingName
+                  )}
                 />
               )
           )
@@ -74,263 +78,6 @@ const PizzaComposition = () => {
       ) : (
         <></>
       )}
-
-      {/* {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Thon" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.tuna}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Basilic" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.basilic}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Pepperoni" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.pepperoni}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Poivre" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.pepper}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Onion" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.onion}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Champinion" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.champinion}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Chawarma" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.chawarma}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Escalope" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.scalope}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Escalope Panée" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.pannée}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Shrimp" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.shrimp}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Moule" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.moule}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Viande Hachée" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.viande}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Olive" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.olive}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Gruyère" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.Gruyère}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Brie de Meaux" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.Brie}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-      {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Bleu d'Auvergne" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.Blue}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )}
-        {state.length > 0 ? (
-        state[0].toppings.map(
-          (ing: Topping, index: any) =>
-            ing.toppingName == "Tomato" &&
-            ing.quantity > 0 && (
-              <Ingredients
-                key={index}
-                zIndex={ing.quantity}
-                assets={assets.tomate}
-              />
-            )
-        )
-      ) : (
-        <></>
-      )} */}
     </View>
   );
 };

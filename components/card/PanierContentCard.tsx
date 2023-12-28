@@ -23,7 +23,7 @@ const PanierContentCard = ({
   const { sellingType } = React.useContext(AppContext) as AppContextType;
 
   const extraStateList = useSelector(
-    (state: Storage) => state.entities.orderSlice.extra
+    (state: Storage) => state?.entities?.orderSlice?.extra
   );
 
   return (

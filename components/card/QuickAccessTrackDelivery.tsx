@@ -1,12 +1,7 @@
 import React from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import IconInvoice from "react-native-vector-icons/Entypo";
-import OrderPlacedImageSmall from "../../assets/OrderPlacedImageSmall.svg";
-import OrderAcceptedImageSmall from "../../assets/OrderAcceptedImageSmall.svg";
-import OrderConfirmedImageSmall from "../../assets/OrderConfirmedImageSmall.svg";
-import OrderReadyImageSmall from "../../assets/OrderReadyImageSmall.svg";
-import OrderPickedImageSmall from "../../assets/OrderPickedImageSmall.svg";
-import OrderDeliveredImageSmall from "../../assets/OrderDeliveredImageSmall.svg";
+
 import AppText from "../Buttons/AppText";
 import {
   progressPercent,
@@ -19,8 +14,16 @@ import { ProgressBar } from "react-native-paper";
 
 import moment from "moment";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
-import { toUpper } from "lodash";
 import Icon from "react-native-vector-icons/AntDesign";
+import OneStepTrackImage from "./OneStepTrackImage";
+const Steps = [
+  { title: "PLACEE", image: "OrderPlacedImageSmall" },
+  { title: "ACCEPTEE", image: "OrderAcceptedImageSmall" },
+  { title: "EN COURS", image: "OrderConfirmedImageSmall" },
+  { title: "PRETE", image: "OrderReadyImageSmall" },
+  { title: "EN ROUTE", image: "OrderPickedImageSmall" },
+  { title: "DELIVERED", image: "OrderDeliveredImageSmall" },
+];
 interface CStatus {
   date: string;
   status: string;
@@ -45,31 +48,10 @@ const QuickAccessTrackDelivery = ({
         LastStatus.status == OrderStatus.DELIVERED
           ? { backgroundColor: "#159B7B" }
           : { backgroundColor: "#FEBF3F" },
-        {
-          height: "70%",
-
-          borderRadius: 8,
-          shadowColor: "#000",
-          shadowOffset: {
-            width: 0,
-            height: 4,
-          },
-          shadowOpacity: 0.2,
-          shadowRadius: 16,
-        },
+        styles.quickAccessDeliveryWrapper,
       ]}
     >
-      <View
-        style={{
-          padding: 5,
-          paddingTop: 15,
-          flexDirection: "row",
-          justifyContent: "space-between",
-          paddingHorizontal: 15,
-          borderTopRightRadius: 8,
-          borderTopLeftRadius: 8,
-        }}
-      >
+      <View style={styles.quickAccessWrapperHeader}>
         <AppText
           color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
           fontSize={10}
@@ -113,126 +95,14 @@ const QuickAccessTrackDelivery = ({
           </Pressable>
         </View>
       </View>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-around",
-          marginTop: 10,
-        }}
-      >
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderPlacedImageSmall />
-
-          <AppText
-            color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            PLACEE
-          </AppText>
-        </View>
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderAcceptedImageSmall
-            style={[
-              verifyAssignedStatus(assigned, LastStatus)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-
-          <AppText
-            color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            ACCEPTEE
-          </AppText>
-        </View>
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderConfirmedImageSmall
-            style={[
-              verifyConfirmedStatus(confirmedStatus, LastStatus)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-
-          <AppText
-            color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            EN COURS
-          </AppText>
-        </View>
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderReadyImageSmall
-            style={[
-              verifyReadyStatus(readyStatus, LastStatus)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-
-          <AppText
-            color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            PRETE
-          </AppText>
-        </View>
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderPickedImageSmall
-            style={[
-              verifyPickedStatus(pickedUp, LastStatus)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-
-          <AppText
-            color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            EN ROUTE
-          </AppText>
-        </View>
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderDeliveredImageSmall
-            style={[
-              Boolean(delivered) &&
-              toUpper(LastStatus.status) == toUpper(OrderStatus.DELIVERED)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-          <AppText
-            color={LastStatus.status == OrderStatus.DELIVERED ? "#fff" : "#000"}
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            DELIVREE
-          </AppText>
-        </View>
+      <View style={styles.quickAccessWrapperBody}>
+        {Steps.map((step, index) => (
+          <OneStepTrackImage key={index} LastStatus={LastStatus} step={step} />
+        ))}
       </View>
 
       <View>
-        <View
-          style={{
-            width: "90%",
-            alignSelf: "center",
-            marginTop: 5,
-            borderRadius: 5,
-          }}
-        >
+        <View style={styles.quickAccessWrapperFooter}>
           <ProgressBar
             progress={
               progressPercent(LastStatus) != null
@@ -411,5 +281,38 @@ const QuickAccessTrackDelivery = ({
     </View>
   );
 };
+const styles = StyleSheet.create({
+  quickAccessDeliveryWrapper: {
+    height: "70%",
+    borderRadius: 8,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+  },
+  quickAccessWrapperHeader: {
+    padding: 5,
+    paddingTop: 15,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
+    borderTopRightRadius: 8,
+    borderTopLeftRadius: 8,
+  },
+  quickAccessWrapperBody: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginTop: 10,
+  },
+  quickAccessWrapperFooter: {
+    width: "90%",
+    alignSelf: "center",
+    marginTop: 5,
+    borderRadius: 5,
+  },
+});
 
 export default QuickAccessTrackDelivery;

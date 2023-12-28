@@ -41,10 +41,10 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   ) as AppContextType;
 
   const location = useSelector(
-    (state: Storage) => state.entities.locationSlice.user
+    (state: Storage) => state?.entities?.locationSlice?.user
   );
   const addressStore = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
 
   const getAddressFromApi = async (latitude: number, longitude: number) => {
@@ -130,7 +130,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
 
     if (status !== "granted") {
       console.log("Permission to access location was denied");
-      checkLocationServices()
+      checkLocationServices();
       return;
     }
 
@@ -140,7 +140,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   }
 
   const storelist = useSelector(
-    (state: Storage) => state.entities.storeSlice.store
+    (state: Storage) => state?.entities?.storeSlice?.store
   );
 
   const localisationPress = () => {
@@ -152,10 +152,8 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   };
   const checkLocationServices = () => {
     Geolocation.getCurrentPosition(
-      (position) => {
-        // Location services enabled
+      () => {
         console.log("Location services are enabled");
-        // Do something with the position data if needed
       },
       (error) => {
         if (error.code === 1) {
@@ -167,14 +165,12 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
               {
                 text: "OK",
                 onPress: () => {
-                  // Open the location settings page
                   Linking.openSettings();
                 },
               },
             ]
           );
         } else {
-          // Other error occurred
           console.log("Error checking location services:", error);
         }
       }
@@ -182,11 +178,10 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   };
 
   useEffect(() => {
-    // requestGPSPermission()
-    checkLocationServices()
+    checkLocationServices();
     if (Boolean(stateStatus)) {
       console.log("doGetProfileInfo in header ");
-      
+
       doGetProfileInfo();
     }
   }, []);
@@ -196,7 +191,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   }
 
   const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
   return (
@@ -683,4 +678,3 @@ const styles = StyleSheet.create({
   },
 });
 export default HomeHead;
-

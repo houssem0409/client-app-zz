@@ -31,23 +31,23 @@ const ModalPayementPermission = ({
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const state = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
+    (state: Storage) => state?.entities?.orderSlice?.product
   );
   const extraState = useSelector(
-    (state: Storage) => state.entities.orderSlice.extra
+    (state: Storage) => state?.entities?.orderSlice.extra
   );
 
   const { sellingType, setNetworkError } = React.useContext(
     AppContext
   ) as AppContextType;
 
-  const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
+  const sold = useSelector((state: Storage) => state?.entities?.walletSlice?.sold);
   const store = useStore() as Store;
   const addressStore = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
   const extraStateSelector = useSelector(
-    (state: Storage) => state.entities.orderSlice.extra
+    (state: Storage) => state?.entities?.orderSlice?.extra
   );
 
   const addOrderWithWallet = async () => {

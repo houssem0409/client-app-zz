@@ -121,7 +121,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           </View>
 
           <View style={styles.circle}>
-            <Image
+            {/* <Image
               style={{
                 height: "100%",
                 width: "100%",
@@ -130,7 +130,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
                 alignSelf: "flex-end",
               }}
               source={getIngrediantImage(props.toppingName)}
-            />
+            /> */}
           </View>
           {clickedCheese?.toppingName == props?.toppingName && (
             <View
@@ -153,7 +153,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
                   justifyContent: "space-evenly",
                 }}
               >
-                <MinusImg
+                {/* <MinusImg
                   disabled={props.quantity == 0 ? true : false}
                   onPress={() => doDecrease()}
                 />
@@ -162,7 +162,7 @@ const CheeseCard = ({ props, clickedCheese, setClickedCheese }: CProps) => {
                   {props.quantity}
                 </AppText>
 
-                <PlusImg onPress={() => doIncrease()} />
+                <PlusImg onPress={() => doIncrease()} /> */}
               </View>
             </View>
           )}

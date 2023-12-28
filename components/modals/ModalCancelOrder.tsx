@@ -29,7 +29,7 @@ const ModalCancelOrder = ({
 }: props) => {
   React.useContext(AppContext) as AppContextType;
   const state = useSelector(
-    (state: Storage) => state.entities.invoiceSlice.product
+    (state: Storage) => state?.entities?.invoiceSlice?.product
   );
   const { setNetworkError, setScreenRedirection } = React.useContext(
     AppContext

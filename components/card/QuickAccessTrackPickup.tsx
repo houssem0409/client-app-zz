@@ -18,11 +18,17 @@ import moment from "moment";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import { toUpper } from "lodash";
 import Icon from "react-native-vector-icons/AntDesign";
+import OneStepTrackImage from "./OneStepTrackImage";
 interface CStatus {
   date: string;
   status: string;
 }
-
+const Steps = [
+  { title: "PLACEE", image: "OrderPlacedImageSmall" },
+  { title: "EN COURS", image: "OrderConfirmedImageSmall" },
+  { title: "PRETE", image: "OrderReadyImageSmall" },
+  { title: "DELIVERED", image: "OrderDeliveredImageSmall" },
+];
 const QuickAccessTrackPickup = ({
   LastStatus,
   notAssigned,
@@ -40,31 +46,10 @@ const QuickAccessTrackPickup = ({
         toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
           ? { backgroundColor: "#159B7B" }
           : { backgroundColor: "#FEBF3F" },
-        {
-          height: "70%",
-
-          borderRadius: 8,
-          shadowColor: "#000",
-          shadowOffset: {
-            width: 0,
-            height: 4,
-          },
-          shadowOpacity: 0.2,
-          shadowRadius: 16,
-        },
+        styles.quickAccessDeliveryWrapper,
       ]}
     >
-      <View
-        style={{
-          padding: 5,
-          paddingTop: 15,
-          flexDirection: "row",
-          justifyContent: "space-between",
-          paddingHorizontal: 35,
-          borderTopRightRadius: 8,
-          borderTopLeftRadius: 8,
-        }}
-      >
+      <View style={styles.quickAccessWrapperHeader}>
         <AppText
           color={
             toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
@@ -86,7 +71,7 @@ const QuickAccessTrackPickup = ({
           <Pressable
             style={{ flexDirection: "row" }}
             onPress={() => {
-              setShowModalInvoice((showModalInvoice) => true);
+              setShowModalInvoice(true);
             }}
           >
             <View style={{ marginHorizontal: 5 }}>
@@ -122,108 +107,14 @@ const QuickAccessTrackPickup = ({
           </Pressable>
         </View>
       </View>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-around",
-          marginTop: 10,
-        }}
-      >
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderPlacedImageSmall />
-
-          <AppText
-            color={
-              toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-                ? "#fff"
-                : "#000"
-            }
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            PLACEE
-          </AppText>
-        </View>
-
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderConfirmedImageSmall
-            style={[
-              verifyConfirmedStatus(confirmedStatus, LastStatus)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-
-          <AppText
-            color={
-              toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-                ? "#fff"
-                : "#000"
-            }
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            EN COURS
-          </AppText>
-        </View>
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderReadyImageSmall
-            style={[
-              verifyReadyStatus(readyStatus, LastStatus)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-
-          <AppText
-            color={
-              toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-                ? "#fff"
-                : "#000"
-            }
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            PRETE
-          </AppText>
-        </View>
-
-        <View style={{ justifyContent: "flex-end" }}>
-          <OrderDeliveredImageSmall
-            style={[
-              Boolean(taken) &&
-              toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-                ? { opacity: 1 }
-                : { opacity: 0.4 },
-            ]}
-          />
-          <AppText
-            color={
-              toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-                ? "#fff"
-                : "#000"
-            }
-            style={{ marginTop: 5 }}
-            fontSize={7}
-            fontWeight={700}
-          >
-            IMPORTER
-          </AppText>
-        </View>
+      <View style={styles.quickAccessWrapperBody}>
+        {Steps.map((step, index) => (
+          <OneStepTrackImage key={index} LastStatus={LastStatus} step={step} />
+        ))}
       </View>
 
       <View>
-        <View
-          style={{
-            width: "90%",
-            alignSelf: "center",
-            marginTop: 5,
-            borderRadius: 5,
-          }}
-        >
+        <View style={styles.quickAccessWrapperFooter}>
           <ProgressBar
             progress={
               progressPercentPickup(LastStatus) != null
@@ -371,5 +262,38 @@ const QuickAccessTrackPickup = ({
     </View>
   );
 };
+const styles = StyleSheet.create({
+  quickAccessDeliveryWrapper: {
+    height: "70%",
+    borderRadius: 8,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+  },
+  quickAccessWrapperHeader: {
+    padding: 5,
+    paddingTop: 15,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
+    borderTopRightRadius: 8,
+    borderTopLeftRadius: 8,
+  },
+  quickAccessWrapperBody: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginTop: 10,
+  },
+  quickAccessWrapperFooter: {
+    width: "90%",
+    alignSelf: "center",
+    marginTop: 5,
+    borderRadius: 5,
+  },
+});
 
 export default QuickAccessTrackPickup;

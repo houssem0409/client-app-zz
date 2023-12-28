@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { View, Image } from "react-native";
+import { View , StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { API } from "../../config/baseApi";
 import AppText from "../Buttons/AppText";
@@ -13,7 +13,7 @@ const ExtraCard = ({ item }: any) => {
   const [myQuantity, setMyQuantity] = useState<any>();
   const [loadingImage, setLoadingImage] = useState(false);
   const extraState = useSelector(
-    (state: Storage) => state.entities.basketSlice.extra
+    (state: Storage) => state?.entities?.basketSlice?.extra
   );
 
   useEffect(() => {
@@ -23,7 +23,6 @@ const ExtraCard = ({ item }: any) => {
     }
   }, [extraState]);
 
-  console.log("item name", item?.name);
 
   return (
     <View style={{ height: "100%", justifyContent: "center" }}>
@@ -45,10 +44,6 @@ const ExtraCard = ({ item }: any) => {
         </View>
       ) : null}
       <View style={{ alignItems: "center", width: "100%" }}>
-        {/* <Image
-          style={{ height: 80, width: "100%", resizeMode: "contain" }}
-          source={{ uri: `${API}/extraPhoto?extra=${item?.name}` }}
-        /> */}
         {!loadingImage ? (
           <FastImage
             style={{ width: "100%", height: 80 }}
@@ -58,7 +53,6 @@ const ExtraCard = ({ item }: any) => {
             }}
             resizeMode={FastImage.resizeMode.contain}
             onLoad={() => {
-              console.log("load image");
               setLoadingImage(true);
             }}
             onLoadEnd={() => setLoadingImage(false)}
@@ -84,4 +78,39 @@ const ExtraCard = ({ item }: any) => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  quickAccessDeliveryWrapper: {
+    height: "70%",
+    borderRadius: 8,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+  },
+  quickAccessWrapperHeader: {
+    padding: 5,
+    paddingTop: 15,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
+    borderTopRightRadius: 8,
+    borderTopLeftRadius: 8,
+  },
+  quickAccessWrapperBody: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginTop: 10,
+  },
+  quickAccessWrapperFooter: {
+    width: "90%",
+    alignSelf: "center",
+    marginTop: 5,
+    borderRadius: 5,
+  },
+});
+
 export default ExtraCard;

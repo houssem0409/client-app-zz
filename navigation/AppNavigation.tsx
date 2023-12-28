@@ -3,7 +3,6 @@ const Stack = createNativeStackNavigator();
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import { VerficationCodeScreen } from "../screens/VerficationCodeScreen";
-import ProfileForm from "../components/Profile/ProfileForm";
 import AutorisationScreen from "../screens/AutorisationScreen";
 import TabNavigation from "./TabNavigation";
 import socket from "../utils/socket/socket";
@@ -84,7 +83,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
     }
   };
   const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   useEffect(() => {
     Notifications.addNotificationResponseReceivedListener((response: any) => {
@@ -103,36 +102,36 @@ const AppNavigator = ({ initialRoute }: prop) => {
       trackOrder(order);
     });
   }, []);
-
   useEffect(() => {
-    // getAllStores().then((response) => {
-    //   if (response.status === 500) {
-    //     return;
-    //   }
-    //   if (!response.success) {
-    //     console.log(response.message);
-    //     return;
-    //   }
-    //   if (response.success) {
-    //     const data = response.content.map((item) => ({
-    //       id: item.store.id,
-    //       name: item.store.name,
-    //       active: item.store.active,
-    //     }));
+    getAllStores().then((response) => {
+      if (response.status === 500) {
+        return;
+      }
+      if (!response.success) {
+        console.log(response.message);
+        return;
+      }
+      if (response.success) {
+        const data = response.content.map((item) => ({
+          id: item.store.id,
+          name: item.store.name,
+          active: item.store.active,
+        }));
 
-    //     if (data.length > 0) {
-    //       try {
-    //         store.dispatch({
-    //           type: "activeStoresSlice/setActiveStores",
-    //           payload: { activeStores: data },
-    //         });
-    //       } catch (error) {
-    //         console.log("error redux store", error);
-    //       }
-    //     }
-    //   }
-    // });
+        if (data.length > 0) {
+          try {
+            store.dispatch({
+              type: "activeStoresSlice/setActiveStores",
+              payload: { activeStores: data },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      }
+    });
   }, []);
+
 
   return (
     <View style={{ flex: 1 }}>
@@ -172,11 +171,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
           component={AutorisationScreen}
           options={{ headerShown: false }}
         />
-        <Stack.Screen
-          name="ProfileForm"
-          component={ProfileForm}
-          options={{ headerShown: false }}
-        />
+      
         <Stack.Screen
           name="DrawerNavigation"
           component={TabNavigation}

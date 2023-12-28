@@ -129,16 +129,6 @@ const MainIngredientCard = ({
             right: 5,
           }}
         >
-          {/* <Image
-            style={{
-              height: "100%",
-              width: "100%",
-              resizeMode: "contain",
-              zIndex: 3,
-              alignSelf: "flex-end",
-            }}
-            source={getIngrediantImage(props.toppingName)}
-          /> */}
           {loadingImage && (
             <View
               style={{
@@ -166,24 +156,12 @@ const MainIngredientCard = ({
             }}
             resizeMode={FastImage.resizeMode.contain}
             onLoadStart={() => {
-              console.log("load image");
               setLoadingImage(true);
             }}
             onLoadEnd={() => {
               setLoadingImage(false);
             }}
-            onError={() => console.log("errror image")}
           />
-          {/* <Image
-            style={{
-              height: "100%",
-              width: "100%",
-              resizeMode: "contain",
-              zIndex: 3,
-              alignSelf: "flex-end",
-            }}
-            source={{ uri: `data:image/png;base64,${icon}` }}
-          /> */}
         </View>
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (

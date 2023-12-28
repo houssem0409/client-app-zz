@@ -16,7 +16,7 @@ function AutorisationScreen(): React.ReactElement {
   const store = useStore() as Store;
 
   const CompletedStatus = useSelector(
-    (state: Storage) => state.entities.completedProfileSlice.completed
+    (state: Storage) => state?.entities?.completedProfileSlice?.completed
   );
 
 

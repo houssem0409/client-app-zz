@@ -34,7 +34,7 @@ const CardStore = ({
 }: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const store = useStore() as Store;
 
@@ -54,10 +54,10 @@ const CardStore = ({
     }
   };
   const addressSelected = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
   const CurrentLocation = useSelector(
-    (state: Storage) => state.entities.locationSlice.user
+    (state: Storage) => state?.entities?.locationSlice?.user
   );
 
   const calculDistance = () => {

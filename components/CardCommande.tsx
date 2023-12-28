@@ -56,11 +56,11 @@ interface order {
   estimatedDeliverytime: number;
 }
 interface props {
-  onTheWay: boolean;
+  onTheWay?: boolean;
   orderr: order;
 }
 
-const CardCommande = ({ orderr }: props) => {
+const CardCommande = ({ orderr , onTheWay}: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInvoice, setShowModalInvoice] = useState(false);

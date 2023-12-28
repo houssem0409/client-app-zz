@@ -157,24 +157,13 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             }}
             resizeMode={FastImage.resizeMode.contain}
             onLoadStart={() => {
-              console.log("load image");
               setLoadingImage(true);
             }}
             onLoadEnd={() => {
               setLoadingImage(false);
             }}
-            onError={() => console.log("errror image")}
           />
-          {/* <Image
-            style={{
-              height: "100%",
-              width: "100%",
-              resizeMode: "contain",
-              zIndex: 3,
-              alignSelf: "flex-end",
-            }}
-            source={{ uri: `data:image/png;base64,${icon}` }}
-          /> */}
+       
         </View>
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (

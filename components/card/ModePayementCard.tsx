@@ -22,10 +22,10 @@ const ModePayementCard = ({
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
   const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const state = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
+    (state: Storage) => state?.entities?.orderSlice?.product
   );
 
 

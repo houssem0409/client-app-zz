@@ -54,7 +54,7 @@ const ListCommandesHistorique = ({ data }: props) => {
   return (
     <View testID="container-list-commandes-test-id">
       {data?.length > 0 ? (
-        data.map((od: order, index: any) => (
+        data.map((od: any, index: any) => (
           <View testID="historique-components-test-id" key={index}>
             <CardCommande onTheWay={false} orderr={od} />
           </View>

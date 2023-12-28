@@ -21,7 +21,7 @@ interface props {
 
 const ModalFavorite = ({ setModelHiddenAddress }: props) => {
   const state = useSelector(
-    (state: Storage) => state.entities.favoriteSlice.product
+    (state: Storage) => state?.entities?.favoriteSlice?.product
   );
   const navigation: any = React.useContext(NavigationContext);
 

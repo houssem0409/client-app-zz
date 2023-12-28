@@ -21,11 +21,11 @@ interface props {
 const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
   const store = useStore() as Store;
   const activeStores = useSelector(
-    (state: Storage) => state.entities.activeStoresSlice.activeStores
+    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
   const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const addExtra = (item) => {
     try {
@@ -97,7 +97,7 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
     }
   };
   const extraState = useSelector(
-    (state: Storage) => state.entities.basketSlice.extra
+    (state: Storage) => state?.entities?.basketSlice?.extra
   );
   return (
     <View

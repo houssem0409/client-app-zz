@@ -32,11 +32,11 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   ) as AppContextType;
   const [loadingMoney, setLoadingMoney] = useState(false);
   const orderState = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
+    (state: Storage) => state?.entities?.orderSlice?.product
   );
 
   const activeStores = useSelector(
-    (state: Storage) => state.entities.activeStoresSlice.activeStores
+    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
   const store = useStore() as Store;
@@ -83,7 +83,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   }, []);
 
   const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   let sold = useSelector((state: Storage) => state?.entities?.walletSlice?.sold);
 

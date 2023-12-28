@@ -96,7 +96,9 @@ function RegisterScreen(): React.ReactElement {
                 alignSelf: "flex-end",
                 justifyContent: "center",
               }}
-              onPress={() => navigation.navigate("DrawerNavigation" , {screen : "Home"})}
+              onPress={() =>
+                navigation.navigate("DrawerNavigation", { screen: "Home" })
+              }
             >
               <AppText
                 fontSize={16}
@@ -153,9 +155,7 @@ function RegisterScreen(): React.ReactElement {
                 }) => (
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
-                      <View style={styles.ViewLogo}>
-                    
-                      </View>
+                      <View style={styles.ViewLogo}></View>
                       <View
                         style={{
                           height: "15%",

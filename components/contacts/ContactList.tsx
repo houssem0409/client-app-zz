@@ -14,7 +14,7 @@ type ContactListProps = {};
 
 const ContactList = ({}: ContactListProps): JSX.Element => {
   const contacts: ContactsDataTypes[] = useSelector(
-    (state: Storage) => state?.entities?.zzContacts.contacts
+    (state: Storage) => state?.entities?.zzContacts?.contacts
   );
 
   const [selectedContact, setSelectedContact] = React.useState(null);

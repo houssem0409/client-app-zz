@@ -54,7 +54,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   });
 
   const stateOrder = useSelector(
-    (state: Storage) => state.entities.invoiceSlice.product.order
+    (state: Storage) => state?.entities?.invoiceSlice?.product?.order
   );
 
   const doGetOrderHistoryById = async () => {

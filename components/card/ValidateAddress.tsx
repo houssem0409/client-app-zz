@@ -39,10 +39,10 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
     React.useContext(AppContext) as AppContextType;
 
   const location = useSelector(
-    (state: Storage) => state.entities.locationSlice.user
+    (state: Storage) => state?.entities?.locationSlice?.user
   );
   const addressStore = useSelector(
-    (state: Storage) => state.entities.addressSlice.address
+    (state: Storage) => state?.entities?.addressSlice?.address
   );
 
   const getAddressFromApi = async (latitude: number, longitude: number) => {
@@ -139,7 +139,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
   }
 
   const storelist = useSelector(
-    (state: Storage) => state.entities.storeSlice.store
+    (state: Storage) => state?.entities?.storeSlice?.store
   );
 
   const localisationPress = () => {
@@ -175,30 +175,11 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
           <View>
             {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
               <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    height: 34,
-                    width: "90%",
-                    alignItems: "flex-end",
-                    justifyContent: "space-between",
-                  }}
-                >
+                <View style={styles.wrapper}>
                   {sellingType == "delivery" ? (
-                    <Pressable
-                      style={{
-                        width: "100%",
-                        flexDirection: "row",
-                        borderRadius: 50,
-                      }}
-                    >
+                    <Pressable style={styles.pressableContainer}>
                       {Boolean(addressStore?.name) ? (
-                        <View
-                          style={{
-                            flex: 4,
-                            borderRadius: 50,
-                          }}
-                        >
+                        <View style={styles.pressableContent}>
                           <AppText
                             fontSize={14}
                             fontWeight={600}
@@ -218,12 +199,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                           </AppText>
                         </View>
                       ) : (
-                        <View
-                          style={{
-                            flex: 4,
-                            borderRadius: 50,
-                          }}
-                        >
+                        <View style={styles.pressableContent}>
                           <AppText
                             fontSize={14}
                             fontWeight={600}
@@ -244,14 +220,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                         </View>
                       )}
                       <Pressable
-                        style={{
-                          borderRadius: 500,
-                          justifyContent: "center",
-                          alignItems: "center",
-                          height: 40,
-                          width: 40,
-                          backgroundColor: "#E1F2EE",
-                        }}
+                        style={styles.pressableLocation}
                         onPress={() => localisationPress()}
                       >
                         <LocationPin
@@ -262,20 +231,9 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                       </Pressable>
                     </Pressable>
                   ) : (
-                    <Pressable
-                      style={{
-                        width: "100%",
-                        flexDirection: "row",
-                        borderRadius: 50,
-                      }}
-                    >
+                    <Pressable style={styles.pressableContainer}>
                       {!isObjEmpty(storelist) ? (
-                        <View
-                          style={{
-                            flex: 4,
-                            borderRadius: 50,
-                          }}
-                        >
+                        <View style={styles.pressableContent}>
                           <AppText
                             fontSize={14}
                             fontWeight={600}
@@ -296,12 +254,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                           </AppText>
                         </View>
                       ) : (
-                        <View
-                          style={{
-                            flex: 4,
-                            borderRadius: 50,
-                          }}
-                        >
+                        <View style={styles.pressableContent}>
                           <AppText
                             fontSize={14}
                             fontWeight={600}
@@ -322,14 +275,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                         </View>
                       )}
                       <Pressable
-                        style={{
-                          borderRadius: 500,
-                          justifyContent: "center",
-                          alignItems: "center",
-                          height: 40,
-                          width: 40,
-                          backgroundColor: "#E1F2EE",
-                        }}
+                        style={styles.pressableLocation}
                         onPress={() => localisationPress()}
                       >
                         <LocationPin
@@ -344,36 +290,13 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
               </View>
             ) : (
               <View testID="toggleWrapper-test-id" style={[styles.guestCase]}>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    width: "90%",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
+                <View style={styles.wrapped}>
                   {sellingType == "delivery" ? (
                     <Pressable
-                      style={{
-                        width: "100%",
-                        backgroundColor: "white",
-                        height: 34,
-                        flexDirection: "row",
-                        borderRadius: 50,
-                        borderColor: "#FFACAC",
-                        borderWidth: 1.5,
-                        justifyContent: "center",
-                      }}
+                      style={styles.btnLocationWrapper}
                       onPress={() => doGetLocation()}
                     >
-                      <View
-                        style={{
-                          borderRadius: 50,
-                          justifyContent: "center",
-                          alignItems: "center",
-                          marginRight: 5,
-                        }}
-                      >
+                      <View style={styles.btnLocationTextWrapper}>
                         <AppText
                           fontSize={14}
                           fontWeight={400}
@@ -395,13 +318,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                       </View>
                     </Pressable>
                   ) : (
-                    <View
-                      style={{
-                        flexDirection: "row",
-                        width: "100%",
-                        justifyContent: "space-between",
-                      }}
-                    >
+                    <View style={styles.pickUpUnselectedWrapper}>
                       <View
                         style={{
                           flex: 4,
@@ -425,14 +342,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                         </AppText>
                       </View>
                       <Pressable
-                        style={{
-                          borderRadius: 500,
-                          justifyContent: "center",
-                          alignItems: "center",
-                          height: 40,
-                          width: 40,
-                          backgroundColor: "#E1F2EE",
-                        }}
+                        style={styles.locationPinWrapper}
                         onPress={() => localisationPress()}
                       >
                         <LocationPin
@@ -450,35 +360,12 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
         ) : (
           <View testID="toggleWrapper-test-id" style={[styles.guestCase]}>
             {sellingType == "delivery" ? (
-              <View
-                style={{
-                  flexDirection: "row",
-                  width: "90%",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
+              <View style={styles.wrapped}>
                 <Pressable
-                  style={{
-                    width: "100%",
-                    backgroundColor: "white",
-                    height: 34,
-                    flexDirection: "row",
-                    borderRadius: 50,
-                    borderColor: "#FFACAC",
-                    borderWidth: 1.5,
-                    justifyContent: "center",
-                  }}
+                  style={styles.btnLocationWrapper}
                   onPress={() => navigation.navigate("Login")}
                 >
-                  <View
-                    style={{
-                      borderRadius: 50,
-                      justifyContent: "center",
-                      alignItems: "center",
-                      marginRight: 5,
-                    }}
-                  >
+                  <View style={styles.btnLocationTextWrapper}>
                     <AppText
                       fontSize={14}
                       fontWeight={400}
@@ -501,20 +388,9 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                 </Pressable>
               </View>
             ) : (
-              <Pressable
-                style={{
-                  width: "90%",
-                  flexDirection: "row",
-                  borderRadius: 50,
-                }}
-              >
+              <Pressable style={styles.pickUpModeWrapper}>
                 {!isObjEmpty(storelist) ? (
-                  <View
-                    style={{
-                      flex: 4,
-                      borderRadius: 50,
-                    }}
-                  >
+                  <View style={styles.appTextWrapper}>
                     <AppText
                       fontSize={14}
                       fontWeight={600}
@@ -533,12 +409,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                     </AppText>
                   </View>
                 ) : (
-                  <View
-                    style={{
-                      flex: 4,
-                      borderRadius: 50,
-                    }}
-                  >
+                  <View style={styles.appTextWrapper}>
                     <AppText
                       fontSize={14}
                       fontWeight={600}
@@ -557,14 +428,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                   </View>
                 )}
                 <Pressable
-                  style={{
-                    borderRadius: 500,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    height: 40,
-                    width: 40,
-                    backgroundColor: "#E1F2EE",
-                  }}
+                  style={styles.locationPinWrapper}
                   onPress={() => localisationPress()}
                 >
                   <LocationPin name="location-pin" size={22} color="#CC4242" />
@@ -605,6 +469,74 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "space-around",
     alignItems: "center",
+  },
+  wrapper: {
+    flexDirection: "row",
+    height: 34,
+    width: "90%",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+  },
+  pressableContainer: {
+    width: "100%",
+    flexDirection: "row",
+    borderRadius: 50,
+  },
+  pressableContent: {
+    flex: 4,
+    borderRadius: 50,
+  },
+  pressableLocation: {
+    borderRadius: 500,
+    justifyContent: "center",
+    alignItems: "center",
+    height: 40,
+    width: 40,
+    backgroundColor: "#E1F2EE",
+  },
+  wrapped: {
+    flexDirection: "row",
+    width: "90%",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  btnLocationWrapper: {
+    width: "100%",
+    backgroundColor: "white",
+    height: 34,
+    flexDirection: "row",
+    borderRadius: 50,
+    borderColor: "#FFACAC",
+    borderWidth: 1.5,
+    justifyContent: "center",
+  },
+  btnLocationTextWrapper: {
+    borderRadius: 50,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 5,
+  },
+  pickUpUnselectedWrapper: {
+    flexDirection: "row",
+    width: "100%",
+    justifyContent: "space-between",
+  },
+  locationPinWrapper: {
+    borderRadius: 500,
+    justifyContent: "center",
+    alignItems: "center",
+    height: 40,
+    width: 40,
+    backgroundColor: "#E1F2EE",
+  },
+  pickUpModeWrapper: {
+    width: "90%",
+    flexDirection: "row",
+    borderRadius: 50,
+  },
+  appTextWrapper: {
+    flex: 4,
+    borderRadius: 50,
   },
 });
 export default ValidateAddress;

@@ -36,7 +36,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const store = useStore() as Store;
 
   const pizzaArray = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
@@ -108,8 +108,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    if(isFocused){
-
+    if (isFocused) {
       if (state.length > 0) {
         setLoadSmall(true);
         getPizzaBySize(state?.[0]?.name, "Small")
@@ -123,47 +122,47 @@ export const PizzaSizeScreen = (): React.ReactElement => {
             if (!response.success) {
               setShowError(true);
               setLoadSmall(false);
-  
+
               setErrorMessage(response.message);
               return;
             }
             if (response.success) {
               setLoadSmall(false);
-  
+
               setSmallPizza(response.content.pizzas);
             }
           })
           .catch((error) => {
             setLoadSmall(false);
-  
+
             console.log(error);
           });
         getPizzaBySize(state?.[0]?.name, "Medium")
           .then((response) => {
             if (response.status == 500) {
               setLoadSmall(false);
-  
+
               setScreenRedirection("PizzaSize");
               setNetworkError(true);
-  
+
               return;
             }
             if (!response.success) {
               setLoadSmall(false);
-  
+
               setShowError(true);
               setErrorMessage(response.message);
               return;
             }
             if (response.success) {
               setLoadSmall(false);
-  
+
               setMediumPizza(response.content.pizzas);
             }
           })
           .catch((error) => {
             setLoadSmall(false);
-  
+
             console.log(error);
           });
         getPizzaBySize(state?.[0]?.name, "Large")
@@ -177,20 +176,20 @@ export const PizzaSizeScreen = (): React.ReactElement => {
             if (!response.success) {
               setShowError(true);
               setLoadSmall(false);
-  
+
               setErrorMessage(response.message);
-  
+
               return;
             }
             if (response.success) {
               setLoadSmall(false);
-  
+
               setLargePizza(response.content.pizzas);
             }
           })
           .catch((error) => {
             setLoadSmall(false);
-  
+
             console.log(error);
           });
       }
@@ -199,9 +198,9 @@ export const PizzaSizeScreen = (): React.ReactElement => {
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
-      if (pizzaArray[0].size == "Small") {
+      if (pizzaArray[0].size == "SMALL") {
         setPizzaPriceSize({ size: "Small", price: 4 });
-      } else if (pizzaArray[0].size == "Medium") {
+      } else if (pizzaArray[0].size == "MEDIUM") {
         setPizzaPriceSize({ size: "Medium", price: 6 });
       } else {
         setPizzaPriceSize({ size: "Large", price: 8 });

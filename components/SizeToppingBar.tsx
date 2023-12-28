@@ -40,7 +40,7 @@ const SizeToppingBar = ({
   };
 
   const price = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
 
   return (

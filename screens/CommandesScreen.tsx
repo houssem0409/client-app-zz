@@ -80,7 +80,7 @@ export const CommandesScreen = (): React.ReactElement => {
   };
 
   const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
   useEffect(() => {

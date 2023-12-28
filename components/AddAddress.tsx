@@ -13,7 +13,7 @@ const AddAddress = ({ setIsAddAddress }: props) => {
   const mapRef = useRef(null);
 
   const state = useSelector(
-    (state: Storage) => state?.entities.locationSlice.user
+    (state: Storage) => state?.entities?.locationSlice?.user
   );
   const [region, setRegion] = useState({
     latitude: 35.825603,

@@ -12,7 +12,7 @@ import LastOnBoarding from "../components/LastOnBoarding";
 function OnBoardingScreens(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const completed = useSelector(
-    (state: Storage) => state.entities.completedProfileSlice.completed
+    (state: Storage) => state?.entities?.completedProfileSlice?.completed
   );
   const { currentStatusLocation } = React.useContext(
     AppContext

@@ -1,7 +1,7 @@
 import { FlatList, Pressable, View, StyleSheet } from "react-native";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
-import React from "react";
+import React, { useMemo } from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
@@ -26,11 +26,11 @@ const DefaultPizzaList = ({
   const store = useStore() as Store;
 
   const activeStores = useSelector(
-    (state: Storage) => state.entities.activeStoresSlice.activeStores
+    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
   const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
   const personaliserAction = (selectedPizza) => {
@@ -106,30 +106,31 @@ const DefaultPizzaList = ({
       </Pressable>
     );
   };
-
-  return (
-    <View
-      style={[
-        checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
-          ? { opacity: 0.5 }
-          : {},
-        styles.flatListContainer,
-      ]}
-    >
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        data={catalogue}
-        renderItem={renderItem}
-        keyExtractor={(item: Pizza) => item?.id}
-        numColumns={2}
-        ListHeaderComponent={() => {
-          return <View></View>;
-        }}
-        columnWrapperStyle={styles.ColumnWrapperStyle}
-      
-      />
-    </View>
-  );
+  const renderedJSX = useMemo(() => {
+    return (
+      <View
+        style={[
+          checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
+            ? { opacity: 0.5 }
+            : {},
+          styles.flatListContainer,
+        ]}
+      >
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          data={catalogue}
+          renderItem={renderItem}
+          keyExtractor={(item: Pizza) => item?.id}
+          numColumns={2}
+          ListHeaderComponent={() => {
+            return <View></View>;
+          }}
+          columnWrapperStyle={styles.ColumnWrapperStyle}
+        />
+      </View>
+    );
+  }, [catalogue]);
+  return renderedJSX;
 };
 const styles = StyleSheet.create({
   Container: {

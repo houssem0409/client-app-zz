@@ -1,7 +1,6 @@
 import React from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { API } from "../../config/baseApi";
-import { getpizzaImageDetail } from "../../utils";
 import Pizza from "../../utils/interfaces/Pizza";
 
 

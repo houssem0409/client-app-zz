@@ -19,7 +19,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
   };
 
   const state = useSelector(
-    (state: Storage) => state.entities.invoiceSlice.product.order
+    (state: Storage) => state?.entities?.invoiceSlice?.product?.order
   );
 
   const doGetOrderById = async () => {

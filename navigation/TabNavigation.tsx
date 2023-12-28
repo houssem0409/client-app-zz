@@ -26,12 +26,12 @@ export default function TabNavigation() {
     AppContext
   ) as AppContextType;
   const state = useSelector(
-    (state: Storage) => state.entities.orderSlice.product
+    (state: Storage) => state?.entities?.orderSlice?.product
   );
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
   const stateAccount = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage("publicKey");
@@ -61,7 +61,7 @@ export default function TabNavigation() {
   };
 
   const extraState = useSelector(
-    (state: Storage) => state.entities.orderSlice.extra
+    (state: Storage) => state?.entities?.orderSlice?.extra
   );
 
   React.useEffect(() => {

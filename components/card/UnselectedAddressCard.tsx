@@ -28,7 +28,7 @@ const UnselectedAddressCard = ({
       <View
         style={[
           addr.id == selectedAddress ? { width: "70%" } : {},
-          { alignSelf: "center", justifyContent: "flex-start" },
+          styles.addressNameWrapper,
         ]}
       >
         <AppText
@@ -41,16 +41,10 @@ const UnselectedAddressCard = ({
           {addr.name}
         </AppText>
       </View>
-      {addr.id == selectedAddress ? (
-        <View style={{ width: "30%", height: "100%", flexDirection: "row" }}>
+      {addr.id == selectedAddress && (
+        <View style={styles.addressBadgeWrapper}>
           <Pressable
-            style={{
-              width: "50%",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "100%",
-              backgroundColor: "#FFECEC",
-            }}
+            style={styles.deleteBtnWrapper}
             onPress={() => doDeleteAddress(addr.id)}
           >
             <DeleteIcon
@@ -60,22 +54,12 @@ const UnselectedAddressCard = ({
             />
           </Pressable>
           <Pressable
-            style={{
-              width: "50%",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "100%",
-              backgroundColor: "#DBFFF6",
-            }}
+            style={styles.addressCheckBtnWrapper}
             onPress={() => doUpdateStatusAddress(addr.id)}
           >
             <Icon style={{ alignSelf: "center" }} name="check" size={20} />
           </Pressable>
         </View>
-      ) : (
-        <View
-          style={{ width: "30%", height: "100%", flexDirection: "row" }}
-        ></View>
       )}
     </Pressable>
   );
@@ -92,6 +76,29 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     paddingLeft: 15,
     flexDirection: "row",
+  },
+  addressNameWrapper: {
+    alignSelf: "center",
+    justifyContent: "flex-start",
+  },
+  addressBadgeWrapper: {
+    width: "30%",
+    height: "100%",
+    flexDirection: "row",
+  },
+  deleteBtnWrapper: {
+    width: "50%",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100%",
+    backgroundColor: "#FFECEC",
+  },
+  addressCheckBtnWrapper: {
+    width: "50%",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100%",
+    backgroundColor: "#DBFFF6",
   },
 });
 

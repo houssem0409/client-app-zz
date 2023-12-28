@@ -8,7 +8,11 @@ import {
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
 import Spinner from "react-native-loading-spinner-overlay/lib";
-import { registerToNotifications, validateOtpWithDeviceToken, verifCode } from "../services/User.service";
+import {
+  registerToNotifications,
+  validateOtpWithDeviceToken,
+  verifCode,
+} from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
@@ -51,7 +55,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const [value, setValue] = useState<string>("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
-  const [myDeviceToken , setMyDeviceToken] = useState()
+  const [myDeviceToken, setMyDeviceToken] = useState();
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value,
     setValue,
@@ -89,7 +93,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
         finalStatus === "granted"
           ? (await Notifications.getDevicePushTokenAsync()).data
           : "";
-       setMyDeviceToken(deviceToken)
+      setMyDeviceToken(deviceToken);
       return { deviceToken };
     } catch (error) {
       console.log("error", error);
@@ -123,9 +127,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
               return;
             }
             if (response.success) {
-
               if (ENV_MODE == "DEV") {
-
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.PHONE_NUMBER,
                   PHONE_NUMBER
@@ -217,7 +219,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
       });
   };
   //******************************************************** */
-  
+
   useEffect(() => {
     const confirmedCode = async (): Promise<void> => {
       if (value.length > 5) {
@@ -228,250 +230,142 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
           return;
         }
 
-        validateOtpWithDeviceToken({ otp: value, phoneNumber: phoneNumber , deviceToken : myDeviceToken  })
-        .then(async (response) => {
-          console.log("response ===" , response);
-          
-          if (response.status == 500) {
-            setShowLoading(false);
-            setNetworkError(true);
-            setScreenRedirection("VerficationCode");
-            return;
-          }
-          if (response.status == 200) {
-            
-            await saveToSecureStorage(
-              SecureStorageVariablesEnum.PHONE_NUMBER,
-              response.content.phoneNumber
-            );
-
-            await saveToSecureStorage(
-              SecureStorageVariablesEnum.PUBLIC_KEY,
-              response.content.publicKey
-            );
-            await saveToSecureStorage(
-              SecureStorageVariablesEnum.PRIVATE_KEY,
-              response.content.privateKey
-            );
-            await saveToSecureStorage(
-              SecureStorageVariablesEnum.TOKEN,
-              response.content.token
-            );
-            if (response.content.isCompleted) {
-              try {
-                store.dispatch({
-                  type: "completedProfileSlice/setCompleted",
-                });
-              } catch (error) {
-                console.log("error redux store", error);
-              }
-            } else {
-              try {
-                store.dispatch({
-                  type: "completedProfileSlice/unsetCompleted",
-                });
-              } catch (error) {
-                console.log("error redux store", error);
-              }
-            }
-
-            if (response.content.firstTime) {
-              try {
-                store.dispatch({
-                  type: "firstTimeConnectSlice/setFirstTime",
-                });
-              } catch (error) {
-                console.log("error redux store", error);
-              }
-            } else {
-              try {
-                store.dispatch({
-                  type: "firstTimeConnectSlice/unsetFirstTime",
-                });
-              } catch (error) {
-                console.log("error redux store", error);
-              }
-            }
-
-            await saveToSecureStorage(
-              "accountStatus",
-              response.content.AccountStatus
-            );
-            setShowLoading(false);
-            try {
-              store.dispatch({
-                type: "accountStatusSlice/setStatus",
-                payload: { status: "Valid" },
-              });
-            } catch (error) {
-              console.log(
-                "errorrrr ------------------------------------",
-                error
-              );
-            }
-            try {
-              store.dispatch({
-                type: "accountStatusSlice/setStatus",
-                payload: { status: "Valid" },
-              });
-            } catch (error) {
-              console.log(
-                "errorrrr ------------------------------------",
-                error
-              );
-            }
-            // actionNotif(
-            //   phoneNumber,
-            //   response.content.isCompleted,
-            //   response.content.firstTime
-            // );
-            if (response.content.firstTime) {
-              navigation.navigate("OnBoardingScreens");
-              return;
-            } else {
-              if (!currentStatusLocation) {
-                navigation.navigate("Autorisation");
-                return;
-              }
-              if (!Boolean(response.content.isCompleted)) {
-                navigation.navigate("Register");
-              } else {
-                navigation.navigate("DrawerNavigation");
-              }
-            }
-          } else {
-            setShowError(true);
-            setErrorMessage(response.message);
-            setValue("");
-          }
-          setShowLoading(false);
-          setValue("");
+        validateOtpWithDeviceToken({
+          otp: value,
+          phoneNumber: phoneNumber,
+          deviceToken: myDeviceToken,
         })
-        .catch((error) => {
-          console.log(error.message);
-          setShowLoading(false);
-        });
+          .then(async (response) => {
+            console.log("response ===", response);
 
-        // verifCode({ otp: value, phoneNumber: phoneNumber  })
-        //   .then(async (response) => {
-        //     if (response.status == 500) {
-        //       setShowLoading(false);
-        //       setNetworkError(true);
-        //       setScreenRedirection("VerficationCode");
-        //       return;
-        //     }
-        //     if (response.status == 200) {
-        //       await saveToSecureStorage(
-        //         SecureStorageVariablesEnum.PHONE_NUMBER,
-        //         response.content.phoneNumber
-        //       );
+            if (response.status == 500) {
+              setShowLoading(false);
+              setNetworkError(true);
+              setScreenRedirection("VerficationCode");
+              return;
+            }
+            if (response.status == 200) {
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.PHONE_NUMBER,
+                response.content.phoneNumber
+              );
 
-        //       await saveToSecureStorage(
-        //         SecureStorageVariablesEnum.PUBLIC_KEY,
-        //         response.content.publicKey
-        //       );
-        //       await saveToSecureStorage(
-        //         SecureStorageVariablesEnum.PRIVATE_KEY,
-        //         response.content.privateKey
-        //       );
-        //       await saveToSecureStorage(
-        //         SecureStorageVariablesEnum.TOKEN,
-        //         response.content.token
-        //       );
-        //       if (response.content.isCompleted) {
-        //         try {
-        //           store.dispatch({
-        //             type: "completedProfileSlice/setCompleted",
-        //           });
-        //         } catch (error) {
-        //           console.log("error redux store", error);
-        //         }
-        //       } else {
-        //         try {
-        //           store.dispatch({
-        //             type: "completedProfileSlice/unsetCompleted",
-        //           });
-        //         } catch (error) {
-        //           console.log("error redux store", error);
-        //         }
-        //       }
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.PUBLIC_KEY,
+                response.content.publicKey
+              );
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.PRIVATE_KEY,
+                response.content.privateKey
+              );
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.TOKEN,
+                response.content.token
+              );
+              if (response.content.isCompleted) {
+                try {
+                  store.dispatch({
+                    type: "completedProfileSlice/setCompleted",
+                  });
+                } catch (error) {
+                  console.log("error redux store", error);
+                }
+              } else {
+                try {
+                  store.dispatch({
+                    type: "completedProfileSlice/unsetCompleted",
+                  });
+                } catch (error) {
+                  console.log("error redux store", error);
+                }
+              }
 
-        //       if (response.content.firstTime) {
-        //         try {
-        //           store.dispatch({
-        //             type: "firstTimeConnectSlice/setFirstTime",
-        //           });
-        //         } catch (error) {
-        //           console.log("error redux store", error);
-        //         }
-        //       } else {
-        //         try {
-        //           store.dispatch({
-        //             type: "firstTimeConnectSlice/unsetFirstTime",
-        //           });
-        //         } catch (error) {
-        //           console.log("error redux store", error);
-        //         }
-        //       }
+              if (response.content.firstTime) {
+                try {
+                  store.dispatch({
+                    type: "firstTimeConnectSlice/setFirstTime",
+                  });
+                } catch (error) {
+                  console.log("error redux store", error);
+                }
+              } else {
+                try {
+                  store.dispatch({
+                    type: "firstTimeConnectSlice/unsetFirstTime",
+                  });
+                } catch (error) {
+                  console.log("error redux store", error);
+                }
+              }
 
-        //       await saveToSecureStorage(
-        //         "accountStatus",
-        //         response.content.AccountStatus
-        //       );
-        //       setShowLoading(false);
-        //       try {
-        //         store.dispatch({
-        //           type: "accountStatusSlice/setStatus",
-        //           payload: { status: "Valid" },
-        //         });
-        //       } catch (error) {
-        //         console.log(
-        //           "errorrrr ------------------------------------",
-        //           error
-        //         );
-        //       }
-        //       try {
-        //         store.dispatch({
-        //           type: "accountStatusSlice/setStatus",
-        //           payload: { status: "Valid" },
-        //         });
-        //       } catch (error) {
-        //         console.log(
-        //           "errorrrr ------------------------------------",
-        //           error
-        //         );
-        //       }
-        //       actionNotif(
-        //         phoneNumber,
-        //         response.content.isCompleted,
-        //         response.content.firstTime
-        //       );
-        //     } else {
-        //       setShowError(true);
-        //       setErrorMessage(response.message);
-        //       setValue("");
-        //     }
-        //     setShowLoading(false);
-        //     setValue("");
-        //   })
-        //   .catch((error) => {
-        //     console.log(error.message);
-        //     setShowLoading(false);
-        //   });
+              await saveToSecureStorage(
+                "accountStatus",
+                response.content.AccountStatus
+              );
+              setShowLoading(false);
+              try {
+                store.dispatch({
+                  type: "accountStatusSlice/setStatus",
+                  payload: { status: "Valid" },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+              try {
+                store.dispatch({
+                  type: "accountStatusSlice/setStatus",
+                  payload: { status: "Valid" },
+                });
+              } catch (error) {
+                console.log(
+                  "errorrrr ------------------------------------",
+                  error
+                );
+              }
+
+              if (response.content.firstTime) {
+                navigation.navigate("OnBoardingScreens");
+                return;
+              } else {
+                if (!currentStatusLocation) {
+                  navigation.navigate("Autorisation");
+                  return;
+                }
+                if (!Boolean(response.content.isCompleted)) {
+                  navigation.navigate("Register");
+                } else {
+                  navigation.navigate("DrawerNavigation");
+                }
+              }
+            } else {
+              setShowError(true);
+              setErrorMessage(response.message);
+              setValue("");
+            }
+            setShowLoading(false);
+            setValue("");
+          })
+          .catch((error) => {
+            console.log(error.message);
+            setShowLoading(false);
+          });
       }
     };
     confirmedCode();
   }, [value]);
 
-
   useEffect(() => {
     registerForPushNotificationsAsync()
-    .then((token : any) => { 
-      setMyDeviceToken(token.deviceToken)
-     } ).catch((error) => {
-      console.log(error);
-      
-     })}, [])
+      .then((token: any) => {
+        setMyDeviceToken(token.deviceToken);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   return (
     <KeyboardAwareScrollView

@@ -26,7 +26,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     setModalDisconnect(true);
   };
   const state = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
   useEffect(() => {}, [isFocused]);

@@ -46,7 +46,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   };
 
   const PizzaState = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
 
   const isFocused = useIsFocused();

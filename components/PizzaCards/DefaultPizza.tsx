@@ -28,27 +28,25 @@ const DefaultPizza = ({ pizzaName }: props) => {
               style={{
                 backgroundColor:
                   pizzaName == "PZZ_Start" ? "#FFFFFF" : "#F9F9F9",
-                height: "90%",
+                height: "100%",
                 width: "100%",
               }}
             />
           </View>
         )}
         <FastImage
-          style={{ width: "100%", height: 85 }}
+          style={{ width: "100%", height: "100%" }}
           source={{
             uri: `${API}/photo?pizza=${pizzaName}`,
             priority: FastImage.priority.normal,
           }}
           resizeMode={FastImage.resizeMode.contain}
           onLoadStart={() => {
-            console.log("load image");
             setLoadingImage(true);
           }}
           onLoadEnd={() => {
             setLoadingImage(false);
           }}
-          
           onError={() => console.log("errror image")}
         />
       </View>

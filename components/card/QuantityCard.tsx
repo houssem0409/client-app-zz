@@ -15,7 +15,7 @@ const QuantityCard = ({ setMyQuantity, myQuantity }: props) => {
   const store = useStore() as Store;
 
   const state = useSelector(
-    (state: Storage) => state.entities.basketSlice.product
+    (state: Storage) => state?.entities?.basketSlice?.product
   );
 
   const minusPress = () => {
