@@ -61,6 +61,7 @@ module.exports = {
     assetBundlePatterns: ["**/*"],
     ios: {
       supportsTablet: true,
+      bundleIdentifier: "com.imaxeam43.pizzaie",
     },
     android: {
       package: "com.imaxeam01.pizzaappmobileclient",
