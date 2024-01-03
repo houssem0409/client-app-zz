@@ -14,3 +14,9 @@ yarn.lock
 yarn-error.log
 # macOS
 .DS_Store
+
+package-lock.json
+
+android
+
+.vscode/
