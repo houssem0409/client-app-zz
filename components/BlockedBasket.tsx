@@ -1,0 +1,63 @@
+import { View, StyleSheet } from "react-native";
+import AppText from "./Buttons/AppText";
+
+import LottieView from "lottie-react-native";
+import AppButton from "./Buttons/AppButton";
+import { themeColors } from "../utils/Theme/Colors";
+
+const BlockedBasket = ({ navigation }: any) => {
+  return (
+    <View>
+      <View style={{ height: "100%", width: "100%" }}>
+        <AppText style={{ alignSelf: "center" }} fontSize={18}>
+          Votre compte est bloquéee{" "}
+        </AppText>
+        <View
+          style={{
+            height: "40%",
+            width: "100%",
+            justifyContent: "center",
+            alignSelf: "center",
+            alignItems: "center",
+          }}
+        >
+          <LottieView
+            source={require("./../assets/lottie-animations/blocked.json")}
+            autoPlay
+            loop
+            style={{ alignSelf: "center" }}
+          />
+        </View>
+        <AppButton
+          testID="submit-button-test-id"
+          onPress={() =>
+            navigation.navigate("RootPizzaCycle", {
+              screen: "Home",
+            })
+          }
+          title={"Appeler nous"}
+          color={themeColors.primaryColor}
+          textColor={themeColors.TextColor}
+          fontSize={20}
+          fontWeigth="700"
+          style={styles.commandercontainer}
+          width="49%"
+        />
+      </View>
+    </View>
+  );
+};
+const styles = StyleSheet.create({
+  commandercontainer: {
+    height: 50,
+    width: "90%",
+    borderRadius: 9,
+    padding: 5,
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
+    backgroundColor: themeColors.yellowGold,
+  },
+});
+
+export default BlockedBasket;

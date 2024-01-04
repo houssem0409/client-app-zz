@@ -16,6 +16,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalNotificationError from "./ModalNotificationError";
+import { getAddressFromApi } from "../../utils";
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
@@ -79,26 +80,13 @@ const ModalAddAddress = ({
   const submitAddress = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-    console.log("address add");
 
     if (listAddresses.length > 0) {
       if (!isLocationInTunisia(region.latitude, region.longitude)) {
         setShowError(true);
-        console.log("in tunisia");
 
         return;
       }
-      console.log("ttt", {
-        phoneNumber: phone,
-        adresses: [
-          {
-            name: address,
-            isSelected: false,
-            latitude: region.latitude,
-            longtitude: region.longitude,
-          },
-        ],
-      });
 
       addAddress(
         {
@@ -191,27 +179,10 @@ const ModalAddAddress = ({
         });
     }
   };
-  const getAddressFromApi = () => {
-    return fetch(
-      `https://maps.googleapis.com/maps/api/geocode/json?latlng=${region.latitude},${region.longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`,
-      {
-        method: "GET",
-      }
-    )
-      .then((response) => {
-        const result = response.json();
-
-        return result;
-      })
-      .catch((err) => {
-        return err;
-      })
-      .finally(() => {});
-  };
 
   useEffect(() => {
-    getAddressFromApi()
-      .then((result) => {
+    getAddressFromApi(region.latitude, region.longitude)
+      .then((result: any) => {
         if (result) {
           setAddress(result.results[0].formatted_address.substring(1, 45));
           ref.current?.setAddressText(

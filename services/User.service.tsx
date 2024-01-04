@@ -226,6 +226,7 @@ export const getSolde = (
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
+      
       return response.json();
     })
     .catch(handleFetchError);

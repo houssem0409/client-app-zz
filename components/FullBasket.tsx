@@ -1,0 +1,295 @@
+import { View, StyleSheet, Pressable } from "react-native";
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import AppText from "./Buttons/AppText";
+import { checkIfActive, quantityInBasket, totalPricePickup } from "../utils";
+import PanierContentCard from "./card/PanierContentCard";
+import ValidateAddress from "./card/ValidateAddress";
+import ModePayementCard from "./card/ModePayementCard";
+import ModePayementCardPickup from "./card/ModePayementCardPickup";
+import AnimatedLottieView from "lottie-react-native";
+import AppButton from "./Buttons/AppButton";
+import { themeColors } from "../utils/Theme/Colors";
+import { LinearGradient } from "expo-linear-gradient";
+import { useSelector } from "react-redux";
+import React from "react";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
+
+const FullBasket = ({
+  viderPanierAction,
+  selectedAddress,
+  distanceToStore,
+  loadingPayement,
+  setModelHiddenAddress,
+  setModePayement,
+  modePayement,
+  setModalSwitch,
+  doGetLocation,
+  payer,
+  navigation,
+}) => {
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
+  let sold = useSelector(
+    (state: Storage) => state?.entities?.walletSlice?.sold
+  );
+  const statusUser = useSelector(
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
+  );
+  const addressStore = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address
+  );
+  const stateProducts = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.product
+  );
+  const extraStateSelector = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.extra
+  );
+  const activeStores = useSelector(
+    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
+  );
+  return (
+    <View style={{ width: "100%", alignSelf: "center" }}>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          width: WINDOW_WIDTH,
+          paddingHorizontal: 15,
+          alignItems: "center",
+        }}
+      >
+        <AppText
+          fontSize={14}
+          fontWeight={400}
+          style={{ justifyContent: "center" }}
+        >
+          {quantityInBasket(stateProducts, extraStateSelector)} Produits
+        </AppText>
+        <Pressable
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+          onPress={viderPanierAction}
+        >
+          <AppText
+            color="#CC4242"
+            fontSize={12}
+            fontWeight={400}
+            style={{ lineHeight: 18 }}
+          >
+            vider le panier
+          </AppText>
+        </Pressable>
+      </View>
+      <View
+        testID="panier-card-test-id"
+        style={[
+          Boolean(statusUser) &&
+          (Boolean(addressStore?.name) || Boolean(selectedAddress?.name))
+            ? { height: "47%", marginBottom: 15 }
+            : { height: "53%", marginBottom: 10 },
+          { width: "100%" },
+        ]}
+      >
+        <PanierContentCard
+          ExtraListState={extraStateSelector}
+          ProductListState={stateProducts}
+          deliveryDistance={distanceToStore}
+        />
+      </View>
+      {Boolean(statusUser) &&
+      (Boolean(addressStore?.name) || Boolean(selectedAddress?.name)) ? (
+        <LinearGradient
+          colors={
+            activeStores <= 0
+              ? ["#808080", "#D0D0D0"]
+              : sellingType == "delivery"
+              ? ["#156D58", "#159B7B"]
+              : ["#156D58", "#159B7B"]
+          }
+          style={[
+            Boolean(statusUser) &&
+            (Boolean(addressStore?.name) || Boolean(selectedAddress?.name))
+              ? { height: "47%" }
+              : { height: "47%" },
+            {
+              backgroundColor: "rgba(21, 155, 123, 0.8)",
+              borderRadius: 16,
+              zIndex: 0,
+            },
+          ]}
+        >
+          <View
+            style={{
+              height: "100%",
+              paddingVertical: 15,
+              borderRadius: 16,
+              zIndex: 2,
+            }}
+          >
+            <View style={{ height: "20%", marginBottom: 10 }}>
+              <ValidateAddress
+                setModelHiddenAddress={setModelHiddenAddress}
+                setModalSwitch={setModalSwitch}
+              />
+            </View>
+            <View
+              testID="modePayement-test-id"
+              style={{
+                height: "20%",
+                justifyContent: "flex-start",
+              }}
+            >
+              {sellingType == "delivery" ? (
+                <ModePayementCard
+                  setModePayement={setModePayement}
+                  modePayement={modePayement}
+                  deliveryDistance={distanceToStore}
+                />
+              ) : (
+                <ModePayementCardPickup
+                  setModePayement={setModePayement}
+                  modePayement={modePayement}
+                  deliveryDistance={distanceToStore}
+                />
+              )}
+            </View>
+            <View
+              testID="btn-next-test-id"
+              style={{
+                justifyContent: "center",
+                height: "35%",
+              }}
+            >
+              {loadingPayement ? (
+                <AnimatedLottieView
+                  source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                  autoPlay
+                  loop
+                  style={{
+                    alignSelf: "center",
+                    width: "100%",
+                    height: "50%",
+                    justifyContent: "center",
+                  }}
+                />
+              ) : (
+                <AppButton
+                  disabled={activeStores <= 0 ? true : false}
+                  onPress={() => payer()}
+                  title={"Passer la commande"}
+                  color={themeColors.primaryColor}
+                  textColor={
+                    (sellingType != "delivery" &&
+                      totalPricePickup(stateProducts) > sold) ||
+                    activeStores <= 0
+                      ? "#AAAAAA"
+                      : "#CC4242"
+                  }
+                  fontSize={16}
+                  fontWeigth={600}
+                  style={[
+                    totalPricePickup(stateProducts) > sold ? {} : {},
+                    styles.nextbtn,
+                  ]}
+                  width="49%"
+                />
+              )}
+              {activeStores <= 0 ? (
+                <AppText
+                  style={{
+                    width: "100%",
+                    textAlign: "center",
+                    marginTop: 3,
+                  }}
+                  color="#CA4141"
+                >
+                  Aucun store n'est disponible{" "}
+                </AppText>
+              ) : (
+                <></>
+              )}
+            </View>
+          </View>
+        </LinearGradient>
+      ) : (
+        <LinearGradient
+          colors={
+            sellingType == "delivery"
+              ? ["#156D58", "#159B7B"]
+              : ["#156D58", "#159B7B"]
+          }
+          style={{
+            height: "50%",
+            paddingVertical: 15,
+            borderRadius: 16,
+            zIndex: 0,
+            justifyContent: "flex-start",
+          }}
+        >
+          <AppText style={{ textAlign: "center", marginBottom: 10 }}>
+            Ajouter l'adresse de la livraison pour passer la commande!{" "}
+          </AppText>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              paddingHorizontal: 15,
+            }}
+          >
+            <Pressable
+              style={{
+                paddingVertical: 5,
+                paddingHorizontal: 15,
+                backgroundColor: "#FFDF9F",
+                borderRadius: 500,
+                justifyContent: "center",
+              }}
+              onPress={() =>
+                Boolean(statusUser)
+                  ? doGetLocation()
+                  : navigation.navigate("Login")
+              }
+            >
+              <AppText fontSize={14} fontWeight={400}>
+                Détecter ma position
+              </AppText>
+            </Pressable>
+            <Pressable
+              style={{
+                padding: 10,
+                backgroundColor: "#E1F2EE",
+                borderRadius: 500,
+                justifyContent: "center",
+              }}
+              onPress={() =>
+                Boolean(statusUser)
+                  ? setModelHiddenAddress(true)
+                  : navigation.navigate("Login")
+              }
+            >
+              <AppText fontSize={14} fontWeight={600}>
+                Ajouter une adresse
+              </AppText>
+            </Pressable>
+          </View>
+        </LinearGradient>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  nextbtn: {
+    height: WINDOW_HEIGHT * 0.065,
+    width: "90%",
+    backgroundColor: "#fff",
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 10,
+    borderColor: themeColors.btnGreen,
+  },
+});
+export default FullBasket;

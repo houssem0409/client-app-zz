@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { View , StyleSheet } from "react-native";
+import { useState } from "react";
+import { View, StyleSheet, ActivityIndicator } from "react-native";
 import { useSelector } from "react-redux";
 import { API } from "../../config/baseApi";
 import AppText from "../Buttons/AppText";
@@ -10,66 +10,48 @@ const getExtraItemQuantity = (extraArray, itemName) => {
   return extraItem ? extraItem.quantity : 0;
 };
 const ExtraCard = ({ item }: any) => {
-  const [myQuantity, setMyQuantity] = useState<any>();
   const [loadingImage, setLoadingImage] = useState(false);
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
 
-  useEffect(() => {
-    if (extraState.length > 0) {
-      const quantity = getExtraItemQuantity(extraState, item?.name);
-      setMyQuantity(quantity);
-    }
-  }, [extraState]);
-
-
   return (
-    <View style={{ height: "100%", justifyContent: "center" }}>
-      {myQuantity > 0 ? (
-        <View
-          style={{
-            height: 22,
-            paddingHorizontal: 5,
-            backgroundColor: "#FEBF3F",
-            position: "absolute",
-            borderRadius: 4,
-            right: 4,
-            top: "15%",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <AppText>{myQuantity}</AppText>
+    <View style={styles.container}>
+      {getExtraItemQuantity(extraState, item?.name) > 0 ? (
+        <View style={styles.quantityContainer}>
+          <AppText>{getExtraItemQuantity(extraState, item?.name)}</AppText>
         </View>
       ) : null}
-      <View style={{ alignItems: "center", width: "100%" }}>
-        {!loadingImage ? (
-          <FastImage
-            style={{ width: "100%", height: 80 }}
-            source={{
-              uri: `${API}/extraPhoto?extra=${item?.name}`,
-              priority: FastImage.priority.normal,
-            }}
-            resizeMode={FastImage.resizeMode.contain}
-            onLoad={() => {
-              setLoadingImage(true);
-            }}
-            onLoadEnd={() => setLoadingImage(false)}
-          />
-        ) : (
-          <View>
-            <AppText>Loading ...</AppText>
+      <View style={styles.body}>
+        {loadingImage && (
+          <View style={styles.loadingImageContainer}>
+            <ActivityIndicator
+              size="large"
+              color="#159B7B"
+              style={styles.IndicatorStyle}
+            />
           </View>
         )}
+        <FastImage
+          style={styles.fastImageStyle}
+          source={{
+            uri: `${API}/extraPhoto?extra=${item?.name}`,
+            priority: FastImage.priority.normal,
+          }}
+          resizeMode={FastImage.resizeMode.contain}
+          onLoadStart={() => {
+            setLoadingImage(true);
+          }}
+          onLoadEnd={() => setLoadingImage(false)}
+        />
       </View>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <View style={{ width: "50%", padding: 5 }}>
+      <View style={styles.detailsContainer}>
+        <View style={styles.nameContainer}>
           <AppText fontSize={12} fontWeight={600}>
             {item?.name}
           </AppText>
         </View>
-        <View style={{ width: "50%", padding: 5, alignItems: "flex-end" }}>
+        <View style={styles.priceContainer}>
           <AppText fontSize={12} fontWeight={600} color="#159B7B">
             {item?.price} DT
           </AppText>
@@ -110,6 +92,53 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 5,
     borderRadius: 5,
+  },
+  container: {
+    height: "100%",
+    justifyContent: "center",
+  },
+  quantityContainer: {
+    height: 22,
+    paddingHorizontal: 5,
+    backgroundColor: "#FEBF3F",
+    position: "absolute",
+    borderRadius: 4,
+    right: 4,
+    top: "15%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  body: {
+    alignItems: "center",
+    width: "100%",
+  },
+  loadingImageContainer: {
+    position: "absolute",
+    zIndex: 2,
+    height: "80%",
+    width: "100%",
+  },
+  IndicatorStyle: {
+    backgroundColor: "#F9F9F9",
+    height: "100%",
+    width: "100%",
+  },
+  fastImageStyle: {
+    width: "100%",
+    height: 80,
+  },
+  detailsContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  nameContainer: {
+    width: "50%",
+    padding: 5,
+  },
+  priceContainer: {
+    width: "50%",
+    padding: 5,
+    alignItems: "flex-end",
   },
 });
 

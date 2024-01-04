@@ -4,7 +4,6 @@ import { useSelector } from "react-redux";
 import { BREAD_PADDING } from "../../config/animation";
 import {
   getAllIngrediant,
-  getListIngrediant,
 } from "../../services/Ingrediant.service";
 import { getUrisByTopping } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";

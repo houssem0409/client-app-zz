@@ -62,7 +62,6 @@ export const getPizzaCatalogue = (): Promise<DataFromFetchType> => {
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
-      console.log("pizza catalogue request");
       
       return response.json();
     })

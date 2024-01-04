@@ -100,12 +100,12 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               </AppText>
             ) : (
               <AppText color="green" fontSize={16} fontWeight={500}>
-                {convertToShortNumber(walletSold).split(".")[0]}
+                {convertToShortNumber(walletSold)?.split(".")?.[0]}
                 <AppText color="green" fontSize={12} fontWeight={500}>
                   ,
                   {convertToShortNumber(walletSold)
-                    .split(".")[1]
-                    .substring(0, 3)}{" "}
+                    ?.split(".")[1]
+                    ?.substring(0, 3)}{" "}
                 </AppText>
               </AppText>
             )}

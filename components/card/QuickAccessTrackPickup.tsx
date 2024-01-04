@@ -1,10 +1,6 @@
 import React from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import IconInvoice from "react-native-vector-icons/Entypo";
-import OrderPlacedImageSmall from "../../assets/OrderPlacedImageSmall.svg";
-import OrderConfirmedImageSmall from "../../assets/OrderConfirmedImageSmall.svg";
-import OrderReadyImageSmall from "../../assets/OrderReadyImageSmall.svg";
-import OrderDeliveredImageSmall from "../../assets/OrderDeliveredImageSmall.svg";
 import AppText from "../Buttons/AppText";
 import {
   progressPercent,

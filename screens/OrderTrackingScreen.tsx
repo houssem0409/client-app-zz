@@ -40,7 +40,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
 
   return (
     <Pressable style={{ flex: 1 }} onPress={() => setSelectedCall(false)}>
-      <View style={{ flex: 1, backgroundColor: "white" }}>
+      <View style={styles.headerNotif}>
         {success ? (
           <ModalNotification
             title="success"
@@ -84,24 +84,12 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                       source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                       autoPlay
                       loop
-                      style={{
-                        alignSelf: "center",
-                        width: "50%",
-                        height: "50%",
-                        justifyContent: "center",
-                      }}
+                      style={styles.animationLoadingStyle}
                       speed={3}
                     />
                   </>
                 ) : (
-                  <View
-                    style={{
-                      height: "100%",
-                      width: "60%",
-                      justifyContent: "center",
-                      alignItems: "flex-start",
-                    }}
-                  >
+                  <View style={styles.cancelBtnWrapper}>
                     {showCancelButton(LastStatus) ? (
                       <Pressable
                         onPress={cancelOrder}
@@ -259,5 +247,21 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
+  },
+  headerNotif: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+  animationLoadingStyle: {
+    alignSelf: "center",
+    width: "50%",
+    height: "50%",
+    justifyContent: "center",
+  },
+  cancelBtnWrapper: {
+    height: "100%",
+    width: "60%",
+    justifyContent: "center",
+    alignItems: "flex-start",
   },
 });

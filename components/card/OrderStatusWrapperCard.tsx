@@ -1,30 +1,14 @@
-import { take, toUpper } from "lodash";
+import { toUpper } from "lodash";
 import React, { useEffect, useState } from "react";
-import { Text, View, StyleSheet, Image } from "react-native";
+import { View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { getOrderHistoryById } from "../../services/Order.service";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import socket from "../../utils/socket/socket";
-import { themeColors } from "../../utils/Theme/Colors";
-import AppText from "../Buttons/AppText";
-import moment from "moment";
-import DashedLine from "react-native-dashed-line";
-import SVGImgPlaced from "./../../assets/PlacedImage.svg";
-import SVGImgAccepted from "./../../assets/AcceptedImage.svg";
-import SVGImgConfirmed from "./../../assets/ConfirmedImage.svg";
-import SVGImgReady from "./../../assets/ReadyImage.svg";
-import SVGImgPicked from "./../../assets/PickedImage.svg";
-import SVGImgDelivered from "./../../assets/DeliveredImage.svg";
 
 import { useIsFocused } from "@react-navigation/native";
-import {
-  doSetStatusTrack,
-  verifyAssignedStatus,
-  verifyConfirmedStatus,
-  verifyPickedStatus,
-  verifyReadyStatus,
-} from "../../utils";
+import { doSetStatusTrack } from "../../utils";
 import AnimatedLottieView from "lottie-react-native";
 import RejectedOrCancelledOrder from "./RejectedOrCancelledOrder";
 import DeliveredOrder from "./DeliveredOrder";

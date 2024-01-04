@@ -1,18 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image, ActivityIndicator } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";
 import MinusImg from "./../../assets/MinusIconCheese.svg";
 import PlusImg from "./../../assets/PlusIconCheese.svg";
-import { Dimensions } from "react-native";
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
 import AppText from "../Buttons/AppText";
 import Topping from "../../utils/interfaces/Topping";
 import { getIngredientIconImages } from "../../services/Ingrediant.service";
 import FastImage from "react-native-fast-image";
+import AnimatedLottieView from "lottie-react-native";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -77,38 +75,20 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
 
   return (
     <View>
-      <View
-        style={{
-          paddingTop: 30,
-          marginHorizontal: 10,
-          minWidth: 142,
-        }}
-      >
+      <View style={styles.container}>
         <View
           style={[
             clickedCheese?.toppingName == props?.toppingName
-              ? {
-                  backgroundColor: themeColors.secondaryGray,
-                  borderColor: themeColors.primaryGray,
-                  borderStyle: "solid",
-                  borderWidth: 2,
-                }
-              : { backgroundColor: themeColors.primaryGray },
-            {
-              borderBottomRightRadius: 9,
-              borderBottomLeftRadius: 9,
-              borderTopLeftRadius: 9,
-              borderTopRightRadius: 9,
-            },
+              ? styles.clicked
+              : styles.notClicked,
+            styles.content,
           ]}
         >
-          <View style={{ paddingTop: 45, paddingHorizontal: 5 }}>
+          <View style={styles.toppingNameContainer}>
             <AppText fontWeight={600} fontSize={16}>
               {props?.toppingName}
             </AppText>
-            <View
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
-            >
+            <View style={styles.weightContainer}>
               <AppText fontSize={14} fontWeight={400}>
                 {props.portion} gr
               </AppText>
@@ -120,37 +100,21 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           </View>
         </View>
 
-        <View
-          style={{
-            width: 70,
-            height: 70,
-            backgroundColor: "white",
-            borderRadius: 500,
-            position: "absolute",
-            right: 5,
-          }}
-        >
+        <View style={styles.wrapper}>
           {loadingImage && (
-            <View
-              style={{
-                position: "absolute",
-                zIndex: 2,
-                height: "80%",
-                width: "100%",
-              }}
-            >
-              <ActivityIndicator
-                size="large"
-                color="#159B7B" // Set the color you want for the loader
-                style={{
-                  height: "90%",
-                  width: "100%",
-                }}
+            <View style={styles.loadingImageContainer}>
+              <AnimatedLottieView
+                source={require("./../../assets/lottie-animations/bolVideAnimation.json")}
+                autoPlay
+                loop={true}
+                style={styles.imageLoading}
+                imageAssetsFolder={"images"}
+                speed={1}
               />
             </View>
           )}
           <FastImage
-            style={{ width: "100%", height: 85 }}
+            style={styles.fastImageStyle}
             source={{
               uri: `data:image/png;base64,${icon}`,
               priority: FastImage.priority.normal,
@@ -163,19 +127,10 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
               setLoadingImage(false);
             }}
           />
-       
         </View>
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (
-        <View
-          style={{
-            minHeight: 40,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-evenly",
-            marginVertical: 5,
-          }}
-        >
+        <View style={styles.btnsContainer}>
           <MinusImg
             disabled={props.quantity == 0 ? true : false}
             onPress={() => doDecrease()}
@@ -188,44 +143,15 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           <PlusImg onPress={() => doIncrease()} />
         </View>
       ) : (
-        <View
-          style={{
-            minHeight: 40,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-evenly",
-            marginVertical: 5,
-          }}
-        ></View>
+        <View style={styles.emptyWrapper}></View>
       )}
       {props.quantity > 0 ? (
         <View
           style={[
             clickedCheese?.toppingName == props?.toppingName
-              ? {
-                  backgroundColor: "#159B7B",
-                  borderColor: "#159B7B",
-                  borderStyle: "solid",
-                  borderWidth: 4,
-                }
-              : {
-                  backgroundColor: "#159B7B",
-                  borderColor: "#159B7B",
-                  borderStyle: "solid",
-                  borderWidth: 4,
-                },
-            {
-              top: 30,
-              left: 10,
-              borderTopLeftRadius: 9,
-              borderBottomRightRadius: 30,
-              backgroundColor: "#159B7B",
-              height: 40,
-              width: 40,
-              justifyContent: "center",
-              alignItems: "center",
-              position: "absolute",
-            },
+              ? styles.clickedBadge
+              : styles.notClickedBadge,
+            styles.badgeQuantity,
           ]}
         >
           <AppText fontSize={16} fontWeight={600} color="white">
@@ -239,4 +165,96 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   );
 };
 
+const styles = StyleSheet.create({
+  container: {
+    paddingTop: 30,
+    marginHorizontal: 10,
+    minWidth: 142,
+  },
+  content: {
+    borderBottomRightRadius: 9,
+    borderBottomLeftRadius: 9,
+    borderTopLeftRadius: 9,
+    borderTopRightRadius: 9,
+  },
+  clicked: {
+    backgroundColor: themeColors.secondaryGray,
+    borderColor: themeColors.primaryGray,
+    borderStyle: "solid",
+    borderWidth: 2,
+  },
+  notClicked: {
+    backgroundColor: themeColors.primaryGray,
+  },
+  wrapper: {
+    width: 70,
+    height: 70,
+    backgroundColor: "white",
+    borderRadius: 500,
+    position: "absolute",
+    right: 5,
+  },
+  loadingImageContainer: {
+    position: "absolute",
+    zIndex: 2,
+    height: "100%",
+    width: "100%",
+  },
+  imageLoading: {
+    alignSelf: "center",
+    justifyContent: "center",
+    height: "100%",
+    width: "70%",
+  },
+  fastImageStyle: {
+    width: "100%",
+    height: 85,
+  },
+  btnsContainer: {
+    minHeight: 40,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-evenly",
+    marginVertical: 5,
+  },
+  emptyWrapper: {
+    minHeight: 40,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-evenly",
+    marginVertical: 5,
+  },
+  badgeQuantity: {
+    top: 30,
+    left: 10,
+    borderTopLeftRadius: 9,
+    borderBottomRightRadius: 30,
+    backgroundColor: "#159B7B",
+    height: 40,
+    width: 40,
+    justifyContent: "center",
+    alignItems: "center",
+    position: "absolute",
+  },
+  clickedBadge: {
+    backgroundColor: "#159B7B",
+    borderColor: "#159B7B",
+    borderStyle: "solid",
+    borderWidth: 4,
+  },
+  notClickedBadge: {
+    backgroundColor: "#159B7B",
+    borderColor: "#159B7B",
+    borderStyle: "solid",
+    borderWidth: 4,
+  },
+  toppingNameContainer: {
+    paddingTop: 45,
+    paddingHorizontal: 5,
+  },
+  weightContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+});
 export default BoxIngrediant;

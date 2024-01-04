@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
-import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "@react-navigation/native";
 
 import { getListIngrediant } from "../../services/Ingrediant.service";
 import { useSelector } from "react-redux";
@@ -92,7 +92,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
   };
 
-  const boxWidth = 100; // Adjust this value according to your box size
+  const boxWidth = 100;
 
   return (
     <GestureScrollView
@@ -101,24 +101,12 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
       showsHorizontalScrollIndicator={false}
     >
       {loading ? (
-        <View
-          style={{
-            justifyContent: "center",
-            alignItems: "center",
-            width: WINDOW_WIDTH,
-            height: "100%",
-          }}
-        >
+        <View style={styles.loadingContainer}>
           <AnimatedLottieView
             source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
             autoPlay
             loop
-            style={{
-              alignSelf: "center",
-              width: "100%",
-              height: "50%",
-              justifyContent: "center",
-            }}
+            style={styles.animationStyle}
             speed={3}
           />
         </View>
@@ -158,6 +146,18 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     width: "100%",
+  },
+  loadingContainer: {
+    justifyContent: "center",
+    alignItems: "center",
+    width: WINDOW_WIDTH,
+    height: "100%",
+  },
+  animationStyle: {
+    alignSelf: "center",
+    width: "100%",
+    height: "50%",
+    justifyContent: "center",
   },
 });
 export default ListCheese;

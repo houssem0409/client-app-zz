@@ -1,5 +1,5 @@
 import AnimatedLottieView from "lottie-react-native";
-import { Image, View } from "react-native";
+import { View, StyleSheet } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
 import AppText from "./Buttons/AppText";
 import CardCommande from "./CardCommande";
@@ -61,25 +61,12 @@ const ListCommandesHistorique = ({ data }: props) => {
         ))
       ) : (
         <View>
-          <View
-            style={{
-              width: "100%",
-              height: "100%",
-              justifyContent: "center",
-              alignItems: "center",
-              paddingVertical: 60,
-            }}
-          >
+          <View style={styles.noOrdersContainer}>
             <AnimatedLottieView
               source={require("./../assets/lottie-animations/EmptyListHistoryAnimated.json")}
               autoPlay
               loop
-              style={{
-                alignSelf: "center",
-                width: "100%",
-                height: "80%",
-                justifyContent: "center",
-              }}
+              style={styles.animation}
             />
             <AppText>pas de commandes en historique </AppText>
           </View>
@@ -88,5 +75,20 @@ const ListCommandesHistorique = ({ data }: props) => {
     </View>
   );
 };
+const styles = StyleSheet.create({
+  noOrdersContainer: {
+    width: "100%",
+    height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 60,
+  },
+  animation: {
+    alignSelf: "center",
+    width: "100%",
+    height: "80%",
+    justifyContent: "center",
+  },
+});
 
 export default ListCommandesHistorique;

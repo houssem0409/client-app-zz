@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Linking } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
 
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -7,16 +7,18 @@ import LocationPin from "react-native-vector-icons/MaterialIcons";
 
 import { AppContextType, AppContext } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
-import { NavigationContext, useIsFocused } from "@react-navigation/native";
+import { NavigationContext } from "@react-navigation/native";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
-import { Alert } from "react-native";
-import Geolocation from "react-native-geolocation-service";
 
-import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
+import {
+  checkLocationServices,
+  getAddressFromApi,
+  getLocation,
+} from "../../utils";
 
 interface props {
   setModelHiddenAddress?: (args: boolean) => void;
@@ -32,13 +34,12 @@ interface address {
 }
 
 const HomeHead = ({ setModelHiddenAddress }: props) => {
-  const navigation: any = React.useContext(NavigationContext);
-
-  const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
+  const navigation: any = React.useContext(NavigationContext);
   const { sellingType, setNetworkError } = React.useContext(
     AppContext
   ) as AppContextType;
+  const [selectedAddress, setSelectedAddress] = useState<address>();
 
   const location = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
@@ -46,20 +47,19 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   const addressStore = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );
+  const storelist = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store
+  );
+  const stateStatus = useSelector(
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
+  );
 
-  const getAddressFromApi = async (latitude: number, longitude: number) => {
-    try {
-      const response = await fetch(
-        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
-      );
-      const result = await response.json();
-      return result;
-    } catch (error) {
-      console.log("error get address from map ", error);
-    }
-  };
+  function isObjEmpty(obj) {
+    return Object.keys(obj).length === 0;
+  }
+
   const getAddressFromCoords = (latitude: number, longitude: number) => {
-    getAddressFromApi(latitude, longitude).then((response) => {
+    getAddressFromApi(latitude, longitude).then((response: any) => {
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -125,56 +125,12 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
     });
   };
 
-  async function getLocation() {
-    let { status } = await Location.requestForegroundPermissionsAsync();
-
-    if (status !== "granted") {
-      console.log("Permission to access location was denied");
-      checkLocationServices();
-      return;
-    }
-
-    const location = await Location.getCurrentPositionAsync({});
-
-    return location;
-  }
-
-  const storelist = useSelector(
-    (state: Storage) => state?.entities?.storeSlice?.store
-  );
-
   const localisationPress = () => {
     if (sellingType == "delivery") {
       setModelHiddenAddress(true);
     } else {
       navigation.navigate("PizzaStore");
     }
-  };
-  const checkLocationServices = () => {
-    Geolocation.getCurrentPosition(
-      () => {
-        console.log("Location services are enabled");
-      },
-      (error) => {
-        if (error.code === 1) {
-          // Location services are disabled
-          Alert.alert(
-            "Location Services Disabled",
-            "Please enable location services for an optimal experience.",
-            [
-              {
-                text: "OK",
-                onPress: () => {
-                  Linking.openSettings();
-                },
-              },
-            ]
-          );
-        } else {
-          console.log("Error checking location services:", error);
-        }
-      }
-    );
   };
 
   useEffect(() => {
@@ -185,14 +141,6 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
       doGetProfileInfo();
     }
   }, []);
-
-  function isObjEmpty(obj) {
-    return Object.keys(obj).length === 0;
-  }
-
-  const stateStatus = useSelector(
-    (state: Storage) => state?.entities?.accountStatusSlice?.status
-  );
 
   return (
     <View>

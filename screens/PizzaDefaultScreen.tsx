@@ -31,7 +31,7 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import { getPizzaCatalogue } from "../services/Pizza.service";
 import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
-import { checkIfActive, quantityInBasket } from "../utils";
+import {  quantityInBasket } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { LinearGradient } from "expo-linear-gradient";
@@ -333,7 +333,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const doGetIncommingOrders = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-    getOrderNotAssignedByLimit(phoneNumber, 20, 1, token)
+    getOrderNotAssignedByLimit(phoneNumber, 5, 1, token)
       .then((response) => {
         if (response.status == 500) {
           setNetworkError(true);
@@ -374,6 +374,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       });
   };
 
+  const activeStores = useSelector(
+    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
+  );
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
@@ -428,7 +431,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   useEffect(() => {
     if (isFocused) {
-      console.log("yess effect");
 
       ImagesAnimationDownload();
     } else {
@@ -450,11 +452,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         doGetIncommingOrders();
       }
     }
-  }, [isFocused, networkError]);
+  }, [isFocused, networkError , activeStores]);
 
-  const activeStores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
-  );
+
 
   return (
     <View style={{ flex: 1 }}>
@@ -472,7 +472,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         <View style={{ height: "100%", width: "100%" }}>
           <LinearGradient
             colors={
-              checkIfActive(activeStores) &&
+              activeStores <= 0 &&
               stateAccount.toUpperCase() != "BLOCKED"
                 ? ["#FC8C8C", "#ffffff"]
                 : sellingType == "delivery"

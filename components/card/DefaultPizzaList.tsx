@@ -6,7 +6,6 @@ import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { checkIfActive } from "../../utils";
 interface ItemProp {
   item: Pizza;
 }
@@ -29,6 +28,7 @@ const DefaultPizzaList = ({
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
+  
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
@@ -73,7 +73,7 @@ const DefaultPizzaList = ({
         style={styles.Container}
         onPress={() => pizzaClick(item)}
         disabled={
-          checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
+         activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
             ? true
             : false
         }
@@ -84,7 +84,7 @@ const DefaultPizzaList = ({
               ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
             styles.content,
-            checkIfActive(activeStores) &&
+           activeStores?.length <= 0 &&
             stateAccount.toUpperCase() != "BLOCKED"
               ? {}
               : {
@@ -110,7 +110,7 @@ const DefaultPizzaList = ({
     return (
       <View
         style={[
-          checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
+          activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
             ? { opacity: 0.5 }
             : {},
           styles.flatListContainer,

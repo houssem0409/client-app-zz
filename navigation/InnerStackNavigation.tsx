@@ -14,7 +14,6 @@ import { PizzaSizeScreen } from "../screens/PizzaSizeScreen";
 import { PizzaStoreScreen } from "../screens/PizzaStoreScreen";
 import { PizzaToppingScreen } from "../screens/PizzaToppingScreen";
 import { QrCodeScanner } from "../screens/QrCodeScanner";
-import { RechargeAccountOtherScreen } from "../screens/RechargeAccountOtherScreen";
 import RecieveFundsScreen from "../screens/RecieveFundsScreen";
 import SendFundsScreen from "../screens/SendFundsScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
@@ -149,11 +148,7 @@ export function RootWallet() {
         options={{ headerShown: false }}
       />
 
-      <StackInnerWallet.Screen
-        name="RechargeAccountOther"
-        component={RechargeAccountOtherScreen}
-        options={{ headerShown: false }}
-      />
+    
       <StackInnerWallet.Screen
         name="QrCodeScanner"
         component={QrCodeScanner}

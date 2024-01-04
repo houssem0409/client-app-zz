@@ -1,6 +1,6 @@
 import AnimatedLottieView from "lottie-react-native";
 import { useMemo } from "react";
-import { View } from "react-native";
+import { View, StyleSheet } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
 import AppText from "./Buttons/AppText";
 import CardCommandeDetails from "./CardCommandeDetails";
@@ -63,25 +63,12 @@ const ListCommandesOnTheWay = ({ data }: props) => {
           ))
         ) : (
           <View>
-            <View
-              style={{
-                width: "100%",
-                height: "100%",
-                justifyContent: "center",
-                alignItems: "center",
-                paddingVertical: 60,
-              }}
-            >
+            <View style={styles.noOrdersContainer}>
               <AnimatedLottieView
                 source={require("./../assets/lottie-animations/EmptyListAnimation.json")}
                 autoPlay
                 loop
-                style={{
-                  alignSelf: "center",
-                  width: "100%",
-                  height: "80%",
-                  justifyContent: "center",
-                }}
+                style={styles.animation}
               />
               <AppText>pas de commande en route </AppText>
             </View>
@@ -92,5 +79,21 @@ const ListCommandesOnTheWay = ({ data }: props) => {
   }, [data]);
   return renderedJSX;
 };
+
+const styles = StyleSheet.create({
+  noOrdersContainer: {
+    width: "100%",
+    height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 60,
+  },
+  animation: {
+    alignSelf: "center",
+    width: "100%",
+    height: "80%",
+    justifyContent: "center",
+  },
+});
 
 export default ListCommandesOnTheWay;

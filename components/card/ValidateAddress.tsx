@@ -12,10 +12,10 @@ import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
 
-import * as Location from "expo-location";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import ModalChooseStore from "../modals/ModalChooseStore";
+import { getAddressFromApi, getLocation } from "../../utils";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -31,12 +31,16 @@ interface address {
 }
 
 const ValidateAddress = ({ setModelHiddenAddress }: props) => {
-  const navigation: any = React.useContext(NavigationContext);
-  const [showModalInfo, setShowModalInfo] = useState(false);
-  const [selectedAddress, setSelectedAddress] = useState<address>();
   const store = useStore() as Store;
+  const navigation: any = React.useContext(NavigationContext);
   const { sellingType, setNetworkError, setScreenRedirection } =
     React.useContext(AppContext) as AppContextType;
+  const [showModalInfo, setShowModalInfo] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState<address>();
+
+  function isObjEmpty(obj) {
+    return Object.keys(obj).length === 0;
+  }
 
   const location = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
@@ -44,20 +48,15 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
   const addressStore = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );
+  const storelist = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store
+  );
+  const stateStatus = useSelector(
+    (state: Storage) => state.entities.accountStatusSlice.status
+  );
 
-  const getAddressFromApi = async (latitude: number, longitude: number) => {
-    try {
-      const response = await fetch(
-        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
-      );
-      const result = await response.json();
-      return result;
-    } catch (error) {
-      console.log("error get address from map ", error);
-    }
-  };
   const getAddressFromCoords = (latitude: number, longitude: number) => {
-    getAddressFromApi(latitude, longitude).then((response) => {
+    getAddressFromApi(latitude, longitude).then((response: any) => {
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
@@ -125,23 +124,6 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
     });
   };
 
-  async function getLocation() {
-    let { status } = await Location.requestForegroundPermissionsAsync();
-
-    if (status !== "granted") {
-      console.log("Permission to access location was denied");
-      return;
-    }
-
-    const location = await Location.getLastKnownPositionAsync({});
-
-    return location;
-  }
-
-  const storelist = useSelector(
-    (state: Storage) => state?.entities?.storeSlice?.store
-  );
-
   const localisationPress = () => {
     if (sellingType == "delivery") {
       setModelHiddenAddress(true);
@@ -159,14 +141,6 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
       }
     }
   }, [isFocused]);
-
-  function isObjEmpty(obj) {
-    return Object.keys(obj).length === 0;
-  }
-
-  const stateStatus = useSelector(
-    (state: Storage) => state.entities.accountStatusSlice.status
-  );
 
   return (
     <View>

@@ -21,7 +21,7 @@ import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
 import { safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
-import { getAllStores } from "../services/Store.service";
+import { getAllActiveStores, getAllStores } from "../services/Store.service";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -53,16 +53,13 @@ const AppNavigator = ({ initialRoute }: prop) => {
     }
   });
   socket.on("PizzaStoreUpdate", (data) => {
-    
-    if (data.length > 0) {
-      try {
-        store.dispatch({
-          type: "activeStoresSlice/setActiveStores",
-          payload: { activeStores: data },
-        });
-      } catch (error) {
-        console.log("error redux store", error);
-      }
+    try {
+      store.dispatch({
+        type: "activeStoresSlice/setActiveStores",
+        payload: { activeStores: data },
+      });
+    } catch (error) {
+      console.log("error redux store", error);
     }
   });
 
@@ -103,7 +100,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
     });
   }, []);
   useEffect(() => {
-    getAllStores().then((response) => {
+    getAllActiveStores().then((response) => {
       if (response.status === 500) {
         return;
       }
@@ -112,17 +109,11 @@ const AppNavigator = ({ initialRoute }: prop) => {
         return;
       }
       if (response.success) {
-        const data = response.content.map((item) => ({
-          id: item.store.id,
-          name: item.store.name,
-          active: item.store.active,
-        }));
-
-        if (data.length > 0) {
+        if (response.content?.length > 0) {
           try {
             store.dispatch({
               type: "activeStoresSlice/setActiveStores",
-              payload: { activeStores: data },
+              payload: { activeStores: response.content },
             });
           } catch (error) {
             console.log("error redux store", error);
@@ -131,7 +122,6 @@ const AppNavigator = ({ initialRoute }: prop) => {
       }
     });
   }, []);
-
 
   return (
     <View style={{ flex: 1 }}>
@@ -171,7 +161,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
           component={AutorisationScreen}
           options={{ headerShown: false }}
         />
-      
+
         <Stack.Screen
           name="DrawerNavigation"
           component={TabNavigation}

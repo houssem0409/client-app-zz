@@ -113,7 +113,7 @@ const CardStore = ({
             fontSize={13}
             fontWeight={400}
           >
-            {currentStore?.store?.adresses.name}
+            {currentStore?.store?.adresses?.name}
           </AppText>
         </View>
         {Boolean(setInitialRegionMap) ? (

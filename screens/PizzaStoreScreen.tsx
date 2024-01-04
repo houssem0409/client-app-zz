@@ -51,42 +51,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const [storeShownInMap, setStoreShownInMap] = useState([]);
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
   const handleButtonClick = (index) => {
-
     bottomSheetRef.current.snapToIndex(index);
   };
-  const doGetAllStores = () => {
-    console.log("inside store screen!!!");
-    
-    setLoading(true);
-    getAllStores()
-      .then((response) => {
-        if (response.status == 500) {
-          setLoading(false);
-          setScreenRedirection("PizzaStore");
-          setNetworkError(true);
-          return;
-        }
-        if (!response.success) {
-          setLoading(false);
-          setError(true);
-          return;
-        }
-        if (response.success) {
-          setLoading(false);
-          setStoreList(response.content);
-          setSuccess(true);
-        }
-      })
-      .catch((error) => {
-        setLoading(false);
 
-        console.log(error);
-      });
-  };
-
-  useEffect(() => {
-    doGetAllStores();
-  }, []);
+  let stores = useSelector(
+    (state: Storage) => state.entities.activeStoresSlice.activeStores
+  );
 
   const addressSelected = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
@@ -94,11 +64,11 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const CurrentLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
-  function getTheNearestStore(storeList): void {
+  function getTheNearestStore(stores): void {
     let shortestDistance = Infinity;
     let closestLocation = null;
 
-    storeList.forEach((location: any) => {
+    stores.forEach((location: any) => {
       if (Boolean(addressSelected?.name)) {
         const d = distance(
           addressSelected?.latitude,
@@ -125,10 +95,11 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         return;
       }
     });
-
   }
-  function getTheListStoreToShowTraject(storeList): void {
-    storeList.forEach((location: any) => {
+  console.log("stores" , stores);
+  
+  function getTheListStoreToShowTraject(stores): void {
+    stores.forEach((location: any) => {
       if (Boolean(addressSelected?.name)) {
         const d = distance(
           addressSelected?.latitude,
@@ -173,12 +144,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   };
 
   useEffect(() => {
-    if (storeList.length > 0) {
-      getTheNearestStore(storeList);
-      getTheListStoreToShowTraject(storeList);
+    if (stores.length > 0) {
+      getTheNearestStore(stores);
+      getTheListStoreToShowTraject(stores);
     }
     return () => setStoreShownInMap([]);
-  }, [isFocused, storeList.length]);
+  }, [isFocused, stores.length]);
 
   return (
     <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
@@ -204,8 +175,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             style={{ height: "90%", width: "100%" }}
           >
             <MapView style={styles.map} region={initialRegionMap}>
-              {storeList.length > 0 ? (
-                storeList.map((store, index) => {
+              {stores.length > 0 ? (
+                stores.map((store, index) => {
                   return (
                     <View key={index}>
                       {!Boolean(CurrentLocation?.latitude) &&
@@ -341,23 +312,22 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             }}
           />
         ) : (
-          <View style={{height : "85%"}}>
-
-          <ScrollView showsVerticalScrollIndicator={false} >
-            {storeList.length > 0 ? (
-              storeList?.map((currentStore: CStore, index: any) => (
-                <Pressable testID="Stores-container-test-id" key={index}>
-                  <CardStore
-                    currentStore={currentStore}
-                    setInitialRegionMap={setInitialRegionMap}
-                    handleButtonClick={handleButtonClick}
-                  />
-                </Pressable>
-              ))
-            ) : (
-              <></>
-            )}
-          </ScrollView>
+          <View style={{ height: "85%" }}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {stores.length > 0 ? (
+                stores?.map((currentStore: CStore, index: any) => (
+                  <Pressable testID="Stores-container-test-id" key={index}>
+                    <CardStore
+                      currentStore={currentStore}
+                      setInitialRegionMap={setInitialRegionMap}
+                      handleButtonClick={handleButtonClick}
+                    />
+                  </Pressable>
+                ))
+              ) : (
+                <></>
+              )}
+            </ScrollView>
           </View>
         )}
       </BottomSheet>

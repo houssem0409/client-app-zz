@@ -54,7 +54,7 @@ const IngrediantsComposition = () => {
           alignItems: "center",
           padding: 5,
           margin: 5,
-          minWidth : 120
+          minWidth: 120,
         }}
       >
         <Text
@@ -95,7 +95,7 @@ const IngrediantsComposition = () => {
           data={separatedData}
           horizontal
           renderItem={renderRow}
-          keyExtractor={(item, index) => index.toString()}
+          keyExtractor={(index) => index.toString()}
           contentContainerStyle={{
             justifyContent: "flex-start",
             alignItems: "flex-start",
@@ -107,7 +107,7 @@ const IngrediantsComposition = () => {
           data={toppings}
           horizontal
           renderItem={renderRowItem}
-          keyExtractor={(item, index) => index.toString()}
+          keyExtractor={(index) => index.toString()}
           contentContainerStyle={{
             justifyContent: "flex-start",
             alignItems: "flex-start",
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   ingrediantComposition: {
     width: "100%",
     justifyContent: "flex-end",
-    paddingHorizontal : 10
+    paddingHorizontal: 10,
   },
   item: {
     borderRadius: 4,

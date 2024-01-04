@@ -7,11 +7,12 @@ import { Store } from "redux";
 
 import AppText from "../Buttons/AppText";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
-import React from "react";
+import React, { useState } from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { totalPrice, totalPriceInBasket } from "../../utils";
+import AnimatedLottieView from "lottie-react-native";
 interface props {
   setValidation: (arg: boolean) => void;
   transfer: () => void;
@@ -40,8 +41,10 @@ const ModalPayementPermission = ({
   const { sellingType, setNetworkError } = React.useContext(
     AppContext
   ) as AppContextType;
-
-  const sold = useSelector((state: Storage) => state?.entities?.walletSlice?.sold);
+  const [loading, setLoading] = useState(false);
+  const sold = useSelector(
+    (state: Storage) => state?.entities?.walletSlice?.sold
+  );
   const store = useStore() as Store;
   const addressStore = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
@@ -51,18 +54,19 @@ const ModalPayementPermission = ({
   );
 
   const addOrderWithWallet = async () => {
+    setLoading(true);
     const token = await getFromSecureStorage("token");
     const publicKey = await getFromSecureStorage("publicKey");
     const privateKey = await getFromSecureStorage("privateKey");
+    const phone = await getFromSecureStorage("phoneNumber");
     addOrderWithPayement(
       {
         order: {
           Client: {
-            FullName:
-              typeof profileInfo?.FullName != "undefined"
-                ? profileInfo?.FullName
-                : "client",
-            phoneNumber: profileInfo.phoneNumber,
+            FullName: Boolean(profileInfo?.FullName)
+              ? profileInfo?.FullName
+              : "client",
+            phoneNumber: phone,
             address: {
               name: Boolean(addressStore?.name)
                 ? addressStore?.name
@@ -106,6 +110,7 @@ const ModalPayementPermission = ({
       token
     )
       .then((response) => {
+        setLoading(false);
 
         if (!response?.success && response.status == 500) {
           setValidation(false);
@@ -150,6 +155,7 @@ const ModalPayementPermission = ({
         }
       })
       .catch((error) => {
+        setLoading(false);
         setValidation(false);
         setErrorState(true);
         setErrorMessage("erreur de serveur");
@@ -285,19 +291,33 @@ const ModalPayementPermission = ({
             >
               <AppText>Annuler</AppText>
             </Pressable>
-            <Pressable
-              style={{
-                width: "40%",
-                height: "60%",
-                backgroundColor: themeColors.yellowGold,
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-              }}
-              onPress={() => doAggree()}
-            >
-              <AppText>Confirmer</AppText>
-            </Pressable>
+            {loading ? (
+              <AnimatedLottieView
+                source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+                autoPlay
+                loop
+                style={{
+                  alignSelf: "center",
+                  width: "20%",
+                  height: "40%",
+                  justifyContent: "center",
+                }}
+              />
+            ) : (
+              <Pressable
+                style={{
+                  width: "40%",
+                  height: "60%",
+                  backgroundColor: themeColors.yellowGold,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  borderRadius: 6,
+                }}
+                onPress={() => doAggree()}
+              >
+                <AppText>Confirmer</AppText>
+              </Pressable>
+            )}
           </View>
         </View>
       </View>

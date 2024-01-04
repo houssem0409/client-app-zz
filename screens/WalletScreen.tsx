@@ -90,9 +90,9 @@ const WalletScreen = () => {
           ) : (
             <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
               <AppText fontSize={72} fontWeight={600}>
-                {convertToShortNumber(walletSold).split(".")[0]}
+                {convertToShortNumber(walletSold)?.split(".")?.[0]}
                 <AppText fontSize={50} fontWeight={500}>
-                  ,{convertToShortNumber(walletSold).split(".")[1].substring(0)}{" "}
+                  ,{convertToShortNumber(walletSold)?.split(".")?.[1]?.substring(0)}{" "}
                 </AppText>
               </AppText>
             </AppText>

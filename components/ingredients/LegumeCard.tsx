@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image, ActivityIndicator } from "react-native";
+import { StyleSheet, View } from "react-native";
 
-import { Dimensions } from "react-native";
-const windowWidth = Dimensions.get("window").width;
-const windowHeight = Dimensions.get("window").height;
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
@@ -13,6 +10,7 @@ import { Store } from "redux";
 import Topping from "../../utils/interfaces/Topping";
 import { getIngredientIconImages } from "../../services/Ingrediant.service";
 import FastImage from "react-native-fast-image";
+import AnimatedLottieView from "lottie-react-native";
 
 interface Props {
   props: Topping;
@@ -76,39 +74,20 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
 
   return (
     <View>
-      <View
-        style={{
-          paddingTop: 30,
-          marginHorizontal: 10,
-          minWidth: 142,
-        }}
-      >
+      <View style={styles.container}>
         <View
           style={[
             clickedCheese?.toppingName == props?.toppingName
-              ? {
-                  backgroundColor: themeColors.secondaryGreen,
-                  borderRadius: 5,
-                  borderColor: themeColors.primaryGreen,
-                  borderStyle: "solid",
-                  borderWidth: 3,
-                }
-              : { backgroundColor: themeColors.primaryGreen },
-            {
-              borderBottomRightRadius: 9,
-              borderBottomLeftRadius: 9,
-              borderTopLeftRadius: 9,
-              borderTopRightRadius: 9,
-            },
+              ? styles.clicked
+              : styles.notClicked,
+            styles.content,
           ]}
         >
-          <View style={{ paddingTop: 45, paddingHorizontal: 5 }}>
+          <View style={styles.toppingNameContainer}>
             <AppText fontWeight={600} fontSize={16}>
               {props?.toppingName}
             </AppText>
-            <View
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
-            >
+            <View style={styles.weightContainer}>
               <AppText fontSize={14} fontWeight={400}>
                 {props.portion} gr
               </AppText>
@@ -120,36 +99,21 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
           </View>
         </View>
 
-        <View
-          style={{
-            width: 70,
-            height: 70,
-            borderRadius: 500,
-            position: "absolute",
-            right: 5,
-          }}
-        >
+        <View style={styles.wrapper}>
           {loadingImage && (
-            <View
-              style={{
-                position: "absolute",
-                zIndex: 2,
-                height: "80%",
-                width: "100%",
-              }}
-            >
-              <ActivityIndicator
-                size="large"
-                color="#159B7B" // Set the color you want for the loader
-                style={{
-                  height: "90%",
-                  width: "100%",
-                }}
+            <View style={styles.loadingImageContainer}>
+              <AnimatedLottieView
+                source={require("./../../assets/lottie-animations/bolVideAnimation.json")}
+                autoPlay
+                loop={true}
+                style={styles.imageLoading}
+                imageAssetsFolder={"images"}
+                speed={1}
               />
             </View>
           )}
           <FastImage
-            style={{ width: "100%", height: 85 }}
+            style={styles.fastImageStyle}
             source={{
               uri: `data:image/png;base64,${icon}`,
               priority: FastImage.priority.normal,
@@ -162,19 +126,10 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
               setLoadingImage(false);
             }}
           />
-    
         </View>
       </View>
       {clickedCheese?.toppingName == props?.toppingName ? (
-        <View
-          style={{
-            minHeight: 40,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-evenly",
-            marginVertical: 5,
-          }}
-        >
+        <View style={styles.btnsContainer}>
           <MinusImg
             disabled={props.quantity == 0 ? true : false}
             onPress={() => doDecrease()}
@@ -187,44 +142,15 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
           <PlusImg onPress={() => doIncrease()} />
         </View>
       ) : (
-        <View
-          style={{
-            minHeight: 40,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-evenly",
-            marginVertical: 5,
-          }}
-        ></View>
+        <View style={styles.emptyWrapper}></View>
       )}
       {props.quantity > 0 ? (
         <View
           style={[
             clickedCheese?.toppingName == props?.toppingName
-              ? {
-                  backgroundColor: "#159B7B",
-                  borderColor: "#159B7B",
-                  borderStyle: "solid",
-                  borderWidth: 4,
-                }
-              : {
-                  backgroundColor: "#159B7B",
-                  borderColor: "#159B7B",
-                  borderStyle: "solid",
-                  borderWidth: 4,
-                },
-            {
-              top: 30,
-              left: 10,
-              borderTopLeftRadius: 9,
-              borderBottomRightRadius: 30,
-              backgroundColor: "#159B7B",
-              height: 40,
-              width: 40,
-              justifyContent: "center",
-              alignItems: "center",
-              position: "absolute",
-            },
+              ? styles.clickedBadge
+              : styles.notClicked,
+            styles.badgeQuantity,
           ]}
         >
           <AppText fontSize={16} fontWeight={600} color="white">
@@ -240,61 +166,94 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
 
 const styles = StyleSheet.create({
   container: {
-    height: windowHeight * 0.2,
-    width: windowWidth * 0.4,
-    marginLeft: 15,
-    marginRight: 6,
-    zIndex: 1,
+    paddingTop: 30,
+    marginHorizontal: 10,
+    minWidth: 142,
   },
-  wrapperVide: {
-    height: windowHeight * 0.02,
-    width: windowWidth * 0.4,
-    backgroundColor: "white",
-    position: "absolute",
-    zIndex: 2,
-    justifyContent: "flex-start",
-    borderBottomColor: themeColors.primaryGreen,
+  content: {
+    borderBottomRightRadius: 9,
+    borderBottomLeftRadius: 9,
+    borderTopLeftRadius: 9,
+    borderTopRightRadius: 9,
+  },
+  clicked: {
+    backgroundColor: themeColors.secondaryGreen,
+    borderRadius: 5,
+    borderColor: themeColors.primaryGreen,
     borderStyle: "solid",
-    borderBottomWidth: 4,
+    borderWidth: 3,
+  },
+  notClicked: {
+    backgroundColor: themeColors.primaryGreen,
   },
   wrapper: {
-    height: windowHeight * 0.14,
-    width: windowWidth * 0.4,
-    alignSelf: "center",
-    position: "absolute",
-    borderRadius: windowHeight * 0.02,
-    display: "flex",
-    justifyContent: "flex-end",
-  },
-  circle: {
-    height: windowHeight * 0.07,
-    width: windowHeight * 0.07,
-    backgroundColor: "white",
-    justifyContent: "center",
-    alignSelf: "center",
-    borderBottomLeftRadius: windowHeight * 0.035,
-    borderBottomRightRadius: windowHeight * 0.035,
-    zIndex: 2,
-  },
-  fixedQuantity: {
-    zIndex: 1,
-    position: "absolute",
-    height: windowHeight * 0.04,
-    width: windowHeight * 0.04,
-    backgroundColor: "#159B7B",
-    justifyContent: "center",
-    borderBottomRightRadius: 30,
-    borderTopLeftRadius: 5,
-    marginTop: windowHeight * 0.015,
-    alignItems: "center",
-  },
-  moinsBtn: {
-    width: 25,
-    backgroundColor: themeColors.yellowGold,
+    width: 70,
+    height: 70,
     borderRadius: 500,
-    alignItems: "center",
-    justifyContent: "center",
+    position: "absolute",
+    right: 5,
+  },
+  loadingImageContainer: {
+    position: "absolute",
+    zIndex: 2,
+    height: "100%",
+    width: "100%",
+  },
+  imageLoading: {
     alignSelf: "center",
+    justifyContent: "center",
+    height: "100%",
+    width: "70%",
+  },
+  fastImageStyle: {
+    width: "100%",
+    height: 85,
+  },
+  btnsContainer: {
+    minHeight: 40,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-evenly",
+    marginVertical: 5,
+  },
+  emptyWrapper: {
+    minHeight: 40,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-evenly",
+    marginVertical: 5,
+  },
+  badgeQuantity: {
+    top: 30,
+    left: 10,
+    borderTopLeftRadius: 9,
+    borderBottomRightRadius: 30,
+    backgroundColor: "#159B7B",
+    height: 40,
+    width: 40,
+    justifyContent: "center",
+    alignItems: "center",
+    position: "absolute",
+  },
+  clickedBadge: {
+    backgroundColor: "#159B7B",
+    borderColor: "#159B7B",
+    borderStyle: "solid",
+    borderWidth: 4,
+  },
+  notClickedBadge: {
+    backgroundColor: "#159B7B",
+    borderColor: "#159B7B",
+    borderStyle: "solid",
+    borderWidth: 4,
+  },
+  toppingNameContainer: {
+    paddingTop: 45,
+    paddingHorizontal: 5,
+  },
+  weightContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
 });
 export default LegumeCard;

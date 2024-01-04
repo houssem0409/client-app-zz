@@ -5,64 +5,30 @@ import React from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import IconWallet from "react-native-vector-icons/Entypo";
+import { convertToShortNumber } from "../../utils";
 
 const PanierHeader = ({ title }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateStatus = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
-  const sold = useSelector((state: Storage) => state?.entities?.walletSlice?.sold);
-  function convertToShortNumber(num: number): string {
-    if (num >= 1000 && num < 1000000) {
-      return (num / 1000).toFixed(1) + "k";
-    } else if (num >= 1000000 && num < 1000000000) {
-      return (num / 1000000).toFixed(1) + "m";
-    } else if (num >= 1000000000 && num < 1000000000000) {
-      return (num / 1000000000).toFixed(1) + "b";
-    } else {
-      return num.toString();
-    }
-  }
+  const sold = useSelector(
+    (state: Storage) => state?.entities?.walletSlice?.sold
+  );
+
   return (
-    <View
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "space-between",
-        paddingHorizontal: 15,
-        borderBottomColor: "#F3F3F3",
-        borderBottomWidth: 0.2,
-      }}
-    >
-      <View
-        style={{
-          height: "100%",
-          justifyContent: "center",
-        }}
-      >
+    <View style={styles.highContainer}>
+      <View style={styles.header}>
         <AppText fontSize={18} style={{ lineHeight: 27, textAlign: "center" }}>
           {title}
         </AppText>
       </View>
       {title == "Panier" && stateStatus.toUpperCase() != "" ? (
         <Pressable
-          style={{
-            height: "100%",
-            justifyContent: "flex-end",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
+          style={styles.pressableWallet}
           onPress={() => navigation.navigate("RootWallet")}
         >
-          <View
-            style={{
-              alignItems: "flex-end",
-              justifyContent: "flex-start",
-              flexDirection: "row",
-            }}
-          >
+          <View style={styles.content}>
             <AppText
               fontSize={16}
               fontWeight={400}
@@ -77,9 +43,9 @@ const PanierHeader = ({ title }: any) => {
                 </AppText>
               ) : (
                 <AppText fontSize={16} fontWeight={600}>
-                  {convertToShortNumber(sold).split(".")[0]}
+                  {convertToShortNumber(sold)?.split(".")?.[0]}
                   <AppText fontSize={12} fontWeight={500}>
-                    ,{convertToShortNumber(sold).split(".")[1].substring(0, 3)}{" "}
+                    ,{convertToShortNumber(sold)?.split(".")?.[1]?.substring(0, 3)}{" "}
                   </AppText>
                 </AppText>
               )}
@@ -95,28 +61,12 @@ const PanierHeader = ({ title }: any) => {
             </AppText>
           </View>
 
-          <View
-            style={{
-              width: "25%",
-              height: "50%",
-              alignItems: "center",
-              justifyContent: "center",
-              marginRight: 5,
-            }}
-          >
+          <View style={styles.iconWalletContainer}>
             <IconWallet name="wallet" size={24} />
           </View>
         </Pressable>
       ) : (
-        <Pressable
-          style={{
-            height: "100%",
-            width: "100%",
-            justifyContent: "space-around",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        ></Pressable>
+        <Pressable style={styles.emptyPressable}></Pressable>
       )}
     </View>
   );
@@ -175,6 +125,45 @@ const styles = StyleSheet.create({
   contactus: {
     lineHeight: 21,
     alignSelf: "center",
+  },
+  highContainer: {
+    width: "100%",
+    height: "100%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
+    borderBottomColor: "#F3F3F3",
+    borderBottomWidth: 0.2,
+  },
+  header: {
+    height: "100%",
+    justifyContent: "center",
+  },
+  pressableWallet: {
+    height: "100%",
+    justifyContent: "flex-end",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  content: {
+    alignItems: "flex-end",
+    justifyContent: "flex-start",
+    flexDirection: "row",
+  },
+  iconWalletContainer: {
+    width: "25%",
+    height: "50%",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 5,
+  },
+  emptyPressable: {
+    height: "100%",
+    width: "100%",
+    justifyContent: "space-around",
+    flexDirection: "row",
+    alignItems: "center",
   },
 });
 export default PanierHeader;

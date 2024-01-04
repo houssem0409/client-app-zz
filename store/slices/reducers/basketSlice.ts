@@ -159,7 +159,6 @@ const basketSlice = {
       );
 
       if (existingExtraIndex !== -1) {
-        console.log("noo");
 
         // If extra item exists, update its quantity
         const updatedExtra = [...dataSet.extra];
@@ -173,7 +172,6 @@ const basketSlice = {
           extra: updatedExtra,
         };
       } else {
-        console.log("yess");
 
         // If extra item does not exist, add it to the array
         return {

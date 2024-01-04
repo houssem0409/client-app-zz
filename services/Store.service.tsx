@@ -84,7 +84,6 @@ export const getAllStores = (): Promise<DataFromFetchType> => {
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
-      console.log("response get all stores ****!");
       
       return response.json();
     })
@@ -105,6 +104,21 @@ export const transferToStore = (
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};
+
+export const getAllActiveStores = (): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/active/pizza-stores`,
+    "GET"
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      
       return response.json();
     })
     .catch(handleFetchError);

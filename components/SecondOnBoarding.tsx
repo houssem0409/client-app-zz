@@ -28,7 +28,8 @@ const SecondOnBoarding = ({ doSkip }) => {
             Utilisez notre fonctionnalité d'achat {"<<In-App>>"}.
           </AppText>
           <AppText fontWeight={500} style={styles.descriptionText}>
-            Simplifiez vos paiements et profitez d'une intégration fluide et de transactions sécurisées.
+            Simplifiez vos paiements et profitez d'une intégration fluide et de
+            transactions sécurisées.
           </AppText>
         </View>
       </View>

@@ -3,6 +3,9 @@ import { OrderStatus } from "./interfaces/OrdersStatus";
 import Pizza from "./interfaces/Pizza";
 import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
+import * as Location from "expo-location";
+import Geolocation from "react-native-geolocation-service";
+import { Alert, Linking } from "react-native";
 
 export function totalPriceInHeader(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
@@ -21,6 +24,17 @@ export function totalPriceInHeader(ProductListState: Product[]) {
     return `${total.toFixed(3)}`;
   } else {
     return "0.000";
+  }
+}
+export function convertToShortNumber(num: number): string {
+  if (num >= 1000 && num < 1000000) {
+    return (num / 1000).toFixed(1) + "k";
+  } else if (num >= 1000000 && num < 1000000000) {
+    return (num / 1000000).toFixed(1) + "m";
+  } else if (num >= 1000000000 && num < 1000000000000) {
+    return (num / 1000000000).toFixed(1) + "b";
+  } else {
+    return num.toString();
   }
 }
 export function totalPriceInHeaderNumber(ProductListState: Product[]) {
@@ -62,7 +76,11 @@ export function totalPrice(ProductListState: Pizza[], deliveryDistance?: any) {
     return total.toFixed(3);
   }
 }
-export function totalPriceInBasket(ProductListState: Pizza[],  extraStateList?: any[] , deliveryDistance?: any) {
+export function totalPriceInBasket(
+  ProductListState: Pizza[],
+  extraStateList?: any[],
+  deliveryDistance?: any
+) {
   let total: number = 0;
 
   // Calculate total for the main ProductListState
@@ -117,7 +135,7 @@ export function totalPriceWithFee(
   return total + distance;
 }
 
-export function totalPricePickup(ProductListState: Pizza[] ) {
+export function totalPricePickup(ProductListState: Pizza[]) {
   let total: number = 0;
   ProductListState.map((prod: Pizza) => {
     let totalPizza: number = prod?.doughPrice;
@@ -202,100 +220,6 @@ export function pizzaCompositionData(prod: any) {
   }
   return "No Ingredients";
 }
-
-// export const getExtraImage = (Name: any) => {
-//   switch (Name) {
-//     case "Eau minérale 1.5L":
-//       return require("./../assets/eau.png");
-//     case "Coca Cola 0.5L":
-//       return require("./../assets/coca.png");
-//     case "Frites":
-//       return require("./../assets//frites.png");
-//     case "Fanta 33CL":
-//       return require("./../assets/fanta.png");
-//     case "PZZ_Mexican":
-//       return require("./../assets/mexicann.png");
-//     case "PZZ_Pepperoni":
-//       return require("./../assets/pepperoni.png");
-//     case "PZZ_4Season":
-//       return require("./../assets/four-season.png");
-//     case "PZZ_Seafood":
-//       return require("./../assets/seafood.png");
-//     default:
-//       return require("./../assets/frites.png");
-//   }
-// };
-// export const getpizzaImageDetail = (pizzaName: any) => {
-//   switch (pizzaName) {
-//     case "PZZ_Start":
-//       return require("./../assets/pizzaTopping.png");
-//     case "PZZ_Tuna":
-//       return require("./../assets/pizza-details/tuna.png");
-//     case "PZZ_Margherita":
-//       return require("./../assets/pizza-details/margarita.png");
-//     case "PZZ_Vegetarian":
-//       return require("./../assets/pizza-details/veggie.png");
-//     case "PZZ_Mexican":
-//       return require("./../assets/pizza-details/mexican.png");
-//     case "PZZ_Pepperoni":
-//       return require("./../assets/pizza-details/pepperoni.png");
-//     case "PZZ_4Season":
-//       return require("./../assets/pizza-details/4seasons.png");
-//     case "PZZ_Seafood":
-//       return require("./../assets/pizza-details/seafoodDetail.png");
-//     default:
-//       return require("./../assets/tuna.png");
-//   }
-// };
-
-// export const getIngrediantImage = (ingrediantName: any) => {
-//   switch (ingrediantName) {
-//     case "Basilic":
-//       return require("./../assets/basilic.png");
-//     case "Carotte":
-//       return require("./../assets/Carotte.png");
-//     case "Poulpe":
-//       return require("./../assets//Poulpe.png");
-//     case "Thon":
-//       return require("./../assets/thone.png");
-//     case "Gruyère":
-//       return require("./../assets/gruyéreCup.png");
-//     case "Pepperoni":
-//       return require("./../assets/peperoni.png");
-//     case "Brie de Meaux":
-//       return require("./../assets/briedemeaux.png");
-//     case "Poivre":
-//       return require("./../assets/Poivre.png");
-//     case "Champinion":
-//       return require("./../assets/Champinion.png");
-//     case "Chawarma":
-//       return require("./../assets/Chawarma.png");
-//     case "escalope":
-//       return require("./../assets/scalope.png");
-//     case "Cordon Blue":
-//       return require("./../assets/Cordon.png");
-//     case "escalope panée":
-//       return require("./../assets/Panée.png");
-//     case "Onion":
-//       return require("./../assets/onion.png");
-//     case "Bleu d'Auvergne":
-//       return require("./../assets/bleudauvergne.png");
-//     case "olive":
-//       return require("./../assets/olive.png");
-//     case "viande hachée":
-//       return require("./../assets/viande-hachée.png");
-//     case "moule":
-//       return require("./../assets/moule.png");
-//     case "Shrimp":
-//       return require("./../assets/shrimp.png");
-//     case "Tomate":
-//       return require("./../assets/tomato.png");
-//     case "Munster":
-//       return require("./../assets/munsterr.png");
-//     default:
-//       return require("./../assets/Basillic.png");
-//   }
-// };
 
 export const isAuthenticated = async () => {
   const phone = await getFromSecureStorage("phoneNumber");
@@ -658,10 +582,9 @@ export const showCancelButton = (LastStatus) => {
   }
 };
 
-
 export function getUrisByTopping(animationImages, toppingTarget) {
   const targetTopping = animationImages.find(
-    image => image.toppingName === toppingTarget
+    (image) => image.toppingName === toppingTarget
   );
 
   if (targetTopping) {
@@ -680,3 +603,88 @@ export function checkIfActive(data) {
   return true;
 }
 
+export const checkLocationServices = () => {
+  Geolocation.getCurrentPosition(
+    () => {
+      console.log("Location services are enabled");
+    },
+    (error) => {
+      if (error.code === 1) {
+        Alert.alert(
+          "Location Services Disabled",
+          "Please enable location services for an optimal experience.",
+          [
+            {
+              text: "OK",
+              onPress: () => {
+                Linking.openSettings();
+              },
+            },
+          ]
+        );
+      } else {
+        console.log("Error checking location services:", error);
+      }
+    }
+  );
+};
+export async function getLocation() {
+  let { status } = await Location.requestForegroundPermissionsAsync();
+  if (status !== "granted") {
+    console.log("Permission to access location was denied");
+    checkLocationServices();
+    return;
+  }
+  const location = await Location.getLastKnownPositionAsync({});
+  return location;
+}
+
+export const getAddressFromApi = async (
+  latitude: number,
+  longitude: number
+): Promise<void> => {
+  try {
+    const response = await fetch(
+      `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`
+    );
+    const result = await response.json();
+
+    return result;
+  } catch (error) {
+    console.log("error get address from map ", error);
+  }
+};
+
+export function getTheNearestStore(stores, addressStore, stateLocation): any {
+  let shortestDistance = Infinity;
+  let closestLocation = null;
+  stores.forEach((location: any) => {
+    if (Boolean(addressStore?.name)) {
+      const d = distance(
+        addressStore?.latitude,
+        addressStore?.longtitude,
+        location.store?.adresses.latitude,
+        location.store?.adresses.longtitude
+      );
+      if (d < shortestDistance) {
+        shortestDistance = d;
+        closestLocation = location;
+      }
+    } else if (stateLocation?.user?.latitude != "") {
+      const d = distance(
+        stateLocation.user.latitude,
+        stateLocation.user.longtitude,
+        location.store.adresses.latitude,
+        location.store.adresses.longtitude
+      );
+      if (d < shortestDistance) {
+        shortestDistance = d;
+        closestLocation = location;
+      }
+    } else {
+      return;
+    }
+  });
+
+  return { shortestDistance, closestLocation };
+}

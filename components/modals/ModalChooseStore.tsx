@@ -37,7 +37,6 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
   const [loading, setLoading] = useState(false);
 
   const doGetAllStores = () => {
-    console.log("inside modal chose store !!!");
     
     setLoading(true);
     getAllStores()

@@ -1,3 +1,4 @@
+#!/bin/bash
 rm -rf node_modules yarn.lock
 rm -rf android
 rm -rf /tmp/metro-*

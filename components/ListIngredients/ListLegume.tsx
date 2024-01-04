@@ -22,7 +22,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
     AppContext
   ) as AppContextType;
   const [loading, setLoading] = useState(false);
-  const isFocused = useIsFocused()
+  const isFocused = useIsFocused();
 
   const doGetListCheese = () => {
     if (newListVegtables.length > 0) {
@@ -87,8 +87,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   };
 
   useEffect(() => {
-    if(isFocused){
-      
+    if (isFocused) {
       doGetListCheese();
     }
   }, [state, isFocused]);
@@ -97,7 +96,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
   };
 
-  const boxWidth = 140; 
+  const boxWidth = 140;
 
   return (
     <GestureScrollView
@@ -106,23 +105,12 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
       showsHorizontalScrollIndicator={false}
     >
       {loading ? (
-        <View
-          style={{
-            justifyContent: "center",
-            alignItems: "center",
-            width: WINDOW_WIDTH,
-          }}
-        >
+        <View style={styles.loadingContainer}>
           <AnimatedLottieView
             source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
             autoPlay
             loop
-            style={{
-              alignSelf: "center",
-              width: "100%",
-              height: "50%",
-              justifyContent: "center",
-            }}
+            style={styles.animationStyle}
             speed={3}
           />
         </View>
@@ -162,6 +150,19 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     width: "100%",
+  },
+
+  loadingContainer: {
+    justifyContent: "center",
+    alignItems: "center",
+    width: WINDOW_WIDTH,
+    height: "100%",
+  },
+  animationStyle: {
+    alignSelf: "center",
+    width: "100%",
+    height: "50%",
+    justifyContent: "center",
   },
 });
 export default ListLegume;

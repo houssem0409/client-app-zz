@@ -28,13 +28,12 @@ interface CStatus {
 
 export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
-
   const [success, setSuccess] = useState<boolean>(false);
   const [errorCancel, setErrorCancel] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const [loadingCancel , setLoadingCancel] = useState<boolean>(false)
+  const [loadingCancel, setLoadingCancel] = useState<boolean>(false);
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
@@ -98,7 +97,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     });
   };
 
-
   const order = {
     order: {
       Order: Boolean(state?.order?.Order) ? state?.order?.Order : state?.Order,
@@ -138,12 +136,12 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     } else {
       return;
     }
-  }, []);
+  }, [isFocused]);
 
   return (
     <View
       testID="OrderAccepted-container-test-id"
-      style={{ flex: 1, backgroundColor: "white" }}
+      style={styles.hightContainer}
     >
       {success ? (
         <ModalNotification
@@ -172,12 +170,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             source={require("./../assets/lottie-animations/EmptyListHistoryAnimated.json")}
             autoPlay
             loop
-            style={{
-              alignSelf: "center",
-              width: "100%",
-              height: "80%",
-              justifyContent: "center",
-            }}
+            style={styles.animationStyle}
           />
         ) : (
           <>
@@ -355,5 +348,15 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     color: themeColors.primaryRedColor,
     alignSelf: "center",
+  },
+  animationStyle: {
+    alignSelf: "center",
+    width: "100%",
+    height: "80%",
+    justifyContent: "center",
+  },
+  hightContainer: {
+    flex: 1,
+    backgroundColor: "white",
   },
 });

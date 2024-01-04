@@ -1,6 +1,6 @@
 import { FlatList, Pressable, View, StyleSheet } from "react-native";
 import Pizza from "../../utils/interfaces/Pizza";
-import React from "react";
+import React, { useMemo } from "react";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ExtraCard from "../ExtraCards/ExtraCard";
 import { useSelector, useStore } from "react-redux";
@@ -52,7 +52,7 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
         style={styles.itemContainer}
         onPress={() => addExtra(item)}
         disabled={
-          checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
+          activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
             ? true
             : false
         }
@@ -67,8 +67,7 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
               width: "100%",
               borderRadius: 9,
             },
-            checkIfActive(activeStores) &&
-            stateAccount.toUpperCase() != "BLOCKED"
+            activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
               ? {}
               : {
                   shadowColor: "#0000008C",
@@ -99,33 +98,37 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
-  return (
-    <View
-      style={[
-        extraState.length > 0
-          ? { flex: 1, paddingHorizontal: 5 }
-          : { height: WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 },
-        checkIfActive(activeStores) && stateAccount.toUpperCase() != "BLOCKED"
-          ? {
-              opacity: 0.5,
-            }
-          : {},
-      ]}
-    >
-      <FlatList
-        onScroll={handleScroll}
-        showsVerticalScrollIndicator={false}
-        data={catalogue}
-        renderItem={renderItem}
-        keyExtractor={(item: any) => item?.id}
-        numColumns={3}
-        ListHeaderComponent={() => {
-          return <View></View>;
-        }}
-        columnWrapperStyle={styles.ColumnWrapperStyle}
-      />
-    </View>
-  );
+
+  const renderedJSX = useMemo(() => {
+    return (
+      <View
+        style={[
+          extraState.length > 0
+            ? { flex: 1, paddingHorizontal: 5 }
+            : { height: WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 },
+          activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
+            ? {
+                opacity: 0.5,
+              }
+            : {},
+        ]}
+      >
+        <FlatList
+          onScroll={handleScroll}
+          showsVerticalScrollIndicator={false}
+          data={catalogue}
+          renderItem={renderItem}
+          keyExtractor={(item: any) => item?.id}
+          numColumns={3}
+          ListHeaderComponent={() => {
+            return <View></View>;
+          }}
+          columnWrapperStyle={styles.ColumnWrapperStyle}
+        />
+      </View>
+    );
+  }, [catalogue]);
+  return renderedJSX;
 };
 
 const styles = StyleSheet.create({
