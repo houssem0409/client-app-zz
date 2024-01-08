@@ -17,7 +17,7 @@ yarn cache clean
 echo "Cleaning yarn cache ======= DONE"
 
 echo "Installing dependencies ======= IN PROGRESS"
-yarn install --network-timeout 1000000000
+yarn --network-timeout 1000000000
 echo "Installing dependencies ======= DONE"
 
 echo "Ejecting ======= IN PROGRESS"

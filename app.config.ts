@@ -88,6 +88,14 @@ module.exports = {
     web: {
       favicon: "./assets/favicon.png",
     },
+    plugins: [
+      [
+        "expo-build-properties",
+        {
+          android: { usesCleartextTraffic: true },
+        },
+      ],
+    ],
     extra: {
       eas: {
         projectId: "c7266cfc-4cb3-4fdf-ad13-af62fe2ba4b3",
