@@ -28,6 +28,7 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import AppText from "../components/Buttons/AppText";
 import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrder";
 import { LinearGradient } from "expo-linear-gradient";
+import { OnepizzaZZPriceCaluculate } from "../utils";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -73,7 +74,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
       } else {
         const objCopy = { ...state[0] };
         objCopy.name = "PZZ_Custum";
-
+        objCopy.Price = Number(OnepizzaZZPriceCaluculate(objCopy));
         try {
           store.dispatch({
             type: "orderSlice/add",
