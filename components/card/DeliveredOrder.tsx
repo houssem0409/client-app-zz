@@ -27,28 +27,9 @@ const DeliveredOrder = ({
 }) => {
   return (
     <View style={styles.OrderStatusView}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          height: "100%",
-        }}
-      >
-        <View
-          style={{
-            height: "100%",
-            width: "15%",
-            justifyContent: "flex-start",
-          }}
-        >
-          <View
-            style={{
-              position: "absolute",
-              zIndex: 1,
-              height: "90%",
-              alignSelf: "center",
-            }}
-          >
+      <View style={styles.hightContainer}>
+        <View style={styles.container}>
+          <View style={styles.dashesContainer}>
             <DashedLine
               dashLength={10}
               dashThickness={2}
@@ -580,6 +561,22 @@ const styles = StyleSheet.create({
     width: "60%",
     backgroundColor: "#fff",
     justifyContent: "flex-end",
+  },
+  hightContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    height: "100%",
+  },
+  container: {
+    height: "100%",
+    width: "15%",
+    justifyContent: "flex-start",
+  },
+  dashesContainer: {
+    position: "absolute",
+    zIndex: 1,
+    height: "90%",
+    alignSelf: "center",
   },
 });
 export default DeliveredOrder;

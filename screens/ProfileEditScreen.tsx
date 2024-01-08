@@ -101,38 +101,15 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
-        <View
-          style={{
-            width: "100%",
-            height: 80,
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            paddingHorizontal: 5,
-            borderBottomColor: "#F3F3F3",
-            borderBottomWidth: 0.2,
-          }}
-        >
+        <View style={styles.headerWrapper}>
           <Pressable
             testID="Profile-screen-btn-goBack-test-id"
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 0.5,
-            }}
+            style={styles.btnBack}
             onPress={() => navigation.goBack()}
           >
             <IconBack name="chevron-left" size={24} />
           </Pressable>
-          <View
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 2,
-            }}
-          >
+          <View style={styles.titleWrapper}>
             <AppText
               fontSize={18}
               style={{ lineHeight: 27, textAlign: "center" }}
@@ -140,37 +117,16 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
               Modifier le profile
             </AppText>
           </View>
-          <Pressable
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 0.5,
-            }}
-          ></Pressable>
+          <Pressable style={styles.emptyPressable}></Pressable>
         </View>
 
         <View
           testID="Profile-edit-screen-form-test-id"
           style={styles.container}
         >
-          <View
-            style={{
-              position: "absolute",
-              top: 10,
-              height: "10%",
-              width: "100%",
-            }}
-          >
+          <View style={styles.wrapper}>
             {showError && (
-              <View
-                style={{
-                  position: "absolute",
-                  height: 90,
-                  width: "100%",
-                  bottom: 180,
-                }}
-              >
+              <View style={styles.errorMsg}>
                 <ModalNotificationError
                   title="error"
                   message={errorMessage}
@@ -473,5 +429,45 @@ const styles = StyleSheet.create({
     height: "50%",
     justifyContent: "center",
     alignItems: "center",
+  },
+  headerWrapper: {
+    width: "100%",
+    height: 80,
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "center",
+    paddingHorizontal: 5,
+    borderBottomColor: "#F3F3F3",
+    borderBottomWidth: 0.2,
+  },
+  btnBack: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 0.5,
+  },
+  titleWrapper: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 2,
+  },
+  emptyPressable: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 0.5,
+  },
+  errorMsg: {
+    position: "absolute",
+    height: 90,
+    width: "100%",
+    bottom: 180,
+  },
+  wrapper: {
+    position: "absolute",
+    top: 10,
+    height: "10%",
+    width: "100%",
   },
 });

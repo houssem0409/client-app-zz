@@ -71,31 +71,14 @@ function RegisterScreen(): React.ReactElement {
     <View style={{ flex: 1 }}>
       <View testID="Register-screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
-          <View
-            style={{
-              height: "100%",
-              width: "50%",
-              justifyContent: "center",
-            }}
-          >
+          <View style={styles.backBtn}>
             <Pressable onPress={() => navigation.goBack()}>
               <Icon name="chevron-left" size={24} />
             </Pressable>
           </View>
-          <View
-            style={{
-              height: "100%",
-              width: "50%",
-              justifyContent: "center",
-            }}
-          >
+          <View style={styles.passWrapper}>
             <Pressable
-              style={{
-                height: 80,
-                width: "35%",
-                alignSelf: "flex-end",
-                justifyContent: "center",
-              }}
+              style={styles.passBtn}
               onPress={() =>
                 navigation.navigate("DrawerNavigation", { screen: "Home" })
               }
@@ -156,14 +139,7 @@ function RegisterScreen(): React.ReactElement {
                   <View style={styles.viewform}>
                     <View style={{ height: "80%", paddingBottom: 10 }}>
                       <View style={styles.ViewLogo}></View>
-                      <View
-                        style={{
-                          height: "15%",
-                          width: "100%",
-                          justifyContent: "flex-end",
-                          marginTop: 15,
-                        }}
-                      >
+                      <View style={styles.titleContainer}>
                         <AppText
                           fontSize={18}
                           fontWeight={600}
@@ -221,26 +197,13 @@ function RegisterScreen(): React.ReactElement {
                       </View>
                     </View>
 
-                    <View
-                      style={{
-                        height: "20%",
-                        width: "100%",
-                        marginTop: "10%",
-                        justifyContent: "center",
-                      }}
-                    >
+                    <View style={styles.btnWrapper}>
                       {loading ? (
                         <AnimatedLottieView
                           source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                           autoPlay
                           loop
-                          style={{
-                            alignSelf: "center",
-                            width: "50%",
-                            height: "60%",
-                            justifyContent: "center",
-                            alignItems: "center",
-                          }}
+                          style={styles.animation}
                         />
                       ) : (
                         <AppButton
@@ -398,6 +361,41 @@ const styles = StyleSheet.create({
     padding: 5,
     fontSize: 14,
     paddingLeft: 5,
+  },
+  backBtn: {
+    height: "100%",
+    width: "50%",
+    justifyContent: "center",
+  },
+  passWrapper: {
+    height: "100%",
+    width: "50%",
+    justifyContent: "center",
+  },
+  passBtn: {
+    height: 80,
+    width: "35%",
+    alignSelf: "flex-end",
+    justifyContent: "center",
+  },
+  titleContainer: {
+    height: "15%",
+    width: "100%",
+    justifyContent: "flex-end",
+    marginTop: 15,
+  },
+  btnWrapper: {
+    height: "20%",
+    width: "100%",
+    marginTop: "10%",
+    justifyContent: "center",
+  },
+  animation: {
+    alignSelf: "center",
+    width: "50%",
+    height: "60%",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 

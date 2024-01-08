@@ -83,25 +83,10 @@ const CardStore = ({
   return (
     <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
       <View style={styles.storeWrapper}>
-        <View
-          style={{
-            width: 50,
-            height: 50,
-            margin: 15,
-            backgroundColor: "#FEBF3F",
-            justifyContent: "center",
-            borderRadius: 500,
-            alignItems: "center",
-          }}
-        >
+        <View style={styles.imageContainer}>
           <Image
             source={require("./../../assets/PickupIcon.png")}
-            style={{
-              height: "50%",
-              width: "50%",
-              resizeMode: "contain",
-              alignSelf: "center",
-            }}
+            style={styles.imageStyle}
           />
         </View>
         <View style={{ justifyContent: "center", width: "55%" }}>
@@ -118,11 +103,7 @@ const CardStore = ({
         </View>
         {Boolean(setInitialRegionMap) ? (
           <Pressable
-            style={{
-              width: "20%",
-              justifyContent: "flex-end",
-              alignItems: "flex-end",
-            }}
+            style={styles.pressable}
             onPress={() => {
               const newRegion = {
                 latitude: currentStore?.store?.adresses.latitude,
@@ -161,17 +142,7 @@ const CardStore = ({
           </View>
         )}
       </View>
-      <View
-        style={{
-          borderWidth: 0.8,
-          borderStyle: "solid",
-          borderColor: "#e2e2e2",
-          backgroundColor: "black",
-          borderRadius: 6,
-          width: "90%",
-          alignSelf: "center",
-        }}
-      ></View>
+      <View style={styles.emptyWrapper}></View>
     </Pressable>
   );
 };
@@ -193,6 +164,35 @@ const styles = StyleSheet.create({
     width: "100%",
     flexDirection: "row",
     alignItems: "center",
+  },
+  imageContainer: {
+    width: 50,
+    height: 50,
+    margin: 15,
+    backgroundColor: "#FEBF3F",
+    justifyContent: "center",
+    borderRadius: 500,
+    alignItems: "center",
+  },
+  imageStyle: {
+    height: "50%",
+    width: "50%",
+    resizeMode: "contain",
+    alignSelf: "center",
+  },
+  pressable: {
+    width: "20%",
+    justifyContent: "flex-end",
+    alignItems: "flex-end",
+  },
+  emptyWrapper: {
+    borderWidth: 0.8,
+    borderStyle: "solid",
+    borderColor: "#e2e2e2",
+    backgroundColor: "black",
+    borderRadius: 6,
+    width: "90%",
+    alignSelf: "center",
   },
 });
 export default CardStore;

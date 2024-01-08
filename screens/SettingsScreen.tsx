@@ -45,24 +45,10 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
             setShowError={setShowError}
           />
         ) : null}
-        <View
-          style={{
-            width: "100%",
-            height: "10%",
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            paddingHorizontal: 5,
-          }}
-        >
+        <View style={styles.headerContainer}>
           <Pressable
             testID="Profile-screen-btn-goBack-test-id"
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 1,
-            }}
+            style={styles.btnback}
             onPress={() => {
               sellingType == "delivery"
                 ? navigation.navigate("RootPizzaCycle", { screen: "Home" })
@@ -73,14 +59,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
           >
             <IconBack name="chevron-left" size={24} />
           </Pressable>
-          <View
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 1,
-            }}
-          >
+          <View style={styles.textWrapper}>
             <AppText
               fontSize={18}
               style={{ lineHeight: 27, alignSelf: "center" }}
@@ -88,23 +67,9 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               Paramètres
             </AppText>
           </View>
-          <Pressable
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 1,
-            }}
-          ></Pressable>
+          <Pressable style={styles.emptyPressable}></Pressable>
         </View>
-        <View
-          style={{
-            width: "100%",
-            borderWidth: 0.2,
-            borderColor: "#F3F3F3",
-            marginBottom: 10,
-          }}
-        />
+        <View style={styles.horizontaleLine} />
         <View style={{ justifyContent: "center", alignItems: "center" }}>
           <Pressable
             disabled={!Boolean(state)}
@@ -114,6 +79,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               flexDirection: "row",
               justifyContent: "space-between",
               alignItems: "center",
+              opacity: !Boolean(state) ? 0.5 : 1,
             }}
             onPress={() => navigation.navigate("Profile")}
           >
@@ -134,22 +100,9 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
             }}
           />
           {Boolean(state) ? (
-            <View
-              style={{
-                height: WINDOW_HEIGHT * 0.075,
-                width: "95%",
-                justifyContent: "center",
-                alignSelf: "center",
-              }}
-            >
+            <View style={styles.btnOrdersWrapper}>
               <Pressable
-                style={{
-                  height: WINDOW_HEIGHT * 0.075,
-                  width: "100%",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
+                style={styles.btnOrders}
                 onPress={() => navigation.navigate("Commandes")}
               >
                 <AppText fontSize={16} fontWeight={400}>
@@ -160,25 +113,10 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
                   <IconRight name="chevron-right" size={24} />
                 </View>
               </Pressable>
-              <View
-                style={{
-                  height: 1,
-                  width: "100%",
-                  backgroundColor: "#100D10",
-                  opacity: 0.3,
-                }}
-              />
+              <View style={styles.horizontaleInnerLine} />
             </View>
           ) : null}
-          <Pressable
-            style={{
-              height: WINDOW_HEIGHT * 0.075,
-              width: "95%",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
+          <Pressable style={styles.proposBtn}>
             <AppText fontSize={16} fontWeight={400} color="#CFCFCF">
               À propos
             </AppText>
@@ -187,23 +125,8 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               <IconRight name="chevron-right" size={24} color="#CFCFCF" />
             </View>
           </Pressable>
-          <View
-            style={{
-              height: 1,
-              width: "95%",
-              backgroundColor: "#100D10",
-              opacity: 0.3,
-            }}
-          />
-          <Pressable
-            style={{
-              height: WINDOW_HEIGHT * 0.075,
-              width: "95%",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
+          <View style={styles.horizontaleInnerLineDisabled} />
+          <Pressable style={styles.proposBtn}>
             <AppText fontSize={16} fontWeight={400} color="#CFCFCF">
               Politique et conditions d'utilisation
             </AppText>
@@ -212,14 +135,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               <IconRight name="chevron-right" size={24} color="#CFCFCF" />
             </View>
           </Pressable>
-          <View
-            style={{
-              height: 1,
-              width: "95%",
-              backgroundColor: "#100D10",
-              opacity: 0.3,
-            }}
-          />
+          <View style={styles.horizontaleInnerLineDisabled} />
           {Boolean(state) ? (
             <Pressable
               style={{
@@ -244,7 +160,9 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
                 justifyContent: "space-between",
                 alignItems: "center",
               }}
-              onPress={() => {  navigation.navigate("Login") }}
+              onPress={() => {
+                navigation.navigate("Login");
+              }}
             >
               <AppText fontSize={16} fontWeight={400} color="#CC4242">
                 Connecter
@@ -324,5 +242,69 @@ const styles = StyleSheet.create({
   },
   spinnerTextStyle: {
     color: "#FFF",
+  },
+  headerContainer: {
+    width: "100%",
+    height: "10%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "center",
+    paddingHorizontal: 5,
+  },
+  btnback: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 1,
+  },
+  textWrapper: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 1,
+  },
+  emptyPressable: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 1,
+  },
+  horizontaleLine: {
+    width: "100%",
+    borderWidth: 0.2,
+    borderColor: "#F3F3F3",
+    marginBottom: 10,
+  },
+  btnOrdersWrapper: {
+    height: WINDOW_HEIGHT * 0.075,
+    width: "95%",
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  btnOrders: {
+    height: WINDOW_HEIGHT * 0.075,
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  horizontaleInnerLine: {
+    height: 1,
+    width: "100%",
+    backgroundColor: "#100D10",
+    opacity: 0.3,
+  },
+  proposBtn: {
+    height: WINDOW_HEIGHT * 0.075,
+    width: "95%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  horizontaleInnerLineDisabled: {
+    height: 1,
+    width: "95%",
+    backgroundColor: "#100D10",
+    opacity: 0.3,
   },
 });

@@ -96,24 +96,9 @@ const PopUp: React.FC<PopUpProps> = ({
               {children}
             </View>
             {buttonProps?.twoButtons ? (
-              <View
-                style={{
-                  height: "40%",
-                  width: "100%",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  paddingHorizontal: 15,
-                }}
-              >
+              <View style={styles.btnsContainer}>
                 <Pressable
-                  style={{
-                    height: "45%",
-                    width: "45%",
-                    backgroundColor: "#F0F0F0",
-                    justifyContent: "center",
-                    borderRadius: 9,
-                  }}
+                  style={styles.cancelBtn}
                   onPress={buttonProps?.twoButtons?.leftButton?.onPress}
                 >
                   <AppText style={{ alignSelf: "center", textAlign: "center" }}>
@@ -122,13 +107,7 @@ const PopUp: React.FC<PopUpProps> = ({
                 </Pressable>
                 <Pressable
                   onPress={buttonProps?.twoButtons?.rightButton?.onPress}
-                  style={{
-                    height: "45%",
-                    width: "45%",
-                    backgroundColor: themeColors.yellowGold,
-                    justifyContent: "center",
-                    borderRadius: 9,
-                  }}
+                  style={styles.confirmBtn}
                 >
                   <AppText style={{ alignSelf: "center", textAlign: "center" }}>
                     Accepter
@@ -230,6 +209,28 @@ const styles = StyleSheet.create({
     width: "94%",
     // marginTop: 10,
     alignSelf: "center",
+  },
+  btnsContainer: {
+    height: "40%",
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    paddingHorizontal: 15,
+  },
+  cancelBtn: {
+    height: "45%",
+    width: "45%",
+    backgroundColor: "#F0F0F0",
+    justifyContent: "center",
+    borderRadius: 9,
+  },
+  confirmBtn: {
+    height: "45%",
+    width: "45%",
+    backgroundColor: themeColors.yellowGold,
+    justifyContent: "center",
+    borderRadius: 9,
   },
 });
 

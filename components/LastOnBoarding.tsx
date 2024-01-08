@@ -1,37 +1,21 @@
-import { ImageBackground, Pressable, View } from "react-native";
+import { ImageBackground, Pressable, View, StyleSheet } from "react-native";
 import AppText from "./Buttons/AppText";
 
 const LastOnBoarding = ({ doSkip }) => {
   return (
     <ImageBackground
       resizeMode="cover"
-      style={{
-        flex: 1,
-        height: "100%",
-      }}
+      style={styles.container}
       source={require("./../assets/onBoardingImages/onboarding04.png")}
     >
-      <View
-        style={{
-          height: "8%",
-          justifyContent: "flex-end",
-          alignItems: "flex-end",
-          paddingHorizontal: 10,
-        }}
-      >
+      <View style={styles.header}>
         <Pressable onPress={() => doSkip()}>
           <AppText color="#ffffff" style={{ textDecorationLine: "underline" }}>
             démarrer
           </AppText>
         </Pressable>
       </View>
-      <View
-        style={{
-          height: "20%",
-          justifyContent: "flex-start",
-          alignItems: "center",
-        }}
-      >
+      <View style={styles.body}>
         <AppText
           color="#ffff"
           fontSize={42}
@@ -43,7 +27,7 @@ const LastOnBoarding = ({ doSkip }) => {
       </View>
       <View style={{ height: "50%" }}></View>
       <View style={{ height: "20%" }}>
-        <View style={{ alignItems: "center", width: "100%", height: "50%" }}>
+        <View style={styles.bodyWrapper}>
           <AppText
             fontSize={14}
             fontWeight={500}
@@ -78,5 +62,28 @@ const LastOnBoarding = ({ doSkip }) => {
     </ImageBackground>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    height: "100%",
+  },
+  header: {
+    height: "8%",
+    justifyContent: "flex-end",
+    alignItems: "flex-end",
+    paddingHorizontal: 10,
+  },
+  body: {
+    height: "20%",
+    justifyContent: "flex-start",
+    alignItems: "center",
+  },
+  bodyWrapper: {
+    alignItems: "center",
+    width: "100%",
+    height: "50%",
+  },
+});
 
 export default LastOnBoarding;

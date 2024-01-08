@@ -241,12 +241,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
               source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
               autoPlay
               loop
-              style={{
-                alignSelf: "center",
-                width: "100%",
-                height: "70%",
-                justifyContent: "center",
-              }}
+              style={styles.loadingStyle}
             />
           ) : (
             <View testID="Pizza-size-body-test-id" style={{ height: "100%" }}>
@@ -258,30 +253,8 @@ export const PizzaSizeScreen = (): React.ReactElement => {
               />
               <View style={{ height: "5%", width: "100%" }}></View>
               <View style={styles.viewImage}>
-                <View
-                  style={{
-                    justifyContent: "center",
-                    alignItems: "center",
-                    alignSelf: "center",
-                    height: windowHeight * 0.38,
-                    width: windowHeight * 0.38,
-                    borderWidth: 1,
-                    borderColor: "#DADADA",
-                    borderRadius: 500,
-                  }}
-                >
-                  <View
-                    style={{
-                      height: windowHeight * 0.28,
-                      width: windowHeight * 0.28,
-                      borderWidth: 1,
-                      borderColor: "#DADADA",
-                      borderRadius: 500,
-                      justifyContent: "center",
-                      alignItems: "center",
-                      alignSelf: "center",
-                    }}
-                  >
+                <View style={styles.breadContainer}>
+                  <View style={styles.breadWrapper}>
                     <View
                       style={[
                         pizzaPriceSize.size == "Small"
@@ -324,14 +297,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
                   />
                 </View>
               </View>
-              <View
-                style={{
-                  width: "100%",
-                  paddingHorizontal: 15,
-                  height: "8%",
-                  justifyContent: "center",
-                }}
-              >
+              <View style={styles.btnWrapper}>
                 <AppButton
                   onPress={() => navigation.navigate("PizzaTopping")}
                   title={"Continuer au ingredients"}
@@ -481,5 +447,37 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderStyle: "solid",
     alignItems: "center",
+  },
+  loadingStyle: {
+    alignSelf: "center",
+    width: "100%",
+    height: "70%",
+    justifyContent: "center",
+  },
+  breadContainer: {
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    height: windowHeight * 0.38,
+    width: windowHeight * 0.38,
+    borderWidth: 1,
+    borderColor: "#DADADA",
+    borderRadius: 500,
+  },
+  breadWrapper: {
+    height: windowHeight * 0.28,
+    width: windowHeight * 0.28,
+    borderWidth: 1,
+    borderColor: "#DADADA",
+    borderRadius: 500,
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+  },
+  btnWrapper: {
+    width: "100%",
+    paddingHorizontal: 15,
+    height: "8%",
+    justifyContent: "center",
   },
 });

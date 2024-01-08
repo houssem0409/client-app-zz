@@ -1,5 +1,5 @@
 import React from "react";
-import {  StyleSheet, View, Pressable, ScrollView } from "react-native";
+import { StyleSheet, View, Pressable, ScrollView } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconDelete from "react-native-vector-icons/MaterialCommunityIcons";
@@ -65,25 +65,8 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
       <View style={[styles.container]}>
-        <View
-          style={{
-            width: "98%",
-            justifyContent: "flex-start",
-            alignSelf: "center",
-            height: "8%",
-            borderRadius: 15,
-            borderStyle: "solid",
-            borderColor: themeColors.TextColor,
-            backgroundColor: "white",
-            padding: 10,
-          }}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-            }}
-          >
+        <View style={styles.wrapper}>
+          <View style={styles.header}>
             <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
             <View style={{ flex: 1, height: 0 }}>
               <View style={{ alignSelf: "center", height: 50 }}>
@@ -197,13 +180,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                 </Pressable>
               ))
             ) : (
-              <View
-                style={{
-                  alignSelf: "center",
-                  justifyContent: "center",
-                  height: 250,
-                }}
-              >
+              <View style={styles.successWrapper}>
                 <AppText fontWeight={600} style={{ textAlign: "center" }}>
                   la liste de favoris est vide !
                 </AppText>
@@ -244,7 +221,7 @@ const styles = StyleSheet.create({
     borderColor: themeColors.primaryColor,
     borderWidth: 2,
     marginHorizontal: 10,
-    paddingVertical : 10
+    paddingVertical: 10,
   },
   PizzaTitle: {
     display: "flex",
@@ -265,5 +242,25 @@ const styles = StyleSheet.create({
   },
   pizzaQuantity: { fontWeight: "700", fontSize: 18 },
   pizzaPrice: { fontWeight: "700", fontSize: 16 },
+  wrapper: {
+    width: "98%",
+    justifyContent: "flex-start",
+    alignSelf: "center",
+    height: "8%",
+    borderRadius: 15,
+    borderStyle: "solid",
+    borderColor: themeColors.TextColor,
+    backgroundColor: "white",
+    padding: 10,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  successWrapper: {
+    alignSelf: "center",
+    justifyContent: "center",
+    height: 250,
+  },
 });
 export default ModalFavorite;

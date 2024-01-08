@@ -6,8 +6,6 @@ import { themeColors } from "../../utils/Theme/Colors";
 import IconAnt from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
-import { NavigationContext } from "@react-navigation/native";
-import { NavigationList } from "../../utils/interfaces/OrdersStatus";
 import { getVerifNetwork } from "../../services/VerifNetwork.service";
 
 interface props {

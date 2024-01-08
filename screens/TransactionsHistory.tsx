@@ -148,13 +148,7 @@ const TransactionsHistory = (): JSX.Element => {
             source={require("./../assets/lottie-animations/LoadingAnimation.json")}
             autoPlay
             loop
-            style={{
-              alignSelf: "center",
-              width: "50%",
-              height: "60%",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
+            style={styles.loadingStyle}
           />
         </View>
       ) : (
@@ -267,12 +261,7 @@ const TransactionsHistory = (): JSX.Element => {
               source={require("./../assets/lottie-animations/emptyTransactions.json")}
               autoPlay
               loop
-              style={{
-                alignSelf: "center",
-                width: "100%",
-                height: "70%",
-                justifyContent: "center",
-              }}
+              style={styles.emptyAnimation}
             />
           )}
         </>
@@ -338,5 +327,18 @@ const styles = StyleSheet.create({
   },
   extraViewStyle: {
     height: 68,
+  },
+  loadingStyle: {
+    alignSelf: "center",
+    width: "50%",
+    height: "60%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  emptyAnimation: {
+    alignSelf: "center",
+    width: "100%",
+    height: "70%",
+    justifyContent: "center",
   },
 });

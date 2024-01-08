@@ -81,36 +81,15 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             setShowError={setShowError}
           />
         ) : null}
-        <View
-          style={{
-            width: "100%",
-            height: "10%",
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            paddingHorizontal: 5,
-          }}
-        >
+        <View style={styles.wrapper}>
           <Pressable
             testID="Profile-screen-btn-goBack-test-id"
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 1,
-            }}
+            style={styles.backBtn}
             onPress={() => navigation.goBack()}
           >
             <IconBack name="chevron-left" size={24} />
           </Pressable>
-          <View
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 1,
-            }}
-          >
+          <View style={styles.titleContainer}>
             <AppText
               fontSize={18}
               style={{ lineHeight: 27, alignSelf: "center" }}
@@ -120,12 +99,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
           </View>
           <Pressable
             onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
-            style={{
-              height: 60,
-              width: "100%",
-              justifyContent: "flex-end",
-              flex: 1,
-            }}
+            style={styles.editWrapper}
           >
             <IconPencil
               name="edit"
@@ -135,25 +109,13 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             />
           </Pressable>
         </View>
-        <View
-          style={{
-            width: "100%",
-            borderWidth: 0.2,
-            borderColor: "#F3F3F3",
-            marginBottom: 10,
-          }}
-        />
+        <View style={styles.horizontaleLine} />
         {loading ? (
           <AnimatedLottieView
             source={require("./.././assets/lottie-animations/LoadingAnimation.json")}
             autoPlay
             loop
-            style={{
-              alignSelf: "center",
-              width: "100%",
-              height: "50%",
-              justifyContent: "center",
-            }}
+            style={styles.loadingStyle}
           />
         ) : (
           <ScrollView>
@@ -291,5 +253,43 @@ const styles = StyleSheet.create({
   },
   spinnerTextStyle: {
     color: "#FFF",
+  },
+  loadingStyle: {
+    alignSelf: "center",
+    width: "100%",
+    height: "50%",
+    justifyContent: "center",
+  },
+  horizontaleLine: {
+    width: "100%",
+    borderWidth: 0.2,
+    borderColor: "#F3F3F3",
+    marginBottom: 10,
+  },
+  wrapper: {
+    width: "100%",
+    height: "10%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "center",
+    paddingHorizontal: 5,
+  },
+  backBtn: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 1,
+  },
+  titleContainer: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 1,
+  },
+  editWrapper: {
+    height: 60,
+    width: "100%",
+    justifyContent: "flex-end",
+    flex: 1,
   },
 });

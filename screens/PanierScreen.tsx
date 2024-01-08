@@ -189,7 +189,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           addressStore,
           stateLocation
         );
-        
+
         setDistanceToStore(shortestDistance);
         setShortestLoaction(closestLocation);
       }
@@ -450,12 +450,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                   autoPlay
                   loop
-                  style={{
-                    alignSelf: "center",
-                    width: "100%",
-                    height: "50%",
-                    justifyContent: "center",
-                  }}
+                  style={styles.animationLoading}
                 />
               </>
             )}
@@ -555,5 +550,11 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
+  },
+  animationLoading: {
+    alignSelf: "center",
+    width: "100%",
+    height: "50%",
+    justifyContent: "center",
   },
 });

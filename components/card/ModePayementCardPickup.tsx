@@ -80,12 +80,7 @@ const ModePayementCardPickup = ({
               {sold < totalCoast ? (
                 <View
                   testID="soldeInsuffissant-test-id"
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignSelf: "flex-start",
-                    marginLeft: 20,
-                  }}
+                  style={styles.soldWrapper}
                 >
                   <IconExclamation
                     name="exclamationcircle"
@@ -235,6 +230,12 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
+  },
+  soldWrapper: {
+    display: "flex",
+    flexDirection: "row",
+    alignSelf: "flex-start",
+    marginLeft: 20,
   },
 });
 export default ModePayementCardPickup;

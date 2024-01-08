@@ -1,5 +1,5 @@
 import AppText from "../Buttons/AppText";
-import React  from "react";
+import React from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";
@@ -27,7 +27,6 @@ const ModePayementCard = ({
   const state = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.product
   );
-
 
   const cashPay = () => {
     setModePayement(true);
@@ -70,12 +69,7 @@ const ModePayementCard = ({
             {sold < totalPrice(state, deliveryDistance) ? (
               <View
                 testID="soldeInsuffissant-test-id"
-                style={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignSelf: "flex-start",
-                  marginLeft: 20,
-                }}
+                style={styles.soldWrapper}
               >
                 <IconExclamation
                   name="exclamation"
@@ -182,6 +176,12 @@ const styles = StyleSheet.create({
     width: "80%",
     alignItems: "center",
     justifyContent: "center",
+  },
+  soldWrapper: {
+    display: "flex",
+    flexDirection: "row",
+    alignSelf: "flex-start",
+    marginLeft: 20,
   },
 });
 export default ModePayementCard;
