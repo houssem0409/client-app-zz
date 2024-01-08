@@ -1,14 +1,12 @@
-import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, View, Modal, Pressable } from "react-native";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { StyleSheet, View, Modal, Pressable, Image } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import MapView, { Marker } from "react-native-maps";
 import CardStore from "../components/card/CardStore";
-import { useCallback, useMemo } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { ScrollView } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
-import { getAllStores } from "../services/Store.service";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import { useSelector } from "react-redux";
@@ -33,21 +31,15 @@ interface CStore {
 }
 export const PizzaStoreScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
-  const [storeList, setStoreList] = useState<CStore[]>([]);
-  const [error, setError] = useState<boolean>(false);
-  const [success, setSuccess] = useState<boolean>(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [modalSwitch, setModalSwitch] = useState(false);
-  const { setNetworkError, setScreenRedirection, sellingType } =
-    React.useContext(AppContext) as AppContextType;
-  const [loading, setLoading] = useState(false);
+  const { sellingType } = React.useContext(AppContext) as AppContextType;
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
   });
-  const handleSheetChanges = useCallback((index: number) => {}, []);
   const [storeShownInMap, setStoreShownInMap] = useState([]);
   const snapPoints = useMemo(() => ["12%", "30%", "60%"], []);
   const handleButtonClick = (index) => {
@@ -64,40 +56,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const CurrentLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
-  function getTheNearestStore(stores): void {
-    let shortestDistance = Infinity;
-    let closestLocation = null;
 
-    stores.forEach((location: any) => {
-      if (Boolean(addressSelected?.name)) {
-        const d = distance(
-          addressSelected?.latitude,
-          addressSelected?.longtitude,
-          location.store?.adresses.latitude,
-          location.store?.adresses.longtitude
-        );
-        if (d < shortestDistance) {
-          shortestDistance = d;
-          closestLocation = location;
-        }
-      } else if (Boolean(CurrentLocation?.latitude)) {
-        const d = distance(
-          CurrentLocation.latitude,
-          CurrentLocation.longtitude,
-          location.store.adresses.latitude,
-          location.store.adresses.longtitude
-        );
-        if (d < shortestDistance) {
-          shortestDistance = d;
-          closestLocation = location;
-        }
-      } else {
-        return;
-      }
-    });
-  }
-  console.log("stores" , stores);
-  
   function getTheListStoreToShowTraject(stores): void {
     stores.forEach((location: any) => {
       if (Boolean(addressSelected?.name)) {
@@ -145,14 +104,13 @@ export const PizzaStoreScreen = (): React.ReactElement => {
 
   useEffect(() => {
     if (stores.length > 0) {
-      getTheNearestStore(stores);
       getTheListStoreToShowTraject(stores);
     }
     return () => setStoreShownInMap([]);
   }, [isFocused, stores.length]);
 
   return (
-    <View style={{ flex: 1, height: "100%", zIndex: 1 }}>
+    <View style={styles.storeContainer}>
       <View testID="Pizza-store-container-test-id" style={[styles.container]}>
         <View>
           <LinearGradient
@@ -257,25 +215,12 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                         }
                   }
                 >
-                  <View
-                    style={{
-                      height: 50,
-                      width: 50,
-                      alignSelf: "center",
-                      justifyContent: "center",
-                    }}
-                  >
+                  <View style={styles.pinAnimatedContainer}>
                     <AnimatedLottieView
                       source={require("./../assets/lottie-animations/PinMe.json")}
                       autoPlay
                       loop
-                      style={{
-                        alignSelf: "center",
-                        width: "100%",
-                        height: "100%",
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
+                      style={styles.animationContent}
                     />
                   </View>
                 </Marker>
@@ -295,41 +240,30 @@ export const PizzaStoreScreen = (): React.ReactElement => {
         ref={bottomSheetRef}
         index={1}
         snapPoints={snapPoints}
-        onChange={handleSheetChanges}
-        style={{ width: "100%", alignSelf: "center" }}
+        style={styles.bottomSheetContainer}
       >
-        {loading ? (
-          <AnimatedLottieView
-            source={require("./../assets/lottie-animations/LoadingAnimation.json")}
-            autoPlay
-            loop
-            style={{
-              alignSelf: "center",
-              width: "50%",
-              height: "60%",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          />
-        ) : (
-          <View style={{ height: "85%" }}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {stores.length > 0 ? (
-                stores?.map((currentStore: CStore, index: any) => (
-                  <Pressable testID="Stores-container-test-id" key={index}>
-                    <CardStore
-                      currentStore={currentStore}
-                      setInitialRegionMap={setInitialRegionMap}
-                      handleButtonClick={handleButtonClick}
-                    />
-                  </Pressable>
-                ))
-              ) : (
-                <></>
-              )}
-            </ScrollView>
-          </View>
-        )}
+        <View style={{ height: "85%" }}>
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {stores.length > 0 ? (
+              stores?.map((currentStore: CStore, index: any) => (
+                <Pressable testID="Stores-container-test-id" key={index}>
+                  <CardStore
+                    currentStore={currentStore}
+                    setInitialRegionMap={setInitialRegionMap}
+                    handleButtonClick={handleButtonClick}
+                  />
+                </Pressable>
+              ))
+            ) : (
+              <View style={styles.imageClosedContainer}>
+                <Image
+                  source={require("./../assets/closed.png")}
+                  style={styles.imageClosed}
+                />
+              </View>
+            )}
+          </ScrollView>
+        </View>
       </BottomSheet>
     </View>
   );
@@ -364,6 +298,47 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: 1,
+    alignItems: "center",
+  },
+  imageClosedContainer: {
+    height: "100%",
+    width: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  imageClosed: {
+    resizeMode: "contain",
+    height: 200,
+    width: "80%",
+  },
+  storeContainer: {
+    flex: 1,
+    height: "100%",
+    zIndex: 1,
+  },
+  pinAnimatedContainer: {
+    height: 50,
+    width: 50,
+    alignSelf: "center",
+    justifyContent: "center",
+  },
+  animationContent: {
+    alignSelf: "center",
+    width: "100%",
+    height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  bottomSheetContainer: {
+    width: "100%",
+    alignSelf: "center",
+  },
+  loadAnimation: {
+    alignSelf: "center",
+    width: "50%",
+    height: "60%",
+    justifyContent: "center",
     alignItems: "center",
   },
 });

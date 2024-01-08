@@ -18,12 +18,12 @@ const ModalNotification = ({ title, message, setShowSuccess }: props) => {
   }, []);
   return (
     <View style={styles.container}>
-      <View style={{ width: "80%", marginLeft: 10 }}>
+      <View style={styles.content}>
         <AppText fontSize={16} color={themeColors.btnGreen} style={styles.text}>
           {title}
         </AppText>
         <AppText fontSize={14} color="black" style={styles.text}>
-          {message} 
+          {message}
         </AppText>
       </View>
       <IconClose
@@ -50,6 +50,10 @@ const styles = StyleSheet.create({
   },
   text: {
     color: "black",
+  },
+  content: {
+    width: "80%",
+    marginLeft: 10,
   },
 });
 

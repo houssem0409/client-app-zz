@@ -17,6 +17,7 @@ import { Store } from "redux";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalNotificationError from "./ModalNotificationError";
 import { getAddressFromApi } from "../../utils";
+import AnimatedLottieView from "lottie-react-native";
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
@@ -25,6 +26,7 @@ const ModalAddAddress = ({
   const [address, setAddress] = useState("");
   const [showError, setShowError] = useState<boolean>(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
   const mapRef = useRef(null);
   const ref = useRef<any>();
   const store = useStore() as Store;
@@ -78,6 +80,7 @@ const ModalAddAddress = ({
   }
 
   const submitAddress = async () => {
+    setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
@@ -103,6 +106,8 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
+          setLoading(false);
+
           if (response.status == 500) {
             setScreenRedirection("Home");
             setNetworkError(true);
@@ -116,12 +121,16 @@ const ModalAddAddress = ({
           }
         })
         .catch((error) => {
+          setLoading(false);
+
           console.log(error);
         })
         .finally(() => {
           setModelHiddenAddAddress(false);
         });
     } else {
+      setLoading(true);
+
       const token = await getFromSecureStorage("token");
       if (!isLocationInTunisia(region.latitude, region.longitude)) {
         setShowError(true);
@@ -143,6 +152,8 @@ const ModalAddAddress = ({
       )
         .then((response) => {
           if (response.status == 500) {
+            setLoading(false);
+
             setScreenRedirection("Home");
             setNetworkError(true);
             return;
@@ -170,12 +181,11 @@ const ModalAddAddress = ({
           } else {
             setShowError(true);
           }
+          setModelHiddenAddAddress(false);
         })
         .catch((error) => {
+          setLoading(false);
           console.log(error);
-        })
-        .finally(() => {
-          setModelHiddenAddAddress(false);
         });
     }
   };
@@ -381,24 +391,33 @@ const ModalAddAddress = ({
                 fontWeigth={600}
                 textColor={themeColors.TextColor}
               />
-              <AppButton
-                disabled={!btnSave}
-                onPress={() => submitAddress()}
-                title="Sauvegarder"
-                style={[
-                  btnSave
-                    ? {
-                        backgroundColor: themeColors.btnGreen,
-                        borderColor: themeColors.btnGreen,
-                        borderWidth: 2,
-                      }
-                    : { backgroundColor: "#EAEAEA" },
-                  styles.btnSavePressable,
-                ]}
-                fontSize={16}
-                fontWeigth={600}
-                textColor={btnSave ? themeColors.whiteColor : "#ACABAB"}
-              />
+              {loading ? (
+                <AnimatedLottieView
+                  source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+                  autoPlay
+                  loop
+                  style={styles.animation}
+                />
+              ) : (
+                <AppButton
+                  disabled={!btnSave}
+                  onPress={() => submitAddress()}
+                  title="Sauvegarder"
+                  style={[
+                    btnSave
+                      ? {
+                          backgroundColor: themeColors.btnGreen,
+                          borderColor: themeColors.btnGreen,
+                          borderWidth: 2,
+                        }
+                      : { backgroundColor: "#EAEAEA" },
+                    styles.btnSavePressable,
+                  ]}
+                  fontSize={16}
+                  fontWeigth={600}
+                  textColor={btnSave ? themeColors.whiteColor : "#ACABAB"}
+                />
+              )}
             </View>
           </View>
         </View>
@@ -487,6 +506,12 @@ const styles = StyleSheet.create({
   },
   spinnerTextStyle: {
     color: "#FFF",
+  },
+  animation: {
+    alignSelf: "center",
+    width: "30%",
+    height: "40%",
+    justifyContent: "center",
   },
 });
 

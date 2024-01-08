@@ -22,63 +22,27 @@ const NotificationPermission = ({ openAppSettings }: props) => {
         testID="container-save-as-test-id"
         style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
       >
-        <View
-          style={{
-            height: "70%",
-            width: "90%",
-
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: "50%",
-            alignSelf: "center",
-            marginBottom: "20%",
-          }}
-        >
-          <View
-            style={{
-              width: "100%",
-              backgroundColor: "#FDFDFD",
-              marginBottom: "70%",
-              borderRadius: 16,
-              justifyContent: "space-evenly",
-            }}
-          >
-            <View
-              style={{
-                flexDirection: "row",
-                alignSelf: "center",
-                width: "50%",
-                justifyContent: "space-around",
-                marginTop: 15,
-              }}
-            >
+        <View style={styles.heighContainer}>
+          <View style={styles.container}>
+            <View style={styles.header}>
               <IconSave
                 name="info"
                 color="#159B7B"
                 size={32}
                 style={{ alignSelf: "center" }}
               />
-            
             </View>
-            <View style={{ alignSelf: "center", width: "70%", marginTop: 15 }}>
+            <View style={styles.body}>
               <AppText
                 fontWeight={400}
                 fontSize={14}
                 style={{ textAlign: "center" }}
               >
-                 pour utiliser PIZZAïE veuillez autoriser les notifications
+                pour utiliser PIZZAïE veuillez autoriser les notifications
               </AppText>
             </View>
 
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "center",
-                width: "90%",
-                alignItems: "center",
-                alignSelf: "center",
-              }}
-            >
+            <View style={styles.footer}>
               <AppButton
                 onPress={() => openAppSettings()}
                 title="Autoriser"
@@ -95,19 +59,21 @@ const NotificationPermission = ({ openAppSettings }: props) => {
   );
 };
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 620,
-    width: "95%",
-    justifyContent: "flex-start",
+  heighContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
     alignSelf: "center",
-    // height: 450,
-    borderTopEndRadius: 35,
-    borderTopStartRadius: 35,
-    borderStyle: "solid",
-    padding: 10,
-    backgroundColor: "white",
-    borderColor: "black",
-    borderWidth: 2,
+    marginBottom: "20%",
+  },
+  container: {
+    width: "100%",
+    backgroundColor: "#FDFDFD",
+    marginBottom: "70%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
   },
   btnSavePressable: {
     alignSelf: "center",
@@ -174,6 +140,25 @@ const styles = StyleSheet.create({
     marginRight: 20,
     marginLeft: 10,
     borderWidth: 2,
+    alignSelf: "center",
+  },
+  header: {
+    flexDirection: "row",
+    alignSelf: "center",
+    width: "50%",
+    justifyContent: "space-around",
+    marginTop: 15,
+  },
+  body: {
+    alignSelf: "center",
+    width: "70%",
+    marginTop: 15,
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    width: "90%",
+    alignItems: "center",
     alignSelf: "center",
   },
 });

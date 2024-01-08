@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {  View, StyleSheet, Button, Pressable } from "react-native";
+import { View, StyleSheet, Button, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { BarCodeScanner } from "expo-barcode-scanner";
 import Icon from "react-native-vector-icons/AntDesign";
@@ -34,13 +34,7 @@ export const QrCodeScanner = (): React.ReactElement => {
     <View testID="qrCode-scanner-container-test-id">
       <Pressable
         testID="qrcode-scanner-go-back-btn-test-id"
-        style={{
-          height: "12%",
-          width: "100%",
-          justifyContent: "center",
-          marginLeft: 10,
-          marginTop: 20,
-        }}
+        style={styles.qrContainer}
         onPress={() => navigation?.goBack()}
       >
         <Icon name="left" size={20} color="black" />
@@ -69,5 +63,12 @@ const styles = StyleSheet.create({
   container: {
     height: "80%",
     justifyContent: "center",
+  },
+  qrContainer: {
+    height: "12%",
+    width: "100%",
+    justifyContent: "center",
+    marginLeft: 10,
+    marginTop: 20,
   },
 });

@@ -1,4 +1,4 @@
-import { Pressable, View } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import IconAnt from "react-native-vector-icons/AntDesign";
@@ -39,7 +39,6 @@ const ModalCancelOrder = ({
     setLoadingCancel(true);
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
-        
         if (!response?.success && response.status == 500) {
           setModalSwitch(false);
           setLoadingCancel(false);
@@ -83,27 +82,8 @@ const ModalCancelOrder = ({
       testID="container-save-as-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <View
-        style={{
-          height: "70%",
-          width: "90%",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "50%",
-          alignSelf: "center",
-          marginBottom: "20%",
-        }}
-      >
-        <View
-          style={{
-            height: 200,
-            width: 350,
-            backgroundColor: "white",
-            marginBottom: "70%",
-            borderRadius: 16,
-            justifyContent: "space-evenly",
-          }}
-        >
+      <View style={styles.heightContainer}>
+        <View style={styles.container}>
           <View style={{ flex: 0.5 }}>
             <AppText
               color="red"
@@ -118,7 +98,7 @@ const ModalCancelOrder = ({
               Annulation de la commande!
             </AppText>
           </View>
-          <View style={{ flex: 1, width: "80%", alignSelf: "center" }}>
+          <View style={styles.body}>
             <AppText
               color="black"
               style={{
@@ -133,37 +113,11 @@ const ModalCancelOrder = ({
               Vous allez annuler la commande. vous voulez continuer?
             </AppText>
           </View>
-          <View
-            style={{
-              flex: 1,
-              flexDirection: "row",
-              justifyContent: "space-around",
-            }}
-          >
-            <Pressable
-              style={{
-                width: "40%",
-                height: "60%",
-                backgroundColor: "#F0F0F0",
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-              }}
-              onPress={() => doDisAgree()}
-            >
+          <View style={styles.footer}>
+            <Pressable style={styles.cancelbtn} onPress={() => doDisAgree()}>
               <AppText>Annuler</AppText>
             </Pressable>
-            <Pressable
-              style={{
-                width: "40%",
-                height: "60%",
-                backgroundColor: themeColors.yellowGold,
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-              }}
-              onPress={() => doAggree()}
-            >
+            <Pressable style={styles.confirmbtn} onPress={() => doAggree()}>
               <AppText>Confirmer</AppText>
             </Pressable>
           </View>
@@ -172,5 +126,50 @@ const ModalCancelOrder = ({
     </View>
   );
 };
+const styles = StyleSheet.create({
+  heightContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
+    alignSelf: "center",
+    marginBottom: "20%",
+  },
+  container: {
+    height: 200,
+    width: 350,
+    backgroundColor: "white",
+    marginBottom: "70%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
+  },
+  body: {
+    flex: 1,
+    width: "80%",
+    alignSelf: "center",
+  },
+  footer: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-around",
+  },
+  cancelbtn: {
+    width: "40%",
+    height: "60%",
+    backgroundColor: "#F0F0F0",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 6,
+  },
+  confirmbtn: {
+    width: "40%",
+    height: "60%",
+    backgroundColor: themeColors.yellowGold,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 6,
+  },
+});
 
 export default ModalCancelOrder;

@@ -1,5 +1,5 @@
 import { toUpper } from "lodash";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { getOrderHistoryById } from "../../services/Order.service";
@@ -13,6 +13,7 @@ import AnimatedLottieView from "lottie-react-native";
 import RejectedOrCancelledOrder from "./RejectedOrCancelledOrder";
 import DeliveredOrder from "./DeliveredOrder";
 import PickUpOrder from "./PickUpOrder";
+import { AppContext } from "../../utils/Theme/ThemeContext";
 interface CStatus {
   date: string;
   status: string;
@@ -24,6 +25,7 @@ const OrderStatusWrapperCard = ({
   setLastStatus,
   setLoad,
 }) => {
+  const { networkError, setNetworkError } = useContext(AppContext);
   const [loading, setLoading] = useState(false);
   const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
     date: "",
@@ -74,15 +76,13 @@ const OrderStatusWrapperCard = ({
         if (response.status == 500) {
           setLoading(false);
           setLoad(false);
-
-          console.log("network error");
+          setNetworkError(true);
           return;
         }
         if (!response.success) {
           setLoading(false);
           setLoad(false);
 
-          console.log(response.error);
           return;
         }
         if (response.success) {
@@ -105,7 +105,7 @@ const OrderStatusWrapperCard = ({
         }
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error --------", error);
       });
   };
   const isFocused = useIsFocused();

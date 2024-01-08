@@ -277,13 +277,7 @@ const DefaultPizzaCommande = ({
                         justifyContent: "center",
                         borderRadius: 500,
                       },
-                      {
-                        height: 34,
-                        width: 34,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 30,
-                      },
+                      styles.baseBtn,
                     ]}
                   >
                     <Text style={styles.smlText}>S</Text>
@@ -300,13 +294,7 @@ const DefaultPizzaCommande = ({
                         justifyContent: "center",
                         borderRadius: 500,
                       },
-                      {
-                        height: 34,
-                        width: 34,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 30,
-                      },
+                      styles.baseBtn,
                     ]}
                   >
                     <Text style={styles.smlText}>M</Text>
@@ -323,13 +311,7 @@ const DefaultPizzaCommande = ({
                         justifyContent: "center",
                         borderRadius: 500,
                       },
-                      {
-                        height: 34,
-                        width: 34,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 30,
-                      },
+                      styles.baseBtn,
                     ]}
                   >
                     <Text style={styles.smlText}>L</Text>
@@ -349,25 +331,8 @@ const DefaultPizzaCommande = ({
                 </Pressable>
               </View>
             </View>
-            <View
-              style={{
-                flex: 1,
-                width: "100%",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                bottom: 0,
-              }}
-            >
-              <View
-                style={{
-                  width: "100%",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  backgroundColor: "#FFF5E1",
-                  paddingVertical: 20,
-                  bottom: 0,
-                }}
-              >
+            <View style={styles.addToBasketBtnContainer}>
+              <View style={styles.addToBasketBtnWrapper}>
                 <View style={styles.priceView}>
                   <View
                     style={{ flexDirection: "row", justifyContent: "flex-end" }}
@@ -561,6 +526,28 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginHorizontal: 15,
+  },
+  addToBasketBtnWrapper: {
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#FFF5E1",
+    paddingVertical: 20,
+    bottom: 0,
+  },
+  addToBasketBtnContainer: {
+    flex: 1,
+    width: "100%",
+    justifyContent: "flex-end",
+    alignItems: "center",
+    bottom: 0,
+  },
+  baseBtn: {
+    height: 34,
+    width: 34,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 30,
   },
 });
 export default DefaultPizzaCommande;

@@ -91,7 +91,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                 },
               });
             } catch (error) {
-              console.log("error redux store", error);
+              console.log("error redux store ----------", error);
             }
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
@@ -99,7 +99,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
         }
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error ----------" ,error);
       })
       .finally(() => {
         doGetLocation();
@@ -119,7 +119,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
             },
           });
         } catch (error) {
-          console.log("error redux store", error);
+          console.log("error redux store ----------", error);
         }
       }
     });
@@ -136,7 +136,6 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   useEffect(() => {
     checkLocationServices();
     if (Boolean(stateStatus)) {
-      console.log("doGetProfileInfo in header ");
 
       doGetProfileInfo();
     }

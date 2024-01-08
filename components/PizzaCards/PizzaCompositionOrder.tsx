@@ -52,7 +52,7 @@ const PizzaCompositionOrder = () => {
         source={require("./../../assets/Bread_1.png")}
       />
       {state.length > 0 ? (
-        listIngerediants?.map((ingrediant, index) =>
+        listIngerediants?.map((ingrediant) =>
           state?.[0]?.toppings.map(
             (ing: Topping, index: any) =>
               ing?.toppingName == ingrediant?.toppingName &&

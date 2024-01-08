@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Image, ActivityIndicator } from "react-native";
+import { StyleSheet, View, ActivityIndicator } from "react-native";
 import FastImage from "react-native-fast-image";
 import { API } from "../../config/baseApi";
 import AppText from "../Buttons/AppText";
@@ -14,17 +14,10 @@ const DefaultPizza = ({ pizzaName }: props) => {
     <View style={styles.viewImageTopping}>
       <View style={styles.ImageWrapper}>
         {loadingImage && (
-          <View
-            style={{
-              position: "absolute",
-              zIndex: 2,
-              height: "80%",
-              width: "100%",
-            }}
-          >
+          <View style={styles.indicatorWrapper}>
             <ActivityIndicator
               size="large"
-              color="#159B7B" // Set the color you want for the loader
+              color="#159B7B"
               style={{
                 backgroundColor:
                   pizzaName == "PZZ_Start" ? "#FFFFFF" : "#F9F9F9",
@@ -79,6 +72,12 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     textAlign: "center",
+  },
+  indicatorWrapper: {
+    position: "absolute",
+    zIndex: 2,
+    height: "80%",
+    width: "100%",
   },
 });
 export default DefaultPizza;

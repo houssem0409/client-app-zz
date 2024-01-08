@@ -213,13 +213,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                     <View style={styles.viewform}>
                       <View style={{ height: "90%" }}>
                         <ScrollView showsVerticalScrollIndicator={false}>
-                          <View
-                            style={{
-                              width: "90%",
-                              alignSelf: "center",
-                              marginBottom: 10,
-                            }}
-                          >
+                          <View style={styles.fullNameWrapper}>
                             <AppText
                               fontSize={16}
                               fontWeight={400}
@@ -227,30 +221,8 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             >
                               Nom et Prénom
                             </AppText>
-                            <View
-                              style={{
-                                flexDirection: "row",
-                                marginTop: 10,
-                                height: WINDOW_HEIGHT * 0.08,
-                                width: "100%",
-                                justifyContent: "space-between",
-                                borderStyle: "solid",
-                                alignItems: "center",
-                                borderRadius: 10,
-                                borderWidth: 1,
-                                alignSelf: "center",
-                                borderColor: "#F5F5F5",
-                                backgroundColor: "#FDFDFD",
-                                flexWrap: "wrap",
-                              }}
-                            >
-                              <View
-                                style={{
-                                  height: WINDOW_HEIGHT * 0.08,
-                                  width: "90%",
-                                  alignSelf: "center",
-                                }}
-                              >
+                            <View style={styles.fullNameInput}>
+                              <View style={styles.fullNameInputContent}>
                                 <AppTextInput
                                   inRef={inputRef}
                                   testID="input-fullname-test-id"
@@ -272,12 +244,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             {errors.fullName && touched.fullName && (
                               <Text
                                 testID="text-error-name-id"
-                                style={{
-                                  fontSize: 10,
-                                  color: "red",
-                                  alignSelf: "center",
-                                  width: "85%",
-                                }}
+                                style={styles.errorMessageStyle}
                               >
                                 {errors?.fullName}
                               </Text>
@@ -292,23 +259,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             >
                               E-mail
                             </AppText>
-                            <View
-                              style={{
-                                flexDirection: "row",
-                                marginTop: 10,
-                                height: WINDOW_HEIGHT * 0.08,
-                                width: "100%",
-                                justifyContent: "space-between",
-                                borderStyle: "solid",
-                                alignItems: "center",
-                                borderRadius: 10,
-                                borderWidth: 1,
-                                alignSelf: "center",
-                                borderColor: "#F5F5F5",
-                                backgroundColor: "#FDFDFD",
-                                flexWrap: "wrap",
-                              }}
-                            >
+                            <View style={styles.fullNameInput}>
                               <View
                                 style={{
                                   height: WINDOW_HEIGHT * 0.08,
@@ -336,12 +287,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             {errors.email && touched.email && (
                               <Text
                                 testID="text-error-email-id"
-                                style={{
-                                  fontSize: 10,
-                                  color: "red",
-                                  alignSelf: "center",
-                                  width: "85%",
-                                }}
+                                style={styles.errorMessageStyle}
                               >
                                 {errors?.email}
                               </Text>
@@ -385,13 +331,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                           source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                           autoPlay
                           loop
-                          style={{
-                            alignSelf: "center",
-                            width: "50%",
-                            height: "50%",
-                            justifyContent: "center",
-                            alignItems: "center",
-                          }}
+                          style={styles.animation}
                         />
                       ) : (
                         <AppButton
@@ -425,7 +365,6 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
           </KeyboardAvoidingView>
         </View>
       </View>
-     
     </View>
   );
 };
@@ -496,5 +435,43 @@ const styles = StyleSheet.create({
   },
   spinnerTextStyle: {
     color: "#FFF",
+  },
+  fullNameWrapper: {
+    width: "90%",
+    alignSelf: "center",
+    marginBottom: 10,
+  },
+  fullNameInput: {
+    flexDirection: "row",
+    marginTop: 10,
+    height: WINDOW_HEIGHT * 0.08,
+    width: "100%",
+    justifyContent: "space-between",
+    borderStyle: "solid",
+    alignItems: "center",
+    borderRadius: 10,
+    borderWidth: 1,
+    alignSelf: "center",
+    borderColor: "#F5F5F5",
+    backgroundColor: "#FDFDFD",
+    flexWrap: "wrap",
+  },
+  fullNameInputContent: {
+    height: WINDOW_HEIGHT * 0.08,
+    width: "90%",
+    alignSelf: "center",
+  },
+  errorMessageStyle: {
+    fontSize: 10,
+    color: "red",
+    alignSelf: "center",
+    width: "85%",
+  },
+  animation: {
+    alignSelf: "center",
+    width: "50%",
+    height: "50%",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

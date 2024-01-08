@@ -9,21 +9,13 @@ import { AppContext } from "../utils/Theme/ThemeContext";
 const EmptyBasket = ({ navigation }: any) => {
   const { sellingType } = useContext(AppContext);
   return (
-    <View style={{ height: "100%", width: "100%" }}>
+    <View style={styles.container}>
       <View style={{ flex: 0.5 }}>
         <AppText style={{ alignSelf: "center" }} fontWeight={500} fontSize={14}>
           Votre panier est vide{" "}
         </AppText>
       </View>
-      <View
-        style={{
-          flex: 2,
-          width: "100%",
-          justifyContent: "center",
-          alignSelf: "center",
-          alignItems: "center",
-        }}
-      >
+      <View style={styles.animationWrapper}>
         <LottieView
           source={require("./../assets/lottie-animations/Animation-boo.json")}
           autoPlay
@@ -57,6 +49,10 @@ const EmptyBasket = ({ navigation }: any) => {
 };
 
 const styles = StyleSheet.create({
+  container: {
+    height: "100%",
+    width: "100%",
+  },
   commandercontainer: {
     height: 50,
     width: "90%",
@@ -66,6 +62,13 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     alignItems: "center",
     backgroundColor: themeColors.yellowGold,
+  },
+  animationWrapper: {
+    flex: 2,
+    width: "100%",
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
   },
 });
 export default EmptyBasket;

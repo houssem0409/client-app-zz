@@ -88,7 +88,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
   };
 
-  const boxWidth = 140; // Adjust this value according to your box size
+  const boxWidth = 140; 
 
   return (
     <GestureScrollView

@@ -16,12 +16,9 @@ interface props {
   message: string;
 }
 const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
-  const { setNetworkError } = React.useContext(
-    AppContext
-  ) as AppContextType;
+  const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
   const closeModal = () => {
-
     getVerifNetwork()
       .then((response) => {
         if (!response.success && response.status == 500) {
@@ -34,35 +31,15 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
       .catch((error) => {
         console.log("error modalHors", error);
       })
-      .finally(() => {
-      });
+      .finally(() => {});
   };
   return (
     <View
       testID="container-save-as-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <View
-        style={{
-          height: "70%",
-          width: "90%",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "50%",
-          alignSelf: "center",
-          marginBottom: "20%",
-        }}
-      >
-        <View
-          style={{
-            height: 182,
-            width: 376,
-            backgroundColor: "white",
-            marginBottom: "90%",
-            borderRadius: 16,
-            justifyContent: "space-evenly",
-          }}
-        >
+      <View style={styles.heightContainer}>
+        <View style={styles.content}>
           <View style={{ flex: 1 }}>
             <AppText
               color="red"
@@ -77,36 +54,17 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
               {title}!!
             </AppText>
           </View>
-          <View
-            style={{
-              flex: 1,
-              width: "90%",
-              alignSelf: "center",
-              marginTop: 10,
-            }}
-          >
+          <View style={styles.body}>
             <AppText
               color="black"
               fontWeight={400}
               fontSize={14}
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-
-                textAlign: "center",
-              }}
+              style={styles.textWrapper}
             >
               {message}
             </AppText>
           </View>
-          <View
-            style={{
-              flex: 1,
-              justifyContent: "flex-start",
-              marginTop: 10,
-              marginBottom: 5,
-            }}
-          >
+          <View style={styles.footer}>
             <AppButton
               onPress={() => closeModal()}
               title="Compris"
@@ -151,6 +109,40 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     width: "85%",
     height: "80%",
+  },
+  heightContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
+    alignSelf: "center",
+    marginBottom: "20%",
+  },
+  content: {
+    height: 182,
+    width: 376,
+    backgroundColor: "white",
+    marginBottom: "90%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
+  },
+  body: {
+    flex: 1,
+    width: "90%",
+    alignSelf: "center",
+    marginTop: 10,
+  },
+  footer: {
+    flex: 1,
+    justifyContent: "flex-start",
+    marginTop: 10,
+    marginBottom: 5,
+  },
+  textWrapper: {
+    alignSelf: "center",
+    justifyContent: "center",
+    textAlign: "center",
   },
 });
 

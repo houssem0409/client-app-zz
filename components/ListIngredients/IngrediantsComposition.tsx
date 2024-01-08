@@ -17,6 +17,25 @@ interface CTopping {
     type: string;
   };
 }
+const Id = () => {
+  var S4 = () => {
+    return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+  };
+  return (
+    S4() +
+    S4() +
+    "-" +
+    S4() +
+    "-" +
+    S4() +
+    "-" +
+    S4() +
+    "-" +
+    S4() +
+    S4() +
+    S4()
+  );
+};
 
 const IngrediantsComposition = () => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
@@ -44,32 +63,23 @@ const IngrediantsComposition = () => {
   const Item = ({ item }: CTopping) => {
     return (
       <View
-        style={{
-          backgroundColor:
-            sellingType == "delivery"
-              ? themeColors.primaryColor
-              : themeColors.ingrediantCompositionColor,
-          justifyContent: "center",
-          borderRadius: 24,
-          alignItems: "center",
-          padding: 5,
-          margin: 5,
-          minWidth: 120,
-        }}
+        style={[
+          {
+            backgroundColor:
+              sellingType == "delivery"
+                ? themeColors.primaryColor
+                : themeColors.ingrediantCompositionColor,
+          },
+          styles.ItemContainer,
+        ]}
       >
-        <Text
-          style={{
-            fontSize: 12,
-            fontWeight: "700",
-            textAlign: "center",
-            justifyContent: "center",
-          }}
-        >
+        <Text style={styles.itemText}>
           {item?.quantity} X {item?.toppingName}{" "}
         </Text>
       </View>
     );
   };
+  
   const renderRowItem = ({ item }) => (
     <View style={[styles.item]}>
       <Item item={item} />
@@ -82,7 +92,7 @@ const IngrediantsComposition = () => {
         data={item}
         horizontal
         renderItem={renderRowItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(index) => index.toString() + Math.random()}
       />
     </View>
   );
@@ -95,7 +105,7 @@ const IngrediantsComposition = () => {
           data={separatedData}
           horizontal
           renderItem={renderRow}
-          keyExtractor={(index) => index.toString()}
+          keyExtractor={(index) => index.toString() + Math.random()}
           contentContainerStyle={{
             justifyContent: "flex-start",
             alignItems: "flex-start",
@@ -107,7 +117,7 @@ const IngrediantsComposition = () => {
           data={toppings}
           horizontal
           renderItem={renderRowItem}
-          keyExtractor={(index) => index.toString()}
+          keyExtractor={(index) => index.toString() + Math.random()}
           contentContainerStyle={{
             justifyContent: "flex-start",
             alignItems: "flex-start",
@@ -131,6 +141,20 @@ const styles = StyleSheet.create({
   item: {
     borderRadius: 4,
     alignItems: "center",
+    justifyContent: "center",
+  },
+  ItemContainer: {
+    justifyContent: "center",
+    borderRadius: 24,
+    alignItems: "center",
+    padding: 5,
+    margin: 5,
+    minWidth: 120,
+  },
+  itemText: {
+    fontSize: 12,
+    fontWeight: "700",
+    textAlign: "center",
     justifyContent: "center",
   },
 });

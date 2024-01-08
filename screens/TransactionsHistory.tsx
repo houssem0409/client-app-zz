@@ -250,9 +250,6 @@ const TransactionsHistory = (): JSX.Element => {
                         fontWeight={400}
                         style={styles.timeStyle}
                       >
-                        {/* {moment(item?.CreationDate).format(
-                          "DD/MM/YYYY HH:mm:ss"
-                        )} */}
                         {formatDate(item?.CreationDate)}
                       </AppText>
                     </View>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { StyleSheet, View, Pressable, ScrollView } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
@@ -6,10 +6,8 @@ import CloseIcon from "react-native-vector-icons/AntDesign";
 import LocationPin from "react-native-vector-icons/MaterialIcons";
 
 import AppText from "../Buttons/AppText";
-import { getAllStores } from "../../services/Store.service";
-import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import CardStore from "../card/CardStore";
-import AnimatedLottieView from "lottie-react-native";
+import { useSelector } from "react-redux";
 interface CStore {
   publicKey: string;
   store: {
@@ -28,81 +26,28 @@ interface props {
 }
 
 const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
+  const stores = useSelector(
+    (state: Storage) => state.entities.activeStoresSlice.activeStores
+  );
 
-  const [storeList, setStoreList] = useState<CStore[]>([]);
-  const [error, setError] = useState<boolean>(false);
-  const [success, setSuccess] = useState<boolean>(false);
-  const { setNetworkError, setScreenRedirection } =
-    React.useContext(AppContext) as AppContextType;
-  const [loading, setLoading] = useState(false);
-
-  const doGetAllStores = () => {
-    
-    setLoading(true);
-    getAllStores()
-      .then((response) => {
-        if (response.status == 500) {
-          setLoading(false);
-          setScreenRedirection("PizzaStore");
-          setNetworkError(true);
-          return;
-        }
-        if (!response.success) {
-          setLoading(false);
-          setError(true);
-          return;
-        }
-        if (response.success) {
-          setLoading(false);
-          setStoreList(response.content);
-          setSuccess(true);
-        }
-      })
-      .catch((error) => {
-        setLoading(false);
-
-        console.log(error);
-      });
-  };
-
-  useEffect(() => {
-    doGetAllStores();
-  }, []);
   return (
     <View
       testID="ModalbackgroundTouch"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
       <View style={[styles.container]}>
-        <View
-          style={{
-            width: "98%",
-            justifyContent: "flex-start",
-            alignSelf: "center",
-            height: "8%",
-            borderRadius: 15,
-            borderStyle: "solid",
-            borderColor: themeColors.TextColor,
-            backgroundColor: "white",
-            padding: 10,
-          }}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-            }}
-          >
-            <Pressable style={{ flex: 1, height: "100%" }}>
+        <View style={styles.content}>
+          <View style={styles.header}>
+            <Pressable style={styles.pinLocationWrapper}>
               <LocationPin name="location-pin" size={24} />
             </Pressable>
-            <View style={{ flex: 3, height: 0 }}>
-              <View style={{ alignSelf: "center", height: 50 }}>
+            <View style={styles.titleContent}>
+              <View style={styles.titleWrapper}>
                 <AppText fontSize={18}>Choisissez un magasin</AppText>
               </View>
             </View>
             <Pressable
-              style={{ flex: 1, alignItems: "flex-end" }}
+              style={styles.closeIconWrapper}
               onPress={() => setModelHiddenAddress(false)}
             >
               <CloseIcon name="close" size={24} />
@@ -110,37 +55,20 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
           </View>
         </View>
         <View>
-          {loading ? (
-            <View>
-              <AnimatedLottieView
-                source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
-                autoPlay
-                loop
-                style={{
-                  alignSelf: "center",
-                  width: "50%",
-                  height: "100%",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              />
-            </View>
-          ) : (
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {storeList.length > 0 ? (
-                storeList?.map((currentStore: CStore, index: any) => (
-                  <View testID="Stores-container-test-id" key={index}>
-                    <CardStore
-                      currentStore={currentStore}
-                      setModalHiden={setModelHiddenAddress}
-                    />
-                  </View>
-                ))
-              ) : (
-                <></>
-              )}
-            </ScrollView>
-          )}
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {stores.length > 0 ? (
+              stores?.map((currentStore: CStore, index: any) => (
+                <View testID="Stores-container-test-id" key={index}>
+                  <CardStore
+                    currentStore={currentStore}
+                    setModalHiden={setModelHiddenAddress}
+                  />
+                </View>
+              ))
+            ) : (
+              <></>
+            )}
+          </ScrollView>
         </View>
       </View>
     </View>
@@ -187,5 +115,36 @@ const styles = StyleSheet.create({
   },
   pizzaQuantity: { fontWeight: "700", fontSize: 18 },
   pizzaPrice: { fontWeight: "700", fontSize: 16 },
+  content: {
+    width: "98%",
+    justifyContent: "flex-start",
+    alignSelf: "center",
+    height: "8%",
+    borderRadius: 15,
+    borderStyle: "solid",
+    borderColor: themeColors.TextColor,
+    backgroundColor: "white",
+    padding: 10,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  pinLocationWrapper: {
+    flex: 1,
+    height: "100%",
+  },
+  titleContent: {
+    flex: 3,
+    height: 0,
+  },
+  titleWrapper: {
+    alignSelf: "center",
+    height: 50,
+  },
+  closeIconWrapper: {
+    flex: 1,
+    alignItems: "flex-end",
+  },
 });
 export default ModalChooseStore;

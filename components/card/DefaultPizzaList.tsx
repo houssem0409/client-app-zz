@@ -45,7 +45,7 @@ const DefaultPizzaList = ({
         setModalHidden(false);
         navigation.navigate("PizzaSize");
       } catch (error) {
-        console.log("error redux store", error);
+        console.log("error redux store----------", error);
       }
     }
   };

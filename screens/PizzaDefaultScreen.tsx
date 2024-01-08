@@ -87,15 +87,15 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [incommingOrders, setIncommingOrders] = useState([]);
   const moveViewToTop = () => {
     Animated.timing(position, {
-      toValue: 0, // change this value to adjust the distance from bottom to top
-      duration: 1000, // change this value to adjust the duration of the animation
+      toValue: 0, 
+      duration: 1000,
       useNativeDriver: true,
     }).start();
   };
   const moveViewToBottom = () => {
     Animated.timing(position, {
-      toValue: 90, // change this value to adjust the distance from bottom to top
-      duration: 250, // change this value to adjust the duration of the animation
+      toValue: 90, 
+      duration: 250, 
       useNativeDriver: true,
     }).start();
   };

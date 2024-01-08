@@ -25,10 +25,7 @@ interface props {
   pizza?: Pizza;
 }
 
-const SaveAsFavoriteCard = ({
-  setModalSaveHidden,
-  pizza,
-}: props) => {
+const SaveAsFavoriteCard = ({ setModalSaveHidden, pizza }: props) => {
   const store = useStore() as Store;
   const [InputState, setInputState] = useState<string>("");
   const [inputError, setInputError] = useState<boolean>(false);
@@ -42,8 +39,8 @@ const SaveAsFavoriteCard = ({
     try {
       const objCopy = { ...pizza[0] };
       objCopy.description = InputState;
-      const objectCopy2 = {...objCopy}
-      objectCopy2.quantity = 1
+      const objectCopy2 = { ...objCopy };
+      objectCopy2.quantity = 1;
 
       store.dispatch({
         type: "favoriteSlice/add",
@@ -66,33 +63,14 @@ const SaveAsFavoriteCard = ({
     );
   };
   return (
-    <KeyboardAvoidingView behavior="height" style={{ flex: 1 , height : "30%" }}>
+    <KeyboardAvoidingView behavior="height" style={{ flex: 1, height: "30%" }}>
       <View
         testID="container-save-as-test-id"
         style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
       >
         {compositionSaved ? (
-          <View
-            style={{
-              height: "70%",
-              width: "90%",
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: "50%",
-              alignSelf: "center",
-              marginBottom: "20%",
-            }}
-          >
-            <View
-              style={{
-                height: "30%",
-                width: 339,
-                backgroundColor: "#FFFFFF",
-                marginBottom: "70%",
-                borderRadius: 16,
-                justifyContent: "space-evenly",
-              }}
-            >
+          <View style={styles.validationContainer}>
+            <View style={styles.validationContent}>
               <Checkbox value={true} color="#0B7849" style={styles.checkbox} />
               <AppText
                 fontSize={14}
@@ -104,56 +82,19 @@ const SaveAsFavoriteCard = ({
             </View>
           </View>
         ) : (
-          <View
-            style={{
-              height: "70%",
-              width: "90%",
-
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: "50%",
-              alignSelf: "center",
-              marginBottom: "20%",
-            }}
-          >
-            <View
-              style={{
-                width: "100%",
-                backgroundColor: "#FDFDFD",
-                marginBottom: "70%",
-                borderRadius: 16,
-                justifyContent: "space-evenly",
-              }}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignSelf: "center",
-                  width: "50%",
-                  justifyContent: "space-around",
-                  marginTop : 15
-                }}
-              >
-               
+          <View style={styles.container}>
+            <View style={styles.content}>
+              <View style={styles.header}>
                 <IconSave
                   name="ios-save"
                   size={18}
                   style={{ alignSelf: "center" }}
                 />
-                <AppText
-                  fontSize={18}
-                  fontWeight={600}
-                  style={{
-                    alignSelf: "center",
-                    fontSize: 16,
-                    fontWeight: "400",
-                    width: "70%",
-                  }}
-                >
+                <AppText fontSize={18} fontWeight={600} style={styles.savetxt}>
                   Sauvegarder
                 </AppText>
               </View>
-              <View style={{ alignSelf: "center", width: "90%" , marginTop : 15 }}>
+              <View style={styles.body}>
                 <AppText
                   fontWeight={400}
                   fontSize={14}
@@ -167,31 +108,12 @@ const SaveAsFavoriteCard = ({
                 placeholder="Nom de la pizza"
                 textAlign="left"
                 placeholderTextColor="#818181"
-                style={{
-                  padding: 10,
-                  height: 48,
-                  width: "90%",
-                  borderRadius: 9,
-                  borderWidth: 1,
-                  borderStyle: "solid",
-                  borderColor: "#F5F5F5",
-                  alignSelf: "center",
-                  backgroundColor: "#FDFDFD",
-                  marginTop : 15
-                }}
+                style={styles.inputStyle}
                 value={InputState}
                 onChangeText={(text: any) => setInputState(text)}
               />
               {inputError ? showError() : <></>}
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  width: "90%",
-                  alignItems: "center",
-                  alignSelf: "center",
-                }}
-              >
+              <View style={styles.footer}>
                 <AppButton
                   onPress={() => setModalSaveHidden(false)}
                   title="Annuler"
@@ -218,18 +140,13 @@ const SaveAsFavoriteCard = ({
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: 620,
-    width: "95%",
-    justifyContent: "flex-start",
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
     alignSelf: "center",
-    // height: 450,
-    borderTopEndRadius: 35,
-    borderTopStartRadius: 35,
-    borderStyle: "solid",
-    padding: 10,
-    backgroundColor: "white",
-    borderColor: "black",
-    borderWidth: 2,
+    marginBottom: "20%",
   },
   btnSavePressable: {
     alignSelf: "center",
@@ -297,6 +214,67 @@ const styles = StyleSheet.create({
     marginRight: 20,
     marginLeft: 10,
     borderWidth: 2,
+    alignSelf: "center",
+  },
+  validationContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
+    alignSelf: "center",
+    marginBottom: "20%",
+  },
+  validationContent: {
+    height: "30%",
+    width: 339,
+    backgroundColor: "#FFFFFF",
+    marginBottom: "70%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
+  },
+  content: {
+    width: "100%",
+    backgroundColor: "#FDFDFD",
+    marginBottom: "70%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
+  },
+  header: {
+    flexDirection: "row",
+    alignSelf: "center",
+    width: "50%",
+    justifyContent: "space-around",
+    marginTop: 15,
+  },
+  savetxt: {
+    alignSelf: "center",
+    fontSize: 16,
+    fontWeight: "400",
+    width: "70%",
+  },
+  body: {
+    alignSelf: "center",
+    width: "90%",
+    marginTop: 15,
+  },
+  inputStyle: {
+    padding: 10,
+    height: 48,
+    width: "90%",
+    borderRadius: 9,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "#F5F5F5",
+    alignSelf: "center",
+    backgroundColor: "#FDFDFD",
+    marginTop: 15,
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "90%",
+    alignItems: "center",
     alignSelf: "center",
   },
 });

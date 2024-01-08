@@ -47,16 +47,8 @@ const FullBasket = ({
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
   return (
-    <View style={{ width: "100%", alignSelf: "center" }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          width: WINDOW_WIDTH,
-          paddingHorizontal: 15,
-          alignItems: "center",
-        }}
-      >
+    <View style={styles.container}>
+      <View style={styles.header}>
         <AppText
           fontSize={14}
           fontWeight={400}
@@ -120,14 +112,7 @@ const FullBasket = ({
             },
           ]}
         >
-          <View
-            style={{
-              height: "100%",
-              paddingVertical: 15,
-              borderRadius: 16,
-              zIndex: 2,
-            }}
-          >
+          <View style={styles.payementCardContainer}>
             <View style={{ height: "20%", marginBottom: 10 }}>
               <ValidateAddress
                 setModelHiddenAddress={setModelHiddenAddress}
@@ -167,12 +152,7 @@ const FullBasket = ({
                   source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                   autoPlay
                   loop
-                  style={{
-                    alignSelf: "center",
-                    width: "100%",
-                    height: "50%",
-                    justifyContent: "center",
-                  }}
+                  style={styles.animationLoadStyle}
                 />
               ) : (
                 <AppButton
@@ -220,24 +200,12 @@ const FullBasket = ({
               ? ["#156D58", "#159B7B"]
               : ["#156D58", "#159B7B"]
           }
-          style={{
-            height: "50%",
-            paddingVertical: 15,
-            borderRadius: 16,
-            zIndex: 0,
-            justifyContent: "flex-start",
-          }}
+          style={styles.noAddressContent}
         >
           <AppText style={{ textAlign: "center", marginBottom: 10 }}>
             Ajouter l'adresse de la livraison pour passer la commande!{" "}
           </AppText>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              paddingHorizontal: 15,
-            }}
-          >
+          <View style={styles.positionDetectWrapper}>
             <Pressable
               style={{
                 paddingVertical: 5,
@@ -290,6 +258,41 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 10,
     borderColor: themeColors.btnGreen,
+  },
+  container: {
+    width: "100%",
+    alignSelf: "center",
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: WINDOW_WIDTH,
+    paddingHorizontal: 15,
+    alignItems: "center",
+  },
+  payementCardContainer: {
+    height: "100%",
+    paddingVertical: 15,
+    borderRadius: 16,
+    zIndex: 2,
+  },
+  animationLoadStyle: {
+    alignSelf: "center",
+    width: "100%",
+    height: "50%",
+    justifyContent: "center",
+  },
+  noAddressContent: {
+    height: "50%",
+    paddingVertical: 15,
+    borderRadius: 16,
+    zIndex: 0,
+    justifyContent: "flex-start",
+  },
+  positionDetectWrapper: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
   },
 });
 export default FullBasket;

@@ -68,7 +68,6 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
-    console.log("doGetProfileInfo inside validate address");
 
     getProfileInfo(phone, token)
       .then((response) => {
@@ -90,7 +89,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                 },
               });
             } catch (error) {
-              console.log("error redux store", error);
+              console.log("error redux store ----------", error);
             }
           } else if (location.latitude !== "" && location.longitude !== "") {
             getAddressFromApi(location.latitude, location.longtitude);
@@ -98,7 +97,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
         }
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error ------------" ,error);
       })
       .finally(() => {
         doGetLocation();
@@ -118,7 +117,7 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
             },
           });
         } catch (error) {
-          console.log("error redux store", error);
+          console.log("error redux store ----------", error);
         }
       }
     });

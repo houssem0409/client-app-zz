@@ -51,8 +51,7 @@ interface COrder {
       id: string;
       orderNumber: string;
       product: [Pizza];
-      extras : []
-
+      extras: [];
     };
     Order: {
       id: string;
@@ -78,7 +77,7 @@ interface COrder {
         id: string;
         orderNumber: string;
         product: [Pizza];
-        extras : []
+        extras: [];
       };
       OrderType: string;
       estimatedDeliverytime: number;
@@ -125,16 +124,7 @@ const Facture = ({ order, setModalHidden }: props) => {
           <CloseIcon name="close" size={22} />
         </Pressable>
       </View>
-      <View
-        testID="facture-head-test-id"
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
-          marginTop: 25,
-          paddingHorizontal: 10,
-        }}
-      >
+      <View testID="facture-head-test-id" style={styles.header}>
         <AppText
           fontSize={22}
           fontWeight={600}
@@ -142,15 +132,7 @@ const Facture = ({ order, setModalHidden }: props) => {
         >
           Facture n°{order?.order?.Order.orderNumber}
         </AppText>
-        <Pressable
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "flex-end",
-            width: "40%",
-            alignItems: "center",
-          }}
-        >
+        <Pressable style={styles.btnDownload}>
           <Pressable onPress={() => printToFile()}>
             <AppText fontSize={12} style={{ marginRight: 5 }}>
               Télécharger
@@ -159,7 +141,7 @@ const Facture = ({ order, setModalHidden }: props) => {
           <Icon name="angle-double-down" />
         </Pressable>
       </View>
-      <View style={{ height: "40%" }}>
+      <View style={styles.body}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={{ height: "60%" }}>
             <View testID="container-products-test-id">
@@ -170,91 +152,57 @@ const Facture = ({ order, setModalHidden }: props) => {
               ))}
             </View>
             {order?.order?.Orderline?.extras.length > 0 ? (
-                <View style={{ paddingVertical: 10 }}>
-                  <View
-                    style={{
-                      width: "80%",
-                      alignSelf: "center",
-                      height: 1.5,
-                      backgroundColor: "#e6e6e6",
-                    }}
-                  />
-                  <AppText>Extra :</AppText>
-                </View>
-              ) : (
-                <></>
-              )}
-              <View></View>
-              <View testID="container-products-test-id">
-                {order?.order?.Orderline?.extras.length > 0
-                  ? order?.order?.Orderline?.extras?.map(
-                      (extra: any, index) => (
-                        <View
-                          key={index}
-                          style={{
-                            flexDirection: "row",
-                            width: "100%",
-                            justifyContent: "space-between",
-                            paddingLeft: 5,
-                          }}
-                          testID="container-product-test-id"
-                        >
-                          <View>
-                            <AppText fontWeight={400} fontSize={16}>
-                              {extra?.quantity} X {extra?.name}
-                            </AppText>
-                          </View>
-                          <View
-                            style={{
-                              flexDirection: "row",
-                              justifyContent: "flex-end",
-                              paddingRight: 20,
-                            }}
-                          >
-                            <View
-                              style={{
-                                justifyContent: "center",
-                                alignItems: "center",
-                              }}
-                            >
-                              <AppText fontSize={16} fontWeight={600}>
-                                {extra?.price?.toFixed(3).split(".")[0]}
-                                <AppText fontSize={12} fontWeight={500}>
-                                  ,
-                                  {extra?.price
-                                    ?.toFixed(3)
-                                    .split(".")[1]
-                                    .substring(0, 3)}{" "}
-                                </AppText>
-                              </AppText>
-                            </View>
-                            <AppText
-                              fontSize={10}
-                              fontWeight={600}
-                              style={{ alignSelf: "flex-start" }}
-                            >
-                              DT
-                            </AppText>
-                          </View>
-                        </View>
-                      )
-                    )
-                  : null}
+              <View style={{ paddingVertical: 10 }}>
+                <View style={styles.extraTitleWrapper} />
+                <AppText>Extra :</AppText>
               </View>
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingHorizontal: 20,
-              }}
-            >
+            ) : (
+              <></>
+            )}
+            <View></View>
+            <View testID="container-products-test-id">
+              {order?.order?.Orderline?.extras.length > 0
+                ? order?.order?.Orderline?.extras?.map((extra: any, index) => (
+                    <View
+                      key={index}
+                      style={styles.extraLineWrapper}
+                      testID="container-product-test-id"
+                    >
+                      <View>
+                        <AppText fontWeight={400} fontSize={16}>
+                          {extra?.quantity} X {extra?.name}
+                        </AppText>
+                      </View>
+                      <View style={styles.extraPriceWrapper}>
+                        <View style={styles.extraPriceContent}>
+                          <AppText fontSize={16} fontWeight={600}>
+                            {extra?.price?.toFixed(3).split(".")[0]}
+                            <AppText fontSize={12} fontWeight={500}>
+                              ,
+                              {extra?.price
+                                ?.toFixed(3)
+                                .split(".")[1]
+                                .substring(0, 3)}{" "}
+                            </AppText>
+                          </AppText>
+                        </View>
+                        <AppText
+                          fontSize={10}
+                          fontWeight={600}
+                          style={{ alignSelf: "flex-start" }}
+                        >
+                          DT
+                        </AppText>
+                      </View>
+                    </View>
+                  ))
+                : null}
+            </View>
+            <View style={styles.deliveryWrapper}>
               <AppText fontSize={18} fontWeight={400}>
                 Livraison
               </AppText>
-              <View
-                style={{ flexDirection: "row", justifyContent: "flex-end" }}
-              >
+              <View style={styles.deliveryContent}>
                 <View
                   style={{
                     justifyContent: "center",
@@ -283,9 +231,8 @@ const Facture = ({ order, setModalHidden }: props) => {
             </View>
           </View>
         </ScrollView>
-      
       </View>
-      <View style={{ backgroundColor: "#FAFAFA", flex: 1 }}>
+      <View style={styles.footer}>
         <View
           style={{
             display: "flex",
@@ -370,6 +317,58 @@ const styles = StyleSheet.create({
     width: 20,
     backgroundColor: themeColors.primaryColor,
     borderRadius: 10,
+  },
+  header: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 25,
+    paddingHorizontal: 10,
+  },
+  body: {
+    height: "40%",
+  },
+  footer: {
+    backgroundColor: "#FAFAFA",
+    flex: 1,
+  },
+  btnDownload: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    width: "40%",
+    alignItems: "center",
+  },
+  extraTitleWrapper: {
+    width: "80%",
+    alignSelf: "center",
+    height: 1.5,
+    backgroundColor: "#e6e6e6",
+  },
+  extraLineWrapper: {
+    flexDirection: "row",
+    width: "100%",
+    justifyContent: "space-between",
+    paddingLeft: 5,
+  },
+  extraPriceWrapper: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    paddingRight: 20,
+  },
+  extraPriceContent: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  deliveryWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+  },
+  deliveryContent: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
   },
 });
 export default Facture;

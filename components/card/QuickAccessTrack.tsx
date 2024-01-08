@@ -78,7 +78,6 @@ const QuickAccessTrack = ({
         if (response.status == 500) {
           setLoading(false);
           setNetworkError(true);
-          console.log("network error");
           return;
         }
         if (!response.success) {
@@ -103,7 +102,7 @@ const QuickAccessTrack = ({
         }
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error ---------" ,error);
       });
   };
   const isFocused = useIsFocused();

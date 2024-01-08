@@ -60,11 +60,7 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
         if (response?.success) {
           setIcon(response?.content?.icon);
         }
-      })
-      .then((error) => {
-        console.log(error);
-      })
-      .catch((error) => {
+      }).catch((error) => {
         console.log(error);
       });
   };

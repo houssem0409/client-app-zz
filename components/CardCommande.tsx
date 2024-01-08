@@ -49,7 +49,7 @@ interface order {
       id: string;
       orderNumber: string;
       product: [Pizza];
-      extras : []
+      extras: [];
     }
   ];
   OrderType: string;
@@ -60,7 +60,7 @@ interface props {
   orderr: order;
 }
 
-const CardCommande = ({ orderr , onTheWay}: props) => {
+const CardCommande = ({ orderr }: props) => {
   const date = new Date(orderr?.updatedAt);
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInvoice, setShowModalInvoice] = useState(false);
@@ -95,7 +95,6 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
   };
   const order = { order: { Order: orderr, Orderline: orderr.orderLine[0] } };
 
-  
   const trackOrder = () => {
     try {
       const order = { Order: orderr, Orderline: orderr.orderLine[0] };
@@ -112,7 +111,6 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
     }
   };
 
-  
   return (
     <View>
       <Pressable
@@ -120,34 +118,14 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
         style={[styles.wrapperViewContain]}
         onPress={() => trackOrder()}
       >
-        <View
-          style={{
-            flexDirection: "row",
-            width: "100%",
-            shadowColor: "rgba(0, 0, 0, 0.2)",
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 1,
-            shadowRadius: 16,
-
-            elevation: 6,
-            borderTopRightRadius: 9,
-            borderBottomRightRadius: 9,
-          }}
-        >
+        <View style={styles.container}>
           <View
             style={[
               orderr.Status.toLocaleUpperCase() ==
               OrderStatus.CANCELED.toLocaleUpperCase()
                 ? { backgroundColor: "#FBACAC" }
                 : { backgroundColor: "#C4CBF8" },
-              {
-                flex: 1,
-                borderBottomLeftRadius: 9,
-                borderTopLeftRadius: 9,
-                justifyContent: "flex-start",
-                alignItems: "center",
-                paddingTop: 10,
-              },
+              styles.header,
             ]}
           >
             <View>
@@ -177,15 +155,7 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
               )}
             </View>
           </View>
-          <View
-            style={{
-              flex: 5,
-              backgroundColor: "#fff",
-              borderTopRightRadius: 9,
-              borderBottomRightRadius: 9,
-              padding: 5,
-            }}
-          >
+          <View style={styles.body}>
             {orderr?.orderLine[0]?.product.map((prod: Pizza, index: any) => {
               if (index < 3) {
                 return (
@@ -203,7 +173,6 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
                           testID="order-quantity-test-id"
                           fontSize={14}
                           fontWeight={400}
-                          style={styles.highSizeText}
                         >
                           {prod?.quantity} x Pizza Personaliser {prod?.size}
                         </AppText>
@@ -212,7 +181,6 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
                           testID="order-quantity-test-id"
                           fontSize={14}
                           fontWeight={400}
-                          style={styles.highSizeText}
                         >
                           {prod?.quantity} x Pizza {prod?.name.substring(4)}{" "}
                           {prod?.size}
@@ -257,14 +225,8 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
                 return null;
               }
             })}
-            <View
-              style={{
-                justifyContent: "space-between",
-                flexDirection: "row",
-                paddingHorizontal: 5,
-              }}
-            >
-              <Pressable style={{}} onPress={() => showModalInvoiceAction()}>
+            <View style={styles.invoiceBtnWrapper}>
+              <Pressable onPress={() => showModalInvoiceAction()}>
                 <AppText
                   fontSize={12}
                   fontWeight={400}
@@ -274,18 +236,8 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
                   voir facture
                 </AppText>
               </Pressable>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "center",
-                }}
-              >
-                <View
-                  style={{
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
+              <View style={styles.priceWrapper}>
+                <View style={styles.priceContent}>
                   <AppText fontSize={16} fontWeight={600}>
                     Totale: {orderr?.totalCost.toFixed(3).split(".")[0]}
                     <AppText fontSize={12} fontWeight={500}>
@@ -306,14 +258,7 @@ const CardCommande = ({ orderr , onTheWay}: props) => {
                 </AppText>
               </View>
             </View>
-            <View
-              style={{
-                width: "95%",
-                alignSelf: "center",
-                borderWidth: 0.6,
-                borderColor: "gray",
-              }}
-            />
+            <View style={styles.horizontalLine} />
             <View style={{ paddingHorizontal: 10 }}>
               <AppText fontSize={10} fontWeight={600}>
                 {orderr?.Client.address.name}
@@ -383,7 +328,51 @@ const styles = StyleSheet.create({
     marginTop: 35,
     width: "25%",
   },
-  highSizeText: {},
-  smallText: {},
+  container: {
+    flexDirection: "row",
+    width: "100%",
+    shadowColor: "rgba(0, 0, 0, 0.2)",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 16,
+
+    elevation: 6,
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+  },
+  header: {
+    flex: 1,
+    borderBottomLeftRadius: 9,
+    borderTopLeftRadius: 9,
+    justifyContent: "flex-start",
+    alignItems: "center",
+    paddingTop: 10,
+  },
+  body: {
+    flex: 5,
+    backgroundColor: "#fff",
+    borderTopRightRadius: 9,
+    borderBottomRightRadius: 9,
+    padding: 5,
+  },
+  invoiceBtnWrapper: {
+    justifyContent: "space-between",
+    flexDirection: "row",
+    paddingHorizontal: 5,
+  },
+  priceWrapper: {
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  priceContent: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  horizontalLine: {
+    width: "95%",
+    alignSelf: "center",
+    borderWidth: 0.6,
+    borderColor: "gray",
+  },
 });
 export default CardCommande;

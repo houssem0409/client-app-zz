@@ -8,19 +8,11 @@ import { themeColors } from "../utils/Theme/Colors";
 const BlockedBasket = ({ navigation }: any) => {
   return (
     <View>
-      <View style={{ height: "100%", width: "100%" }}>
+      <View style={styles.container}>
         <AppText style={{ alignSelf: "center" }} fontSize={18}>
           Votre compte est bloquéee{" "}
         </AppText>
-        <View
-          style={{
-            height: "40%",
-            width: "100%",
-            justifyContent: "center",
-            alignSelf: "center",
-            alignItems: "center",
-          }}
-        >
+        <View style={styles.animationWrapper}>
           <LottieView
             source={require("./../assets/lottie-animations/blocked.json")}
             autoPlay
@@ -57,6 +49,17 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     alignItems: "center",
     backgroundColor: themeColors.yellowGold,
+  },
+  container: {
+    height: "100%",
+    width: "100%",
+  },
+  animationWrapper: {
+    height: "40%",
+    width: "100%",
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
   },
 });
 

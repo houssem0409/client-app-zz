@@ -101,8 +101,6 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
       ),
     });
 
-
-
     const pdfName = `${uri.slice(0, uri.lastIndexOf("/") + 1)}invoice_${
       order?.order?.orderNumber
     }.pdf`;
@@ -114,9 +112,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
 
     await shareAsync(pdfName, { UTI: ".pdf", mimeType: "application/pdf" });
   };
-  useEffect(() => {
-      
-  } , [])
+  useEffect(() => {}, []);
 
   return (
     <View
@@ -129,16 +125,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
             <CloseIcon name="close" size={22} />
           </Pressable>
         </View>
-        <View
-          testID="facture-head-test-id"
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            marginHorizontal: 20,
-            marginTop: 25,
-          }}
-        >
+        <View testID="facture-head-test-id" style={styles.head}>
           <AppText
             fontSize={22}
             fontWeight={600}
@@ -146,15 +133,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
           >
             Facture n°{order?.order?.Order.orderNumber}
           </AppText>
-          <Pressable
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "flex-end",
-              width: "40%",
-              alignItems: "center",
-            }}
-          >
+          <Pressable style={styles.btnDownLoad}>
             <Pressable onPress={() => printToFile()}>
               <AppText fontSize={12} style={{ marginRight: 5 }}>
                 Télécharger
@@ -197,12 +176,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                       (extra: any, index) => (
                         <View
                           key={index}
-                          style={{
-                            flexDirection: "row",
-                            width: "100%",
-                            justifyContent: "space-between",
-                            paddingLeft: 5,
-                          }}
+                          style={styles.orderLineExtraContainer}
                           testID="container-product-test-id"
                         >
                           <View>
@@ -210,19 +184,8 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                               {extra?.quantity} X {extra?.name}
                             </AppText>
                           </View>
-                          <View
-                            style={{
-                              flexDirection: "row",
-                              justifyContent: "flex-end",
-                              paddingRight: 20,
-                            }}
-                          >
-                            <View
-                              style={{
-                                justifyContent: "center",
-                                alignItems: "center",
-                              }}
-                            >
+                          <View style={styles.orderLineExtraPriceContainer}>
+                            <View style={styles.orderLineExtraPriceContent}>
                               <AppText fontSize={16} fontWeight={600}>
                                 {extra?.price?.toFixed(3).split(".")[0]}
                                 <AppText fontSize={12} fontWeight={500}>
@@ -247,26 +210,12 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                     )
                   : null}
               </View>
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  paddingHorizontal: 20,
-                }}
-              >
+              <View style={styles.deliveryFeesWrapper}>
                 <AppText fontSize={18} fontWeight={400}>
                   Livraison
                 </AppText>
-                <View
-                  style={{ flexDirection: "row", justifyContent: "flex-end" }}
-                >
-                  <View
-                    style={{
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
+                <View style={styles.deliveryFeesContent}>
+                  <View style={styles.deliveryFeesContainer}>
                     <AppText fontSize={16} fontWeight={600}>
                       {
                         order?.order?.Order?.deliveryFees
@@ -291,41 +240,18 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                   </AppText>
                 </View>
               </View>
-              <View
-                style={{
-                  height: "0%",
-                  width: "90%",
-                  borderWidth: 1,
-                  borderColor: "#e2e2e2",
-                  borderStyle: "solid",
-                  alignSelf: "center",
-                  marginTop: 20,
-                }}
-              ></View>
+              <View style={styles.emptyWrapper}></View>
             </View>
           </ScrollView>
         </View>
 
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            marginHorizontal: 20,
-            marginTop: 10,
-          }}
-        >
+        <View style={styles.footer}>
           <AppText fontSize={18} fontWeight={600}>
             Total
           </AppText>
 
-          <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
-            <View
-              style={{
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
+          <View style={styles.footerContent}>
+            <View style={styles.footerContainer}>
               <AppText fontSize={16} fontWeight={600}>
                 {order?.order?.Order?.totalCost.toFixed(3).split(".")[0]}
                 <AppText fontSize={12} fontWeight={500}>
@@ -346,14 +272,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
             </AppText>
           </View>
         </View>
-        <View
-          style={{
-            paddingTop: 20,
-            height: "27%",
-            width: "45%",
-            alignSelf: "center",
-          }}
-        >
+        <View style={styles.qrContainer}>
           <QRCode
             value={`${order?.order?.Order?.id}`}
             size={WINDOW_HEIGHT * 0.22}
@@ -392,6 +311,79 @@ const styles = StyleSheet.create({
     width: 20,
     backgroundColor: themeColors.primaryColor,
     borderRadius: 10,
+  },
+  head: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginHorizontal: 20,
+    marginTop: 25,
+  },
+  footer: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginHorizontal: 20,
+    marginTop: 10,
+  },
+  qrContainer: {
+    paddingTop: 20,
+    height: "27%",
+    width: "45%",
+    alignSelf: "center",
+  },
+  btnDownLoad: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    width: "40%",
+    alignItems: "center",
+  },
+  deliveryFeesWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+  },
+  deliveryFeesContent: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+  deliveryFeesContainer: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  emptyWrapper: {
+    height: "0%",
+    width: "90%",
+    borderWidth: 1,
+    borderColor: "#e2e2e2",
+    borderStyle: "solid",
+    alignSelf: "center",
+    marginTop: 20,
+  },
+  orderLineExtraContainer: {
+    flexDirection: "row",
+    width: "100%",
+    justifyContent: "space-between",
+    paddingLeft: 5,
+  },
+  orderLineExtraPriceContainer: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    paddingRight: 20,
+  },
+  orderLineExtraPriceContent: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  footerContent: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+  footerContainer: {
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 export default ModalInvoice;

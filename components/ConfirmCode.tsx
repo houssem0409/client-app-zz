@@ -11,7 +11,6 @@ import Spinner from "react-native-loading-spinner-overlay/lib";
 import {
   registerToNotifications,
   validateOtpWithDeviceToken,
-  verifCode,
 } from "../services/User.service";
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import AppText from "./Buttons/AppText";
@@ -65,8 +64,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
 
-  //**register for push notification getting token device */
-
   async function registerForPushNotificationsAsync(): Promise<{
     deviceToken: string;
   }> {
@@ -96,12 +93,10 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
       setMyDeviceToken(deviceToken);
       return { deviceToken };
     } catch (error) {
-      console.log("error", error);
+      console.log("error ---------", error);
     }
   }
-  /********************************************** */
 
-  /**action notif for sending the token and the phone number  */
   const actionNotif = (
     phoneNumber: string,
     completed?: boolean,
@@ -109,7 +104,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
   ): void => {
     registerForPushNotificationsAsync()
       .then((token) => {
-        // You can store the token for later use or send it to your server
         registerToNotifications({
           deviceToken: token.deviceToken,
           phoneNumber: phoneNumber,
@@ -150,7 +144,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                     type: "completedProfileSlice/setCompleted",
                   });
                 } catch (error) {
-                  console.log("error redux store", error);
+                  console.log("error redux store -----------", error);
                 }
                 await saveToSecureStorage("accountStatus", "Valid");
                 setShowLoading(false);
@@ -211,14 +205,13 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
             }
           })
           .catch((error) => {
-            console.log(error);
+            console.log("error -------------", error);
           });
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error -------------", error);
       });
   };
-  //******************************************************** */
 
   useEffect(() => {
     const confirmedCode = async (): Promise<void> => {
@@ -236,8 +229,6 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
           deviceToken: myDeviceToken,
         })
           .then(async (response) => {
-            console.log("response ===", response);
-
             if (response.status == 500) {
               setShowLoading(false);
               setNetworkError(true);
@@ -268,7 +259,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                     type: "completedProfileSlice/setCompleted",
                   });
                 } catch (error) {
-                  console.log("error redux store", error);
+                  console.log("error redux store ------------", error);
                 }
               } else {
                 try {
@@ -276,7 +267,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                     type: "completedProfileSlice/unsetCompleted",
                   });
                 } catch (error) {
-                  console.log("error redux store", error);
+                  console.log("error redux store --------------", error);
                 }
               }
 
@@ -286,7 +277,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                     type: "firstTimeConnectSlice/setFirstTime",
                   });
                 } catch (error) {
-                  console.log("error redux store", error);
+                  console.log("error redux store -------------", error);
                 }
               } else {
                 try {
@@ -294,7 +285,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
                     type: "firstTimeConnectSlice/unsetFirstTime",
                   });
                 } catch (error) {
-                  console.log("error redux store", error);
+                  console.log("error redux store ---------------", error);
                 }
               }
 
@@ -349,7 +340,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
             setValue("");
           })
           .catch((error) => {
-            console.log(error.message);
+            console.log("error ---------" ,error);
             setShowLoading(false);
           });
       }
@@ -363,7 +354,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
         setMyDeviceToken(token.deviceToken);
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error ----------" , error);
       });
   }, []);
 

@@ -12,39 +12,16 @@ interface props {
   message: string;
 }
 const ModalHorsZone = ({ setShowModal, title, message }: props) => {
-
-
   const closeModal = () => {
-   
-      setShowModal(false);
-    
+    setShowModal(false);
   };
   return (
     <View
       testID="container-save-as-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <View
-        style={{
-          height: "70%",
-          width: "90%",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "50%",
-          alignSelf: "center",
-          marginBottom: "20%",
-        }}
-      >
-        <View
-          style={{
-            height: 182,
-            width: 376,
-            backgroundColor: "white",
-            marginBottom: "90%",
-            borderRadius: 16,
-            justifyContent: "space-evenly",
-          }}
-        >
+      <View style={styles.heightContainer}>
+        <View style={styles.container}>
           <View style={{ flex: 1 }}>
             <AppText
               color="red"
@@ -59,14 +36,7 @@ const ModalHorsZone = ({ setShowModal, title, message }: props) => {
               {title}!!
             </AppText>
           </View>
-          <View
-            style={{
-              flex: 1,
-              width: "90%",
-              alignSelf: "center",
-              marginTop: 10,
-            }}
-          >
+          <View style={styles.body}>
             <AppText
               color="black"
               fontWeight={400}
@@ -81,14 +51,7 @@ const ModalHorsZone = ({ setShowModal, title, message }: props) => {
               {message}
             </AppText>
           </View>
-          <View
-            style={{
-              flex: 1,
-              justifyContent: "flex-start",
-              marginTop: 10,
-              marginBottom: 5,
-            }}
-          >
+          <View style={styles.footer}>
             <AppButton
               onPress={() => closeModal()}
               title="Réessayer"
@@ -104,19 +67,22 @@ const ModalHorsZone = ({ setShowModal, title, message }: props) => {
   );
 };
 const styles = StyleSheet.create({
-  container: {
-    width: "70%",
-    backgroundColor: "#E1F2EE",
-    height: 20,
-    position: "absolute",
-    zIndex: 2,
-    justifyContent: "space-evenly",
+  heightContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
     alignItems: "center",
-    marginTop: "32%",
+    marginTop: "50%",
     alignSelf: "center",
-    borderRadius: 20,
-    paddingLeft: 5,
-    flexDirection: "row",
+    marginBottom: "20%",
+  },
+  container: {
+    height: 182,
+    width: 376,
+    backgroundColor: "white",
+    marginBottom: "90%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
   },
   text: {
     color: "black",
@@ -133,6 +99,18 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     width: "85%",
     height: "80%",
+  },
+  body: {
+    flex: 1,
+    width: "90%",
+    alignSelf: "center",
+    marginTop: 10,
+  },
+  footer: {
+    flex: 1,
+    justifyContent: "flex-start",
+    marginTop: 10,
+    marginBottom: 5,
   },
 });
 

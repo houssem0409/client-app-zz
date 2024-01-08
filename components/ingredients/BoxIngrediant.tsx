@@ -62,11 +62,8 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           setIcon(response?.content?.icon);
         }
       })
-      .then((error) => {
-        console.log(error);
-      })
       .catch((error) => {
-        console.log(error);
+        console.log("error --------", error);
       });
   };
   useEffect(() => {

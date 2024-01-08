@@ -1,4 +1,4 @@
-import { Pressable, View } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import { useSelector, useStore } from "react-redux";
@@ -180,28 +180,8 @@ const ModalPayementPermission = ({
       testID="container-save-as-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <View
-        style={{
-          height: "70%",
-          width: "90%",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "50%",
-          alignSelf: "center",
-          marginBottom: "20%",
-        }}
-      >
-        <View
-          style={{
-            height: 227,
-            width: 376,
-            backgroundColor: "white",
-            marginBottom: "70%",
-            borderRadius: 16,
-            justifyContent: "space-evenly",
-            paddingVertical: 15,
-          }}
-        >
+      <View style={styles.heightContainer}>
+        <View style={styles.container}>
           <View>
             <AppText
               color="#000"
@@ -214,14 +194,10 @@ const ModalPayementPermission = ({
               Confirmation de la commande
             </AppText>
           </View>
-          <View style={{ width: "80%", alignSelf: "center" }}>
+          <View style={styles.body}>
             <AppText
               color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                textAlign: "center",
-              }}
+              style={styles.bodyTxt}
               fontSize={16}
               fontWeight={400}
             >
@@ -229,12 +205,7 @@ const ModalPayementPermission = ({
             </AppText>
             <AppText
               color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                textAlign: "center",
-                marginBottom: 10,
-              }}
+              style={styles.bodyTxt2}
               fontSize={16}
               fontWeight={400}
             >
@@ -242,11 +213,7 @@ const ModalPayementPermission = ({
             </AppText>
             <AppText
               color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                textAlign: "center",
-              }}
+              style={styles.bodyTxt3}
               fontSize={16}
               fontWeight={400}
             >
@@ -254,11 +221,7 @@ const ModalPayementPermission = ({
             </AppText>
             <AppText
               color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                textAlign: "center",
-              }}
+              style={styles.bodyTxt4}
               fontSize={16}
               fontWeight={400}
             >
@@ -271,22 +234,9 @@ const ModalPayementPermission = ({
               </AppText>
             </AppText>
           </View>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-around",
-              alignItems: "flex-end",
-            }}
-          >
+          <View style={styles.footer}>
             <Pressable
-              style={{
-                width: "40%",
-                height: "60%",
-                backgroundColor: "#F0F0F0",
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-              }}
+              style={styles.pressableCancel}
               onPress={() => doDisAgree()}
             >
               <AppText>Annuler</AppText>
@@ -296,25 +246,10 @@ const ModalPayementPermission = ({
                 source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
                 autoPlay
                 loop
-                style={{
-                  alignSelf: "center",
-                  width: "20%",
-                  height: "40%",
-                  justifyContent: "center",
-                }}
+                style={styles.animationStyle}
               />
             ) : (
-              <Pressable
-                style={{
-                  width: "40%",
-                  height: "60%",
-                  backgroundColor: themeColors.yellowGold,
-                  justifyContent: "center",
-                  alignItems: "center",
-                  borderRadius: 6,
-                }}
-                onPress={() => doAggree()}
-              >
+              <Pressable style={styles.btnConfirm} onPress={() => doAggree()}>
                 <AppText>Confirmer</AppText>
               </Pressable>
             )}
@@ -324,5 +259,77 @@ const ModalPayementPermission = ({
     </View>
   );
 };
+const styles = StyleSheet.create({
+  heightContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
+    alignSelf: "center",
+    marginBottom: "20%",
+  },
+  container: {
+    height: 227,
+    width: 376,
+    backgroundColor: "white",
+    marginBottom: "70%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
+    paddingVertical: 15,
+  },
+  body: {
+    width: "80%",
+    alignSelf: "center",
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "flex-end",
+  },
+  pressableCancel: {
+    width: "40%",
+    height: "60%",
+    backgroundColor: "#F0F0F0",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 6,
+  },
+  animationStyle: {
+    alignSelf: "center",
+    width: "20%",
+    height: "40%",
+    justifyContent: "center",
+  },
+  btnConfirm: {
+    width: "40%",
+    height: "60%",
+    backgroundColor: themeColors.yellowGold,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 6,
+  },
+  bodyTxt: {
+    alignSelf: "center",
+    justifyContent: "center",
+    textAlign: "center",
+  },
+  bodyTxt2: {
+    alignSelf: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  bodyTxt3: {
+    alignSelf: "center",
+    justifyContent: "center",
+    textAlign: "center",
+  },
+  bodyTxt4: {
+    alignSelf: "center",
+    justifyContent: "center",
+    textAlign: "center",
+  },
+});
 
 export default ModalPayementPermission;

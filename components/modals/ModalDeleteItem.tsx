@@ -1,4 +1,4 @@
-import { Pressable, View } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
 import { useStore } from "react-redux";
@@ -59,72 +59,23 @@ const ModalDeleteItem = ({ setModalSwitch, prod, isExtra }: props) => {
       testID="container-save-as-test-id"
       style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
     >
-      <View
-        style={{
-          height: "70%",
-          width: "90%",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "50%",
-          alignSelf: "center",
-          marginBottom: "20%",
-        }}
-      >
-        <View
-          style={{
-            backgroundColor: "white",
-            marginBottom: "70%",
-            borderRadius: 16,
-            justifyContent: "space-evenly",
-            width: "90%",
-            height: "25%",
-          }}
-        >
-          <View style={{ width: "90%", alignSelf: "center", marginBottom: 10 }}>
+      <View style={styles.heighContainer}>
+        <View style={styles.container}>
+          <View style={styles.body}>
             <AppText
               color="black"
-              style={{
-                alignSelf: "center",
-                justifyContent: "center",
-                marginTop: 20,
-                textAlign: "center",
-              }}
+              style={styles.textMessage}
               fontSize={16}
               fontWeight={600}
             >
               Vous êtes sure de vouloir supprimer cet article ?
             </AppText>
           </View>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-around",
-              marginVertical: 10,
-            }}
-          >
-            <Pressable
-              style={{
-                width: "40%",
-                backgroundColor: "#F0F0F0",
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-                paddingVertical: 15,
-              }}
-              onPress={() => doDisAgree()}
-            >
+          <View style={styles.btnContainer}>
+            <Pressable style={styles.btnCancel} onPress={() => doDisAgree()}>
               <AppText>Annuler</AppText>
             </Pressable>
-            <Pressable
-              style={{
-                width: "40%",
-                backgroundColor: themeColors.yellowGold,
-                justifyContent: "center",
-                alignItems: "center",
-                borderRadius: 6,
-              }}
-              onPress={() => doAggree()}
-            >
+            <Pressable style={styles.btnConfirm} onPress={() => doAggree()}>
               <AppText>Confirmer</AppText>
             </Pressable>
           </View>
@@ -133,5 +84,56 @@ const ModalDeleteItem = ({ setModalSwitch, prod, isExtra }: props) => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  heighContainer: {
+    height: "70%",
+    width: "90%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "50%",
+    alignSelf: "center",
+    marginBottom: "20%",
+  },
+  container: {
+    backgroundColor: "white",
+    marginBottom: "70%",
+    borderRadius: 16,
+    justifyContent: "space-evenly",
+    width: "90%",
+    height: "25%",
+  },
+  body: {
+    width: "90%",
+    alignSelf: "center",
+    marginBottom: 10,
+  },
+  textMessage: {
+    alignSelf: "center",
+    justifyContent: "center",
+    marginTop: 20,
+    textAlign: "center",
+  },
+  btnContainer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginVertical: 10,
+  },
+  btnCancel: {
+    width: "40%",
+    backgroundColor: "#F0F0F0",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 6,
+    paddingVertical: 15,
+  },
+  btnConfirm: {
+    width: "40%",
+    backgroundColor: themeColors.yellowGold,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 6,
+  },
+});
 
 export default ModalDeleteItem;
