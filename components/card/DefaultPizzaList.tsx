@@ -1,7 +1,7 @@
-import { FlatList, Pressable, View, StyleSheet } from "react-native";
+import { FlatList, Pressable, View, StyleSheet , RefreshControl  } from "react-native";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
@@ -14,15 +14,18 @@ interface props {
   setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
   setHideTextFavoris: (args: boolean) => void;
+  doGetPizzaCatalogue : any
 }
 
 const DefaultPizzaList = ({
   setModalHidden,
   setSelectedPizza,
   catalogue,
+  doGetPizzaCatalogue
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
+  const [refreshing, setRefreshing] = useState(false);
 
   const activeStores = useSelector(
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
@@ -106,6 +109,15 @@ const DefaultPizzaList = ({
       </Pressable>
     );
   };
+
+
+  const onRefresh = useCallback(() => {
+     doGetPizzaCatalogue()
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000);
+  }, []);
+
   const renderedJSX = useMemo(() => {
     return (
       <View
@@ -126,6 +138,13 @@ const DefaultPizzaList = ({
             return <View></View>;
           }}
           columnWrapperStyle={styles.ColumnWrapperStyle}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#FF0000" // Color of the refresh indicator
+            />
+          }
         />
       </View>
     );

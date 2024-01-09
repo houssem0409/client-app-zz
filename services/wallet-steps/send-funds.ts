@@ -1,4 +1,3 @@
-import { TFunction } from "i18next";
 
 import { Store } from "redux";
 
@@ -13,6 +12,7 @@ type Args = {
   amount: number;
   navigation: any;
   note: string;
+  setLoading : any
 };
 
 type DataFromAxiosType = {
@@ -29,10 +29,11 @@ type RequestBody = {
   receiverPublicKey: string;
   amount: number;
   note: string;
+  setLoading : any
 };
 
 async function sendFunds(args: Args): Promise<void> {
-  
+  args.setLoading(true)
   try {
     getInjectedStore()?.dispatch({
       type: "loadingSlice/setLoading",
@@ -63,6 +64,7 @@ async function sendFunds(args: Args): Promise<void> {
       receiverPublicKey: args.receiverPublicKey,
       amount: args.amount,
       note: args.note,
+      setLoading : args.setLoading
     };
 
     const { data }: DataFromAxiosType = await postRequest(
@@ -75,6 +77,8 @@ async function sendFunds(args: Args): Promise<void> {
         },
       }
     );
+
+    args.setLoading(false)
 
     if (!data?.success) {
       args.navigation.replace("SendFundsScreen");
@@ -114,16 +118,18 @@ async function sendFunds(args: Args): Promise<void> {
       },
     });
   } catch (error) {
+    args.setLoading(false)
+
     args.navigation.replace("SendFundsScreen");
 
     getInjectedStore()?.dispatch({
       type: "loadingSlice/unsetLoading",
     });
-    
+
     console.error("Error in sendFunds function : ", error.message);
 
     global?.toast?.hideAll();
-    
+
     global.toast.show("Connection Error", {
       type: "notification",
       data: {

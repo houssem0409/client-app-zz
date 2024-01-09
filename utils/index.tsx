@@ -397,6 +397,8 @@ export const doSetStatusTrack = (
   setRejected,
   setTaken
 ) => {
+  console.log("status" , status);
+  
   if (status.length > 0) {
     setLastStatus(status.slice(-1)[0]);
   }

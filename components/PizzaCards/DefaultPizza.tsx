@@ -28,10 +28,12 @@ const DefaultPizza = ({ pizzaName }: props) => {
           </View>
         )}
         <FastImage
+          key={pizzaName}
           style={{ width: "100%", height: "100%" }}
           source={{
             uri: `${API}/photo?pizza=${pizzaName}`,
             priority: FastImage.priority.normal,
+            cache: FastImage.cacheControl.web,
           }}
           resizeMode={FastImage.resizeMode.contain}
           onLoadStart={() => {
@@ -40,7 +42,7 @@ const DefaultPizza = ({ pizzaName }: props) => {
           onLoadEnd={() => {
             setLoadingImage(false);
           }}
-          onError={() => console.log("errror image")}
+          onError={() => console.log("error image")}
         />
       </View>
 

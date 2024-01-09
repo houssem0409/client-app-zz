@@ -9,6 +9,7 @@ import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import {
+  deliveryFeesCalculate,
   getAddressFromApi,
   getLocation,
   getTheNearestStore,
@@ -277,7 +278,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           },
           OrderType: sellingType,
           deliveryFees:
-            sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
+            sellingType == "delivery" ? deliveryFeesCalculate(distanceToStore) : 0,
           totalCost:
             sellingType == "delivery"
               ? totalPriceInBasket(

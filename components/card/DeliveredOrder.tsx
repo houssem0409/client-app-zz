@@ -25,6 +25,8 @@ const DeliveredOrder = ({
   notAssigned,
   delivered,
 }) => {
+  console.log("not assigned " , notAssigned);
+  
   return (
     <View style={styles.OrderStatusView}>
       <View style={styles.hightContainer}>

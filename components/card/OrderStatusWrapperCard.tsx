@@ -73,6 +73,8 @@ const OrderStatusWrapperCard = ({
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token)
       .then((response) => {
+        console.log("respponse" , response);
+        
         if (response.status == 500) {
           setLoading(false);
           setLoad(false);

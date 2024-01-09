@@ -5,7 +5,7 @@ import {
   Pressable,
   KeyboardAvoidingView,
 } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import ContactsDataTypes from "../../../utils/interfaces/ContactsDataTypes";
 import { useSelector } from "react-redux";
 import AppText from "../../Buttons/AppText";
@@ -13,6 +13,7 @@ import AppTextInput from "../../Buttons/AppTextInput";
 import sendFunds from "../../../services/wallet-steps/send-funds";
 import { themeColors } from "../../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
+import LottieView from "lottie-react-native";
 
 type ConfirmSendFundsPopUpProps = {
   values: {
@@ -29,6 +30,7 @@ type ConfirmSendFundsPopUpProps = {
 const { width: phoneWidth } = Dimensions.get("window");
 
 const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
+  const [loading, setLoading] = useState(false);
   const walletSold: number = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
@@ -135,7 +137,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           borderRadius: 9,
           flexDirection: "row",
           justifyContent: "space-between",
-        
         }}
       >
         <Pressable
@@ -151,26 +152,38 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
             Refuser
           </AppText>
         </Pressable>
-        <Pressable
-          onPress={() =>
-            sendFunds({
-              note: props.values.note,
-              navigation,
-              receiverPublicKey: props.values.storeAddress,
-              amount: parseFloat(props.values.fundsToTransfer),
-            })
-          }
-          style={{
-            width: "45%",
-            backgroundColor: themeColors.yellowGold,
-            justifyContent: "center",
-            borderRadius: 9,
-          }}
-        >
-          <AppText style={{ alignSelf: "center", textAlign: "center" }}>
-            Accepter
-          </AppText>
-        </Pressable>
+        {loading ? (
+          <View>
+            <LottieView
+              source={require("./../../../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={{ alignSelf: "center" , height : 40 , width : 40 }}
+            />
+          </View>
+        ) : (
+          <Pressable
+            onPress={() =>
+              sendFunds({
+                note: props.values.note,
+                navigation,
+                receiverPublicKey: props.values.storeAddress,
+                amount: parseFloat(props.values.fundsToTransfer),
+                setLoading: setLoading,
+              })
+            }
+            style={{
+              width: "45%",
+              backgroundColor: themeColors.yellowGold,
+              justifyContent: "center",
+              borderRadius: 9,
+            }}
+          >
+            <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+              Accepter
+            </AppText>
+          </Pressable>
+        )}
       </View>
     </KeyboardAvoidingView>
   );
@@ -208,6 +221,6 @@ const styles = StyleSheet.create({
     height: 50,
     backgroundColor: "#F5F5F5",
     borderRadius: 9,
-    marginBottom : 10
+    marginBottom: 10,
   },
 });

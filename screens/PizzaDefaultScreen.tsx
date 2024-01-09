@@ -686,6 +686,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     setModalHidden={setModalHidden}
                     setSelectedPizza={setSelectedPizza}
                     setHideTextFavoris={setHideTextFavoris}
+                    doGetPizzaCatalogue={doGetPizzaCatalogue}
+                    
                   />
                 )}
               </>
