@@ -118,6 +118,10 @@ const HomeHeader = ({ setModalSwitch }: props) => {
         console.log("error ------------" ,  error);
       });
   };
+  const storeSelected = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
+  );
+
 
   useEffect(() => {
     gettWalletSolde();
@@ -229,7 +233,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                     <IconPhone
                       name="phone"
                       size={18}
-                      color="#159B7B"
+                      color='#159B7B'
                       style={{ borderRadius: 10 }}
                     />
                   </View>
@@ -296,7 +300,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       alignItems: "flex-start",
                     }}
                     onPress={() =>
-                      toggleSwitch(orderState, navigation, setModalSwitch)
+                      toggleSwitch(orderState, navigation, setModalSwitch , storeSelected)
                     }
                   >
                     <Animated.View
@@ -520,7 +524,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       <IconPhone
                         name="phone"
                         size={18}
-                        color="#159B7B"
+                        color='#159B7B'
                         style={{ borderRadius: 10 }}
                       />
                     </View>

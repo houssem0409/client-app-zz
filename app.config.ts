@@ -2,7 +2,7 @@ import "dotenv/config";
 
 const SERVER_URL = process.env.SERVER_URL
   ? process.env.SERVER_URL
-  : "http://192.168.1.96:3001";
+  : "http://192.168.1.193:3001";
 
 const SOCKET_URL = process.env.SOCKET_URL
   ? process.env.SOCKET_URL

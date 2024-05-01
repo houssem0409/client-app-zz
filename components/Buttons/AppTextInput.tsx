@@ -1,7 +1,6 @@
 import React from "react";
 
-import { View } from "react-native";
-import { TextInput } from "react-native-gesture-handler";
+import { GestureHandlerRootView, TextInput } from "react-native-gesture-handler";
 
 type AppTextProps = {
   textAlignVertical?: any;
@@ -29,7 +28,7 @@ function AppTextInput(props: AppTextProps & Record<string, any>) {
   } = props;
 
   return (
-    <View>
+    <GestureHandlerRootView>
       <TextInput
         ref={inRef}
         testID={testID ?? "AppTextInput-test-id"}
@@ -42,7 +41,7 @@ function AppTextInput(props: AppTextProps & Record<string, any>) {
         value={value}
         
       />
-    </View>
+    </GestureHandlerRootView>
   );
 }
 

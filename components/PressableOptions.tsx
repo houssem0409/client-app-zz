@@ -1,0 +1,188 @@
+import React from "react";
+import { Pressable, View, StyleSheet } from "react-native";
+import AppText from "./Buttons/AppText";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import SvgDinner from "../assets/Dinner.svg";
+import Icon from "react-native-vector-icons/AntDesign";
+
+interface props {
+  catalogueType: string;
+  setCatalogueType: (args: string) => void;
+  stateAccount: any;
+  setModalFavoriteHidden: (args: boolean) => void;
+  incommingOrders: any;
+  setDisplayIncommingOrder: (args: boolean) => void;
+}
+
+function PressableOptions({
+  catalogueType,
+  setCatalogueType,
+  stateAccount,
+  setModalFavoriteHidden,
+  incommingOrders,
+  setDisplayIncommingOrder,
+}: props) {
+  return (
+    <View style={styles.pressableOptionContainer}>
+      <View style={styles.pizzasExtraTabsContainer}>
+        <AppText
+          fontSize={12}
+          fontWeight={catalogueType == "Pizzas" ? 800 : 600}
+          color={catalogueType == "Pizzas" ? "#000" : "#939393"}
+          onPress={() => setCatalogueType("Pizzas")}
+        >
+          Pizzas
+        </AppText>
+        <View style={styles.emptyView} />
+        <AppText
+          fontSize={12}
+          fontWeight={catalogueType !== "Pizzas" ? 800 : 600}
+          color={catalogueType !== "Pizzas" ? "#000" : "#939393"}
+          style={{}}
+          onPress={() => setCatalogueType("Extra")}
+        >
+          Extra
+        </AppText>
+      </View>
+      <View style={styles.favorisAndIncommingBtnsWrapper}>
+        <View
+          style={[
+            {
+              justifyContent: Boolean(stateAccount)
+                ? "space-between"
+                : "flex-start",
+            },
+            styles.favIncWrapper,
+          ]}
+        >
+          <View style={styles.favBtnContainer}>
+            <View style={styles.favBtnWrapper}>
+              <Pressable
+                style={styles.btnFav}
+                onPress={() => setModalFavoriteHidden(true)}
+              >
+                <Icon name="star" size={22} color="white" />
+              </Pressable>
+            </View>
+          </View>
+          <View>
+            <View style={styles.btnIncommingContainer}>
+              {incommingOrders.length > 0 && Boolean(stateAccount) ? (
+                <View>
+                  <View style={styles.badgeContainer}>
+                    <AppText fontSize={10} fontWeight={600} color="#fff">
+                      {incommingOrders.length}
+                    </AppText>
+                  </View>
+                  <Pressable
+                    style={styles.btnIncomming}
+                    onPress={() => setDisplayIncommingOrder(true)}
+                  >
+                    <SvgDinner fill="#000" />
+                  </Pressable>
+                </View>
+              ) : (
+                (incommingOrders.length <= 0 || !Boolean(stateAccount)) && (
+                  <Pressable style={styles.dinnerBtn}>
+                    <SvgDinner fill="#aaa" />
+                  </Pressable>
+                )
+              )}
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  pressableOptionContainer: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  pizzasExtraTabsContainer: {
+    width: "40%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+    alignItems: "center",
+  },
+  emptyView: {
+    width: 1.5,
+    height: 20,
+    backgroundColor: "#E2E2E2",
+  },
+  favorisAndIncommingBtnsWrapper: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    zIndex: 2,
+    width: "60%",
+    justifyContent: "flex-end",
+    alignContent: "flex-end",
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    right: WINDOW_HEIGHT * 0.02,
+  },
+  favIncWrapper: {
+    flexDirection: "row",
+
+    alignItems: "flex-end",
+  },
+  favBtnContainer: {
+    display: "flex",
+    flexDirection: "row",
+  },
+  favBtnWrapper: {
+    height: WINDOW_HEIGHT * 0.06,
+    width: WINDOW_HEIGHT * 0.06,
+    justifyContent: "center",
+    alignContent: "flex-end",
+  },
+  btnFav: {
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#FEBF3F",
+    justifyContent: "center",
+    borderRadius: 40,
+    alignItems: "center",
+  },
+  btnIncommingContainer: {
+    height: WINDOW_HEIGHT * 0.06,
+    width: WINDOW_HEIGHT * 0.06,
+    justifyContent: "center",
+    alignContent: "flex-end",
+    alignSelf: "flex-end",
+    marginLeft: 10,
+  },
+  badgeContainer: {
+    height: 15,
+    width: 15,
+    backgroundColor: "#CC4242",
+    borderRadius: 500,
+    position: "absolute",
+    zIndex: 2,
+    right: 0,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  btnIncomming: {
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#FEBF3F",
+    justifyContent: "center",
+    borderRadius: 40,
+    alignItems: "center",
+  },
+  dinnerBtn: {
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#eeeeee",
+    justifyContent: "center",
+    borderRadius: 40,
+    alignItems: "center",
+  },
+});
+
+export default PressableOptions;

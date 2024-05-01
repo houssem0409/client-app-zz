@@ -5,9 +5,13 @@ import LottieView from "lottie-react-native";
 import AppButton from "./Buttons/AppButton";
 import { useContext } from "react";
 import { AppContext } from "../utils/Theme/ThemeContext";
+import { useSelector } from "react-redux";
 
 const EmptyBasket = ({ navigation }: any) => {
   const { sellingType } = useContext(AppContext);
+  const storeSelected = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
+  );
   return (
     <View style={styles.container}>
       <View style={{ flex: 0.5 }}>
@@ -27,7 +31,7 @@ const EmptyBasket = ({ navigation }: any) => {
         <AppButton
           testID="submit-button-test-id"
           onPress={() =>
-            sellingType == "delivery"
+            sellingType == "delivery" || Boolean(storeSelected)
               ? navigation.navigate("RootPizzaCycle", {
                   screen: "Home",
                 })

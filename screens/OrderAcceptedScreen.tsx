@@ -16,7 +16,6 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import { getOrderHistoryById } from "../services/Order.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import socket from "../utils/socket/socket";
-import { toUpper } from "lodash";
 import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import ModalInvoice from "../components/modals/ModalInvoice";
@@ -33,7 +32,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const [loadingCancel, setLoadingCancel] = useState<boolean>(false);
   const state = useSelector(
     (state: Storage) => state.entities.invoiceSlice.product
   );
@@ -47,10 +45,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const cancelOrder = () => {
     setShowModalCancelOrder(true);
   };
-  const [cancelled, setCancelled] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
+
 
   const stateOrder = useSelector(
     (state: Storage) => state?.entities?.invoiceSlice?.product?.order
@@ -78,21 +73,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
         if (response.content.order.status.length > 0) {
           setLastStatus(response.content.order.status.slice(-1)[0]);
         }
-        if (
-          response.content.order.status
-            .filter(
-              (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-            )
-            .slice(-1)[0] != "undefined"
-        ) {
-          setCancelled(
-            response.content.order.status
-              .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-              )
-              .slice(-1)[0]
-          );
-        }
+      
       }
     });
   };
@@ -116,27 +97,13 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           if (data.status.length > 0) {
             setLastStatus(data.status.slice(-1)[0]);
           }
-          if (
-            data?.status
-              .filter(
-                (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-              )
-              .slice(-1)[0] != "undefined"
-          ) {
-            setCancelled(
-              data?.status
-                .filter(
-                  (obj) => toUpper(obj.status) === toUpper(OrderStatus.CANCELED)
-                )
-                .slice(-1)[0]
-            );
-          }
+    
         }
       });
     } else {
       return;
     }
-  }, [isFocused]);
+  }, [isFocused, socket]);
 
   return (
     <View
@@ -195,17 +162,19 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
               fontSize={20}
               fontWeigth={700}
             />
-            {LastStatus?.status.toUpperCase() !=
+            {(LastStatus?.status.toUpperCase() !=
               OrderStatus.CONFIRMED.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
-              OrderStatus.READY.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
-              OrderStatus.PICKED.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
-              OrderStatus.DELIVERED.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
-              OrderStatus.TAKEN.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.READY.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.PICKED.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.DELIVERED.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.TAKEN.toUpperCase() &&
+              LastStatus?.status.toUpperCase() !=
+                OrderStatus.CANCELED.toUpperCase()) ||
+            LastStatus?.status.toUpperCase() !==
               OrderStatus.CANCELED.toUpperCase() ? (
               <Pressable onPress={cancelOrder}>
                 <AppText
@@ -251,7 +220,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
             setSuccessMessage={setSuccessMessage}
             setErrorCancel={setErrorCancel}
             setErrorMessage={setErrorMessage}
-            setLoadingCancel={setLoadingCancel}
+            setLastStatus={setLastStatus}
           />
         </Modal>
       </View>

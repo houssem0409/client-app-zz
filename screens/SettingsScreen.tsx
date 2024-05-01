@@ -7,17 +7,12 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import { useIsFocused } from "@react-navigation/native";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import ModalNotificationError from "../components/modals/ModalNotificationError";
-import Spinner from "react-native-loading-spinner-overlay/lib";
 import IconRight from "react-native-vector-icons/Entypo";
 import { useSelector } from "react-redux";
 import ModalDisconnect from "../components/modals/ModalDisconnect";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
-  const [showError, setShowError] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<string>("");
   const [modalDisconnect, setModalDisconnect] = useState(false);
   const isFocused = useIsFocused();
   const { sellingType } = React.useContext(AppContext) as AppContextType;
@@ -28,29 +23,20 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const state = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
+  const storeSelected = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
+  );
 
   useEffect(() => {}, [isFocused]);
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
-        <Spinner
-          visible={loading}
-          textContent={"Loading..."}
-          textStyle={styles.spinnerTextStyle}
-        />
-        {showError ? (
-          <ModalNotificationError
-            title="error"
-            message={errorMessage}
-            setShowError={setShowError}
-          />
-        ) : null}
         <View style={styles.headerContainer}>
           <Pressable
             testID="Profile-screen-btn-goBack-test-id"
             style={styles.btnback}
             onPress={() => {
-              sellingType == "delivery"
+              sellingType == "delivery" || Boolean(storeSelected)
                 ? navigation.navigate("RootPizzaCycle", { screen: "Home" })
                 : navigation.navigate("RootPizzaCycle", {
                     screen: "PizzaStore",

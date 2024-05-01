@@ -13,7 +13,6 @@ interface props {
   setModalHidden: (arg: boolean) => void;
   setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
-  setHideTextFavoris: (args: boolean) => void;
   doGetPizzaCatalogue : any
 }
 

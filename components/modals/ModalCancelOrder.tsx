@@ -16,7 +16,7 @@ interface props {
   setErrorMessage: (arg: string) => void;
   setSuccess: (arg: boolean) => void;
   setSuccessMessage: (arg: string) => void;
-  setLoadingCancel?: (arg: boolean) => void;
+  setLastStatus : (args : any) => void;
 }
 
 const ModalCancelOrder = ({
@@ -25,7 +25,7 @@ const ModalCancelOrder = ({
   setErrorMessage,
   setSuccess,
   setSuccessMessage,
-  setLoadingCancel,
+  setLastStatus
 }: props) => {
   React.useContext(AppContext) as AppContextType;
   const state = useSelector(
@@ -36,19 +36,16 @@ const ModalCancelOrder = ({
   ) as AppContextType;
   const cancelOrder = async () => {
     const token = await getFromSecureStorage("token");
-    setLoadingCancel(true);
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setModalSwitch(false);
-          setLoadingCancel(false);
 
           setScreenRedirection("Commandes");
           setNetworkError(true);
           return;
         }
         if (!response?.success) {
-          setLoadingCancel(false);
 
           setModalSwitch(false);
           setErrorCancel(true);
@@ -56,7 +53,7 @@ const ModalCancelOrder = ({
           return;
         }
         if (response.success) {
-          setLoadingCancel(false);
+          setLastStatus({ status: "canceled", data: "" });
 
           setModalSwitch(false);
           setSuccess(true);
@@ -64,7 +61,6 @@ const ModalCancelOrder = ({
         }
       })
       .catch((error) => {
-        setLoadingCancel(false);
 
         console.log("error catch cancelling", error);
       });

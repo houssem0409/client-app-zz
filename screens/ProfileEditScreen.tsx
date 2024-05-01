@@ -95,7 +95,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
       fullName: route?.params?.FullName,
       email: route?.params?.Email,
     });
-    inputRef.current.focus();
+    inputRef?.current?.focus();
   }, [route.params, isFocused, setInitialValues]);
 
   return (
@@ -223,7 +223,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                                   alignSelf: "center",
                                 }}
                               >
-                                <AppTextInput
+                                {/* <AppTextInput
                                   testID="email-test-id"
                                   textAlignVertical="center"
                                   placeholder="Email"
@@ -231,7 +231,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                                   onChangeText={handleChange("email")}
                                   onBlur={() => handleBlur("email")}
                                   value={values.email}
-                                />
+                                /> */}
                               </View>
                               <Pressable
                                 style={{ width: "10%" }}

@@ -5,7 +5,7 @@ import { orderStatusMessage } from "../../utils";
 import Pizza from "../../utils/interfaces/Pizza";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
-
+import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 
 interface COrder {
   order: {
@@ -50,33 +50,43 @@ interface COrder {
       };
     };
   };
-  LastStatus : {
-    status : string,
-    date : string
-  }
-  
+  LastStatus: {
+    status: string;
+    date: string;
+  };
 }
 
-const OrderAcceptedCard = ({ order , LastStatus }: COrder) => {
+const OrderAcceptedCard = ({ order, LastStatus }: COrder) => {
   const navigation: any = React.useContext(NavigationContext);
-   
+console.log(LastStatus);
 
   return (
     <View testID="OrderAccepted-test-id">
       <View style={styles.OrderAcceptedTitleWrapper}>
-        <View style={styles.OrderAcceptedCircle}></View>
-        <AppText fontSize={16} fontWeight={600} style={{height : 24}}>
+        <View
+          style={[
+            LastStatus?.status.toUpperCase() === OrderStatus.CANCELED.toUpperCase()
+              ? { backgroundColor: "#FF8686" }
+              : { backgroundColor: themeColors.OrderGreenCircle },
+            styles.OrderAcceptedCircle,
+          ]}
+        ></View>
+        <AppText fontSize={16} fontWeight={600} style={{ height: 24 }}>
           {orderStatusMessage(LastStatus?.status)}
         </AppText>
       </View>
-     
+
       <View style={styles.OrderAcceptedAddress}>
         {order?.order?.Order.OrderType == "delivery" ? (
           <View>
             <AppText fontSize={16} fontWeight={600}>
               Adresse de livraison
             </AppText>
-            <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
+            <AppText
+              fontSize={16}
+              fontWeight={400}
+              style={{ textAlign: "left" }}
+            >
               {order?.order?.Order?.Client?.address?.name}{" "}
             </AppText>
           </View>
@@ -85,7 +95,11 @@ const OrderAcceptedCard = ({ order , LastStatus }: COrder) => {
             <AppText fontSize={16} fontWeight={600}>
               Adresse de ramassage
             </AppText>
-            <AppText fontSize={16} fontWeight={400} style={{textAlign : "left"}}>
+            <AppText
+              fontSize={16}
+              fontWeight={400}
+              style={{ textAlign: "left" }}
+            >
               {order?.order?.Order?.Store?.address?.name}{" "}
             </AppText>
           </View>
@@ -97,7 +111,7 @@ const OrderAcceptedCard = ({ order , LastStatus }: COrder) => {
         style={styles.OrderAcceptedButtonTrack}
         onPress={() => navigation.navigate("TrackingScreen")}
       >
-        <Text style={styles.TrackOrderText}>SuivI de commande</Text>
+        <Text style={styles.TrackOrderText}>Suivi de commande</Text>
         <View style={styles.TrackOrderImageWrapper}>
           <Image
             style={styles.TrackOrderImage}
@@ -115,12 +129,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     marginLeft: "7%",
     marginTop: 10,
-    alignItems : "center"
+    alignItems: "center",
   },
   OrderAcceptedCircle: {
     height: 24,
     width: 24,
-    backgroundColor: themeColors.OrderGreenCircle,
     borderRadius: 12,
     margin: 5,
   },

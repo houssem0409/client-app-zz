@@ -66,7 +66,12 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const translateX = new Animated.Value(sellingType != "delivery" ? 15 : -15);
   const [userData, setUserData] = React.useState<User>(user);
 
-  const toggleSwitch = (orderState, navigation, setModalSwitch?) => {
+  const toggleSwitch = (
+    orderState: any,
+    navigation: any,
+    setModalSwitch?: any,
+    storeSelected?: any
+  ) => {
     if (orderState.length > 0) {
       setModalSwitch(true);
     } else {
@@ -78,23 +83,17 @@ const TodoProvider: React.FC<any> = ({ children }) => {
       if (sellingType == "delivery") {
         setSellingType("pickup");
         setToggleValue(!toggleValue);
-        navigation.navigate("PizzaStore");
+        if (Boolean(storeSelected)) {
+          navigation.navigate("Home");
+        } else {
+          navigation.navigate("PizzaStore");
+        }
       } else {
         setSellingType("delivery");
         setToggleValue(!toggleValue);
         navigation.navigate("Home");
       }
     }
-  };
-  const handleLogin = (username, password) => {
-    // Perform authentication logic here (e.g., make an API request to validate credentials)
-    // if (username === 'admin' && password === 'password') {
-    //   setIsLoggedIn(true);
-    // }
-  };
-
-  const handleLogout = () => {
-    // setIsLoggedIn(false);
   };
 
   return (

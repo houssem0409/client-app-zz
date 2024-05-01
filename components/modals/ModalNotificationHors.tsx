@@ -19,7 +19,7 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
   const closeModal = () => {
     getVerifNetwork()
       .then((response) => {
-        if (!response.success && response.status == 500) {
+        if (!response.success || response.status == 500) {
           return;
         } else {
           setShowModal(false);

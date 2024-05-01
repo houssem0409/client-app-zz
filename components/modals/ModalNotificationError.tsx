@@ -9,7 +9,7 @@ interface props {
   title: string;
   message: string;
 }
-const ModalNotificationError = ({ title, message, setShowError }: props) => {
+const ModalNotificationError = ({ title, message, setShowError = () => {} }: props) => {
   useEffect(() => {
     setTimeout(() => {
       setShowError(false);

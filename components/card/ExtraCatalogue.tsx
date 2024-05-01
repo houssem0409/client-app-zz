@@ -5,20 +5,14 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ExtraCard from "../ExtraCards/ExtraCard";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
-import { checkIfActive } from "../../utils";
 interface ItemProp {
   item: Pizza;
 }
 interface props {
-  setModalHidden: (arg: boolean) => void;
-  setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
-  setHideTextFavoris: (args: boolean) => void;
-  startAnimation?: any;
-  setCatalogueType?: any;
 }
 
-const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
+const ExtraCatalogue = ({ catalogue }: props) => {
   const store = useStore() as Store;
   const activeStores = useSelector(
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
@@ -88,13 +82,7 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
       </Pressable>
     );
   };
-  const handleScroll = (event) => {
-    if (event.nativeEvent.contentOffset.y === 0) {
-      setHideTextFavoris(false);
-    } else {
-      setHideTextFavoris(true);
-    }
-  };
+
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
@@ -114,7 +102,6 @@ const ExtraCatalogue = ({ catalogue, setHideTextFavoris }: props) => {
         ]}
       >
         <FlatList
-          onScroll={handleScroll}
           showsVerticalScrollIndicator={false}
           data={catalogue}
           renderItem={renderItem}

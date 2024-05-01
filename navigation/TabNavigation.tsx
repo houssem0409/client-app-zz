@@ -70,6 +70,10 @@ export default function TabNavigation() {
     }
   }, []);
 
+  const storeSelected = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
+  );
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -115,7 +119,11 @@ export default function TabNavigation() {
           listeners={{
             tabPress: (e) => {
               e.preventDefault();
-              navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" });
+              if (Boolean(storeSelected)) {
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
+              } else {
+                navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" });
+              }
               // add your conditions here
               // e.preventDefault(); // <-- this function blocks navigating to screen
             },

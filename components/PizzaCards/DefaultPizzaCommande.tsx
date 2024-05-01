@@ -13,7 +13,7 @@ import MinusImg from "./../../assets/minus.svg";
 import PlusImg from "./../../assets/plusIcon.svg";
 
 import Pizza from "../../utils/interfaces/Pizza";
-import { getPizzaBySize } from "../../services/Pizza.service";
+import { getPizzasByName } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 interface props {
@@ -43,6 +43,10 @@ const DefaultPizzaCommande = ({
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
+  const [largePizza, setLargePizza] = useState<any>(null);
+  const [smallPizza, setSmallPizza] = useState<any>(null);
+  const [mediumPizza, setMediumPizza] = useState<any>(null);
+
   const startAnimation = () => {
     setAnimation(true);
     setTimeout(() => {
@@ -72,58 +76,35 @@ const DefaultPizzaCommande = ({
   };
 
   const doGetSmallType = () => {
-    getPizzaBySize(selectedPizza?.name, "Small")
-      .then((response) => {
-        if (!response?.success && response.status == 500) {
-          setScreenRedirection("Home");
-          setModalHidden(false);
+    setPizzaSize("Small");
 
-          setNetworkError(true);
-          return;
-        }
-        if (!response?.success) {
-          return;
-        }
-        if (response.success) {
-          setPizzaSize("Small");
+    const objCopy = { ...smallPizza };
+    objCopy.quantity = 1;
 
-          response.content.pizzas.quantity = 1;
-
-          setSelectedPizza(response.content.pizzas);
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+    setSelectedPizza(objCopy);
   };
   const doGetMediumType = () => {
-    getPizzaBySize(selectedPizza?.name, "Medium")
-      .then((response) => {
-        if (!response?.success && response.status == 500) {
-          setScreenRedirection("Home");
-          setModalHidden(false);
+    setPizzaSize("Medium");
 
-          setNetworkError(true);
-          return;
-        }
-        if (!response?.success) {
-          return;
-        }
-        if (response.success) {
-          setPizzaSize("Medium");
+    const objCopy = { ...mediumPizza };
+    objCopy.quantity = 1;
 
-          response.content.pizzas.quantity = 1;
-
-          setSelectedPizza(response.content.pizzas);
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+    setSelectedPizza(objCopy);
   };
   const doGetLargeType = () => {
-    getPizzaBySize(selectedPizza?.name, "Large")
+    setPizzaSize("Large");
+    const objCopy = { ...largePizza };
+    objCopy.quantity = 1;
+
+    setSelectedPizza(objCopy);
+  };
+  /************************************************* */
+
+  const doGetPizzasByName = () => {
+    getPizzasByName(selectedPizza?.name)
       .then((response) => {
+        console.log("yesss");
+
         if (!response?.success && response.status == 500) {
           setScreenRedirection("Home");
           setModalHidden(false);
@@ -135,15 +116,21 @@ const DefaultPizzaCommande = ({
           return;
         }
         if (response.success) {
-          setPizzaSize("Large");
-          response.content.pizzas.quantity = 1;
-          setSelectedPizza(response.content.pizzas);
+          setLargePizza(response?.content?.large);
+          setSmallPizza(response?.content?.small);
+          setMediumPizza(response?.content?.medium);
+
+          const objCopy = { ...response?.content?.medium };
+          objCopy.quantity = 1;
+
+          setSelectedPizza(objCopy);
         }
       })
       .catch((error) => {
         console.log(error);
       });
   };
+
   const personaliserAction = () => {
     if (typeof selectedPizza == "object") {
       const objCopy = { ...selectedPizza };
@@ -164,11 +151,12 @@ const DefaultPizzaCommande = ({
 
   useEffect(() => {
     setPizzaSize("Medium");
+    doGetPizzasByName();
     return () => {
       dosetMyQuantity(1);
       setPizzaSize("Medium");
     };
-  }, []);
+  }, [modalhidden]);
 
   return (
     <Modal

@@ -84,3 +84,19 @@ export const getPizzaBySize = (
     })
     .catch(handleFetchError);
 };
+
+export const getPizzasByName = (
+  name: string,
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}//Pizzasbyname/${name}`,
+    "GET"
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

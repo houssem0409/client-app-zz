@@ -5,7 +5,6 @@ import IconPencil from "react-native-vector-icons/FontAwesome";
 import IconBack from "react-native-vector-icons/Entypo";
 
 import { themeColors } from "../utils/Theme/Colors";
-import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
 import { getProfileInfo } from "../services/User.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
@@ -98,6 +97,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             </AppText>
           </View>
           <Pressable
+          disabled={loading}
             onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
             style={styles.editWrapper}
           >
@@ -118,7 +118,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             style={styles.loadingStyle}
           />
         ) : (
-          <ScrollView>
+          <View>
             <View style={styles.textView}>
               <View style={{ height: "50%", backgroundColor: "white" }}>
                 <AppText
@@ -188,7 +188,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
                 </AppText>
               </View>
             </View>
-          </ScrollView>
+          </View>
         )}
       </View>
     </View>
