@@ -22,23 +22,14 @@ import getTransactionsHistory from "../services/wallet-steps/get-transactions-hi
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AnimatedLottieView from "lottie-react-native";
+import { convertToShortNumber } from "../utils";
 
 const TransactionsHistory = (): JSX.Element => {
   const walletSold: number = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
   const [loading, setLoading] = useState(false);
-  function convertToShortNumber(num: number): string {
-    if (num >= 1000 && num < 1000000) {
-      return (num / 1000)?.toFixed(1).toString() + "k";
-    } else if (num >= 1000000 && num < 1000000000) {
-      return (num / 1000000)?.toFixed(1).toString() + "m";
-    } else if (num >= 1000000000 && num < 1000000000000) {
-      return (num / 1000000000)?.toFixed(1).toString() + "b";
-    } else {
-      return num.toString();
-    }
-  }
+
   const [refreshing, setRefreshing] = React.useState<boolean>(false);
 
   const [page, setPage] = React.useState<number>(1);
@@ -124,13 +115,9 @@ const TransactionsHistory = (): JSX.Element => {
               </AppText>
             ) : (
               <AppText fontSize={16} fontWeight={600}>
-                {convertToShortNumber(walletSold)?.split(".")?.[0]}
-                <AppText fontSize={12} fontWeight={500}>
-                  ,
-                  {convertToShortNumber(walletSold)
-                    ?.split(".")?.[1]
-                    ?.substring(0, 3)}{" "}
-                </AppText>
+                {typeof walletSold == "number"
+                  ? convertToShortNumber(walletSold).toFixed(3)
+                  : walletSold}
               </AppText>
             )}
 
@@ -171,6 +158,7 @@ const TransactionsHistory = (): JSX.Element => {
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => (
                 <View
+                  key={item?.publicKey}
                   style={[
                     styles.transactionsCardContainer,
                     {

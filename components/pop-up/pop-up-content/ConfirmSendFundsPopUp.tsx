@@ -14,6 +14,7 @@ import sendFunds from "../../../services/wallet-steps/send-funds";
 import { themeColors } from "../../../utils/Theme/Colors";
 import { NavigationContext } from "@react-navigation/native";
 import LottieView from "lottie-react-native";
+import { convertToShortNumber } from "../../../utils";
 
 type ConfirmSendFundsPopUpProps = {
   values: {
@@ -36,17 +37,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
   );
   const navigation = React.useContext(NavigationContext);
 
-  function convertToShortNumber(num: number): string {
-    if (num >= 1000 && num < 1000000) {
-      return (num / 1000).toFixed(1) + "k";
-    } else if (num >= 1000000 && num < 1000000000) {
-      return (num / 1000000).toFixed(1) + "m";
-    } else if (num >= 1000000000 && num < 1000000000000) {
-      return (num / 1000000000).toFixed(1) + "b";
-    } else {
-      return num.toString();
-    }
-  }
   return (
     <KeyboardAvoidingView behavior="height">
       <View style={styles.descriptionContainer}>
@@ -102,13 +92,9 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               </AppText>
             ) : (
               <AppText color="green" fontSize={16} fontWeight={500}>
-                {convertToShortNumber(walletSold)?.split(".")?.[0]}
-                <AppText color="green" fontSize={12} fontWeight={500}>
-                  ,
-                  {convertToShortNumber(walletSold)
-                    ?.split(".")[1]
-                    ?.substring(0, 3)}{" "}
-                </AppText>
+                {typeof walletSold == "number"
+                  ? convertToShortNumber(walletSold).toFixed(3)
+                  : walletSold}
               </AppText>
             )}
           </AppText>
@@ -158,7 +144,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               source={require("./../../../assets/lottie-animations/LoadingAnimation.json")}
               autoPlay
               loop
-              style={{ alignSelf: "center" , height : 40 , width : 40 }}
+              style={{ alignSelf: "center", height: 40, width: 40 }}
             />
           </View>
         ) : (

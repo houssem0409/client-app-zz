@@ -26,7 +26,7 @@ export function totalPriceInHeader(ProductListState: Product[]) {
     return "0.000";
   }
 }
-export function convertToShortNumber(num: number): string {
+export function convertToShortNumber(num: number): any {
   if (num >= 1000 && num < 1000000) {
     return (num / 1000).toFixed(1) + "k";
   } else if (num >= 1000000 && num < 1000000000) {
@@ -34,7 +34,7 @@ export function convertToShortNumber(num: number): string {
   } else if (num >= 1000000000 && num < 1000000000000) {
     return (num / 1000000000).toFixed(1) + "b";
   } else {
-    return num.toString();
+    return num;
   }
 }
 export function totalPriceInHeaderNumber(ProductListState: Product[]) {
@@ -397,7 +397,6 @@ export const doSetStatusTrack = (
   setRejected,
   setTaken
 ) => {
-  console.log("status" , status);
   
   if (status.length > 0) {
     setLastStatus(status.slice(-1)[0]);

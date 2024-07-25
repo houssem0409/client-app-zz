@@ -11,6 +11,7 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import { convertToShortNumber } from "../utils";
 
 const WalletScreen = () => {
   const navigation = React.useContext(NavigationContext);
@@ -41,17 +42,6 @@ const WalletScreen = () => {
     });
   };
 
-  function convertToShortNumber(num) {
-    if (num >= 1000 && num < 1000000) {
-      return (num / 1000).toFixed(3) + "k";
-    } else if (num >= 1000000 && num < 1000000000) {
-      return (num / 1000000).toFixed(1) + "m";
-    } else if (num >= 1000000000 && num < 1000000000000) {
-      return (num / 1000000000).toFixed(1) + "b";
-    } else {
-      return num.toString();
-    }
-  }
   return (
     <View
       style={{
@@ -90,10 +80,9 @@ const WalletScreen = () => {
           ) : (
             <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
               <AppText fontSize={72} fontWeight={600}>
-                {convertToShortNumber(walletSold)?.split(".")?.[0]}
-                <AppText fontSize={50} fontWeight={500}>
-                  ,{convertToShortNumber(walletSold)?.split(".")?.[1]?.substring(0)}{" "}
-                </AppText>
+                {typeof walletSold == "number"
+                  ? convertToShortNumber(walletSold).toFixed(3)
+                  : walletSold}
               </AppText>
             </AppText>
           )}

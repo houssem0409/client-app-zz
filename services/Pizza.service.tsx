@@ -89,7 +89,7 @@ export const getPizzasByName = (
   name: string,
 ): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}//Pizzasbyname/${name}`,
+    `${API}/Pizzasbyname/${name}`,
     "GET"
   );
 

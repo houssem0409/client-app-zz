@@ -103,7 +103,6 @@ const DefaultPizzaCommande = ({
   const doGetPizzasByName = () => {
     getPizzasByName(selectedPizza?.name)
       .then((response) => {
-        console.log("yesss");
 
         if (!response?.success && response.status == 500) {
           setScreenRedirection("Home");

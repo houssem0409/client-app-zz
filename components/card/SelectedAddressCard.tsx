@@ -5,6 +5,8 @@ import AppText from "../Buttons/AppText";
 import Address from "../../utils/interfaces/Address";
 import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
 import React from "react";
+import { useSelector, useStore } from "react-redux";
+import { Store } from "redux";
 interface CAddress {
   addr: Address;
   selectedAddressSelected: boolean;
@@ -20,16 +22,38 @@ const SelectedAddressCard = ({
   data,
   doDeleteSelectedAddress,
 }: CAddress) => {
+
+  const store = useStore() as Store;
+
   const onPressAction = () => {
     if (data.length > 1) {
+      try {
+        store.dispatch({
+          type: "addressSlice/setAddress",
+          payload: {
+            selected :addr,
+          },
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
       return;
     } else {
       setSelectAddressSelected(!selectedAddressSelected);
     }
   };
 
+  const fromStoreAddress = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address
+  );
+
   return (
-    <Pressable style={styles.container} onPress={() => onPressAction()}>
+    <Pressable
+      style={[
+        fromStoreAddress?.isActuel ? styles.containerN : styles.container,
+      ]}
+      onPress={() => onPressAction()}
+    >
       <View style={styles.addressNameContainer}>
         <AppText
           fontSize={14}
@@ -38,7 +62,7 @@ const SelectedAddressCard = ({
           style={{ lineHeight: 24, textAlign: "left" }}
           numberOfLines={1}
         >
-          {addr.name}
+          {addr?.name}
         </AppText>
       </View>
 
@@ -59,6 +83,18 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: themeColors.greenBgAddressSelected,
     borderColor: "#159B7B",
+    borderWidth: 1,
+    height: WINDOW_HEIGHT * 0.075,
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    borderRadius: 9,
+    marginVertical: 5,
+    paddingLeft: 15,
+    flexDirection: "row",
+  },
+  containerN: {
+    backgroundColor: "#ffff",
+    borderColor: "#e1e1e1",
     borderWidth: 1,
     height: WINDOW_HEIGHT * 0.075,
     justifyContent: "space-between",

@@ -58,7 +58,6 @@ interface COrder {
 
 const OrderAcceptedCard = ({ order, LastStatus }: COrder) => {
   const navigation: any = React.useContext(NavigationContext);
-console.log(LastStatus);
 
   return (
     <View testID="OrderAccepted-test-id">

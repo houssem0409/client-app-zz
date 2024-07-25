@@ -273,11 +273,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     alignItems: "center",
     justifyContent: "space-between",
+    maxWidth: "80%",
   },
   emptyInExtra: {
     height: "100%",
     width: 1.5,
     backgroundColor: "#EFB43F",
+    marginRight: 7,
   },
   pressableInExtra: {
     flexDirection: "row",

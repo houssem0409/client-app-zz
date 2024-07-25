@@ -2,7 +2,7 @@ import axios from "axios";
 
 const api = axios.create({
   // baseURL: "http://192.168.1.211:3001",
-  baseURL: "http://192.168.1.193:3001",
+  baseURL: "http://142.112.52.234:6001",
 });
 
 const config = {

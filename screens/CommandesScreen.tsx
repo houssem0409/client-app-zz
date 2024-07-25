@@ -22,15 +22,24 @@ export const CommandesScreen = (): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [orderTypeView, setOrderTypeView] = useState("onTheWay");
+  const [onTheWayPage, setOnTheWayPage] = useState(1);
+  const [onTheWayLimit, setOnTheWayLimit] = useState(6);
+  const [totalPageOnTheWay, setTotalPageOnTheWay] = useState(1);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyLimit, setHistoryLimit] = useState(6);
+  const [totalPageHistory, setTotalPageHistory] = useState(1);
   const { setNetworkError, setScreenRedirection } = React.useContext(
     AppContext
   ) as AppContextType;
-  const getAllNotAsseignedOrder = async (): Promise<void> => {
+  const getAllNotAsseignedOrder = async (
+    limit: any,
+    page: any
+  ): Promise<void> => {
     setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getOrderNotAssignedByLimit(phone, 50, 1, token)
+    getOrderNotAssignedByLimit(phone, limit, page, token)
       .then((response) => {
         if (response.status == 500) {
           setNetworkError(true);
@@ -41,7 +50,8 @@ export const CommandesScreen = (): React.ReactElement => {
           return;
         }
         if (response.success) {
-          setOnTheWayOrders(response.content.orders);
+          setTotalPageOnTheWay(response.content.totalPages);
+          setOnTheWayOrders([...onTheWayOrders, ...response.content.orders]);
           setLoading(false);
         }
       })
@@ -54,12 +64,18 @@ export const CommandesScreen = (): React.ReactElement => {
       });
   };
 
-  const getAllDeliveredOrder = async (): Promise<void> => {
+  const loadMoreOnTheWay = () => {
+    setOnTheWayPage(onTheWayPage + 1);
+
+    getAllNotAsseignedOrder(onTheWayLimit, onTheWayPage + 1);
+  };
+
+  const getAllDeliveredOrder = async (limit: any, page: any): Promise<void> => {
     setHistoryLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getOrderDeliveredByLimit(phone, 50, 1, token)
+    getOrderDeliveredByLimit(phone, limit, page, token)
       .then((response) => {
         if (!response?.success) {
           setNetworkError(true);
@@ -67,7 +83,9 @@ export const CommandesScreen = (): React.ReactElement => {
           return;
         }
         if (response.success) {
-          setHistoryOrders(response.content.orders);
+          setTotalPageHistory(response?.content?.totalPages);
+
+          setHistoryOrders([...historyOrders, ...response?.content?.orders]);
           setHistoryLoading(false);
         }
       })
@@ -84,11 +102,41 @@ export const CommandesScreen = (): React.ReactElement => {
   );
 
   useEffect(() => {
-    if (Boolean(stateAccount)) {
-      getAllNotAsseignedOrder();
-      getAllDeliveredOrder();
+    if (isFocused) {
+      if (Boolean(stateAccount)) {
+        getAllNotAsseignedOrder(6, 1);
+        getAllDeliveredOrder(6, 1);
+      }
     }
+    return () => {
+      setOnTheWayLimit(6);
+      setOnTheWayPage(1);
+      setHistoryLimit(6);
+      setHistoryPage(1);
+      setOnTheWayOrders([]);
+      setHistoryOrders([]);
+    };
   }, [isFocused]);
+
+  const loadMoreHistory = () => {
+    setHistoryPage(historyPage + 1);
+
+    getAllDeliveredOrder(historyLimit, historyPage + 1);
+  };
+
+  const handleScrollEnd = () => {
+    if (orderTypeView == "onTheWay") {
+      if (totalPageOnTheWay === onTheWayPage) {
+        return;
+      }
+      loadMoreOnTheWay();
+    } else {
+      if (totalPageHistory === historyPage) {
+        return;
+      }
+      loadMoreHistory();
+    }
+  };
 
   return (
     <View style={styles.heightContainer}>
@@ -147,7 +195,10 @@ export const CommandesScreen = (): React.ReactElement => {
           </Pressable>
         </View>
 
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          onMomentumScrollEnd={handleScrollEnd}
+        >
           <View
             style={{
               height: "100%",

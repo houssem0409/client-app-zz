@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ActivityIndicator } from "react-native";
 import FastImage from "react-native-fast-image";
 import { API } from "../../config/baseApi";
@@ -7,9 +7,17 @@ import AppText from "../Buttons/AppText";
 interface props {
   pizzaName: string;
 }
-
+const getCacheBustingUrl = (baseUrl, pizzaName) => {
+  const timestamp = new Date().getTime(); // Get current timestamp
+  return `${baseUrl}/photo?pizza=${pizzaName}&t=${timestamp}`;
+};
 const DefaultPizza = ({ pizzaName }: props) => {
   const [loadingImage, setLoadingImage] = useState(false);
+  const [imageUrl, setImageUrl] = useState(getCacheBustingUrl(API, pizzaName));
+
+  useEffect(() => {
+    setImageUrl(getCacheBustingUrl(API, pizzaName));
+  }, [pizzaName]);
   return (
     <View style={styles.viewImageTopping}>
       <View style={styles.ImageWrapper}>
@@ -31,7 +39,7 @@ const DefaultPizza = ({ pizzaName }: props) => {
           key={pizzaName}
           style={{ width: "100%", height: "100%" }}
           source={{
-            uri: `${API}/photo?pizza=${pizzaName}`,
+            uri: imageUrl,
             priority: FastImage.priority.normal,
             cache: FastImage.cacheControl.web,
           }}

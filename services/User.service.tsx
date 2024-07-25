@@ -52,7 +52,7 @@ const handleFetchError = (error: any): DataFromFetchType => {
     return {
       success: false,
       message: "Request timed out",
-      status: 500,
+      status: 400,
       content: {},
     };
   } else {
@@ -60,7 +60,7 @@ const handleFetchError = (error: any): DataFromFetchType => {
     return {
       success: false,
       message: "Problème de connexion !",
-      status: 500,
+      status: 400,
       content: {},
     };
   }

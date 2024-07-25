@@ -2,7 +2,8 @@ const locationSlice = {
     initialState: {
         user : {
             latitude : "",
-            longtitude : ""
+            longtitude : "",
+            name : "",
         }
     },
     reducers: {

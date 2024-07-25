@@ -37,6 +37,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [actualAddressChoosen, setActualAddressChoosen] =
+    useState<boolean>(false);
 
   const getListAddress = async () => {
     const phone: string | null = await getFromSecureStorage("phoneNumber");
@@ -75,11 +77,14 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
       });
   };
   const doDeleteAddress = async (id: string) => {
+    setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
     deleteAddress(id, phone, token)
       .then((response) => {
+        setLoading(false);
+
         if (!response?.success && response.status == 500) {
           setLoading(false);
           setScreenRedirection("Home");
@@ -98,6 +103,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
         }
       })
       .catch((error) => {
+        setLoading(false);
+
         console.log(error.message);
       });
   };
@@ -127,15 +134,18 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           );
 
           try {
+            const selectedd = { ...selected };
+            selectedd.isActuel = false;
             store.dispatch({
               type: "addressSlice/setAddress",
               payload: {
-                selected,
+                selected: selectedd,
               },
             });
           } catch (error) {
             console.log("error redux store", error);
           }
+          setActualAddressChoosen(false);
         }
       })
       .catch((error) => {
@@ -258,6 +268,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               doDeleteAddress={doDeleteAddress}
               doUpdateStatusAddress={doUpdateStatusAddress}
               doDeleteSelectedAddress={doDeleteSelectedAddress}
+              actualAddressChoosen={actualAddressChoosen}
+              setActualAddressChoosen={setActualAddressChoosen}
             />
           </View>
         ) : (

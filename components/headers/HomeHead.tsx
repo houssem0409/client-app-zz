@@ -59,14 +59,16 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   }
 
   const getAddressFromCoords = (latitude: number, longitude: number) => {
-    getAddressFromApi(latitude, longitude).then((response: any) => {
+    return getAddressFromApi(latitude, longitude).then((response: any) => {
       setSelectedAddress({
         name: response?.results?.[0]?.formatted_address.substring(1, 45),
         latitude: latitude,
         longtitude: longitude,
         isSelected: true,
       });
+      return response?.results?.[0]?.formatted_address.substring(1, 45)
     });
+    
   };
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -109,13 +111,15 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        getAddressFromCoords(res.coords.latitude, res.coords.longitude);
+      const nameAddress =  getAddressFromCoords(res.coords.latitude, res.coords.longitude);
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
             payload: {
               latitude: res.coords.latitude,
               longtitude: res.coords.longitude,
+              name : nameAddress
+              
             },
           });
         } catch (error) {

@@ -12,7 +12,7 @@ const PanierHeader = ({ title }: any) => {
   const stateStatus = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
-  const sold = useSelector(
+  let sold = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
 
@@ -43,10 +43,9 @@ const PanierHeader = ({ title }: any) => {
                 </AppText>
               ) : (
                 <AppText fontSize={16} fontWeight={600}>
-                  {convertToShortNumber(sold)?.split(".")?.[0]}
-                  <AppText fontSize={12} fontWeight={500}>
-                    ,{convertToShortNumber(sold)?.split(".")?.[1]?.substring(0, 3)}{" "}
-                  </AppText>
+                  {typeof sold == "number"
+                    ? convertToShortNumber(sold).toFixed(3)
+                    :sold}
                 </AppText>
               )}
             </AppText>

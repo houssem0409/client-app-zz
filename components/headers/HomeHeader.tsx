@@ -17,6 +17,8 @@ import { getSolde } from "../../services/User.service";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
+import { number } from "yup";
+import { convertToShortNumber } from "../../utils";
 
 interface props {
   showTotal: boolean;
@@ -45,18 +47,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
 
     return data;
   };
-
-  function convertToShortNumber(num: number): string {
-    if (num >= 1000 && num < 1000000) {
-      return (num / 1000).toFixed(1).toString() + "k";
-    } else if (num >= 1000000 && num < 1000000000) {
-      return (num / 1000000).toFixed(1).toString() + "m";
-    } else if (num >= 1000000000 && num < 1000000000000) {
-      return (num / 1000000000).toFixed(1).toString() + "b";
-    } else {
-      return num.toString();
-    }
-  }
 
   const getMyPhone = async (): Promise<string | null> => {
     const data = await getFromSecureStorage("phoneNumber");
@@ -115,13 +105,12 @@ const HomeHeader = ({ setModalSwitch }: props) => {
         }
       })
       .catch((error) => {
-        console.log("error ------------" ,  error);
+        console.log("error ------------", error);
       });
   };
   const storeSelected = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
   );
-
 
   useEffect(() => {
     gettWalletSolde();
@@ -173,13 +162,9 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                           </AppText>
                         ) : (
                           <AppText fontSize={16} fontWeight={600}>
-                            {convertToShortNumber(sold)?.split(".")?.[0]}
-                            <AppText fontSize={12} fontWeight={500}>
-                              ,
-                              {convertToShortNumber(sold)
-                                ?.split(".")?.[1]
-                                ?.substring(0, 3)}{" "}
-                            </AppText>
+                            {typeof sold == "number"
+                              ? convertToShortNumber(sold).toFixed(3)
+                              : sold}
                           </AppText>
                         )}
                       </AppText>
@@ -233,7 +218,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                     <IconPhone
                       name="phone"
                       size={18}
-                      color='#159B7B'
+                      color="#159B7B"
                       style={{ borderRadius: 10 }}
                     />
                   </View>
@@ -300,7 +285,12 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       alignItems: "flex-start",
                     }}
                     onPress={() =>
-                      toggleSwitch(orderState, navigation, setModalSwitch , storeSelected)
+                      toggleSwitch(
+                        orderState,
+                        navigation,
+                        setModalSwitch,
+                        storeSelected
+                      )
                     }
                   >
                     <Animated.View
@@ -451,13 +441,9 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                             </AppText>
                           ) : (
                             <AppText fontSize={16} fontWeight={600}>
-                              {convertToShortNumber(sold)?.split(".")?.[0]}
-                              <AppText fontSize={12} fontWeight={500}>
-                                ,
-                                {convertToShortNumber(sold)
-                                  ?.split(".")?.[1]
-                                  ?.substring(0, 3)}{" "}
-                              </AppText>
+                              {typeof sold == "number"
+                                ? convertToShortNumber(sold).toFixed(3)
+                                : convertToShortNumber(sold)?.split(".")?.[0]}
                             </AppText>
                           )}
                         </AppText>
@@ -524,7 +510,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       <IconPhone
                         name="phone"
                         size={18}
-                        color='#159B7B'
+                        color="#159B7B"
                         style={{ borderRadius: 10 }}
                       />
                     </View>

@@ -46,7 +46,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     setShowModalCancelOrder(true);
   };
 
-
   const stateOrder = useSelector(
     (state: Storage) => state?.entities?.invoiceSlice?.product?.order
   );
@@ -73,7 +72,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
         if (response.content.order.status.length > 0) {
           setLastStatus(response.content.order.status.slice(-1)[0]);
         }
-      
       }
     });
   };
@@ -97,7 +95,6 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
           if (data.status.length > 0) {
             setLastStatus(data.status.slice(-1)[0]);
           }
-    
         }
       });
     } else {
@@ -173,9 +170,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
               LastStatus?.status.toUpperCase() !=
                 OrderStatus.TAKEN.toUpperCase() &&
               LastStatus?.status.toUpperCase() !=
-                OrderStatus.CANCELED.toUpperCase()) ||
-            LastStatus?.status.toUpperCase() !==
-              OrderStatus.CANCELED.toUpperCase() ? (
+                OrderStatus.CANCELED.toUpperCase())  ? (
               <Pressable onPress={cancelOrder}>
                 <AppText
                   color={themeColors.cancelOrderText}
