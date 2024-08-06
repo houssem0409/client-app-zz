@@ -99,13 +99,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
   const startAnimation = () => {
     moveViewToTop();
-    setTimeout(() => {
-    }, 0);
+    setTimeout(() => {}, 0);
   };
   const endAnimation = () => {
     moveViewToBottom();
-    setTimeout(() => {
-    }, 625);
+    setTimeout(() => {}, 625);
   };
 
   /*************************************************** */
@@ -239,7 +237,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
           return;
         }
-        if (response.success) {
+        if (response.success && response?.status === 200) {
           const targetElement = "PZZ_Start";
           const index = response.content.pizzas.findIndex(
             (item) => item.name === targetElement
@@ -252,6 +250,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           setCatalogue(response.content.pizzas);
           setLoading(false);
         } else {
+          setCatalogue([]);
           setShowError(true);
           setErrorMessage(response.message);
           setLoading(false);

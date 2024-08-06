@@ -93,7 +93,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
             ) : (
               <AppText color="green" fontSize={16} fontWeight={500}>
                 {typeof walletSold == "number"
-                  ? convertToShortNumber(walletSold).toFixed(3)
+                  ? convertToShortNumber(walletSold)
                   : walletSold}
               </AppText>
             )}

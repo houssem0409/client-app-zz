@@ -44,7 +44,7 @@ const PanierHeader = ({ title }: any) => {
               ) : (
                 <AppText fontSize={16} fontWeight={600}>
                   {typeof sold == "number"
-                    ? convertToShortNumber(sold).toFixed(3)
+                    ? convertToShortNumber(sold)
                     :sold}
                 </AppText>
               )}

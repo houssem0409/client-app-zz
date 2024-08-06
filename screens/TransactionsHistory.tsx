@@ -116,7 +116,7 @@ const TransactionsHistory = (): JSX.Element => {
             ) : (
               <AppText fontSize={16} fontWeight={600}>
                 {typeof walletSold == "number"
-                  ? convertToShortNumber(walletSold).toFixed(3)
+                  ? convertToShortNumber(walletSold)
                   : walletSold}
               </AppText>
             )}

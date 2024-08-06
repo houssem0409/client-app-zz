@@ -217,7 +217,7 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-              Votre solde: {sold.toFixed(3)} DT
+              Votre solde: {sold} DT
             </AppText>
             <AppText
               color="black"

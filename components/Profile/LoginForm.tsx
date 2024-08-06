@@ -36,6 +36,8 @@ const LoginForm = ({
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
   const loginAction = async (values) => {
+    console.log("ENV_MODEgg" , ENV_MODE);
+    
     if (notificationPermission == "granted") {
       setShowLoading(true);
       if (ENV_MODE == "DEV") {

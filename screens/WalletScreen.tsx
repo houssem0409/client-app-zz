@@ -79,10 +79,8 @@ const WalletScreen = () => {
             </AppText>
           ) : (
             <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
-              <AppText fontSize={72} fontWeight={600}>
-                {typeof walletSold == "number"
-                  ? convertToShortNumber(walletSold).toFixed(3)
-                  : walletSold}
+              <AppText fontSize={66} fontWeight={600}>
+                {walletSold.toFixed(3)}
               </AppText>
             </AppText>
           )}

@@ -1,4 +1,10 @@
-import { FlatList, Pressable, View, StyleSheet , RefreshControl  } from "react-native";
+import {
+  FlatList,
+  Pressable,
+  View,
+  StyleSheet,
+  RefreshControl,
+} from "react-native";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
 import React, { useCallback, useMemo, useState } from "react";
@@ -6,6 +12,9 @@ import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import LottieView from "lottie-react-native";
+import AppText from "../Buttons/AppText";
+
 interface ItemProp {
   item: Pizza;
 }
@@ -13,14 +22,14 @@ interface props {
   setModalHidden: (arg: boolean) => void;
   setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
-  doGetPizzaCatalogue : any
+  doGetPizzaCatalogue: any;
 }
 
 const DefaultPizzaList = ({
   setModalHidden,
   setSelectedPizza,
   catalogue,
-  doGetPizzaCatalogue
+  doGetPizzaCatalogue,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
@@ -30,7 +39,6 @@ const DefaultPizzaList = ({
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
-  
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
@@ -75,7 +83,7 @@ const DefaultPizzaList = ({
         style={styles.Container}
         onPress={() => pizzaClick(item)}
         disabled={
-         activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
+          activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
             ? true
             : false
         }
@@ -86,8 +94,7 @@ const DefaultPizzaList = ({
               ? { backgroundColor: "#FFFFFF" }
               : { backgroundColor: "#F9F9F9" },
             styles.content,
-           activeStores?.length <= 0 &&
-            stateAccount.toUpperCase() != "BLOCKED"
+            activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
               ? {}
               : {
                   shadowColor: "#0000008C",
@@ -109,9 +116,8 @@ const DefaultPizzaList = ({
     );
   };
 
-
   const onRefresh = useCallback(() => {
-     doGetPizzaCatalogue()
+    doGetPizzaCatalogue();
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);
@@ -127,24 +133,37 @@ const DefaultPizzaList = ({
           styles.flatListContainer,
         ]}
       >
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={catalogue}
-          renderItem={renderItem}
-          keyExtractor={(item: Pizza) => item?.id}
-          numColumns={2}
-          ListHeaderComponent={() => {
-            return <View></View>;
-          }}
-          columnWrapperStyle={styles.ColumnWrapperStyle}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              tintColor="#FF0000" // Color of the refresh indicator
+        {catalogue?.length > 0 ? (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={catalogue}
+            renderItem={renderItem}
+            keyExtractor={(item: Pizza) => item?.id}
+            numColumns={2}
+            ListHeaderComponent={() => {
+              return <View></View>;
+            }}
+            columnWrapperStyle={styles.ColumnWrapperStyle}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor="#FF0000" // Color of the refresh indicator
+              />
+            }
+          />
+        ) : (
+          <View style={{ height: "100%", width: "100%", alignItems: "center" }}>
+            <AppText>Pas de pizza disponible pour le moment</AppText>
+
+            <LottieView
+              source={require("./../../assets/lottie-animations/Animation-boo.json")}
+              autoPlay
+              loop
+              style={{ alignSelf: "center" }}
             />
-          }
-        />
+          </View>
+        )}
       </View>
     );
   }, [catalogue]);
