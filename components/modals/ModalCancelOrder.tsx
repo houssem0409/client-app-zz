@@ -6,9 +6,10 @@ import { useSelector } from "react-redux";
 
 import AppText from "../Buttons/AppText";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
-import React from "react";
+import React, { useState } from "react";
 import { cancelOrderRefund } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import AnimatedLottieView from "lottie-react-native";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
@@ -16,7 +17,7 @@ interface props {
   setErrorMessage: (arg: string) => void;
   setSuccess: (arg: boolean) => void;
   setSuccessMessage: (arg: string) => void;
-  setLastStatus : (args : any) => void;
+  setLastStatus: (args: any) => void;
 }
 
 const ModalCancelOrder = ({
@@ -25,19 +26,27 @@ const ModalCancelOrder = ({
   setErrorMessage,
   setSuccess,
   setSuccessMessage,
-  setLastStatus
+  setLastStatus,
 }: props) => {
   React.useContext(AppContext) as AppContextType;
   const state = useSelector(
     (state: Storage) => state?.entities?.invoiceSlice?.product
   );
+  const [loadingCancel, setLoadingCancel] = useState(false);
   const { setNetworkError, setScreenRedirection } = React.useContext(
     AppContext
   ) as AppContextType;
   const cancelOrder = async () => {
+    console.log("yess ooo");
+
+    setLoadingCancel(true);
     const token = await getFromSecureStorage("token");
+    console.log("ttt", token);
+
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
+        setLoadingCancel(false);
+
         if (!response?.success && response.status == 500) {
           setModalSwitch(false);
 
@@ -46,7 +55,6 @@ const ModalCancelOrder = ({
           return;
         }
         if (!response?.success) {
-
           setModalSwitch(false);
           setErrorCancel(true);
           setErrorMessage("error while canceling order");
@@ -61,6 +69,7 @@ const ModalCancelOrder = ({
         }
       })
       .catch((error) => {
+        setLoadingCancel(false);
 
         console.log("error catch cancelling", error);
       });
@@ -110,12 +119,25 @@ const ModalCancelOrder = ({
             </AppText>
           </View>
           <View style={styles.footer}>
-            <Pressable style={styles.cancelbtn} onPress={() => doDisAgree()}>
+            <Pressable
+              disabled={loadingCancel}
+              style={styles.cancelbtn}
+              onPress={() => doDisAgree()}
+            >
               <AppText>Annuler</AppText>
             </Pressable>
-            <Pressable style={styles.confirmbtn} onPress={() => doAggree()}>
-              <AppText>Confirmer</AppText>
-            </Pressable>
+            {loadingCancel ? (
+              <AnimatedLottieView
+                source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+                autoPlay
+                loop
+                style={styles.animationLoadStyle}
+              />
+            ) : (
+              <Pressable style={styles.confirmbtn} onPress={() => doAggree()}>
+                <AppText>Confirmer</AppText>
+              </Pressable>
+            )}
           </View>
         </View>
       </View>
@@ -165,6 +187,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 6,
+  },
+  animationLoadStyle: {
+    alignSelf: "center",
+    width: "30%",
+    height: "30%",
+    justifyContent: "center",
   },
 });
 

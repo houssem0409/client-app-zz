@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import FastImage from "react-native-fast-image";
-import { ActivityIndicator } from "react-native-paper";
-import { API } from "../../config/baseApi";
 import Pizza from "../../utils/interfaces/Pizza";
+import { useSelector } from "react-redux";
 
 interface props {
   selectedPizza: Pizza;
@@ -11,6 +10,13 @@ interface props {
 
 const PizzaDetailImage = ({ selectedPizza }: props) => {
   const [loadingImage, setLoadingImage] = useState(false);
+  const pizzaImageUrl = useSelector((state: Storage) => {
+    const pizzasImages = state?.entities?.pizzaPhotosSlice?.pizzasImages || [];
+    const pizza = pizzasImages.find(
+      (pizza) => pizza.pizza === selectedPizza.name
+    ); // Make sure 'pizzaName' matches your state property
+    return pizza ? pizza.uri : null; // Return the URL if found, or null if not found
+  });
   return (
     <View style={[styles.pizzaWrapper]}>
       <View style={styles.viewImageTopping}>
@@ -30,7 +36,9 @@ const PizzaDetailImage = ({ selectedPizza }: props) => {
             borderRadius: 9,
           }}
           source={{
-            uri: `${API}/photo?pizza=${selectedPizza?.name}`,
+            uri: pizzaImageUrl.startsWith("file://")
+              ? pizzaImageUrl
+              : `file://${pizzaImageUrl}`,
             priority: FastImage.priority.normal,
           }}
           resizeMode={FastImage.resizeMode.cover}

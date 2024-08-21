@@ -14,3 +14,6 @@ export { default as completedProfileSlice  } from "./completedProfileSlice";
 export { default as firstTimeConnectSlice  } from "./firstTimeConnectSlice";
 export { default as animationImagesSlice  } from "./animationImagesSlice";
 export { default as activeStoresSlice  } from "./activeStoresSlice";
+export { default as photosVersionSlice  } from "./photosVersionSlice";
+export { default as pizzaPhotosSlice  } from "./pizzaPhotosSlice";
+export { default as catalogueVersionSlice  } from "./catalogueVersionSlice";

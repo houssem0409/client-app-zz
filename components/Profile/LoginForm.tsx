@@ -34,13 +34,14 @@ const LoginForm = ({
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
+  console.log("ENV_MODEggDDDGG sddd", ENV_MODE , "jj");
 
   const loginAction = async (values) => {
-    console.log("ENV_MODEgg" , ENV_MODE);
-    
+    console.log("ENV_MODEggDDDGG sddd", ENV_MODE , "jj");
+
     if (notificationPermission == "granted") {
       setShowLoading(true);
-      if (ENV_MODE == "DEV") {
+      if (ENV_MODE == "DEV") { 
         setShowLoading(false);
         navigation.navigate("VerficationCode", {
           phoneNumber: values.phoneNumber,

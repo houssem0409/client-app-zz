@@ -5,7 +5,7 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
-import { pizzaCompositionData } from "../../utils";
+import { pizzaCompositionData, settings } from "../../utils";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import ModalNotification from "../modals/ModalNotification";
@@ -16,6 +16,7 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { getPizzasByName } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
+import MediumDetail from "../cards/MediumDetail";
 interface props {
   setModalHidden: (args: boolean) => void;
   myQuantity: number;
@@ -103,7 +104,6 @@ const DefaultPizzaCommande = ({
   const doGetPizzasByName = () => {
     getPizzasByName(selectedPizza?.name)
       .then((response) => {
-
         if (!response?.success && response.status == 500) {
           setScreenRedirection("Home");
           setModalHidden(false);
@@ -251,59 +251,68 @@ const DefaultPizzaCommande = ({
                 </AppText>
               </View>
               <View style={styles.pizzaSelectSizePersonaliserView}>
-                <Pressable style={styles.smallMediumLargebtn}>
-                  <Pressable
-                    testID="S-btn-test-id"
-                    onPress={() => doGetSmallType()}
-                    style={[
-                      pizzaSize == "Small" && {
-                        backgroundColor: themeColors.yellowGold,
-                        height: 34,
-                        width: 34,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 500,
-                      },
-                      styles.baseBtn,
-                    ]}
-                  >
-                    <Text style={styles.smlText}>S</Text>
+                {!settings.pizzasLargeAndSmall ? (
+                  <View style={styles.otherSizes}>
+                    <MediumDetail />
+                  </View>
+                ) : (
+                  <Pressable style={styles.smallMediumLargebtn}>
+                    <Pressable
+                      disabled={true}
+                      testID="S-btn-test-id"
+                      onPress={() => doGetSmallType()}
+                      style={[
+                        pizzaSize == "Small" && {
+                          backgroundColor: themeColors.yellowGold,
+                          height: 34,
+                          width: 34,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          borderRadius: 500,
+                        },
+                        styles.baseBtn,
+                      ]}
+                    >
+                      <Text style={styles.smlText}>S</Text>
+                    </Pressable>
+                    <Pressable
+                      testID="M-btn-test-id"
+                      onPress={() => doGetMediumType()}
+                      style={[
+                        pizzaSize == "Medium" && {
+                          backgroundColor: themeColors.yellowGold,
+                          height: 34,
+                          width: 34,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          borderRadius: 500,
+                        },
+                        styles.baseBtn,
+                      ]}
+                    >
+                      <Text style={styles.smlText}>M</Text>
+                    </Pressable>
+                    <Pressable
+                      disabled={true}
+                      testID="L-btn-test-id"
+                      onPress={() => doGetLargeType()}
+                      style={[
+                        pizzaSize == "Large" && {
+                          backgroundColor: themeColors.yellowGold,
+                          height: 34,
+                          width: 34,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          borderRadius: 500,
+                        },
+                        styles.baseBtn,
+                      ]}
+                    >
+                      <Text style={styles.smlText}>L</Text>
+                    </Pressable>
                   </Pressable>
-                  <Pressable
-                    testID="M-btn-test-id"
-                    onPress={() => doGetMediumType()}
-                    style={[
-                      pizzaSize == "Medium" && {
-                        backgroundColor: themeColors.yellowGold,
-                        height: 34,
-                        width: 34,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 500,
-                      },
-                      styles.baseBtn,
-                    ]}
-                  >
-                    <Text style={styles.smlText}>M</Text>
-                  </Pressable>
-                  <Pressable
-                    testID="L-btn-test-id"
-                    onPress={() => doGetLargeType()}
-                    style={[
-                      pizzaSize == "Large" && {
-                        backgroundColor: themeColors.yellowGold,
-                        height: 34,
-                        width: 34,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 500,
-                      },
-                      styles.baseBtn,
-                    ]}
-                  >
-                    <Text style={styles.smlText}>L</Text>
-                  </Pressable>
-                </Pressable>
+                )}
+
                 <Pressable
                   style={styles.personaliserBtn}
                   onPress={personaliserAction}
@@ -535,6 +544,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 30,
+  },
+  otherSizes: {
+    width: "60%",
   },
 });
 export default DefaultPizzaCommande;

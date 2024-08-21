@@ -397,7 +397,6 @@ export const doSetStatusTrack = (
   setRejected,
   setTaken
 ) => {
-  
   if (status.length > 0) {
     setLastStatus(status.slice(-1)[0]);
   }
@@ -689,3 +688,33 @@ export function getTheNearestStore(stores, addressStore, stateLocation): any {
 
   return { shortestDistance, closestLocation };
 }
+
+export const doGetLocationAndUpdateStore = async (store) => {
+  console.log("yess here ===> ");
+
+  try {
+    const res = await getLocation();
+    if (res) {
+      const { latitude, longitude } = res.coords;
+      const nameAddress = await getAddressFromApi(latitude, longitude);
+
+      const formattedAddress =
+        nameAddress?.results?.[0]?.formatted_address?.substring(1, 45);
+
+      store.dispatch({
+        type: "locationSlice/setLocation",
+        payload: {
+          latitude: latitude,
+          longtitude: longitude,
+          name: formattedAddress,
+        },
+      });
+    }
+  } catch (error) {
+    console.log("Error in getting location or updating store:", error);
+  }
+};
+
+export const settings = {
+  pizzasLargeAndSmall: false,
+};

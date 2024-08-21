@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -70,6 +70,14 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
     doGetIngredientIconImages();
   }, []);
 
+  const imageIcon = useSelector((state: Storage) => {
+    const toppingName = props?.toppingName;
+    const matchingImage =
+      state?.entities?.animationImagesSlice?.animationImages?.find(
+        (image) => image?.toppingName === toppingName
+      );
+    return matchingImage?.imageIconUrl || "";
+  });
   return (
     <View>
       <View style={styles.container}>
@@ -113,7 +121,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           <FastImage
             style={styles.fastImageStyle}
             source={{
-              uri: `data:image/png;base64,${icon}`,
+              uri: imageIcon,
               priority: FastImage.priority.normal,
             }}
             resizeMode={FastImage.resizeMode.contain}

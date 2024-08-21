@@ -4,7 +4,8 @@ const animationImagesSlice = {
   },
   reducers: {
     setAnimationImages: (state, action) => {
-      const { toppingName, uris, urls } = action.payload;
+      const { toppingName, uris, urls, imageIconUrl } = action.payload;
+      // console.log("action" , action.payload);
 
       // Check if the toppingName already exists in the array
       const existingImageIndex = state.animationImages.findIndex(
@@ -17,6 +18,7 @@ const animationImagesSlice = {
           toppingName,
           uris,
           urls,
+          imageIconUrl,
         };
 
         return {
@@ -30,7 +32,7 @@ const animationImagesSlice = {
       }
     },
     updateAnimationImages: (state, action) => {
-      const { toppingName, uris, urls } = action.payload;
+      const { toppingName, uris, urls, imageIconUrl } = action.payload;
 
       // Find the index of the existing image with the matching toppingName
       const existingImageIndex = state.animationImages.findIndex(
@@ -40,7 +42,9 @@ const animationImagesSlice = {
       if (existingImageIndex !== -1) {
         // Update the existing image object with new uris and urls
         const updatedImages = state.animationImages.map((image, index) =>
-          index === existingImageIndex ? { ...image, uris, urls } : image
+          index === existingImageIndex
+            ? { ...image, uris, urls, imageIconUrl }
+            : image
         );
 
         return {

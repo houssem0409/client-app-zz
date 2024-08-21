@@ -52,6 +52,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     const data = await getFromSecureStorage("phoneNumber");
     return data;
   };
+
   React.useEffect(() => {
     socket.on("ClientUpdate", (data) => {
       if (data) {
@@ -78,8 +79,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   let sold = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
-  console.log("sold type " , typeof sold);
-  
 
   const gettWalletSolde = async (): Promise<void> => {
     setLoadingMoney(true);

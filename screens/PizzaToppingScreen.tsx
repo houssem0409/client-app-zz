@@ -52,7 +52,6 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
 
   useEffect(() => {
- 
     if (PizzaState.length > 0) {
       if (PizzaState[0].toppings.length <= 0) {
         setToppingsEmpty(true);

@@ -16,7 +16,10 @@ import Constants from "expo-constants";
 
 import ModalSwitch from "../components/modals/ModalSwitch";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
-import { getPizzaCatalogue } from "../services/Pizza.service";
+import {
+  getPizzaCatalogue,
+  getVersionTopping,
+} from "../services/Pizza.service";
 import AnimatedLottieView from "lottie-react-native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
@@ -69,6 +72,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [position] = useState(new Animated.Value(90));
   const [incommingOrders, setIncommingOrders] = useState([]);
   const isFocused = useIsFocused();
+  const [version, setVersion] = useState<any>(null);
 
   const store = useStore() as Store;
   const stateAccount = useSelector(
@@ -119,8 +123,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   async function downloadAndStoreImage(imageUrlObject) {
-    const { toppingName, urls } = imageUrlObject;
-
+    const { imageIconUrl, urlImages } = imageUrlObject;
+    const { toppingName, urls } = urlImages;
+    
+    // console.log("imageIconUrl", imageIconUrl, "urls", urls, "imageUrlObject", imageUrlObject);
+  
     const uris = await Promise.all(
       urls.map(async (url, index) => {
         try {
@@ -140,12 +147,12 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
     );
-
+  
     try {
       const existingImage = imageAnimation.find(
         (image) => image.toppingName === toppingName
       );
-
+  
       if (Boolean(existingImage) && !isEqual(existingImage?.urls, urls)) {
         store.dispatch({
           type: "animationImagesSlice/updateAnimationImages",
@@ -153,6 +160,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             toppingName,
             uris,
             urls,
+            imageIconUrl,
           },
         });
       } else {
@@ -162,6 +170,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             toppingName,
             uris,
             urls,
+            imageIconUrl,
           },
         });
       }
@@ -169,6 +178,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       console.log("error redux store", error);
     }
   }
+  
   /*************************************************/
 
   const ImagesAnimationDownload = () => {
@@ -190,22 +200,37 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
         if (response?.success) {
           setLoading(false);
+
+          // console.log("response?.content", response?.content);
+
           let imageAnimation = [];
+          let imageIconUrl = "";
+
           response?.content?.map((urisArray) => {
             let urlImages = { toppingName: urisArray.topping, urls: [] };
-            if (urisArray.topping == "Moule") {
+
+            // Get the IconUrl for this topping
+            imageIconUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/download${urisArray.IconUrl}`;
+
+            if (urisArray.topping === "Moule") {
               urisArray?.urls.map((url) => {
                 const urlImage = `${Constants.expoConfig?.extra?.SERVER_URL}/download${url}`;
                 urlImages?.urls?.push(urlImage);
               });
+              
             } else {
               urisArray?.urls.map((url) => {
                 const urlImage = `${Constants.expoConfig?.extra?.SERVER_URL}/download${url}`;
                 urlImages?.urls?.push(urlImage, urlImage, urlImage);
               });
             }
-            imageAnimation.push(urlImages);
+            imageAnimation.push({urlImages : urlImages , imageIconUrl : imageIconUrl });
           });
+
+          // console.log("imageAnimation ===>", imageAnimation);
+          // console.log("imageIconUrl ===>", imageIconUrl);
+          // console.log("imageIconUrl" , imageIconUrl);
+          
 
           download(imageAnimation);
         }
@@ -376,9 +401,48 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }
   }, [isFocused, productsOrder, extraStateInOrder]);
 
+  const versionTopping = useSelector(
+    (state: Storage) => state?.entities?.photosVersionSlice?.versionToppingPhoto
+  );
+
+  const doGetVersionTopping = () => {
+    getVersionTopping()
+      .then((response) => {
+        if (response.status == 500) {
+          setScreenRedirection("Home");
+          setNetworkError(true);
+          return;
+        }
+        if (!response?.success) {
+          return;
+        }
+        if (response.success) {
+          try {
+            store.dispatch({
+              type: "photosVersionSlice/setVersion",
+              payload: { version: response?.content?.version },
+            });
+          } catch (error) {
+            console.log("error redux store -----------", error);
+          }
+          setVersion(response?.content?.version);
+          console.log("here 0", response?.content?.version, versionTopping);
+
+          if (response?.content?.version == versionTopping) {
+            ImagesAnimationDownload();
+          } else {
+            return;
+          }
+        }
+      })
+      .catch((error) => {
+        console.log("error", error);
+      });
+  };
+
   useEffect(() => {
     if (isFocused) {
-      ImagesAnimationDownload();
+      doGetVersionTopping();
     } else {
       return;
     }

@@ -3,6 +3,7 @@ import { StyleSheet, View, ActivityIndicator } from "react-native";
 import FastImage from "react-native-fast-image";
 import { API } from "../../config/baseApi";
 import AppText from "../Buttons/AppText";
+import { useSelector } from "react-redux";
 
 interface props {
   pizzaName: string;
@@ -13,11 +14,19 @@ const getCacheBustingUrl = (baseUrl, pizzaName) => {
 };
 const DefaultPizza = ({ pizzaName }: props) => {
   const [loadingImage, setLoadingImage] = useState(false);
-  const [imageUrl, setImageUrl] = useState(getCacheBustingUrl(API, pizzaName));
+  // const [imageUrl, setImageUrl] = useState(getCacheBustingUrl(API, pizzaName));
 
-  useEffect(() => {
-    setImageUrl(getCacheBustingUrl(API, pizzaName));
-  }, [pizzaName]);
+  // useEffect(() => {
+  //   setImageUrl(getCacheBustingUrl(API, pizzaName));
+  // }, [pizzaName]);
+
+  const pizzaImageUrl = useSelector((state: Storage) => {
+    const pizzasImages = state?.entities?.pizzaPhotosSlice?.pizzasImages || [];
+    const pizza = pizzasImages.find((pizza) => pizza.pizza === pizzaName); // Make sure 'pizzaName' matches your state property
+    return pizza ? pizza.uri : null; // Return the URL if found, or null if not found
+  });
+  console.log(pizzaImageUrl);
+  
   return (
     <View style={styles.viewImageTopping}>
       <View style={styles.ImageWrapper}>
@@ -39,18 +48,12 @@ const DefaultPizza = ({ pizzaName }: props) => {
           key={pizzaName}
           style={{ width: "100%", height: "100%" }}
           source={{
-            uri: imageUrl,
+           uri: pizzaImageUrl.startsWith("file://") ? pizzaImageUrl : `file://${pizzaImageUrl}`, 
             priority: FastImage.priority.normal,
             cache: FastImage.cacheControl.web,
           }}
           resizeMode={FastImage.resizeMode.contain}
-          onLoadStart={() => {
-            setLoadingImage(true);
-          }}
-          onLoadEnd={() => {
-            setLoadingImage(false);
-          }}
-          onError={() => console.log("error image")}
+        
         />
       </View>
 

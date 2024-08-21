@@ -128,11 +128,12 @@ export const OrderTrackingScreen = (): React.ReactElement => {
         >
           <ModalCancelOrder
             setModalSwitch={setShowModalCancelOrder}
-            setSuccess={setSuccess}
-            setSuccessMessage={setSuccessMessage}
             setErrorCancel={setErrorCancel}
             setErrorMessage={setErrorMessage}
-            setLoadingCancel={setLoadingCancel}
+            setSuccess={setSuccess}
+            setSuccessMessage={setSuccessMessage}
+            setLastStatus={setLastStatus}
+      
           />
         </Modal>
       </View>

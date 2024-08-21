@@ -41,6 +41,7 @@ import { navigationRef } from "./navigationRef";
 import SplashScreenComponent from "./components/SplashScreen";
 import { getAllStores } from "./services/Store.service";
 import { Store } from "redux";
+import { doGetLocationAndUpdateStore } from "./utils";
 
 /**revert changes */
 export default function App() {
@@ -93,6 +94,7 @@ export default function App() {
 
     getInitialRoute();
   }, []);
+
 
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,

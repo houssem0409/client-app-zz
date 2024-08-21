@@ -4,6 +4,8 @@ import React from "react";
 import { Pressable, View, StyleSheet } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
+import { settings } from "../utils";
+import CommingSoonBox from "./cards/iconCard/CommingSoonBox";
 
 interface CPriceSize {
   size: string;
@@ -36,53 +38,59 @@ const SizeButtons = ({
         </View>
       ) : (
         <View testID="container-test-id" style={styles.sizesView}>
-          <Pressable
-            testID="btn-pizza-size-20-test-id"
-            style={[
-              styles.btnSize,
-              {
-                backgroundColor:
-                  sellingType == "delivery"
-                    ? pizzaPriceSize?.size == "Small"
+          {!settings.pizzasLargeAndSmall ? (
+            <View style={[styles.btnSizeSmall]}>
+              <CommingSoonBox size={"small"} />
+            </View>
+          ) : (
+            <Pressable
+              testID="btn-pizza-size-20-test-id"
+              style={[
+                styles.btnSizeSmall,
+                {
+                  backgroundColor:
+                    sellingType == "delivery"
+                      ? pizzaPriceSize?.size == "Small"
+                        ? themeColors.yellowGold
+                        : themeColors.unSelectedSizeColor
+                      : pizzaPriceSize?.size == "Small"
                       ? themeColors.yellowGold
-                      : themeColors.unSelectedSizeColor
-                    : pizzaPriceSize?.size == "Small"
-                    ? themeColors.yellowGold
-                    : themeColors.unSelectedSizeColor,
-                borderColor:
-                  sellingType == "delivery" && pizzaPriceSize?.size == "Small"
-                    ? "#FEBF3F"
-                    : undefined,
-                borderWidth:
-                  sellingType == "delivery" && pizzaPriceSize?.size == "Small"
-                    ? 1
-                    : undefined,
-              },
-            ]}
-            onPress={() => handlePizzaSize({ size: "Small", price: 4 })}
-          >
-            <View style={styles.sizeTextContainer}>
-              <AppText fontWeight={600} fontSize={28} style={styles.textSize}>
-                20 <AppText fontWeight={400}> cm</AppText>
-              </AppText>
-            </View>
-            <View style={styles.priceContainer}>
-              <AppText
-                fontSize={12}
-                fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
-                style={styles.sizeText}
-              >
-                Small
-              </AppText>
-              <AppText
-                fontSize={12}
-                fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
-                style={styles.sizeText}
-              >
-                3 DT
-              </AppText>
-            </View>
-          </Pressable>
+                      : themeColors.unSelectedSizeColor,
+                  borderColor:
+                    sellingType == "delivery" && pizzaPriceSize?.size == "Small"
+                      ? "#FEBF3F"
+                      : undefined,
+                  borderWidth:
+                    sellingType == "delivery" && pizzaPriceSize?.size == "Small"
+                      ? 1
+                      : undefined,
+                },
+              ]}
+              onPress={() => handlePizzaSize({ size: "Small", price: 4 })}
+            >
+              <View style={styles.sizeTextContainer}>
+                <AppText fontWeight={600} fontSize={28} style={styles.textSize}>
+                  20 <AppText fontWeight={400}> cm</AppText>
+                </AppText>
+              </View>
+              <View style={styles.priceContainer}>
+                <AppText
+                  fontSize={12}
+                  fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
+                  style={styles.sizeText}
+                >
+                  Small
+                </AppText>
+                <AppText
+                  fontSize={12}
+                  fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
+                  style={styles.sizeText}
+                >
+                  3 DT
+                </AppText>
+              </View>
+            </Pressable>
+          )}
           <Pressable
             testID="btn-pizza-size-30-test-id"
             style={[
@@ -130,53 +138,59 @@ const SizeButtons = ({
               </AppText>
             </View>
           </Pressable>
-          <Pressable
-            testID="btn-pizza-size-40-test-id"
-            style={[
-              styles.btnSize,
-              {
-                backgroundColor:
-                  sellingType == "delivery"
-                    ? pizzaPriceSize.size == "Large"
+          {!settings.pizzasLargeAndSmall ? (
+            <View style={[styles.btnSizeSmall]}>
+              <CommingSoonBox size={"large"} />
+              </View>
+          ) : (
+            <Pressable
+              testID="btn-pizza-size-40-test-id"
+              style={[
+                styles.btnSizeLarge,
+                {
+                  backgroundColor:
+                    sellingType == "delivery"
+                      ? pizzaPriceSize.size == "Large"
+                        ? themeColors.yellowGold
+                        : themeColors.unSelectedSizeColor
+                      : pizzaPriceSize.size == "Large"
                       ? themeColors.yellowGold
-                      : themeColors.unSelectedSizeColor
-                    : pizzaPriceSize.size == "Large"
-                    ? themeColors.yellowGold
-                    : themeColors.unSelectedSizeColor,
-                borderColor:
-                  sellingType == "delivery" && pizzaPriceSize.size == "Large"
-                    ? "#FEBF3F"
-                    : undefined,
-                borderWidth:
-                  sellingType == "delivery" && pizzaPriceSize.size == "Large"
-                    ? 1
-                    : undefined,
-              },
-            ]}
-            onPress={() => handlePizzaSize({ size: "Large", price: 8 })}
-          >
-            <View style={styles.sizeTextContainer}>
-              <AppText fontWeight={600} fontSize={28} style={styles.textSize}>
-                42 <AppText fontWeight={400}> cm</AppText>
-              </AppText>
-            </View>
-            <View style={styles.priceContainer}>
-              <AppText
-                fontSize={12}
-                fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
-                style={styles.sizeText}
-              >
-                Large
-              </AppText>
-              <AppText
-                fontSize={12}
-                style={styles.sizeText}
-                fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
-              >
-                5 DT
-              </AppText>
-            </View>
-          </Pressable>
+                      : themeColors.unSelectedSizeColor,
+                  borderColor:
+                    sellingType == "delivery" && pizzaPriceSize.size == "Large"
+                      ? "#FEBF3F"
+                      : undefined,
+                  borderWidth:
+                    sellingType == "delivery" && pizzaPriceSize.size == "Large"
+                      ? 1
+                      : undefined,
+                },
+              ]}
+              onPress={() => handlePizzaSize({ size: "Large", price: 8 })}
+            >
+              <View style={styles.sizeTextContainer}>
+                <AppText fontWeight={600} fontSize={28} style={styles.textSize}>
+                  42 <AppText fontWeight={400}> cm</AppText>
+                </AppText>
+              </View>
+              <View style={styles.priceContainer}>
+                <AppText
+                  fontSize={12}
+                  fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
+                  style={styles.sizeText}
+                >
+                  Large
+                </AppText>
+                <AppText
+                  fontSize={12}
+                  style={styles.sizeText}
+                  fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
+                >
+                  5 DT
+                </AppText>
+              </View>
+            </Pressable>
+          )}
         </View>
       )}
     </View>
@@ -200,6 +214,22 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderStyle: "solid",
     paddingVertical: 5,
+  },
+  btnSizeSmall: {
+    height: WINDOW_HEIGHT * 0.125,
+    width: "27%",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderRadius: 6,
+    borderStyle: "solid",
+  },
+  btnSizeLarge: {
+    height: WINDOW_HEIGHT * 0.125,
+    width: "27%",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderRadius: 6,
+    borderStyle: "solid",
   },
   loadingAnimation: {
     alignSelf: "center",
