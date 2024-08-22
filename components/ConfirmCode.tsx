@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet } from "react-native";
+import { SafeAreaView, Text, StyleSheet, View } from "react-native";
 import {
   CodeField,
   Cursor,
@@ -59,8 +59,8 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
     value,
     setValue,
   });
-  console.log("envVv " , ENV_MODE);
-  
+  console.log("envVssdssddssdv ", ENV_MODE);
+
   const { setNetworkError, setScreenRedirection, currentStatusLocation } =
     React.useContext(AppContext) as AppContextType;
   const store = useStore() as Store;
@@ -342,7 +342,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
             setValue("");
           })
           .catch((error) => {
-            console.log("error ---------" ,error);
+            console.log("error ---------", error);
             setShowLoading(false);
           });
       }
@@ -356,13 +356,13 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
         setMyDeviceToken(token.deviceToken);
       })
       .catch((error) => {
-        console.log("error ----------" , error);
+        console.log("error ----------", error);
       });
   }, []);
 
   return (
-    <KeyboardAwareScrollView
-      contentContainerStyle={{
+    <View
+      style={{
         justifyContent: "center",
         flex: 1,
       }}
@@ -396,7 +396,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
           )}
         />
       </SafeAreaView>
-    </KeyboardAwareScrollView>
+    </View>
   );
 };
 

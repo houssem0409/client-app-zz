@@ -23,7 +23,10 @@ import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import { doGetLocationAndUpdateStore, safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
 import { getAllActiveStores, getAllStores } from "../services/Store.service";
-import { getPizzasPhotosUrls, getVersionCatalogue } from "../services/Pizza.service";
+import {
+  getPizzasPhotosUrls,
+  getVersionCatalogue,
+} from "../services/Pizza.service";
 import { Store } from "redux";
 
 const Stack = createNativeStackNavigator();
@@ -42,43 +45,67 @@ interface prop {
 }
 
 const AppNavigator = ({ initialRoute }: prop) => {
-  const { networkError, setNetworkError } = React.useContext(AppContext) as AppContextType;
+  const { networkError, setNetworkError } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const store = useStore() as Store;
 
-  const version = useSelector((state: Storage) => state?.entities?.catalogueVersionSlice?.version);
+  const version = useSelector(
+    (state: Storage) => state?.entities?.catalogueVersionSlice?.version
+  );
 
-  const doGetVersionCatalogue = () => {
-    getVersionCatalogue()
-      .then((response) => {
-        if (response.status == 500) {
-          setNetworkError(true);
-          return;
-        }
-        if (!response?.success) {
-          return;
-        }
-        if (response.success) {
-          try {
-            store.dispatch({
-              type: "catalogueVersionSlice/setVersion",
-              payload: { version: response?.content?.version },
-            });
-          } catch (error) {
-            console.log("error redux store -----------", error);
-          }
-
-          if (response?.content?.version !== version) {
-            ImagesPizzaDownload();
-          } else {
-            return;
-          }
-        }
-      })
-      .catch((error) => {
-        console.log("error", error);
-      });
+  const doGetVersionCatalogue = async () => {
+    try {
+      const response = await getVersionCatalogue();
+  
+      if (response.status === 500) {
+        setNetworkError(true);
+        return;
+      }
+  
+      if (!response?.success) {
+        return;
+      }
+  
+      // Check if all images are cached
+      const allImagesCached = await areAllImagesCached();
+  
+      if (response.success && (!allImagesCached || response?.content?.version !== version)) {
+        store.dispatch({
+          type: "catalogueVersionSlice/setVersion",
+          payload: { version: response?.content?.version },
+        });
+  
+        ImagesPizzaDownload();
+      }
+    } catch (error) {
+      console.log("error", error);
+    }
   };
-
+  
+  const areAllImagesCached = async () => {
+    try {
+      const response = await getPizzasPhotosUrls();
+  
+      if (!response?.success) {
+        return false;
+      }
+  
+      const cachePromises = response.content.map(async (pizza) => {
+        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
+        const cachePath = `${RNFS.CachesDirectoryPath}/${fullUrl.split("/").pop()}`;
+        return await RNFS.exists(cachePath);
+      });
+  
+      const cacheResults = await Promise.all(cachePromises);
+  
+      return cacheResults.every((exists) => exists);
+    } catch (error) {
+      console.log("Error checking image cache:", error);
+      return false;
+    }
+  };
+  
   const cacheImage = async (pizzaImageUrl) => {
     if (pizzaImageUrl) {
       const uri = await downloadAndCacheImage(pizzaImageUrl);
@@ -87,7 +114,9 @@ const AppNavigator = ({ initialRoute }: prop) => {
   };
 
   const downloadAndCacheImage = async (imageUrl: any) => {
-    const cachePath = `${RNFS.CachesDirectoryPath}/${imageUrl.split("/").pop()}`;
+    const cachePath = `${RNFS.CachesDirectoryPath}/${imageUrl
+      .split("/")
+      .pop()}`;
     const fileExists = await RNFS.exists(cachePath);
 
     if (!fileExists) {
@@ -126,7 +155,7 @@ const AppNavigator = ({ initialRoute }: prop) => {
             });
           });
 
-          Promise.all(pizzasArray.map(p => p.uri)).then((cachedUris) => {
+          Promise.all(pizzasArray.map((p) => p.uri)).then((cachedUris) => {
             pizzasArray = pizzasArray.map((pizza, index) => ({
               ...pizza,
               uri: cachedUris[index],
@@ -140,7 +169,10 @@ const AppNavigator = ({ initialRoute }: prop) => {
                 },
               });
             } catch (error) {
-              console.error("Error updating pizza images in Redux store:", error);
+              console.error(
+                "Error updating pizza images in Redux store:",
+                error
+              );
             }
           });
         }
@@ -174,8 +206,6 @@ const AppNavigator = ({ initialRoute }: prop) => {
     }
   });
 
-
-
   const trackOrder = (orderr: any) => {
     try {
       const order = { Order: orderr, Orderline: orderr.orderLine[0] };
@@ -193,13 +223,22 @@ const AppNavigator = ({ initialRoute }: prop) => {
     }
   };
 
-  const stateStatus = useSelector((state: Storage) => state?.entities?.accountStatusSlice?.status);
+  const stateStatus = useSelector(
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
+  );
 
   useEffect(() => {
     Notifications.addNotificationResponseReceivedListener((response: any) => {
-      const order = safeJsonParse(response.notification.request.trigger.remoteMessage.data.orderData);
+      const order = safeJsonParse(
+        response.notification.request.trigger.remoteMessage.data.orderData
+      );
 
-      if (!Boolean(stateStatus) && Boolean(response.notification.request.trigger.remoteMessage.data.orderData)) {
+      if (
+        !Boolean(stateStatus) &&
+        Boolean(
+          response.notification.request.trigger.remoteMessage.data.orderData
+        )
+      ) {
         return;
       }
       trackOrder(order);
@@ -245,20 +284,69 @@ const AppNavigator = ({ initialRoute }: prop) => {
             : "Login"
         }
       >
-        <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="OnBoardingScreens" component={OnBoardingScreens} options={{ headerShown: false }} />
-        <Stack.Screen name="VerficationCode" component={VerficationCodeScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="Register" component={RegisterScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="Autorisation" component={AutorisationScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="DrawerNavigation" component={TabNavigation} options={{ headerShown: false }} />
-        <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="ProfileEdit" component={ProfileEditScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="Settings" component={SettingScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="RootWallet" component={RootWallet} options={{ headerShown: false }} />
-        <Stack.Screen name="Commandes" component={RootCommandeCycle} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="Login"
+          component={LoginScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="OnBoardingScreens"
+          component={OnBoardingScreens}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="VerficationCode"
+          component={VerficationCodeScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Register"
+          component={RegisterScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Autorisation"
+          component={AutorisationScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="DrawerNavigation"
+          component={TabNavigation}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ProfileEdit"
+          component={ProfileEditScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Settings"
+          component={SettingScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="RootWallet"
+          component={RootWallet}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Commandes"
+          component={RootCommandeCycle}
+          options={{ headerShown: false }}
+        />
       </Stack.Navigator>
       <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal visible={networkError} transparent={true} animationType="fade" testID="ModalPicker">
+        <Modal
+          visible={networkError}
+          transparent={true}
+          animationType="fade"
+          testID="ModalPicker"
+        >
           <ModalNotificationHors
             title="Réseau"
             message="s'il vous plait , vérifiez votre connexion à internet ou réessayez."

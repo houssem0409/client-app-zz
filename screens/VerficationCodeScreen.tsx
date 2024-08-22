@@ -1,5 +1,11 @@
 import React, { useState } from "react";
-import { StyleSheet, View, Pressable, ImageBackground } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  ImageBackground,
+  KeyboardAvoidingView,
+} from "react-native";
 import ConfirmCode from "../components/ConfirmCode";
 import ModalNotification from "../components/modals/ModalNotification";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
@@ -24,7 +30,6 @@ export const VerficationCodeScreen = ({ route }: any) => {
       source={require("./../assets/VerificationBgg.png")}
     >
       <View
-        testID="VerificationCode-container-test-id"
         style={styles.container}
       >
         {showSuccess ? (
@@ -68,11 +73,11 @@ const styles = StyleSheet.create({
   },
   header: {
     width: "100%",
-    height: "25%",
+    height: "15%",
   },
   boddy: {
     width: "100%",
-    height: "60%",
+    height: "100%",
   },
   footer: {
     width: "100%",

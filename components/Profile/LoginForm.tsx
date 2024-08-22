@@ -34,10 +34,10 @@ const LoginForm = ({
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
-  console.log("ENV_MODEggDDDGG sddd", ENV_MODE , "jj");
+  console.log("ENV_MODEggDDDGG sddxd", ENV_MODE , "jj");
 
   const loginAction = async (values) => {
-    console.log("ENV_MODEggDDDGG sddd", ENV_MODE , "jj");
+    console.log("ENV_MODEggDDDGG sxxxddd", ENV_MODE , "jj");
 
     if (notificationPermission == "granted") {
       setShowLoading(true);
