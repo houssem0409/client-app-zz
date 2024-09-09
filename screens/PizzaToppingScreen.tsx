@@ -33,14 +33,13 @@ const windowHeight = Dimensions.get("window").height;
 export const PizzaToppingScreen = (): React.ReactElement => {
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
   const [clickedCheese, setClickedCheese] = useState<Topping>();
-  const [ingrediantType, setIngrediantType] = useState("légumes");
+  const [ingrediantType, setIngrediantType] = useState("fromage");
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
-  const [modalSwitch, setModalSwitch] = useState(false);
   const [modalResetIngrediants, setModalResetIngrediants] = useState(false);
   const [toppingsEmpty, setToppingsEmpty] = useState(false);
 
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType } = React.useContext(AppContext) as AppContextType;
+  const { sellingType , modalSwitch, setModalSwitch } = React.useContext(AppContext) as AppContextType;
   const resetStore = () => {
     setModalResetIngrediants(true);
   };

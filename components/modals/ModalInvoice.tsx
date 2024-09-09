@@ -90,6 +90,7 @@ interface props {
 }
 
 const ModalInvoice = ({ order, setModalHidden }: any) => {
+  
   const printToFile = async () => {
     const { uri } = await Print.printToFileAsync({
       html: getInvoiceHtml(
@@ -97,12 +98,15 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
         order?.order?.Order?.deliveryFees,
         order?.order?.Order?.totalCost,
         order?.order?.Order?.orderNumber,
-        order?.order?.Order?.id
+        order?.order?.Order?.id,
+        order?.order?.Order
+
+
       ),
     });
 
     const pdfName = `${uri.slice(0, uri.lastIndexOf("/") + 1)}invoice_${
-      order?.order?.orderNumber
+      order?.order?.Order?.orderNumber
     }.pdf`;
 
     await FileSystem.moveAsync({

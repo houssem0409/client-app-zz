@@ -69,19 +69,24 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   });
   Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const store = useStore() as Store;
-  const { sellingType, setNetworkError, setScreenRedirection } =
-    React.useContext(AppContext) as AppContextType;
+  const {
+    sellingType,
+    setNetworkError,
+    setScreenRedirection,
+    modalSwitch,
+    setModalSwitch,
+  } = React.useContext(AppContext) as AppContextType;
   const [emptyBasketModal, setEmptyBasketModal] = useState(false);
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
   const [selectedAddress, setSelectedAddress] = useState<any>();
   const [validPayement, setValidPayement] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [modalSwitch, setModalSwitch] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [errorState, setErrorState] = useState<boolean>(false);
   const [shortestLoaction, setShortestLoaction] = useState<CStore>();
   const [loadingPayement, setLoadingPayement] = useState(false);
   const [errorZone, setErrorZone] = useState<boolean>(false);
+
   const stateProducts = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.product
   );
@@ -123,20 +128,23 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         longtitude: longitude,
         isSelected: true,
       });
-      return response?.results?.[0]?.formatted_address.substring(1, 45)
+      return response?.results?.[0]?.formatted_address.substring(1, 45);
     });
   };
   const doGetLocation = () => {
     getLocation().then((res) => {
       if (Boolean(res)) {
-        const nameAddress = getAddressFromCoords(res?.coords?.latitude, res?.coords?.longitude);
+        const nameAddress = getAddressFromCoords(
+          res?.coords?.latitude,
+          res?.coords?.longitude
+        );
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
             payload: {
               latitude: res?.coords?.latitude,
               longtitude: res?.coords?.longitude,
-              name : nameAddress
+              name: nameAddress,
             },
           });
         } catch (error) {
@@ -215,7 +223,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     } else {
       if (sellingType == "delivery") {
         if (!modePayement) {
-          if (totalPricePickup(stateProducts) > sold) {
+          if (Number(totalPricePickup(stateProducts)) >= sold.toFixed(3)) {
             setModePayement(true);
             return;
           } else {
@@ -226,7 +234,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         }
       } else {
         if (!modePayement) {
-          if (totalPricePickup(stateProducts) > sold) {
+          if ( Number( totalPricePickup(stateProducts)) > sold.toFixed(3)) {
             return;
           } else {
             setValidPayement(true);
@@ -280,7 +288,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           },
           OrderType: sellingType,
           deliveryFees:
-            sellingType == "delivery" ? deliveryFeesCalculate(distanceToStore) : 0,
+            sellingType == "delivery"
+              ? deliveryFeesCalculate(distanceToStore)
+              : 0,
           totalCost:
             sellingType == "delivery"
               ? totalPriceInBasket(
@@ -354,7 +364,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     if (sellingType == "delivery") {
       if (!modePayement) {
-        if (totalPrice(stateProducts, distanceToStore) > sold) {
+        if (totalPrice(stateProducts, distanceToStore) >= sold.toFixed(3)) {
           setModePayement(true);
           return;
         }

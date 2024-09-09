@@ -21,6 +21,7 @@ interface ItemProp {
 interface props {
   setModalHidden: (arg: boolean) => void;
   setSelectedPizza: (arg: Pizza) => void;
+  selectedPizza: any;
   catalogue: Pizza[];
   doGetPizzaCatalogue: any;
 }
@@ -28,6 +29,7 @@ interface props {
 const DefaultPizzaList = ({
   setModalHidden,
   setSelectedPizza,
+  selectedPizza,
   catalogue,
   doGetPizzaCatalogue,
 }: props) => {
@@ -71,6 +73,7 @@ const DefaultPizzaList = ({
   };
 
   const renderItem = ({ item }: ItemProp) => {
+
     return (
       <View style={styles.itemContainer}>
         <Item item={item} />

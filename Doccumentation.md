@@ -1,6 +1,7 @@
 Documentation for Starting the app Client:
 
 1/ SETUP 
+
 ****************************************************************
 
 ![maxapps Image](https://www.maxapps-maximo.com/maxapps-logo.svg)
@@ -128,10 +129,13 @@ Add the opennSSL path to System Envirronnment path
 <mark>IMPORTANT ! </mark>
 
 You need to restart your pc after installation !
+
 ********************************************************************************************
 
 2/ RUN
+
 *******************************************************************************************
+
 ### Run android
 
 ```bash
@@ -151,8 +155,8 @@ android/app/build/outputs/apk/release
 
 ## ✐ Good Job 💯🧑‍💻
 
+## Remarque : check if the google map key exist in android/app/src/main/AndroidManifest.xml ! if not exist add this code
 
-## Remarque : check if the google map key exist in android/app/src/main/AndroidManifest.xml ! if not exist add this code 
  <meta-data
            android:name="com.google.android.geo.API_KEY"
            android:value="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"/>

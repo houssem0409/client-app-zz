@@ -40,15 +40,15 @@ const WalletScreen = () => {
   };
 
   const handleShowNotifClick = () => {
-    global?.toast.show(" - 24.22 ", {
-      type: "notification",
+    // global?.toast.show(" - 24.22 ", {
+    //   type: "notification",
 
-      data: {
-        type: "error",
-        description: "Le recharger fait avec succès",
-        showCurrencyNextToTitle: true,
-      },
-    });
+    //   data: {
+    //     type: "error",
+    //     description: "Le recharger fait avec succès",
+    //     showCurrencyNextToTitle: true,
+    //   },
+    // });
   };
   const gettWalletSolde = async (): Promise<void> => {
     setLoadingMoney(true);

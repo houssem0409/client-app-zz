@@ -16,16 +16,17 @@ const SelectedIngrediantButtons = ({
 }: props) => {
   return (
     <View testID="container-test-id" style={styles.pressablesContainer}>
-      <Pressable
-        testID="setLegume-btn-test-id"
+       <Pressable
+        testID="setCheese-btn-test-id"
         style={[
           styles.pressableButton,
-          ingrediantType == "légumes" && styles.selectedButton,
+          ingrediantType == "fromage" && styles.selectedButton,
         ]}
-        onPress={() => setIngrediantType("légumes")}
+        onPress={() => setIngrediantType("fromage")}
       >
-        <Text style={styles.pressableText}>Légumes</Text>
+        <Text style={styles.pressableText}>Fromage</Text>
       </Pressable>
+     
       <Pressable
         testID="setViande-btn-test-id"
         style={[
@@ -37,15 +38,16 @@ const SelectedIngrediantButtons = ({
         <Text style={styles.pressableText}>Viande</Text>
       </Pressable>
       <Pressable
-        testID="setCheese-btn-test-id"
+        testID="setLegume-btn-test-id"
         style={[
           styles.pressableButton,
-          ingrediantType == "fromage" && styles.selectedButton,
+          ingrediantType == "légumes" && styles.selectedButton,
         ]}
-        onPress={() => setIngrediantType("fromage")}
+        onPress={() => setIngrediantType("légumes")}
       >
-        <Text style={styles.pressableText}>Fromage</Text>
+        <Text style={styles.pressableText}>Légumes</Text>
       </Pressable>
+     
     </View>
   );
 };

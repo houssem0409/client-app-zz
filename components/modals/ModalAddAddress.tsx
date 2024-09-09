@@ -12,12 +12,14 @@ import IconClose from "react-native-vector-icons/AntDesign";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Polygon } from "react-native-maps";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalNotificationError from "./ModalNotificationError";
 import { getAddressFromApi } from "../../utils";
 import AnimatedLottieView from "lottie-react-native";
+import * as Location from "expo-location"; // If using Expo
+
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
@@ -42,6 +44,13 @@ const ModalAddAddress = ({
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
   });
+  const [myLocation, setMyLocation] = useState({
+    latitude: 35.825603,
+    longitude: 10.608395,
+  });
+  const coords = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user
+  );
 
   const handleSelect = async (data) => {
     Geocoder.from(data.description)
@@ -56,8 +65,7 @@ const ModalAddAddress = ({
       })
       .catch((error) => {
         console.log(error);
-      })
-      .finally(() => {});
+      });
   };
   function isLocationInTunisia(latitude, longitude) {
     const tunisiaBounds = {
@@ -87,7 +95,6 @@ const ModalAddAddress = ({
     if (listAddresses.length > 0) {
       if (!isLocationInTunisia(region.latitude, region.longitude)) {
         setShowError(true);
-
         return;
       }
 
@@ -203,20 +210,45 @@ const ModalAddAddress = ({
       .catch((error) => {
         console.log(error);
       });
+  }, [region?.latitude, region?.longitude]);
 
-    return;
-  }, [region]);
   const handleClearInput = () => {
     ref.current?.clear();
   };
 
   useEffect(() => {
     if (showSuccess) {
-      setInterval(() => {
+      setTimeout(() => {
         setShowSuccess(false);
       }, 4000);
     }
   }, [showSuccess]);
+
+  useEffect(() => {
+    const fetchLocation = async () => {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        console.log("Permission to access location was denied");
+        return;
+      }
+
+      const subscription = await Location.watchPositionAsync(
+        {
+          accuracy: Location.Accuracy.High,
+          timeInterval: 10000,
+          distanceInterval: 10,
+        },
+        (newLocation) => {
+          const { latitude, longitude } = newLocation.coords;
+          setMyLocation({ latitude, longitude });
+        }
+      );
+
+      return () => subscription.remove();
+    };
+
+    fetchLocation();
+  }, []);
 
   useEffect(() => {
     if (!isLocationInTunisia(region?.latitude, region?.longitude)) {
@@ -323,26 +355,9 @@ const ModalAddAddress = ({
                       key: "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4",
                       language: "fr",
                     }}
-                  />
-                </View>
-                <View
-                  style={{
-                    height: 43,
-                    width: 40,
-                    justifyContent: "center",
-                    position: "absolute",
-                    zIndex: 4,
-                    alignSelf: "flex-start",
-                    right: 0,
-                    backgroundColor: "#FDFDFD",
-                    borderRadius: 9,
-                  }}
-                >
-                  <IconClose
-                    name="close"
-                    size={18}
-                    style={{ alignSelf: "center", marginRight: 5 }}
-                    onPress={() => handleClearInput()}
+                    textInputProps={{
+                      editable: false, // This disables the input field
+                    }}
                   />
                 </View>
               </View>
@@ -358,11 +373,35 @@ const ModalAddAddress = ({
                   mapRef.current.animateToRegion(newRegion, 500);
                 }}
               >
+                <Marker coordinate={myLocation} title="My Location">
+                  <View style={styles.myLocationMarker}>
+                    <View style={styles.myLocationShadow} />
+                    <View style={styles.myLocationCircle} />
+                  </View>
+                </Marker>
                 <Marker
                   coordinate={{
                     latitude: region.latitude,
                     longitude: region.longitude,
                   }}
+                  // draggable
+                  // onDragEnd={(e) => {
+                  //   mapRef.current.animateToRegion(
+                  //     {
+                  //       latitude: e.nativeEvent.coordinate?.latitude,
+                  //       longitude: e.nativeEvent.coordinate?.longitude,
+                  //       latitudeDelta: 0.0922,
+                  //       longitudeDelta: 0.0421,
+                  //     },
+                  //     500
+                  //   );
+                  //   setRegion({
+                  //     latitude: e.nativeEvent.coordinate?.latitude,
+                  //     longitude: e.nativeEvent.coordinate?.longitude,
+                  //     latitudeDelta: 0.0922,
+                  //     longitudeDelta: 0.0421,
+                  //   });
+                  // }}
                 />
                 <Polygon
                   coordinates={[
@@ -383,14 +422,19 @@ const ModalAddAddress = ({
                 alignSelf: "center",
               }}
             >
-              <AppButton
-                onPress={() => setModelHiddenAddAddress(false)}
-                title="Annuler"
-                style={styles.btnCancelPressable}
-                fontSize={16}
-                fontWeigth={600}
-                textColor={themeColors.TextColor}
-              />
+              {loading ? (
+                <></>
+              ) : (
+                <AppButton
+                  onPress={() => setModelHiddenAddAddress(false)}
+                  title="Annuler"
+                  style={styles.btnCancelPressable}
+                  fontSize={16}
+                  fontWeigth={600}
+                  textColor={themeColors.TextColor}
+                />
+              )}
+
               {loading ? (
                 <AnimatedLottieView
                   source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
@@ -512,6 +556,34 @@ const styles = StyleSheet.create({
     width: "30%",
     height: "40%",
     justifyContent: "center",
+  },
+  myLocationMarker: {
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "red",
+  },
+  myLocationCircle: {
+    backgroundColor: "#4A89F3",
+    width: 40,
+    height: 40,
+    borderRadius: 16,
+    position: "absolute",
+  },
+  myLocationShadow: {
+    backgroundColor: "blue",
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    position: "absolute",
+    shadowColor: "rgba(74, 137, 243, 0.2)",
+    shadowOffset: {
+      width: -2,
+      height: 2,
+    },
+    shadowOpacity: 0.28,
+    shadowRadius: 6,
+
+    elevation: 6,
   },
 });
 

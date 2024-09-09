@@ -37,11 +37,8 @@ const ModalCancelOrder = ({
     AppContext
   ) as AppContextType;
   const cancelOrder = async () => {
-    console.log("yess ooo");
-
     setLoadingCancel(true);
     const token = await getFromSecureStorage("token");
-    console.log("ttt", token);
 
     cancelOrderRefund(token, state?.order?.Order?.id)
       .then((response) => {
@@ -118,27 +115,28 @@ const ModalCancelOrder = ({
               Vous allez annuler la commande. vous voulez continuer?
             </AppText>
           </View>
-          <View style={styles.footer}>
-            <Pressable
-              disabled={loadingCancel}
-              style={styles.cancelbtn}
-              onPress={() => doDisAgree()}
-            >
-              <AppText>Annuler</AppText>
-            </Pressable>
-            {loadingCancel ? (
-              <AnimatedLottieView
-                source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
-                autoPlay
-                loop
-                style={styles.animationLoadStyle}
-              />
-            ) : (
+          {!loadingCancel ? (
+            <View style={styles.footer}>
+              <Pressable
+                disabled={loadingCancel}
+                style={styles.cancelbtn}
+                onPress={() => doDisAgree()}
+              >
+                <AppText>Annuler</AppText>
+              </Pressable>
+
               <Pressable style={styles.confirmbtn} onPress={() => doAggree()}>
                 <AppText>Confirmer</AppText>
               </Pressable>
-            )}
-          </View>
+            </View>
+          ) : (
+            <AnimatedLottieView
+              source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={styles.animationLoadStyle}
+            />
+          )}
         </View>
       </View>
     </View>
@@ -190,8 +188,8 @@ const styles = StyleSheet.create({
   },
   animationLoadStyle: {
     alignSelf: "center",
-    width: "30%",
-    height: "30%",
+    width: "50%",
+    height: "40%",
     justifyContent: "center",
   },
 });

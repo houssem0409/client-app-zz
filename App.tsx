@@ -95,7 +95,6 @@ export default function App() {
     getInitialRoute();
   }, []);
 
-
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_200ExtraLight,
@@ -164,6 +163,7 @@ export default function App() {
                   <AppNavigator
                     initialRoute={accountStatusStatus}
                     token={token}
+                    setAppReady={setAppReady}
                   />
                 </View>
               </NavigationContainer>

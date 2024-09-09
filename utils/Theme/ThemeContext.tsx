@@ -30,6 +30,10 @@ export type AppContextType = {
   setCurrentStatusLocation: React.Dispatch<React.SetStateAction<boolean>>;
   translateX: any;
   toggleSwitch: any;
+  modalSwitch: any;
+  setModalSwitch: any;
+  toggleSwitchInBasket: any;
+  doChooseStoreAndChangeMode: any;
 };
 
 const AppContextInit = {
@@ -49,6 +53,10 @@ const AppContextInit = {
   setCurrentStatusLocation: () => {},
   translateX: 15,
   toggleSwitch: () => {},
+  setModalSwitch: () => {},
+  modalSwitch: false,
+  toggleSwitchInBasket: () => {},
+  doChooseStoreAndChangeMode: () => {},
 };
 export const AppContext = React.createContext<AppContextType | null>(
   AppContextInit
@@ -58,6 +66,8 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [toggleValue, setToggleValue] = React.useState<boolean>(false);
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
+  const [modalSwitch, setModalSwitch] = React.useState<boolean>(false);
+
   const [currentStatusLocation, setCurrentStatusLocation] =
     React.useState<boolean>(false);
   const [networkError, setNetworkError] = React.useState<boolean>(false);
@@ -65,6 +75,35 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [isOn, setIsOn] = React.useState(false);
   const translateX = new Animated.Value(sellingType != "delivery" ? 15 : -15);
   const [userData, setUserData] = React.useState<User>(user);
+
+  const doChooseStoreAndChangeMode = (
+    store: any,
+    currentStore: any,
+    setModalHiden: any,
+    inBasketChoose : any
+  ) => {
+    try {
+      store.dispatch({
+        type: "storeSlice/setStore",
+        payload: { currentStore: currentStore },
+      });
+      setIsOn(!isOn);
+      Animated.spring(translateX, {
+        toValue: sellingType != "delivery" ? -15 : 15,
+        useNativeDriver: true,
+      }).start();
+      if (sellingType == "delivery") {
+        setSellingType("pickup");
+        setToggleValue(!toggleValue);
+      } else {
+        setSellingType("delivery");
+        setToggleValue(!toggleValue);
+      }
+      setModalHiden(false);
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
 
   const toggleSwitch = (
     orderState: any,
@@ -95,6 +134,23 @@ const TodoProvider: React.FC<any> = ({ children }) => {
       }
     }
   };
+  const toggleSwitchInBasket = (
+    setChooseStore: any,
+    setInBasketChoose: any
+  ) => {
+    if (sellingType == "delivery") {
+      setChooseStore(true);
+    } else {
+      if (sellingType == "delivery") {
+        setSellingType("pickup");
+        setToggleValue(!toggleValue);
+      } else {
+        setSellingType("delivery");
+        setToggleValue(!toggleValue);
+      }
+    }
+    setInBasketChoose(true);
+  };
 
   return (
     <AppContext.Provider
@@ -115,6 +171,10 @@ const TodoProvider: React.FC<any> = ({ children }) => {
         setCurrentStatusLocation,
         translateX,
         toggleSwitch,
+        setModalSwitch,
+        modalSwitch,
+        toggleSwitchInBasket,
+        doChooseStoreAndChangeMode,
       }}
     >
       {children}

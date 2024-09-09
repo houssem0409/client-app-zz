@@ -2,7 +2,7 @@ import React from "react";
 import { Pressable, View, StyleSheet } from "react-native";
 import AppText from "./Buttons/AppText";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import SvgDinner from "../assets/Dinner.svg";
+import SvgDinner from "../assets/IconOrdersIncom.svg";
 import Icon from "react-native-vector-icons/AntDesign";
 
 interface props {

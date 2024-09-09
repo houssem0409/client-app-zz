@@ -34,7 +34,7 @@ export function convertToShortNumber(num: number): any {
   } else if (num >= 1000000000 && num < 1000000000000) {
     return (num / 1000000000).toFixed(1) + "b";
   } else {
-    return num;
+    return num.toFixed(3);
   }
 }
 export function totalPriceInHeaderNumber(ProductListState: Product[]) {
@@ -541,31 +541,16 @@ export const progressPercentPickup = (LastStatus) => {
   }
 };
 
-export const deliveryFeesCalculate = (distanceToStore: any) => {
-  if (distanceToStore < 1) {
-    return 1;
-  } else if (distanceToStore < 2) {
+export const deliveryFeesCalculate = (distanceToStore: number) => {
+  if (distanceToStore <= 2) {
     return 2;
-  } else if (distanceToStore < 3) {
-    return 3;
-  } else if (distanceToStore < 4) {
+  } else if (distanceToStore <= 5) {
     return 4;
-  } else if (distanceToStore < 5) {
-    return 5;
-  } else if (distanceToStore < 6) {
-    return 6;
-  } else if (distanceToStore < 7) {
-    return 7;
-  } else if (distanceToStore < 8) {
-    return 8;
-  } else if (distanceToStore < 9) {
-    return 9;
-  } else if (distanceToStore < 10) {
-    return 10;
   } else {
-    return 10;
+    return 6;
   }
 };
+
 
 export const showCancelButton = (LastStatus) => {
   if (
@@ -690,7 +675,6 @@ export function getTheNearestStore(stores, addressStore, stateLocation): any {
 }
 
 export const doGetLocationAndUpdateStore = async (store) => {
-  console.log("yess here ===> ");
 
   try {
     const res = await getLocation();
@@ -717,4 +701,26 @@ export const doGetLocationAndUpdateStore = async (store) => {
 
 export const settings = {
   pizzasLargeAndSmall: false,
+};
+
+export const doChooseStore = (
+  store: any,
+  currentStore: any,
+  setInitialRegionMap: any,
+  navigation: any,
+  setModalHiden: any
+) => {
+  try {
+    store.dispatch({
+      type: "storeSlice/setStore",
+      payload: { currentStore: currentStore },
+    });
+    if (Boolean(setInitialRegionMap)) {
+      navigation.navigate("Home");
+    } else {
+      setModalHiden(false);
+    }
+  } catch (error) {
+    console.log("errorrrr ------------------------------------", error);
+  }
 };

@@ -59,7 +59,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
     value,
     setValue,
   });
-  console.log("envVssdssddssdv ", ENV_MODE);
+  console.log("YYY ", ENV_MODE);
 
   const { setNetworkError, setScreenRedirection, currentStatusLocation } =
     React.useContext(AppContext) as AppContextType;

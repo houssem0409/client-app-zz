@@ -34,9 +34,8 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
-  const [modalSwitch, setModalSwitch] = useState(false);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const { sellingType, networkError, setNetworkError, setScreenRedirection } =
+  const { sellingType, networkError, setNetworkError, setScreenRedirection , modalSwitch, setModalSwitch } =
     React.useContext(AppContext) as AppContextType;
   const [pizza, setPizza] = useState({
     Price: number,

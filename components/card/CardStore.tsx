@@ -1,12 +1,13 @@
 import { NavigationContext } from "@react-navigation/native";
-import React from "react";
+import React, { useContext } from "react";
 import { Pressable, View, StyleSheet, Image } from "react-native";
 import AppText from "../Buttons/AppText";
 import { useSelector, useStore } from "react-redux";
 
 import { Store } from "redux";
 import Icon from "react-native-vector-icons/AntDesign";
-import { distance } from "../../utils";
+import { distance, doChooseStore } from "../../utils";
+import { AppContext } from "../../utils/Theme/ThemeContext";
 
 interface CStore {
   currentStore: {
@@ -31,28 +32,16 @@ const CardStore = ({
   setInitialRegionMap,
   setModalHiden,
   handleButtonClick,
-}: CStore) => {
+  inBasketChoose,
+}: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
+  const { setModalSwitch, doChooseStoreAndChangeMode, sellingType } =
+    useContext(AppContext);
   const store = useStore() as Store;
 
-  const doChooseStore = () => {
-    try {
-      store.dispatch({
-        type: "storeSlice/setStore",
-        payload: { currentStore: currentStore },
-      });
-      if (Boolean(setInitialRegionMap)) {
-        navigation.navigate("Home");
-      } else {
-        setModalHiden(false);
-      }
-    } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
-    }
-  };
   const addressSelected = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );
@@ -81,7 +70,25 @@ const CardStore = ({
   };
 
   return (
-    <Pressable testID="store-Card-test-id" onPress={() => doChooseStore()}>
+    <Pressable
+      testID="store-Card-test-id"
+      onPress={() =>
+        sellingType == "delivery"
+          ? doChooseStoreAndChangeMode(
+              store,
+              currentStore,
+              setModalHiden,
+              setModalSwitch
+            )
+          : doChooseStore(
+              store,
+              currentStore,
+              setInitialRegionMap,
+              navigation,
+              setModalHiden
+            )
+      }
+    >
       <View style={styles.storeWrapper}>
         <View style={styles.imageContainer}>
           <Image

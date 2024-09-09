@@ -150,12 +150,12 @@ const DefaultPizzaCommande = ({
 
   useEffect(() => {
     setPizzaSize("Medium");
-    doGetPizzasByName();
+    // doGetPizzasByName();
     return () => {
       dosetMyQuantity(1);
       setPizzaSize("Medium");
     };
-  }, [modalhidden]);
+  }, [modalhidden ]);
 
   return (
     <Modal

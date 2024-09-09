@@ -16,6 +16,7 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import ModalChooseStore from "../modals/ModalChooseStore";
 import { getAddressFromApi, getLocation } from "../../utils";
+import ToggleMode from "../ToggleOrderMode/ToggleMode";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -30,13 +31,14 @@ interface address {
   id?: string;
 }
 
-const ValidateAddress = ({ setModelHiddenAddress }: props) => {
+const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
   const { sellingType, setNetworkError, setScreenRedirection } =
     React.useContext(AppContext) as AppContextType;
   const [showModalInfo, setShowModalInfo] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<address>();
+  const [inBasketChoose, setInBasketChoose] = useState<any>(false);
 
   function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
@@ -136,7 +138,12 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
     }
   };
   const isFocused = useIsFocused();
-
+  const orderState = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.product
+  );
+  const storeSelected = useSelector(
+    (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
+  );
   useEffect(() => {
     if (isFocused) {
       if (Boolean(stateStatus)) {
@@ -158,14 +165,25 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                     <Pressable style={styles.pressableContainer}>
                       {Boolean(addressStore?.name) ? (
                         <View style={styles.pressableContent}>
-                          <AppText
-                            fontSize={14}
-                            fontWeight={600}
-                            style={{ textAlign: "left" }}
-                            color={themeColors.whiteColor}
-                          >
-                            Delivery
-                          </AppText>
+                          <View style={styles.switchContainer}>
+                            <ToggleMode
+                              orderState={orderState}
+                              storeSelected={storeSelected}
+                              setModalSwitch={setModalSwitch}
+                              setChooseStore={setShowModalInfo}
+                              inBasket={true}
+                              inBasketChoose={inBasketChoose}
+                              setInBasketChoose={setInBasketChoose}
+                            />
+                            <AppText
+                              fontSize={14}
+                              fontWeight={600}
+                              style={{ textAlign: "left", marginLeft: 10 }}
+                              color={themeColors.whiteColor}
+                            >
+                              Delivery
+                            </AppText>
+                          </View>
                           <AppText
                             fontSize={12}
                             fontWeight={400}
@@ -178,14 +196,25 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                         </View>
                       ) : (
                         <View style={styles.pressableContent}>
-                          <AppText
-                            fontSize={14}
-                            fontWeight={600}
-                            style={{ textAlign: "left" }}
-                            color={themeColors.whiteColor}
-                          >
-                            Delivery
-                          </AppText>
+                          <View style={styles.switchContainer}>
+                            <ToggleMode
+                              orderState={orderState}
+                              storeSelected={storeSelected}
+                              setModalSwitch={setModalSwitch}
+                              setChooseStore={setShowModalInfo}
+                              inBasket={true}
+                              inBasketChoose={inBasketChoose}
+                              setInBasketChoose={setInBasketChoose}
+                            />
+                            <AppText
+                              fontSize={14}
+                              fontWeight={600}
+                              style={{ textAlign: "left", marginLeft: 10 }}
+                              color={themeColors.whiteColor}
+                            >
+                              Delivery
+                            </AppText>
+                          </View>
                           <AppText
                             fontSize={12}
                             fontWeight={400}
@@ -212,14 +241,26 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                     <Pressable style={styles.pressableContainer}>
                       {!isObjEmpty(storelist) ? (
                         <View style={styles.pressableContent}>
-                          <AppText
-                            fontSize={14}
-                            fontWeight={600}
-                            style={{ textAlign: "left" }}
-                            color={themeColors.whiteColor}
-                          >
-                            Pickup
-                          </AppText>
+                          <View style={styles.switchContainer}>
+                            <ToggleMode
+                              orderState={orderState}
+                              storeSelected={storeSelected}
+                              setModalSwitch={setModalSwitch}
+                              setChooseStore={setShowModalInfo}
+                              inBasket={true}
+                              inBasketChoose={inBasketChoose}
+                              setInBasketChoose={setInBasketChoose}
+                            />
+                            <AppText
+                              fontSize={14}
+                              fontWeight={600}
+                              style={{ textAlign: "left", marginLeft: 10 }}
+                              color={themeColors.whiteColor}
+                            >
+                              Pickup
+                            </AppText>
+                          </View>
+
                           <AppText
                             fontSize={12}
                             fontWeight={400}
@@ -233,14 +274,25 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
                         </View>
                       ) : (
                         <View style={styles.pressableContent}>
-                          <AppText
-                            fontSize={14}
-                            fontWeight={600}
-                            style={{ textAlign: "left" }}
-                            color={themeColors.whiteColor}
-                          >
-                            Pickup
-                          </AppText>
+                          <View style={styles.switchContainer}>
+                            <ToggleMode
+                              orderState={orderState}
+                              storeSelected={storeSelected}
+                              setModalSwitch={setModalSwitch}
+                              setChooseStore={setShowModalInfo}
+                              inBasket={true}
+                              inBasketChoose={inBasketChoose}
+                              setInBasketChoose={setInBasketChoose}
+                            />
+                            <AppText
+                              fontSize={14}
+                              fontWeight={600}
+                              style={{ textAlign: "left", marginLeft: 10 }}
+                              color={themeColors.whiteColor}
+                            >
+                              Pickup
+                            </AppText>
+                          </View>
                           <AppText
                             color={themeColors.whiteColor}
                             fontSize={12}
@@ -423,7 +475,11 @@ const ValidateAddress = ({ setModelHiddenAddress }: props) => {
           animationType="fade"
           testID="ModalPicker"
         >
-          <ModalChooseStore setModelHiddenAddress={setShowModalInfo} />
+          <ModalChooseStore
+            setModelHiddenAddress={setShowModalInfo}
+            setInBasketChoose={setInBasketChoose}
+            inBasketChoose={inBasketChoose}
+          />
         </Modal>
       </View>
     </View>
@@ -515,6 +571,11 @@ const styles = StyleSheet.create({
   appTextWrapper: {
     flex: 4,
     borderRadius: 50,
+  },
+  switchContainer: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
   },
 });
 export default ValidateAddress;

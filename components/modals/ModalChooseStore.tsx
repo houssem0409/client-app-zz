@@ -25,7 +25,7 @@ interface props {
   setModelHiddenAddress: (args: boolean) => void;
 }
 
-const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
+const ModalChooseStore = ({ setModelHiddenAddress , setInBasketChoose , inBasketChoose }: any) => {
   const stores = useSelector(
     (state: Storage) => state.entities.activeStoresSlice.activeStores
   );
@@ -62,6 +62,7 @@ const ModalChooseStore = ({ setModelHiddenAddress }: props) => {
                   <CardStore
                     currentStore={currentStore}
                     setModalHiden={setModelHiddenAddress}
+                    setInBasketChoose={setInBasketChoose}
                   />
                 </View>
               ))

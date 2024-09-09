@@ -57,12 +57,17 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
-  const { networkError, setNetworkError, setScreenRedirection, sellingType } =
-    React.useContext(AppContext) as AppContextType;
+  const {
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    sellingType,
+    modalSwitch,
+    setModalSwitch,
+  } = React.useContext(AppContext) as AppContextType;
   const [extraCatalogue, setExtraCatalogue] = useState([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] =
     useState<boolean>(false);
-  const [modalSwitch, setModalSwitch] = useState<boolean>(false);
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -423,7 +428,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           } catch (error) {
             console.log("error redux store -----------", error);
           }
-          console.log("here 0", response?.content?.version, versionTopping);
 
           if (response?.content?.version == versionTopping) {
             ImagesAnimationDownload();
@@ -436,7 +440,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         console.log("error", error);
       });
   };
-  
 
   useEffect(() => {
     if (isFocused) {
@@ -535,6 +538,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     catalogue={catalogue}
                     setModalHidden={setModalHidden}
                     setSelectedPizza={setSelectedPizza}
+                    selectedPizza={selectedPizza}
+                    
                     doGetPizzaCatalogue={doGetPizzaCatalogue}
                   />
                 )}

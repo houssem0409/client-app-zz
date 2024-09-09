@@ -1,5 +1,5 @@
 import AppText from "../Buttons/AppText";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, Modal } from "react-native";
 
 import IconExclamation from "react-native-vector-icons/AntDesign";
@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
 import { NavigationContext } from "@react-navigation/native";
 import ModalInfo from "../modals/ModalInfo";
+import { AppContext } from "../../utils/Theme/ThemeContext";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -26,14 +27,19 @@ const ModePayementCardPickup = ({
   const stateStatus = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
+  const { sellingType } = useContext(AppContext);
   const state = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.product
   );
   useEffect(() => {
     if (state.length > 0) {
-      setTotalCoast(totalPrice(state, deliveryDistance));
+      if (sellingType == "delivery") {
+        setTotalCoast(totalPrice(state, deliveryDistance));
+      } else {
+        setTotalCoast(totalPrice(state, 0));
+      }
     }
-  }, [state]);
+  }, [state, deliveryDistance]);
 
   const cashPay = () => {
     setModePayement(true);
@@ -45,10 +51,20 @@ const ModePayementCardPickup = ({
   const showInfo = () => {
     setShowModalInfo(true);
   };
+  console.log(
+    "sold",
+    typeof sold,
+    typeof totalCoast,
+    sold,
+    "total coast",
+    totalCoast,
+    sold.toFixed(3) < totalCoast
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.container}>
-        {sold < totalCoast ? (
+        {sold.toFixed(3) < Number(totalCoast) ? (
           <View style={{ width: "48%" }}>
             <Pressable
               onPress={() => {
@@ -77,7 +93,7 @@ const ModePayementCardPickup = ({
               </View>
             </Pressable>
             <View>
-              {sold < totalCoast ? (
+              {sold.toFixed(3) < Number(totalCoast) ? (
                 <View
                   testID="soldeInsuffissant-test-id"
                   style={styles.soldWrapper}

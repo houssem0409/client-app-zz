@@ -32,8 +32,7 @@ interface CStore {
 export const PizzaStoreScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const [modalSwitch, setModalSwitch] = useState(false);
-  const { sellingType } = React.useContext(AppContext) as AppContextType;
+  const { sellingType , modalSwitch, setModalSwitch } = React.useContext(AppContext) as AppContextType;
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,

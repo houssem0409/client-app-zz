@@ -170,7 +170,7 @@ const FullBasket = ({
                   fontSize={16}
                   fontWeigth={600}
                   style={[
-                    totalPricePickup(stateProducts) > sold ? {} : {},
+                    totalPricePickup(stateProducts) > sold.toFixed(3) ? {} : {},
                     styles.nextbtn,
                   ]}
                   width="49%"

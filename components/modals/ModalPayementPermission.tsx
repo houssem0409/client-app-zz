@@ -217,7 +217,7 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-              Votre solde: {sold} DT
+              Votre solde: {sold?.toFixed(3)} DT
             </AppText>
             <AppText
               color="black"
@@ -235,12 +235,16 @@ const ModalPayementPermission = ({
             </AppText>
           </View>
           <View style={styles.footer}>
-            <Pressable
-              style={styles.pressableCancel}
-              onPress={() => doDisAgree()}
-            >
-              <AppText>Annuler</AppText>
-            </Pressable>
+            {loading ? (
+              <></>
+            ) : (
+              <Pressable
+                style={styles.pressableCancel}
+                onPress={() => doDisAgree()}
+              >
+                <AppText>Annuler</AppText>
+              </Pressable>
+            )}
             {loading ? (
               <AnimatedLottieView
                 source={require("./../../assets/lottie-animations/LoadingAnimation.json")}

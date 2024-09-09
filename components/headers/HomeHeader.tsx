@@ -19,6 +19,7 @@ import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
 import { number } from "yup";
 import { convertToShortNumber } from "../../utils";
+import ToggleMode from "../ToggleOrderMode/ToggleMode";
 
 interface props {
   showTotal: boolean;
@@ -53,9 +54,11 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     return data;
   };
 
-  React.useEffect(() => {
+  const socketEv = async () => {
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+
     socket.on("ClientUpdate", (data) => {
-      if (data) {
+      if (data?.phoneNumber == phoneNumber) {
         getMyPhone().then((res) => {
           if (res != null) {
             if (data?.phoneNumber == res) {
@@ -65,6 +68,11 @@ const HomeHeader = ({ setModalSwitch }: props) => {
         });
       }
     });
+  };
+
+  React.useEffect(() => {
+    socketEv();
+
     getStatusAccount().then((res: string | null) => {
       if (res?.toUpperCase() == "VALID") {
       } else if (res?.toUpperCase() == "BLOCKED") {
@@ -116,6 +124,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
   useEffect(() => {
     gettWalletSolde();
   }, []);
+
   return (
     <>
       {activeStores <= 0 && stateStatus.toUpperCase() != "BLOCKED" ? (
@@ -364,6 +373,11 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       />
                     )}
                   </Pressable>
+                  {/* <ToggleMode
+                    orderState={orderState}
+                    setModalSwitch={setModalSwitch}
+                    storeSelected={storeSelected}
+                  /> */}
                 </View>
               </View>
             </View>

@@ -205,7 +205,7 @@ const data = [
 ];
 export const address1: Address = {
   addressId: "141452",
-  address: "4020 Avenue Yasser arafet Sahloul",
+  address: "4020  Sahloul",
   latitude: 14,
   longtitude: 12,
 };

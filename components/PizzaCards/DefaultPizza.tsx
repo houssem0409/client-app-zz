@@ -1,35 +1,34 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, ActivityIndicator } from "react-native";
 import FastImage from "react-native-fast-image";
-import { API } from "../../config/baseApi";
-import AppText from "../Buttons/AppText";
 import { useSelector } from "react-redux";
+import AppText from "../Buttons/AppText";
 
-interface props {
+interface Props {
   pizzaName: string;
 }
-const getCacheBustingUrl = (baseUrl, pizzaName) => {
-  const timestamp = new Date().getTime(); // Get current timestamp
-  return `${baseUrl}/photo?pizza=${pizzaName}&t=${timestamp}`;
-};
-const DefaultPizza = ({ pizzaName }: props) => {
-  const [loadingImage, setLoadingImage] = useState(false);
-  // const [imageUrl, setImageUrl] = useState(getCacheBustingUrl(API, pizzaName));
 
-  // useEffect(() => {
-  //   setImageUrl(getCacheBustingUrl(API, pizzaName));
-  // }, [pizzaName]);
+const DefaultPizza = ({ pizzaName }: Props) => {
+  const [loadingImage, setLoadingImage] = useState(true);
 
+  console.log("pizza ", pizzaName);
+
+  // Get the pizza image URL from the Redux store
   const pizzaImageUrl = useSelector((state: Storage) => {
     const pizzasImages = state?.entities?.pizzaPhotosSlice?.pizzasImages || [];
-    const pizza = pizzasImages.find((pizza) => pizza.pizza === pizzaName); // Make sure 'pizzaName' matches your state property
-    return pizza ? pizza.uri : null; // Return the URL if found, or null if not found
+    const pizza = pizzasImages.find((pizza) => pizza.pizza === pizzaName);
+    return pizza ? pizza.uri : null;
   });
-  console.log(pizzaImageUrl);
-  
+
+  // Handle image load start and end
+  const handleImageLoadStart = () => setLoadingImage(true);
+  const handleImageLoadEnd = () => setLoadingImage(false);
+  const handleImageError = () => setLoadingImage(false); // Hide loader even if there's an error
+
   return (
     <View style={styles.viewImageTopping}>
       <View style={styles.ImageWrapper}>
+        {/* Show loader while the image is loading */}
         {loadingImage && (
           <View style={styles.indicatorWrapper}>
             <ActivityIndicator
@@ -37,35 +36,40 @@ const DefaultPizza = ({ pizzaName }: props) => {
               color="#159B7B"
               style={{
                 backgroundColor:
-                  pizzaName == "PZZ_Start" ? "#FFFFFF" : "#F9F9F9",
+                  pizzaName === "PZZ_Start" ? "#FFFFFF" : "#F9F9F9",
                 height: "100%",
                 width: "100%",
               }}
             />
           </View>
         )}
+        {/* Load pizza image */}
         <FastImage
           key={pizzaName}
           style={{ width: "100%", height: "100%" }}
           source={{
-           uri: pizzaImageUrl.startsWith("file://") ? pizzaImageUrl : `file://${pizzaImageUrl}`, 
+            uri: `file://${pizzaImageUrl}`,
             priority: FastImage.priority.normal,
             cache: FastImage.cacheControl.web,
           }}
           resizeMode={FastImage.resizeMode.contain}
-        
+          onLoadStart={handleImageLoadStart}
+          onLoadEnd={handleImageLoadEnd}
+          onError={handleImageError}
         />
       </View>
 
+      {/* Pizza name */}
       <View style={styles.TextWrapper}>
         <AppText fontSize={14} fontWeight={400} style={{ textAlign: "center" }}>
           Pizza{" "}
-          {pizzaName == "PZZ_Start" ? "Personaliser" : pizzaName.substring(4)}
+          {pizzaName === "PZZ_Start" ? "Personaliser" : pizzaName?.substring(4)}
         </AppText>
       </View>
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   viewImageTopping: {
     height: "100%",
@@ -93,4 +97,5 @@ const styles = StyleSheet.create({
     width: "100%",
   },
 });
+
 export default DefaultPizza;

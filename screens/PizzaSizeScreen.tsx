@@ -29,7 +29,6 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const [modalSwitch, setModalSwitch] = useState(false);
   const [showError, setShowError] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
 
@@ -41,7 +40,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
   const [largePizza, setLargePizza] = useState<Pizza>();
-  const { sellingType, networkError, setNetworkError, setScreenRedirection } =
+  const { sellingType, networkError, setNetworkError, setScreenRedirection , modalSwitch, setModalSwitch } =
     React.useContext(AppContext) as AppContextType;
   const [LoadSmall, setLoadSmall] = useState(false);
 

@@ -22,6 +22,7 @@ import ModalNotificationError from "../components/modals/ModalNotificationError"
 import ModalNotification from "../components/modals/ModalNotification";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
+import { NavigationList } from "../utils/interfaces/OrdersStatus";
 interface dataProps {
   phoneNumber: string;
   FullName: string;
@@ -56,8 +57,12 @@ function RegisterScreen(): React.ReactElement {
         }
         if (response.success) {
           setLoading(false);
-
           setShowSuccess(true);
+          setTimeout(() => {
+            navigation.navigate("DrawerNavigation", {
+              screen: NavigationList.HOME,
+            });
+          }, 2000);
         }
       })
       .catch((error) => {
