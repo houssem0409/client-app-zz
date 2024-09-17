@@ -201,13 +201,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                                 </AppText>
                               </AppText>
                             </View>
-                            <AppText
-                              fontSize={10}
-                              fontWeight={600}
-                              style={{ alignSelf: "flex-start" }}
-                            >
-                              DT
-                            </AppText>
+                          
                           </View>
                         </View>
                       )
@@ -235,13 +229,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                       </AppText>
                     </AppText>
                   </View>
-                  <AppText
-                    fontSize={10}
-                    fontWeight={600}
-                    style={{ alignSelf: "flex-start" }}
-                  >
-                    DT
-                  </AppText>
+            
                 </View>
               </View>
               <View style={styles.emptyWrapper}></View>
@@ -267,13 +255,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
                 </AppText>
               </AppText>
             </View>
-            <AppText
-              fontSize={10}
-              fontWeight={600}
-              style={{ alignSelf: "flex-start" }}
-            >
-              DT
-            </AppText>
+          
           </View>
         </View>
         <View style={styles.qrContainer}>

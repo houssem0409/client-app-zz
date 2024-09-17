@@ -11,7 +11,6 @@ interface Props {
 const DefaultPizza = ({ pizzaName }: Props) => {
   const [loadingImage, setLoadingImage] = useState(true);
 
-  console.log("pizza ", pizzaName);
 
   // Get the pizza image URL from the Redux store
   const pizzaImageUrl = useSelector((state: Storage) => {
@@ -62,8 +61,8 @@ const DefaultPizza = ({ pizzaName }: Props) => {
       {/* Pizza name */}
       <View style={styles.TextWrapper}>
         <AppText fontSize={14} fontWeight={400} style={{ textAlign: "center" }}>
-          Pizza{" "}
-          {pizzaName === "PZZ_Start" ? "Personaliser" : pizzaName?.substring(4)}
+        
+          {pizzaName === "PZZ_Start" ? "Personnalisée" : pizzaName?.substring(4)}
         </AppText>
       </View>
     </View>

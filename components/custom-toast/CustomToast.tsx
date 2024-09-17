@@ -58,15 +58,7 @@ const CustomToast = () => {
                   >
                     {toast.message}
                   </AppText>
-                  {toast.data.showCurrencyNextToTitle && (
-                    <AppText
-                      fontWeight={900}
-                      fontSize={12}
-                      testID="toast-content-title-currency-text"
-                    >
-                      {" DT"}
-                    </AppText>
-                  )}
+                 
                 </View>
                 <AppText
                   fontSize={16}

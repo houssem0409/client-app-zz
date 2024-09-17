@@ -122,7 +122,7 @@ exports[`HomeHead renders same snapShot 1`] = `
       }
       testID="AppText-test-id"
     >
-      .000 DT
+      .000 
     </Text>
   </View>
   <View

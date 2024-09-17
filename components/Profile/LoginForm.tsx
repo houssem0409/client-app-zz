@@ -1,7 +1,7 @@
 import { NavigationContext } from "@react-navigation/native";
 import { Formik } from "formik";
 import React, { useState } from "react";
-import { View, StyleSheet, Image, Pressable } from "react-native";
+import { View, StyleSheet, Image, Pressable, Linking } from "react-native";
 import { postPhoneNumber } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
 import { loginPhoneNumberValidation } from "../../utils/Validation";
@@ -34,21 +34,32 @@ const LoginForm = ({
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
-  console.log("XXXX ", ENV_MODE);
+  const [countryCode, setCountryCode] = useState<any>(null); // Default is "TN" (Tunisia)
+  const [countryShortName, setCountryShortName] = useState<any>(null); // Default is "TN" (Tunisia)
+
+  console.log("XXXX KKK FFF", ENV_MODE);
 
   const loginAction = async (values) => {
     console.log("ENV_MODE", ENV_MODE);
 
     if (notificationPermission == "granted") {
       setShowLoading(true);
+      console.log("yesss", ENV_MODE);
+
       if (ENV_MODE == "DEV") {
+        console.log("yesss", ENV_MODE);
+
         setShowLoading(false);
         navigation.navigate("VerficationCode", {
           phoneNumber: values.phoneNumber,
+          countryCode: values.countryCode,
         });
         return;
       }
-      postPhoneNumber({ phoneNumber: parseInt(values.phoneNumber) })
+      postPhoneNumber({
+        phoneNumber: parseInt(values.phoneNumber),
+        countryCode: countryCode,
+      })
         .then((response) => {
           if (response.status == 500) {
             setNetworkError(true);
@@ -58,6 +69,7 @@ const LoginForm = ({
             setShowLoading(false);
             navigation.navigate("VerficationCode", {
               phoneNumber: values.phoneNumber,
+              countryCode: values.countryCode,
             });
           } else {
             setShowLoading(false);
@@ -78,6 +90,13 @@ const LoginForm = ({
     }
   };
 
+  const handlePress = () => {
+    const url = "https://pizzaie.com/privacy-policy"; // Replace with your desired URL
+    Linking.openURL(url).catch((err) =>
+      console.error("Failed to open URL: ", err)
+    );
+  };
+
   return (
     <View>
       <View style={{ height: "100%" }}>
@@ -90,7 +109,7 @@ const LoginForm = ({
           </View>
         </View>
         <Formik
-          validationSchema={loginPhoneNumberValidation}
+          validationSchema={loginPhoneNumberValidation(countryShortName)}
           validateOnMount
           initialValues={{
             phoneNumber: "",
@@ -125,6 +144,10 @@ const LoginForm = ({
                   onChangeText={(value: string) => {
                     handleChange("phoneNumber")(value);
                   }}
+                  countryCode={countryCode}
+                  setCountryCode={setCountryCode}
+                  countryShortName={countryShortName}
+                  setCountryShortName={setCountryShortName}
                 />
                 {errors.phoneNumber && touched.phoneNumber && (
                   <AppText
@@ -189,7 +212,10 @@ const LoginForm = ({
                       height: (height * 5) / 100,
                     }}
                   >
-                    <View style={styles.policy}>
+                    <Pressable
+                      style={styles.policy}
+                      onPress={() => handlePress()}
+                    >
                       <AppText
                         fontWeight={400}
                         color="#ffffff"
@@ -224,7 +250,7 @@ const LoginForm = ({
                       <AppText fontWeight={600} color="#ffffff" fontSize={12}>
                         utilisation de cookies
                       </AppText>
-                    </View>
+                    </Pressable>
                   </View>
                 </View>
               </View>

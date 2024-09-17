@@ -283,3 +283,23 @@ export const validateOtpWithDeviceToken = (
     })
     .catch(handleFetchError);
 };
+
+export const getProfile = (
+  phoneNumber: any
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Client/${phoneNumber}`,
+    "GET",
+    undefined,
+    {}
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      console.log("gggg" , response.json());
+      
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

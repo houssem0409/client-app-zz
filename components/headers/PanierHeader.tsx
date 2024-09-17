@@ -49,15 +49,7 @@ const PanierHeader = ({ title }: any) => {
                 </AppText>
               )}
             </AppText>
-            <AppText
-              fontSize={8}
-              style={{
-                justifyContent: "flex-start",
-                alignSelf: "flex-start",
-              }}
-            >
-              DT
-            </AppText>
+           
           </View>
 
           <View style={styles.iconWalletContainer}>

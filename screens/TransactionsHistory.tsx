@@ -121,11 +121,7 @@ const TransactionsHistory = (): JSX.Element => {
               </AppText>
             )}
 
-            <View style={styles.currencyContainer}>
-              <AppText fontSize={10} fontWeight={400}>
-                DT
-              </AppText>
-            </View>
+         
           </View>
         </View>
       </SafeAreaView>
@@ -196,19 +192,7 @@ const TransactionsHistory = (): JSX.Element => {
                       >
                         .{item?.Amount?.toString()?.split(".")?.[1]}
                       </AppText>
-                      <View style={styles.currencyContainer}>
-                        <AppText
-                          fontSize={8}
-                          fontWeight={600}
-                          color={
-                            item?.type?.toUpperCase() === "SEND"
-                              ? themeColors.yellowGold
-                              : "#159B7B"
-                          }
-                        >
-                          DT
-                        </AppText>
-                      </View>
+                   
                     </View>
                   </View>
 

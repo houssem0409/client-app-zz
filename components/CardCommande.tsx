@@ -210,13 +210,7 @@ const CardCommande = ({ orderr }: props) => {
                             </AppText>
                           </AppText>
                         </View>
-                        <AppText
-                          fontSize={10}
-                          fontWeight={600}
-                          style={{ alignSelf: "flex-start" }}
-                        >
-                          DT
-                        </AppText>
+                 
                       </View>
                     </View>
                   </View>
@@ -249,13 +243,7 @@ const CardCommande = ({ orderr }: props) => {
                     </AppText>
                   </AppText>
                 </View>
-                <AppText
-                  fontSize={10}
-                  fontWeight={600}
-                  style={{ alignSelf: "flex-start" }}
-                >
-                  DT
-                </AppText>
+         
               </View>
             </View>
             <View style={styles.horizontalLine} />

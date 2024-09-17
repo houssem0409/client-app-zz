@@ -53,7 +53,7 @@ const ExtraCard = ({ item }: any) => {
         </View>
         <View style={styles.priceContainer}>
           <AppText fontSize={12} fontWeight={600} color="#159B7B">
-            {item?.price} DT
+            {item?.price} 
           </AppText>
         </View>
       </View>

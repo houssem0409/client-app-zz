@@ -53,13 +53,7 @@ const FactureCardItem = ({ pizza }: CPizza) => {
                 </AppText>
               </AppText>
             </View>
-            <AppText
-              fontSize={10}
-              fontWeight={600}
-              style={{ alignSelf: "flex-start" }}
-            >
-              DT
-            </AppText>
+          
           </View>
         </View>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>

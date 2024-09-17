@@ -93,13 +93,7 @@ const PanierItem = ({ prod }: CProd) => {
                   </AppText>
                 </AppText>
               </View>
-              <AppText
-                fontSize={10}
-                fontWeight={600}
-                style={{ alignSelf: "flex-start" }}
-              >
-                DT
-              </AppText>
+             
             </View>
 
             <View style={styles.quantityView}>

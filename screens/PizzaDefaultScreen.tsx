@@ -13,11 +13,14 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import * as FileSystem from "expo-file-system";
 import Constants from "expo-constants";
+import RNFS from "react-native-fs";
 
 import ModalSwitch from "../components/modals/ModalSwitch";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import {
   getPizzaCatalogue,
+  getPizzasPhotosUrls,
+  getVersionCatalogue,
   getVersionTopping,
 } from "../services/Pizza.service";
 import AnimatedLottieView from "lottie-react-native";
@@ -113,6 +116,133 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     moveViewToBottom();
     setTimeout(() => {}, 625);
   };
+  /********************************************Pizza Images Get */
+  const version = useSelector(
+    (state: Storage) => state?.entities?.catalogueVersionSlice?.version
+  );
+
+  const doGetVersionCatalogue = async () => {
+    try {
+      const response = await getVersionCatalogue();
+
+      if (response.status === 500) {
+        setNetworkError(true);
+        return;
+      }
+
+      if (!response?.success) {
+        return;
+      }
+
+      // Check if all images are cached
+      const allImagesCached = await areAllImagesPizzaCached();
+
+      if (
+        response.success &&
+        (!allImagesCached || response?.content?.version !== version)
+      ) {
+        store.dispatch({
+          type: "catalogueVersionSlice/setVersion",
+          payload: { version: response?.content?.version },
+        });
+        doGetPizzaCatalogue();
+
+        await ImagesPizzaDownload(); // Wait for images to download
+      }
+
+    } catch (error) {
+      console.log("error", error);
+    }
+  };
+
+  const areAllImagesPizzaCached = async () => {
+    try {
+      const response = await getPizzasPhotosUrls();
+
+      if (!response?.success) {
+        return false;
+      }
+
+      const cachePromises = response.content.map(async (pizza) => {
+        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
+        const cachePath = `${RNFS.CachesDirectoryPath}/${fullUrl
+          .split("/")
+          .pop()}`;
+        return await RNFS.exists(cachePath);
+      });
+
+      const cacheResults = await Promise.all(cachePromises);
+
+      return cacheResults.every((exists) => exists);
+    } catch (error) {
+      console.log("Error checking image cache:", error);
+      return false;
+    }
+  };
+
+  const cacheImagePizza = async (pizzaImageUrl) => {
+    if (pizzaImageUrl) {
+      const uri = await downloadAndCacheImage(pizzaImageUrl);
+      return uri;
+    }
+  };
+
+  const downloadAndCacheImage = async (imageUrl: any) => {
+    const cachePath = `${RNFS.CachesDirectoryPath}/${imageUrl
+      .split("/")
+      .pop()}`;
+    const fileExists = await RNFS.exists(cachePath);
+
+    if (!fileExists) {
+      try {
+        await RNFS.downloadFile({
+          fromUrl: imageUrl,
+          toFile: cachePath,
+        }).promise;
+      } catch (error) {
+        console.error("Error downloading image:", error);
+      }
+    }
+    return cachePath;
+  };
+  const ImagesPizzaDownload = async () => {
+    try {
+      const response = await getPizzasPhotosUrls();
+
+      if (response?.status === 500) {
+        setNetworkError(true);
+        return;
+      }
+
+      if (!response?.success) {
+        return;
+      }
+
+      let pizzasArray = [];
+
+      for (const pizza of response.content) {
+        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
+
+        pizzasArray.push({
+          url: fullUrl,
+          pizza: pizza?.pizza,
+          uri: await cacheImagePizza(fullUrl),
+        });
+      }
+
+      store.dispatch({
+        type: "pizzaPhotosSlice/setPizzaImages",
+        payload: {
+          pizzasImages: pizzasArray,
+        },
+      });
+    } catch (error) {
+      console.error("Error updating pizza images:", error);
+    }
+  };
+  useEffect(() => {
+    doGetVersionCatalogue();
+  }, []);
 
   /*************************************************** */
 
@@ -176,6 +306,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           },
         });
       }
+      setLoading(false);
     } catch (error) {
       console.log("error redux store", error);
     }
@@ -184,7 +315,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   /*************************************************/
 
   const ImagesAnimationDownload = () => {
-    setLoading(true);
 
     getAllIngredientsUrls()
       .then((response) => {
@@ -201,8 +331,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           return;
         }
         if (response?.success) {
-          setLoading(false);
-
           // console.log("response?.content", response?.content);
 
           let imageAnimation = [];
@@ -230,10 +358,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               imageIconUrl: imageIconUrl,
             });
           });
-
-          // console.log("imageAnimation ===>", imageAnimation);
-          // console.log("imageIconUrl ===>", imageIconUrl);
-          // console.log("imageIconUrl" , imageIconUrl);
 
           download(imageAnimation);
         }
@@ -276,6 +400,14 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             response.content.pizzas.unshift(removed);
           }
           setCatalogue(response.content.pizzas);
+          try {
+            store.dispatch({
+              type: "pizzaCatalogueSlice/setCatalogue",
+              payload: response.content.pizzas,
+            });
+          } catch (error) {
+            console.log("error redux store -----------", error);
+          }
           setLoading(false);
         } else {
           setCatalogue([]);
@@ -345,7 +477,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const productsOrder = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.product
   );
-
+  const cataloguePizza = useSelector(
+    (state: Storage) => state?.entities?.pizzaCatalogueSlice?.pizzas
+  );
+  
   const doGetIncommingOrders = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -453,7 +588,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     if (isFocused) {
       doReset();
       setMyQuantity(1);
-      doGetPizzaCatalogue();
+      // doGetPizzaCatalogue();
       doGetExtraCatalogue();
       if (Boolean(stateAccount)) {
         gettWalletSolde();
@@ -525,7 +660,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   <AnimatedLottieView
                     source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
                     autoPlay
-                    loop
+                    loop={false}
                     style={{
                       alignSelf: "center",
                       width: "100%",
@@ -535,11 +670,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   />
                 ) : (
                   <DefaultPizzaList
-                    catalogue={catalogue}
+                    catalogue={cataloguePizza}
                     setModalHidden={setModalHidden}
                     setSelectedPizza={setSelectedPizza}
                     selectedPizza={selectedPizza}
-                    
                     doGetPizzaCatalogue={doGetPizzaCatalogue}
                   />
                 )}

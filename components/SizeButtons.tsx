@@ -86,7 +86,7 @@ const SizeButtons = ({
                   fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
                   style={styles.sizeText}
                 >
-                  3 DT
+                  3 
                 </AppText>
               </View>
             </Pressable>
@@ -134,7 +134,7 @@ const SizeButtons = ({
                 fontWeight={pizzaPriceSize.size == "Medium" ? 700 : 400}
                 style={styles.sizeText}
               >
-                4 DT
+                4 
               </AppText>
             </View>
           </Pressable>
@@ -186,7 +186,7 @@ const SizeButtons = ({
                   style={styles.sizeText}
                   fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
                 >
-                  5 DT
+                  5 
                 </AppText>
               </View>
             </Pressable>

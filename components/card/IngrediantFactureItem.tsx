@@ -21,13 +21,7 @@ const IngrediantFactureItem = ({ ing }: CIng) => {
               </AppText>
             </AppText>
           </View>
-          <AppText
-            fontSize={10}
-            fontWeight={600}
-            style={{ alignSelf: "flex-start" }}
-          >
-            DT
-          </AppText>
+         
         </View>
       ) : (
         <View style={styles.wrapper}>
@@ -44,13 +38,7 @@ const IngrediantFactureItem = ({ ing }: CIng) => {
               </AppText>
             </AppText>
           </View>
-          <AppText
-            fontSize={10}
-            fontWeight={600}
-            style={{ alignSelf: "flex-start" }}
-          >
-            DT
-          </AppText>
+         
         </View>
       )}
     </View>

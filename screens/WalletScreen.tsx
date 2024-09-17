@@ -11,13 +11,15 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { convertToShortNumber } from "../utils";
 import ReloadIcon from "react-native-vector-icons/AntDesign";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { Store } from "redux";
 import { AppContext } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
+import IconReload from "./../assets/IconReload.svg";
+import ZZWalletIcon from "./../assets/ZZWalletIcon.svg";
+import CoinText from "./../assets/CoinText.svg";
 
 const WalletScreen = () => {
   const navigation = React.useContext(NavigationContext);
@@ -39,17 +41,6 @@ const WalletScreen = () => {
     navigation.navigate("TransactionsHistoryScreen");
   };
 
-  const handleShowNotifClick = () => {
-    // global?.toast.show(" - 24.22 ", {
-    //   type: "notification",
-
-    //   data: {
-    //     type: "error",
-    //     description: "Le recharger fait avec succès",
-    //     showCurrencyNextToTitle: true,
-    //   },
-    // });
-  };
   const gettWalletSolde = async (): Promise<void> => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
@@ -109,50 +100,65 @@ const WalletScreen = () => {
         <>
           <View style={styles.title}>
             <AppText
-              onPress={handleShowNotifClick}
-              style={{ textAlign: "center", marginTop: "10%" }}
+              style={{ textAlign: "center", color: "#000" }}
               fontSize={18}
-              fontWeight={400}
+              fontWeight={500}
+              color="#000"
             >
-              Solde
+              ZZ Coins
             </AppText>
-            <Pressable
-              style={{ marginTop: "10%", marginLeft: 15 }}
-              onPress={() => doGetSold()}
-            >
-              <ReloadIcon name="reload1" size={22} />
+            <Pressable onPress={() => doGetSold()}>
+              <IconReload />
             </Pressable>
           </View>
 
           <View style={styles.walletDetailsContainer}>
             <View style={styles.walletMoneyContainer}>
+              <ZZWalletIcon />
               {walletSold == 0 ? (
-                <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
-                  <AppText fontSize={72} fontWeight={600}>
+                <AppText fontWeight={600} fontSize={58} numberOfLines={1}>
+                  <AppText fontSize={58} fontWeight={600}>
                     0
-                    <AppText fontSize={50} fontWeight={500}>
+                    <AppText fontSize={46} fontWeight={500}>
                       ,000
                     </AppText>
                   </AppText>
                 </AppText>
               ) : (
-                <AppText fontWeight={600} fontSize={70} numberOfLines={1}>
-                  <AppText fontSize={66} fontWeight={600}>
+                <AppText fontWeight={600} fontSize={64} numberOfLines={1}>
+                  <AppText fontSize={64} fontWeight={600}>
                     {walletSold.toFixed(3)}
                   </AppText>
                 </AppText>
               )}
-              <AppText fontWeight={600} fontSize={30}>
-                DT
-              </AppText>
             </View>
             <AppText
               fontWeight={400}
-              fontSize={14}
+              fontSize={11}
               style={styles.walletDescriptionTextStyle}
             >
-              Vous pouvez recharger ou transférer vos crédits ici
+              *les <CoinText /> sont vos points d'achat disponibles sur votre
+              compte
             </AppText>
+            <View style={{ flexDirection: "row", justifyContent: "center" }}>
+              <ZZWalletIcon
+                fontSize={18}
+                height={15}
+                width={18}
+                style={{
+                  justifyContent: "flex-end",
+                  alignItems: "flex-end",
+                  alignContent: "flex-end",
+                }}
+              />
+              <AppText
+                fontWeight={600}
+                fontSize={11}
+                style={styles.walletConversionText}
+              >
+                1 = 1dt
+              </AppText>
+            </View>
           </View>
           <View
             style={{
@@ -160,21 +166,29 @@ const WalletScreen = () => {
               width: "60%",
               alignSelf: "center",
               marginTop: 30,
+              marginBottom: 30,
             }}
           >
             <Image
               style={{ height: "100%", width: "100%", resizeMode: "contain" }}
               source={require("./../assets/wallet-img.png")}
             />
+            <AppText
+              fontWeight={400}
+              fontSize={14}
+              style={styles.walletAvdTextStyle}
+            >
+              Vous pouvez recharger ou transférer vos crédits ici
+            </AppText>
           </View>
 
           <View style={styles.buttonsContainer}>
             <AppButton
               color={themeColors.yellowGold}
-              textColor={themeColors.TextColor}
+              textColor={themeColors.whiteColor}
               fontSize={14}
               fontWeigth={600}
-              style={styles.button}
+              style={styles.buttonRecharge}
               width="49%"
               withShadow={true}
               title="Recharger"
@@ -206,11 +220,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     paddingHorizontal: 20,
+    alignContent: "center",
+    alignItems: "flex-end",
   },
   walletDescriptionTextStyle: {
     textAlign: "center",
-    marginVertical: 15,
-    width: "50%",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 15,
+    width: "78%",
+  },
+  walletAvdTextStyle: {
+    textAlign: "center",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 15,
+    width: "100%",
+  },
+  walletConversionText: {
+    textAlign: "center",
+    alignItems: "center",
+    justifyContent: "center",
+    alignContent: "center",
+    height: 60,
   },
   walletDetailsContainer: {
     flex: 1,
@@ -235,16 +267,29 @@ const styles = StyleSheet.create({
     marginTop: 10,
     alignItems: "center",
   },
+  buttonRecharge: {
+    justifyContent: "center",
+    backgroundColor: themeColors.btnGreen,
+    height: WINDOW_HEIGHT * 0.065,
+    width: "90%",
+    alignSelf: "center",
+    borderStyle: "solid",
+    borderRadius: 9,
+    color: "black",
+    marginTop: 10,
+    alignItems: "center",
+  },
   title: {
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: "space-between",
     alignItems: "center",
+    paddingHorizontal: 10,
   },
   animationWalletLoad: {
     alignSelf: "center",
     justifyContent: "center",
-    height: "100%",
-    width: "70%",
+    height: "50%",
+    width: "50%",
   },
 });
 

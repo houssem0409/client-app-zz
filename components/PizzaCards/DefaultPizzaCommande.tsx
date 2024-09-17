@@ -5,27 +5,35 @@ import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
-import { pizzaCompositionData, settings } from "../../utils";
-import { useStore } from "react-redux";
+import {
+  OnepizzaPriceCaluculate,
+  OnepizzaZZPriceCaluculate,
+  pizzaCompositionData,
+  settings,
+  totalPrice,
+  totalPriceInHeader,
+  totalPriceInHeaderNumber,
+} from "../../utils";
+import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import ModalNotification from "../modals/ModalNotification";
 import MinusImg from "./../../assets/minus.svg";
 import PlusImg from "./../../assets/plusIcon.svg";
 
 import Pizza from "../../utils/interfaces/Pizza";
-import { getPizzasByName } from "../../services/Pizza.service";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import MediumDetail from "../cards/MediumDetail";
 interface props {
-  setModalHidden: (args: boolean) => void;
-  myQuantity: number;
-  dosetMyQuantity: (args: number) => void;
-  setPizzaSize: (args: string) => void;
-  pizzaSize: string;
-  modalhidden: boolean;
-  selectedPizza: Pizza;
-  setSelectedPizza: (args: Pizza) => void;
+  setModalHidden?: (args: boolean) => void;
+  myQuantity?: number;
+  dosetMyQuantity?: (args: number) => void;
+  setPizzaSize?: (args: string) => void;
+  pizzaSize?: string;
+  modalhidden?: boolean;
+  selectedPizza?: any;
+  setSelectedPizza?: (args: Pizza) => void;
+  isFavorite?: any;
+  setModelHiddenAddress?: any;
 }
 const DefaultPizzaCommande = ({
   setModalHidden,
@@ -36,11 +44,11 @@ const DefaultPizzaCommande = ({
   modalhidden,
   selectedPizza,
   setSelectedPizza,
+  isFavorite,
+  setModelHiddenAddress,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
-  const { setNetworkError, setScreenRedirection } = React.useContext(
-    AppContext
-  ) as AppContextType;
+
   const store = useStore() as Store;
   const [animation, setAnimation] = useState(false);
   const [showSuccess, setShowSuccess] = useState<boolean>(false);
@@ -59,20 +67,63 @@ const DefaultPizzaCommande = ({
     }, 1000);
   };
 
+  const custum = () => {
+    console.log("yess");
+    console.log("hhhhhh", selectedP);
+
+    if (typeof selectedP == "object") {
+      try {
+        store.dispatch({
+          type: "basketSlice/delete",
+        });
+      } catch (error) {
+        console.log("error redux store kkk", error);
+      }
+
+      try {
+        store.dispatch({
+          type: "basketSlice/add",
+          payload: { selectedPizza: selectedP },
+        });
+        setModelHiddenAddress(false);
+        setModalHidden(false);
+
+        navigation.navigate("PizzaTopping");
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+    }
+  };
   const doAddOrder = () => {
-    const objCopy = { ...selectedPizza };
-    objCopy.quantity = myQuantity;
+    if (isFavorite) {
+      const objCopy = { ...selectedP };
 
-    try {
-      store.dispatch({
-        type: "orderSlice/add",
-        payload: { pizza: [objCopy] },
-      });
-      setModalHidden(false);
+      try {
+        store.dispatch({
+          type: "orderSlice/add",
+          payload: { pizza: [objCopy] },
+        });
+        setModalHidden(false);
 
-      startAnimation();
-    } catch (error) {
-      console.log("errorrrr ------------------------------------", error);
+        startAnimation();
+      } catch (error) {
+        console.log("errorrrr ------------------------------------", error);
+      }
+    } else {
+      const objCopy = { ...selectedPizza };
+      objCopy.quantity = myQuantity;
+
+      try {
+        store.dispatch({
+          type: "orderSlice/add",
+          payload: { pizza: [objCopy] },
+        });
+        setModalHidden(false);
+
+        startAnimation();
+      } catch (error) {
+        console.log("errorrrr ------------------------------------", error);
+      }
     }
   };
 
@@ -101,36 +152,9 @@ const DefaultPizzaCommande = ({
   };
   /************************************************* */
 
-  const doGetPizzasByName = () => {
-    getPizzasByName(selectedPizza?.name)
-      .then((response) => {
-        if (!response?.success && response.status == 500) {
-          setScreenRedirection("Home");
-          setModalHidden(false);
-
-          setNetworkError(true);
-          return;
-        }
-        if (!response?.success) {
-          return;
-        }
-        if (response.success) {
-          setLargePizza(response?.content?.large);
-          setSmallPizza(response?.content?.small);
-          setMediumPizza(response?.content?.medium);
-
-          const objCopy = { ...response?.content?.medium };
-          objCopy.quantity = 1;
-
-          setSelectedPizza(objCopy);
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-
   const personaliserAction = () => {
+    console.log("nnnnnn");
+
     if (typeof selectedPizza == "object") {
       const objCopy = { ...selectedPizza };
       objCopy.quantity = myQuantity;
@@ -139,12 +163,46 @@ const DefaultPizzaCommande = ({
           type: "basketSlice/add",
           payload: { selectedPizza: objCopy },
         });
+
         setPizzaSize("Medium");
         setModalHidden(false);
         navigation.navigate("PizzaTopping");
       } catch (error) {
         console.log("error redux store", error);
       }
+    }
+  };
+  const selectedP = useSelector((state: Storage) =>
+    state?.entities?.favoriteSlice?.product?.filter(
+      (prod: any) => prod?.id === selectedPizza?.id
+    )
+  )[0];
+
+  const plusQuantity = (id, currentQuantity) => {
+    console.log("id", id, currentQuantity);
+
+    try {
+      const newQuantity = currentQuantity + 1;
+      store.dispatch({
+        type: "favoriteSlice/setQuantity",
+        payload: { id, quantity: newQuantity },
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const minusQuantity = (id, currentQuantity) => {
+    try {
+      if (currentQuantity > 1) {
+        const newQuantity = currentQuantity - 1;
+        store.dispatch({
+          type: "favoriteSlice/setQuantity",
+          payload: { id, quantity: newQuantity },
+        });
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -155,7 +213,7 @@ const DefaultPizzaCommande = ({
       dosetMyQuantity(1);
       setPizzaSize("Medium");
     };
-  }, [modalhidden ]);
+  }, [modalhidden]);
 
   return (
     <Modal
@@ -194,7 +252,10 @@ const DefaultPizzaCommande = ({
                     style={{ textAlign: "center" }}
                   >
                     {" "}
-                    Pizza {selectedPizza?.name?.substring(4)}
+                    Pizza{" "}
+                    {isFavorite
+                      ? selectedP?.description
+                      : selectedPizza?.name?.substring(4)}
                   </AppText>
                 </View>
                 <View style={{ justifyContent: "center", flex: 0.5 }}>
@@ -211,7 +272,10 @@ const DefaultPizzaCommande = ({
                 </View>
               </View>
               <View style={styles.defaultpizzawrapper}>
-                <PizzaDetailImage selectedPizza={selectedPizza} />
+                <PizzaDetailImage
+                  selectedPizza={selectedPizza}
+                  isFavorite={isFavorite}
+                />
               </View>
               <View style={styles.pizzaDetails}>
                 <AppText
@@ -226,7 +290,12 @@ const DefaultPizzaCommande = ({
                   <Pressable>
                     <MinusImg
                       disabled={myQuantity == 1 ? true : false}
-                      onPress={() => dosetMyQuantity(myQuantity - 1)}
+                      onPress={
+                        isFavorite
+                          ? () =>
+                              minusQuantity(selectedP.id, selectedP.quantity)
+                          : () => dosetMyQuantity(myQuantity - 1)
+                      }
                     />
                   </Pressable>
 
@@ -235,10 +304,16 @@ const DefaultPizzaCommande = ({
                     fontWeight={600}
                     style={{ width: "50%", textAlign: "center" }}
                   >
-                    {myQuantity}
+                    {isFavorite ? selectedP?.quantity : myQuantity}
                   </AppText>
 
-                  <PlusImg onPress={() => dosetMyQuantity(myQuantity + 1)} />
+                  <PlusImg
+                    onPress={
+                      isFavorite
+                        ? () => plusQuantity(selectedP.id, selectedP.quantity)
+                        : () => dosetMyQuantity(myQuantity + 1)
+                    }
+                  />
                 </View>
               </View>
               <View style={{ marginLeft: 5, height: "18%" }}>
@@ -315,7 +390,7 @@ const DefaultPizzaCommande = ({
 
                 <Pressable
                   style={styles.personaliserBtn}
-                  onPress={personaliserAction}
+                  onPress={isFavorite ? custum : personaliserAction}
                 >
                   <AppText
                     fontSize={14}
@@ -333,29 +408,35 @@ const DefaultPizzaCommande = ({
                   <View
                     style={{ flexDirection: "row", justifyContent: "flex-end" }}
                   >
-                    <View
-                      style={{
-                        justifyContent: "center",
-                        alignItems: "center",
-                      }}
-                    >
-                      <AppText fontSize={24} fontWeight={600}>
-                        {selectedPizza?.Price?.toFixed(3).split(".")[0]}
-                        <AppText fontSize={16} fontWeight={400}>
-                          ,
-                          {selectedPizza?.Price?.toFixed(3)
-                            .split(".")[1]
-                            .substring(0, 3)}{" "}
+                    {isFavorite ? (
+                      <View
+                        style={{
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <AppText fontSize={24} fontWeight={600}>
+                          {OnepizzaZZPriceCaluculate(selectedPizza)}
                         </AppText>
-                      </AppText>
-                    </View>
-                    <AppText
-                      fontSize={10}
-                      fontWeight={600}
-                      style={{ alignSelf: "flex-start" }}
-                    >
-                      DT
-                    </AppText>
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <AppText fontSize={24} fontWeight={600}>
+                          {selectedPizza?.Price?.toFixed(3).split(".")[0]}
+                          <AppText fontSize={16} fontWeight={400}>
+                            ,
+                            {selectedPizza?.Price?.toFixed(3)
+                              .split(".")[1]
+                              .substring(0, 3)}{" "}
+                          </AppText>
+                        </AppText>
+                      </View>
+                    )}
                   </View>
 
                   <Pressable style={styles.commanderBtn} onPress={doAddOrder}>

@@ -17,3 +17,4 @@ export { default as activeStoresSlice  } from "./activeStoresSlice";
 export { default as photosVersionSlice  } from "./photosVersionSlice";
 export { default as pizzaPhotosSlice  } from "./pizzaPhotosSlice";
 export { default as catalogueVersionSlice  } from "./catalogueVersionSlice";
+export { default as pizzaCatalogueSlice  } from "./pizzaCatalogueSlice";

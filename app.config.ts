@@ -2,11 +2,11 @@ import "dotenv/config";
 
 const SERVER_URL = process.env.SERVER_URL
   ? process.env.SERVER_URL
-  : "http://192.168.1.226:3001";
+  : "https://main-server.pizzaie.com";
 
 const SOCKET_URL = process.env.SOCKET_URL
   ? process.env.SOCKET_URL
-  : "http://192.168.1.226:5000/Client";
+  : "https://main-socket.pizzaie.com/Client";
 
 const ENV_MODE = process.env.ENV_MODE ? process.env.ENV_MODE : "DEV";
 

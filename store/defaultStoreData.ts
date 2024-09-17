@@ -18,6 +18,7 @@ export const slicesArray: string[] = [
   "photosVersionSlice",
   "pizzaPhotosSlice",
   "catalogueVersionSlice",
+  "pizzaCatalogueSlice",
 ];
 export const listToBeReseted: string[] = [];
 export const noPersistedSlices: string[] = [];

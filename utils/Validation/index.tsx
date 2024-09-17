@@ -1,7 +1,14 @@
 import * as yup from "yup";
+
 const phoneRegExp =
   /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
-const fullNameRegExp = /^[a-zA-Z]+ [a-zA-Z]+$/;
+
+const phoneRegexByCountry = {
+  TN: /^[0-9]{8}$/, // Example for Tunisia
+  US: /^[2-9]\d{2}[ -]?\d{3}[ -]?\d{4}$/, // Example for the US
+  CA: /^[2-9]\d{2}[ -]?\d{3}[ -]?\d{4}$/, // Example for Canada
+  // Add more country-specific regex patterns here
+};
 const loginValidationSchema = yup.object().shape({
   email: yup
     .string()
@@ -36,14 +43,18 @@ const infoProfileValidationSchema = yup.object().shape({
     .required("le nom est obligatoire"),
   // .matches(fullNameRegExp, "svp entrer un nom valide"),
 });
-const loginPhoneNumberValidation = yup.object().shape({
-  phoneNumber: yup
-    .string()
-    .required("le numéro de téléphone est obligatoire")
-    .matches(phoneRegExp, "Numéro de téléphone n'est pas valide")
-    .min(8, "Numéro de téléphone est très court")
-    .max(8, "Numéro de téléphone est très long"),
-});
+const loginPhoneNumberValidation = (countryCode: string) =>
+  yup.object().shape({
+    phoneNumber: yup
+      .string()
+      .required("Le numéro de téléphone est obligatoire")
+      .matches(
+        phoneRegexByCountry[countryCode] || /^[0-9]{8,15}$/,
+        "Numéro de téléphone n'est pas valide"
+      )
+      .min(8, "Numéro de téléphone est très court")
+      .max(15, "Numéro de téléphone est très long"),
+  });
 
 export {
   loginValidationSchema,

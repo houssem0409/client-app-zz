@@ -178,9 +178,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                           </AppText>
                         )}
                       </AppText>
-                      <AppText fontSize={8} style={styles.dtStyle}>
-                        DT
-                      </AppText>
+                     
                     </View>
                     <View style={styles.walletIconWrapper}>
                       <IconWallet name="wallet" size={24} />
@@ -462,15 +460,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                             </AppText>
                           )}
                         </AppText>
-                        <AppText
-                          fontSize={8}
-                          style={{
-                            justifyContent: "flex-start",
-                            alignSelf: "flex-start",
-                          }}
-                        >
-                          DT
-                        </AppText>
+                        
                       </View>
                       <View
                         style={{

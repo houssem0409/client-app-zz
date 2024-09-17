@@ -11,7 +11,11 @@ import React, { useState } from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { totalPrice, totalPriceInBasket } from "../../utils";
+import {
+  deliveryFeesCalculate,
+  totalPrice,
+  totalPriceInBasket,
+} from "../../utils";
 import AnimatedLottieView from "lottie-react-native";
 interface props {
   setValidation: (arg: boolean) => void;
@@ -91,7 +95,9 @@ const ModalPayementPermission = ({
           },
           OrderType: sellingType,
           deliveryFees:
-            sellingType == "delivery" ? (distanceToStore > 7 ? 7 : 3) : 0,
+            sellingType == "delivery"
+              ? deliveryFeesCalculate(distanceToStore)
+              : 0,
           totalCost:
             sellingType == "delivery"
               ? totalPrice(state, distanceToStore)
@@ -217,7 +223,7 @@ const ModalPayementPermission = ({
               fontSize={16}
               fontWeight={400}
             >
-              Votre solde: {sold?.toFixed(3)} DT
+              Votre solde: {sold?.toFixed(3)}
             </AppText>
             <AppText
               color="black"
@@ -230,7 +236,6 @@ const ModalPayementPermission = ({
                 {sellingType == "delivery"
                   ? totalPriceInBasket(state, extraState, distanceToStore)
                   : totalPriceInBasket(state, extraState)}
-                DT
               </AppText>
             </AppText>
           </View>

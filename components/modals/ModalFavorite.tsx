@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, ScrollView } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -14,6 +14,8 @@ import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
 import { NavigationContext } from "@react-navigation/native";
+import { Modal } from "react-native";
+import DefaultPizzaCommande from "../PizzaCards/DefaultPizzaCommande";
 
 interface props {
   setModelHiddenAddress: (args: boolean) => void;
@@ -23,6 +25,8 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
   const state = useSelector(
     (state: Storage) => state?.entities?.favoriteSlice?.product
   );
+  const [showModalDetail, setShowModalDetail] = useState(false);
+  const [selectedProd, setSelectedProd] = useState(null);
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
@@ -38,165 +42,156 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
     }
   };
 
-  const custum = (prod) => {
-    if (typeof prod == "object") {
-      try {
-        store.dispatch({
-          type: "basketSlice/delete",
-        });
-      } catch (error) {
-        console.log("error redux store", error);
-      }
-      try {
-        store.dispatch({
-          type: "basketSlice/add",
-          payload: { selectedPizza: prod },
-        });
-        setModelHiddenAddress(false);
-        navigation.navigate("PizzaTopping");
-      } catch (error) {
-        console.log("error redux store", error);
-      }
-    }
+  const openDetail = (prod: any) => {
+    // setModelHiddenAddress(false);
+    setShowModalDetail(true);
+    setSelectedProd(prod);
   };
+
   return (
-    <View
-      testID="ModalbackgroundTouch"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
-    >
-      <View style={[styles.container]}>
-        <View style={styles.wrapper}>
-          <View style={styles.header}>
-            <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
-            <View style={{ flex: 1, height: 0 }}>
-              <View style={{ alignSelf: "center", height: 50 }}>
-                <AppText fontSize={18}>Favoris</AppText>
+    <>
+      <View
+        testID="ModalbackgroundTouch"
+        style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+      >
+        <View style={[styles.container]}>
+          <View style={styles.wrapper}>
+            <View style={styles.header}>
+              <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
+              <View style={{ flex: 1, height: 0 }}>
+                <View style={{ alignSelf: "center", height: 50 }}>
+                  <AppText fontSize={18}>Favoris</AppText>
+                </View>
               </View>
+              <Pressable
+                style={{ flex: 1, alignItems: "flex-end" }}
+                onPress={() => setModelHiddenAddress(false)}
+              >
+                <CloseIcon name="close" size={24} />
+              </Pressable>
             </View>
-            <Pressable
-              style={{ flex: 1, alignItems: "flex-end" }}
-              onPress={() => setModelHiddenAddress(false)}
-            >
-              <CloseIcon name="close" size={24} />
-            </Pressable>
           </View>
-        </View>
-        <View style={{ height: "70%" }}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {state.length > 0 ? (
-              state.map((prod: Pizza, index: any) => (
-                <Pressable key={index} style={{ marginBottom: 10 }}>
-                  <Pressable
-                    onPress={() => custum(prod)}
-                    style={styles.favoritePizzaWrapper}
-                  >
-                    <View
-                      testID="pizza-fav-title-test-id"
-                      style={styles.PizzaTitle}
-                    >
-                      <View style={{ width: "80%", flexDirection: "row" }}>
-                        <Icon name="star" size={18} />
-                        <AppText
-                          fontSize={16}
-                          fontWeight={600}
-                          style={{ marginLeft: 10 }}
-                        >
-                          {prod?.quantity} X Pizza {prod.description}{" "}
-                          {prod.size}
-                        </AppText>
-                      </View>
-                      <Pressable
-                        style={{
-                          width: 30,
-                          height: 30,
-                          borderRadius: 500,
-                          backgroundColor: "white",
-                          justifyContent: "center",
-                          alignItems: "center",
-                        }}
-                        onPress={() => removeFromFavorite(prod)}
-                      >
-                        <IconDelete name="delete" size={22} />
-                      </Pressable>
-                    </View>
-                    <View
-                      testID="pizza-description-test-id"
-                      style={styles.PizzaDetailsView}
+          <View style={{ height: "70%" }}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {state.length > 0 ? (
+                state.map((prod: Pizza, index: any) => (
+                  <Pressable key={index} style={{ marginBottom: 10 }}>
+                    <Pressable
+                      onPress={() => openDetail(prod)}
+                      style={styles.favoritePizzaWrapper}
                     >
                       <View
-                        style={{
-                          alignSelf: "flex-start",
-                          justifyContent: "flex-end",
-                          flex: 5,
-                        }}
+                        testID="pizza-fav-title-test-id"
+                        style={styles.PizzaTitle}
                       >
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ lineHeight: 18, marginLeft: 10 }}
-                        >
-                          {pizzaCompositionData(prod)}
-                        </AppText>
-                      </View>
-                      <View
-                        style={{
-                          height: 40,
-                          alignItems: "center",
-                          padding: 5,
-                          flexDirection: "row",
-                        }}
-                      >
-                        <View
+                        <View style={{ width: "80%", flexDirection: "row" }}>
+                          <Icon name="star" size={18} />
+                          <AppText
+                            fontSize={16}
+                            fontWeight={600}
+                            style={{ marginLeft: 10 }}
+                          >
+                            {prod?.quantity} X Pizza {prod.description}{" "}
+                            {prod.size}
+                          </AppText>
+                        </View>
+                        <Pressable
                           style={{
+                            width: 30,
+                            height: 30,
+                            borderRadius: 500,
+                            backgroundColor: "white",
                             justifyContent: "center",
                             alignItems: "center",
                           }}
+                          onPress={() => removeFromFavorite(prod)}
                         >
-                          <AppText fontSize={16} fontWeight={600}>
-                            {
-                              OnepizzaZZFavPriceCaluculate(prod)
-                                .toString()
-                                .split(".")[0]
-                            }
-                            <AppText fontSize={12} fontWeight={500}>
-                              ,
-                              {OnepizzaZZFavPriceCaluculate(prod)
-                                .toString()
-                                .split(".")[1]
-                                .substring(0, 3)}{" "}
-                            </AppText>
+                          <IconDelete name="delete" size={22} />
+                        </Pressable>
+                      </View>
+                      <View
+                        testID="pizza-description-test-id"
+                        style={styles.PizzaDetailsView}
+                      >
+                        <View
+                          style={{
+                            alignSelf: "flex-start",
+                            justifyContent: "flex-end",
+                            flex: 5,
+                          }}
+                        >
+                          <AppText
+                            fontSize={12}
+                            fontWeight={400}
+                            style={{ lineHeight: 18, marginLeft: 10 }}
+                          >
+                            {pizzaCompositionData(prod)}
                           </AppText>
                         </View>
-                        <AppText
-                          fontSize={10}
-                          fontWeight={600}
-                          style={{ alignSelf: "flex-start" }}
+                        <View
+                          style={{
+                            height: 40,
+                            alignItems: "center",
+                            padding: 5,
+                            flexDirection: "row",
+                          }}
                         >
-                          DT
-                        </AppText>
+                          <View
+                            style={{
+                              justifyContent: "center",
+                              alignItems: "center",
+                            }}
+                          >
+                            <AppText fontSize={16} fontWeight={600}>
+                              {
+                                OnepizzaZZFavPriceCaluculate(prod)
+                                  .toString()
+                                  .split(".")[0]
+                              }
+                              <AppText fontSize={12} fontWeight={500}>
+                                ,
+                                {OnepizzaZZFavPriceCaluculate(prod)
+                                  .toString()
+                                  .split(".")[1]
+                                  .substring(0, 3)}{" "}
+                              </AppText>
+                            </AppText>
+                          </View>
+                         
+                        </View>
                       </View>
-                    </View>
+                    </Pressable>
                   </Pressable>
-                </Pressable>
-              ))
-            ) : (
-              <View style={styles.successWrapper}>
-                <AppText fontWeight={600} style={{ textAlign: "center" }}>
-                  la liste de favoris est vide !
-                </AppText>
-                <AppText
-                  fontSize={14}
-                  fontWeight={400}
-                  style={{ textAlign: "center" }}
-                >
-                  sauvegarder vos meilleurs compositions ici
-                </AppText>
-              </View>
-            )}
-          </ScrollView>
+                ))
+              ) : (
+                <View style={styles.successWrapper}>
+                  <AppText fontWeight={600} style={{ textAlign: "center" }}>
+                    la liste de favoris est vide !
+                  </AppText>
+                  <AppText
+                    fontSize={14}
+                    fontWeight={400}
+                    style={{ textAlign: "center" }}
+                  >
+                    sauvegarder vos meilleurs compositions ici
+                  </AppText>
+                </View>
+              )}
+            </ScrollView>
+          </View>
         </View>
       </View>
-    </View>
+
+      <DefaultPizzaCommande
+        setModalHidden={setShowModalDetail}
+        setModelHiddenAddress={setModelHiddenAddress}
+        selectedPizza={selectedProd}
+        modalhidden={showModalDetail}
+        setPizzaSize={() => {}}
+        dosetMyQuantity={() => {}}
+        isFavorite={true}
+      />
+    </>
   );
 };
 const styles = StyleSheet.create({

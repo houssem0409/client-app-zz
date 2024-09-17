@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Modal } from "react-native";
+import { StyleSheet, View, Pressable, Modal, Linking } from "react-native";
 
 import IconBack from "react-native-vector-icons/Entypo";
 
@@ -26,6 +26,20 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const storeSelected = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
   );
+  const handlePress = () => {
+    const url = "https://pizzaie.com/privacy-policy"; // Replace with your desired URL
+    Linking.openURL(url).catch((err) =>
+      console.error("Failed to open URL: ", err)
+    );
+  };
+  const handlePressSite = () => {
+    console.log("yesss");
+
+    const url = "https://pizzaie.com"; // Replace with your desired URL
+    Linking.openURL(url).catch((err) =>
+      console.error("Failed to open URL: ", err)
+    );
+  };
 
   useEffect(() => {}, [isFocused]);
   return (
@@ -102,23 +116,23 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               <View style={styles.horizontaleInnerLine} />
             </View>
           ) : null}
-          <Pressable style={styles.proposBtn}>
-            <AppText fontSize={16} fontWeight={400} color="#CFCFCF">
+          <Pressable style={styles.proposBtn} onPress={() => handlePressSite()}>
+            <AppText fontSize={16} fontWeight={400} color="#000">
               À propos
             </AppText>
 
             <View>
-              <IconRight name="chevron-right" size={24} color="#CFCFCF" />
+              <IconRight name="chevron-right" size={24} color="#000" />
             </View>
           </Pressable>
           <View style={styles.horizontaleInnerLineDisabled} />
-          <Pressable style={styles.proposBtn}>
-            <AppText fontSize={16} fontWeight={400} color="#CFCFCF">
+          <Pressable style={styles.proposBtn} onPress={() => handlePress()}>
+            <AppText fontSize={16} fontWeight={400} color="#000">
               Politique et conditions d'utilisation
             </AppText>
 
             <View>
-              <IconRight name="chevron-right" size={24} color="#CFCFCF" />
+              <IconRight name="chevron-right" size={24} color="#000" />
             </View>
           </Pressable>
           <View style={styles.horizontaleInnerLineDisabled} />

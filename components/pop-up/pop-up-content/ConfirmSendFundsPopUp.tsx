@@ -65,15 +65,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               </AppText>
             )}
           </AppText>
-          <AppText
-            fontSize={8}
-            style={{
-              justifyContent: "flex-start",
-              alignSelf: "flex-start",
-            }}
-          >
-            DT
-          </AppText>
+  
         </View>
       </View>
       <View style={styles.totalFundsContainer}>
@@ -98,15 +90,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               </AppText>
             )}
           </AppText>
-          <AppText
-            fontSize={8}
-            style={{
-              justifyContent: "flex-start",
-              alignSelf: "flex-start",
-            }}
-          >
-            DT
-          </AppText>
+   
         </View>
       </View>
 

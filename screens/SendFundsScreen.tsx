@@ -157,17 +157,7 @@ function SendFundsScreen({
                               placeholderTextColor="#928F92"
                             />
 
-                            <AppText
-                              fontWeight={600}
-                              fontSize={20}
-                              color={
-                                values?.fundsToTransfer?.length
-                                  ? themeColors.TextColor
-                                  : "#928F92"
-                              }
-                            >
-                              {" DT"}
-                            </AppText>
+                           
                           </View>
                           {errors.fundsToTransfer && (
                             <AppText
@@ -188,9 +178,7 @@ function SendFundsScreen({
                           <AppText fontWeight={600} fontSize={42}>
                             {moneyToSend.toString()}
                           </AppText>
-                          <AppText fontWeight={600} fontSize={20}>
-                            {" DT"}
-                          </AppText>
+                         
                         </View>
                       )}
                       <View

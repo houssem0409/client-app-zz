@@ -1,14 +1,15 @@
 import React, { useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Image, StyleSheet, View } from "react-native";
 import FastImage from "react-native-fast-image";
 import Pizza from "../../utils/interfaces/Pizza";
 import { useSelector } from "react-redux";
 
 interface props {
   selectedPizza: Pizza;
+  isFavorite?: any;
 }
 
-const PizzaDetailImage = ({ selectedPizza }: props) => {
+const PizzaDetailImage = ({ selectedPizza, isFavorite }: props) => {
   const [loadingImage, setLoadingImage] = useState(false);
   const pizzaImageUrl = useSelector((state: Storage) => {
     const pizzasImages = state?.entities?.pizzaPhotosSlice?.pizzasImages || [];
@@ -19,38 +20,51 @@ const PizzaDetailImage = ({ selectedPizza }: props) => {
   });
   return (
     <View style={[styles.pizzaWrapper]}>
-      <View style={styles.viewImageTopping}>
-        {loadingImage && (
-          <View style={styles.indicatorWrapper}>
-            <ActivityIndicator
-              size="large"
-              color="#159B7B"
-              style={styles.indicator}
-            />
-          </View>
-        )}
-        <FastImage
-          style={{
-            height: "100%",
-            width: "100%",
-            borderRadius: 9,
-          }}
-          source={{
-            uri: pizzaImageUrl.startsWith("file://")
-              ? pizzaImageUrl
-              : `file://${pizzaImageUrl}`,
-            priority: FastImage.priority.normal,
-          }}
-          resizeMode={FastImage.resizeMode.cover}
-          onLoadStart={() => {
-            setLoadingImage(true);
-          }}
-          onLoadEnd={() => {
-            setLoadingImage(false);
-          }}
-          onError={() => console.log("errror image")}
-        />
-      </View>
+      {isFavorite ? (
+        <View style={styles.viewImageTopping}>
+          <Image
+            source={require("./../../assets/pizzaFavoriteImage.png")}
+            style={{
+              height: "100%",
+              width: "100%",
+              borderRadius: 9,
+            }}
+          />
+        </View>
+      ) : (
+        <View style={styles.viewImageTopping}>
+          {loadingImage && (
+            <View style={styles.indicatorWrapper}>
+              <ActivityIndicator
+                size="large"
+                color="#159B7B"
+                style={styles.indicator}
+              />
+            </View>
+          )}
+          <FastImage
+            style={{
+              height: "100%",
+              width: "100%",
+              borderRadius: 9,
+            }}
+            source={{
+              uri: pizzaImageUrl.startsWith("file://")
+                ? pizzaImageUrl
+                : `file://${pizzaImageUrl}`,
+              priority: FastImage.priority.normal,
+            }}
+            resizeMode={FastImage.resizeMode.cover}
+            onLoadStart={() => {
+              setLoadingImage(true);
+            }}
+            onLoadEnd={() => {
+              setLoadingImage(false);
+            }}
+            onError={() => console.log("errror image")}
+          />
+        </View>
+      )}
     </View>
   );
 };

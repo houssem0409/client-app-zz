@@ -1,7 +1,7 @@
 import { View, StyleSheet, Pressable } from "react-native";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import AppText from "./Buttons/AppText";
-import { checkIfActive, quantityInBasket, totalPricePickup } from "../utils";
+import { quantityInBasket, totalPricePickup } from "../utils";
 import PanierContentCard from "./card/PanierContentCard";
 import ValidateAddress from "./card/ValidateAddress";
 import ModePayementCard from "./card/ModePayementCard";
@@ -46,6 +46,9 @@ const FullBasket = ({
   const activeStores = useSelector(
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
+  console.log(totalPricePickup(stateProducts)  , sold);
+  
+  
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -165,7 +168,7 @@ const FullBasket = ({
                       totalPricePickup(stateProducts) > sold) ||
                     activeStores <= 0
                       ? "#AAAAAA"
-                      : "#CC4242"
+                      : themeColors.btnGreen
                   }
                   fontSize={16}
                   fontWeigth={600}

@@ -30,6 +30,7 @@ import {
 import { Store } from "redux";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import SplashScreenComponent from "../components/SplashScreen";
+import { getProfile, getProfileInfo } from "../services/User.service";
 
 const Stack = createNativeStackNavigator();
 
@@ -47,7 +48,7 @@ interface prop {
   setAppReady: any;
 }
 
-const AppNavigator = ({ initialRoute , setAppReady}: prop) => {
+const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   const { networkError, setNetworkError } = React.useContext(
     AppContext
   ) as AppContextType;
@@ -55,130 +56,49 @@ const AppNavigator = ({ initialRoute , setAppReady}: prop) => {
 
   const [isLoading, setIsLoading] = useState(true); // Add loading state
 
-  const version = useSelector(
-    (state: Storage) => state?.entities?.catalogueVersionSlice?.version
-  );
 
-  const doGetVersionCatalogue = async () => {
-    try {
-      const response = await getVersionCatalogue();
 
-      if (response.status === 500) {
-        setNetworkError(true);
-        return;
-      }
+  const doGetProfile = async () => {
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    if (!token) {
+      return;
+    }
+    if (phoneNumber) {
+      getProfileInfo(phoneNumber, token)
+        .then((response: any) => {
+          console.log("res", response);
 
-      if (!response?.success) {
-        return;
-      }
-
-      // Check if all images are cached
-      const allImagesCached = await areAllImagesCached();
-
-      if (
-        response.success &&
-        (!allImagesCached || response?.content?.version !== version)
-      ) {
-        store.dispatch({
-          type: "catalogueVersionSlice/setVersion",
-          payload: { version: response?.content?.version },
+          if (response.status == 500) {
+            setNetworkError(true);
+            return;
+          }
+          if (!response.success) {
+            return;
+          }
+          if (response.success) {
+            try {
+              store.dispatch({
+                type: "accountStatusSlice/setStatus",
+                payload: { status: response?.content?.client?.Status },
+              });
+            } catch (error) {
+              console.log("errorrrr ------", error);
+            }
+          }
+        })
+        .catch((error: any) => {
+          console.log(error);
         });
-
-        await ImagesPizzaDownload(); // Wait for images to download
-      }
-
-      setIsLoading(false); // Caching complete, hide loader
-    } catch (error) {
-      console.log("error", error);
     }
   };
 
-  const areAllImagesCached = async () => {
-    try {
-      const response = await getPizzasPhotosUrls();
 
-      if (!response?.success) {
-        return false;
-      }
+  useEffect(() => {
+    doGetProfile();
+  }, []);
 
-      const cachePromises = response.content.map(async (pizza) => {
-        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
-        const cachePath = `${RNFS.CachesDirectoryPath}/${fullUrl
-          .split("/")
-          .pop()}`;
-        return await RNFS.exists(cachePath);
-      });
-
-      const cacheResults = await Promise.all(cachePromises);
-
-      return cacheResults.every((exists) => exists);
-    } catch (error) {
-      console.log("Error checking image cache:", error);
-      return false;
-    }
-  };
-
-  const cacheImage = async (pizzaImageUrl) => {
-    if (pizzaImageUrl) {
-      const uri = await downloadAndCacheImage(pizzaImageUrl);
-      return uri;
-    }
-  };
-
-  const downloadAndCacheImage = async (imageUrl: any) => {
-    const cachePath = `${RNFS.CachesDirectoryPath}/${imageUrl
-      .split("/")
-      .pop()}`;
-    const fileExists = await RNFS.exists(cachePath);
-
-    if (!fileExists) {
-      try {
-        await RNFS.downloadFile({
-          fromUrl: imageUrl,
-          toFile: cachePath,
-        }).promise;
-      } catch (error) {
-        console.error("Error downloading image:", error);
-      }
-    }
-    return cachePath;
-  };
-
-  const ImagesPizzaDownload = async () => {
-    try {
-      const response = await getPizzasPhotosUrls();
-
-      if (response?.status === 500) {
-        setNetworkError(true);
-        return;
-      }
-
-      if (!response?.success) {
-        return;
-      }
-
-      let pizzasArray = [];
-
-      for (const pizza of response.content) {
-        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
-
-        pizzasArray.push({
-          url: fullUrl,
-          pizza: pizza?.pizza,
-          uri: await cacheImage(fullUrl),
-        });
-      }
-
-      store.dispatch({
-        type: "pizzaPhotosSlice/setPizzaImages",
-        payload: {
-          pizzasImages: pizzasArray,
-        },
-      });
-    } catch (error) {
-      console.error("Error updating pizza images:", error);
-    }
-  };
+ 
 
   socket.on("ClientUpdate", async (data) => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
@@ -255,95 +175,87 @@ const AppNavigator = ({ initialRoute , setAppReady}: prop) => {
         return;
       }
       if (response.success) {
-        if (response.content?.length > 0) {
-          try {
-            store.dispatch({
-              type: "activeStoresSlice/setActiveStores",
-              payload: { activeStores: response.content },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
-          }
+        try {
+          store.dispatch({
+            type: "activeStoresSlice/setActiveStores",
+            payload: { activeStores: response.content },
+          });
+        } catch (error) {
+          console.log("error redux store", error);
         }
       }
     });
   }, []);
 
-  useEffect(() => {
-    doGetVersionCatalogue();
-  }, []);
+ 
 
   return (
     <View style={{ flex: 1 }}>
-      {isLoading ? ( // Show loader while loading
-      <SplashScreenComponent setAppReady={setAppReady} />
-      ) : (
-        <Stack.Navigator
-          initialRouteName={
-            initialRoute && initialRoute?.toUpperCase() === "VALID"
-              ? "DrawerNavigation"
-              : initialRoute && initialRoute?.toUpperCase() === "BLOCKED"
-              ? "DrawerNavigation"
-              : "Login"
-          }
-        >
-          <Stack.Screen
-            name="Login"
-            component={LoginScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="OnBoardingScreens"
-            component={OnBoardingScreens}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="VerficationCode"
-            component={VerficationCodeScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Register"
-            component={RegisterScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Autorisation"
-            component={AutorisationScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="DrawerNavigation"
-            component={TabNavigation}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Profile"
-            component={ProfileScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="ProfileEdit"
-            component={ProfileEditScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Settings"
-            component={SettingScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="RootWallet"
-            component={RootWallet}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Commandes"
-            component={RootCommandeCycle}
-            options={{ headerShown: false }}
-          />
-        </Stack.Navigator>
-      )}
+      <Stack.Navigator
+        initialRouteName={
+          initialRoute && initialRoute?.toUpperCase() === "VALID"
+            ? "DrawerNavigation"
+            : initialRoute && initialRoute?.toUpperCase() === "BLOCKED"
+            ? "DrawerNavigation"
+            : "Login"
+        }
+      >
+        <Stack.Screen
+          name="Login"
+          component={LoginScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="OnBoardingScreens"
+          component={OnBoardingScreens}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="VerficationCode"
+          component={VerficationCodeScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Register"
+          component={RegisterScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Autorisation"
+          component={AutorisationScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="DrawerNavigation"
+          component={TabNavigation}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ProfileEdit"
+          component={ProfileEditScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Settings"
+          component={SettingScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="RootWallet"
+          component={RootWallet}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Commandes"
+          component={RootCommandeCycle}
+          options={{ headerShown: false }}
+        />
+      </Stack.Navigator>
     </View>
   );
 };

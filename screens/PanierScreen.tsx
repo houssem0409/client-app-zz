@@ -247,7 +247,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const addOrderWithOutWallet = async () => {
-    if (distanceToStore > 15) {
+    if (distanceToStore > 7) {
       setErrorZone(true);
       return;
     }

@@ -189,13 +189,7 @@ const Facture = ({ order, setModalHidden }: props) => {
                             </AppText>
                           </AppText>
                         </View>
-                        <AppText
-                          fontSize={10}
-                          fontWeight={600}
-                          style={{ alignSelf: "flex-start" }}
-                        >
-                          DT
-                        </AppText>
+                       
                       </View>
                     </View>
                   ))
@@ -223,13 +217,7 @@ const Facture = ({ order, setModalHidden }: props) => {
                     </AppText>
                   </AppText>
                 </View>
-                <AppText
-                  fontSize={10}
-                  fontWeight={600}
-                  style={{ alignSelf: "flex-start" }}
-                >
-                  DT
-                </AppText>
+               
               </View>
             </View>
           </View>
@@ -266,13 +254,7 @@ const Facture = ({ order, setModalHidden }: props) => {
                 </AppText>
               </AppText>
             </View>
-            <AppText
-              fontSize={10}
-              fontWeight={600}
-              style={{ alignSelf: "flex-start" }}
-            >
-              DT
-            </AppText>
+          
           </View>
         </View>
         <View

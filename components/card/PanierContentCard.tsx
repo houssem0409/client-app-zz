@@ -87,13 +87,7 @@ const PanierContentCard = ({
                   </AppText>
                 </AppText>
               </View>
-              <AppText
-                fontSize={10}
-                fontWeight={600}
-                style={{ alignSelf: "flex-start" }}
-              >
-                DT
-              </AppText>
+            
             </View>
           ) : (
             <View style={styles.noDeliveryFeesContainer}>
@@ -105,13 +99,7 @@ const PanierContentCard = ({
                   </AppText>
                 </AppText>
               </View>
-              <AppText
-                fontSize={10}
-                fontWeight={600}
-                style={{ alignSelf: "flex-start" }}
-              >
-                DT
-              </AppText>
+            
             </View>
           )}
         </View>
@@ -161,13 +149,7 @@ const PanierContentCard = ({
               </AppText>
             )}
           </View>
-          <AppText
-            fontSize={10}
-            fontWeight={600}
-            style={{ alignSelf: "flex-start" }}
-          >
-            DT
-          </AppText>
+         
         </View>
       </View>
     </View>

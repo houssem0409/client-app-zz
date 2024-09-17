@@ -39,9 +39,6 @@ import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
 import SplashScreenComponent from "./components/SplashScreen";
-import { getAllStores } from "./services/Store.service";
-import { Store } from "redux";
-import { doGetLocationAndUpdateStore } from "./utils";
 
 /**revert changes */
 export default function App() {
@@ -60,7 +57,9 @@ export default function App() {
     appId: "1:383593695669:web:1cd3e853a497b0145931fc",
     measurementId: "G-YRX2BBHVYP",
   };
+  
   useEffect(() => {
+
     initializeApp(firebaseConfig);
 
     if (appStore) {

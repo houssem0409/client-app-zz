@@ -152,6 +152,8 @@ export function totalPricePickup(ProductListState: Pizza[]) {
   return total.toFixed(3);
 }
 export function OnepizzaPriceCaluculate(prod: Product) {
+  console.log("prod",prod);
+  
   if (!prod.ingrediant) {
     return 0;
   }
@@ -163,7 +165,7 @@ export function OnepizzaPriceCaluculate(prod: Product) {
 }
 export function OnepizzaZZPriceCaluculate(prod: any) {
   if (!prod?.toppings) {
-    return prod.quantity * prod?.doughPrice;
+    return prod?.quantity * prod?.doughPrice;
   }
   let total: any = prod?.doughPrice;
   prod?.toppings.map((ing: any) => {

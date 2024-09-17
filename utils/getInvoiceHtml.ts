@@ -66,17 +66,17 @@ function getInvoiceHtml(
                                         </p>
                                       </td>
                                       <td class="alignright" style="text-align: right;">
-                                        ${(item.Price * (item.quantity ?? 1)).toFixed(3)} DT
+                                        ${(item.Price * (item.quantity ?? 1)).toFixed(3)} 
                                       </td>
                                     </tr>`;
                                   }).join('')}
                                   <tr class="total">
                                     <td class="alignright" style="text-align: right;" width="80%">Delivery</td>
-                                    <td class="alignright" style="text-align: right;">${deliveryFees} DT</td>
+                                    <td class="alignright" style="text-align: right;">${deliveryFees} </td>
                                   </tr>
                                   <tr class="total">
                                     <td class="alignright" style="text-align: right;" width="80%">Total</td>
-                                    <td class="alignright" style="text-align: right;">${totalCost} DT</td>
+                                    <td class="alignright" style="text-align: right;">${totalCost} </td>
                                   </tr>
                                 </tbody>
                               </table>

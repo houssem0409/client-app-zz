@@ -5,6 +5,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ExtraCard from "../ExtraCards/ExtraCard";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
+import AppText from "../Buttons/AppText";
 interface ItemProp {
   item: Pizza;
 }
@@ -101,17 +102,23 @@ const ExtraCatalogue = ({ catalogue }: props) => {
             : {},
         ]}
       >
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          data={catalogue}
-          renderItem={renderItem}
-          keyExtractor={(item: any) => item?.id}
-          numColumns={3}
-          ListHeaderComponent={() => {
-            return <View></View>;
-          }}
-          columnWrapperStyle={styles.ColumnWrapperStyle}
-        />
+        {catalogue?.length > 0 ? (
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={catalogue}
+            renderItem={renderItem}
+            keyExtractor={(item: any) => item?.id}
+            numColumns={3}
+            ListHeaderComponent={() => {
+              return <View></View>;
+            }}
+            columnWrapperStyle={styles.ColumnWrapperStyle}
+          />
+        ) : (
+          <View style={styles.emptyList}>
+            <AppText>Pas de Extra pour le moment !</AppText>
+          </View>
+        )}
       </View>
     );
   }, [catalogue]);
@@ -138,6 +145,12 @@ const styles = StyleSheet.create({
     width: "100%",
     paddingHorizontal: 5,
     paddingVertical: 5,
+  },
+  emptyList: {
+    height: "70%",
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 
