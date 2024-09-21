@@ -15,6 +15,9 @@ import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import { toUpper } from "lodash";
 import Icon from "react-native-vector-icons/AntDesign";
 import OneStepTrackImage from "./OneStepTrackImage";
+import { Store } from "redux";
+import { NavigationContext } from "@react-navigation/native";
+import { useStore } from "react-redux";
 interface CStatus {
   date: string;
   status: string;
@@ -31,19 +34,42 @@ const QuickAccessTrackPickup = ({
   readyStatus,
   confirmedStatus,
   setShowModalInvoice,
-  order,
+  orderr,
   setDisplayIncommingOrder,
   doGetIncommingOrders,
   taken,
 }) => {
+  const navigation: any = React.useContext(NavigationContext);
+
+  const store = useStore() as Store;
+  const trackOrder = () => {
+    try {
+      const order = { Order: orderr, Orderline: orderr.orderLine[0] };
+      store.dispatch({
+        type: "invoiceSlice/setInvoice",
+        payload: { order },
+      });
+    } catch (error) {
+      console.log("errorrrr ---------------", error);
+    } finally {
+      navigation.navigate(
+        "Commandes",
+        { screen: "TrackingScreen" },
+        {
+          params: { fromWhere: "Home" },
+        }
+      );
+    }
+  };
   return (
-    <View
+    <Pressable
       style={[
         toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
           ? { backgroundColor: "#159B7B" }
           : { backgroundColor: "#FEBF3F" },
         styles.quickAccessDeliveryWrapper,
       ]}
+      onPress={() => trackOrder()}
     >
       <View style={styles.quickAccessWrapperHeader}>
         <AppText
@@ -55,7 +81,7 @@ const QuickAccessTrackPickup = ({
           fontSize={10}
           fontWeight={700}
         >
-          ORDER N° {order?.orderNumber}
+          ORDER N° {orderr?.orderNumber}
         </AppText>
         <View
           style={{
@@ -66,6 +92,7 @@ const QuickAccessTrackPickup = ({
         >
           <Pressable
             style={{ flexDirection: "row" }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Augmente la zone cliquable
             onPress={() => {
               setShowModalInvoice(true);
             }}
@@ -255,7 +282,7 @@ const QuickAccessTrackPickup = ({
           )}
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 };
 const styles = StyleSheet.create({

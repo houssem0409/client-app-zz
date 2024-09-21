@@ -8,7 +8,6 @@ import {
   Pressable,
 } from "react-native";
 
-
 import { BarCodeScanner } from "expo-barcode-scanner";
 
 import IconCard from "../cards/iconCard/IconCard";
@@ -24,7 +23,6 @@ export default function OrderQrCodeScanner({
   onPickUpSucess,
   scanQrForPickUp,
 }) {
-
   const [hasPermission, setHasPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
 
@@ -33,16 +31,12 @@ export default function OrderQrCodeScanner({
     setHasPermission(status === "granted");
   };
 
-  const handleBarCodeScanned = ({  data }) => {
+  const handleBarCodeScanned = ({ data }) => {
     if (!data && !data.length) {
       return;
     }
     setScanned(true);
   };
-
-
-
-
 
   const handleBackIconPress = () => {
     if (!setScanQrForPickUp) return;

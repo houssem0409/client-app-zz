@@ -140,7 +140,6 @@ export const PizzaSizeScreen = (): React.ReactElement => {
           .then((response) => {
             if (response.status == 500) {
               setLoadSmall(false);
-
               setScreenRedirection("PizzaSize");
               setNetworkError(true);
 

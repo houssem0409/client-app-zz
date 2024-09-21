@@ -133,6 +133,7 @@ const QuickAccessTrack = ({
     }
   }, [isFocused]);
   const orderr = { order: { Order: order, Orderline: order.orderLine[0] } };
+  
 
   const renderedJSX = useMemo(() => {
     return (
@@ -164,7 +165,7 @@ const QuickAccessTrack = ({
             readyStatus={readyStatus}
             pickedUp={pickedUp}
             delivered={delivered}
-            order={order}
+            orderr={order}
             doGetIncommingOrders={doGetIncommingOrders}
             setDisplayIncommingOrder={setDisplayIncommingOrder}
             setShowModalInvoice={setShowModalInvoice}
@@ -176,7 +177,7 @@ const QuickAccessTrack = ({
             notAssigned={notAssigned}
             confirmedStatus={confirmedStatus}
             readyStatus={readyStatus}
-            order={order}
+            orderr={order}
             doGetIncommingOrders={doGetIncommingOrders}
             setDisplayIncommingOrder={setDisplayIncommingOrder}
             setShowModalInvoice={setShowModalInvoice}

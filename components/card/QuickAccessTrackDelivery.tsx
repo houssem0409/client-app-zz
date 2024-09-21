@@ -16,6 +16,9 @@ import moment from "moment";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import Icon from "react-native-vector-icons/AntDesign";
 import OneStepTrackImage from "./OneStepTrackImage";
+import { useStore } from "react-redux";
+import { Store } from "redux";
+import { NavigationContext } from "@react-navigation/native";
 const Steps = [
   { title: "PLACEE", image: "OrderPlacedImageSmall" },
   { title: "ACCEPTEE", image: "OrderAcceptedImageSmall" },
@@ -38,18 +41,38 @@ const QuickAccessTrackDelivery = ({
   pickedUp,
   delivered,
   setShowModalInvoice,
-  order,
+  orderr,
   setDisplayIncommingOrder,
   doGetIncommingOrders,
 }) => {
+  const navigation: any = React.useContext(NavigationContext);
+
+  const store = useStore() as Store;
+  const trackOrder = () => {
+    try {
+      const order = { Order: orderr, Orderline: orderr.orderLine[0] };
+      store.dispatch({
+        type: "invoiceSlice/setInvoice",
+        payload: { order },
+      });
+    } catch (error) {
+      console.log("errorrrr ---------------", error);
+    } finally {
+      navigation.navigate("TrackingScreen", {
+        params: { fromWhere: "Home" },
+      });
+    }
+  };
   return (
-    <View
+    <Pressable
       style={[
         LastStatus.status == OrderStatus.DELIVERED
           ? { backgroundColor: "#159B7B" }
           : { backgroundColor: "#FEBF3F" },
         styles.quickAccessDeliveryWrapper,
       ]}
+      onPress={() => trackOrder()}
+      
     >
       <View style={styles.quickAccessWrapperHeader}>
         <AppText
@@ -57,11 +80,13 @@ const QuickAccessTrackDelivery = ({
           fontSize={10}
           fontWeight={700}
         >
-          ORDER N° {order?.orderNumber}
+          ORDER N° {orderr?.orderNumber}
         </AppText>
         <View style={{ flexDirection: "row" }}>
           <Pressable
             style={{ flexDirection: "row", marginRight: 10 }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Augmente la zone cliquable
+
             onPress={() => {
               setShowModalInvoice(true);
             }}
@@ -278,7 +303,7 @@ const QuickAccessTrackDelivery = ({
           )}
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 };
 const styles = StyleSheet.create({

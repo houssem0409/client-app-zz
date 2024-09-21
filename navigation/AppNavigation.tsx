@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { View, Modal, ActivityIndicator } from "react-native";
+import { Modal, View } from "react-native";
 import { useSelector, useStore } from "react-redux";
 import * as Notifications from "expo-notifications";
-import * as FileSystem from "expo-file-system";
-import Constants from "expo-constants";
-import RNFS from "react-native-fs";
 import socket from "../utils/socket/socket";
 import * as navigationRef from "./../navigationRef";
 
@@ -18,19 +15,15 @@ import { ProfileEditScreen } from "../screens/ProfileEditScreen";
 import { ProfileScreen } from "../screens/ProfileScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
-import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import { doGetLocationAndUpdateStore, safeJsonParse } from "../utils";
+import { safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
-import { getAllActiveStores, getAllStores } from "../services/Store.service";
-import {
-  getPizzasPhotosUrls,
-  getVersionCatalogue,
-} from "../services/Pizza.service";
+import { getAllActiveStores } from "../services/Store.service";
+
 import { Store } from "redux";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import SplashScreenComponent from "../components/SplashScreen";
-import { getProfile, getProfileInfo } from "../services/User.service";
+import { getProfileInfo } from "../services/User.service";
+import ModalNotificationHors from "../components/modals/ModalNotificationHors";
 
 const Stack = createNativeStackNavigator();
 
@@ -53,10 +46,7 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     AppContext
   ) as AppContextType;
   const store = useStore() as Store;
-
-  const [isLoading, setIsLoading] = useState(true); // Add loading state
-
-
+  const [showModal, setShowModal] = useState(false);
 
   const doGetProfile = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
@@ -93,12 +83,9 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     }
   };
 
-
   useEffect(() => {
     doGetProfile();
   }, []);
-
- 
 
   socket.on("ClientUpdate", async (data) => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
@@ -187,76 +174,88 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     });
   }, []);
 
- 
-
   return (
-    <View style={{ flex: 1 }}>
-      <Stack.Navigator
-        initialRouteName={
-          initialRoute && initialRoute?.toUpperCase() === "VALID"
-            ? "DrawerNavigation"
-            : initialRoute && initialRoute?.toUpperCase() === "BLOCKED"
-            ? "DrawerNavigation"
-            : "Login"
-        }
+    <>
+      <View style={{ flex: 1 }}>
+        <Stack.Navigator
+          initialRouteName={
+            initialRoute && initialRoute?.toUpperCase() === "VALID"
+              ? "DrawerNavigation"
+              : initialRoute && initialRoute?.toUpperCase() === "BLOCKED"
+              ? "DrawerNavigation"
+              : "Login"
+          }
+        >
+          <Stack.Screen
+            name="Login"
+            component={LoginScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="OnBoardingScreens"
+            component={OnBoardingScreens}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="VerficationCode"
+            component={VerficationCodeScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Register"
+            component={RegisterScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Autorisation"
+            component={AutorisationScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="DrawerNavigation"
+            component={TabNavigation}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Profile"
+            component={ProfileScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="ProfileEdit"
+            component={ProfileEditScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Settings"
+            component={SettingScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="RootWallet"
+            component={RootWallet}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Commandes"
+            component={RootCommandeCycle}
+            options={{ headerShown: false }}
+          />
+        </Stack.Navigator>
+      </View>
+      <Modal
+        visible={networkError}
+        transparent={true}
+        animationType="fade"
+        testID="ModalPicker"
       >
-        <Stack.Screen
-          name="Login"
-          component={LoginScreen}
-          options={{ headerShown: false }}
+        <ModalNotificationHors
+          setShowModal={setShowModal}
+          title={"Erreur de connexion!"}
+          message={"Vérifier votre connexion ou réssayer plus tard  "}
         />
-        <Stack.Screen
-          name="OnBoardingScreens"
-          component={OnBoardingScreens}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="VerficationCode"
-          component={VerficationCodeScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="Register"
-          component={RegisterScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="Autorisation"
-          component={AutorisationScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="DrawerNavigation"
-          component={TabNavigation}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="Profile"
-          component={ProfileScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="ProfileEdit"
-          component={ProfileEditScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="Settings"
-          component={SettingScreen}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="RootWallet"
-          component={RootWallet}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="Commandes"
-          component={RootCommandeCycle}
-          options={{ headerShown: false }}
-        />
-      </Stack.Navigator>
-    </View>
+      </Modal>
+    </>
   );
 };
 

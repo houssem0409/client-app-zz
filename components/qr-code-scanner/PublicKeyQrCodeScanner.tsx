@@ -8,7 +8,6 @@ import {
   Pressable,
 } from "react-native";
 
-
 import { BarCodeScanner } from "expo-barcode-scanner";
 
 import IconCard from "../cards/iconCard/IconCard";
@@ -41,9 +40,6 @@ export default function PublicKeyQrCodeScanner({
     console.log("Data from QR code scanner", `${data}`);
   };
 
-
-
-
   const handleBackIconPress = () => {
     if (!setShowQrScanner) return;
     setShowQrScanner(false);
@@ -66,16 +62,20 @@ export default function PublicKeyQrCodeScanner({
       ]}
     >
       <View style={styles.headerContainer}>
-        <IconCard
-          style={styles.backIconStyle}
-          iconName="chevron-back"
-          color={themeColors.TextColor}
-          size={26}
-          onPress={handleBackIconPress}
-        />
-        <AppText fontSize={16} fontWeight={600}>
-          Veuillez scanner le code QR du récepteur
-        </AppText>
+        <View style={styles.headerIcon}>
+          <IconCard
+            style={styles.backIconStyle}
+            iconName="chevron-back"
+            color={themeColors.TextColor}
+            size={26}
+            onPress={handleBackIconPress}
+          />
+        </View>
+        <View style={styles.headerTxt}>
+          <AppText fontSize={16} fontWeight={600}>
+            Veuillez scanner le code QR du récepteur
+          </AppText>
+        </View>
       </View>
 
       {hasPermission ? (
@@ -161,9 +161,11 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     height: 56,
-    justifyContent: "center",
+    justifyContent: "space-between",
     alignItems: "center",
     flexDirection: "row",
+    width: "100%",
+    alignContent: "center",
   },
   backIconStyle: {
     position: "absolute",
@@ -204,5 +206,13 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     top: -14,
+  },
+  headerIcon: {
+    width: "30%",
+    justifyContent: "center",
+  },
+  headerTxt: {
+    width: "70%",
+    justifyContent: "center",
   },
 });

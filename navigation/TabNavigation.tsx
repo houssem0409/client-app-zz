@@ -36,7 +36,7 @@ export default function TabNavigation() {
   const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token)
+    getSolde({ publicKey: publicKey }, token , setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setNetworkError(true);

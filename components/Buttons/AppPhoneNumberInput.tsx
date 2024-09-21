@@ -31,7 +31,7 @@ function AppPhoneNumberInput({
   onSubmitEditing,
   returnKeyType = "go",
   isDarkKeybord = false,
-  countryCode = "",
+  countryCode = "TN",
   setCountryCode,
   countryShortName , 
   setCountryShortName

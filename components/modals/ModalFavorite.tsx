@@ -8,13 +8,12 @@ import {
   pizzaCompositionData,
 } from "../../utils";
 import { useSelector, useStore } from "react-redux";
-import CloseIcon from "react-native-vector-icons/AntDesign";
+import BackIcon from "react-native-vector-icons/Ionicons";
 
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
 import { NavigationContext } from "@react-navigation/native";
-import { Modal } from "react-native";
 import DefaultPizzaCommande from "../PizzaCards/DefaultPizzaCommande";
 
 interface props {
@@ -57,18 +56,20 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
         <View style={[styles.container]}>
           <View style={styles.wrapper}>
             <View style={styles.header}>
-              <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
+            <Pressable
+                style={{ flex: 1, alignItems: "flex-start" }}
+                onPress={() => setModelHiddenAddress(false)}
+              >
+                <BackIcon name="arrow-back" size={24} />
+              </Pressable>
               <View style={{ flex: 1, height: 0 }}>
                 <View style={{ alignSelf: "center", height: 50 }}>
                   <AppText fontSize={18}>Favoris</AppText>
                 </View>
               </View>
-              <Pressable
-                style={{ flex: 1, alignItems: "flex-end" }}
-                onPress={() => setModelHiddenAddress(false)}
-              >
-                <CloseIcon name="close" size={24} />
-              </Pressable>
+              <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
+
+             
             </View>
           </View>
           <View style={{ height: "70%" }}>
@@ -157,7 +158,6 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                               </AppText>
                             </AppText>
                           </View>
-                         
                         </View>
                       </View>
                     </Pressable>
@@ -196,12 +196,11 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
 };
 const styles = StyleSheet.create({
   container: {
-    marginTop: "40%",
-    width: "98%",
+    marginTop: "0%",
+    width: "100%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: "90%",
-    borderRadius: 15,
+    height: "100%",
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
     backgroundColor: "white",

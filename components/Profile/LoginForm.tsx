@@ -34,10 +34,10 @@ const LoginForm = ({
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
-  const [countryCode, setCountryCode] = useState<any>(null); // Default is "TN" (Tunisia)
+  const [countryCode, setCountryCode] = useState<any>("TN"); // Default is "TN" (Tunisia)
   const [countryShortName, setCountryShortName] = useState<any>(null); // Default is "TN" (Tunisia)
 
-  console.log("XXXX KKK FFF", ENV_MODE);
+  console.log("XXXX ggg", ENV_MODE);
 
   const loginAction = async (values) => {
     console.log("ENV_MODE", ENV_MODE);

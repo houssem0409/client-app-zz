@@ -11,7 +11,6 @@ import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import AppButton from "../components/Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import ReloadIcon from "react-native-vector-icons/AntDesign";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import { Store } from "redux";
@@ -45,7 +44,7 @@ const WalletScreen = () => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token)
+    getSolde({ publicKey: publicKey }, token , setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setLoadingMoney(false);

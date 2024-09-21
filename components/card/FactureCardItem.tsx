@@ -3,6 +3,9 @@ import Pizza from "../../utils/interfaces/Pizza";
 import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
 import IngrediantFactureItem from "./IngrediantFactureItem";
+import {
+  OnepizzaZZPriceCaluculate,
+} from "../../utils";
 
 interface CPizza {
   pizza: Pizza;
@@ -53,7 +56,6 @@ const FactureCardItem = ({ pizza }: CPizza) => {
                 </AppText>
               </AppText>
             </View>
-          
           </View>
         </View>
         <AppText fontSize={14} fontWeight={400} style={{ marginLeft: 20 }}>
@@ -68,6 +70,17 @@ const FactureCardItem = ({ pizza }: CPizza) => {
         ) : (
           <></>
         )}
+      </View>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          paddingLeft: 20,
+          paddingRight: 20,
+        }}
+      >
+        <AppText>totale :</AppText>
+        <AppText>{OnepizzaZZPriceCaluculate(pizza)}</AppText>
       </View>
     </View>
   );

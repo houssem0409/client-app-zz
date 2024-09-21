@@ -52,7 +52,7 @@ const handleFetchError = (error: any): DataFromFetchType => {
     return {
       success: false,
       message: "Request timed out",
-      status: 400,
+      status: 500,
       content: {},
     };
   } else {
@@ -60,7 +60,7 @@ const handleFetchError = (error: any): DataFromFetchType => {
     return {
       success: false,
       message: "Problème de connexion !",
-      status: 400,
+      status: 500,
       content: {},
     };
   }
@@ -214,7 +214,8 @@ export const getProfileInfo = (
 
 export const getSolde = (
   data: object,
-  token: string
+  token: string,
+  setNetworkError
 ): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
     `${API}/wallet/sold`,
@@ -298,6 +299,7 @@ export const getProfile = (
     .then((response: Response) => {
       clearTimeout(timeoutId);
       console.log("gggg" , response.json());
+      
       
       return response.json();
     })

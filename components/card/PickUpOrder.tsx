@@ -241,7 +241,7 @@ const PickUpOrder = ({
             </View>
             <View style={styles.textContainer}>
               <AppText fontSize={12} fontWeight={700} color="black">
-                IMPORTER
+                À EMPORTER
               </AppText>
               <AppText fontSize={12} fontWeight={500} color="gray">
                 Bon Appetit

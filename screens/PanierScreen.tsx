@@ -161,11 +161,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const gettWalletSolde = async (): Promise<void> => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token)
+    getSolde({ publicKey: publicKey }, token , setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setScreenRedirection("RootPanierCycle");
-
           setNetworkError(true);
           return;
         }

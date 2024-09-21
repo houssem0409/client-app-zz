@@ -46,7 +46,6 @@ const ModalCancelOrder = ({
 
         if (!response?.success && response.status == 500) {
           setModalSwitch(false);
-
           setScreenRedirection("Commandes");
           setNetworkError(true);
           return;

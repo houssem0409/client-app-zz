@@ -1,5 +1,5 @@
 import { useIsFocused } from "@react-navigation/native";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { StyleSheet, View, Modal, Pressable } from "react-native";
 import { useSelector } from "react-redux";
 import AppButton from "../components/Buttons/AppButton";
@@ -20,6 +20,7 @@ import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import ModalInvoice from "../components/modals/ModalInvoice";
 import AnimatedLottieView from "lottie-react-native";
+import { AppContext } from "../utils/Theme/ThemeContext";
 interface CStatus {
   date: string;
   status: string;
@@ -36,7 +37,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     (state: Storage) => state.entities.invoiceSlice.product
   );
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
-
+  const { setNetworkError } = useContext(AppContext);
   const [LastStatus, setLastStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -56,8 +57,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     getOrderHistoryById(state?.order?.Order?.id, token).then((response) => {
       if (response.status == 500) {
         setLoading(false);
-
-        console.log("network error");
+        setNetworkError(true);
         return;
       }
       if (!response.success) {
@@ -159,18 +159,18 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
               fontSize={20}
               fontWeigth={700}
             />
-            {(LastStatus?.status.toUpperCase() !=
+            {LastStatus?.status.toUpperCase() !=
               OrderStatus.CONFIRMED.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.READY.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.PICKED.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.DELIVERED.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.TAKEN.toUpperCase() &&
-              LastStatus?.status.toUpperCase() !=
-                OrderStatus.CANCELED.toUpperCase())  ? (
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.READY.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.PICKED.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.DELIVERED.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.TAKEN.toUpperCase() &&
+            LastStatus?.status.toUpperCase() !=
+              OrderStatus.CANCELED.toUpperCase() ? (
               <Pressable onPress={cancelOrder}>
                 <AppText
                   color={themeColors.cancelOrderText}
