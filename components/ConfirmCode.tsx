@@ -17,7 +17,6 @@ import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
 
 import { Store } from "redux";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import { ENV_MODE, PHONE_NUMBER, PRIVATE, PUBLIC_KEY, TOKEN } from "@env";
 import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
