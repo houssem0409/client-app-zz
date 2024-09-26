@@ -14,6 +14,8 @@ import { NavigationContext } from "@react-navigation/native";
 
 export const VerficationCodeScreen = ({ route }: any) => {
   const { phoneNumber } = Boolean(route?.params) ? route?.params : "58621294";
+  const { countryCode } = Boolean(route?.params) ? route?.params : "58621294";
+
   const navigation: any = React.useContext(NavigationContext);
   const [errorMessage, setErrorMessage] = useState<string>("");
 
@@ -56,6 +58,7 @@ export const VerficationCodeScreen = ({ route }: any) => {
           <View style={styles.viewinput}>
             <ConfirmCode
               phoneNumber={phoneNumber}
+              countryCode={countryCode}
               setShowError={setShowError}
               setShowSuccess={setShowSuccess}
               setErrorMessage={setErrorMessage}

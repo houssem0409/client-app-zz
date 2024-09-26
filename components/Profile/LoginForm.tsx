@@ -34,31 +34,24 @@ const LoginForm = ({
   const { height } = useWindowDimensions();
   const [errorMessage, setErrorMessage] = useState("");
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
-  const [countryCode, setCountryCode] = useState<any>("TN"); // Default is "TN" (Tunisia)
-  const [countryShortName, setCountryShortName] = useState<any>(null); // Default is "TN" (Tunisia)
-
-  console.log("XXXX ggg", ENV_MODE);
+  const [countryCode, setCountryCode] = useState<any>("216"); // Default is "TN" (Tunisia)
+  const [countryShortName, setCountryShortName] = useState<any>("TN"); // Default is "TN" (Tunisia)
 
   const loginAction = async (values) => {
-    console.log("ENV_MODE", ENV_MODE);
-
     if (notificationPermission == "granted") {
       setShowLoading(true);
-      console.log("yesss", ENV_MODE);
 
       if (ENV_MODE == "DEV") {
-        console.log("yesss", ENV_MODE);
-
         setShowLoading(false);
         navigation.navigate("VerficationCode", {
           phoneNumber: values.phoneNumber,
-          countryCode: values.countryCode,
+          countryCode: `+${countryCode}`,
         });
         return;
       }
       postPhoneNumber({
         phoneNumber: parseInt(values.phoneNumber),
-        countryCode: countryCode,
+        countryCode: `+${countryCode}`,
       })
         .then((response) => {
           if (response.status == 500) {
@@ -69,7 +62,7 @@ const LoginForm = ({
             setShowLoading(false);
             navigation.navigate("VerficationCode", {
               phoneNumber: values.phoneNumber,
-              countryCode: values.countryCode,
+              countryCode: countryCode,
             });
           } else {
             setShowLoading(false);

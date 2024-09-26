@@ -31,9 +31,9 @@ function AppPhoneNumberInput({
   onSubmitEditing,
   returnKeyType = "go",
   isDarkKeybord = false,
-  countryCode = "TN",
+  countryCode = "216",
   setCountryCode,
-  countryShortName , 
+  countryShortName = "TN" , 
   setCountryShortName
 
 }: AppPhoneNumberInputProps) {
@@ -43,7 +43,7 @@ function AppPhoneNumberInput({
 
   // State to manage the selected country code
 
-  console.log(countryCode);
+  console.log("ttt",  countryCode);
 
   return (
     <PhoneInput
@@ -109,7 +109,7 @@ function AppPhoneNumberInput({
       placeholder={placeholder}
       layout="first"
       defaultValue={defaultValue}
-      defaultCode={countryCode} // Dynamically set the country code from state
+      defaultCode={countryShortName} // Dynamically set the country code from state
       disableArrowIcon={false} // Allow user to open dropdown and select country code
       onChangeText={onChangeText}
       onChangeCountry={(country) => {

@@ -44,12 +44,13 @@ const CELL_COUNT = 6;
 
 interface props {
   phoneNumber: string;
+  countryCode : any;
   setShowError: (args: boolean) => void;
   setShowSuccess: (args: boolean) => void;
   setErrorMessage: (args: string) => void;
 }
 
-const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
+const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage }: props) => {
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const [value, setValue] = useState<string>("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -213,6 +214,8 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
         console.log("error -------------", error);
       });
   };
+  console.log(typeof countryCode);
+  
 
   useEffect(() => {
     const confirmedCode = async (): Promise<void> => {
@@ -227,6 +230,7 @@ const ConfirmCode = ({ phoneNumber, setShowError, setErrorMessage }: props) => {
         validateOtpWithDeviceToken({
           otp: value,
           phoneNumber: phoneNumber,
+          countryCode:`+${countryCode}`,
           deviceToken: myDeviceToken,
         })
           .then(async (response) => {
