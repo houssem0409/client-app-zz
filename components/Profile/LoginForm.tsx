@@ -37,6 +37,7 @@ const LoginForm = ({
   const [countryCode, setCountryCode] = useState<any>("216"); // Default is "TN" (Tunisia)
   const [countryShortName, setCountryShortName] = useState<any>("TN"); // Default is "TN" (Tunisia)
 
+  
   const loginAction = async (values) => {
     if (notificationPermission == "granted") {
       setShowLoading(true);
@@ -84,7 +85,7 @@ const LoginForm = ({
   };
 
   const handlePress = () => {
-    const url = "https://pizzaie.com/privacy-policy"; // Replace with your desired URL
+    const url = "https://pizzaie.com/privacy-policy"; 
     Linking.openURL(url).catch((err) =>
       console.error("Failed to open URL: ", err)
     );

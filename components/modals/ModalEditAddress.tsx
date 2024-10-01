@@ -59,9 +59,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           setLoading(false);
           return;
         }
-        if (response.success) {
-          if (response.content.addresses) {
-            setListAddresses(response.content.addresses);
+        if (response?.success) {
+          if (Array.isArray(response?.content?.addresses)) {
+            setListAddresses(response?.content?.addresses);
           } else {
             setListAddresses([]);
           }

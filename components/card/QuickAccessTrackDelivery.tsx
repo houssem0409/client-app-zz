@@ -58,9 +58,13 @@ const QuickAccessTrackDelivery = ({
     } catch (error) {
       console.log("errorrrr ---------------", error);
     } finally {
-      navigation.navigate("TrackingScreen", {
-        params: { fromWhere: "Home" },
-      });
+      navigation.navigate(
+        "Commandes",
+        { screen: "TrackingScreen" },
+        {
+          params: { fromWhere: "Home" },
+        }
+      );
     }
   };
   return (
@@ -72,7 +76,6 @@ const QuickAccessTrackDelivery = ({
         styles.quickAccessDeliveryWrapper,
       ]}
       onPress={() => trackOrder()}
-      
     >
       <View style={styles.quickAccessWrapperHeader}>
         <AppText
@@ -86,7 +89,6 @@ const QuickAccessTrackDelivery = ({
           <Pressable
             style={{ flexDirection: "row", marginRight: 10 }}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Augmente la zone cliquable
-
             onPress={() => {
               setShowModalInvoice(true);
             }}

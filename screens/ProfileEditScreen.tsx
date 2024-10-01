@@ -223,15 +223,15 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                                   alignSelf: "center",
                                 }}
                               >
-                                {/* <AppTextInput
+                                <AppTextInput
                                   testID="email-test-id"
                                   textAlignVertical="center"
                                   placeholder="Email"
                                   inputStyle={styles.textinput}
                                   onChangeText={handleChange("email")}
                                   onBlur={() => handleBlur("email")}
-                                  value={values.email}
-                                /> */}
+                                  value={values?.email}
+                                />
                               </View>
                               <Pressable
                                 style={{ width: "10%" }}

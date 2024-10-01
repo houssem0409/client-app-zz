@@ -57,8 +57,6 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     if (phoneNumber) {
       getProfileInfo(phoneNumber, token)
         .then((response: any) => {
-          console.log("res", response);
-
           if (response.status == 500) {
             setNetworkError(true);
             return;

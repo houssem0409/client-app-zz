@@ -96,7 +96,7 @@
     "redux-subscriber": "^1.1.0",
     "socket.io-client": "^4.6.1",
     "typescript": "^5.5.4",
-    "yup": "^0.32.11"
+    "yup": "^1.4.0"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
