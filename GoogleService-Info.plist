@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.imaxeam01.pizzaappmobileclient</string>
+	<string>com.imaxeam01.pizzaieClient</string>
 	<key>PROJECT_ID</key>
 	<string>pizzai-edbc9</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:383593695669:ios:c2c9c09a1abfadea5931fc</string>
+	<string>1:383593695669:ios:2df89eca263c89635931fc</string>
 </dict>
 </plist>

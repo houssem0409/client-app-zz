@@ -28,7 +28,7 @@ module.exports = {
     assetBundlePatterns: ["**/*"],
     ios: {
       supportsTablet: true,
-      bundleIdentifier: "com.imaxeam01.pizzaappmobileclient",
+      bundleIdentifier: "com.imaxeam01.pizzaieClient",
       jsEngine: "jsc",
       googleServicesFile: "./GoogleService-Info.plist",
     },

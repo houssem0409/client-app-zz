@@ -57,9 +57,8 @@ export default function App() {
     appId: "1:383593695669:web:1cd3e853a497b0145931fc",
     measurementId: "G-YRX2BBHVYP",
   };
-  
-  useEffect(() => {
 
+  useEffect(() => {
     initializeApp(firebaseConfig);
 
     if (appStore) {
@@ -74,7 +73,7 @@ export default function App() {
   React.useEffect(() => {
     const getInitialRoute = async () => {
       const token = await getFromSecureStorage("token");
-
+      console.log(await Notifications.getDevicePushTokenAsync());
       getMyStatus().then((res) => {
         if (res != null) {
           if (res.toUpperCase() == "VALID") {
