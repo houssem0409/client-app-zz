@@ -121,7 +121,7 @@ export default function PublicKeyQrCodeScanner({
           <AppText>Please make sure to give permission to camera</AppText>
         </View>
       )}
-      {scanned && (
+      {true && (
         <>
           <View style={styles.bottomIconsContainer}>
             <View style={styles.boxStyle} />
@@ -132,6 +132,7 @@ export default function PublicKeyQrCodeScanner({
                   setPublicKey(receiverPublicKey);
                 }}
               >
+                {/* Valider */}
                 <AnimatedLottieView
                   autoSize={true}
                   autoPlay
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
   },
   cameraContainer: {
     width: phoneWidth,
-    height: "100%",
+    height: "90%",
     justifyContent: "center",
   },
   bottomIconsContainer: {

@@ -34,7 +34,6 @@ const ModePayementCard = ({
   const walletPay = () => {
     setModePayement(false);
   };
-console.log(totalPrice(state, deliveryDistance) , sold);
 
   return (
     <View>

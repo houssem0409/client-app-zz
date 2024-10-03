@@ -161,7 +161,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const gettWalletSolde = async (): Promise<void> => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token , setNetworkError)
+    getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setScreenRedirection("RootPanierCycle");
@@ -233,7 +233,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         }
       } else {
         if (!modePayement) {
-          if ( Number( totalPricePickup(stateProducts)) > sold.toFixed(3)) {
+          if (Number(totalPricePickup(stateProducts)) > sold.toFixed(3)) {
             return;
           } else {
             setValidPayement(true);
@@ -565,8 +565,8 @@ const styles = StyleSheet.create({
   },
   animationLoading: {
     alignSelf: "center",
-    width: "100%",
-    height: "50%",
+    width: "45%",
     justifyContent: "center",
+    marginTop: "25%",
   },
 });

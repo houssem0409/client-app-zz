@@ -97,6 +97,8 @@ function FlotedBasket({
             style={styles.basketPress}
             onPress={() => navigation.navigate("RootTabPanierCycleHome")}
           >
+            {/* Valider */}
+
             <AnimatedLottieView
               source={require("./../assets/lottie-animations/pickup-order")}
               autoPlay

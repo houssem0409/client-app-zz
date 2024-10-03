@@ -5,7 +5,8 @@ import AnimatedLottieView from "lottie-react-native";
 
 const SplashScreenComponent = ({ setAppReady }: any) => {
   return (
-    <View style={{ flex: 1  , backgroundColor : "white"}}>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
+      {/* valider */}
       <AnimatedLottieView
         source={require("./../assets/lottie-animations/SpalshScreenAnimation.json")}
         autoPlay
@@ -20,10 +21,9 @@ const SplashScreenComponent = ({ setAppReady }: any) => {
           setAppReady(true);
         }}
         speed={1}
-        
       />
     </View>
   );
-}
+};
 
 export default SplashScreenComponent;

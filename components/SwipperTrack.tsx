@@ -110,12 +110,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 16,
     justifyContent: "center",
+    alignItems: "center",
   },
   loadingAnimation: {
-    alignSelf: "center",
-    width: "100%",
-    height: "50%",
-    justifyContent: "center",
+    width: "20%",
   },
 });
 

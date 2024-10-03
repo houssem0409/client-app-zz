@@ -5,7 +5,6 @@ const animationImagesSlice = {
   reducers: {
     setAnimationImages: (state, action) => {
       const { toppingName, uris, urls, imageIconUrl } = action.payload;
-      // console.log("action" , action.payload);
 
       // Check if the toppingName already exists in the array
       const existingImageIndex = state.animationImages.findIndex(

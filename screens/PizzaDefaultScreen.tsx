@@ -12,7 +12,6 @@ import { useIsFocused } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import * as FileSystem from "expo-file-system";
-import Constants from "expo-constants";
 import RNFS from "react-native-fs";
 
 import ModalSwitch from "../components/modals/ModalSwitch";
@@ -36,6 +35,7 @@ import ExtraCatalogue from "../components/card/ExtraCatalogue";
 import { getExtraCatalogue } from "../services/Extra.service";
 import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
+import envconf from "../envConf";
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
@@ -149,7 +149,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
         await ImagesPizzaDownload(); // Wait for images to download
       }
-
     } catch (error) {
       console.log("error", error);
     }
@@ -164,7 +163,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       }
 
       const cachePromises = response.content.map(async (pizza) => {
-        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
+        const fullUrl = `${envconf?.SERVER_URL}/photos/download${pizza?.url}`;
         const cachePath = `${RNFS.CachesDirectoryPath}/${fullUrl
           .split("/")
           .pop()}`;
@@ -221,7 +220,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       let pizzasArray = [];
 
       for (const pizza of response.content) {
-        const fullUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/photos/download${pizza?.url}`;
+        const fullUrl = `${envconf?.SERVER_URL}/photos/download${pizza?.url}`;
 
         pizzasArray.push({
           url: fullUrl,
@@ -315,7 +314,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   /*************************************************/
 
   const ImagesAnimationDownload = () => {
-
     getAllIngredientsUrls()
       .then((response) => {
         if (response?.status === 500) {
@@ -340,16 +338,16 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             let urlImages = { toppingName: urisArray.topping, urls: [] };
 
             // Get the IconUrl for this topping
-            imageIconUrl = `${Constants.expoConfig?.extra?.SERVER_URL}/download${urisArray.IconUrl}`;
+            imageIconUrl = `${envconf?.SERVER_URL}/download${urisArray.IconUrl}`;
 
             if (urisArray.topping === "Moule") {
               urisArray?.urls.map((url) => {
-                const urlImage = `${Constants.expoConfig?.extra?.SERVER_URL}/download${url}`;
+                const urlImage = `${envconf?.SERVER_URL}/download${url}`;
                 urlImages?.urls?.push(urlImage);
               });
             } else {
               urisArray?.urls.map((url) => {
-                const urlImage = `${Constants.expoConfig?.extra?.SERVER_URL}/download${url}`;
+                const urlImage = `${envconf?.SERVER_URL}/download${url}`;
                 urlImages?.urls?.push(urlImage, urlImage, urlImage);
               });
             }
@@ -428,7 +426,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token , setNetworkError)
+    getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setScreenRedirection("Home");
@@ -480,7 +478,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const cataloguePizza = useSelector(
     (state: Storage) => state?.entities?.pizzaCatalogueSlice?.pizzas
   );
-  
+
   const doGetIncommingOrders = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -660,11 +658,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   <AnimatedLottieView
                     source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
                     autoPlay
-                    loop={false}
+                    loop={true}
                     style={{
                       alignSelf: "center",
                       width: "100%",
-                      height: "90%",
                       justifyContent: "center",
                     }}
                   />
@@ -686,9 +683,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     autoPlay
                     loop
                     style={[
-                      extraState.length > 0
-                        ? { height: "90%" }
-                        : { height: "90%" },
                       {
                         alignSelf: "center",
                         width: "100%",

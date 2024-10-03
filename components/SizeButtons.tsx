@@ -29,6 +29,7 @@ const SizeButtons = ({
     <View>
       {LoadSmall ? (
         <View style={styles.sizesView}>
+          {/* Valider */}
           <AnimatedLottieView
             source={require("./../assets/lottie-animations/LoadingAnimation.json")}
             autoPlay
@@ -86,7 +87,7 @@ const SizeButtons = ({
                   fontWeight={pizzaPriceSize.size == "Small" ? 700 : 400}
                   style={styles.sizeText}
                 >
-                  3 
+                  3
                 </AppText>
               </View>
             </Pressable>
@@ -134,14 +135,14 @@ const SizeButtons = ({
                 fontWeight={pizzaPriceSize.size == "Medium" ? 700 : 400}
                 style={styles.sizeText}
               >
-                4 
+                4
               </AppText>
             </View>
           </Pressable>
           {!settings.pizzasLargeAndSmall ? (
             <View style={[styles.btnSizeSmall]}>
               <CommingSoonBox size={"large"} />
-              </View>
+            </View>
           ) : (
             <Pressable
               testID="btn-pizza-size-40-test-id"
@@ -186,7 +187,7 @@ const SizeButtons = ({
                   style={styles.sizeText}
                   fontWeight={pizzaPriceSize.size == "Large" ? 700 : 400}
                 >
-                  5 
+                  5
                 </AppText>
               </View>
             </Pressable>

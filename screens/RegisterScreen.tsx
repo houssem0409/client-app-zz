@@ -123,8 +123,6 @@ function RegisterScreen(): React.ReactElement {
                   email: "",
                 }}
                 onSubmit={async (values) => {
-                  console.log(values);
-
                   const phone = await getFromSecureStorage("phoneNumber");
                   doAddProfileInfo({
                     phoneNumber: phone,
@@ -397,8 +395,7 @@ const styles = StyleSheet.create({
   },
   animation: {
     alignSelf: "center",
-    width: "50%",
-    height: "60%",
+    width: "20%",
     justifyContent: "center",
     alignItems: "center",
   },

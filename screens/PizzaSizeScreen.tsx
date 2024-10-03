@@ -40,8 +40,14 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   const [smallPizza, setSmallPizza] = useState<Pizza>();
   const [mediumPizza, setMediumPizza] = useState<Pizza>();
   const [largePizza, setLargePizza] = useState<Pizza>();
-  const { sellingType, networkError, setNetworkError, setScreenRedirection , modalSwitch, setModalSwitch } =
-    React.useContext(AppContext) as AppContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    modalSwitch,
+    setModalSwitch,
+  } = React.useContext(AppContext) as AppContextType;
   const [LoadSmall, setLoadSmall] = useState(false);
 
   const state = useSelector(
@@ -449,8 +455,9 @@ const styles = StyleSheet.create({
   loadingStyle: {
     alignSelf: "center",
     width: "100%",
-    height: "70%",
     justifyContent: "center",
+    alignItems: "center",
+    marginTop: "15%",
   },
   breadContainer: {
     justifyContent: "center",

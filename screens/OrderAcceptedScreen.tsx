@@ -315,9 +315,9 @@ const styles = StyleSheet.create({
   },
   animationStyle: {
     alignSelf: "center",
-    width: "100%",
-    height: "80%",
+    width: "80%",
     justifyContent: "center",
+    marginTop: "20%",
   },
   hightContainer: {
     flex: 1,

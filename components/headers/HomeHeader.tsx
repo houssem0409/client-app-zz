@@ -17,9 +17,7 @@ import { getSolde } from "../../services/User.service";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
-import { number } from "yup";
 import { convertToShortNumber } from "../../utils";
-import ToggleMode from "../ToggleOrderMode/ToggleMode";
 
 interface props {
   showTotal: boolean;
@@ -92,7 +90,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token , setNetworkError)
+    getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setLoadingMoney(false);
@@ -144,6 +142,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
               <View style={styles.moneyWrapper}>
                 {loadingMoney ? (
                   <View style={styles.card}>
+                    {/* valider */}
                     <AnimatedLottieView
                       source={require("./../../assets/lottie-animations/WalletMoneyLoad.json")}
                       autoPlay
@@ -178,7 +177,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                           </AppText>
                         )}
                       </AppText>
-                     
                     </View>
                     <View style={styles.walletIconWrapper}>
                       <IconWallet name="wallet" size={24} />
@@ -460,7 +458,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                             </AppText>
                           )}
                         </AppText>
-                        
                       </View>
                       <View
                         style={{

@@ -152,8 +152,6 @@ export function totalPricePickup(ProductListState: Pizza[]) {
   return total.toFixed(3);
 }
 export function OnepizzaPriceCaluculate(prod: any) {
-  console.log("prod",prod);
-  
   if (!prod.ingrediant) {
     return 0;
   }
@@ -553,7 +551,6 @@ export const deliveryFeesCalculate = (distanceToStore: number) => {
   }
 };
 
-
 export const showCancelButton = (LastStatus) => {
   if (
     LastStatus?.status.toUpperCase() != OrderStatus.CONFIRMED.toUpperCase() &&
@@ -677,7 +674,6 @@ export function getTheNearestStore(stores, addressStore, stateLocation): any {
 }
 
 export const doGetLocationAndUpdateStore = async (store) => {
-
   try {
     const res = await getLocation();
     if (res) {

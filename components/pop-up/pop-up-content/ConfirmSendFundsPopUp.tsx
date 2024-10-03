@@ -65,7 +65,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               </AppText>
             )}
           </AppText>
-  
         </View>
       </View>
       <View style={styles.totalFundsContainer}>
@@ -90,7 +89,6 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
               </AppText>
             )}
           </AppText>
-   
         </View>
       </View>
 
@@ -109,50 +107,62 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           justifyContent: "space-between",
         }}
       >
-        <Pressable
-          onPress={props.hideConfirmPopUp}
-          style={{
-            width: "45%",
-            backgroundColor: "#F0F0F0",
-            justifyContent: "center",
-            borderRadius: 9,
-          }}
-        >
-          <AppText style={{ alignSelf: "center", textAlign: "center" }}>
-            Refuser
-          </AppText>
-        </Pressable>
         {loading ? (
-          <View>
+          <View
+            style={{
+              flex: 1,
+            }}
+          >
             <LottieView
               source={require("./../../../assets/lottie-animations/LoadingAnimation.json")}
               autoPlay
               loop
-              style={{ alignSelf: "center", height: 40, width: 40 }}
+              style={{
+                alignSelf: "center",
+                height: 40,
+                width: 40,
+                marginHorizontal: 3,
+              }}
             />
           </View>
         ) : (
-          <Pressable
-            onPress={() =>
-              sendFunds({
-                note: props.values.note,
-                navigation,
-                receiverPublicKey: props.values.storeAddress,
-                amount: parseFloat(props.values.fundsToTransfer),
-                setLoading: setLoading,
-              })
-            }
-            style={{
-              width: "45%",
-              backgroundColor: themeColors.yellowGold,
-              justifyContent: "center",
-              borderRadius: 9,
-            }}
-          >
-            <AppText style={{ alignSelf: "center", textAlign: "center" }}>
-              Accepter
-            </AppText>
-          </Pressable>
+          <>
+            <Pressable
+              onPress={props.hideConfirmPopUp}
+              style={{
+                width: "45%",
+                backgroundColor: "#F0F0F0",
+                justifyContent: "center",
+                borderRadius: 9,
+              }}
+            >
+              <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+                Refuser
+              </AppText>
+            </Pressable>
+
+            <Pressable
+              onPress={() =>
+                sendFunds({
+                  note: props.values.note,
+                  navigation,
+                  receiverPublicKey: props.values.storeAddress,
+                  amount: parseFloat(props.values.fundsToTransfer),
+                  setLoading: setLoading,
+                })
+              }
+              style={{
+                width: "45%",
+                backgroundColor: themeColors.yellowGold,
+                justifyContent: "center",
+                borderRadius: 9,
+              }}
+            >
+              <AppText style={{ alignSelf: "center", textAlign: "center" }}>
+                Accepter
+              </AppText>
+            </Pressable>
+          </>
         )}
       </View>
     </KeyboardAvoidingView>

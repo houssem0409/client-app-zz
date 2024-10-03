@@ -79,7 +79,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                 style={styles.ContactWrapper}
               >
                 {loadingCancel ? (
-                  <>
+                  <View style={styles.cancelBtnWrapper}>
                     <AnimatedLottieView
                       source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                       autoPlay
@@ -87,7 +87,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                       style={styles.animationLoadingStyle}
                       speed={3}
                     />
-                  </>
+                  </View>
                 ) : (
                   <View style={styles.cancelBtnWrapper}>
                     {showCancelButton(LastStatus) ? (
@@ -133,7 +133,6 @@ export const OrderTrackingScreen = (): React.ReactElement => {
             setSuccess={setSuccess}
             setSuccessMessage={setSuccessMessage}
             setLastStatus={setLastStatus}
-      
           />
         </Modal>
       </View>
@@ -255,8 +254,7 @@ const styles = StyleSheet.create({
   },
   animationLoadingStyle: {
     alignSelf: "center",
-    width: "50%",
-    height: "50%",
+    width: "15%",
     justifyContent: "center",
   },
   cancelBtnWrapper: {

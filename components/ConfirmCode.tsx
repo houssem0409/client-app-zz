@@ -18,10 +18,11 @@ import { useStore } from "react-redux";
 
 import { Store } from "redux";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import { ENV_MODE, PHONE_NUMBER, PRIVATE, PUBLIC_KEY, TOKEN } from "@env";
+
 import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
 import * as Notifications from "expo-notifications";
 import { initializeApp } from "firebase/app";
+import envconf from "../envConf";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
@@ -44,13 +45,18 @@ const CELL_COUNT = 6;
 
 interface props {
   phoneNumber: string;
-  countryCode : any;
+  countryCode: any;
   setShowError: (args: boolean) => void;
   setShowSuccess: (args: boolean) => void;
   setErrorMessage: (args: string) => void;
 }
 
-const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage }: props) => {
+const ConfirmCode = ({
+  phoneNumber,
+  countryCode,
+  setShowError,
+  setErrorMessage,
+}: props) => {
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const [value, setValue] = useState<string>("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -73,6 +79,7 @@ const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage 
     try {
       const { status: existingStatus } =
         await Notifications.getPermissionsAsync();
+
       let finalStatus = existingStatus;
 
       if (existingStatus !== "granted") {
@@ -87,11 +94,14 @@ const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage 
           shouldSetBadge: false,
         }),
       });
+
       const deviceToken =
         finalStatus === "granted"
           ? (await Notifications.getDevicePushTokenAsync()).data
           : "";
+
       setMyDeviceToken(deviceToken);
+
       return { deviceToken };
     } catch (error) {
       console.log("error ---------", error);
@@ -122,23 +132,23 @@ const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage 
               return;
             }
             if (response.success) {
-              if (ENV_MODE == "DEV") {
+              if (envconf?.ENV_MODE == "DEV") {
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.PHONE_NUMBER,
-                  PHONE_NUMBER
+                  envconf?.PHONE_NUMBER
                 );
 
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.PUBLIC_KEY,
-                  PUBLIC_KEY
+                  envconf?.PUBLIC_KEY
                 );
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.PRIVATE_KEY,
-                  PRIVATE
+                  envconf?.PRIVATE_KEY
                 );
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.TOKEN,
-                  TOKEN
+                  envconf?.TOKEN
                 );
                 try {
                   store.dispatch({
@@ -214,13 +224,12 @@ const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage 
       });
   };
   console.log(typeof countryCode);
-  
 
   useEffect(() => {
     const confirmedCode = async (): Promise<void> => {
       if (value.length > 5) {
         setShowLoading(true);
-        if (ENV_MODE == "DEV") {
+        if (envconf?.ENV_MODE == "DEV") {
           setValue("");
           actionNotif("58621294", true, true);
           return;
@@ -229,7 +238,7 @@ const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage 
         validateOtpWithDeviceToken({
           otp: value,
           phoneNumber: phoneNumber,
-          countryCode:`+${countryCode}`,
+          countryCode: `+${countryCode}`,
           deviceToken: myDeviceToken,
         })
           .then(async (response) => {
@@ -403,7 +412,7 @@ const ConfirmCode = ({ phoneNumber, countryCode , setShowError, setErrorMessage 
 };
 
 const styles = StyleSheet.create({
-  root: { flex: 1, padding: 20 },
+  root: { flex: 1, margin: 20 },
   codeFieldRoot: { marginTop: 20 },
   cell: {
     width: 45,

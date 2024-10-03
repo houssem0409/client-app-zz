@@ -88,7 +88,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
   };
 
-  const boxWidth = 140; 
+  const boxWidth = 140;
 
   return (
     <GestureScrollView
@@ -110,8 +110,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
             loop
             style={{
               alignSelf: "center",
-              width: "100%",
-              height: "50%",
+              width: "35%",
               justifyContent: "center",
             }}
             speed={3}

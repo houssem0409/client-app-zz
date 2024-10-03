@@ -89,10 +89,7 @@ const styles = StyleSheet.create({
     paddingVertical: 60,
   },
   animation: {
-    alignSelf: "center",
-    width: "100%",
-    height: "80%",
-    justifyContent: "center",
+    width: "80%",
   },
 });
 

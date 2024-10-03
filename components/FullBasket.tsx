@@ -46,9 +46,7 @@ const FullBasket = ({
   const activeStores = useSelector(
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
-  console.log(totalPricePickup(stateProducts)  , sold);
-  
-  
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -151,6 +149,7 @@ const FullBasket = ({
               }}
             >
               {loadingPayement ? (
+                // valider
                 <AnimatedLottieView
                   source={require("./../assets/lottie-animations/LoadingAnimation.json")}
                   autoPlay

@@ -251,6 +251,7 @@ const ModalPayementPermission = ({
               </Pressable>
             )}
             {loading ? (
+              // valider
               <AnimatedLottieView
                 source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
                 autoPlay

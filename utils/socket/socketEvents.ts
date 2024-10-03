@@ -1,8 +1,6 @@
 import socket from "./socket";
 
 export function onSocketConnect() {
-  console.log(socket);
-  
   socket.on("connect", () => {
     console.log("Socket Connected =======================>", socket.id);
   });

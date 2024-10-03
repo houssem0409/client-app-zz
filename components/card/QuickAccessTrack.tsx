@@ -102,7 +102,7 @@ const QuickAccessTrack = ({
         }
       })
       .catch((error) => {
-        console.log("error ---------" ,error);
+        console.log("error ---------", error);
       });
   };
   const isFocused = useIsFocused();
@@ -133,7 +133,6 @@ const QuickAccessTrack = ({
     }
   }, [isFocused]);
   const orderr = { order: { Order: order, Orderline: order.orderLine[0] } };
-  
 
   const renderedJSX = useMemo(() => {
     return (
@@ -236,8 +235,7 @@ const styles = StyleSheet.create({
   },
   animation: {
     alignSelf: "center",
-    width: "100%",
-    height: "50%",
+    width: "15%",
     justifyContent: "center",
   },
 });

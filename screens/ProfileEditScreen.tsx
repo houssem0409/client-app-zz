@@ -290,29 +290,31 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                           style={styles.animation}
                         />
                       ) : (
-                        <AppButton
-                          testID="submit-button-test-id"
-                          onPress={() => handleSubmit()}
-                          title={"Sauvegarder"}
-                          color={themeColors.primaryColor}
-                          textColor={themeColors.whiteColor}
-                          fontSize={16}
-                          fontWeigth="700"
-                          style={styles.sauvegardecontainer}
-                          width="49%"
-                        />
+                        <>
+                          <AppButton
+                            testID="submit-button-test-id"
+                            onPress={() => handleSubmit()}
+                            title={"Sauvegarder"}
+                            color={themeColors.primaryColor}
+                            textColor={themeColors.whiteColor}
+                            fontSize={16}
+                            fontWeigth="700"
+                            style={styles.sauvegardecontainer}
+                            width="49%"
+                          />
+                          <AppButton
+                            testID="submit-button-test-id"
+                            onPress={() => navigation.goBack()}
+                            title={"Annuler"}
+                            color={themeColors.primaryColor}
+                            textColor="#FF8686"
+                            fontSize={14}
+                            fontWeigth="500"
+                            style={styles.cancelcontainer}
+                            width="49%"
+                          />
+                        </>
                       )}
-                      <AppButton
-                        testID="submit-button-test-id"
-                        onPress={() => navigation.goBack()}
-                        title={"Annuler"}
-                        color={themeColors.primaryColor}
-                        textColor="#FF8686"
-                        fontSize={14}
-                        fontWeigth="500"
-                        style={styles.cancelcontainer}
-                        width="49%"
-                      />
                     </View>
                   </KeyboardAwareScrollView>
                 )}
@@ -425,8 +427,7 @@ const styles = StyleSheet.create({
   },
   animation: {
     alignSelf: "center",
-    width: "50%",
-    height: "50%",
+    width: "25%",
     justifyContent: "center",
     alignItems: "center",
   },

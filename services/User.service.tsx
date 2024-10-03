@@ -227,7 +227,7 @@ export const getSolde = (
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
-      
+
       return response.json();
     })
     .catch(handleFetchError);
@@ -285,9 +285,7 @@ export const validateOtpWithDeviceToken = (
     .catch(handleFetchError);
 };
 
-export const getProfile = (
-  phoneNumber: any
-): Promise<DataFromFetchType> => {
+export const getProfile = (phoneNumber: any): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
     `${API}/Client/${phoneNumber}`,
     "GET",
@@ -298,9 +296,7 @@ export const getProfile = (
   return fetch(url, request)
     .then((response: Response) => {
       clearTimeout(timeoutId);
-      console.log("gggg" , response.json());
-      
-      
+
       return response.json();
     })
     .catch(handleFetchError);

@@ -97,7 +97,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
             </AppText>
           </View>
           <Pressable
-          disabled={loading}
+            disabled={loading}
             onPress={() => navigation.navigate("ProfileEdit", profileInfo)}
             style={styles.editWrapper}
           >
@@ -256,9 +256,9 @@ const styles = StyleSheet.create({
   },
   loadingStyle: {
     alignSelf: "center",
-    width: "100%",
-    height: "50%",
+    width: "60%",
     justifyContent: "center",
+    marginTop: "25%",
   },
   horizontaleLine: {
     width: "100%",

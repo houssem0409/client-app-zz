@@ -69,7 +69,8 @@ const MainIngredientCard = ({
         if (response?.success) {
           setIcon(response?.content?.icon);
         }
-      }).catch((error) => {
+      })
+      .catch((error) => {
         console.log(error);
       });
   };
@@ -106,6 +107,7 @@ const MainIngredientCard = ({
         <View style={styles.wrapper}>
           {loadingImage && (
             <View style={styles.loadingImageContainer}>
+              {/* valider */}
               <AnimatedLottieView
                 source={require("./../../assets/lottie-animations/bolVideAnimation.json")}
                 autoPlay

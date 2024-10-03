@@ -187,9 +187,9 @@ const styles = StyleSheet.create({
   },
   animationLoadStyle: {
     alignSelf: "center",
-    width: "50%",
-    height: "40%",
+    width: "20%",
     justifyContent: "center",
+    paddingBottom: 20,
   },
 });
 

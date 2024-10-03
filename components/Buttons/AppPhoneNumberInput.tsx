@@ -33,17 +33,12 @@ function AppPhoneNumberInput({
   isDarkKeybord = false,
   countryCode = "216",
   setCountryCode,
-  countryShortName = "TN" , 
-  setCountryShortName
-
+  countryShortName = "TN",
+  setCountryShortName,
 }: AppPhoneNumberInputProps) {
   const [textInputColor, updateTextInputColor] = useState({
     selected: false,
   });
-
-  // State to manage the selected country code
-
-  console.log("ttt",  countryCode);
 
   return (
     <PhoneInput
@@ -115,7 +110,7 @@ function AppPhoneNumberInput({
       onChangeCountry={(country) => {
         // Update the countryCode when user selects a new country
         setCountryCode(country.callingCode[0]);
-        setCountryShortName(country.cca2)
+        setCountryShortName(country.cca2);
       }}
     />
   );

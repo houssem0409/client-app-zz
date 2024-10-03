@@ -108,6 +108,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
         <View style={styles.wrapper}>
           {loadingImage && (
             <View style={styles.loadingImageContainer}>
+              {/* valider  */}
               <AnimatedLottieView
                 source={require("./../../assets/lottie-animations/bolVideAnimation.json")}
                 autoPlay

@@ -13,6 +13,7 @@ const BlockedBasket = ({ navigation }: any) => {
           Votre compte est bloquéee{" "}
         </AppText>
         <View style={styles.animationWrapper}>
+          {/* Valider */}
           <LottieView
             source={require("./../assets/lottie-animations/blocked.json")}
             autoPlay

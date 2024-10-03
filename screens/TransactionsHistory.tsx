@@ -120,8 +120,6 @@ const TransactionsHistory = (): JSX.Element => {
                   : walletSold}
               </AppText>
             )}
-
-         
           </View>
         </View>
       </SafeAreaView>
@@ -192,7 +190,6 @@ const TransactionsHistory = (): JSX.Element => {
                       >
                         .{item?.Amount?.toString()?.split(".")?.[1]}
                       </AppText>
-                   
                     </View>
                   </View>
 
@@ -303,14 +300,14 @@ const styles = StyleSheet.create({
   loadingStyle: {
     alignSelf: "center",
     width: "50%",
-    height: "60%",
     justifyContent: "center",
     alignItems: "center",
+    marginTop: "25%",
   },
   emptyAnimation: {
     alignSelf: "center",
     width: "100%",
-    height: "70%",
     justifyContent: "center",
+    marginTop: "15%",
   },
 });

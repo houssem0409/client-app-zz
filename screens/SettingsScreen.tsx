@@ -33,8 +33,6 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     );
   };
   const handlePressSite = () => {
-    console.log("yesss");
-
     const url = "https://pizzaie.com"; // Replace with your desired URL
     Linking.openURL(url).catch((err) =>
       console.error("Failed to open URL: ", err)

@@ -73,7 +73,6 @@ const DefaultPizzaList = ({
   };
 
   const renderItem = ({ item }: ItemProp) => {
-
     return (
       <View style={styles.itemContainer}>
         <Item item={item} />
@@ -137,6 +136,7 @@ const DefaultPizzaList = ({
         ]}
       >
         {catalogue?.length > 0 ? (
+          // valider
           <FlatList
             showsVerticalScrollIndicator={false}
             data={catalogue}

@@ -32,7 +32,9 @@ interface CStore {
 export const PizzaStoreScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const { sellingType , modalSwitch, setModalSwitch } = React.useContext(AppContext) as AppContextType;
+  const { sellingType, modalSwitch, setModalSwitch } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
@@ -215,6 +217,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                   }
                 >
                   <View style={styles.pinAnimatedContainer}>
+                    {/* Valider/ */}
                     <AnimatedLottieView
                       source={require("./../assets/lottie-animations/PinMe.json")}
                       autoPlay

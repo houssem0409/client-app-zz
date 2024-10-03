@@ -73,7 +73,6 @@ const OrderStatusWrapperCard = ({
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(state.Order.id, token)
       .then((response) => {
-        
         if (response.status == 500) {
           setLoading(false);
           setLoad(false);
@@ -139,12 +138,23 @@ const OrderStatusWrapperCard = ({
   return (
     <>
       {loading ? (
-        <AnimatedLottieView
-          source={require("./../../assets/lottie-animations/EmptyListHistoryAnimated.json")}
-          autoPlay
-          loop
-          style={styles.animationStyle}
-        />
+        <View
+          style={{
+            alignSelf: "center",
+            justifyContent: "center",
+            alignItems: "center",
+            flex: 1,
+            height: "90%",
+            width: "90%",
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../../assets/lottie-animations/EmptyListHistoryAnimated.json")}
+            autoPlay
+            loop
+            style={styles.animationStyle}
+          />
+        </View>
       ) : (
         <View>
           {toUpper(LastStatus.status) == toUpper(OrderStatus.CANCELED) ||
@@ -176,12 +186,7 @@ const OrderStatusWrapperCard = ({
 };
 
 const styles = StyleSheet.create({
-  animationStyle: {
-    alignSelf: "center",
-    width: "100%",
-    height: "80%",
-    justifyContent: "center",
-  },
+  animationStyle: {},
 });
 
 export default OrderStatusWrapperCard;

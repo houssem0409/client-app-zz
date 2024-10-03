@@ -44,7 +44,7 @@ const WalletScreen = () => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token , setNetworkError)
+    getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setLoadingMoney(false);
@@ -89,12 +89,24 @@ const WalletScreen = () => {
         }}
       />
       {loadingMoney ? (
-        <AnimatedLottieView
-          source={require("./../assets/lottie-animations/WalletMoneyLoad.json")}
-          autoPlay
-          loop
-          style={styles.animationWalletLoad}
-        />
+        <View
+          style={{
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
+            alignContent: "center",
+            alignSelf: "center",
+            width: "100%",
+            height: "100%",
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../assets/lottie-animations/WalletMoneyLoad.json")}
+            autoPlay
+            loop
+            style={styles.animationWalletLoad}
+          />
+        </View>
       ) : (
         <>
           <View style={styles.title}>
@@ -285,10 +297,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   animationWalletLoad: {
-    alignSelf: "center",
-    justifyContent: "center",
-    height: "50%",
-    width: "50%",
+    width: "65%",
   },
 });
 

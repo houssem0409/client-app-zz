@@ -92,7 +92,6 @@ interface props {
 }
 
 const Facture = ({ order, setModalHidden }: props) => {
-  
   const printToFile = async () => {
     const { uri } = await Print.printToFileAsync({
       html: getInvoiceHtml(
@@ -102,7 +101,6 @@ const Facture = ({ order, setModalHidden }: props) => {
         order?.order?.Order?.orderNumber,
         order?.order?.Order?.id,
         order?.order?.Order
-
       ),
     });
 
@@ -189,7 +187,6 @@ const Facture = ({ order, setModalHidden }: props) => {
                             </AppText>
                           </AppText>
                         </View>
-                       
                       </View>
                     </View>
                   ))
@@ -217,7 +214,6 @@ const Facture = ({ order, setModalHidden }: props) => {
                     </AppText>
                   </AppText>
                 </View>
-               
               </View>
             </View>
           </View>
@@ -254,7 +250,6 @@ const Facture = ({ order, setModalHidden }: props) => {
                 </AppText>
               </AppText>
             </View>
-          
           </View>
         </View>
         <View

@@ -10,11 +10,12 @@ import AppPhoneNumberInput from "../Buttons/AppPhoneNumberInput";
 import AppText from "../Buttons/AppText";
 import ModalNotificationError from "../modals/ModalNotificationError";
 import { useWindowDimensions } from "react-native";
-import { ENV_MODE } from "@env";
+
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 import AnimatedLottieView from "lottie-react-native";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
+import envconf from "../../envConf";
 
 interface props {
   setShowLoading: (args: boolean) => void;
@@ -37,12 +38,11 @@ const LoginForm = ({
   const [countryCode, setCountryCode] = useState<any>("216"); // Default is "TN" (Tunisia)
   const [countryShortName, setCountryShortName] = useState<any>("TN"); // Default is "TN" (Tunisia)
 
-  
   const loginAction = async (values) => {
     if (notificationPermission == "granted") {
       setShowLoading(true);
 
-      if (ENV_MODE == "DEV") {
+      if (envconf?.ENV_MODE == "DEV") {
         setShowLoading(false);
         navigation.navigate("VerficationCode", {
           phoneNumber: values.phoneNumber,
@@ -85,7 +85,7 @@ const LoginForm = ({
   };
 
   const handlePress = () => {
-    const url = "https://pizzaie.com/privacy-policy"; 
+    const url = "https://pizzaie.com/privacy-policy";
     Linking.openURL(url).catch((err) =>
       console.error("Failed to open URL: ", err)
     );
@@ -175,17 +175,22 @@ const LoginForm = ({
                 </Pressable>
                 <View>
                   {showLoading ? (
-                    <AnimatedLottieView
-                      source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
-                      autoPlay
-                      loop
+                    <View
                       style={{
-                        alignSelf: "center",
-                        width: "100%",
-                        height: "60%",
                         justifyContent: "center",
+                        alignSelf: "center",
+                        alignContent: "center",
+                        alignItems: "center",
+                        width: "50%",
+                        height: "50%",
                       }}
-                    />
+                    >
+                      <AnimatedLottieView
+                        source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+                        autoPlay
+                        loop
+                      />
+                    </View>
                   ) : (
                     <AppButton
                       onPress={() => handleSubmit()}

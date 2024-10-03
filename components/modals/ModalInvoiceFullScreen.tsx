@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable, Platform } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import Icon from "react-native-vector-icons/FontAwesome5";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -119,7 +119,10 @@ const ModalInvoiceFullScreen = ({ order, setModalHidden }: any) => {
   return (
     <View
       testID="ModalbackgroundTouch-edit-address-test-id"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+      style={{
+        backgroundColor: "rgba(0,0,0,0.5)",
+        marginTop: Platform.OS === "android" ? 0 : 50,
+      }}
     >
       <View style={[styles.container]}>
         <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>

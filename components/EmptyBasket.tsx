@@ -20,6 +20,8 @@ const EmptyBasket = ({ navigation }: any) => {
         </AppText>
       </View>
       <View style={styles.animationWrapper}>
+        {/* Valider */}
+
         <LottieView
           source={require("./../assets/lottie-animations/Animation-boo.json")}
           autoPlay

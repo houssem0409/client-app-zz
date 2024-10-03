@@ -51,15 +51,6 @@ const ModePayementCardPickup = ({
   const showInfo = () => {
     setShowModalInfo(true);
   };
-  console.log(
-    "sold",
-    typeof sold,
-    typeof totalCoast,
-    sold,
-    "total coast",
-    totalCoast,
-    sold.toFixed(3) < totalCoast
-  );
 
   return (
     <View style={{ flex: 1 }}>

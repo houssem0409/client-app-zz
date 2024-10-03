@@ -14,7 +14,7 @@ import LoginForm from "../components/Profile/LoginForm";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import { check, PERMISSIONS, RESULTS } from "react-native-permissions";
+// import { check, PERMISSIONS, RESULTS } from "react-native-permissions";
 import * as Notifications from "expo-notifications";
 import NotificationPermission from "../components/modals/NotificationPermission";
 
@@ -71,16 +71,16 @@ function LoginScreen(): React.ReactElement {
         PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
       );
     } else if (Platform.OS === "ios") {
-      permissionStatus = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+      // permissionStatus = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
     }
 
-    if (permissionStatus === RESULTS.GRANTED) {
-      console.log("Location permission granted");
-      setCurrentStatusLocation(true);
-    } else {
-      console.log("Location permission not granted");
-      setCurrentStatusLocation(false);
-    }
+    // if (permissionStatus === RESULTS.GRANTED) {
+    //   console.log("Location permission granted");
+    //   setCurrentStatusLocation(true);
+    // } else {
+    //   console.log("Location permission not granted");
+    //   setCurrentStatusLocation(false);
+    // }
   };
 
   useEffect(() => {
