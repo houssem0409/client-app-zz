@@ -38,7 +38,7 @@ const LoginForm = ({
   const [countryCode, setCountryCode] = useState<any>("216"); // Default is "TN" (Tunisia)
   const [countryShortName, setCountryShortName] = useState<any>("TN"); // Default is "TN" (Tunisia)
 
-  const loginAction = async (values) => {
+  const loginAction = async (values: any) => {
     if (notificationPermission == "granted") {
       setShowLoading(true);
 

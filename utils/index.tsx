@@ -371,19 +371,6 @@ export const verifyPickedStatus = (pickedUp, LastStatus) => {
 };
 export const verifyDeliveredStatus = (LastStatus) => {};
 
-interface propsTrack {
-  status?: any;
-  setLastStatus: (args: object) => void;
-  setCancelled: (args: object) => void;
-  setAssignedStatus: (args: object) => void;
-  setConfirmedStatus: (args: object) => void;
-  setPickedUp: (args: object) => void;
-  setRedayStatus: (args: object) => void;
-  setNotAssignedStatus: (args: object) => void;
-  setDelivered: (args: object) => void;
-  setRejected: (args: object) => void;
-  setTaken: (args: object) => void;
-}
 export const doSetStatusTrack = (
   status,
   setLastStatus,
@@ -636,6 +623,7 @@ export const getAddressFromApi = async (
     return result;
   } catch (error) {
     console.log("error get address from map ", error);
+    throw error;
   }
 };
 
@@ -678,7 +666,7 @@ export const doGetLocationAndUpdateStore = async (store) => {
     const res = await getLocation();
     if (res) {
       const { latitude, longitude } = res.coords;
-      const nameAddress = await getAddressFromApi(latitude, longitude);
+      const nameAddress: any = await getAddressFromApi(latitude, longitude);
 
       const formattedAddress =
         nameAddress?.results?.[0]?.formatted_address?.substring(1, 45);
@@ -722,3 +710,4 @@ export const doChooseStore = (
     console.log("errorrrr ------------------------------------", error);
   }
 };
+

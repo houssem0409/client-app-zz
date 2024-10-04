@@ -1,5 +1,5 @@
 import { StatusBar } from "expo-status-bar";
-import { Linking, View } from "react-native";
+import { Alert, Linking, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
@@ -34,6 +34,7 @@ import {
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
 import * as Notifications from "expo-notifications";
+import * as Updates from "expo-updates";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
@@ -91,6 +92,35 @@ export default function App() {
     };
 
     getInitialRoute();
+  }, []);
+
+  useEffect(() => {
+    const checkForUpdate = async () => {
+      try {
+        const update = await Updates.checkForUpdateAsync();
+        if (update.isAvailable) {
+          // Prompt user to update
+          Alert.alert(
+            "Update Available",
+            "A new version of the app is available. Please update to continue.",
+            [
+              {
+                text: "Update Now",
+                onPress: async () => {
+                  await Updates.fetchUpdateAsync();
+                  await Updates.reloadAsync(); // Reload the app to apply the update
+                },
+              },
+            ]
+          );
+        }
+      } catch (error) {
+        console.error("Error checking for updates:", error);
+        
+      }
+    };
+
+    checkForUpdate();
   }, []);
 
   let [fontsLoaded] = useFonts({

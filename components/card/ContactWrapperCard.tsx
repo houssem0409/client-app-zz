@@ -15,7 +15,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
     Linking.openURL(`tel:${deliveredByNumber}`);
   };
   const handleCallStore = () => {
-    Linking.openURL(`tel:${state.Order.Store.phoneNumber}`);
+    Linking.openURL(`tel: 28207715`);
   };
 
   const state = useSelector(

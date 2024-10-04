@@ -10,7 +10,7 @@ import { distance, doChooseStore } from "../../utils";
 import { AppContext } from "../../utils/Theme/ThemeContext";
 
 interface CStore {
-  currentStore: {
+  currentStore?: {
     publicKey: string;
     store: {
       id: string;
@@ -32,8 +32,7 @@ const CardStore = ({
   setInitialRegionMap,
   setModalHiden,
   handleButtonClick,
-  inBasketChoose,
-}: any) => {
+}: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
