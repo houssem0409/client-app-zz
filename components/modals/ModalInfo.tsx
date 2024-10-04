@@ -12,7 +12,7 @@ interface props {
   title?: string;
   message?: string;
 }
-const ModalInfo = ({ setShowModal }: props) => {
+const ModalInfo = ({ setShowModal, title, message }: props) => {
   const closeModal = () => {
     setShowModal(false);
   };
@@ -47,8 +47,7 @@ const ModalInfo = ({ setShowModal }: props) => {
               fontSize={16}
               style={styles.bodyText}
             >
-              Ce mode de paiement n'est possible que pour les commandes pour
-              livraison
+              {message}
             </AppText>
           </View>
           <View style={styles.btnConfirmWrapper}>

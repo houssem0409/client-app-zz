@@ -203,7 +203,12 @@ const ModePayementCardPickup = ({
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal visible={showModalInfo} transparent={true} animationType="fade">
-          <ModalInfo setShowModal={setShowModalInfo} />
+          <ModalInfo
+            setShowModal={setShowModalInfo}
+            message={
+              " Ce mode de paiement n'est possible que pour les commandes pour livraison"
+            }
+          />
         </Modal>
       </View>
     </View>
