@@ -100,7 +100,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
                         <AppText
                           fontSize={14}
                           fontWeight={500}
-                          color="#FF8686"
+                          color={themeColors.cancelOrderText}
                           style={{ textAlign: "center" }}
                         >
                           Annuler la commande

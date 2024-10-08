@@ -372,17 +372,17 @@ export const verifyPickedStatus = (pickedUp, LastStatus) => {
 export const verifyDeliveredStatus = (LastStatus) => {};
 
 export const doSetStatusTrack = (
-  status,
-  setLastStatus,
-  setCancelled,
-  setAssignedStatus,
-  setConfirmedStatus,
-  setPickedUp,
-  setRedayStatus,
-  setNotAssignedStatus,
-  setDelivered,
-  setRejected,
-  setTaken
+  status: any,
+  setLastStatus: any,
+  setCancelled: any,
+  setAssignedStatus: any,
+  setConfirmedStatus: any,
+  setPickedUp: any,
+  setRedayStatus: any,
+  setNotAssignedStatus: any,
+  setDelivered: any,
+  setRejected: any,
+  setTaken: any
 ) => {
   if (status.length > 0) {
     setLastStatus(status.slice(-1)[0]);
@@ -586,6 +586,10 @@ export const checkLocationServices = () => {
           "Please enable location services for an optimal experience.",
           [
             {
+              text: "Cancel",
+              style: "cancel",
+            },
+            {
               text: "OK",
               onPress: () => {
                 Linking.openSettings();
@@ -601,14 +605,22 @@ export const checkLocationServices = () => {
 };
 export async function getLocation() {
   let { status } = await Location.requestForegroundPermissionsAsync();
+  console.log("status", status);
+
   if (status !== "granted") {
     console.log("Permission to access location was denied");
     checkLocationServices();
     return;
   }
-  const location = await Location.getLastKnownPositionAsync({});
+  let location = await Location.getCurrentPositionAsync({
+    accuracy: Location.Accuracy.High,
+  });
   return location;
 }
+
+///************************************************************** */
+
+/*/********************************************** */
 
 export const getAddressFromApi = async (
   latitude: number,
@@ -710,4 +722,3 @@ export const doChooseStore = (
     console.log("errorrrr ------------------------------------", error);
   }
 };
-

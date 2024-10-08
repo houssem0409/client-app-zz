@@ -23,22 +23,9 @@ import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorag
 import * as Notifications from "expo-notifications";
 import { initializeApp } from "firebase/app";
 import envconf from "../envConf";
+import { firebaseConfig } from "../config/firebaseConfig";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
 
-  authDomain: "pizzai-edbc9.firebaseapp.com",
-
-  projectId: "pizzai-edbc9",
-
-  storageBucket: "pizzai-edbc9.appspot.com",
-
-  messagingSenderId: "383593695669",
-
-  appId: "1:383593695669:web:1cd3e853a497b0145931fc",
-
-  measurementId: "G-YRX2BBHVYP",
-};
 
 initializeApp(firebaseConfig);
 const CELL_COUNT = 6;

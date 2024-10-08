@@ -74,7 +74,6 @@ export default function App() {
   React.useEffect(() => {
     const getInitialRoute = async () => {
       const token = await getFromSecureStorage("token");
-      console.log(await Notifications.getDevicePushTokenAsync());
       getMyStatus().then((res) => {
         if (res != null) {
           if (res.toUpperCase() == "VALID") {

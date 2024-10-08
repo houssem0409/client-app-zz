@@ -14,6 +14,7 @@ import AnimatedLottieView from "lottie-react-native";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
 import { useSelector } from "react-redux";
+import { themeColors } from "../utils/Theme/Colors";
 
 export const CommandesScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -150,7 +151,7 @@ export const CommandesScreen = (): React.ReactElement => {
               orderTypeView == "onTheWay"
                 ? {
                     borderWidth: 2,
-                    borderColor: "#159B7B",
+                    borderColor: themeColors.btnGreen,
                     backgroundColor: "#EEFFFB",
                   }
                 : {
@@ -174,7 +175,7 @@ export const CommandesScreen = (): React.ReactElement => {
               orderTypeView == "history"
                 ? {
                     borderWidth: 2,
-                    borderColor: "#159B7B",
+                    borderColor: themeColors.btnGreen,
                     backgroundColor: "#EEFFFB",
                   }
                 : {

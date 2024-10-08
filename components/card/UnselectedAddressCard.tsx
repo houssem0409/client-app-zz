@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     height: "100%",
-    backgroundColor: "#DBFFF6",
+    backgroundColor: themeColors.greenBgAddressSelected,
   },
 });
 

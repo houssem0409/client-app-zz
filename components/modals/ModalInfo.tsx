@@ -36,7 +36,7 @@ const ModalInfo = ({ setShowModal, title, message }: props) => {
                 name="info"
                 size={28}
                 style={{ marginRight: 5 }}
-                color="#159B7B"
+                color={themeColors.btnGreen}
               />
             </AppText>
           </View>

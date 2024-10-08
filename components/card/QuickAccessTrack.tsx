@@ -11,6 +11,7 @@ import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import ModalInvoiceFullScreen from "../modals/ModalInvoiceFullScreen";
 import QuickAccessTrackDelivery from "./QuickAccessTrackDelivery";
 import QuickAccessTrackPickup from "./QuickAccessTrackPickup";
+import { themeColors } from "../../utils/Theme/Colors";
 interface CStatus {
   date: string;
   status: string;
@@ -141,8 +142,8 @@ const QuickAccessTrack = ({
           <View
             style={[
               Boolean(delivered)
-                ? { backgroundColor: "#FEBF3F" }
-                : { backgroundColor: "#FEBF3F" },
+                ? { backgroundColor: themeColors.secondaryColor }
+                : { backgroundColor: themeColors.secondaryColor },
 
               styles.greyedOutContainer,
             ]}

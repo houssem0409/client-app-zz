@@ -18,6 +18,7 @@ import OneStepTrackImage from "./OneStepTrackImage";
 import { Store } from "redux";
 import { NavigationContext } from "@react-navigation/native";
 import { useStore } from "react-redux";
+import { themeColors } from "../../utils/Theme/Colors";
 interface CStatus {
   date: string;
   status: string;
@@ -65,8 +66,8 @@ const QuickAccessTrackPickup = ({
     <Pressable
       style={[
         toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
-          ? { backgroundColor: "#159B7B" }
-          : { backgroundColor: "#FEBF3F" },
+          ? { backgroundColor: themeColors.btnGreen }
+          : { backgroundColor: themeColors.secondaryColor },
         styles.quickAccessDeliveryWrapper,
       ]}
       onPress={() => trackOrder()}
@@ -147,7 +148,7 @@ const QuickAccessTrackPickup = ({
             color={
               toUpper(LastStatus?.status) == toUpper(OrderStatus.TAKEN)
                 ? "#20F3C1"
-                : "#159B7B"
+                : themeColors.btnGreen
             }
           />
         </View>

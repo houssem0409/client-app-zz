@@ -71,7 +71,7 @@ const ListAddress = ({
           <Pressable
             style={[
               ActuelAddress?.isActuel
-                ? { backgroundColor: "#159B7B" }
+                ? { backgroundColor: themeColors.btnGreen }
                 : { backgroundColor: "#fff" },
               styles.buttonActuals,
             ]}
@@ -88,7 +88,7 @@ const ListAddress = ({
                 (add, index) =>
                   add.isSelected && (
                     <View key={index} style={{ marginTop: 10 }}>
-                      <AppText color="#159B7B">Position sélectionnée</AppText>
+                      <AppText color={themeColors.btnGreen}>Position sélectionnée</AppText>
                       <SelectedAddressCard
                         addr={add}
                         selectedAddressSelected={selectedAddressSelected}

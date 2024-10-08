@@ -106,7 +106,7 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                   height: "100%",
                   backgroundColor: "white",
                   borderWidth: 1,
-                  borderColor: "#FEBF3F",
+                  borderColor: themeColors.secondaryColor,
                   justifyContent: "center",
                   borderRadius: 40,
                   alignItems: "center",

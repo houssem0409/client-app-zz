@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { API } from "../../config/baseApi";
 import AppText from "../Buttons/AppText";
 import FastImage from "react-native-fast-image";
+import { themeColors } from "../../utils/Theme/Colors";
 
 const getExtraItemQuantity = (extraArray, itemName) => {
   const extraItem = extraArray.find((item) => item.name === itemName);
@@ -27,7 +28,7 @@ const ExtraCard = ({ item }: any) => {
           <View style={styles.loadingImageContainer}>
             <ActivityIndicator
               size="large"
-              color="#159B7B"
+              color={themeColors.btnGreen}
               style={styles.IndicatorStyle}
             />
           </View>
@@ -52,7 +53,7 @@ const ExtraCard = ({ item }: any) => {
           </AppText>
         </View>
         <View style={styles.priceContainer}>
-          <AppText fontSize={12} fontWeight={600} color="#159B7B">
+          <AppText fontSize={12} fontWeight={600} color={themeColors.btnGreen}>
             {item?.price}
           </AppText>
         </View>
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
   quantityContainer: {
     height: 22,
     paddingHorizontal: 5,
-    backgroundColor: "#FEBF3F",
+    backgroundColor: themeColors.secondaryColor,
     position: "absolute",
     borderRadius: 4,
     right: 4,
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   IndicatorStyle: {
-    backgroundColor: "#F9F9F9",
+    backgroundColor: themeColors.MessageContentText,
     height: "100%",
     width: "100%",
   },

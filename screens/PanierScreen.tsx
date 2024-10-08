@@ -35,6 +35,9 @@ import FullBasket from "../components/FullBasket";
 import EmptyBasket from "../components/EmptyBasket";
 import BlockedBasket from "../components/BlockedBasket";
 import ModalInfo from "../components/modals/ModalInfo";
+import * as Location from "expo-location";
+import Geolocation from "react-native-geolocation-service";
+
 interface CStore {
   publicKey: string;
   store: {
@@ -133,9 +136,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       return response?.results?.[0]?.formatted_address.substring(1, 45);
     });
   };
+  
   const doGetLocation = () => {
     getLocation().then((res) => {
+      
       if (Boolean(res)) {
+        
         const nameAddress = getAddressFromCoords(
           res?.coords?.latitude,
           res?.coords?.longitude
@@ -155,6 +161,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     });
   };
+
+  
 
   const statusUser = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
@@ -194,7 +202,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     if (isFocused) {
       if (Boolean(statusUser)) {
-        doGetLocation();
+        // doGetLocation();
         gettWalletSolde();
         let { shortestDistance, closestLocation } = getTheNearestStore(
           stores,
@@ -544,7 +552,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       <Modal visible={showModalInfo} transparent={true} animationType="fade">
         <ModalInfo
           setShowModal={setShowModalInfo}
-          message={"Vous ne pouvez pas passer une commande sans pizza ! "}
+          message={"Vous ne pouvez pas passer une commande sans pizza !"}
         />
       </Modal>
     </View>

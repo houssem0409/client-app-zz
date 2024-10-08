@@ -10,6 +10,7 @@ import Pizza from "../../utils/interfaces/Pizza";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import ModalDeleteItem from "../modals/ModalDeleteItem";
 import TrashIcon from "./../../assets/TrashIcon.svg";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface CProd {
   prod: Pizza;
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
     marginVertical: 5,
   },
   btnquantity: {
-    backgroundColor: "#F6F2DD",
+    backgroundColor: themeColors.primaryGray,
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 500,
@@ -217,7 +218,7 @@ const styles = StyleSheet.create({
     height: 30,
     width: 30,
     borderRadius: 500,
-    backgroundColor: "#F6F2DD",
+    backgroundColor: themeColors.primaryGray,
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 10,

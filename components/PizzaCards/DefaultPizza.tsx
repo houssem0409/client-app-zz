@@ -3,6 +3,7 @@ import { StyleSheet, View, ActivityIndicator } from "react-native";
 import FastImage from "react-native-fast-image";
 import { useSelector } from "react-redux";
 import AppText from "../Buttons/AppText";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface Props {
   pizzaName: string;
@@ -32,10 +33,10 @@ const DefaultPizza = ({ pizzaName }: Props) => {
           <View style={styles.indicatorWrapper}>
             <ActivityIndicator
               size="large"
-              color="#159B7B"
+              color={themeColors.btnGreen}
               style={{
                 backgroundColor:
-                  pizzaName === "PZZ_Start" ? "#FFFFFF" : "#F9F9F9",
+                  pizzaName === "PZZ_Start" ? "#FFFFFF" : themeColors.MessageContentText,
                 height: "100%",
                 width: "100%",
               }}

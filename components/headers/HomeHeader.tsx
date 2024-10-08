@@ -224,7 +224,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                     <IconPhone
                       name="phone"
                       size={18}
-                      color="#159B7B"
+                      color={themeColors.btnGreen}
                       style={{ borderRadius: 10 }}
                     />
                   </View>
@@ -303,7 +303,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       style={[
                         sellingType == "delivery"
                           ? {
-                              backgroundColor: "#159B7B",
+                              backgroundColor: themeColors.btnGreen,
                             }
                           : {
                               backgroundColor: "red",
@@ -388,7 +388,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                   <AppText
                     fontSize={12}
                     fontWeight={600}
-                    color="#CC4242"
+                    color={themeColors.primaryRedColor}
                     style={{ lineHeight: 18, textAlign: "left" }}
                   >
                     Compte est bloquée
@@ -512,7 +512,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       <IconPhone
                         name="phone"
                         size={18}
-                        color="#159B7B"
+                        color={themeColors.btnGreen}
                         style={{ borderRadius: 10 }}
                       />
                     </View>
@@ -560,7 +560,7 @@ const styles = StyleSheet.create({
   contentWrapper: {
     width: "65%",
     borderRadius: 40,
-    backgroundColor: "#CC4242",
+    backgroundColor: themeColors.primaryRedColor,
     padding: 6.5,
   },
   moneyWrapper: {

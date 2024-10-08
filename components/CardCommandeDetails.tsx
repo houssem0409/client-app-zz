@@ -11,6 +11,7 @@ import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import IconStore from "react-native-vector-icons/MaterialCommunityIcons";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import ModalInvoice from "./modals/ModalInvoice";
+import { themeColors } from "../utils/Theme/Colors";
 
 interface CStore {
   currentStore: {
@@ -122,7 +123,7 @@ const CardCommandeDetails = ({ orderr }: props) => {
             style={[
               orderr.Status.toLocaleUpperCase() ==
               OrderStatus.NOTASSIGNED.toLocaleUpperCase()
-                ? { backgroundColor: "#FFEAC0" }
+                ? { backgroundColor: themeColors.favoriteCardColor }
                 : { backgroundColor: "#A5CEB5" },
               {
                 flex: 1,

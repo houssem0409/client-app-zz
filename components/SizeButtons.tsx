@@ -59,7 +59,7 @@ const SizeButtons = ({
                       : themeColors.unSelectedSizeColor,
                   borderColor:
                     sellingType == "delivery" && pizzaPriceSize?.size == "Small"
-                      ? "#FEBF3F"
+                      ? themeColors.secondaryColor
                       : undefined,
                   borderWidth:
                     sellingType == "delivery" && pizzaPriceSize?.size == "Small"
@@ -107,7 +107,7 @@ const SizeButtons = ({
                     : themeColors.unSelectedSizeColor,
                 borderColor:
                   sellingType == "delivery" && pizzaPriceSize?.size == "Medium"
-                    ? "#FEBF3F"
+                    ? themeColors.secondaryColor
                     : undefined,
                 borderWidth:
                   sellingType == "delivery" && pizzaPriceSize?.size == "Medium"
@@ -159,7 +159,7 @@ const SizeButtons = ({
                       : themeColors.unSelectedSizeColor,
                   borderColor:
                     sellingType == "delivery" && pizzaPriceSize.size == "Large"
-                      ? "#FEBF3F"
+                      ? themeColors.secondaryColor
                       : undefined,
                   borderWidth:
                     sellingType == "delivery" && pizzaPriceSize.size == "Large"

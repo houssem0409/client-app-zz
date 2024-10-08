@@ -4,6 +4,7 @@ import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import { NavigationContext } from "@react-navigation/native";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";
 import IconPickup from "react-native-vector-icons/MaterialCommunityIcons";
+import { themeColors } from "../../utils/Theme/Colors";
 function ToggleMode({
   orderState,
   setModalSwitch,
@@ -37,7 +38,7 @@ function ToggleMode({
         style={[
           sellingType == "delivery"
             ? {
-                backgroundColor: "#159B7B",
+                backgroundColor: themeColors.btnGreen,
               }
             : {
                 backgroundColor: "red",
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
   contentWrapper: {
     width: "65%",
     borderRadius: 40,
-    backgroundColor: "#CC4242",
+    backgroundColor: themeColors.primaryRedColor,
     padding: 6.5,
   },
   moneyWrapper: {

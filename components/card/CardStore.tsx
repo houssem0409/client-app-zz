@@ -8,6 +8,7 @@ import { Store } from "redux";
 import Icon from "react-native-vector-icons/AntDesign";
 import { distance, doChooseStore } from "../../utils";
 import { AppContext } from "../../utils/Theme/ThemeContext";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface CStore {
   currentStore?: {
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     margin: 15,
-    backgroundColor: "#FEBF3F",
+    backgroundColor:themeColors.secondaryColor,
     justifyContent: "center",
     borderRadius: 500,
     alignItems: "center",

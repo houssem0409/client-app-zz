@@ -129,7 +129,7 @@ const ContactCards = ({
           styles.cardContainer,
 
           {
-            backgroundColor: "#FFFBF6",
+            backgroundColor: themeColors.pizzaBgColor,
           },
         ]}
         onPress={handleContactSelected}

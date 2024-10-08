@@ -31,6 +31,12 @@ module.exports = {
       bundleIdentifier: "com.imaxeam01.pizzaieClient",
       jsEngine: "jsc",
       googleServicesFile: "./GoogleService-Info.plist",
+      infoPlist: {
+        NSLocationWhenInUseUsageDescription:
+          "This app needs access to your location to provide better service.",
+        NSLocationAlwaysAndWhenInUseUsageDescription:
+          "This app needs access to your location even when it's running in the background to provide location-based services.",
+      },
     },
     android: {
       package: "com.imaxeam01.pizzaappmobileclient",

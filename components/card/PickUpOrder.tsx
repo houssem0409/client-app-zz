@@ -27,7 +27,7 @@ const PickUpOrder = ({
               dashLength={15}
               dashThickness={2}
               dashGap={5}
-              dashColor="#159B7B"
+              dashColor={themeColors.btnGreen}
               axis="vertical"
               style={styles.dashLineStyle}
             />
@@ -37,7 +37,7 @@ const PickUpOrder = ({
                 dashLength={15}
                 dashThickness={2}
                 dashGap={5}
-                dashColor="#159B7B"
+                dashColor={themeColors.btnGreen}
                 axis="vertical"
                 style={styles.dashLineStyle}
               />
@@ -56,7 +56,7 @@ const PickUpOrder = ({
                 dashLength={15}
                 dashThickness={2}
                 dashGap={5}
-                dashColor="#159B7B"
+                dashColor={themeColors.btnGreen}
                 axis="vertical"
                 style={styles.dashLineStyle}
               />
@@ -135,7 +135,7 @@ const PickUpOrder = ({
                 <AppText
                   fontSize={14}
                   fontWeight={600}
-                  color="#159B7B"
+                  color={themeColors.btnGreen}
                   style={styles.OrderStatusActiveTimeText}
                 >
                   {moment(notAssigned?.date, "DD/MM/YYYY HH:mm:ss").format(
@@ -174,7 +174,7 @@ const PickUpOrder = ({
                 <AppText
                   fontSize={14}
                   fontWeight={600}
-                  color="#159B7B"
+                  color={themeColors.btnGreen}
                   style={styles.OrderStatusActiveTimeText}
                 >
                   {moment(confirmedStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
@@ -213,7 +213,7 @@ const PickUpOrder = ({
                 <AppText
                   fontSize={14}
                   fontWeight={600}
-                  color="#159B7B"
+                  color={themeColors.btnGreen}
                   style={styles.OrderStatusActiveTimeText}
                 >
                   {moment(readyStatus?.date, "DD/MM/YYYY HH:mm:ss").format(
@@ -250,7 +250,7 @@ const PickUpOrder = ({
                 <AppText
                   fontSize={14}
                   fontWeight={600}
-                  color="#159B7B"
+                  color={themeColors.btnGreen}
                   style={styles.OrderStatusActiveTimeText}
                 >
                   {moment(taken?.date, "DD/MM/YYYY HH:mm:ss").format("HH:mm") ==
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   imageContainer: {
     height: 30,
     width: 30,
-    backgroundColor: "#159B7B",
+    backgroundColor: themeColors.btnGreen,
     borderRadius: 500,
     justifyContent: "center",
     alignItems: "center",
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
     width: 30,
     backgroundColor: "#fff",
     borderRadius: 500,
-    borderColor: "#159B7B",
+    borderColor: themeColors.btnGreen,
     borderWidth: 2,
   },
   imagesMasquotContainer: {

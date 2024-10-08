@@ -80,7 +80,7 @@ const ModalNotificationHors = ({ setShowModal, title, message }: props) => {
 const styles = StyleSheet.create({
   container: {
     width: "70%",
-    backgroundColor: "#E1F2EE",
+    backgroundColor: themeColors.quaternary,
     height: 20,
     position: "absolute",
     zIndex: 2,

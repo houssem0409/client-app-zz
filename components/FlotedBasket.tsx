@@ -18,6 +18,7 @@ import { Store } from "redux";
 import IconBasket from "react-native-vector-icons/SimpleLineIcons";
 import Icon from "react-native-vector-icons/AntDesign";
 import { NavigationContext } from "@react-navigation/native";
+import { themeColors } from "../utils/Theme/Colors";
 
 function FlotedBasket({
   catalogueType,
@@ -111,7 +112,7 @@ function FlotedBasket({
         <>
           {extraState?.length > 0 ? (
             <LinearGradient
-              colors={["#FEBF3F", "#FFF1D3"]}
+              colors={[themeColors.secondaryColor, "#FFF1D3"]}
               start={{ x: 1, y: 1 }}
               end={{ x: 0, y: 1 }}
               style={[
@@ -195,7 +196,7 @@ const styles = StyleSheet.create({
   bodyWrapper: {
     height: "100%",
     width: "100%",
-    backgroundColor: "#FEBF3F",
+    backgroundColor: themeColors.secondaryColor,
     position: "absolute",
     bottom: 0,
     zIndex: 1,
@@ -250,7 +251,7 @@ const styles = StyleSheet.create({
     height: 18,
     minWidth: 18,
     paddingHorizontal: 5,
-    backgroundColor: "#CC4242",
+    backgroundColor: themeColors.primaryRedColor,
     position: "absolute",
     borderRadius: 500,
     right: 8,

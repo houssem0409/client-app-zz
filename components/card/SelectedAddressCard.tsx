@@ -82,7 +82,7 @@ const SelectedAddressCard = ({
 const styles = StyleSheet.create({
   container: {
     backgroundColor: themeColors.greenBgAddressSelected,
-    borderColor: "#159B7B",
+    borderColor: themeColors.btnGreen,
     borderWidth: 1,
     height: WINDOW_HEIGHT * 0.075,
     justifyContent: "space-between",

@@ -15,7 +15,10 @@ interface props {
   openAppSettings: any;
 }
 
-const NotificationPermission = ({ openAppSettings }: props) => {
+const NotificationPermission = ({
+  openAppSettings,
+  setModalPermission,
+}: any) => {
   return (
     <View style={{ flex: 1, height: "30%" }}>
       <View
@@ -27,7 +30,7 @@ const NotificationPermission = ({ openAppSettings }: props) => {
             <View style={styles.header}>
               <IconSave
                 name="info"
-                color="#159B7B"
+                color={themeColors.btnGreen}
                 size={32}
                 style={{ alignSelf: "center" }}
               />
@@ -43,6 +46,14 @@ const NotificationPermission = ({ openAppSettings }: props) => {
             </View>
 
             <View style={styles.footer}>
+              <AppButton
+                onPress={() => setModalPermission(false)}
+                title="Annuler"
+                style={styles.btnCancelPressable}
+                fontSize={16}
+                fontWeigth={600}
+                textColor={themeColors.TextColor}
+              />
               <AppButton
                 onPress={() => openAppSettings()}
                 title="Autoriser"
@@ -78,14 +89,14 @@ const styles = StyleSheet.create({
   btnSavePressable: {
     alignSelf: "center",
     justifyContent: "center",
-    backgroundColor: "#159B7B",
+    backgroundColor: themeColors.btnGreen,
     bottom: 0,
     borderRadius: 9,
     borderStyle: "solid",
     alignItems: "center",
 
     marginVertical: 15,
-    width: "48%",
+    width: "40%",
     height: WINDOW_HEIGHT * 0.065,
   },
   btnCancelPressable: {
@@ -99,7 +110,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginVertical: 15,
     borderWidth: 2,
-    width: "48%",
+    width: "40%",
     height: WINDOW_HEIGHT * 0.065,
   },
   storeWrapper: {
@@ -136,7 +147,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 15,
-    backgroundColor: " #1CC87E",
+    backgroundColor: themeColors.validPayement,
     marginRight: 20,
     marginLeft: 10,
     borderWidth: 2,
@@ -156,7 +167,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: "space-between",
     width: "90%",
     alignItems: "center",
     alignSelf: "center",
