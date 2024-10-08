@@ -4,6 +4,7 @@ import AppText from "./Buttons/AppText";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import SvgDinner from "../assets/IconOrdersIncom.svg";
 import Icon from "react-native-vector-icons/AntDesign";
+import { themeColors } from "../utils/Theme/Colors";
 
 interface props {
   catalogueType: string;
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
   btnFav: {
     width: "100%",
     height: "100%",
-    backgroundColor: "#FEBF3F",
+    backgroundColor: themeColors.secondaryColor,
     justifyContent: "center",
     borderRadius: 40,
     alignItems: "center",
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
   badgeContainer: {
     height: 15,
     width: 15,
-    backgroundColor: "#CC4242",
+    backgroundColor: themeColors.primaryRedColor,
     borderRadius: 500,
     position: "absolute",
     zIndex: 2,
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
   btnIncomming: {
     width: "100%",
     height: "100%",
-    backgroundColor: "#FEBF3F",
+    backgroundColor: themeColors.secondaryColor,
     justifyContent: "center",
     borderRadius: 40,
     alignItems: "center",

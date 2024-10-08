@@ -19,6 +19,7 @@ import OneStepTrackImage from "./OneStepTrackImage";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import { NavigationContext } from "@react-navigation/native";
+import { themeColors } from "../../utils/Theme/Colors";
 const Steps = [
   { title: "PLACEE", image: "OrderPlacedImageSmall" },
   { title: "ACCEPTEE", image: "OrderAcceptedImageSmall" },
@@ -71,8 +72,8 @@ const QuickAccessTrackDelivery = ({
     <Pressable
       style={[
         LastStatus.status == OrderStatus.DELIVERED
-          ? { backgroundColor: "#159B7B" }
-          : { backgroundColor: "#FEBF3F" },
+          ? { backgroundColor: themeColors.btnGreen }
+          : { backgroundColor: themeColors.secondaryColor },
         styles.quickAccessDeliveryWrapper,
       ]}
       onPress={() => trackOrder()}
@@ -137,7 +138,7 @@ const QuickAccessTrackDelivery = ({
                 : 0
             }
             color={
-              LastStatus.status == OrderStatus.DELIVERED ? "#20F3C1" : "#159B7B"
+              LastStatus.status == OrderStatus.DELIVERED ? "#20F3C1" : themeColors.btnGreen
             }
           />
         </View>

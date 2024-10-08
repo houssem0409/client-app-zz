@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   },
   selectedButton: {
     borderWidth: 1,
-    borderColor: "#159B7B",
+    borderColor: themeColors.btnGreen,
     paddingHorizontal: 5,
   },
   buttonText: {

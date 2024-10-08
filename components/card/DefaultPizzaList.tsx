@@ -14,6 +14,7 @@ import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import LottieView from "lottie-react-native";
 import AppText from "../Buttons/AppText";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface ItemProp {
   item: Pizza;
@@ -21,7 +22,6 @@ interface ItemProp {
 interface props {
   setModalHidden: (arg: boolean) => void;
   setSelectedPizza: (arg: Pizza) => void;
-  selectedPizza: any;
   catalogue: Pizza[];
   doGetPizzaCatalogue: any;
 }
@@ -29,7 +29,6 @@ interface props {
 const DefaultPizzaList = ({
   setModalHidden,
   setSelectedPizza,
-  selectedPizza,
   catalogue,
   doGetPizzaCatalogue,
 }: props) => {
@@ -94,7 +93,7 @@ const DefaultPizzaList = ({
           style={[
             item?.name == "PZZ_Start"
               ? { backgroundColor: "#FFFFFF" }
-              : { backgroundColor: "#F9F9F9" },
+              : { backgroundColor: themeColors.MessageContentText},
             styles.content,
             activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
               ? {}

@@ -90,8 +90,6 @@ interface props {
 }
 
 const ModalInvoiceFullScreen = ({ order, setModalHidden }: any) => {
-  console.log(order?.order?.Order?.orderNumber);
-
   const printToFile = async () => {
     const { uri } = await Print.printToFileAsync({
       html: getInvoiceHtml(

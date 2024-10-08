@@ -37,7 +37,7 @@ const ModalNotification = ({ title, message, setShowSuccess }: props) => {
 const styles = StyleSheet.create({
   container: {
     width: "80%",
-    backgroundColor: "#E1F2EE",
+    backgroundColor: themeColors.quaternary,
     position: "absolute",
     zIndex: 2,
     justifyContent: "space-evenly",

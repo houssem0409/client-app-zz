@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
     width: "90%",
     alignSelf: "center",
     borderRadius: 6,
-    backgroundColor: "#E1F2EE",
+    backgroundColor: themeColors.quaternary,
     marginTop: 35,
     marginBottom: 5,
     alignItems: "center",

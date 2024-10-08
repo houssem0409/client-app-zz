@@ -6,6 +6,7 @@ import ExtraCard from "../ExtraCards/ExtraCard";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
+import { themeColors } from "../../utils/Theme/Colors";
 interface ItemProp {
   item: Pizza;
 }
@@ -56,7 +57,7 @@ const ExtraCatalogue = ({ catalogue }: props) => {
           style={[
             item?.name == "PZZ_Start"
               ? { backgroundColor: "#FFFFFF" }
-              : { backgroundColor: "#F9F9F9" },
+              : { backgroundColor: themeColors.MessageContentText },
             {
               minHeight: WINDOW_HEIGHT * 0.152,
               width: "100%",

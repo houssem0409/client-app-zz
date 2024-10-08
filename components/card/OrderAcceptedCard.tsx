@@ -65,7 +65,7 @@ const OrderAcceptedCard = ({ order, LastStatus }: COrder) => {
         <View
           style={[
             LastStatus?.status.toUpperCase() === OrderStatus.CANCELED.toUpperCase()
-              ? { backgroundColor: "#FF8686" }
+              ? { backgroundColor: themeColors.cancelOrderText }
               : { backgroundColor: themeColors.OrderGreenCircle },
             styles.OrderAcceptedCircle,
           ]}
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   OrderAcceptedButtonTrack: {
     height: "30%",
     width: "90%",
-    backgroundColor: "#E1F2EE",
+    backgroundColor: themeColors.quaternary,
     alignSelf: "center",
     marginTop: 40,
     borderRadius: 6,

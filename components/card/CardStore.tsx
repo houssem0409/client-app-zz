@@ -8,9 +8,10 @@ import { Store } from "redux";
 import Icon from "react-native-vector-icons/AntDesign";
 import { distance, doChooseStore } from "../../utils";
 import { AppContext } from "../../utils/Theme/ThemeContext";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface CStore {
-  currentStore: {
+  currentStore?: {
     publicKey: string;
     store: {
       id: string;
@@ -32,8 +33,7 @@ const CardStore = ({
   setInitialRegionMap,
   setModalHiden,
   handleButtonClick,
-  inBasketChoose,
-}: any) => {
+}: CStore) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     margin: 15,
-    backgroundColor: "#FEBF3F",
+    backgroundColor:themeColors.secondaryColor,
     justifyContent: "center",
     borderRadius: 500,
     alignItems: "center",

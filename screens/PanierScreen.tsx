@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal } from "react-native";
+import { StyleSheet, View, Modal, Alert } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
@@ -34,6 +34,10 @@ import AnimatedLottieView from "lottie-react-native";
 import FullBasket from "../components/FullBasket";
 import EmptyBasket from "../components/EmptyBasket";
 import BlockedBasket from "../components/BlockedBasket";
+import ModalInfo from "../components/modals/ModalInfo";
+import * as Location from "expo-location";
+import Geolocation from "react-native-geolocation-service";
+
 interface CStore {
   publicKey: string;
   store: {
@@ -86,6 +90,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [shortestLoaction, setShortestLoaction] = useState<CStore>();
   const [loadingPayement, setLoadingPayement] = useState(false);
   const [errorZone, setErrorZone] = useState<boolean>(false);
+  const [showModalInfo, setShowModalInfo] = useState(false);
 
   const stateProducts = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.product
@@ -131,9 +136,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       return response?.results?.[0]?.formatted_address.substring(1, 45);
     });
   };
+  
   const doGetLocation = () => {
     getLocation().then((res) => {
+      
       if (Boolean(res)) {
+        
         const nameAddress = getAddressFromCoords(
           res?.coords?.latitude,
           res?.coords?.longitude
@@ -153,6 +161,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     });
   };
+
+  
 
   const statusUser = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
@@ -192,7 +202,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     if (isFocused) {
       if (Boolean(statusUser)) {
-        doGetLocation();
+        // doGetLocation();
         gettWalletSolde();
         let { shortestDistance, closestLocation } = getTheNearestStore(
           stores,
@@ -217,6 +227,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const payer = () => {
+    if (stateProducts?.length <= 0) {
+      setShowModalInfo(true);
+      return;
+    }
     if (!Boolean(statusUser)) {
       navigation.navigate("Login");
     } else {
@@ -535,6 +549,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           </View>
         </View>
       )}
+      <Modal visible={showModalInfo} transparent={true} animationType="fade">
+        <ModalInfo
+          setShowModal={setShowModalInfo}
+          message={"Vous ne pouvez pas passer une commande sans pizza !"}
+        />
+      </Modal>
     </View>
   );
 };

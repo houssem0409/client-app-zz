@@ -68,8 +68,6 @@ const DefaultPizzaCommande = ({
   };
 
   const custum = () => {
-    console.log("yess");
-    console.log("hhhhhh", selectedP);
 
     if (typeof selectedP == "object") {
       try {
@@ -570,7 +568,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#FEBF3F",
+    borderColor: themeColors.secondaryColor,
   },
   personaliserText: { fontSize: 11, fontWeight: "700" },
   priceView: {
@@ -608,7 +606,7 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#FFF5E1",
+    backgroundColor: themeColors.personaliserColor,
     paddingVertical: 20,
     bottom: 0,
   },

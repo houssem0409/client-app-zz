@@ -173,7 +173,7 @@ const TransactionsHistory = (): JSX.Element => {
                         color={
                           item?.type?.toUpperCase() === "SEND"
                             ? themeColors.yellowGold
-                            : "#159B7B"
+                            : themeColors.btnGreen
                         }
                       >
                         {item?.type?.toUpperCase() === "SEND" ? " " : "+"}
@@ -185,7 +185,7 @@ const TransactionsHistory = (): JSX.Element => {
                         color={
                           item?.type?.toUpperCase() === "SEND"
                             ? themeColors.yellowGold
-                            : "#159B7B"
+                            : themeColors.btnGreen
                         }
                       >
                         .{item?.Amount?.toString()?.split(".")?.[1]}
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 0.8,
     marginBottom: 10,
-    backgroundColor: "#FFFBF6",
+    backgroundColor: themeColors.pizzaBgColor,
   },
   notesStyle: {
     marginTop: 4,

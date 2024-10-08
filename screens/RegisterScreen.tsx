@@ -340,7 +340,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     alignItems: "center",
-    backgroundColor: "#CC4242",
+    backgroundColor: themeColors.primaryRedColor,
   },
   submitsauvgarde: {
     fontSize: 20,

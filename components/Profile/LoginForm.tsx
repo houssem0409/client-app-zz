@@ -38,8 +38,7 @@ const LoginForm = ({
   const [countryCode, setCountryCode] = useState<any>("216"); // Default is "TN" (Tunisia)
   const [countryShortName, setCountryShortName] = useState<any>("TN"); // Default is "TN" (Tunisia)
 
-  const loginAction = async (values) => {
-    if (notificationPermission == "granted") {
+  const loginAction = async (values: any) => {
       setShowLoading(true);
 
       if (envconf?.ENV_MODE == "DEV") {
@@ -79,9 +78,7 @@ const LoginForm = ({
         .finally(() => {
           setShowLoading(false);
         });
-    } else {
-      setModalPermission(true);
-    }
+   
   };
 
   const handlePress = () => {

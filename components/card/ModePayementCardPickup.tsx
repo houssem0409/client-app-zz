@@ -8,6 +8,7 @@ import { totalPrice } from "../../utils";
 import { NavigationContext } from "@react-navigation/native";
 import ModalInfo from "../modals/ModalInfo";
 import { AppContext } from "../../utils/Theme/ThemeContext";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -119,9 +120,9 @@ const ModePayementCardPickup = ({
               style={[
                 !modePayement
                   ? {
-                      backgroundColor: "#FEBF3F",
+                      backgroundColor: themeColors.secondaryColor,
                     }
-                  : { borderColor: "#FEBF3F", borderWidth: 2 },
+                  : { borderColor: themeColors.secondaryColor, borderWidth: 2 },
                 styles.cashContainer,
               ]}
             >
@@ -203,7 +204,12 @@ const ModePayementCardPickup = ({
       </View>
       <View testID="Pizza-order-screen-modal-switch-test-id">
         <Modal visible={showModalInfo} transparent={true} animationType="fade">
-          <ModalInfo setShowModal={setShowModalInfo} />
+          <ModalInfo
+            setShowModal={setShowModalInfo}
+            message={
+              " Ce mode de paiement n'est possible que pour les commandes pour livraison"
+            }
+          />
         </Modal>
       </View>
     </View>

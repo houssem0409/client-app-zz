@@ -9,41 +9,38 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Icon from "react-native-vector-icons/Entypo";
+import { getLocation } from "../utils";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
-  const [locationState, setStateLocation] = useState<any>(null);
   const store = useStore() as Store;
 
   const CompletedStatus = useSelector(
     (state: Storage) => state?.entities?.completedProfileSlice?.completed
   );
 
-
-  async function getLocation(): Promise<void> {
-    let { status } = await Location.requestForegroundPermissionsAsync();
-
-    if (status !== "granted") {
-      console.log("Permission to access location was denied");
-    }
-
-    const location = await Location.getLastKnownPositionAsync({});
-
-    setStateLocation(location);
-    try {
-      store.dispatch({
-        type: "locationSlice/setLocation",
-        payload: {
-          latitude: locationState.coords.latitude,
-          longtitude: locationState.coords.longitude,
-        },
+  const doGetLoc = () => {
+    getLocation()
+      .then((res) => {
+        try {
+          store.dispatch({
+            type: "locationSlice/setLocation",
+            payload: {
+              latitude: res.coords.latitude,
+              longtitude: res.coords.longitude,
+            },
+          });
+        } catch (error) {
+          console.log("error redux store", error);
+          throw error;
+        } finally {
+          passerClick();
+        }
+      })
+      .catch((error) => {
+        console.log("error", error);
       });
-    } catch (error) {
-      console.log("error redux store", error);
-    } finally {
-      passerClick();
-    }
-  }
+  };
   const passerClick = () => {
     if (CompletedStatus) {
       navigation.navigate("RootPizzaCycle", { screen: "Home" });
@@ -99,7 +96,7 @@ function AutorisationScreen(): React.ReactElement {
               fontWeigth={600}
               style={styles.button}
               width="49%"
-              onPress={() => getLocation()}
+              onPress={() => doGetLoc()}
             />
           </View>
         </View>
@@ -203,7 +200,7 @@ const styles = StyleSheet.create({
   },
   button: {
     justifyContent: "center",
-    backgroundColor: "#CC4242",
+    backgroundColor: themeColors.primaryRedColor,
     borderColor: themeColors.btnGreen,
     height: WINDOW_HEIGHT * 0.075,
     width: "90%",

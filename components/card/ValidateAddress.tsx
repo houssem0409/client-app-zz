@@ -526,7 +526,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 40,
     width: 40,
-    backgroundColor: "#E1F2EE",
+    backgroundColor: themeColors.quaternary,
   },
   wrapped: {
     flexDirection: "row",
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 40,
     width: 40,
-    backgroundColor: "#E1F2EE",
+    backgroundColor: themeColors.quaternary,
   },
   pickUpModeWrapper: {
     width: "90%",

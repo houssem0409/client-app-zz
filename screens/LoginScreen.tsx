@@ -116,6 +116,7 @@ function LoginScreen(): React.ReactElement {
       >
         <NotificationPermission
           openAppSettings={requestNotificationPermission}
+          setModalPermission={setModalPermission}
         />
       </Modal>
     </ImageBackground>

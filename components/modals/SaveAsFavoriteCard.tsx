@@ -107,7 +107,7 @@ const SaveAsFavoriteCard = ({ setModalSaveHidden, pizza }: props) => {
               <TextInput
                 placeholder="Nom de la pizza"
                 textAlign="left"
-                placeholderTextColor="#818181"
+                placeholderTextColor={themeColors.DiscoverTextColor}
                 style={styles.inputStyle}
                 value={InputState}
                 onChangeText={(text: any) => setInputState(text)}
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 15,
-    backgroundColor: " #1CC87E",
+    backgroundColor: themeColors.validPayement,
     marginRight: 20,
     marginLeft: 10,
     borderWidth: 2,

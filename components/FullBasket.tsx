@@ -66,7 +66,7 @@ const FullBasket = ({
           onPress={viderPanierAction}
         >
           <AppText
-            color="#CC4242"
+            color={themeColors.primaryRedColor}
             fontSize={12}
             fontWeight={400}
             style={{ lineHeight: 18 }}
@@ -98,8 +98,8 @@ const FullBasket = ({
             activeStores <= 0
               ? ["#808080", "#D0D0D0"]
               : sellingType == "delivery"
-              ? ["#156D58", "#159B7B"]
-              : ["#156D58", "#159B7B"]
+              ? ["#156D58", themeColors.btnGreen]
+              : ["#156D58", themeColors.btnGreen]
           }
           style={[
             Boolean(statusUser) &&
@@ -199,8 +199,8 @@ const FullBasket = ({
         <LinearGradient
           colors={
             sellingType == "delivery"
-              ? ["#156D58", "#159B7B"]
-              : ["#156D58", "#159B7B"]
+              ? ["#156D58", themeColors.btnGreen]
+              : ["#156D58", themeColors.btnGreen]
           }
           style={styles.noAddressContent}
         >
@@ -229,7 +229,7 @@ const FullBasket = ({
             <Pressable
               style={{
                 padding: 10,
-                backgroundColor: "#E1F2EE",
+                backgroundColor: themeColors.quaternary,
                 borderRadius: 500,
                 justifyContent: "center",
               }}

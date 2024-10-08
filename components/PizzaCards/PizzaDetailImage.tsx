@@ -3,6 +3,7 @@ import { ActivityIndicator, Image, StyleSheet, View } from "react-native";
 import FastImage from "react-native-fast-image";
 import Pizza from "../../utils/interfaces/Pizza";
 import { useSelector } from "react-redux";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface props {
   selectedPizza: Pizza;
@@ -37,7 +38,7 @@ const PizzaDetailImage = ({ selectedPizza, isFavorite }: props) => {
             <View style={styles.indicatorWrapper}>
               <ActivityIndicator
                 size="large"
-                color="#159B7B"
+                color={themeColors.btnGreen}
                 style={styles.indicator}
               />
             </View>

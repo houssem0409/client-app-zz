@@ -307,7 +307,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             onPress={() => navigation.goBack()}
                             title={"Annuler"}
                             color={themeColors.primaryColor}
-                            textColor="#FF8686"
+                            textColor={themeColors.cancelOrderText}
                             fontSize={14}
                             fontWeigth="500"
                             style={styles.cancelcontainer}

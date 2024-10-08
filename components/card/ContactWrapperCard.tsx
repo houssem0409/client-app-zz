@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { getOrderById } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import AppText from "../Buttons/AppText";
+import { themeColors } from "../../utils/Theme/Colors";
 
 const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
   const [deliveredByNumber, setDeliveredBy] = useState("");
@@ -15,7 +16,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
     Linking.openURL(`tel:${deliveredByNumber}`);
   };
   const handleCallStore = () => {
-    Linking.openURL(`tel:${state.Order.Store.phoneNumber}`);
+    Linking.openURL(`tel: 28207715`);
   };
 
   const state = useSelector(
@@ -61,7 +62,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
           style={[
             Boolean(deliveredByNumber)
               ? {
-                  backgroundColor: "#159B7B",
+                  backgroundColor: themeColors.btnGreen,
                 }
               : {
                   backgroundColor: "#e2e2e2",
@@ -92,11 +93,11 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
           selectedCall
             ? {
                 backgroundColor: "#fff",
-                shadowColor: "#159B7B",
+                shadowColor: themeColors.btnGreen,
               }
             : {
-                backgroundColor: "#159B7B",
-                shadowColor: "#159B7B",
+                backgroundColor: themeColors.btnGreen,
+                shadowColor: themeColors.btnGreen,
               },
           styles.callBtn,
         ]}
@@ -105,7 +106,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
         <IconCall
           name="call"
           size={30}
-          color={selectedCall ? "#159B7B" : "#fff"}
+          color={selectedCall ? themeColors.btnGreen : "#fff"}
         />
       </Pressable>
     </View>
@@ -124,7 +125,7 @@ const styles = StyleSheet.create({
   btnStyle: {
     height: 60,
     width: 120,
-    shadowColor: "#159B7B",
+    shadowColor: themeColors.btnGreen,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.44,
     shadowRadius: 4,
@@ -139,14 +140,14 @@ const styles = StyleSheet.create({
   btnSupportStyle: {
     height: 60,
     width: 120,
-    shadowColor: "#159B7B",
+    shadowColor:themeColors.btnGreen,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.44,
     shadowRadius: 4,
     elevation: 4,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#159B7B",
+    backgroundColor: themeColors.btnGreen,
     borderRadius: 500,
     borderStyle: "solid",
     right: 20,

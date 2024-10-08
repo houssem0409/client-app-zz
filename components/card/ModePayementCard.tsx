@@ -6,6 +6,7 @@ import IconExclamation from "react-native-vector-icons/AntDesign";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
 import { NavigationContext } from "@react-navigation/native";
+import { themeColors } from "../../utils/Theme/Colors";
 
 interface props {
   setModePayement: (arg: boolean) => void;
@@ -100,9 +101,9 @@ const ModePayementCard = ({
               style={[
                 !modePayement
                   ? {
-                      backgroundColor: "#FEBF3F",
+                      backgroundColor: themeColors.secondaryColor,
                     }
-                  : { borderColor: "#FEBF3F", borderWidth: 2 },
+                  : { borderColor: themeColors.secondaryColor, borderWidth: 2 },
                 styles.cashContainer,
               ]}
             >
@@ -110,7 +111,7 @@ const ModePayementCard = ({
                 <AppText
                   fontWeight={600}
                   fontSize={12}
-                  color={!modePayement ? "#000" : "#FEBF3F"}
+                  color={!modePayement ? "#000" :  themeColors.secondaryColor}
                   style={{ lineHeight: 16, width: "100%", textAlign: "center" }}
                 >
                   Payer par wallet
@@ -125,9 +126,9 @@ const ModePayementCard = ({
             style={[
               modePayement
                 ? {
-                    backgroundColor: "#FEBF3F",
+                    backgroundColor: themeColors.secondaryColor,
                   }
-                : { borderColor: "#FEBF3F", borderWidth: 2 },
+                : { borderColor: themeColors.secondaryColor, borderWidth: 2 },
               styles.cashContainer,
             ]}
           >
@@ -135,7 +136,7 @@ const ModePayementCard = ({
               <AppText
                 fontWeight={600}
                 fontSize={12}
-                color={modePayement ? "#000" : "#FEBF3F"}
+                color={modePayement ? "#000" : themeColors.secondaryColor}
                 style={{ lineHeight: 16, textAlign: "center", width: "100%" }}
               >
                 Payer à la livraison

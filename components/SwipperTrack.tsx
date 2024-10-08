@@ -4,6 +4,7 @@ import Swiper from "react-native-swiper";
 import QuickAccessTrack from "./card/QuickAccessTrack";
 import AnimatedLottieView from "lottie-react-native";
 import Pizza from "../utils/interfaces/Pizza";
+import { themeColors } from "../utils/Theme/Colors";
 
 interface CStore {
   publicKey: string;
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   emptyOrderContainer: {
-    backgroundColor: "#159B7B",
+    backgroundColor: themeColors.btnGreen,
     height: "70%",
     borderRadius: 8,
     shadowColor: "#000",

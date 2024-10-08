@@ -36,21 +36,8 @@ import { getExtraCatalogue } from "../services/Extra.service";
 import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
-const firebaseConfig = {
-  apiKey: "AIzaSyDkuuHHnjKSuIhTqZl9XM_4BQ9xZF-gTVE",
+import { firebaseConfig } from "../config/firebaseConfig";
 
-  authDomain: "pizzai-edbc9.firebaseapp.com",
-
-  projectId: "pizzai-edbc9",
-
-  storageBucket: "pizzai-edbc9.appspot.com",
-
-  messagingSenderId: "383593695669",
-
-  appId: "1:383593695669:web:1cd3e853a497b0145931fc",
-
-  measurementId: "G-YRX2BBHVYP",
-};
 
 initializeApp(firebaseConfig);
 export const PizzaDefaultScreen = (): React.ReactElement => {
@@ -329,7 +316,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           return;
         }
         if (response?.success) {
-          // console.log("response?.content", response?.content);
 
           let imageAnimation = [];
           let imageIconUrl = "";
@@ -670,7 +656,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     catalogue={cataloguePizza}
                     setModalHidden={setModalHidden}
                     setSelectedPizza={setSelectedPizza}
-                    selectedPizza={selectedPizza}
                     doGetPizzaCatalogue={doGetPizzaCatalogue}
                   />
                 )}

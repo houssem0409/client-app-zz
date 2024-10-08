@@ -145,7 +145,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
               }}
               onPress={() => disconnectClick()}
             >
-              <AppText fontSize={16} fontWeight={400} color="#CC4242">
+              <AppText fontSize={16} fontWeight={400} color={themeColors.primaryRedColor}>
                 Déconnecter
               </AppText>
             </Pressable>
@@ -162,7 +162,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
                 navigation.navigate("Login");
               }}
             >
-              <AppText fontSize={16} fontWeight={400} color="#CC4242">
+              <AppText fontSize={16} fontWeight={400} color={themeColors.primaryRedColor}>
                 Connecter
               </AppText>
             </Pressable>

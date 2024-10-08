@@ -103,13 +103,13 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
       .catch((error) => {
         console.log("error ----------", error);
       })
-      .finally(() => {
-        doGetLocation();
-      });
+     
   };
 
   const doGetLocation = () => {
     getLocation().then((res) => {
+      console.log("res ===>" , res);
+      
       if (Boolean(res)) {
       const nameAddress =  getAddressFromCoords(res.coords.latitude, res.coords.longitude);
         try {
@@ -138,7 +138,6 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   };
 
   useEffect(() => {
-    checkLocationServices();
     if (Boolean(stateStatus)) {
       doGetProfileInfo();
     }
@@ -226,7 +225,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       <LocationPin
                         name="location-pin"
                         size={22}
-                        color='#159B7B'
+                        color={themeColors.btnGreen}
                       />
                     </Pressable>
                   </Pressable>
@@ -298,7 +297,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       <LocationPin
                         name="location-pin"
                         size={22}
-                        color='#159B7B'
+                        color={themeColors.btnGreen}
                       />
                     </Pressable>
                   </Pressable>
@@ -311,7 +310,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
               style={[
                 sellingType == "delivery"
                   ? { backgroundColor: themeColors.quaternary }
-                  : { backgroundColor: "#FFF0D2" },
+                  : { backgroundColor: themeColors.ingrediantCompositionColor },
                 styles.guestCase,
               ]}
             >
@@ -363,7 +362,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       <LocationPin
                         name="location-pin"
                         size={22}
-                        color='#159B7B'
+                        color={themeColors.btnGreen}
                       />
                     </View>
                   </Pressable>
@@ -404,7 +403,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                       <LocationPin
                         name="location-pin"
                         size={22}
-                        color='#159B7B'
+                        color={themeColors.btnGreen}
                       />
                     </Pressable>
                   </View>
@@ -419,7 +418,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
           style={[
             sellingType == "delivery"
               ? { backgroundColor: themeColors.quaternary }
-              : { backgroundColor: "#FFF0D2" },
+              : { backgroundColor: themeColors.ingrediantCompositionColor },
             styles.guestCase,
           ]}
         >
@@ -468,7 +467,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                     alignItems: "flex-start",
                   }}
                 >
-                  <LocationPin name="location-pin" size={22} color='#159B7B' />
+                  <LocationPin name="location-pin" size={22} color={themeColors.btnGreen} />
                 </View>
               </Pressable>
             </View>
@@ -536,7 +535,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                 }}
                 onPress={() => localisationPress()}
               >
-                <LocationPin name="location-pin" size={22} color='#159B7B' />
+                <LocationPin name="location-pin" size={22} color={themeColors.btnGreen} />
               </Pressable>
             </Pressable>
           )}
