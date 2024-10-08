@@ -38,7 +38,8 @@ const NotificationPermission = ({ openAppSettings }: props) => {
                 fontSize={14}
                 style={{ textAlign: "center" }}
               >
-                pour utiliser PIZZAïE veuillez autoriser les notifications
+                Veuillez activer les notifications pour recevoir des mises à
+                jour en temps réel.
               </AppText>
             </View>
 
