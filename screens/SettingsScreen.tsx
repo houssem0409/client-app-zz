@@ -135,20 +135,49 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
           </Pressable>
           <View style={styles.horizontaleInnerLineDisabled} />
           {Boolean(state) ? (
-            <Pressable
-              style={{
-                height: WINDOW_HEIGHT * 0.075,
-                width: "95%",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-              onPress={() => disconnectClick()}
-            >
-              <AppText fontSize={16} fontWeight={400} color={themeColors.primaryRedColor}>
-                Déconnecter
-              </AppText>
-            </Pressable>
+            <View style={styles.btnsAccount}>
+              <Pressable
+                style={{
+                  height: WINDOW_HEIGHT * 0.075,
+                  width: "95%",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+                onPress={() => disconnectClick()}
+              >
+                <AppText
+                  fontSize={16}
+                  fontWeight={400}
+                  color={themeColors.primaryRedColor}
+                >
+                  Déconnecter
+                </AppText>
+              </Pressable>
+              <Pressable
+                style={{
+                  height: WINDOW_HEIGHT * 0.075,
+                  width: "100%",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+                onPress={() => navigation.navigate("DeleteAccount")}
+                >
+                <AppText
+                  fontSize={16}
+                  fontWeight={400}
+                  color={themeColors.primaryRedColor}
+                >
+                  Supprimer mon compte
+                </AppText>
+                <IconRight
+                  name="chevron-right"
+                  size={24}
+                  color={themeColors.primaryRedColor}
+                />
+              </Pressable>
+            </View>
           ) : (
             <Pressable
               style={{
@@ -162,7 +191,11 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
                 navigation.navigate("Login");
               }}
             >
-              <AppText fontSize={16} fontWeight={400} color={themeColors.primaryRedColor}>
+              <AppText
+                fontSize={16}
+                fontWeight={400}
+                color={themeColors.primaryRedColor}
+              >
                 Connecter
               </AppText>
             </Pressable>
@@ -304,5 +337,8 @@ const styles = StyleSheet.create({
     width: "95%",
     backgroundColor: "#100D10",
     opacity: 0.3,
+  },
+  btnsAccount: {
+    width: "95%",
   },
 });

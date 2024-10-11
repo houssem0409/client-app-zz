@@ -24,6 +24,7 @@ import { Store } from "redux";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getProfileInfo } from "../services/User.service";
 import ModalNotificationHors from "../components/modals/ModalNotificationHors";
+import DeleteAccount from "../screens/DeleteAccount";
 
 const Stack = createNativeStackNavigator();
 
@@ -237,6 +238,11 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
           <Stack.Screen
             name="Commandes"
             component={RootCommandeCycle}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="DeleteAccount"
+            component={DeleteAccount}
             options={{ headerShown: false }}
           />
         </Stack.Navigator>

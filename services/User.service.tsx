@@ -301,3 +301,22 @@ export const getProfile = (phoneNumber: any): Promise<DataFromFetchType> => {
     })
     .catch(handleFetchError);
 };
+
+export const deleteAccount = (
+  body : any,
+  token: string
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Account/delete`,
+    "DELETE",
+    token,
+    body
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

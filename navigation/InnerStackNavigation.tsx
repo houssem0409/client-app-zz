@@ -35,6 +35,7 @@ export function Root() {
         component={SettingScreen}
         options={{ headerShown: false }}
       />
+      
     </StackInner.Navigator>
   );
 }
