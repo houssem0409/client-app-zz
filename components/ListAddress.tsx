@@ -63,6 +63,7 @@ const ListAddress = ({
       console.log("error redux store", error);
     }
   };
+  
 
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
@@ -95,6 +96,7 @@ const ListAddress = ({
                         setSelectAddressSelected={setSelectedAddressSelected}
                         data={data}
                         doDeleteSelectedAddress={doDeleteSelectedAddress}
+                        doUpdateStatusAddress={doUpdateStatusAddress}
                       />
                     </View>
                   )

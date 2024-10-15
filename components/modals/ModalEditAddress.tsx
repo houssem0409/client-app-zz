@@ -10,7 +10,7 @@ import {
   updateAddress,
 } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import ModalAddAddress from "./ModalAddAddress";
+import ModalAddAddress from "./addresSol";
 import ModalNotification from "./ModalNotification";
 import Address from "../../utils/interfaces/Address";
 import { useStore } from "react-redux";

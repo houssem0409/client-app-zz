@@ -46,8 +46,8 @@ const WalletScreen = () => {
     const token = await getFromSecureStorage("token");
     getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
+        setLoadingMoney(false);
         if (response.status == 500) {
-          setLoadingMoney(false);
           setNetworkError(true);
           return;
         }
@@ -66,6 +66,8 @@ const WalletScreen = () => {
         }
       })
       .catch((error) => {
+        setLoadingMoney(false);
+
         console.log("error ------------", error);
       });
   };

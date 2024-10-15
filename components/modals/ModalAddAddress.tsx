@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable , Animated } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 import { addAddress } from "../../services/User.service";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -8,7 +8,8 @@ import ModalNotification from "./ModalNotification";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import Geocoder from "react-native-geocoding";
-import IconClose from "react-native-vector-icons/AntDesign";
+import { throttle } from 'lodash'; // Ensure lodash is installed
+
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import { Polygon } from "react-native-maps";
@@ -223,6 +224,7 @@ const ModalAddAddress = ({
   const state = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
+  
   useEffect(() => {
     if (showSuccess) {
       setInterval(() => {
@@ -255,6 +257,37 @@ const ModalAddAddress = ({
       mapRef.current.animateToRegion(currentLocation, 1000); // Animate the map
     }
   };
+
+  const animatedValue = useRef(new Animated.Value(0)).current; // Initial animated value
+
+  // Throttled function to update the pin position
+  const throttledUpdatePinPosition = throttle((region) => {
+    // Animate the marker movement
+    Animated.timing(animatedValue, {
+      toValue: 1,
+      duration: 300, // Duration for the animation
+      useNativeDriver: true,
+    }).start();
+
+    setRegion({
+      latitude: region.latitude,
+      longitude: region.longitude,
+      latitudeDelta: 0.0922,
+      longitudeDelta: 0.0421,
+    });
+  }, 100); // Adjust the delay as necessary
+
+  // Use the throttled function in the event handler
+  const onRegionChange = (region) => {
+    throttledUpdatePinPosition(region);
+  };
+
+  // Interpolate the animated value to get the marker's animated position
+
+  useEffect(() => {
+    // Reset animated value on position change
+    animatedValue.setValue(0);
+  }, [region]);
 
   return (
     <View testID="ModalbackgroundTouch-edit-address-test-id">
@@ -365,11 +398,14 @@ const ModalAddAddress = ({
               <MapView
                 style={styles.map}
                 ref={mapRef}
-                region={region}
-                onRegionChangeComplete={(newRegion) => {
-                  setRegion(newRegion);
-                  mapRef.current.animateToRegion(newRegion, 500);
+                initialRegion={{
+                  latitude: region.latitude,
+                  longitude: region.longitude,
+                  latitudeDelta: 0.0922,
+                  longitudeDelta: 0.0421,
                 }}
+                onRegionChange={onRegionChange} // Update pin position while dragging
+                showsUserLocation={true} // Optional: s
               >
                 {Boolean(state?.latitude) && Boolean(state?.longtitude) ? (
                   <Marker

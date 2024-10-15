@@ -68,44 +68,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       return response?.results?.[0]?.formatted_address?.substring(1, 45);
     });
   };
-  const doGetProfileInfo = async () => {
-    const phone = await getFromSecureStorage("phoneNumber");
-    const token = await getFromSecureStorage("token");
-
-    getProfileInfo(phone, token)
-      .then((response) => {
-        if (response.status == 500) {
-          setScreenRedirection("RootPanierCycle");
-          setNetworkError(true);
-          return;
-        }
-        if (response.success) {
-          if (response.content.client.adresses) {
-            const selected = response.content.client.adresses?.find(
-              (addrs: address) => addrs.isSelected == true
-            );
-            try {
-              store.dispatch({
-                type: "addressSlice/setAddress",
-                payload: {
-                  selected,
-                },
-              });
-            } catch (error) {
-              console.log("error redux store ----------", error);
-            }
-          } else if (location.latitude !== "" && location.longitude !== "") {
-            getAddressFromApi(location.latitude, location.longtitude);
-          }
-        }
-      })
-      .catch((error) => {
-        console.log("error ------------", error);
-      })
-      .finally(() => {
-        doGetLocation();
-      });
-  };
 
   const doGetLocation = () => {
     getLocation().then((res) => {
@@ -137,21 +99,13 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       setShowModalInfo(true);
     }
   };
-  const isFocused = useIsFocused();
   const orderState = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.product
   );
   const storeSelected = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
   );
-  useEffect(() => {
-    if (isFocused) {
-      if (Boolean(stateStatus)) {
-        doGetProfileInfo();
-        doGetLocation();
-      }
-    }
-  }, [isFocused]);
+
 
   return (
     <View>

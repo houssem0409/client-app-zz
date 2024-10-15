@@ -7,12 +7,15 @@ import DeleteIcon from "react-native-vector-icons/MaterialCommunityIcons";
 import React from "react";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
+import Icon from "react-native-vector-icons/Entypo";
+
 interface CAddress {
   addr: Address;
   selectedAddressSelected: boolean;
   setSelectAddressSelected: (args: boolean) => void;
   data: Address[];
   doDeleteSelectedAddress;
+  doUpdateStatusAddress: any;
 }
 
 const SelectedAddressCard = ({
@@ -21,22 +24,28 @@ const SelectedAddressCard = ({
   setSelectAddressSelected,
   data,
   doDeleteSelectedAddress,
+  doUpdateStatusAddress,
 }: CAddress) => {
-
   const store = useStore() as Store;
-
+  var ActuelAddress = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address
+  );
   const onPressAction = () => {
+    console.log("here", data);
+
     if (data.length > 1) {
       try {
         store.dispatch({
           type: "addressSlice/setAddress",
           payload: {
-            selected :addr,
+            selected: addr,
           },
         });
+        setSelectAddressSelected(false);
       } catch (error) {
         console.log("error redux store", error);
       }
+
       return;
     } else {
       setSelectAddressSelected(!selectedAddressSelected);
@@ -67,12 +76,28 @@ const SelectedAddressCard = ({
       </View>
 
       {selectedAddressSelected ? (
-        <Pressable
-          style={styles.deleteBtn}
-          onPress={() => doDeleteSelectedAddress(addr.id)}
-        >
-          <DeleteIcon style={{ alignSelf: "center" }} name="delete" size={24} />
-        </Pressable>
+        <View style={styles.addressBadgeWrapper}>
+          <Pressable
+            style={styles.deleteBtn}
+            onPress={() => doDeleteSelectedAddress(addr.id)}
+          >
+            <DeleteIcon
+              style={{ alignSelf: "center" }}
+              name="delete"
+              size={24}
+            />
+          </Pressable>
+
+          <Pressable
+            style={styles.addressCheckBtnWrapper}
+            onPress={() => {
+              doUpdateStatusAddress(addr.id);
+              setSelectAddressSelected(false);
+            }}
+          >
+            <Icon style={{ alignSelf: "center" }} name="check" size={20} />
+          </Pressable>
+        </View>
       ) : (
         <></>
       )}
@@ -108,7 +133,7 @@ const styles = StyleSheet.create({
   addressNameContainer: {
     alignSelf: "center",
     justifyContent: "flex-start",
-    width: "85%",
+    width: "70%",
   },
   deleteBtn: {
     width: "15%",
@@ -116,10 +141,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: "100%",
     backgroundColor: "#FFECEC",
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0,
+    alignContent: "center",
+    paddingHorizontal: 15,
+  },
+  addressCheckBtnWrapper: {
+    width: "15%",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100%",
     borderTopRightRadius: 9,
     borderBottomRightRadius: 9,
     alignContent: "center",
     paddingHorizontal: 15,
+    backgroundColor: themeColors.greenBgAddressSelected,
+  },
+  actionsWrapper: {
+    flexDirection: "row",
+    height: "100%",
+    width: "100%",
+  },
+  addressBadgeWrapper: {
+    width: "100%",
+    height: "100%",
+    flexDirection: "row",
   },
 });
 

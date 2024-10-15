@@ -19,6 +19,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import QRCode from "react-native-qrcode-svg";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
+import { handleSharePress } from "../utils";
 
 function RecieveFundsScreen(): React.ReactElement {
   const onShare = async () => {
@@ -41,9 +42,7 @@ function RecieveFundsScreen(): React.ReactElement {
     }
   };
 
-  const handleSharePress = () => {
-    onShare();
-  };
+
 
   const [publicKey, setPublicKey] = React.useState<string>();
 
@@ -89,7 +88,7 @@ function RecieveFundsScreen(): React.ReactElement {
           </View>
           <Pressable
             style={styles.shareTextContainer}
-            onPress={handleSharePress}
+            onPress={() => handleSharePress(publicKey)}
             cancelable={true}
             hitSlop={8}
           >

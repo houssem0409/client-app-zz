@@ -5,7 +5,7 @@ import { Ingrediant, Product } from "./mock/PizzaClientDataList";
 import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 import * as Location from "expo-location";
 import Geolocation from "react-native-geolocation-service";
-import { Alert, Linking } from "react-native";
+import { Alert, Linking, Share } from "react-native";
 
 export function totalPriceInHeader(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
@@ -722,3 +722,22 @@ export const doChooseStore = (
     console.log("errorrrr ------------------------------------", error);
   }
 };
+
+export async function handleSharePress(publicKey: string) {
+  try {
+    const result = await Share.share({
+      message: publicKey ? publicKey : "",
+    });
+    if (result.action === Share.sharedAction) {
+      if (result.activityType) {
+        // shared with activity type of result.activityType
+      } else {
+        // shared
+      }
+    } else if (result.action === Share.dismissedAction) {
+      // dismissed
+    }
+  } catch (error) {
+    alert(error.message);
+  }
+}
