@@ -50,7 +50,7 @@ const PizzaDetailImage = ({ selectedPizza, isFavorite }: props) => {
               borderRadius: 9,
             }}
             source={{
-              uri: pizzaImageUrl.startsWith("file://")
+              uri: pizzaImageUrl?.startsWith("file://")
                 ? pizzaImageUrl
                 : `file://${pizzaImageUrl}`,
               priority: FastImage.priority.normal,

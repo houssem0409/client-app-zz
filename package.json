@@ -68,7 +68,7 @@
     "react-native-modal": "^13.0.1",
     "react-native-paper": "^5.8.0",
     "react-native-phone-number-input": "^2.1.0",
-    "react-native-qrcode-svg": "^6.2.0",
+    "react-native-qrcode-svg": "6.2.0",
     "react-native-reanimated": "~3.3.0",
     "react-native-redash": "16.0.8",
     "react-native-rounded-checkbox": "^0.3.3",
@@ -90,7 +90,9 @@
     "redux-subscriber": "^1.1.0",
     "socket.io-client": "^4.6.1",
     "typescript": "^5.5.4",
-    "yup": "^1.4.0"
+    "yup": "^1.4.0",
+    "text-encoding": "^0.7.0",
+    "expo-keep-awake": "~12.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",

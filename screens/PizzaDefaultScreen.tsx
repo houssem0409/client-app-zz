@@ -38,7 +38,6 @@ import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
 
-
 initializeApp(firebaseConfig);
 export const PizzaDefaultScreen = (): React.ReactElement => {
   const [modalhidden, setModalHidden] = useState(false);
@@ -167,13 +166,24 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   const cacheImagePizza = async (pizzaImageUrl) => {
-    if (pizzaImageUrl) {
-      const uri = await downloadAndCacheImage(pizzaImageUrl);
-      return uri;
+    try {
+      if (pizzaImageUrl) {
+        const uri = await downloadAndCacheImage(pizzaImageUrl);
+        return uri;
+      }
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+
+      console.error("Error caching the pizza image:", error);
+      // You can also return a fallback value or handle the error as needed
+      return null; // Returning null if there's an error
     }
   };
 
   const downloadAndCacheImage = async (imageUrl: any) => {
+    setLoading(true);
+
     const cachePath = `${RNFS.CachesDirectoryPath}/${imageUrl
       .split("/")
       .pop()}`;
@@ -185,13 +195,17 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           fromUrl: imageUrl,
           toFile: cachePath,
         }).promise;
+        setLoading(false);
       } catch (error) {
+        setLoading(false);
+
         console.error("Error downloading image:", error);
       }
     }
     return cachePath;
   };
   const ImagesPizzaDownload = async () => {
+    setLoading(true);
     try {
       const response = await getPizzasPhotosUrls();
 
@@ -222,7 +236,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           pizzasImages: pizzasArray,
         },
       });
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
+
       console.error("Error updating pizza images:", error);
     }
   };
@@ -245,7 +262,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   async function downloadAndStoreImage(imageUrlObject) {
     const { imageIconUrl, urlImages } = imageUrlObject;
     const { toppingName, urls } = urlImages;
-
+    // setLoading(true);
     const uris = await Promise.all(
       urls.map(async (url, index) => {
         try {
@@ -260,6 +277,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           );
           return uri;
         } catch (error) {
+          setLoading(false);
+
           console.error("Error downloading and storing image:", error);
           return null;
         }
@@ -294,6 +313,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       }
       setLoading(false);
     } catch (error) {
+      setLoading(false);
+
       console.log("error redux store", error);
     }
   }
@@ -301,6 +322,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   /*************************************************/
 
   const ImagesAnimationDownload = () => {
+    // setLoading(true);
+
     getAllIngredientsUrls()
       .then((response) => {
         if (response?.status === 500) {
@@ -316,7 +339,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           return;
         }
         if (response?.success) {
-
           let imageAnimation = [];
           let imageIconUrl = "";
 

@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
+import { TextEncoder, TextDecoder } from "text-encoding";
 
 import {
   useFonts,
@@ -40,9 +41,19 @@ import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
 import { navigationRef } from "./navigationRef";
 import SplashScreenComponent from "./components/SplashScreen";
+import TextEncodingPolyfill from "text-encoding";
+import { useKeepAwake } from "expo-keep-awake";
 
 /**revert changes */
 export default function App() {
+  useKeepAwake()
+  //TO FIX ERROR IN QR CODE GENERATOR PACKAGE
+  Object.assign(global, {
+    TextEncoder: TextEncodingPolyfill.TextEncoder,
+    TextDecoder: TextEncodingPolyfill.TextDecoder,
+    BigInt: BigInt,
+  });
+
   const appStore = defaultStore;
   const [accountStatusStatus, setaccountStatusStatus] =
     React.useState<string>();
@@ -115,7 +126,6 @@ export default function App() {
         }
       } catch (error) {
         console.error("Error checking for updates:", error);
-        
       }
     };
 

@@ -68,7 +68,6 @@ const DefaultPizzaCommande = ({
   };
 
   const custum = () => {
-
     if (typeof selectedP == "object") {
       try {
         store.dispatch({
@@ -259,13 +258,14 @@ const DefaultPizzaCommande = ({
                 <View style={{ justifyContent: "center", flex: 0.5 }}>
                   <Pressable
                     style={styles.closebtn}
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     onPress={() => {
                       setModalHidden(false);
                       setPizzaSize("Medium");
                       dosetMyQuantity(1);
                     }}
                   >
-                    <Icon name="close" size={18} />
+                    <Icon name="close" size={22} />
                   </Pressable>
                 </View>
               </View>

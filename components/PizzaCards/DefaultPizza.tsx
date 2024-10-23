@@ -12,7 +12,6 @@ interface Props {
 const DefaultPizza = ({ pizzaName }: Props) => {
   const [loadingImage, setLoadingImage] = useState(true);
 
-
   // Get the pizza image URL from the Redux store
   const pizzaImageUrl = useSelector((state: Storage) => {
     const pizzasImages = state?.entities?.pizzaPhotosSlice?.pizzasImages || [];
@@ -36,7 +35,9 @@ const DefaultPizza = ({ pizzaName }: Props) => {
               color={themeColors.btnGreen}
               style={{
                 backgroundColor:
-                  pizzaName === "PZZ_Start" ? "#FFFFFF" : themeColors.MessageContentText,
+                  pizzaName === "PZZ_Start"
+                    ? "#FFFFFF"
+                    : themeColors.MessageContentText,
                 height: "100%",
                 width: "100%",
               }}
@@ -49,8 +50,8 @@ const DefaultPizza = ({ pizzaName }: Props) => {
           style={{ width: "100%", height: "100%" }}
           source={{
             uri: `file://${pizzaImageUrl}`,
-            priority: FastImage.priority.normal,
-            cache: FastImage.cacheControl.web,
+            priority: FastImage.priority.high,
+            cache: FastImage.cacheControl.immutable, // Optimized cache control
           }}
           resizeMode={FastImage.resizeMode.contain}
           onLoadStart={handleImageLoadStart}
@@ -62,8 +63,9 @@ const DefaultPizza = ({ pizzaName }: Props) => {
       {/* Pizza name */}
       <View style={styles.TextWrapper}>
         <AppText fontSize={14} fontWeight={400} style={{ textAlign: "center" }}>
-        
-          {pizzaName === "PZZ_Start" ? "Personnalisée" : pizzaName?.substring(4)}
+          {pizzaName === "PZZ_Start"
+            ? "Personnalisée"
+            : pizzaName?.substring(4)}
         </AppText>
       </View>
     </View>

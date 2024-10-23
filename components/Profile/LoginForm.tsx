@@ -168,15 +168,15 @@ const LoginForm = ({
               <View style={styles.footer}>
                 <Pressable
                   style={{ alignSelf: "center", marginBottom: 25 }}
-                  onPress={() => {
-                    navigation.navigate("DrawerNavigation", {
-                      screen: "Home",
-                    });
-                  }}
+                  // onPress={() => {
+                  //   navigation.navigate("DrawerNavigation", {
+                  //     screen: "Home",
+                  //   });
+                  // }}
                 >
-                  <AppText fontSize={16} fontWeigth={600} color="#ffffff">
+                  {/* <AppText fontSize={16} fontWeigth={600} color="#ffffff">
                     Découvrir en invité
-                  </AppText>
+                  </AppText> */}
                 </Pressable>
                 <View>
                   {showLoading ? (

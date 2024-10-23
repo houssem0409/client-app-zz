@@ -32,17 +32,15 @@ function RecieveFundsScreen(): React.ReactElement {
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
         } else {
-          return
+          return;
         }
       } else if (result.action === Share.dismissedAction) {
-          return
+        return;
       }
     } catch (error) {
       alert(error.message);
     }
   };
-
-
 
   const [publicKey, setPublicKey] = React.useState<string>();
 
@@ -74,7 +72,6 @@ function RecieveFundsScreen(): React.ReactElement {
               Laissez le caissier scanner votre code QR après avoir payé au
               magasin .
             </AppText>
-          
           </View>
           <View style={styles.codeQrContainer}>
             <QRCode
@@ -180,7 +177,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    opacity : 0.5
+    opacity: 0.5,
   },
   imagesContainer: {
     flexDirection: "row",

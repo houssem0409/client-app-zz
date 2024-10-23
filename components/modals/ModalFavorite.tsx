@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, ScrollView } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  ScrollView,
+  Platform,
+} from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import { themeColors } from "../../utils/Theme/Colors";
 import IconDelete from "react-native-vector-icons/MaterialCommunityIcons";
@@ -55,8 +61,14 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
       >
         <View style={[styles.container]}>
           <View style={styles.wrapper}>
-            <View style={styles.header}>
-            <Pressable
+            <View
+              style={[
+                Platform.OS == "ios" ? { marginTop: 25 } : {},
+                styles.header,
+              ]}
+            >
+              <Pressable
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 style={{ flex: 1, alignItems: "flex-start" }}
                 onPress={() => setModelHiddenAddress(false)}
               >
@@ -68,8 +80,6 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                 </View>
               </View>
               <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
-
-             
             </View>
           </View>
           <View style={{ height: "70%" }}>

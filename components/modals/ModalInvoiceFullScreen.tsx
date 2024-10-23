@@ -124,7 +124,10 @@ const ModalInvoiceFullScreen = ({ order, setModalHidden }: any) => {
     >
       <View style={[styles.container]}>
         <View testID="close-btn-test-id" style={{ alignSelf: "flex-end" }}>
-          <Pressable onPress={() => setModalHidden(false)}>
+          <Pressable
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Correct hitSlop usage
+            onPress={() => setModalHidden(false)}
+          >
             <CloseIcon name="close" size={22} />
           </Pressable>
         </View>
@@ -146,7 +149,10 @@ const ModalInvoiceFullScreen = ({ order, setModalHidden }: any) => {
             Facture n°{order?.order?.Order.orderNumber}
           </AppText>
           <Pressable style={styles.downloadBtn}>
-            <Pressable onPress={() => printToFile()}>
+            <Pressable
+              onPress={() => printToFile()}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Correct hitSlop usage
+            >
               <AppText fontSize={12} style={{ marginRight: 5 }}>
                 Télécharger
               </AppText>

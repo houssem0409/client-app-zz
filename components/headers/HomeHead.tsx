@@ -66,9 +66,8 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
         longtitude: longitude,
         isSelected: true,
       });
-      return response?.results?.[0]?.formatted_address.substring(1, 45)
+      return response?.results?.[0]?.formatted_address.substring(1, 45);
     });
-    
   };
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -102,24 +101,23 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
       })
       .catch((error) => {
         console.log("error ----------", error);
-      })
-     
+      });
   };
 
   const doGetLocation = () => {
     getLocation().then((res) => {
-      console.log("res ===>" , res);
-      
       if (Boolean(res)) {
-      const nameAddress =  getAddressFromCoords(res.coords.latitude, res.coords.longitude);
+        const nameAddress = getAddressFromCoords(
+          res.coords.latitude,
+          res.coords.longitude
+        );
         try {
           store.dispatch({
             type: "locationSlice/setLocation",
             payload: {
               latitude: res.coords.latitude,
               longtitude: res.coords.longitude,
-              name : nameAddress
-              
+              name: nameAddress,
             },
           });
         } catch (error) {
@@ -467,7 +465,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                     alignItems: "flex-start",
                   }}
                 >
-                  <LocationPin name="location-pin" size={22} color={themeColors.btnGreen} />
+                  <LocationPin
+                    name="location-pin"
+                    size={22}
+                    color={themeColors.btnGreen}
+                  />
                 </View>
               </Pressable>
             </View>
@@ -535,7 +537,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                 }}
                 onPress={() => localisationPress()}
               >
-                <LocationPin name="location-pin" size={22} color={themeColors.btnGreen} />
+                <LocationPin
+                  name="location-pin"
+                  size={22}
+                  color={themeColors.btnGreen}
+                />
               </Pressable>
             </Pressable>
           )}
