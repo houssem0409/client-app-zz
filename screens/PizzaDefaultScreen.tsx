@@ -136,6 +136,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         await ImagesPizzaDownload(); // Wait for images to download
       }
     } catch (error) {
+      setLoading(false);
       console.log("error", error);
     }
   };
@@ -205,7 +206,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     return cachePath;
   };
   const ImagesPizzaDownload = async () => {
-    setLoading(true);
     try {
       const response = await getPizzasPhotosUrls();
 
@@ -257,6 +257,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     yourImageArray.forEach((imageObject) => {
       downloadAndStoreImage(imageObject);
     });
+    setLoading(false);
   };
 
   async function downloadAndStoreImage(imageUrlObject) {
@@ -275,6 +276,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 .slice(-3) +
               index
           );
+
           return uri;
         } catch (error) {
           setLoading(false);
@@ -578,6 +580,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoading(false);
         console.log("error", error);
       });
   };

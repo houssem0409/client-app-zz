@@ -71,9 +71,11 @@ export default function TabNavigation() {
   }, []);
 
   const storeSelected = useSelector(
-    (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
+    (state: Storage) => state?.entities?.storeSlice?.store?.store?.name
   );
 
+  console.log("hh" ,storeSelected);
+  
   return (
     <Tab.Navigator
       screenOptions={{

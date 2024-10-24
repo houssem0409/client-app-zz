@@ -138,9 +138,12 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   useEffect(() => {
     if (Boolean(stateStatus)) {
       doGetProfileInfo();
+      doGetLocation()
     }
   }, []);
 
+  console.log(!isObjEmpty(storelist) , addressStore?.name , selectedAddress?.name);
+  
   return (
     <View>
       {Boolean(stateStatus) ? (
