@@ -66,6 +66,21 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
         longtitude: longitude,
         isSelected: true,
       });
+      try {
+        store.dispatch({
+          type: "addressSlice/setAddress",
+          payload: {
+            selected: {
+              name: response?.results?.[0]?.formatted_address.substring(1, 45),
+              latitude: latitude,
+              longtitude: longitude,
+              isSelected: true,
+            },
+          },
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
       return response?.results?.[0]?.formatted_address.substring(1, 45);
     });
   };
@@ -138,17 +153,21 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   useEffect(() => {
     if (Boolean(stateStatus)) {
       doGetProfileInfo();
-      doGetLocation()
+      doGetLocation();
     }
   }, []);
 
-  console.log(!isObjEmpty(storelist) , addressStore?.name , selectedAddress?.name);
-  
+  console.log(
+    !isObjEmpty(storelist), "tt" ,
+    addressStore,
+    selectedAddress?.name
+  );
+
   return (
     <View>
       {Boolean(stateStatus) ? (
         <View>
-          {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
+          {Boolean(addressStore?.name)  ? (
             <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
               <View
                 style={{
@@ -394,7 +413,7 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
                         style={{ textAlign: "left", lineHeight: 18 }}
                         numberOfLines={1}
                       >
-                        Veiller selectionez un store
+                        Veiller selectionez un
                       </AppText>
                     </View>
                     <Pressable

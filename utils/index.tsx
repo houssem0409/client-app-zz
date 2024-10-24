@@ -708,6 +708,8 @@ export const doChooseStore = (
   navigation: any,
   setModalHiden: any
 ) => {
+  console.log('yesss lll');
+  
   try {
     store.dispatch({
       type: "storeSlice/setStore",

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, View, Modal, Pressable, Image } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -6,15 +6,16 @@ import MapView, { Marker } from "react-native-maps";
 import CardStore from "../components/card/CardStore";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { ScrollView } from "react-native-gesture-handler";
-import { useIsFocused } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import { useSelector } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 import AnimatedLottieView from "lottie-react-native";
 import MapViewDirections from "react-native-maps-directions";
 import { LinearGradient } from "expo-linear-gradient";
-import { distance } from "../utils";
+import { distance, doChooseStore } from "../utils";
 import PinStore from "./../assets/PinStore.svg";
+import { Store } from "redux";
 
 interface CStore {
   publicKey: string;
@@ -47,6 +48,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     bottomSheetRef.current.snapToIndex(index);
   };
 
+  console.log('tt' ,bottomSheetRef);
+  
   let stores = useSelector(
     (state: Storage) => state.entities.activeStoresSlice.activeStores
   );
@@ -109,6 +112,13 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     }
     return () => setStoreShownInMap([]);
   }, [isFocused, stores.length]);
+  const stateAccount = useSelector(
+    (state: Storage) => state?.entities?.accountStatusSlice?.status
+  );
+  const { doChooseStoreAndChangeMode } = useContext(AppContext);
+  const store = useStore() as Store;
+
+  const navigation: any = React.useContext(NavigationContext);
 
   return (
     <View style={styles.storeContainer}>
@@ -135,7 +145,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
           >
             <MapView style={styles.map} region={initialRegionMap}>
               {stores.length > 0 ? (
-                stores.map((store, index) => {
+                stores.map((cStore, index) => {
                   return (
                     <View key={index}>
                       {!Boolean(CurrentLocation?.latitude) &&
@@ -170,12 +180,28 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                       <Marker
                         key={index}
                         coordinate={{
-                          latitude: store?.store?.adresses?.latitude,
-                          longitude: store?.store?.adresses?.longtitude,
+                          latitude: cStore?.store?.adresses?.latitude,
+                          longitude: cStore?.store?.adresses?.longtitude,
                         }}
-                        title={store?.store?.name}
-                        description={store?.store?.adresses?.name}
+                        title={cStore?.store?.name}
+                        description={cStore?.store?.adresses?.name}
                         pinColor="green"
+                        onPress={() =>
+                          sellingType == "delivery"
+                            ? doChooseStoreAndChangeMode(
+                                store,
+                                store,
+                                () => {},
+                                setModalSwitch
+                              )
+                            : doChooseStore(
+                                store,
+                                cStore,
+                                setInitialRegionMap,
+                                navigation,
+                                () => {}
+                              )
+                        }
                       >
                         <View
                           style={{

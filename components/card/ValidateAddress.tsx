@@ -65,6 +65,21 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
         longtitude: longitude,
         isSelected: true,
       });
+      try {
+        store.dispatch({
+          type: "addressSlice/setAddress",
+          payload: {
+            selected: {
+              name: response?.results?.[0]?.formatted_address.substring(1, 45),
+              latitude: latitude,
+              longtitude: longitude,
+              isSelected: true,
+            },
+          },
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
       return response?.results?.[0]?.formatted_address?.substring(1, 45);
     });
   };
