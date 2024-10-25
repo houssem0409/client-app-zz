@@ -13,6 +13,7 @@ import IconClose from "react-native-vector-icons/Ionicons";
 import AppButton from "../Buttons/AppButton";
 import { themeColors } from "../../utils/Theme/Colors";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import AnimatedLottieView from "lottie-react-native";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
@@ -31,11 +32,11 @@ const ModalAddAddress = ({
   const ref = useRef<any>();
   const animatedValue = useRef(new Animated.Value(0)).current; // Initial animated value
   const [btnSave, setBtnSave] = useState<boolean>(true);
-
+  const [loading, setLoading] = useState(false);
   const state = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
-  
+
   const store = useStore() as Store;
 
   const { setNetworkError, setScreenRedirection } = React.useContext(
@@ -86,6 +87,7 @@ const ModalAddAddress = ({
   }
 
   const submitAddress = async () => {
+    setLoading(true);
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
@@ -111,6 +113,8 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
+          setLoading(false);
+
           if (response.status == 500) {
             // setScreenRedirection("Home");
             setNetworkError(true);
@@ -127,6 +131,8 @@ const ModalAddAddress = ({
           }
         })
         .catch((error) => {
+          setLoading(false);
+
           console.log(error);
         })
         .finally(() => {
@@ -153,6 +159,8 @@ const ModalAddAddress = ({
         token
       )
         .then((response) => {
+          setLoading(false);
+
           if (response.status == 500) {
             setScreenRedirection("Home");
             setNetworkError(true);
@@ -186,6 +194,8 @@ const ModalAddAddress = ({
           }
         })
         .catch((error) => {
+          setLoading(false);
+
           console.log(error);
         })
         .finally(() => {
@@ -266,7 +276,6 @@ const ModalAddAddress = ({
             size={22}
             onPress={() => setModelHiddenAddAddress(false)}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-
           />
         </View>
         <View>
@@ -377,44 +386,64 @@ const ModalAddAddress = ({
           <PinCurrent />
         </Pressable>
       </MapView>
-      <View
-        style={{
-          flexDirection: "row",
-          width: "100%",
-          justifyContent: "space-between",
-          alignSelf: "center",
-          height: "15%",
-          padding: 10,
-          backgroundColor: "#fff",
-        }}
-      >
-        <AppButton
-          onPress={() => setModelHiddenAddAddress(false)}
-          title="Annuler"
-          style={styles.btnCancelPressable}
-          fontSize={16}
-          fontWeigth={600}
-          textColor={themeColors.TextColor}
-        />
-        <AppButton
-          disabled={!btnSave}
-          onPress={() => submitAddress()}
-          title="Sauvegarder"
-          style={[
-            btnSave
-              ? {
-                  backgroundColor: themeColors.btnGreen,
-                  borderColor: themeColors.btnGreen,
-                  borderWidth: 2,
-                }
-              : { backgroundColor: "#EAEAEA" },
-            styles.btnSavePressable,
-          ]}
-          fontSize={16}
-          fontWeigth={600}
-          textColor={btnSave ? themeColors.whiteColor : "#ACABAB"}
-        />
-      </View>
+      {loading ? (
+        <View
+          style={{
+            width: "100%",
+            justifyContent: "center",
+            alignSelf: "center",
+            height: "15%",
+            padding: 10,
+            backgroundColor: "#fff",
+          }}
+        >
+          <AnimatedLottieView
+            source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+            autoPlay
+            loop
+            style={styles.loadingAnimation}
+          />
+        </View>
+      ) : (
+        <View
+          style={{
+            flexDirection: "row",
+            width: "100%",
+            justifyContent: "space-between",
+            alignSelf: "center",
+            height: "15%",
+            padding: 10,
+            backgroundColor: "#fff",
+          }}
+        >
+          <AppButton
+            onPress={() => setModelHiddenAddAddress(false)}
+            title="Annuler"
+            style={styles.btnCancelPressable}
+            fontSize={16}
+            fontWeigth={600}
+            textColor={themeColors.TextColor}
+          />
+          <AppButton
+            disabled={!btnSave}
+            onPress={() => submitAddress()}
+            title="Sauvegarder"
+            style={[
+              btnSave
+                ? {
+                    backgroundColor: themeColors.btnGreen,
+                    borderColor: themeColors.btnGreen,
+                    borderWidth: 2,
+                  }
+                : { backgroundColor: "#EAEAEA" },
+              styles.btnSavePressable,
+            ]}
+            fontSize={16}
+            fontWeigth={600}
+            textColor={btnSave ? themeColors.whiteColor : "#ACABAB"}
+          />
+        </View>
+      )}
     </View>
   );
 };
@@ -425,6 +454,13 @@ const styles = StyleSheet.create({
   },
   map: {
     flex: 1,
+  },
+  loadingAnimation: {
+    alignSelf: "center",
+    width: "50%",
+    height: "60%",
+    justifyContent: "center",
+    alignItems: "center",
   },
   header: {
     height: "5%",

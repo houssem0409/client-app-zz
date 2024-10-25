@@ -142,7 +142,7 @@ function DeleteAccount() {
             ))}
             <TextInput
               style={styles.input}
-              placeholder="Your explanation"
+              placeholder="Votre explication"
               placeholderTextColor="#C7C7CD"
               value={explanation}
               onChangeText={setExplanation}

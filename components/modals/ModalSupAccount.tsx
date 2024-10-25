@@ -57,7 +57,9 @@ const ModalSupAccount = ({
               informations et vous ne pourrez plus vous connecter avec ce
               compte.{" "}
             </AppText>
-            <AppText fontWeight={600}>Êtes-vous sûr de vouloir continuer ?</AppText>
+            <AppText fontWeight={600}>
+              Êtes-vous sûr de vouloir continuer ?
+            </AppText>
           </View>
           {loading ? (
             <AnimatedLottieView
@@ -72,7 +74,9 @@ const ModalSupAccount = ({
                 <AppText color="#fff">Garder le compte</AppText>
               </Pressable>
               <Pressable style={styles.btnConfirm} onPress={() => doAggree()}>
-                <AppText color={themeColors.primaryRedColor}>Supprimer le compte</AppText>
+                <AppText color={themeColors.primaryRedColor}>
+                  Supprimer le compte
+                </AppText>
               </Pressable>
             </View>
           )}
@@ -92,7 +96,8 @@ const styles = StyleSheet.create({
     marginBottom: "20%",
   },
   container: {
-    height: 300,
+    height: "auto",
+    minHeight: 300,
     width: 350,
     backgroundColor: "white",
     marginBottom: "70%",
@@ -102,17 +107,18 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     width: "80%",
+    maxWidth: "95%",
     alignSelf: "center",
   },
   footer: {
     flex: 1,
     flexDirection: "column",
     justifyContent: "center",
-    width : "100%",
-    alignContent : 'center',
-    alignItems : "center",
-    padding : 10
-
+    width: "100%",
+    alignContent: "center",
+    alignItems: "center",
+    padding: 10,
+    minHeight: "10%",
   },
   btnCancel: {
     width: "80%",
@@ -121,14 +127,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 6,
-    margin : 10
+    margin: 10,
   },
   btnConfirm: {
     width: "80%",
     height: "40%",
     backgroundColor: "#fff",
-    borderColor : themeColors.primaryRedColor,
-    borderWidth : 1,
+    borderColor: themeColors.primaryRedColor,
+    borderWidth: 1,
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 6,
