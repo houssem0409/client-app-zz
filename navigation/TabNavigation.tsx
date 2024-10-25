@@ -36,7 +36,7 @@ export default function TabNavigation() {
   const gettWalletSolde = async () => {
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token , setNetworkError)
+    getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
         if (response.status == 500) {
           setNetworkError(true);
@@ -74,8 +74,8 @@ export default function TabNavigation() {
     (state: Storage) => state?.entities?.storeSlice?.store?.store?.name
   );
 
-  console.log("hh" ,storeSelected);
-  
+  console.log("hh", storeSelected);
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -124,7 +124,7 @@ export default function TabNavigation() {
               if (Boolean(storeSelected)) {
                 navigation.navigate("RootPizzaCycle", { screen: "Home" });
               } else {
-                navigation.navigate("RootPizzaCycle", { screen: "PizzaStore" });
+                navigation.navigate("RootPizzaCycle", { screen: "Home" });
               }
               // add your conditions here
               // e.preventDefault(); // <-- this function blocks navigating to screen
