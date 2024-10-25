@@ -126,6 +126,8 @@ const QuickAccessTrackPickup = ({
               setDisplayIncommingOrder(false);
               doGetIncommingOrders();
             }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+
           >
             <Icon name="close" size={16} style={{ textAlign: "right" }} />
           </Pressable>

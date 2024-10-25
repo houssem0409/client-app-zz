@@ -63,12 +63,12 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
           <View style={styles.wrapper}>
             <View
               style={[
-                Platform.OS == "ios" ? { marginTop: 25 } : {},
+                Platform.OS == "ios" ? { marginTop: 30 } : {},
                 styles.header,
               ]}
             >
               <Pressable
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
                 style={{ flex: 1, alignItems: "flex-start" }}
                 onPress={() => setModelHiddenAddress(false)}
               >

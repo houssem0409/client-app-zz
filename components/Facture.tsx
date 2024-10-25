@@ -121,7 +121,10 @@ const Facture = ({ order, setModalHidden }: props) => {
         testID="close-btn-test-id"
         style={{ alignSelf: "flex-end", padding: 5 }}
       >
-        <Pressable onPress={() => setModalHidden(false)}>
+        <Pressable
+          onPress={() => setModalHidden(false)}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <CloseIcon name="close" size={22} />
         </Pressable>
       </View>

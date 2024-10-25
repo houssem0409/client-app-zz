@@ -125,6 +125,7 @@ const ModalInvoice = ({ order, setModalHidden }: any) => {
           <Pressable
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Correct hitSlop usage
             onPress={() => setModalHidden(false)}
+            
           >
             <CloseIcon name="close" size={22} />
           </Pressable>

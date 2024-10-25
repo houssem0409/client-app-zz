@@ -29,6 +29,8 @@ const ModalNotificationError = ({ title, message, setShowError = () => {} }: pro
         name="closecircleo"
         size={18}
         onPress={() => setShowError(false)}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+
       />
     </View>
   );

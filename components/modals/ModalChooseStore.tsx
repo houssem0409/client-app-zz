@@ -49,6 +49,8 @@ const ModalChooseStore = ({ setModelHiddenAddress , setInBasketChoose , inBasket
             <Pressable
               style={styles.closeIconWrapper}
               onPress={() => setModelHiddenAddress(false)}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+
             >
               <CloseIcon name="close" size={24} />
             </Pressable>

@@ -29,6 +29,7 @@ const ModalNotification = ({ title, message, setShowSuccess }: props) => {
       <IconClose
         name="closecircleo"
         size={18}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         onPress={() => setShowSuccess(false)}
       />
     </View>

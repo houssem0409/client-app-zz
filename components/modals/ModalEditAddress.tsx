@@ -240,6 +240,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           <Pressable
             style={{ flex: 1, alignItems: "flex-end" }}
             onPress={() => setModelHiddenAddress(false)}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+
           >
             <CloseIcon name="ios-close" size={24} />
           </Pressable>

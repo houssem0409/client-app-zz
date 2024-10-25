@@ -139,6 +139,8 @@ function FlotedBasket({
                                 <Pressable
                                   style={styles.closePressable}
                                   onPress={() => deleteExtra(ext)}
+                                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+
                                 >
                                   <Icon
                                     name="close"

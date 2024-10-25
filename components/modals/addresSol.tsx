@@ -265,6 +265,8 @@ const ModalAddAddress = ({
             name="chevron-back"
             size={22}
             onPress={() => setModelHiddenAddAddress(false)}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+
           />
         </View>
         <View>
