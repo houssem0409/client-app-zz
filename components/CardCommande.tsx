@@ -85,9 +85,11 @@ const CardCommande = ({ orderr }: props) => {
   const store = useStore() as Store;
 
   const dateStr = formattedDate;
-  const [monthNum] = dateStr.split("/")[1];
 
-  const monthName = months[parseInt(monthNum) - 1];
+  const [monthNum] = dateStr.match(/\/(.*?)\//);
+  const num = monthNum.substring(1, 3);
+
+  const monthName = months[parseInt(num) - 1];
   const dayNum = dateStr.split("/")[0];
 
   const showModalInvoiceAction = () => {
@@ -210,7 +212,6 @@ const CardCommande = ({ orderr }: props) => {
                             </AppText>
                           </AppText>
                         </View>
-                 
                       </View>
                     </View>
                   </View>
@@ -243,7 +244,6 @@ const CardCommande = ({ orderr }: props) => {
                     </AppText>
                   </AppText>
                 </View>
-         
               </View>
             </View>
             <View style={styles.horizontalLine} />
