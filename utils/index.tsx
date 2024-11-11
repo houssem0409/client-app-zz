@@ -529,9 +529,11 @@ export const progressPercentPickup = (LastStatus) => {
 };
 
 export const deliveryFeesCalculate = (distanceToStore: number) => {
+  console.log(distanceToStore);
+  
   if (distanceToStore <= 2) {
     return 2;
-  } else if (distanceToStore <= 5) {
+  } else if (distanceToStore <= 6) {
     return 4;
   } else {
     return 6;

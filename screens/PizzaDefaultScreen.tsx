@@ -673,6 +673,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     style={{
                       alignSelf: "center",
                       width: "100%",
+                      height : "50%",
                       justifyContent: "center",
                     }}
                   />
@@ -697,6 +698,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         alignSelf: "center",
                         width: "100%",
                         justifyContent: "center",
+                        height : "50%"
                       },
                     ]}
                   />

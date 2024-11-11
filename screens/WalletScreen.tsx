@@ -300,6 +300,7 @@ const styles = StyleSheet.create({
   },
   animationWalletLoad: {
     width: "65%",
+    height: "50%",
   },
 });
 

@@ -243,7 +243,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
 
           >
-            <CloseIcon name="ios-close" size={24} />
+            <CloseIcon name="close" size={24} />
           </Pressable>
         </View>
 
@@ -292,6 +292,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
                 width: "50%",
                 justifyContent: "center",
                 alignItems: "center",
+                height : "40%"
               }}
             />
           </Pressable>

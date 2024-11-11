@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
   },
   animation: {
     width: "80%",
+    height :"50%"
   },
 });
 

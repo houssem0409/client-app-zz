@@ -26,7 +26,7 @@ const EmptyBasket = ({ navigation }: any) => {
           source={require("./../assets/lottie-animations/Animation-boo.json")}
           autoPlay
           loop
-          style={{ alignSelf: "center" }}
+          style={{ alignSelf: "center" , height : "50%" , width : "50%"}}
         />
       </View>
       <View style={{ flex: 1 }}>

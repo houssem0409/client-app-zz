@@ -18,7 +18,7 @@ const BlockedBasket = ({ navigation }: any) => {
             source={require("./../assets/lottie-animations/blocked.json")}
             autoPlay
             loop
-            style={{ alignSelf: "center" }}
+            style={{ alignSelf: "center" ,  height : "50%" , width : "50%" }}
           />
         </View>
         <AppButton

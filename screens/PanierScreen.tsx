@@ -227,6 +227,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const payer = () => {
+    doGetLocation()
     if (stateProducts?.length <= 0) {
       setShowModalInfo(true);
       return;

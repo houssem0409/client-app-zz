@@ -42,6 +42,8 @@ module.exports = {
       package: "com.imaxeam01.pizzaappmobileclient",
       useNextNotificationsApi: true,
       softwareKeyboardLayoutMode: "pan",
+      jsEngine: "jsc",
+
       permissions: [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
@@ -88,6 +90,12 @@ module.exports = {
           "./assets/sound/mixkit-happy.wav",
           "./assets/sound/mixkit-happy.wav",
         ],
+      },
+    ],
+    [
+      "stripe-stripe-react-native",
+      {
+        publishableKey: "your-publishable-key-here",
       },
     ],
   ],

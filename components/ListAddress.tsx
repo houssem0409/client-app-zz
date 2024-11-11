@@ -63,6 +63,8 @@ const ListAddress = ({
       console.log("error redux store", error);
     }
   };
+  console.log(ActualAddressName);
+  
   
 
   return (
@@ -87,7 +89,7 @@ const ListAddress = ({
             {data?.length > 0 ? (
               data.map(
                 (add, index) =>
-                  add.isSelected && (
+                  add.isSelected &&  (
                     <View key={index} style={{ marginTop: 10 }}>
                       <AppText color={themeColors.btnGreen}>Position sélectionnée</AppText>
                       <SelectedAddressCard

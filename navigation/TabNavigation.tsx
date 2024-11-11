@@ -110,7 +110,7 @@ export default function TabNavigation() {
                 ? themeColors.btnGreen
                 : themeColors.primaryRedColor,
             tabBarIcon: ({ color }) => (
-              <IconHome name="ios-home" color={color} size={26} />
+              <IconHome name="home" color={color} size={26} />
             ),
           }}
         />
@@ -139,7 +139,7 @@ export default function TabNavigation() {
                 ? themeColors.btnGreen
                 : themeColors.primaryRedColor,
             tabBarIcon: ({ color }) => (
-              <IconHome name="ios-home" color={color} size={26} />
+              <IconHome name="home" color={color} size={26} />
             ),
           }}
         />

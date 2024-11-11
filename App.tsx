@@ -36,6 +36,7 @@ import {
 } from "@expo-google-fonts/montserrat";
 import * as Notifications from "expo-notifications";
 import * as Updates from "expo-updates";
+import { StripeProvider } from "@stripe/stripe-react-native";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
@@ -46,7 +47,7 @@ import { useKeepAwake } from "expo-keep-awake";
 
 /**revert changes */
 export default function App() {
-  useKeepAwake()
+  useKeepAwake();
   //TO FIX ERROR IN QR CODE GENERATOR PACKAGE
   Object.assign(global, {
     TextEncoder: TextEncodingPolyfill.TextEncoder,
@@ -160,53 +161,61 @@ export default function App() {
   } else {
     return (
       <>
-        <StatusBar translucent={true} />
-        <CustomToast />
-        <TodoProvider>
-          <Provider store={appStore.store}>
-            <PersistGate loading={null} persistor={appStore.persistor}>
-              <NavigationContainer
-                ref={navigationRef}
-                linking={{
-                  prefixes: [],
-                  config: {
-                    screens: {
-                      Login: "login",
-                      VerficationCode: "verification-code",
-                      Register: "register",
-                      Autorisation: "autorisation",
-                      ProfileForm: "profile-form",
-                      DrawerNavigation: "drawer",
-                      Profile: "profile",
-                      ProfileEdit: "profile-edit",
-                      Settings: "settings",
-                      RootWallet: "wallet",
-                      Commandes: "commandes",
-                    },
-                  },
-                  async getInitialURL() {
-                    const url = await Linking.getInitialURL();
-                    if (url !== null) {
-                      return url;
-                    }
+        <StripeProvider
+          publishableKey="pk_live_51Q9saTBwBpv7xUfOPVPwj2kZU8B97Aod2p4m6qTzH1KCghW3lIuN1WIdDMzZs46KNVwEbxykhbNn282fiFXzzMfs009y89LGJt
+"
+        >
+          <StatusBar translucent={true} />
+          <CustomToast />
 
-                    const response =
-                      await Notifications.getLastNotificationResponseAsync();
-                    return response?.notification.request.content.data.url;
-                  },
-                }}
-              >
-                <View style={{ marginTop: Constants.statusBarHeight, flex: 1 }}>
-                  <AppNavigator
-                    initialRoute={accountStatusStatus}
-                    token={token}
-                    setAppReady={setAppReady}
-                  />
-                </View>
-              </NavigationContainer>
-            </PersistGate>
-          </Provider>
-        </TodoProvider>
+          <TodoProvider>
+            <Provider store={appStore.store}>
+              <PersistGate loading={null} persistor={appStore.persistor}>
+                <NavigationContainer
+                  ref={navigationRef}
+                  linking={{
+                    prefixes: [],
+                    config: {
+                      screens: {
+                        Login: "login",
+                        VerficationCode: "verification-code",
+                        Register: "register",
+                        Autorisation: "autorisation",
+                        ProfileForm: "profile-form",
+                        DrawerNavigation: "drawer",
+                        Profile: "profile",
+                        ProfileEdit: "profile-edit",
+                        Settings: "settings",
+                        RootWallet: "wallet",
+                        Commandes: "commandes",
+                      },
+                    },
+                    async getInitialURL() {
+                      const url = await Linking.getInitialURL();
+                      if (url !== null) {
+                        return url;
+                      }
+
+                      const response =
+                        await Notifications.getLastNotificationResponseAsync();
+                      return response?.notification.request.content.data.url;
+                    },
+                  }}
+                >
+                  <View
+                    style={{ marginTop: Constants.statusBarHeight, flex: 1 }}
+                  >
+                    <AppNavigator
+                      initialRoute={accountStatusStatus}
+                      token={token}
+                      setAppReady={setAppReady}
+                    />
+                  </View>
+                </NavigationContainer>
+              </PersistGate>
+            </Provider>
+          </TodoProvider>
+        </StripeProvider>
       </>
     );
   }

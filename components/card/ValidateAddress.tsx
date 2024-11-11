@@ -57,6 +57,19 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
+  var ActualAddressName = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user?.name?._j
+  );
+  var ActualAddressLatitude = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user?.latitude
+  );
+  var ActualAddressLongtitude = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user?.longtitude
+  );
+  var ActuelAddress = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address
+  );
+
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     return getAddressFromApi(latitude, longitude).then((response: any) => {
       setSelectedAddress({
@@ -120,6 +133,8 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const storeSelected = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
   );
+  console.log(addressStore);
+  
 
 
   return (
