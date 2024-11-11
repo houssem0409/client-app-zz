@@ -29,7 +29,6 @@ module.exports = {
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.imaxeam.pizzaieclient",
-      jsEngine: "jsc",
       googleServicesFile: "./GoogleService-Info.plist",
       infoPlist: {
         NSLocationWhenInUseUsageDescription:
@@ -42,7 +41,6 @@ module.exports = {
       package: "com.imaxeam01.pizzaappmobileclient",
       useNextNotificationsApi: true,
       softwareKeyboardLayoutMode: "pan",
-      jsEngine: "jsc",
 
       permissions: [
         "ACCESS_FINE_LOCATION",

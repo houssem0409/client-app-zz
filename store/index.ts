@@ -13,7 +13,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { noPersistedSlices, slicesArray } from "./defaultStoreData";
 import omit from "lodash/omit";
 import initSubscriber from "redux-subscriber";
-
+import devToolsEnhancer from "redux-devtools-expo-dev-plugin";
 const MIGRATION_DEBUG = false;
 const ENABLE_PERSIST = true;
 
@@ -70,6 +70,9 @@ const configureZZStore = ({
     : reducer;
   let store = _configureStore({
     reducer: persistedReducer,
+    devTools: false,
+    enhancers: (getDefaultEnhancers: any) =>
+      getDefaultEnhancers.concat(devToolsEnhancer()),
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         immutableCheck: false,
