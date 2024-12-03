@@ -162,6 +162,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     width: "35%",
     justifyContent: "center",
+    height : "40%"
+
   },
 });
 export default ListLegume;

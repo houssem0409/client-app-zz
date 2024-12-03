@@ -100,8 +100,8 @@ const ModalPayementPermission = ({
               : 0,
           totalCost:
             sellingType == "delivery"
-              ? totalPrice(state, distanceToStore)
-              : totalPrice(state),
+              ? totalPriceInBasket(state, extraStateSelector, distanceToStore)
+              : totalPriceInBasket(state, extraStateSelector),
           Status: "NOTASSIGNED",
           isPaid: false,
         },
@@ -239,31 +239,40 @@ const ModalPayementPermission = ({
               </AppText>
             </AppText>
           </View>
-          <View style={styles.footer}>
-            {loading ? (
-              <></>
-            ) : (
-              <Pressable
-                style={styles.pressableCancel}
-                onPress={() => doDisAgree()}
-              >
-                <AppText>Annuler</AppText>
-              </Pressable>
-            )}
-            {loading ? (
-              // valider
-              <AnimatedLottieView
-                source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
-                autoPlay
-                loop
-                style={styles.animationStyle}
-              />
-            ) : (
-              <Pressable style={styles.btnConfirm} onPress={() => doAggree()}>
-                <AppText>Confirmer</AppText>
-              </Pressable>
-            )}
-          </View>
+          {loading ? (
+            <AnimatedLottieView
+              source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+              autoPlay
+              loop
+              style={styles.animationStyle}
+            />
+          ) : (
+            <View style={styles.footer}>
+              {loading ? (
+                <></>
+              ) : (
+                <Pressable
+                  style={styles.pressableCancel}
+                  onPress={() => doDisAgree()}
+                >
+                  <AppText>Annuler</AppText>
+                </Pressable>
+              )}
+              {loading ? (
+                // valider
+                <AnimatedLottieView
+                  source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
+                  autoPlay
+                  loop
+                  style={styles.animationStyle}
+                />
+              ) : (
+                <Pressable style={styles.btnConfirm} onPress={() => doAggree()}>
+                  <AppText>Confirmer</AppText>
+                </Pressable>
+              )}
+            </View>
+          )}
         </View>
       </View>
     </View>

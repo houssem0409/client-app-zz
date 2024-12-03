@@ -398,6 +398,7 @@ const styles = StyleSheet.create({
     width: "20%",
     justifyContent: "center",
     alignItems: "center",
+    height : "40%"
   },
 });
 

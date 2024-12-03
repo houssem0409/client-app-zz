@@ -186,7 +186,11 @@ const OrderStatusWrapperCard = ({
 };
 
 const styles = StyleSheet.create({
-  animationStyle: {},
+  animationStyle: {
+    height: "40%",
+    width : "40%"
+    
+  },
 });
 
 export default OrderStatusWrapperCard;

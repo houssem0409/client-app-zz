@@ -150,7 +150,6 @@ const DefaultPizzaCommande = ({
   /************************************************* */
 
   const personaliserAction = () => {
-    console.log("nnnnnn");
 
     if (typeof selectedPizza == "object") {
       const objCopy = { ...selectedPizza };

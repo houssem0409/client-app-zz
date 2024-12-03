@@ -188,6 +188,7 @@ const styles = StyleSheet.create({
   animationLoadStyle: {
     alignSelf: "center",
     width: "20%",
+    height : "40%",
     justifyContent: "center",
     paddingBottom: 20,
   },

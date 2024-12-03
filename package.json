@@ -107,7 +107,6 @@
     "@types/react-test-renderer": "^18.0.0",
     "babel-core": "^7.0.0-0",
     "babel-jest": "^29.4.1",
-    "flipper-plugin-redux-debugger": "^2.0.2",
     "react-native-geocoding": "^0.5.0",
     "react-native-svg-transformer": "^1.0.0",
     "react-native-testing-library": "^6.0.0",

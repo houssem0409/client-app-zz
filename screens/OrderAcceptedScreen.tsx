@@ -318,6 +318,7 @@ const styles = StyleSheet.create({
     width: "80%",
     justifyContent: "center",
     marginTop: "20%",
+    height : "40%"
   },
   hightContainer: {
     flex: 1,

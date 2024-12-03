@@ -47,6 +47,7 @@ const FullBasket = ({
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
+  
   return (
     <View style={styles.container}>
       <View style={styles.header}>

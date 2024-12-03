@@ -12,7 +12,9 @@ import {
   deliveryFeesCalculate,
   getAddressFromApi,
   getLocation,
+  getRealDistance,
   getTheNearestStore,
+  getTheNearestStoreFix,
   totalPrice,
   totalPriceInBasket,
   totalPricePickup,
@@ -136,12 +138,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       return response?.results?.[0]?.formatted_address.substring(1, 45);
     });
   };
-  
+
   const doGetLocation = () => {
     getLocation().then((res) => {
-      
       if (Boolean(res)) {
-        
         const nameAddress = getAddressFromCoords(
           res?.coords?.latitude,
           res?.coords?.longitude
@@ -161,8 +161,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     });
   };
-
-  
 
   const statusUser = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
@@ -199,27 +197,32 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
   );
 
+  const doGetShortLocaction = () => {
+    // setLoading(true);
+    getTheNearestStoreFix(stores, addressStore, stateLocation)
+      .then((response) => {
+        
+        setLoading(false);
+        setDistanceToStore(response?.shortestDistance);
+        setShortestLoaction(response?.closestLocation);
+      })
+      .catch((error) => {
+        setNetworkError(true);
+        setLoading(false);
+        console.log(error);
+      });
+  };
   useEffect(() => {
     if (isFocused) {
       if (Boolean(statusUser)) {
-        // doGetLocation();
-        gettWalletSolde();
-        let { shortestDistance, closestLocation } = getTheNearestStore(
-          stores,
-          addressStore,
-          stateLocation
-        );
-
-        setDistanceToStore(shortestDistance);
-        setShortestLoaction(closestLocation);
+        doGetShortLocaction();
       }
-
-      return () => {
-        setTimeout(() => {
-          setPayementSuccess(false);
-        }, 2000);
-      };
     }
+    return () => {
+      setTimeout(() => {
+        setPayementSuccess(false);
+      }, 2000);
+    };
   }, [currentAddressLongtitude, currentAddressLatitude, isFocused]);
 
   const viderPanierAction = () => {
@@ -227,7 +230,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const payer = () => {
-    doGetLocation()
+    doGetLocation();
     if (stateProducts?.length <= 0) {
       setShowModalInfo(true);
       return;
@@ -261,7 +264,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const addOrderWithOutWallet = async () => {
-    if (distanceToStore > 7) {
+    if (distanceToStore > 5) {
       setErrorZone(true);
       return;
     }
@@ -589,5 +592,6 @@ const styles = StyleSheet.create({
     width: "45%",
     justifyContent: "center",
     marginTop: "25%",
+    height: "40%",
   },
 });

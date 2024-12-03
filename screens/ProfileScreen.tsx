@@ -259,6 +259,7 @@ const styles = StyleSheet.create({
     width: "60%",
     justifyContent: "center",
     marginTop: "25%",
+    height : "40%"
   },
   horizontaleLine: {
     width: "100%",

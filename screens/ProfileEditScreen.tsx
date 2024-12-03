@@ -430,6 +430,7 @@ const styles = StyleSheet.create({
     width: "25%",
     justifyContent: "center",
     alignItems: "center",
+    height : "40%"
   },
   headerWrapper: {
     width: "100%",

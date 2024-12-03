@@ -118,10 +118,8 @@ const ConfirmCode = ({
             }
 
             if (response.success) {
-              console.log("here 00", phoneNumber);
 
               if (phoneNumber == "87654321") {
-                console.log("yess here");
 
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.PHONE_NUMBER,

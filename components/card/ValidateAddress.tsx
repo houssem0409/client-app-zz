@@ -133,7 +133,6 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const storeSelected = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
   );
-  console.log(addressStore);
   
 
 

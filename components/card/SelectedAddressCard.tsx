@@ -31,7 +31,6 @@ const SelectedAddressCard = ({
     (state: Storage) => state?.entities?.addressSlice?.address
   );
   const onPressAction = () => {
-    console.log("here", data);
 
     if (data.length > 1) {
       try {

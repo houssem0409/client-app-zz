@@ -194,6 +194,7 @@ const LoginForm = ({
                         source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
                         autoPlay
                         loop
+                        style={{height : "40%" , width : "40%"}}
                       />
                     </View>
                   ) : (

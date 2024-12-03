@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   animation: {
     width: "80%",
     justifyContent: "center",
-    height : "50%"
+    height : 250
   },
 });
 

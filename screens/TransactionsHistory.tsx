@@ -303,11 +303,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: "25%",
+    height : "40%"
   },
   emptyAnimation: {
     alignSelf: "center",
     width: "100%",
     justifyContent: "center",
     marginTop: "15%",
+    height : "40%"
   },
 });

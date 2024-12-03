@@ -134,7 +134,6 @@ export default function PublicKeyQrCodeScanner({
               >
                 {/* Valider */}
                 <AnimatedLottieView
-                  autoSize={true}
                   autoPlay
                   source={require("../../assets/lottie-animations/check.json")}
                   loop={false}

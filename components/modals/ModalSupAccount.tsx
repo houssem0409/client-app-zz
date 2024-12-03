@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   },
   container: {
     height: "auto",
-    minHeight: 300,
+    minHeight: 320,
     width: 350,
     backgroundColor: "white",
     marginBottom: "70%",

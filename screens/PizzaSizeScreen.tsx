@@ -458,6 +458,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: "15%",
+    height : "40%"
   },
   breadContainer: {
     justifyContent: "center",

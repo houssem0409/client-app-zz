@@ -273,5 +273,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: "25%",
+    height : 200
   },
 });

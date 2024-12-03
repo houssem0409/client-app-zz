@@ -115,6 +115,7 @@ const styles = StyleSheet.create({
   },
   loadingAnimation: {
     width: "20%",
+    height : "40%"
   },
 });
 

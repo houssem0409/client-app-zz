@@ -112,6 +112,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
               alignSelf: "center",
               width: "35%",
               justifyContent: "center",
+              height : "40%"
             }}
             speed={3}
           />

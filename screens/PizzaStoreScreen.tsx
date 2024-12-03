@@ -48,7 +48,6 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     bottomSheetRef.current.snapToIndex(index);
   };
 
-  console.log('tt' ,bottomSheetRef);
   
   let stores = useSelector(
     (state: Storage) => state.entities.activeStoresSlice.activeStores

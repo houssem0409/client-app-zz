@@ -6,6 +6,7 @@ import getFromSecureStorage from "./secure-storage/getFromSecureStorage";
 import * as Location from "expo-location";
 import Geolocation from "react-native-geolocation-service";
 import { Alert, Linking, Share } from "react-native";
+import axios from "axios";
 
 export function totalPriceInHeader(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
@@ -112,6 +113,39 @@ export function totalPriceInBasket(
   } else {
     return total.toFixed(3);
   }
+}
+export function totalPriceInBasketPickUp(
+  ProductListState: Pizza[],
+  extraStateList?: any[]
+) {
+  let total: number = 0;
+
+  // Calculate total for the main ProductListState
+  ProductListState.map((prod: Pizza) => {
+    let totalPizza: number = prod?.doughPrice;
+
+    if (prod?.toppings) {
+      prod?.toppings?.map((ing: any) => {
+        totalPizza = totalPizza + ing?.price * ing?.quantity;
+      });
+
+      totalPizza = totalPizza * prod?.quantity;
+    }
+
+    total = total + totalPizza;
+  });
+
+  // Calculate total for the extraStateList
+  if (extraStateList && extraStateList.length > 0) {
+    extraStateList.map((extraItem: any) => {
+      let extraTotal: number = extraItem?.price * extraItem?.quantity;
+      total = total + extraTotal;
+    });
+  }
+
+  // Add delivery fees if deliveryDistance is provided
+
+  return total.toFixed(3);
 }
 
 export function totalPriceWithFee(
@@ -530,13 +564,13 @@ export const progressPercentPickup = (LastStatus) => {
 
 export const deliveryFeesCalculate = (distanceToStore: number) => {
   console.log(distanceToStore);
-  
-  if (distanceToStore <= 2) {
+
+  if (distanceToStore <= 3) {
     return 2;
-  } else if (distanceToStore <= 6) {
-    return 4;
+  } else if (distanceToStore <= 5) {
+    return 3;
   } else {
-    return 6;
+    return 4;
   }
 };
 
@@ -710,8 +744,7 @@ export const doChooseStore = (
   navigation: any,
   setModalHiden: any
 ) => {
-  console.log('yesss lll');
-  
+
   try {
     store.dispatch({
       type: "storeSlice/setStore",
@@ -744,4 +777,120 @@ export async function handleSharePress(publicKey: string) {
   } catch (error) {
     alert(error.message);
   }
+}
+
+export const getRealDistance = async (
+  origin: { lat: number; lng: number },
+  destination: { lat: number; lng: number }
+): Promise<number | null> => {
+  const apiKey = "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"; // Replace with your API key
+  const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&key=${apiKey}`;
+
+  try {
+    const response = await axios.get(url);
+    const data = response.data;
+
+    if (data.rows[0].elements[0].status === "OK") {
+      const distanceInMeters = data.rows[0].elements[0].distance.value;
+      return distanceInMeters / 1000; // Convert to km
+    } else {
+      console.error(
+        "Error in Distance Matrix API response:",
+        data.rows[0].elements[0].status
+      );
+      return null;
+    }
+  } catch (error) {
+    console.error("Error fetching real-world distance:", error);
+    return null;
+  }
+};
+
+
+const GOOGLE_MAPS_API_KEY = "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"; // Replace with your API key
+
+// Haversine formula
+export const distanceFix = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  const R = 6371; // Radius of the earth in km
+  const toRadians = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRadians(lat2 - lat1);
+  const dLon = toRadians(lon2 - lon1);
+
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c; // Distance in km
+};
+
+// Real-world distance calculation using Google Maps Distance Matrix API
+const getRealDistanceFix = async (
+  origin: { lat: number; lng: number },
+  destination: { lat: number; lng: number }
+): Promise<number | null> => {
+  const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&key=${GOOGLE_MAPS_API_KEY}`;
+
+  try {
+    const response = await axios.get(url);
+    const data = response.data;
+
+    if (data.rows[0].elements[0].status === "OK") {
+      return data.rows[0].elements[0].distance.value / 1000; // Convert meters to km
+    } else {
+      console.error("Distance Matrix API response error:", data.rows[0].elements[0].status);
+      return null;
+    }
+  } catch (error) {
+    console.error("Error fetching real-world distance:", error);
+    return null;
+  }
+};
+
+// Combine both methods to find the nearest store
+export async function getTheNearestStoreFix(
+  stores: any[],
+  addressStore: { latitude: number; longtitude: number; name?: string } | null,
+  stateLocation: { user: { latitude: number; longtitude: number } } | null
+): Promise<any> {
+  let shortestDistance = Infinity;
+  let closestLocation = null;
+
+  for (const location of stores) {
+    const storeLat = location.store?.adresses?.latitude;
+    const storeLng = location.store?.adresses?.longtitude;
+
+    if (!storeLat || !storeLng) continue; // Skip invalid locations
+
+    let originLat: number | null = null;
+    let originLng: number | null = null;
+
+    if (addressStore?.name) {
+      originLat = addressStore.latitude;
+      originLng = addressStore.longtitude;
+    } else if (stateLocation?.user?.latitude) {
+      originLat = stateLocation.user.latitude;
+      originLng = stateLocation.user.longtitude;
+    }
+
+    if (originLat !== null && originLng !== null) {
+      // Calculate real-world distance first
+      const realDistance = await getRealDistanceFix(
+        { lat: originLat, lng: originLng },
+        { lat: storeLat, lng: storeLng }
+      );
+
+      // Use Haversine as a fallback
+      const fallbackDistance = distance(originLat, originLng, storeLat, storeLng);
+      const calculatedDistance = realDistance ?? fallbackDistance;
+
+      if (calculatedDistance < shortestDistance) {
+        shortestDistance = calculatedDistance;
+        closestLocation = location;
+      }
+    }
+  }
+
+  return { shortestDistance, closestLocation };
 }

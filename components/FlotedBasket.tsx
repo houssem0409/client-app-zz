@@ -139,8 +139,12 @@ function FlotedBasket({
                                 <Pressable
                                   style={styles.closePressable}
                                   onPress={() => deleteExtra(ext)}
-                                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-
+                                  hitSlop={{
+                                    top: 10,
+                                    bottom: 10,
+                                    left: 10,
+                                    right: 10,
+                                  }}
                                 >
                                   <Icon
                                     name="close"
@@ -214,10 +218,10 @@ const styles = StyleSheet.create({
   },
   animatedLottie: {
     alignSelf: "center",
-    width: "100%",
+    width: 120,
     height: "100%",
     right: 0,
-    top: -26,
+    top: -49,
   },
   extraWrapper: {
     height: "100%",
