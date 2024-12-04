@@ -59,30 +59,37 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
   }
 
   const getAddressFromCoords = (latitude: number, longitude: number) => {
-    return getAddressFromApi(latitude, longitude).then((response: any) => {
-      setSelectedAddress({
-        name: response?.results?.[0]?.formatted_address.substring(1, 45),
-        latitude: latitude,
-        longtitude: longitude,
-        isSelected: true,
-      });
-      try {
-        store.dispatch({
-          type: "addressSlice/setAddress",
-          payload: {
-            selected: {
-              name: response?.results?.[0]?.formatted_address.substring(1, 45),
-              latitude: latitude,
-              longtitude: longitude,
-              isSelected: true,
-            },
-          },
+    return getAddressFromApi(latitude, longitude)
+      .then((response: any) => {
+        setSelectedAddress({
+          name: response?.results?.[0]?.formatted_address.substring(1, 45),
+          latitude: latitude,
+          longtitude: longitude,
+          isSelected: true,
         });
-      } catch (error) {
-        console.log("error redux store", error);
-      }
-      return response?.results?.[0]?.formatted_address.substring(1, 45);
-    });
+        try {
+          store.dispatch({
+            type: "addressSlice/setAddress",
+            payload: {
+              selected: {
+                name: response?.results?.[0]?.formatted_address.substring(
+                  1,
+                  45
+                ),
+                latitude: latitude,
+                longtitude: longitude,
+                isSelected: true,
+              },
+            },
+          });
+        } catch (error) {
+          console.log("error redux store", error);
+        }
+        return response?.results?.[0]?.formatted_address.substring(1, 45);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
   const doGetProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
@@ -90,14 +97,14 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
 
     getProfileInfo(phone, token)
       .then((response) => {
-        if (response.status == 500) {
+        if (response?.status == 500) {
           setNetworkError(true);
           return;
         }
-        if (response.success) {
-          if (response.content.client.adresses) {
-            const selected = response.content.client.adresses?.find(
-              (addrs: address) => addrs.isSelected == true
+        if (response?.success) {
+          if (response?.content?.client?.adresses) {
+            const selected = response?.content?.client?.adresses?.find(
+              (addrs: address) => addrs?.isSelected == true
             );
             try {
               store.dispatch({
@@ -109,8 +116,8 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
             } catch (error) {
               console.log("error redux store ----------", error);
             }
-          } else if (location.latitude !== "" && location.longitude !== "") {
-            getAddressFromApi(location.latitude, location.longtitude);
+          } else if (location?.latitude !== "" && location?.longitude !== "") {
+            getAddressFromApi(location?.latitude, location?.longtitude);
           }
         }
       })
@@ -123,8 +130,8 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
     getLocation().then((res) => {
       if (Boolean(res)) {
         const nameAddress = getAddressFromCoords(
-          res.coords.latitude,
-          res.coords.longitude
+          res?.coords?.latitude,
+          res?.coords?.longitude
         );
         try {
           store.dispatch({
@@ -139,7 +146,10 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
           console.log("error redux store ----------", error);
         }
       }
-    });
+    }).catch((error) => {
+      console.log("error" , error);
+      
+    })
   };
 
   const localisationPress = () => {
@@ -157,17 +167,11 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
     }
   }, []);
 
-  console.log(
-    !isObjEmpty(storelist), "tt" ,
-    addressStore,
-    selectedAddress?.name
-  );
-
   return (
     <View>
       {Boolean(stateStatus) ? (
         <View>
-          {Boolean(addressStore?.name)  ? (
+          {Boolean(addressStore?.name) ? (
             <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
               <View
                 style={{

@@ -34,7 +34,7 @@ const ModalAddAddress = ({
     AppContext
   ) as AppContextType;
 
-  Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
+  // Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const [region, setRegion] = useState({
     latitude: 35.825603,
     longitude: 10.608395,

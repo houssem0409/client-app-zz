@@ -73,7 +73,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     Email: "",
     adresses: [],
   });
-  Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
+  // Geocoder.init("AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4");
   const store = useStore() as Store;
   const {
     sellingType,

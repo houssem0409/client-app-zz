@@ -57,13 +57,17 @@ const HomeHeader = ({ setModalSwitch }: props) => {
 
     socket.on("ClientUpdate", (data) => {
       if (data?.phoneNumber == phoneNumber) {
-        getMyPhone().then((res) => {
-          if (res != null) {
-            if (data?.phoneNumber == res) {
-              saveToSecureStorage("accountStatus", data?.Status);
+        getMyPhone()
+          .then((res) => {
+            if (res != null) {
+              if (data?.phoneNumber == res) {
+                saveToSecureStorage("accountStatus", data?.Status);
+              }
             }
-          }
-        });
+          })
+          .catch((error) => {
+            console.log(error);
+          });
       }
     });
   };

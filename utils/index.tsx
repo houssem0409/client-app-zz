@@ -641,7 +641,6 @@ export const checkLocationServices = () => {
 };
 export async function getLocation() {
   let { status } = await Location.requestForegroundPermissionsAsync();
-  console.log("status", status);
 
   if (status !== "granted") {
     console.log("Permission to access location was denied");

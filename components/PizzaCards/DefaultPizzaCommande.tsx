@@ -175,7 +175,6 @@ const DefaultPizzaCommande = ({
   )[0];
 
   const plusQuantity = (id, currentQuantity) => {
-    console.log("id", id, currentQuantity);
 
     try {
       const newQuantity = currentQuantity + 1;

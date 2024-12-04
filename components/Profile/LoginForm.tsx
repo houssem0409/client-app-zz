@@ -29,7 +29,7 @@ const LoginForm = ({
   showLoading,
   notificationPermission,
   setModalPermission,
-}: props) => {
+}: any) => {
   const [showError, setShowError] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
   const { height } = useWindowDimensions();

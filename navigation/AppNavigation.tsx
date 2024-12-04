@@ -58,7 +58,7 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     if (phoneNumber) {
       getProfileInfo(phoneNumber, token)
         .then((response: any) => {
-          if (response.status == 500) {
+          if (response?.status == 500) {
             setNetworkError(true);
             return;
           }
@@ -86,35 +86,35 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     doGetProfile();
   }, []);
 
-  socket.on("ClientUpdate", async (data) => {
+  useEffect(() => {
+    socket.on("ClientUpdate", handleClientUpdate);
+    socket.on("PizzaStoreUpdate", handlePizzaStoreUpdate);
+
+    return () => {
+      socket.off("ClientUpdate", handleClientUpdate);
+      socket.off("PizzaStoreUpdate", handlePizzaStoreUpdate);
+    };
+  }, []);
+
+  const handleClientUpdate = async (data) => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
-
     if (data?.phoneNumber === phoneNumber) {
-      try {
-        store.dispatch({
-          type: "accountStatusSlice/setStatus",
-          payload: { status: data?.Status },
-        });
-      } catch (error) {
-        console.log("errorrrr ------", error);
-      }
-    }
-  });
-
-  socket.on("PizzaStoreUpdate", (data) => {
-    try {
       store.dispatch({
-        type: "activeStoresSlice/setActiveStores",
-        payload: { activeStores: data },
+        type: "accountStatusSlice/setStatus",
+        payload: { status: data?.Status },
       });
-    } catch (error) {
-      console.log("error redux store", error);
     }
-  });
+  };
 
+  const handlePizzaStoreUpdate = (data: any) => {
+    store.dispatch({
+      type: "activeStoresSlice/setActiveStores",
+      payload: { activeStores: data },
+    });
+  };
   const trackOrder = (orderr: any) => {
     try {
-      const order = { Order: orderr, Orderline: orderr.orderLine[0] };
+      const order = { Order: orderr, Orderline: orderr?.orderLine?.[0] };
       store.dispatch({
         type: "invoiceSlice/setInvoice",
         payload: { order },
@@ -134,43 +134,64 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   );
 
   useEffect(() => {
-    Notifications.addNotificationResponseReceivedListener((response: any) => {
-      const order = safeJsonParse(
-        response.notification.request.trigger.remoteMessage.data.orderData
-      );
+    
+    if (!Notifications?.addNotificationResponseReceivedListener) {
+      
+      console.warn("Notifications module is not properly set up.");
+      return;
+    }
 
-      if (
-        !Boolean(stateStatus) &&
-        Boolean(
-          response.notification.request.trigger.remoteMessage.data.orderData
-        )
-      ) {
-        return;
-      }
-      trackOrder(order);
-    });
-  }, []);
+    
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      (response: any) => {
+        
+        const order = safeJsonParse(
+          response?.notification?.request?.trigger?.remoteMessage?.data
+            ?.orderData
+        );
 
-  useEffect(() => {
-    getAllActiveStores().then((response) => {
-      if (response.status === 500) {
-        return;
-      }
-      if (!response.success) {
-        console.log(response.message);
-        return;
-      }
-      if (response.success) {
-        try {
-          store.dispatch({
-            type: "activeStoresSlice/setActiveStores",
-            payload: { activeStores: response.content },
-          });
-        } catch (error) {
-          console.log("error redux store", error);
+
+        if (
+          !stateStatus ||
+          !response?.notification?.request?.trigger?.remoteMessage?.data
+            ?.orderData
+        ) {
+          return;
         }
+
+        trackOrder(order);
       }
-    });
+    );
+
+    // Cleanup the listener when the component unmounts
+    return () => {
+      subscription?.remove?.();
+    };
+  }, []);
+  useEffect(() => {
+    getAllActiveStores()
+      .then((response) => {
+        if (response?.status === 500) {
+          return;
+        }
+        if (!response?.success) {
+          console.log(response.message);
+          return;
+        }
+        if (response.success) {
+          try {
+            store.dispatch({
+              type: "activeStoresSlice/setActiveStores",
+              payload: { activeStores: response.content },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   }, []);
 
   return (

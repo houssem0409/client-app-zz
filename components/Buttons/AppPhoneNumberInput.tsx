@@ -35,7 +35,7 @@ function AppPhoneNumberInput({
   setCountryCode,
   countryShortName = "TN",
   setCountryShortName,
-}: AppPhoneNumberInputProps) {
+}: any) {
   const [textInputColor, updateTextInputColor] = useState({
     selected: false,
   });
@@ -107,7 +107,7 @@ function AppPhoneNumberInput({
       defaultCode={countryShortName} // Dynamically set the country code from state
       disableArrowIcon={false} // Allow user to open dropdown and select country code
       onChangeText={onChangeText}
-      onChangeCountry={(country) => {
+      onChangeCountry={(country : any) => {
         // Update the countryCode when user selects a new country
         setCountryCode(country.callingCode[0]);
         setCountryShortName(country.cca2);

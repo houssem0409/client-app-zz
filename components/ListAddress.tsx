@@ -7,7 +7,6 @@ import Address from "../utils/interfaces/Address";
 import { useState } from "react";
 import CirclePlusIcon from "react-native-vector-icons/Feather";
 import { useSelector, useStore } from "react-redux";
-import { Button } from "react-native-paper";
 import { Store } from "redux";
 interface props {
   data: Address[];
@@ -63,7 +62,6 @@ const ListAddress = ({
       console.log("error redux store", error);
     }
   };
-  console.log(ActualAddressName);
   
   
 
@@ -87,9 +85,9 @@ const ListAddress = ({
           </Pressable>
           <View testID="data-count-test-id">
             {data?.length > 0 ? (
-              data.map(
+              data?.map(
                 (add, index) =>
-                  add.isSelected &&  (
+                  add?.isSelected &&  (
                     <View key={index} style={{ marginTop: 10 }}>
                       <AppText color={themeColors.btnGreen}>Position sélectionnée</AppText>
                       <SelectedAddressCard
@@ -125,7 +123,7 @@ const ListAddress = ({
                 </Pressable>
               </View>
               {data?.length > 0 ? (
-                data.map(
+                data?.map(
                   (addr, index) =>
                     addr.isSelected == false && (
                       <View key={index}>

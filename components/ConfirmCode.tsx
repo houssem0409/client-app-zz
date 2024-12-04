@@ -278,7 +278,6 @@ const ConfirmCode = ({
         console.log("error -------------", error);
       });
   };
-  console.log(typeof countryCode, "phone", typeof phoneNumber);
 
   const register = async () => {
     await saveToSecureStorage(
