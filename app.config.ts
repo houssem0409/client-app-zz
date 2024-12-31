@@ -9,6 +9,8 @@ module.exports = {
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/LogoApp.png",
+    scheme: "pizzaie",
+
     userInterfaceStyle: "light",
     splash: {
       image: "./assets/BackgroundImage.png",
@@ -67,7 +69,23 @@ module.exports = {
       [
         "expo-build-properties",
         {
-          android: { usesCleartextTraffic: true },
+          android: {
+            usesCleartextTraffic: true,
+            // Add the Material Components library to the dependencies
+            extraDependencies: [
+              {
+                group: "com.google.android.material",
+                name: "material",
+                version: "1.12.0", // Replace with your desired version
+              },
+            ],
+            // Set the theme in styles.xml
+            styles: {
+              "Theme.MyApp": {
+                parent: "Theme.MaterialComponents.DayNight",
+              },
+            },
+          },
         },
       ],
     ],
@@ -91,9 +109,10 @@ module.exports = {
       },
     ],
     [
-      "stripe-stripe-react-native",
+      "@stripe/stripe-react-native",
       {
-        publishableKey: "your-publishable-key-here",
+        merchantIdentifier: "xxx",
+        enableGooglePay: true,
       },
     ],
   ],

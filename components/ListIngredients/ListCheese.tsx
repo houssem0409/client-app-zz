@@ -11,6 +11,7 @@ import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import BoxIngrediant from "../ingredients/BoxIngrediant";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
   clickedCheese: Topping;
@@ -21,7 +22,10 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
   const [loading, setLoading] = useState(false);
   const isFocused = useIsFocused();
-  const doGetListCheese = () => {
+  const doGetListCheese = async () => {
+  
+    const country = await getFromSecureStorage('country')
+
     if (newListCheese.length > 0) {
       getQuantityFromStore(state, newListCheese);
       setLoading(false);
@@ -29,8 +33,10 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
     } else {
       setLoading(true);
     }
-    getListIngrediant("cheese")
+    getListIngrediant("cheese" , country)
       .then((response) => {
+        console.log("hhh" , response);
+        
         if (!response.success && response.status == 500) {
           setLoading(false);
           setNetworkError(true);
@@ -84,6 +90,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   useEffect(() => {
     if (isFocused) {
+      
       doGetListCheese();
     }
   }, [state, isFocused]);

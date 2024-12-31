@@ -29,6 +29,7 @@ import AppText from "../components/Buttons/AppText";
 import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrder";
 import { LinearGradient } from "expo-linear-gradient";
 import { OnepizzaZZPriceCaluculate } from "../utils";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
@@ -90,8 +91,9 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     }
   };
   /*************************************** */
-  const doGetPizzaByType = (name, size) => {
-    getPizzaBySize(name, size)
+  const doGetPizzaByType = async (name, size) => {
+    const country = await getFromSecureStorage('country')
+    getPizzaBySize(name, size ,  country)
       .then((response) => {
         if (response.status == 500) {
           setScreenRedirection("PizzaOrder");

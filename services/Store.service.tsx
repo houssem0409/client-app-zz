@@ -89,6 +89,20 @@ export const getAllStores = (): Promise<DataFromFetchType> => {
     })
     .catch(handleFetchError);
 };
+export const getAllStoresGroupByCountry = (): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/grouped-by-country/pizza-stores`,
+    "GET"
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      
+      return response.json();
+    })
+    .catch(handleFetchError);
+};
 
 export const transferToStore = (
   data: TransferProps,

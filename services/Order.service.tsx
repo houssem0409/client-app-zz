@@ -8,7 +8,7 @@ type DataFromFetchType = {
   error?: { message?: string };
 };
 
-const timeoutDuration = 50000; // Timeout duration in milliseconds
+const timeoutDuration = 90000; // Timeout duration in milliseconds
 
 const createFetchRequest = (
   url: string,
@@ -246,6 +246,30 @@ export const cancelOrderRefund = (
     .then((response: Response) => {
       clearTimeout(timeoutId);
       return response.json();
+    })
+    .catch(handleFetchError);
+};
+
+export const createPaymentIntent = (
+ bodyData : any
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/payment-intent`,
+    "POST",
+    undefined,
+     bodyData
+  );
+
+  return fetch(url, request)
+    .then(async (response: Response) => {
+      clearTimeout(timeoutId);
+      const data = await response.json();
+      return {
+        success: response.ok,
+        message: response.ok ? "PaymentIntent created successfully" : data.message || "Error",
+        status: response.status,
+        content: data,
+      };
     })
     .catch(handleFetchError);
 };

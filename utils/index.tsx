@@ -573,6 +573,47 @@ export const deliveryFeesCalculate = (distanceToStore: number) => {
     return 4;
   }
 };
+export const deliveryFeesCalculateCustom = (
+  distanceToStore: number,
+  feeStructure: Array<{ fees: number; maxRange: number; minRange: number }> = []
+): { fees: number; outOfZone: boolean } => {
+  // Check if the custom fee structure is valid (array and not empty)
+  if (Array.isArray(feeStructure) && feeStructure.length > 0) {
+    let outOfZone = true; // Assume out of zone until a match is found
+
+    // Loop through the custom fee structure
+    for (const { fees, maxRange, minRange } of feeStructure) {
+      if (distanceToStore > minRange && distanceToStore <= maxRange) {
+        outOfZone = false; // Inside the zone
+        return { fees, outOfZone };
+      }
+    }
+
+    // If no range matches and distance is beyond the max range, return outOfZone = true
+    const maxRange = feeStructure[feeStructure.length - 1].maxRange;
+    if (distanceToStore > maxRange) {
+      return { fees: 0, outOfZone: true }; // Fees could be 0 or any default value for out-of-zone
+    }
+
+    // Otherwise, return the last fee with outOfZone = false
+    return { fees: feeStructure[feeStructure.length - 1].fees, outOfZone: false };
+  }
+
+  // Default fee structure logic
+  let outOfZone = false; // Default assumption for the default structure
+  let fees = 0;
+
+  if (distanceToStore <= 3) {
+    fees = 2;
+  } else if (distanceToStore <= 5) {
+    fees = 3;
+  } else {
+    fees = 4;
+    outOfZone = true; // Assuming distances > 5 are out of zone for the default structure
+  }
+
+  return { fees, outOfZone };
+};
 
 export const showCancelButton = (LastStatus) => {
   if (
@@ -743,7 +784,6 @@ export const doChooseStore = (
   navigation: any,
   setModalHiden: any
 ) => {
-
   try {
     store.dispatch({
       type: "storeSlice/setStore",
@@ -805,11 +845,15 @@ export const getRealDistance = async (
   }
 };
 
-
 const GOOGLE_MAPS_API_KEY = "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"; // Replace with your API key
 
 // Haversine formula
-export const distanceFix = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+export const distanceFix = (
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+): number => {
   const R = 6371; // Radius of the earth in km
   const toRadians = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRadians(lat2 - lat1);
@@ -817,8 +861,10 @@ export const distanceFix = (lat1: number, lon1: number, lat2: number, lon2: numb
 
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    Math.cos(toRadians(lat1)) *
+      Math.cos(toRadians(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
 
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c; // Distance in km
@@ -829,16 +875,26 @@ const getRealDistanceFix = async (
   origin: { lat: number; lng: number },
   destination: { lat: number; lng: number }
 ): Promise<number | null> => {
-  const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&key=${GOOGLE_MAPS_API_KEY}`;
+  console.log("origin", origin, "destination", destination);
+
+  const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&mode=driving&traffic_model=best_guess&departure_time=now&key=${GOOGLE_MAPS_API_KEY}`;
 
   try {
     const response = await axios.get(url);
     const data = response.data;
 
     if (data.rows[0].elements[0].status === "OK") {
+      console.log(
+        "data.rows[0].elements[0].distance.value / 1000",
+        data.rows[0].elements[0].distance.value / 1000
+      );
+
       return data.rows[0].elements[0].distance.value / 1000; // Convert meters to km
     } else {
-      console.error("Distance Matrix API response error:", data.rows[0].elements[0].status);
+      console.error(
+        "Distance Matrix API response error:",
+        data.rows[0].elements[0].status
+      );
       return null;
     }
   } catch (error) {
@@ -881,7 +937,12 @@ export async function getTheNearestStoreFix(
       );
 
       // Use Haversine as a fallback
-      const fallbackDistance = distance(originLat, originLng, storeLat, storeLng);
+      const fallbackDistance = distance(
+        originLat,
+        originLng,
+        storeLat,
+        storeLng
+      );
       const calculatedDistance = realDistance ?? fallbackDistance;
 
       if (calculatedDistance < shortestDistance) {
@@ -893,3 +954,28 @@ export async function getTheNearestStoreFix(
 
   return { shortestDistance, closestLocation };
 }
+
+export const generateCirclePoints = (center: any, radiusInMeters: number, points = 64) => {
+  const earthRadius = 6371000; // Radius of the Earth in meters
+  const circlePoints = [];
+
+  for (let i = 0; i < points; i++) {
+    const angle = (i * 360) / points;
+    const angleRad = (Math.PI / 180) * angle;
+
+    const newLatitude = center.latitude + (radiusInMeters / earthRadius) * (180 / Math.PI) * Math.sin(angleRad);
+    const newLongitude =
+      center.longitude +
+      (radiusInMeters / earthRadius) * (180 / Math.PI) * Math.cos(angleRad) / Math.cos(center.latitude * (Math.PI / 180));
+
+    circlePoints.push({ latitude: newLatitude, longitude: newLongitude });
+  }
+
+  return circlePoints;
+};
+
+export function capitalizeFirstLetter(str) {
+  if (!str) return ""; // Handle empty strings
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+

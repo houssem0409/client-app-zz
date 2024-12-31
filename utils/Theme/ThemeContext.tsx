@@ -34,6 +34,10 @@ export type AppContextType = {
   setModalSwitch: any;
   toggleSwitchInBasket: any;
   doChooseStoreAndChangeMode: any;
+  orderIdToReview : any;
+  setOrderIdToReview : any;
+  setDisplayReview : any;
+  displayReview : any;
 };
 
 const AppContextInit = {
@@ -57,6 +61,11 @@ const AppContextInit = {
   modalSwitch: false,
   toggleSwitchInBasket: () => {},
   doChooseStoreAndChangeMode: () => {},
+  orderIdToReview : "",
+  setOrderIdToReview : () => {},
+  setDisplayReview : () => {},
+  displayReview : false
+
 };
 export const AppContext = React.createContext<AppContextType | null>(
   AppContextInit
@@ -67,6 +76,9 @@ const TodoProvider: React.FC<any> = ({ children }) => {
   const [sellingType, setSellingType] = React.useState<string>("delivery");
   const [selectedTab, setSelectedTab] = React.useState<string>("commander");
   const [modalSwitch, setModalSwitch] = React.useState<boolean>(false);
+  const [orderIdToReview, setOrderIdToReview] = React.useState<any>(null);
+  const [displayReview , setDisplayReview] = React.useState(false)
+
 
   const [currentStatusLocation, setCurrentStatusLocation] =
     React.useState<boolean>(false);
@@ -175,6 +187,10 @@ const TodoProvider: React.FC<any> = ({ children }) => {
         modalSwitch,
         toggleSwitchInBasket,
         doChooseStoreAndChangeMode,
+        orderIdToReview,
+        setOrderIdToReview,
+        setDisplayReview,
+        displayReview
       }}
     >
       {children}

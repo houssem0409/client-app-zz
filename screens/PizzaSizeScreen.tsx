@@ -20,6 +20,8 @@ import { getPizzaBySize } from "../services/Pizza.service";
 import Pizza from "../utils/interfaces/Pizza";
 import { LinearGradient } from "expo-linear-gradient";
 import AnimatedLottieView from "lottie-react-native";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import { capitalizeFirstLetter } from "../utils";
 const windowHeight = Dimensions.get("window").height;
 export const PizzaSizeScreen = (): React.ReactElement => {
   const [pizzaPriceSize, setPizzaPriceSize] = useState({
@@ -49,7 +51,6 @@ export const PizzaSizeScreen = (): React.ReactElement => {
     setModalSwitch,
   } = React.useContext(AppContext) as AppContextType;
   const [LoadSmall, setLoadSmall] = useState(false);
-
   const state = useSelector(
     (state: Storage) => state.entities.basketSlice.product
   );
@@ -111,94 +112,109 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   };
 
   const isFocused = useIsFocused();
-
+  const getCountry = async () => {
+    const country = getFromSecureStorage("country");
+    return country;
+  };
   useEffect(() => {
-    if (isFocused) {
-      if (state.length > 0) {
-        setLoadSmall(true);
-        getPizzaBySize(state?.[0]?.name, "Small")
-          .then((response) => {
-            if (response.status == 500) {
-              setScreenRedirection("PizzaSize");
-              setLoadSmall(false);
-              setNetworkError(true);
-              return;
-            }
-            if (!response.success) {
-              setShowError(true);
-              setLoadSmall(false);
+    getCountry()
+      .then((response) => {
+        console.log("res" , response);
+        
+        if (isFocused) {
+          if (state.length > 0) {
+            setLoadSmall(true);
 
-              setErrorMessage(response.message);
-              return;
-            }
-            if (response.success) {
-              setLoadSmall(false);
+            getPizzaBySize(state?.[0]?.name, "SMALL", capitalizeFirstLetter(response) )
+              .then((response) => {
+                if (response.status == 500) {
+                  setScreenRedirection("PizzaSize");
+                  setLoadSmall(false);
+                  setNetworkError(true);
+                  return;
+                }
+                if (!response.success) {
+                  setShowError(true);
+                  setLoadSmall(false);
 
-              setSmallPizza(response.content.pizzas);
-            }
-          })
-          .catch((error) => {
-            setLoadSmall(false);
+                  setErrorMessage(response.message);
+                  return;
+                }
+                if (response.success) {
+                  setLoadSmall(false);
 
-            console.log(error);
-          });
-        getPizzaBySize(state?.[0]?.name, "Medium")
-          .then((response) => {
-            if (response.status == 500) {
-              setLoadSmall(false);
-              setScreenRedirection("PizzaSize");
-              setNetworkError(true);
+                  setSmallPizza(response.content.pizzas);
+                }
+              })
+              .catch((error) => {
+                setLoadSmall(false);
 
-              return;
-            }
-            if (!response.success) {
-              setLoadSmall(false);
+                console.log(error);
+              });
 
-              setShowError(true);
-              setErrorMessage(response.message);
-              return;
-            }
-            if (response.success) {
-              setLoadSmall(false);
+            getPizzaBySize(state?.[0]?.name, "MEDIUM", capitalizeFirstLetter(response))
+              .then((response) => {
+                if (response.status == 500) {
+                  setLoadSmall(false);
+                  setScreenRedirection("PizzaSize");
+                  setNetworkError(true);
 
-              setMediumPizza(response.content.pizzas);
-            }
-          })
-          .catch((error) => {
-            setLoadSmall(false);
+                  return;
+                }
+                if (!response.success) {
+                  setLoadSmall(false);
 
-            console.log(error);
-          });
-        getPizzaBySize(state?.[0]?.name, "Large")
-          .then((response) => {
-            if (response.status == 500) {
-              setScreenRedirection("PizzaSize");
-              setLoadSmall(false);
-              setNetworkError(true);
-              return;
-            }
-            if (!response.success) {
-              setShowError(true);
-              setLoadSmall(false);
+                  setShowError(true);
+                  setErrorMessage(response.message);
+                  return;
+                }
+                if (response.success) {
+                  setLoadSmall(false);
 
-              setErrorMessage(response.message);
+                  setMediumPizza(response.content.pizzas);
+                }
+              })
+              .catch((error) => {
+                setLoadSmall(false);
 
-              return;
-            }
-            if (response.success) {
-              setLoadSmall(false);
+                console.log(error);
+              });
 
-              setLargePizza(response.content.pizzas);
-            }
-          })
-          .catch((error) => {
-            setLoadSmall(false);
+            getPizzaBySize(state?.[0]?.name, "LARGE", capitalizeFirstLetter(response))
+              .then((response) => {
+                if (response.status == 500) {
+                  setScreenRedirection("PizzaSize");
+                  setLoadSmall(false);
+                  setNetworkError(true);
+                  return;
+                }
+                if (!response.success) {
+                  setShowError(true);
+                  setLoadSmall(false);
 
-            console.log(error);
-          });
-      }
-    }
-  }, [isFocused]);
+                  setErrorMessage(response.message);
+
+                  return;
+                }
+                if (response.success) {
+                  setLoadSmall(false);
+
+                  setLargePizza(response.content.pizzas);
+                }
+              })
+              .catch((error) => {
+                setLoadSmall(false);
+
+                console.log(error);
+              });
+          }
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
+  useEffect(() => {}, [isFocused]);
 
   useEffect(() => {
     if (pizzaArray.length > 0) {
@@ -458,7 +474,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: "15%",
-    height : "40%"
+    height: "40%",
   },
   breadContainer: {
     justifyContent: "center",

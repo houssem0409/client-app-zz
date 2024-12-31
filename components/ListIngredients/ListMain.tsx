@@ -10,6 +10,7 @@ import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -21,7 +22,11 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
 
   const { networkError, setNetworkError, setScreenRedirection } =
     React.useContext(AppContext) as AppContextType;
-  const doGetListCheese = () => {
+  const doGetListCheese = async () => {
+
+    const country = await getFromSecureStorage('country')
+  console.log("county" , country);
+  
     if (newListMeats.length > 0) {
       setLoading(false);
       getQuantityFromStore(state, newListMeats);
@@ -30,8 +35,9 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
     } else {
       setLoading(true);
     }
-    getListIngrediant("meat")
+    getListIngrediant("meat",  country)
       .then((response) => {
+
         if (!response.success && response.status == 500) {
           setLoading(false);
           setScreenRedirection("PizzaTopping");
@@ -112,7 +118,7 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
               alignSelf: "center",
               width: "35%",
               justifyContent: "center",
-              height : "40%"
+              height: "40%",
             }}
             speed={3}
           />

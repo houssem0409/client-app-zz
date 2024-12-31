@@ -2,7 +2,7 @@ import { ScrollView, View, StyleSheet } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
 
-import { deliveryFeesCalculate, totalPriceInBasket } from "../../utils";
+import { deliveryFeesCalculate, deliveryFeesCalculateCustom, totalPriceInBasket } from "../../utils";
 import PanierItem from "./PanierItem";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import React from "react";
@@ -19,12 +19,15 @@ const PanierContentCard = ({
   ProductListState,
   deliveryDistance,
   ExtraListState,
+  shortestLoc
 }: any) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
 
   const extraStateList = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
+  console.log("shoretst ààà" , shortestLoc?.store?.deliveryFees);
+  
 
   return (
     <View style={styles.container}>
@@ -81,7 +84,7 @@ const PanierContentCard = ({
             <View style={styles.deliveryFeesContainer}>
               <View style={styles.deliveryFeesContent}>
                 <AppText fontSize={16} fontWeight={600}>
-                  {deliveryFeesCalculate(deliveryDistance)}
+                  {deliveryFeesCalculateCustom(deliveryDistance , shortestLoc?.store?.deliveryFees).fees}
                   <AppText fontSize={12} fontWeight={500}>
                     , 000
                   </AppText>

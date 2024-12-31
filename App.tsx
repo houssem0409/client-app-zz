@@ -1,16 +1,17 @@
-import { StatusBar } from "expo-status-bar";
-import { Alert, Linking, View } from "react-native";
-import { NavigationContainer } from "@react-navigation/native";
-import AppNavigator from "./navigation/AppNavigation";
-import * as React from "react";
+
 import TodoProvider from "./utils/Theme/ThemeContext";
 import { defaultStore } from "./store";
-import { Provider, useStore } from "react-redux";
 import { injectStore } from "./store/storeInterceptor";
 import { useEffect } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
+import { StatusBar } from "expo-status-bar";
+import { Alert, Linking, View } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import AppNavigator from "./navigation/AppNavigation";
+import * as React from "react";
+import { Provider, useStore } from "react-redux";
 import { TextEncoder, TextDecoder } from "text-encoding";
 
 import {
@@ -35,8 +36,8 @@ import {
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
 import * as Notifications from "expo-notifications";
-import * as Updates from "expo-updates";
 import { StripeProvider } from "@stripe/stripe-react-native";
+import * as Updates from "expo-updates";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
@@ -105,33 +106,7 @@ export default function App() {
     getInitialRoute();
   }, []);
 
-  useEffect(() => {
-    const checkForUpdate = async () => {
-      try {
-        const update = await Updates.checkForUpdateAsync();
-        if (update.isAvailable) {
-          // Prompt user to update
-          Alert.alert(
-            "Update Available",
-            "A new version of the app is available. Please update to continue.",
-            [
-              {
-                text: "Update Now",
-                onPress: async () => {
-                  await Updates.fetchUpdateAsync();
-                  await Updates.reloadAsync(); // Reload the app to apply the update
-                },
-              },
-            ]
-          );
-        }
-      } catch (error) {
-        console.error("Error checking for updates:", error);
-      }
-    };
 
-    checkForUpdate();
-  }, []);
 
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
@@ -162,8 +137,9 @@ export default function App() {
     return (
       <>
         <StripeProvider
-          publishableKey="pk_live_51Q9saTBwBpv7xUfOPVPwj2kZU8B97Aod2p4m6qTzH1KCghW3lIuN1WIdDMzZs46KNVwEbxykhbNn282fiFXzzMfs009y89LGJt
-"
+          publishableKey="pk_test_51Q9saTBwBpv7xUfOMUuPWeShuF7oNVrNg5rVzuSehLsyK9vA8tJ8OpTjqDTzkwbtrCpm4bvkPQ1SldTpaaP91vQG00cRBQK1rD"
+          merchantIdentifier="acct_1Q9saTBwBpv7xUfO" // required for Apple Pay
+          urlScheme="pizzaie" // required for 3D Secure and bank redirects
         >
           <StatusBar translucent={true} />
           <CustomToast />

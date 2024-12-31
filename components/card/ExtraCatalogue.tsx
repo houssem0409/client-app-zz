@@ -7,6 +7,7 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 interface ItemProp {
   item: Pizza;
 }
@@ -40,6 +41,10 @@ const ExtraCatalogue = ({ catalogue }: props) => {
         <Item item={item} />
       </View>
     );
+  };
+  const getCountry = async () => {
+    const country = getFromSecureStorage("country");
+    return country;
   };
 
   const Item = ({ item }: ItemProp) => {

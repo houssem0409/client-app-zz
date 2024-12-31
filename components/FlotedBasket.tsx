@@ -1,5 +1,5 @@
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Pressable,
@@ -19,6 +19,7 @@ import IconBasket from "react-native-vector-icons/SimpleLineIcons";
 import Icon from "react-native-vector-icons/AntDesign";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
+import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 
 function FlotedBasket({
   catalogueType,
@@ -31,6 +32,7 @@ function FlotedBasket({
 }) {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
+  const [country, setCountry] = useState(null);
 
   const deleteExtra = (item: any) => {
     try {
@@ -61,6 +63,19 @@ function FlotedBasket({
       console.log("error redux store", error);
     }
   };
+  const getCountry = async () => {
+    const country = getFromSecureStorage("country");
+    return country;
+  };
+  useEffect(() => {
+    getCountry()
+      .then((response) => {
+        setCountry(response);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
   return (
     <>
       {catalogueType == "Pizzas" ? (
@@ -157,7 +172,7 @@ function FlotedBasket({
                                 <Image
                                   style={styles.imageStyle}
                                   source={{
-                                    uri: `${API}/extraPhoto?extra=${ext?.name}`,
+                                    uri: `${API}/extraPhoto?extra=${ext?.name}&country=${country}`,
                                   }}
                                 />
                               </View>

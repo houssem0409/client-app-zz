@@ -1,6 +1,7 @@
 const activeStoresSlice = {
     initialState: {
-        activeStores : []
+        activeStores : [],
+        allStores : []
     },
     reducers: {
       setStatus: (dataSet, action) => {
@@ -8,9 +9,14 @@ const activeStoresSlice = {
         return { ...dataSet, status: action.payload.status };
       },
       setActiveStores: (dataSet, action) => {
-        return { ...dataSet, activeStores: action.payload.activeStores };
+        const filteredStores = action.payload.activeStores.filter(
+            (store) => store?.store?.country === action?.payload?.country
+        );
+        return { ...dataSet, activeStores:filteredStores };
+    },
+      setAllStores: (dataSet, action) => {
+        return { ...dataSet, allStores: action.payload.allStores };
       }
-      
     },
   };
   

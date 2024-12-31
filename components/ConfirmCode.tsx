@@ -118,12 +118,14 @@ const ConfirmCode = ({
             }
 
             if (response.success) {
-
               if (phoneNumber == "87654321") {
-
                 await saveToSecureStorage(
                   SecureStorageVariablesEnum.PHONE_NUMBER,
                   envconf?.PHONE_NUMBER
+                );
+                await saveToSecureStorage(
+                  SecureStorageVariablesEnum.country,
+                  envconf?.COUNTRY
                 );
 
                 await saveToSecureStorage(
@@ -293,6 +295,10 @@ const ConfirmCode = ({
       SecureStorageVariablesEnum.PRIVATE_KEY,
       envconf?.PRIVATE_KEY
     );
+    await saveToSecureStorage(
+      SecureStorageVariablesEnum.country,
+      envconf?.COUNTRY
+    );
     await saveToSecureStorage(SecureStorageVariablesEnum.TOKEN, envconf?.TOKEN);
     try {
       store.dispatch({
@@ -359,7 +365,10 @@ const ConfirmCode = ({
                 SecureStorageVariablesEnum.PHONE_NUMBER,
                 response.content.phoneNumber
               );
-
+              await saveToSecureStorage(
+                SecureStorageVariablesEnum.country,
+                response.content.country
+              );
               await saveToSecureStorage(
                 SecureStorageVariablesEnum.PUBLIC_KEY,
                 response.content.publicKey

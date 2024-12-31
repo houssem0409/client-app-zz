@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 
-import IconSave from "react-native-vector-icons/Ionicons";
+import IconSave from "react-native-vector-icons/Entypo";
 
 import { useStore } from "react-redux";
 
@@ -86,7 +86,7 @@ const SaveAsFavoriteCard = ({ setModalSaveHidden, pizza }: props) => {
             <View style={styles.content}>
               <View style={styles.header}>
                 <IconSave
-                  name="ios-save"
+                  name="save"
                   size={18}
                   style={{ alignSelf: "center" }}
                 />

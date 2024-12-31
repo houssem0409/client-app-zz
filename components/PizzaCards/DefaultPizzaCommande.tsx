@@ -80,7 +80,7 @@ const DefaultPizzaCommande = ({
       try {
         store.dispatch({
           type: "basketSlice/add",
-          payload: { selectedPizza: selectedP },
+          payload: { selectedPizza: selectedPizza },
         });
         setModelHiddenAddress(false);
         setModalHidden(false);
@@ -150,7 +150,6 @@ const DefaultPizzaCommande = ({
   /************************************************* */
 
   const personaliserAction = () => {
-
     if (typeof selectedPizza == "object") {
       const objCopy = { ...selectedPizza };
       objCopy.quantity = myQuantity;
@@ -175,7 +174,6 @@ const DefaultPizzaCommande = ({
   )[0];
 
   const plusQuantity = (id, currentQuantity) => {
-
     try {
       const newQuantity = currentQuantity + 1;
       store.dispatch({

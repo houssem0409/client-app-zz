@@ -10,6 +10,7 @@ import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
 import {
   deliveryFeesCalculate,
+  deliveryFeesCalculateCustom,
   getAddressFromApi,
   getLocation,
   getRealDistance,
@@ -89,7 +90,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [errorState, setErrorState] = useState<boolean>(false);
-  const [shortestLoaction, setShortestLoaction] = useState<CStore>();
+  const [shortestLoaction, setShortestLoaction] = useState<any>();
   const [loadingPayement, setLoadingPayement] = useState(false);
   const [errorZone, setErrorZone] = useState<boolean>(false);
   const [showModalInfo, setShowModalInfo] = useState(false);
@@ -201,7 +202,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     // setLoading(true);
     getTheNearestStoreFix(stores, addressStore, stateLocation)
       .then((response) => {
-        
         setLoading(false);
         setDistanceToStore(response?.shortestDistance);
         setShortestLoaction(response?.closestLocation);
@@ -264,7 +264,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const addOrderWithOutWallet = async () => {
-    if (distanceToStore > 5) {
+    if (
+      deliveryFeesCalculateCustom(
+        distanceToStore,
+        shortestLoaction?.store?.deliveryFees
+      ).outOfZone
+    ) {
       setErrorZone(true);
       return;
     }
@@ -306,7 +311,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           OrderType: sellingType,
           deliveryFees:
             sellingType == "delivery"
-              ? deliveryFeesCalculate(distanceToStore)
+              ? deliveryFeesCalculateCustom(
+                  distanceToStore,
+                  shortestLoaction?.store?.deliveryFees
+                ).fees
               : 0,
           totalCost:
             sellingType == "delivery"
@@ -377,6 +385,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         console.log(error);
       });
   };
+  console.log("shortest loc", shortestLoaction?.store?.deliveryFees);
 
   useEffect(() => {
     if (sellingType == "delivery") {
@@ -465,6 +474,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     doGetLocation={doGetLocation}
                     payer={payer}
                     navigation={navigation}
+                    shortestLocation={shortestLoaction}
                   />
                 ) : (
                   <EmptyBasket navigation={navigation} />

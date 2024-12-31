@@ -53,9 +53,9 @@ const handleFetchError = (error: any): DataFromFetchType => {
   }
 };
 
-export const getPizzaCatalogue = (): Promise<DataFromFetchType> => {
+export const getPizzaCatalogue = (country :any): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}/Pizza/Catalogue`,
+    `${API}/Pizza/Catalogue?country=${country}`,
     "GET"
   );
 
@@ -70,10 +70,11 @@ export const getPizzaCatalogue = (): Promise<DataFromFetchType> => {
 
 export const getPizzaBySize = (
   name: string,
-  size: string
+  size: string,
+  country : any
 ): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}/Pizza/${name}/${size}`,
+    `${API}/Pizza/${name}/${size}?country=${country}`,
     "GET"
   );
 
@@ -85,9 +86,9 @@ export const getPizzaBySize = (
     .catch(handleFetchError);
 };
 
-export const getPizzasByName = (name: string): Promise<DataFromFetchType> => {
+export const getPizzasByName = (name: string , country : any): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}/Pizzasbyname/${name}`,
+    `${API}/Pizzasbyname/${name}?country=${country}`,
     "GET"
   );
 

@@ -53,9 +53,9 @@ const handleFetchError = (error: any): DataFromFetchType => {
   }
 };
 
-export const getExtraCatalogue = (): Promise<DataFromFetchType> => {
+export const getExtraCatalogue = (country: any): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}/extras/catalogue`,
+    `${API}/extras/catalogue?country=${country}`,
     "GET"
   );
 

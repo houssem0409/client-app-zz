@@ -45,15 +45,16 @@ export const getAllIngrediant = (): Promise<DataFromFetchType> => {
 
   return fetchPromise;
 };
-export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
+export const getListIngrediant = (type: string , country : any): Promise<DataFromFetchType> => {
   const abortController = new AbortController();
   const signal = abortController.signal;
 
   const timeoutId = setTimeout(() => {
     abortController.abort();
   }, 50000); // Abort after 15 seconds
-
-  const fetchPromise = fetch(`${API}/toppings/${type}`, {
+   console.log(API , country , type);
+   
+  const fetchPromise = fetch(`${API}/toppings/${type}?country=${country}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -62,6 +63,7 @@ export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
     signal,
   })
     .then((response: Response) => {
+      
       clearTimeout(timeoutId); // Clear the timeout since the request was successful
       return response.json();
     })
@@ -84,7 +86,7 @@ export const getListIngrediant = (type: string): Promise<DataFromFetchType> => {
   return fetchPromise;
 };
 
-export const getIngredientIconImages = (toppingName: string): Promise<DataFromFetchType> => {
+export const getIngredientIconImages = (toppingName: string , country : any): Promise<DataFromFetchType> => {
   const abortController = new AbortController();
   const signal = abortController.signal;
 
@@ -92,7 +94,7 @@ export const getIngredientIconImages = (toppingName: string): Promise<DataFromFe
     abortController.abort();
   }, 50000); // Abort after 15 seconds
 
-  const fetchPromise = fetch(`${API}/photos-topping?Topping=${toppingName}`, {
+  const fetchPromise = fetch(`${API}/photos-topping?Topping=${toppingName}&country=${country}`, {
     method: "GET",
     headers: {
       Accept: "application/json",

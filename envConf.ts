@@ -9,11 +9,15 @@ type envconfType = {
   PRIVATE_KEY: string;
   IS_COMPLETED: boolean;
   GOOGLE_API_KEY: string;
+  COUNTRY: string;
+  APP_VERSION : string
+
 };
 
 const SERVER_URL = process.env.EXPO_PUBLIC_SERVER_URL
   ? process.env.EXPO_PUBLIC_SERVER_URL
   : "https://main-server.pizzaie.com";
+
 
 const SOCKET_URL = process.env.EXPO_PUBLIC_SOCKET_URL
   ? process.env.EXPO_PUBLIC_SOCKET_URL
@@ -26,6 +30,9 @@ const ENV_MODE = process.env.EXPO_PUBLIC_ENV_MODE
 const PHONE_NUMBER = process.env.EXPO_PUBLIC_PHONE_NUMBER
   ? process.env.EXPO_PUBLIC_PHONE_NUMBER
   : "58621294";
+  const COUNTRY = process.env.EXPO_PUBLIC_PHONE_NUMBER
+  ? process.env.EXPO_PUBLIC_COUNTRY
+  : "Tunisia";
 
 const ACCOUNT_STATUS = process.env.EXPO_PUBLIC_ACCOUNT_STATUS
   ? process.env.EXPO_PUBLIC_ACCOUNT_STATUS
@@ -48,7 +55,9 @@ const IS_COMPLETED = true;
 const GOOGLE_API_KEY = process.env.EXPO_PUBLIC_GOOGLE_API_KEY
   ? process.env.EXPO_PUBLIC_GOOGLE_API_KEY
   : "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4";
-
+const APP_VERSION =  process.env.EXPO__PUBLIC_APP_VERSION
+? process.env.EXPO__PUBLIC_APP_VERSION
+: "1.0.8";
 const envconf: envconfType = {
   SERVER_URL,
   SOCKET_URL,
@@ -60,6 +69,9 @@ const envconf: envconfType = {
   PRIVATE_KEY,
   IS_COMPLETED,
   GOOGLE_API_KEY,
+  COUNTRY,
+  APP_VERSION
+
 };
 
 export default envconf;

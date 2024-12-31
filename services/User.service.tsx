@@ -303,7 +303,7 @@ export const getProfile = (phoneNumber: any): Promise<DataFromFetchType> => {
 };
 
 export const deleteAccount = (
-  body : any,
+  body: any,
   token: string
 ): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
@@ -311,6 +311,44 @@ export const deleteAccount = (
     "DELETE",
     token,
     body
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};
+
+export const getQteReview = (
+  country: any,
+  orderId : any,
+  token: string
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/order-ratings?country=${country}&orderId=${orderId}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};
+export const submitReview = (
+  orderId: any,
+  bodyData: any,
+  token: string
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/order-ratings/${orderId}`,
+    "PATCH",
+    token,
+    bodyData
   );
 
   return fetch(url, request)

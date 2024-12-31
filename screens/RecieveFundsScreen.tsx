@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import {
   Image,
@@ -9,6 +9,7 @@ import {
   Pressable,
   TouchableOpacity,
   Linking,
+  Modal,
 } from "react-native";
 
 import IconCard from "../components/cards/iconCard/IconCard";
@@ -20,8 +21,43 @@ import QRCode from "react-native-qrcode-svg";
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "../components/Buttons/AppText";
 import { handleSharePress } from "../utils";
+import CheckOutPay from "../components/modals/CheckOutPay";
+import RechargeSuccessModal from "../components/modals/RechargeSuccessfulModal";
+import { useStripe } from "@stripe/stripe-react-native";
 
 function RecieveFundsScreen(): React.ReactElement {
+  const { initPaymentSheet, presentPaymentSheet } = useStripe();
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [showModal, setShowModal] = useState(false);
+  const [country , setCountry] = useState('')
+  useEffect(() => {
+    const initializePaymentSheet = async () => {
+      if (!clientSecret) return;
+
+      const { error } = await initPaymentSheet({
+        paymentIntentClientSecret: clientSecret,
+        merchantDisplayName: "Your App Name",
+      });
+
+      if (error) {
+        console.error("Error initializing payment sheet:", error);
+      }
+    };
+
+    if (clientSecret) {
+      initializePaymentSheet();
+    }
+  }, [clientSecret]);
+  const checkout = async () => {
+    const { error } = await presentPaymentSheet();
+
+    if (error) {
+      console.error(`Error presenting payment sheet: ${error.message}`);
+    } else {
+      console.log("Payment successful!");
+    }
+  };
+
   const onShare = async () => {
     try {
       const result = await Share.share({
@@ -56,8 +92,33 @@ function RecieveFundsScreen(): React.ReactElement {
     return () => {};
   }, []);
 
-  const handleCreditCardPress = () => Linking.openURL("https://google.com");
+  // const handleCreditCardPress = () => Linking.openURL("https://google.com");
+  const closeModal = () => {
+    setShowModal(false);
+  };
 
+  const handleCreditCardPress = () => {
+    setShowModal(true);
+  };
+  const [isModalVisible, setIsModalVisible] = useState(false);
+
+  const handleOpenModal = () => {
+    setIsModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalVisible(false);
+  };
+
+  const getCountry = async () => {
+    const country = await getFromSecureStorage("country")
+    setCountry(country)
+  }
+  useEffect(() => {
+     getCountry()
+  } , [])
+
+  
   return (
     <View style={{ flex: 1, backgroundColor: themeColors.whiteColor }}>
       <CustomHeader title="Recevoir des fonds" />
@@ -76,7 +137,6 @@ function RecieveFundsScreen(): React.ReactElement {
           <View style={styles.codeQrContainer}>
             <QRCode
               value={publicKey}
-             
               size={250}
               color={themeColors.TextColor}
               ecl="L"
@@ -104,6 +164,7 @@ function RecieveFundsScreen(): React.ReactElement {
       <View style={styles.buttonsContainer}>
         <AppText fontWeight={400}>Ou vous pouvez recharger via</AppText>
         <TouchableOpacity
+          
           testID="credit-card-touchable"
           style={[
             styles.creditCardContainer,
@@ -112,7 +173,7 @@ function RecieveFundsScreen(): React.ReactElement {
             },
           ]}
           onPress={handleCreditCardPress}
-          disabled={true}
+          disabled={country == "Tunisia" ? true : false}
         >
           <AppText fontSize={16}>Credit Card</AppText>
           <View style={styles.imagesContainer}>
@@ -127,6 +188,29 @@ function RecieveFundsScreen(): React.ReactElement {
           </View>
         </TouchableOpacity>
       </View>
+      <Modal
+        visible={showModal}
+        transparent={true}
+        animationType="fade"
+        testID="ModalPicker"
+      >
+        <CheckOutPay
+          onClose={closeModal}
+          onRecharge={checkout}
+          setModalIsVisible={setIsModalVisible}
+        />
+      </Modal>
+      <Modal
+        visible={isModalVisible}
+        transparent={true}
+        animationType="fade"
+        testID="ModalPicker"
+      >
+        <RechargeSuccessModal
+          visible={isModalVisible}
+          onClose={handleCloseModal}
+        />
+      </Modal>
     </View>
   );
 }

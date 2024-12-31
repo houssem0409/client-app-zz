@@ -37,6 +37,8 @@ import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
+import { capitalizeFirstLetter } from "../utils";
+import ReviewModal from "../components/modals/ReviewModal";
 
 initializeApp(firebaseConfig);
 export const PizzaDefaultScreen = (): React.ReactElement => {
@@ -323,11 +325,14 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   /*************************************************/
 
-  const ImagesAnimationDownload = () => {
+  const ImagesAnimationDownload = async () => {
     // setLoading(true);
+
 
     getAllIngredientsUrls()
       .then((response) => {
+        console.log("resuuukkkk ===========>" , response);
+        
         if (response?.status === 500) {
           setNetworkError(true);
           setLoading(false);
@@ -379,10 +384,11 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   /************************************************* */
 
-  const doGetPizzaCatalogue = () => {
+  const doGetPizzaCatalogue = async () => {
     setLoading(true);
 
-    getPizzaCatalogue()
+    const country = await getFromSecureStorage("country");
+    getPizzaCatalogue(capitalizeFirstLetter(country))
       .then((response) => {
         if (!response?.success && response.status == 500) {
           setScreenRedirection("Home");
@@ -512,9 +518,16 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       });
   };
 
-  const doGetExtraCatalogue = () => {
-    getExtraCatalogue()
+  const doGetExtraCatalogue = async () => {
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+    console.log("phone", phoneNumber);
+    const isValid = /^\d{1,8}$/.test(phoneNumber);
+    const country = isValid ? "Tunisia" : "Canada";
+
+    getExtraCatalogue(country)
       .then((response) => {
+        console.log(response);
+
         if (response?.status === 500) {
           setNetworkError(true);
           return;
@@ -673,7 +686,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     style={{
                       alignSelf: "center",
                       width: "100%",
-                      height : "50%",
+                      height: "50%",
                       justifyContent: "center",
                     }}
                   />
@@ -698,7 +711,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         alignSelf: "center",
                         width: "100%",
                         justifyContent: "center",
-                        height : "50%"
+                        height: "50%",
                       },
                     ]}
                   />
@@ -760,6 +773,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           testID="ModalPicker"
         >
           <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
+          {/* <ReviewModal  visible={modalhidden} onClose={setModalHidden} /> */}
         </Modal>
       </View>
       <View testID="Pizza-topping-favorite-modal-test-id">

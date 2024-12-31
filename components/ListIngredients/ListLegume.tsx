@@ -11,6 +11,7 @@ import AnimatedLottieView from "lottie-react-native";
 import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import { ScrollView as GestureScrollView } from "react-native-gesture-handler";
 import { useIsFocused } from "@react-navigation/native";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -24,7 +25,9 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
   const [loading, setLoading] = useState(false);
   const isFocused = useIsFocused();
 
-  const doGetListCheese = () => {
+  const doGetListCheese = async () => {
+    const country = await getFromSecureStorage('country')
+
     if (newListVegtables.length > 0) {
       setLoading(false);
       getQuantityFromStore(state, newListVegtables);
@@ -33,7 +36,7 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
     } else {
       setLoading(true);
     }
-    getListIngrediant("vegtables")
+    getListIngrediant("vegtables", country)
       .then((response) => {
         if (!response.success && response.status == 500) {
           setLoading(false);
@@ -162,8 +165,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     width: "35%",
     justifyContent: "center",
-    height : "40%"
-
+    height: "40%",
   },
 });
 export default ListLegume;

@@ -13,6 +13,7 @@ import { addOrderWithPayement } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import {
   deliveryFeesCalculate,
+  deliveryFeesCalculateCustom,
   totalPrice,
   totalPriceInBasket,
 } from "../../utils";
@@ -96,7 +97,7 @@ const ModalPayementPermission = ({
           OrderType: sellingType,
           deliveryFees:
             sellingType == "delivery"
-              ? deliveryFeesCalculate(distanceToStore)
+              ? deliveryFeesCalculateCustom(distanceToStore , shortestLoaction).fees
               : 0,
           totalCost:
             sellingType == "delivery"
@@ -173,7 +174,13 @@ const ModalPayementPermission = ({
     setValidation(false);
   };
   const doAggree = () => {
-    if (sellingType == "delivery" && distanceToStore > 15) {
+    if (
+      sellingType == "delivery" &&
+      deliveryFeesCalculateCustom(
+        distanceToStore,
+        shortestLoaction?.store?.deliveryFees
+      ).outOfZone
+    ) {
       setValidation(false);
       setErrorZone(true);
       return;

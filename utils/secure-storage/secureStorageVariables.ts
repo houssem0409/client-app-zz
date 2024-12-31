@@ -4,6 +4,7 @@ export enum SecureStorageVariablesEnum {
     TOKEN = "token",
     PUBLIC_KEY = "publicKey",
     PRIVATE_KEY = "privateKey",
-    isCompleted = "isCompleted"
+    isCompleted = "isCompleted",
+    country = "country"
   }
   

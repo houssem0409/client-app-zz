@@ -14,15 +14,21 @@ import AppButton from "../Buttons/AppButton";
 import { themeColors } from "../../utils/Theme/Colors";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import AnimatedLottieView from "lottie-react-native";
+import { generateCirclePoints } from "../../utils";
+import PinStore from "./../../assets/PinStore.svg";
+import { getDistance } from "geolib";
 
 const ModalAddAddress = ({
   setModelHiddenAddAddress,
   setListAddresses,
   listAddresses,
 }: any) => {
+  const state = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user
+  );
   const [pinPosition, setPinPosition] = useState({
-    latitude: 35.825603,
-    longitude: 10.608395,
+    latitude: state?.latitude,
+    longitude: state?.longtitude,
   });
 
   const [address, setAddress] = useState("");
@@ -33,9 +39,6 @@ const ModalAddAddress = ({
   const animatedValue = useRef(new Animated.Value(0)).current; // Initial animated value
   const [btnSave, setBtnSave] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
-  const state = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user
-  );
 
   const store = useStore() as Store;
 
@@ -203,9 +206,9 @@ const ModalAddAddress = ({
         });
     }
   };
-  const getAddressFromApi = () => {
+  const getAddressFromApi = (latitude, longitude) => {
     return fetch(
-      `https://maps.googleapis.com/maps/api/geocode/json?latlng=${pinPosition?.latitude},${pinPosition?.longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`,
+      `https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4`,
       {
         method: "GET",
       }
@@ -229,7 +232,7 @@ const ModalAddAddress = ({
     }
   }, [showSuccess]);
   const generateAddress = () => {
-    getAddressFromApi()
+    getAddressFromApi(pinPosition?.latitude, pinPosition?.longitude)
       .then((result) => {
         if (result) {
           setAddress(result.results[0].formatted_address.substring(1, 45));
@@ -242,6 +245,21 @@ const ModalAddAddress = ({
         console.log(error);
       });
   };
+
+  useEffect(() => {
+    getAddressFromApi(state?.latitude, state?.longtitude)
+      .then((result) => {
+        if (result) {
+          setAddress(result.results[0].formatted_address.substring(1, 45));
+          ref.current?.setAddressText(
+            result.results[0].formatted_address.substring(1, 45)
+          );
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   useEffect(() => {
     if (!isLocationInTunisia(pinPosition?.latitude, pinPosition?.longitude)) {
@@ -266,7 +284,44 @@ const ModalAddAddress = ({
       mapRef.current.animateToRegion(currentLocation, 1000); // Animate the map
     }
   };
+  let stores = useSelector(
+    (state: Storage) => state?.entities?.activeStoresSlice?.allStores
+  );
 
+  const colors = [
+    { fill: "rgba(255, 99, 132, 0.2)", stroke: "rgba(255, 99, 132, 0.5)" }, // Red
+    { fill: "rgba(54, 162, 235, 0.2)", stroke: "rgba(54, 162, 235, 0.5)" }, // Blue
+    { fill: "rgba(75, 192, 192, 0.2)", stroke: "rgba(75, 192, 192, 0.5)" }, // Green
+    { fill: "rgba(153, 102, 255, 0.2)", stroke: "rgba(153, 102, 255, 0.5)" }, // Purple
+    { fill: "rgba(255, 159, 64, 0.2)", stroke: "rgba(255, 159, 64, 0.5)" }, // Orange
+  ];
+  const radiusInMeters = 3500;
+
+  const isPinWithinAnyCenter = (pinCoords, centerPositions, radiusInMeters) => {
+    return centerPositions.some((center) => {
+      const distance = getDistance(
+        { latitude: pinCoords.latitude, longitude: pinCoords.longitude },
+        { latitude: center.latitude, longitude: center.longitude }
+      );
+      return distance <= radiusInMeters;
+    });
+  };
+
+  const coordsStores = stores.map((cStore) => ({
+    latitude: cStore?.adresses?.latitude,
+    longitude: cStore?.adresses?.longtitude,
+  }));
+
+  const generateRandomColor = (index) => {
+    const random255 = () => Math.floor(index * 256);
+    return {
+      fill: `rgba(${random255()}, ${random255()}, ${random255()}, 0.2)`,
+      stroke: `rgba(${random255()}, ${random255()}, ${random255()}, 0.5)`,
+    };
+  };
+
+  // Generate a color for each store based on the number of stores
+  const storeColors = stores?.map((store, index) => generateRandomColor(index));
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -300,7 +355,11 @@ const ModalAddAddress = ({
           >
             Adresse{" "}
           </AppText>
-          {!btnSave ? <AppText color="#CD4444">Hors zone</AppText> : <></>}
+          {!isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters) ? (
+            <AppText color="#CD4444">Hors zone</AppText>
+          ) : (
+            <></>
+          )}
         </View>
 
         <View
@@ -370,15 +429,55 @@ const ModalAddAddress = ({
         )}
 
         <Marker coordinate={pinPosition} />
-        <Polygon
-          coordinates={[
-            { latitude: 35.725603, longitude: 10.788 },
-            { latitude: 35.725603, longitude: 10.4288 },
-            { latitude: 35.995603, longitude: 10.4288 },
-            { latitude: 35.995603, longitude: 10.788 },
-          ]}
-          fillColor="rgba(0, 200, 0, 0.1)"
-        />
+
+        {stores?.length > 0 ? (
+          stores?.map((cStore, index) => {
+            const color = storeColors[index];
+            const maxRange = cStore?.deliveryFees.reduce((max, item) => {
+              return item.maxRange > max ? item.maxRange : max;
+            }, 0);
+            
+            return (
+              <>
+                <Marker
+                  key={index}
+                  coordinate={{
+                    latitude: cStore?.adresses?.latitude,
+                    longitude: cStore?.adresses?.longtitude,
+                  }}
+                  title={cStore?.adresses?.name}
+                  description={cStore?.adresses?.name}
+                  pinColor="green"
+                >
+                  <View
+                    style={{
+                      height: 50,
+                      width: 50,
+                      alignSelf: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <PinStore fontSize={12} />
+                  </View>
+                </Marker>
+                <Polygon
+                  coordinates={generateCirclePoints(
+                    {
+                      latitude: cStore?.adresses?.latitude,
+                      longitude: cStore?.adresses?.longtitude,
+                    },
+                    maxRange ?  maxRange * 1000 : 3000
+                  )} // 3 km radius
+                  fillColor={color.fill}
+                  strokeColor={color.stroke}
+                  strokeWidth={2}
+                />
+              </>
+            );
+          })
+        ) : (
+          <></>
+        )}
         <Pressable
           style={styles.currentBtn}
           onPress={() => zoomToCurrentLocation()}
@@ -425,11 +524,13 @@ const ModalAddAddress = ({
             textColor={themeColors.TextColor}
           />
           <AppButton
-            disabled={!btnSave}
+            disabled={
+              !isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters)
+            }
             onPress={() => submitAddress()}
             title="Sauvegarder"
             style={[
-              btnSave
+              isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters)
                 ? {
                     backgroundColor: themeColors.btnGreen,
                     borderColor: themeColors.btnGreen,
@@ -440,7 +541,11 @@ const ModalAddAddress = ({
             ]}
             fontSize={16}
             fontWeigth={600}
-            textColor={btnSave ? themeColors.whiteColor : "#ACABAB"}
+            textColor={
+              isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters)
+                ? themeColors.whiteColor
+                : "#ACABAB"
+            }
           />
         </View>
       )}

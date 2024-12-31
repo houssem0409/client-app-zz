@@ -11,6 +11,8 @@ import Topping from "../../utils/interfaces/Topping";
 import { getIngredientIconImages } from "../../services/Ingrediant.service";
 import FastImage from "react-native-fast-image";
 import AnimatedLottieView from "lottie-react-native";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import { capitalizeFirstLetter } from "../../utils";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;
@@ -49,8 +51,10 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
     }
   };
 
-  const doGetIngredientIconImages = () => {
-    getIngredientIconImages(props?.toppingName)
+  const doGetIngredientIconImages = async () => {
+    const country = await getFromSecureStorage('country')
+
+    getIngredientIconImages(props?.toppingName , capitalizeFirstLetter(country))
       .then((response: any) => {
         if (response?.status === 500) {
           return;
@@ -78,6 +82,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       );
     return matchingImage?.imageIconUrl || "";
   });
+  
   return (
     <View>
       <View style={styles.container}>

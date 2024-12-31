@@ -26,6 +26,7 @@ const FullBasket = ({
   doGetLocation,
   payer,
   navigation,
+  shortestLocation
 }) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
   let sold = useSelector(
@@ -90,6 +91,7 @@ const FullBasket = ({
           ExtraListState={extraStateSelector}
           ProductListState={stateProducts}
           deliveryDistance={distanceToStore}
+          shortestLoc={shortestLocation}
         />
       </View>
       {Boolean(statusUser) &&

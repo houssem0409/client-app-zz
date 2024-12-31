@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View, StyleSheet, ActivityIndicator } from "react-native";
 import { useSelector } from "react-redux";
 import { API } from "../../config/baseApi";
 import AppText from "../Buttons/AppText";
 import FastImage from "react-native-fast-image";
 import { themeColors } from "../../utils/Theme/Colors";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 const getExtraItemQuantity = (extraArray, itemName) => {
   const extraItem = extraArray.find((item) => item.name === itemName);
@@ -12,9 +13,24 @@ const getExtraItemQuantity = (extraArray, itemName) => {
 };
 const ExtraCard = ({ item }: any) => {
   const [loadingImage, setLoadingImage] = useState(false);
+  const [country, setCountry] = useState(null);
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
+  const getCountry = async () => {
+    const country = await getFromSecureStorage("country");
+    return country;
+  };
+
+  useEffect(() => {
+    getCountry()
+      .then((response) => {
+        setCountry(response);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -36,7 +52,7 @@ const ExtraCard = ({ item }: any) => {
         <FastImage
           style={styles.fastImageStyle}
           source={{
-            uri: `${API}/extraPhoto?extra=${item?.name}`,
+            uri: `${API}/extraPhoto?extra=${item?.name}&country=${country}`,
             priority: FastImage.priority.normal,
           }}
           resizeMode={FastImage.resizeMode.contain}

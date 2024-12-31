@@ -37,7 +37,12 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
     (state: Storage) => state.entities.invoiceSlice.product
   );
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
-  const { setNetworkError } = useContext(AppContext);
+  const {
+    setNetworkError,
+    setOrderIdToReview,
+    orderIdToReview,
+    setDisplayReview,
+  } = useContext(AppContext);
   const [LastStatus, setLastStatus] = useState<CStatus>({
     date: "",
     status: "",
@@ -52,28 +57,56 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   );
 
   const doGetOrderHistoryById = async () => {
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
     setLoading(true);
     const token = await getFromSecureStorage("token");
-    getOrderHistoryById(state?.order?.Order?.id, token).then((response) => {
-      if (response.status == 500) {
+
+    try {
+      const response = await getOrderHistoryById(
+        state?.order?.Order?.id,
+        token
+      );
+
+      if (response.status === 500) {
         setLoading(false);
         setNetworkError(true);
         return;
       }
+
       if (!response.success) {
         setLoading(false);
-
         console.log(response.error);
         return;
       }
+
       if (response.success) {
         setLoading(false);
 
         if (response.content.order.status.length > 0) {
-          setLastStatus(response.content.order.status.slice(-1)[0]);
+          const lastStatus = response.content.order.status.slice(-1)[0];
+          console.log("noo display review");
+
+          // Check conditions for phoneNumber, isAsked, and last status
+          if (
+            response.content.phoneNumber === phoneNumber &&
+            response.content.isAsked === false &&
+            (lastStatus.status === "delivered" ||
+              lastStatus.status === "picked")
+          ) {
+            setOrderIdToReview(response.content?.order?.orderId);
+            console.log("yess display review");
+            setDisplayReview(true);
+          }
+          console.log("noo4 display review");
+
+          // Set the last status
+          setLastStatus(lastStatus);
         }
       }
-    });
+    } catch (error) {
+      setLoading(false);
+      console.error("Error fetching order history:", error);
+    }
   };
 
   const order = {
@@ -101,6 +134,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
       return;
     }
   }, [isFocused, socket]);
+console.log("stateOrder" , stateOrder);
 
   return (
     <View
@@ -125,7 +159,7 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
       <View testID="screen-container-test-id" style={styles.container}>
         <View style={styles.header}>
           <TrackHeader
-            title={`N° ${stateOrder.Order.orderNumber}`}
+            title={`N° ${stateOrder?.Order?.orderNumber}`}
             fromWhere={route.params.fromWhere}
           />
         </View>
@@ -159,17 +193,17 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
               fontSize={20}
               fontWeigth={700}
             />
-            {LastStatus?.status.toUpperCase() !=
-              OrderStatus.CONFIRMED.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
+            {LastStatus?.status?.toUpperCase() !=
+              OrderStatus.CONFIRMED?.toUpperCase() &&
+            LastStatus?.status?.toUpperCase() !=
               OrderStatus.READY.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
+            LastStatus?.status?.toUpperCase() !=
               OrderStatus.PICKED.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
+            LastStatus?.status?.toUpperCase() !=
               OrderStatus.DELIVERED.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
+            LastStatus?.status?.toUpperCase() !=
               OrderStatus.TAKEN.toUpperCase() &&
-            LastStatus?.status.toUpperCase() !=
+            LastStatus?.status?.toUpperCase() !=
               OrderStatus.CANCELED.toUpperCase() ? (
               <Pressable onPress={cancelOrder}>
                 <AppText
@@ -318,7 +352,7 @@ const styles = StyleSheet.create({
     width: "80%",
     justifyContent: "center",
     marginTop: "20%",
-    height : "40%"
+    height: "40%",
   },
   hightContainer: {
     flex: 1,
