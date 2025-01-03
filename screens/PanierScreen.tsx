@@ -4,7 +4,7 @@ import { themeColors } from "../utils/Theme/Colors";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
 import AppText from "../components/Buttons/AppText";
-import { addOrder } from "../services/Order.service";
+import { addOrder, checkFirstOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 import { getSolde } from "../services/User.service";
@@ -68,6 +68,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const [successTransfer, setSuccessTransfer] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [distanceToStore, setDistanceToStore] = useState(0);
+  const [isFirstOrder, setIsFirstOrder] = useState(true);
   const [profileInfo, setProfileInfo] = useState({
     FullName: "",
     phoneNumber: "",
@@ -125,6 +126,30 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const status = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
+
+  const doCheckFistOrder = async () => {
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+    const token = await getFromSecureStorage("token");
+    checkFirstOrder(token, phoneNumber)
+      .then((response) => {
+        
+        if (response.status == 500) {
+          setScreenRedirection("RootPanierCycle");
+          setNetworkError(true);
+          return;
+        }
+        if (!response.success) {
+          return;
+        }
+        if (response.success) {
+          
+          setIsFirstOrder(response?.content?.firstTime);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   const isFocused = useIsFocused();
 
@@ -194,7 +219,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         console.log(error.message);
       });
   };
-  const stores : any = useSelector((state: Storage) => {
+  const stores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
   });
   const doGetShortLocaction = () => {
@@ -309,14 +334,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           },
           OrderType: sellingType,
           deliveryFees:
-            sellingType == "delivery"
+            sellingType == "delivery" && !isFirstOrder
               ? deliveryFeesCalculateCustom(
                   distanceToStore,
                   shortestLoaction?.store?.deliveryFees
                 ).fees
               : 0,
           totalCost:
-            sellingType == "delivery"
+            sellingType == "delivery" && !isFirstOrder
               ? totalPriceInBasket(
                   stateProducts,
                   extraStateSelector,
@@ -410,6 +435,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     totalPrice(stateProducts, distanceToStore),
   ]);
 
+  useEffect(() => {
+    doCheckFistOrder();
+  }, []);
+  
+
   return (
     <View style={styles.hightContent}>
       {payementSuccess ? (
@@ -473,6 +503,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                     payer={payer}
                     navigation={navigation}
                     shortestLocation={shortestLoaction}
+                    isFirstOrder={isFirstOrder}
                   />
                 ) : (
                   <EmptyBasket navigation={navigation} />
@@ -537,6 +568,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 setPayementSuccess={setPayementSuccess}
                 setErrorState={setErrorState}
                 setErrorMessage={setErrorMessage}
+                isFirstOrder={isFirstOrder}
               />
             </Modal>
           </View>

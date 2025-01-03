@@ -34,6 +34,7 @@ const ModalPayementPermission = ({
   selectedAddress,
   distanceToStore,
   setErrorZone,
+  isFirstOrder
 }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const state = useSelector(
@@ -96,11 +97,11 @@ const ModalPayementPermission = ({
           },
           OrderType: sellingType,
           deliveryFees:
-            sellingType == "delivery"
+            sellingType == "delivery" && !isFirstOrder
               ? deliveryFeesCalculateCustom(distanceToStore , shortestLoaction).fees
               : 0,
           totalCost:
-            sellingType == "delivery"
+            sellingType == "delivery" && !isFirstOrder
               ? totalPriceInBasket(state, extraStateSelector, distanceToStore)
               : totalPriceInBasket(state, extraStateSelector),
           Status: "NOTASSIGNED",

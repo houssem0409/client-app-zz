@@ -251,13 +251,13 @@ export const cancelOrderRefund = (
 };
 
 export const createPaymentIntent = (
- bodyData : any
+  bodyData: any
 ): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
     `${API}/payment-intent`,
     "POST",
     undefined,
-     bodyData
+    bodyData
   );
 
   return fetch(url, request)
@@ -266,10 +266,29 @@ export const createPaymentIntent = (
       const data = await response.json();
       return {
         success: response.ok,
-        message: response.ok ? "PaymentIntent created successfully" : data.message || "Error",
+        message: response.ok
+          ? "PaymentIntent created successfully"
+          : data.message || "Error",
         status: response.status,
         content: data,
       };
+    })
+    .catch(handleFetchError);
+};
+export const checkFirstOrder = (
+  token: string,
+  phoneNumber: string
+): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/Order/check-first-order/${phoneNumber}`,
+    "GET",
+    token
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
     })
     .catch(handleFetchError);
 };
