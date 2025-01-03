@@ -26,7 +26,7 @@ const FullBasket = ({
   doGetLocation,
   payer,
   navigation,
-  shortestLocation
+  shortestLocation,
 }) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
   let sold = useSelector(
@@ -44,11 +44,10 @@ const FullBasket = ({
   const extraStateSelector = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
-  const activeStores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
-  );
+  const activeStores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+  });
 
-  
   return (
     <View style={styles.container}>
       <View style={styles.header}>

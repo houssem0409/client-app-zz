@@ -42,7 +42,6 @@ const ListAddress = ({
     (state: Storage) => state?.entities?.addressSlice?.address
   );
 
-
   const chooseActuelAddress = () => {
     const actAddress = {
       name: ActualAddressName,
@@ -62,8 +61,6 @@ const ListAddress = ({
       console.log("error redux store", error);
     }
   };
-  
-  
 
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
@@ -87,9 +84,11 @@ const ListAddress = ({
             {data?.length > 0 ? (
               data?.map(
                 (add, index) =>
-                  add?.isSelected &&  (
+                  add?.isSelected && (
                     <View key={index} style={{ marginTop: 10 }}>
-                      <AppText color={themeColors.btnGreen}>Position sélectionnée</AppText>
+                      <AppText color={themeColors.btnGreen}>
+                        Position sélectionnée
+                      </AppText>
                       <SelectedAddressCard
                         addr={add}
                         selectedAddressSelected={selectedAddressSelected}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Alert, Linking, Modal, View } from "react-native";
+import { Modal, View } from "react-native";
 import { useSelector, useStore } from "react-redux";
 import * as Notifications from "expo-notifications";
 import socket from "../utils/socket/socket";
@@ -18,11 +18,6 @@ import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import { safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
-import {
-  getAllActiveStores,
-  getAllStores,
-  getAllStoresGroupByCountry,
-} from "../services/Store.service";
 
 import { Store } from "redux";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
@@ -33,7 +28,7 @@ import { getVersion } from "react-native-device-info";
 import AppUpdateChecker from "../components/modals/AppUpdateChecker";
 import ReviewModal from "../components/modals/ReviewModal";
 import { API } from "../config/baseApi";
-import envconf from "../envConf";
+import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 
 const Stack = createNativeStackNavigator();
 
@@ -178,81 +173,18 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
       }
     );
 
-    // Cleanup the listener when the component unmounts
     return () => {
       subscription?.remove?.();
     };
   }, []);
-  const doGetActivePizzaStores = async () => {
-    const country = await getFromSecureStorage("country");
-    getAllActiveStores()
-      .then((response) => {
-        if (response?.status === 500) {
-          return;
-        }
-        if (!response?.success) {
-          console.log(response.message);
-          return;
-        }
 
-        if (response.success) {
-          try {
-            store.dispatch({
-              type: "activeStoresSlice/setActiveStores",
-              payload: { activeStores: response.content, country: country },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
-          }
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-  useEffect(() => {
-    doGetActivePizzaStores();
-  }, []);
-  const doGetAllStoresGroupByCountry = async () => {
-    const country = await getFromSecureStorage("country");
-    getAllStoresGroupByCountry()
-      .then((response) => {
-        if (response?.status === 500) {
-          return;
-        }
-        if (!response?.success) {
-          console.log(response.message);
-          return;
-        }
-        if (response.success) {
-          const stores = response.content[country];
-
-          try {
-            store.dispatch({
-              type: "activeStoresSlice/setAllStores",
-              payload: { allStores: stores },
-            });
-          } catch (error) {
-            console.log("error redux store", error);
-          }
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-  useEffect(() => {
-    doGetAllStoresGroupByCountry();
-  }, []);
   const checkForUpdate = async () => {
     try {
       const response = await fetch(`${API}/Client/VersionCodes`);
       const res = await response.json();
       const currentVersion = getVersion();
       setCurrentVersionState(currentVersion);
-      console.log(res.content.latestVersion, currentVersion);
 
-      // Check if the current version is different from the latest version and if a force update is required
       if (
         currentVersion !== res.content.latestVersion &&
         res.content.forceUpdate
@@ -261,7 +193,7 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
           setUpdatePromptVisible(true);
         }
       } else {
-        setUpdatePromptVisible(false); // Hide the prompt once the update is no longer required
+        setUpdatePromptVisible(false);
       }
     } catch (error) {
       console.error("Error checking for update:", error);
@@ -269,36 +201,29 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   };
   useEffect(() => {
     checkForUpdate();
-  }, [currentVersionState]); // Recheck if the version state changes
+  }, [currentVersionState]);
 
   const OrderUpdate = async () => {
-    const phoneNumber = await getFromSecureStorage("phoneNumber"); // Retrieve the phone number from secure storage
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
 
     if (phoneNumber) {
       socket.on("OrderStatusHistoryUpdate", (data) => {
-        // Ensure the status array exists and has elements
-        if (data.status && data.status.length > 0) {
-          // Get the last status in the array
-          const lastStatus = data.status[data.status.length - 1];
+        if (phoneNumber == data?.phoneNumber) {
+          if (data.status && data.status.length > 0) {
+            const lastStatus = data.status[data.status.length - 1];
 
-          // Check if the last status is "delivered" or "taken"
-          if (
-            lastStatus.status === "delivered" ||
-            lastStatus.status === "picked"
-          ) {
-            console.log(
-              `Order is ${lastStatus.status}. Phone number:`,
-              phoneNumber
-            );
-
-            setOrderIdToReview(data?.orderId);
-            setDisplayReview(true);
-            // Perform actions for delivered/taken orders here
+            if (
+              lastStatus.status === OrderStatus.DELIVERED ||
+              lastStatus.status === OrderStatus.TAKEN
+            ) {
+              setOrderIdToReview(data?.orderId);
+              setDisplayReview(true);
+            } else {
+              console.log("Last order status is not delivered or taken.");
+            }
           } else {
-            console.log("Last order status is not delivered or taken.");
+            console.log("No status history available in the data.");
           }
-        } else {
-          console.log("No status history available in the data.");
         }
       });
     } else {

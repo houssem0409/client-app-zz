@@ -37,7 +37,6 @@ export default function PublicKeyQrCodeScanner({
     }
     setScanned(true);
     setRecieverPublicKey(`${data}`);
-    console.log("Data from QR code scanner", `${data}`);
   };
 
   const handleBackIconPress = () => {

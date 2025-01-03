@@ -43,7 +43,6 @@ const handleFetchError = (error: any): DataFromFetchType => {
       content: {},
     };
   } else {
-    console.log(error);
     return {
       success: false,
       message: "Problème de connexion !",

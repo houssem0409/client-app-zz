@@ -194,10 +194,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         console.log(error.message);
       });
   };
-  const stores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
-  );
-
+  const stores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+  });
   const doGetShortLocaction = () => {
     // setLoading(true);
     getTheNearestStoreFix(stores, addressStore, stateLocation)
@@ -385,7 +384,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         console.log(error);
       });
   };
-  console.log("shortest loc", shortestLoaction?.store?.deliveryFees);
 
   useEffect(() => {
     if (sellingType == "delivery") {

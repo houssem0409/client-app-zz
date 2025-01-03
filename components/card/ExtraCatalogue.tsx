@@ -17,10 +17,9 @@ interface props {
 
 const ExtraCatalogue = ({ catalogue }: props) => {
   const store = useStore() as Store;
-  const activeStores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
-  );
-
+  const activeStores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+  });
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );

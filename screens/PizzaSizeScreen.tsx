@@ -119,7 +119,6 @@ export const PizzaSizeScreen = (): React.ReactElement => {
   useEffect(() => {
     getCountry()
       .then((response) => {
-        console.log("res" , response);
         
         if (isFocused) {
           if (state.length > 0) {

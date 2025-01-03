@@ -26,7 +26,6 @@ const PanierContentCard = ({
   const extraStateList = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
-  console.log("shoretst ààà" , shortestLoc?.store?.deliveryFees);
   
 
   return (

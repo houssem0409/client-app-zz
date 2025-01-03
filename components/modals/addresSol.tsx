@@ -14,7 +14,11 @@ import AppButton from "../Buttons/AppButton";
 import { themeColors } from "../../utils/Theme/Colors";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import AnimatedLottieView from "lottie-react-native";
-import { generateCirclePoints } from "../../utils";
+import {
+  findClosestStore,
+  generateCirclePoints,
+  getTheNearestStoreFix,
+} from "../../utils";
 import PinStore from "./../../assets/PinStore.svg";
 import { getDistance } from "geolib";
 
@@ -39,7 +43,7 @@ const ModalAddAddress = ({
   const animatedValue = useRef(new Animated.Value(0)).current; // Initial animated value
   const [btnSave, setBtnSave] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
-
+  const [currentRadiusInMeter, setCurrentRadiusInMeter] = useState(0);
   const store = useStore() as Store;
 
   const { setNetworkError, setScreenRedirection } = React.useContext(
@@ -284,9 +288,10 @@ const ModalAddAddress = ({
       mapRef.current.animateToRegion(currentLocation, 1000); // Animate the map
     }
   };
-  let stores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.allStores
-  );
+
+  const stores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
+  });
 
   const colors = [
     { fill: "rgba(255, 99, 132, 0.2)", stroke: "rgba(255, 99, 132, 0.5)" }, // Red
@@ -295,19 +300,18 @@ const ModalAddAddress = ({
     { fill: "rgba(153, 102, 255, 0.2)", stroke: "rgba(153, 102, 255, 0.5)" }, // Purple
     { fill: "rgba(255, 159, 64, 0.2)", stroke: "rgba(255, 159, 64, 0.5)" }, // Orange
   ];
-  const radiusInMeters = 3500;
 
   const isPinWithinAnyCenter = (pinCoords, centerPositions, radiusInMeters) => {
-    return centerPositions.some((center) => {
+    return centerPositions?.some((center) => {
       const distance = getDistance(
         { latitude: pinCoords.latitude, longitude: pinCoords.longitude },
         { latitude: center.latitude, longitude: center.longitude }
       );
-      return distance <= radiusInMeters;
+      return distance <= radiusInMeters * 1000;
     });
   };
 
-  const coordsStores = stores.map((cStore) => ({
+  const coordsStores = stores?.map((cStore) => ({
     latitude: cStore?.adresses?.latitude,
     longitude: cStore?.adresses?.longtitude,
   }));
@@ -320,8 +324,17 @@ const ModalAddAddress = ({
     };
   };
 
+  useEffect(() => {
+    const closest = findClosestStore(pinPosition, stores);
+    const maxRange = closest?.deliveryFees.reduce((max, item) => {
+      return item.maxRange > max ? item.maxRange : max;
+    }, 0);
+    setCurrentRadiusInMeter(maxRange);
+  }, [pinPosition]);
+
   // Generate a color for each store based on the number of stores
   const storeColors = stores?.map((store, index) => generateRandomColor(index));
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -355,7 +368,11 @@ const ModalAddAddress = ({
           >
             Adresse{" "}
           </AppText>
-          {!isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters) ? (
+          {!isPinWithinAnyCenter(
+            pinPosition,
+            coordsStores,
+            currentRadiusInMeter
+          ) ? (
             <AppText color="#CD4444">Hors zone</AppText>
           ) : (
             <></>
@@ -436,7 +453,7 @@ const ModalAddAddress = ({
             const maxRange = cStore?.deliveryFees.reduce((max, item) => {
               return item.maxRange > max ? item.maxRange : max;
             }, 0);
-            
+
             return (
               <>
                 <Marker
@@ -466,7 +483,7 @@ const ModalAddAddress = ({
                       latitude: cStore?.adresses?.latitude,
                       longitude: cStore?.adresses?.longtitude,
                     },
-                    maxRange ?  maxRange * 1000 : 3000
+                    maxRange ? maxRange * 1000 : 3000
                   )} // 3 km radius
                   fillColor={color.fill}
                   strokeColor={color.stroke}
@@ -525,12 +542,20 @@ const ModalAddAddress = ({
           />
           <AppButton
             disabled={
-              !isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters)
+              !isPinWithinAnyCenter(
+                pinPosition,
+                coordsStores,
+                currentRadiusInMeter
+              )
             }
             onPress={() => submitAddress()}
             title="Sauvegarder"
             style={[
-              isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters)
+              isPinWithinAnyCenter(
+                pinPosition,
+                coordsStores,
+                currentRadiusInMeter
+              )
                 ? {
                     backgroundColor: themeColors.btnGreen,
                     borderColor: themeColors.btnGreen,
@@ -542,7 +567,11 @@ const ModalAddAddress = ({
             fontSize={16}
             fontWeigth={600}
             textColor={
-              isPinWithinAnyCenter(pinPosition, coordsStores, radiusInMeters)
+              isPinWithinAnyCenter(
+                pinPosition,
+                coordsStores,
+                currentRadiusInMeter
+              )
                 ? themeColors.whiteColor
                 : "#ACABAB"
             }

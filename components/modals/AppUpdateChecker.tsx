@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableOpacity, Linking, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  Modal,
+  TouchableOpacity,
+  Linking,
+  StyleSheet,
+} from "react-native";
 import { getVersion } from "react-native-device-info";
 
 const AppUpdateChecker = () => {
   const [updatePromptVisible, setUpdatePromptVisible] = useState(false);
-  const [currentVersion, setCurrentVersion] = useState("");
-  const [latestVersion, setLatestVersion] = useState("");
 
   const checkForUpdate = async () => {
     try {
@@ -14,10 +19,7 @@ const AppUpdateChecker = () => {
       );
       const res = await response.json();
       const currentAppVersion = getVersion();
-      setCurrentVersion(currentAppVersion);
-      setLatestVersion(res.content.latestVersion);
 
-      console.log(res.content.latestVersion, currentAppVersion);
 
       // Check for force update
       if (
@@ -39,11 +41,6 @@ const AppUpdateChecker = () => {
 
   return (
     <View style={styles.container}>
-      {/* Optional Text Display */}
-      <Text>Current Version: {currentVersion}</Text>
-      <Text>Latest Version: {latestVersion}</Text>
-
-      {/* Update Modal */}
       <Modal
         visible={updatePromptVisible}
         transparent={true}
@@ -81,7 +78,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#F5F5F5",
   },
   modalContainer: {
     flex: 1,

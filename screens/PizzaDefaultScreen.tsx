@@ -38,7 +38,10 @@ import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
 import { capitalizeFirstLetter } from "../utils";
-import ReviewModal from "../components/modals/ReviewModal";
+import {
+  getAllActiveStores,
+  getAllStoresGroupByCountry,
+} from "../services/Store.service";
 
 initializeApp(firebaseConfig);
 export const PizzaDefaultScreen = (): React.ReactElement => {
@@ -73,9 +76,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
-  const activeStores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
-  );
+  const activeStores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+  });
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
@@ -135,7 +138,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         });
         doGetPizzaCatalogue();
 
-        await ImagesPizzaDownload(); // Wait for images to download
       }
     } catch (error) {
       setLoading(false);
@@ -245,10 +247,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       console.error("Error updating pizza images:", error);
     }
   };
-  useEffect(() => {
-    doGetVersionCatalogue();
-  }, []);
-
+ 
   /*************************************************** */
 
   const imageAnimation = useSelector(
@@ -328,11 +327,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const ImagesAnimationDownload = async () => {
     // setLoading(true);
 
-
     getAllIngredientsUrls()
       .then((response) => {
-        console.log("resuuukkkk ===========>" , response);
-        
         if (response?.status === 500) {
           setNetworkError(true);
           setLoading(false);
@@ -389,7 +385,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
     const country = await getFromSecureStorage("country");
     getPizzaCatalogue(capitalizeFirstLetter(country))
-      .then((response) => {
+      .then(async (response) => {
         if (!response?.success && response.status == 500) {
           setScreenRedirection("Home");
           setNetworkError(true);
@@ -409,6 +405,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             (item) => item.name === targetElement
           );
 
+          await ImagesPizzaDownload();
           if (index > -1) {
             const [removed] = response.content.pizzas.splice(index, 1);
             response.content.pizzas.unshift(removed);
@@ -495,6 +492,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state?.entities?.pizzaCatalogueSlice?.pizzas
   );
 
+
   const doGetIncommingOrders = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
@@ -517,16 +515,74 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
+  const doGetActivePizzaStores = async () => {
+    const country = await getFromSecureStorage("country");
+
+    getAllActiveStores()
+      .then((response) => {
+        if (response?.status === 500) {
+          setNetworkError(true);
+
+          return;
+        }
+        if (!response?.success) {
+          console.log(response.message);
+          return;
+        }
+
+        if (response.success) {
+          try {
+            store.dispatch({
+              type: "activeStoresSlice/setActiveStores",
+              payload: { activeStores: response.content, country: country },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      })
+      .catch((error) => {
+        setNetworkError(true);
+
+        console.log(error);
+      });
+  };
+  const doGetAllStoresGroupByCountry = async () => {
+    const country = await getFromSecureStorage("country");
+    getAllStoresGroupByCountry()
+      .then((response) => {
+        if (response?.status === 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (!response?.success) {
+          console.log(response.message);
+          return;
+        }
+        if (response.success) {
+          const stores = response.content[country];
+
+          try {
+            store.dispatch({
+              type: "activeStoresSlice/setAllStores",
+              payload: { allStores: stores },
+            });
+          } catch (error) {
+            console.log("error redux store", error);
+          }
+        }
+      })
+      .catch((error) => {
+        setNetworkError(true);
+        console.log(error);
+      });
+  };
 
   const doGetExtraCatalogue = async () => {
-    const phoneNumber = await getFromSecureStorage("phoneNumber");
-    console.log("phone", phoneNumber);
-    const isValid = /^\d{1,8}$/.test(phoneNumber);
-    const country = isValid ? "Tunisia" : "Canada";
+    const country = await getFromSecureStorage("country");
 
-    getExtraCatalogue(country)
+    getExtraCatalogue(capitalizeFirstLetter(country))
       .then((response) => {
-        console.log(response);
 
         if (response?.status === 500) {
           setNetworkError(true);
@@ -546,19 +602,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       });
   };
 
-  useEffect(() => {
-    if (isFocused) {
-      setCatalogueType("Pizzas");
-      setDisplayIncommingOrder(false);
-      if (productsOrder.length > 0 || extraStateInOrder.length > 0) {
-        setTimeout(() => {
-          startAnimation();
-        }, 0);
-      } else {
-        endAnimation();
-      }
-    }
-  }, [isFocused, productsOrder, extraStateInOrder]);
 
   const versionTopping = useSelector(
     (state: Storage) => state?.entities?.photosVersionSlice?.versionToppingPhoto
@@ -617,7 +660,29 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         doGetIncommingOrders();
       }
     }
-  }, [isFocused, networkError, activeStores]);
+  }, [isFocused, networkError, activeStores.length]);
+  useEffect(() => {
+    doGetVersionCatalogue();
+  }, []);
+  useEffect(() => {
+    if (isFocused) {
+      setCatalogueType("Pizzas");
+      setDisplayIncommingOrder(false);
+      if (productsOrder.length > 0 || extraStateInOrder.length > 0) {
+        setTimeout(() => {
+          startAnimation();
+        }, 0);
+      } else {
+        endAnimation();
+      }
+    }
+  }, [isFocused, productsOrder, extraStateInOrder]);
+  useEffect(() => {
+    doGetAllStoresGroupByCountry();
+  }, []);
+  useEffect(() => {
+    doGetActivePizzaStores();
+  }, []);
 
   return (
     <View style={{ flex: 1 }}>
@@ -773,7 +838,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           testID="ModalPicker"
         >
           <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
-          {/* <ReviewModal  visible={modalhidden} onClose={setModalHidden} /> */}
         </Modal>
       </View>
       <View testID="Pizza-topping-favorite-modal-test-id">

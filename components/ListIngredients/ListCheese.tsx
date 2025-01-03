@@ -35,7 +35,6 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
     }
     getListIngrediant("cheese" , country)
       .then((response) => {
-        console.log("hhh" , response);
         
         if (!response.success && response.status == 500) {
           setLoading(false);

@@ -8,7 +8,7 @@ type DataFromFetchType = {
   error?: { message?: string };
 };
 
-const timeoutDuration = 90000; // Timeout duration in milliseconds
+const timeoutDuration = 120000; // Timeout duration in milliseconds
 
 const createFetchRequest = (
   url: string,

@@ -563,7 +563,6 @@ export const progressPercentPickup = (LastStatus) => {
 };
 
 export const deliveryFeesCalculate = (distanceToStore: number) => {
-  console.log(distanceToStore);
 
   if (distanceToStore <= 3) {
     return 2;
@@ -875,7 +874,6 @@ const getRealDistanceFix = async (
   origin: { lat: number; lng: number },
   destination: { lat: number; lng: number }
 ): Promise<number | null> => {
-  console.log("origin", origin, "destination", destination);
 
   const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&mode=driving&traffic_model=best_guess&departure_time=now&key=${GOOGLE_MAPS_API_KEY}`;
 
@@ -884,10 +882,7 @@ const getRealDistanceFix = async (
     const data = response.data;
 
     if (data.rows[0].elements[0].status === "OK") {
-      console.log(
-        "data.rows[0].elements[0].distance.value / 1000",
-        data.rows[0].elements[0].distance.value / 1000
-      );
+     
 
       return data.rows[0].elements[0].distance.value / 1000; // Convert meters to km
     } else {
@@ -979,3 +974,41 @@ export function capitalizeFirstLetter(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+
+export const findClosestStore = (currentLocation, stores) => {
+  const toRadians = (degrees) => (degrees * Math.PI) / 180;
+
+  const haversineDistance = (loc1, loc2) => {
+    const R = 6371; // Earth's radius in kilometers
+    const dLat = toRadians(loc2?.adresses?.latitude - loc1.latitude);
+    const dLon = toRadians(loc2?.adresses?.longtitude - loc1.longitude);
+
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRadians(loc1.latitude)) *
+        Math.cos(toRadians(loc2.adresses.latitude)) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    return R * c; // Distance in kilometers
+  };
+
+  if (!stores || stores.length === 0) {
+    throw new Error("Store list is empty.");
+  }
+
+  let closestStore = null;
+  let minDistance = Infinity;
+
+  stores.forEach((store) => {
+    const distance = haversineDistance(currentLocation, store);
+    if (distance < minDistance) {
+      minDistance = distance;
+      closestStore = { ...store, distance };
+    }
+  });
+
+  return closestStore;
+};

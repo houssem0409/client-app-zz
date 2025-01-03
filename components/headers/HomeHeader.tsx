@@ -35,10 +35,9 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     (state: Storage) => state?.entities?.orderSlice?.product
   );
 
-  const activeStores = useSelector(
-    (state: Storage) => state?.entities?.activeStoresSlice?.activeStores
-  );
-
+  const activeStores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+  });
   const store = useStore() as Store;
 
   const getStatusAccount = async () => {

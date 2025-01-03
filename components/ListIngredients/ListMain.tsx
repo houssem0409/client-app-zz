@@ -25,7 +25,6 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const doGetListCheese = async () => {
 
     const country = await getFromSecureStorage('country')
-  console.log("county" , country);
   
     if (newListMeats.length > 0) {
       setLoading(false);

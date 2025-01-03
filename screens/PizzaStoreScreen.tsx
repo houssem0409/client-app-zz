@@ -49,10 +49,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   };
 
   
-  let stores = useSelector(
-    (state: Storage) => state.entities.activeStoresSlice.activeStores
-  );
 
+  const stores : any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+  });
   const addressSelected = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );

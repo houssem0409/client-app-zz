@@ -109,11 +109,14 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   };
 
   const doUpdateStatusAddress = async (id: string) => {
+    setLoading(true)
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
     updateAddress(id, { phoneNumber: phone }, token)
       .then((response) => {
+        setLoading(false)
+
         if (!response?.success && response.status == 500) {
           setScreenRedirection("Home");
           setNetworkError(true);
@@ -148,6 +151,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
         }
       })
       .catch((error) => {
+        setLoading(false)
+
         console.log(error);
       });
   };

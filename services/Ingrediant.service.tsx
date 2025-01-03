@@ -52,7 +52,6 @@ export const getListIngrediant = (type: string , country : any): Promise<DataFro
   const timeoutId = setTimeout(() => {
     abortController.abort();
   }, 50000); // Abort after 15 seconds
-   console.log(API , country , type);
    
   const fetchPromise = fetch(`${API}/toppings/${type}?country=${country}`, {
     method: "GET",

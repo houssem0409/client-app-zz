@@ -51,10 +51,9 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
     Array(steps.length).fill("")
   );
 
-  console.log("orderId" , orderId);
   
   const [stepsQte, setStepsQte] = useState([]);
-  const { setNetworkError, setScreenRedirection, currentStatusLocation } =
+  const { setNetworkError } =
     React.useContext(AppContext) as AppContextType;
   
   const doGetReviewQte = async () => {
