@@ -29,6 +29,7 @@ import AppUpdateChecker from "../components/modals/AppUpdateChecker";
 import ReviewModal from "../components/modals/ReviewModal";
 import { API } from "../config/baseApi";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
+import FeedSuccessModal from "../components/modals/FeedSuccessModal";
 
 const Stack = createNativeStackNavigator();
 
@@ -51,6 +52,7 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   const [updatePromptVisible, setUpdatePromptVisible] = React.useState(true);
   const [openModalFeedBack, setOpenModalFeedBack] = useState(false);
   const [orderId, setOrderId] = useState(null);
+  const [feedSuccess, setFeedSuccess] = useState(false);
   const {
     networkError,
     setNetworkError,
@@ -238,7 +240,13 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   const onClose = () => {
     setDisplayReview(false);
     setOpenModalFeedBack(false);
+    setFeedSuccess(true);
   };
+
+  const handleCloseModalSuccess = () => {
+    setFeedSuccess(false);
+  };
+
   return (
     <>
       <View style={{ flex: 1 }}>
@@ -340,6 +348,17 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
         testID="ModalPicker"
       >
         <ReviewModal onClose={onClose} orderId={orderIdToReview} />
+      </Modal>
+      <Modal
+        visible={feedSuccess}
+        transparent={true}
+        animationType="fade"
+        testID="ModalPicker"
+      >
+        <FeedSuccessModal
+          visible={feedSuccess}
+          onClose={handleCloseModalSuccess}
+        />
       </Modal>
     </>
   );

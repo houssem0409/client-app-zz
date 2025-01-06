@@ -51,11 +51,9 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
     Array(steps.length).fill("")
   );
 
-  
   const [stepsQte, setStepsQte] = useState([]);
-  const { setNetworkError } =
-    React.useContext(AppContext) as AppContextType;
-  
+  const { setNetworkError } = React.useContext(AppContext) as AppContextType;
+
   const doGetReviewQte = async () => {
     setLoading(true);
     const token = await getFromSecureStorage("token");
@@ -163,6 +161,9 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
         <LinearGradient
           style={styles.container}
           colors={["#F9F9F9", "#C6F4E9"]}
+          locations={[0, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
         >
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
             <Ionicons name="close" size={24} color="black" />
