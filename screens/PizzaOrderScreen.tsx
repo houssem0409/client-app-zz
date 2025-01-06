@@ -73,7 +73,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
         }
       } else {
         const objCopy = { ...state[0] };
-        objCopy.name = "PZZ_Custum";
+        objCopy.name = `PZZ_${state[0]?.name}_Custum`;
         objCopy.Price = Number(OnepizzaZZPriceCaluculate(objCopy));
         try {
           store.dispatch({

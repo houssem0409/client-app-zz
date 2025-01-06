@@ -74,7 +74,7 @@ const DefaultPizzaCommande = ({
           type: "basketSlice/delete",
         });
       } catch (error) {
-        console.log("error redux store kkk", error);
+        console.log("error redux store ", error);
       }
 
       try {
