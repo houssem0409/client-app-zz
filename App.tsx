@@ -1,4 +1,3 @@
-
 import TodoProvider from "./utils/Theme/ThemeContext";
 import { defaultStore } from "./store";
 import { injectStore } from "./store/storeInterceptor";
@@ -38,6 +37,7 @@ import {
 import * as Notifications from "expo-notifications";
 import { StripeProvider } from "@stripe/stripe-react-native";
 import * as Updates from "expo-updates";
+import envconf from "./envConf";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
@@ -106,8 +106,6 @@ export default function App() {
     getInitialRoute();
   }, []);
 
-
-
   let [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_200ExtraLight,
@@ -137,9 +135,9 @@ export default function App() {
     return (
       <>
         <StripeProvider
-          publishableKey="pk_test_51Q9saTBwBpv7xUfOMUuPWeShuF7oNVrNg5rVzuSehLsyK9vA8tJ8OpTjqDTzkwbtrCpm4bvkPQ1SldTpaaP91vQG00cRBQK1rD"
-          merchantIdentifier="acct_1Q9saTBwBpv7xUfO" // required for Apple Pay
-          urlScheme="pizzaie" // required for 3D Secure and bank redirects
+          publishableKey={envconf?.EXPO_PUBLIC_PUBLICHABLEKEY}
+          merchantIdentifier={envconf?.EXPO_PUBLIC_MERCHANTIDENTIFIER} // required for Apple Pay
+          urlScheme={envconf?.EXPO_PUBLIC_URLSCHEME} // required for 3D Secure and bank redirects
         >
           <StatusBar translucent={true} />
           <CustomToast />
