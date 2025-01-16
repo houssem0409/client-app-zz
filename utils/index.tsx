@@ -563,7 +563,6 @@ export const progressPercentPickup = (LastStatus) => {
 };
 
 export const deliveryFeesCalculate = (distanceToStore: number) => {
-
   if (distanceToStore <= 3) {
     return 2;
   } else if (distanceToStore <= 5) {
@@ -595,7 +594,10 @@ export const deliveryFeesCalculateCustom = (
     }
 
     // Otherwise, return the last fee with outOfZone = false
-    return { fees: feeStructure[feeStructure.length - 1].fees, outOfZone: false };
+    return {
+      fees: feeStructure[feeStructure.length - 1].fees,
+      outOfZone: false,
+    };
   }
 
   // Default fee structure logic
@@ -874,7 +876,6 @@ const getRealDistanceFix = async (
   origin: { lat: number; lng: number },
   destination: { lat: number; lng: number }
 ): Promise<number | null> => {
-
   const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&mode=driving&traffic_model=best_guess&departure_time=now&key=${GOOGLE_MAPS_API_KEY}`;
 
   try {
@@ -882,8 +883,6 @@ const getRealDistanceFix = async (
     const data = response.data;
 
     if (data.rows[0].elements[0].status === "OK") {
-     
-
       return data.rows[0].elements[0].distance.value / 1000; // Convert meters to km
     } else {
       console.error(
@@ -950,7 +949,11 @@ export async function getTheNearestStoreFix(
   return { shortestDistance, closestLocation };
 }
 
-export const generateCirclePoints = (center: any, radiusInMeters: number, points = 64) => {
+export const generateCirclePoints = (
+  center: any,
+  radiusInMeters: number,
+  points = 64
+) => {
   const earthRadius = 6371000; // Radius of the Earth in meters
   const circlePoints = [];
 
@@ -958,10 +961,13 @@ export const generateCirclePoints = (center: any, radiusInMeters: number, points
     const angle = (i * 360) / points;
     const angleRad = (Math.PI / 180) * angle;
 
-    const newLatitude = center.latitude + (radiusInMeters / earthRadius) * (180 / Math.PI) * Math.sin(angleRad);
+    const newLatitude =
+      center.latitude +
+      (radiusInMeters / earthRadius) * (180 / Math.PI) * Math.sin(angleRad);
     const newLongitude =
       center.longitude +
-      (radiusInMeters / earthRadius) * (180 / Math.PI) * Math.cos(angleRad) / Math.cos(center.latitude * (Math.PI / 180));
+      ((radiusInMeters / earthRadius) * (180 / Math.PI) * Math.cos(angleRad)) /
+        Math.cos(center.latitude * (Math.PI / 180));
 
     circlePoints.push({ latitude: newLatitude, longitude: newLongitude });
   }
@@ -973,7 +979,6 @@ export function capitalizeFirstLetter(str) {
   if (!str) return ""; // Handle empty strings
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
-
 
 export const findClosestStore = (currentLocation, stores) => {
   const toRadians = (degrees) => (degrees * Math.PI) / 180;
@@ -1012,3 +1017,30 @@ export const findClosestStore = (currentLocation, stores) => {
 
   return closestStore;
 };
+
+export function getFirstStringAfterSecondUnderscore(name) {
+  if (!name || typeof name !== "string") {
+    return "Invalid input"; // Handle undefined, null, or non-string input
+  }
+
+  const parts = name.split("_"); // Split the string by "_"
+  if (parts.length > 2) {
+    const result = parts[2]; // Get the first string after the second "_"
+    return result === "Start" ? "personaliser" : result + " " + "Personaliser"; // Check if it's "Start"
+  }
+
+  return "Not enough parts in the string";
+}
+export function getFirstStringAfterFirstUnderscore(name) {
+  if (!name || typeof name !== "string") {
+    return "Invalid input"; // Handle undefined, null, or non-string input
+  }
+
+  const parts = name.split("_"); // Split the string by "_"
+  if (parts.length > 1) {
+    const word = parts[1]; // Get the first string after the first "_"
+    return word === "Start" ? "" : word; // Return empty string if it's "Custum"
+  }
+
+  return "No underscore found in the string";
+}

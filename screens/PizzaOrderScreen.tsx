@@ -28,7 +28,11 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import AppText from "../components/Buttons/AppText";
 import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrder";
 import { LinearGradient } from "expo-linear-gradient";
-import { OnepizzaZZPriceCaluculate } from "../utils";
+import {
+  getFirstStringAfterFirstUnderscore,
+  getFirstStringAfterSecondUnderscore,
+  OnepizzaZZPriceCaluculate,
+} from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
@@ -36,8 +40,14 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
-  const { sellingType, networkError, setNetworkError, setScreenRedirection , modalSwitch, setModalSwitch } =
-    React.useContext(AppContext) as AppContextType;
+  const {
+    sellingType,
+    networkError,
+    setNetworkError,
+    setScreenRedirection,
+    modalSwitch,
+    setModalSwitch,
+  } = React.useContext(AppContext) as AppContextType;
   const [pizza, setPizza] = useState({
     Price: number,
     doughPrice: number,
@@ -57,6 +67,7 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   };
 
   const doAddProductToBasket = () => {
+
     if (state?.length > 0) {
       if (equalsCheck(pizza?.toppings, state?.[0]?.toppings)) {
         try {
@@ -73,7 +84,13 @@ export const PizzaOrderScreen = (): React.ReactElement => {
         }
       } else {
         const objCopy = { ...state[0] };
-        objCopy.name = `PZZ_${state[0]?.name}_Custum`;
+
+        objCopy.name =
+          "Pizza" +
+          " " +
+          getFirstStringAfterFirstUnderscore(objCopy.name) +
+          " " +
+          "Personaliser";
         objCopy.Price = Number(OnepizzaZZPriceCaluculate(objCopy));
         try {
           store.dispatch({
@@ -92,8 +109,8 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   };
   /*************************************** */
   const doGetPizzaByType = async (name, size) => {
-    const country = await getFromSecureStorage('country')
-    getPizzaBySize(name, size ,  country)
+    const country = await getFromSecureStorage("country");
+    getPizzaBySize(name, size, country)
       .then((response) => {
         if (response.status == 500) {
           setScreenRedirection("PizzaOrder");

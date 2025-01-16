@@ -1,5 +1,9 @@
 import { View, StyleSheet, Pressable, Modal } from "react-native";
-import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
+import {
+  getFirstStringAfterSecondUnderscore,
+  OnepizzaZZPriceCaluculate,
+  pizzaCompositionData,
+} from "../../utils";
 import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
 import MinusImg from "./../../assets/MinusIconItem.svg";
@@ -54,21 +58,18 @@ const PanierItem = ({ prod }: CProd) => {
     setDeleteOneItemModal(true);
   };
 
+  // Example usage:
+
+  console.log("prod ========>", prod);
   return (
     <View>
       <View>
         <View style={styles.pizzaDescription}>
           <View style={styles.pizzaNameAndDescriptionContainer}>
             <View style={styles.pizzaNameContainer}>
-              {prod?.name.substring(4) == "Custum" ? (
-                <AppText fontWeight={600} fontSize={18}>
-                  Pizza Personaliser
-                </AppText>
-              ) : (
-                <AppText fontWeight={600} fontSize={18}>
-                  Pizza {prod?.name.substring(4)}
-                </AppText>
-              )}
+              <AppText fontWeight={600} fontSize={18}>
+                {prod.name}
+              </AppText>
             </View>
             <View style={styles.pizzaDescriptionContainer}>
               <AppText
@@ -94,7 +95,6 @@ const PanierItem = ({ prod }: CProd) => {
                   </AppText>
                 </AppText>
               </View>
-             
             </View>
 
             <View style={styles.quantityView}>
@@ -188,6 +188,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "flex-start",
     paddingVertical: 5,
+    maxWidth: "40%",
   },
   pizzaNameContainer: {
     display: "flex",
@@ -201,6 +202,7 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "flex-start",
     marginTop: 5,
+    maxWidth: 150,
   },
   pizzaDetailContainer: {
     width: "50%",

@@ -6,6 +6,7 @@ import AppText from "../Buttons/AppText";
 import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
 import {
+  getFirstStringAfterFirstUnderscore,
   OnepizzaPriceCaluculate,
   OnepizzaZZPriceCaluculate,
   pizzaCompositionData,
@@ -109,6 +110,8 @@ const DefaultPizzaCommande = ({
     } else {
       const objCopy = { ...selectedPizza };
       objCopy.quantity = myQuantity;
+      objCopy.name =
+        "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
 
       try {
         store.dispatch({

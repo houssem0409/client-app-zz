@@ -168,7 +168,7 @@ const DefaultPizzaList = ({
         )}
       </View>
     );
-  }, [catalogue]);
+  }, [catalogue ,  activeStores?.length ]);
   return renderedJSX;
 };
 const styles = StyleSheet.create({

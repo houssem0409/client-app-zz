@@ -10,16 +10,19 @@ import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Icon from "react-native-vector-icons/Entypo";
 import { getLocation } from "../utils";
+import LottieView from "lottie-react-native";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
+  const [loading, setLoading] = useState(false);
 
   const CompletedStatus = useSelector(
     (state: Storage) => state?.entities?.completedProfileSlice?.completed
   );
 
   const doGetLoc = () => {
+    setLoading(true);
     getLocation()
       .then((res) => {
         try {
@@ -30,7 +33,10 @@ function AutorisationScreen(): React.ReactElement {
               longtitude: res.coords.longitude,
             },
           });
+          setLoading(false);
         } catch (error) {
+          setLoading(false);
+
           console.log("error redux store", error);
           throw error;
         } finally {
@@ -87,17 +93,31 @@ function AutorisationScreen(): React.ReactElement {
             </AppText>
           </View>
           <View style={[styles.autorisationview]}>
-            <AppButton
-              testID="autorisation-btn-test-id"
-              title={"Autoriser"}
-              color={themeColors.btnGreen}
-              textColor={themeColors.whiteColor}
-              fontSize={16}
-              fontWeigth={600}
-              style={styles.button}
-              width="49%"
-              onPress={() => doGetLoc()}
-            />
+            {loading ? (
+              <LottieView
+                source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                autoPlay
+                loop
+                style={{
+                  alignSelf: "center",
+                  height: 40,
+                  width: 40,
+                  marginHorizontal: 3,
+                }}
+              />
+            ) : (
+              <AppButton
+                testID="autorisation-btn-test-id"
+                title={"Autoriser"}
+                color={themeColors.btnGreen}
+                textColor={themeColors.whiteColor}
+                fontSize={16}
+                fontWeigth={600}
+                style={styles.button}
+                width="49%"
+                onPress={() => doGetLoc()}
+              />
+            )}
           </View>
         </View>
       </View>
