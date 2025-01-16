@@ -8,7 +8,7 @@ import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
-import { useIsFocused } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import * as FileSystem from "expo-file-system";
@@ -37,7 +37,7 @@ import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
-import { capitalizeFirstLetter } from "../utils";
+import { capitalizeFirstLetter, disconnectClick } from "../utils";
 import {
   getAllActiveStores,
   getAllStoresGroupByCountry,
@@ -51,6 +51,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [pizzaSize, setPizzaSize] = useState<string>("Medium");
   const [selectedPizza, setSelectedPizza] = useState<Pizza>();
   const [catalogue, setCatalogue] = useState<Pizza[]>([]);
+  const navigation: any = React.useContext(NavigationContext);
+
   const {
     networkError,
     setNetworkError,
@@ -76,7 +78,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const stateAccount = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
-  const activeStores : any = useSelector((state: Storage) => {
+  const activeStores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
   });
   const extraState = useSelector(
@@ -137,7 +139,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           payload: { version: response?.content?.version },
         });
         doGetPizzaCatalogue();
-
       }
     } catch (error) {
       setLoading(false);
@@ -247,7 +248,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       console.error("Error updating pizza images:", error);
     }
   };
- 
+
   /*************************************************** */
 
   const imageAnimation = useSelector(
@@ -468,7 +469,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const dosetMyQuantity = (quantity: number) => {
     setMyQuantity(quantity);
   };
-
+  const { setSellingType, toggleValue, setToggleValue } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const resetStore = () => {
     try {
       store.dispatch({
@@ -491,7 +494,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const cataloguePizza = useSelector(
     (state: Storage) => state?.entities?.pizzaCatalogueSlice?.pizzas
   );
-
 
   const doGetIncommingOrders = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
@@ -583,7 +585,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
     getExtraCatalogue(capitalizeFirstLetter(country))
       .then((response) => {
-
         if (response?.status === 500) {
           setNetworkError(true);
           return;
@@ -601,7 +602,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         console.log(error);
       });
   };
-
 
   const versionTopping = useSelector(
     (state: Storage) => state?.entities?.photosVersionSlice?.versionToppingPhoto
@@ -682,6 +682,24 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   }, []);
   useEffect(() => {
     doGetActivePizzaStores();
+  }, []);
+  const checkSession = async () => {
+    const country = await getFromSecureStorage("country");
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+
+    if (!country || !phoneNumber) {
+      disconnectClick(
+        setSellingType,
+        store,
+        setToggleValue,
+        navigation,
+        toggleValue
+      );
+    }
+  };
+
+  useEffect(() => {
+    checkSession();
   }, []);
 
   return (

@@ -45,6 +45,8 @@ function DeleteAccount() {
     await deleteFromSecureStorage("privateKey");
     await deleteFromSecureStorage("accountStatus");
     await deleteFromSecureStorage("phoneNumber");
+    await deleteFromSecureStorage("country");
+
     try {
       const selected = {
         name: "",

@@ -7,6 +7,8 @@ import * as Location from "expo-location";
 import Geolocation from "react-native-geolocation-service";
 import { Alert, Linking, Share } from "react-native";
 import axios from "axios";
+import deleteFromSecureStorage from "./secure-storage/deleteFromSecureStorage";
+import { onSocketDisconnect } from "./socket/socketEvents";
 
 export function totalPriceInHeader(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
@@ -1044,3 +1046,57 @@ export function getFirstStringAfterFirstUnderscore(name) {
 
   return "No underscore found in the string";
 }
+export const disconnectClick = async (
+  setSellingType,
+  store,
+  setToggleValue,
+  navigation,
+  toggleValue
+) => {
+  setSellingType("delivery");
+
+  await deleteFromSecureStorage("token");
+  await deleteFromSecureStorage("publicKey");
+  await deleteFromSecureStorage("privateKey");
+  await deleteFromSecureStorage("accountStatus");
+  await deleteFromSecureStorage("phoneNumber");
+  await deleteFromSecureStorage("country");
+
+  try {
+    const selected = {
+      name: "",
+      isSelected: true,
+      latitude: 35.55,
+      longtitude: 10.11,
+      id: "",
+    };
+    store.dispatch({
+      type: "addressSlice/setAddress",
+      payload: {
+        selected,
+      },
+    });
+  } catch (error) {
+    console.log("error redux store", error);
+  }
+  try {
+    store.dispatch({
+      type: "walletSlice/setSolde",
+      payload: 0,
+    });
+  } catch (error) {
+    console.log("errorrrr --------------", error);
+  }
+  try {
+    store.dispatch({
+      type: "accountStatusSlice/setStatus",
+      payload: { status: "" },
+    });
+  } catch (error) {
+    console.log("errorrrr ------------------------------------", error);
+  }
+  onSocketDisconnect();
+  setToggleValue(!toggleValue);
+
+  navigation.navigate("Login");
+};

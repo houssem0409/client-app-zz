@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Modal, View } from "react-native";
+import { Modal, Platform, View } from "react-native";
 import { useSelector, useStore } from "react-redux";
 import * as Notifications from "expo-notifications";
 import socket from "../utils/socket/socket";
@@ -184,18 +184,22 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     try {
       const response = await fetch(`${API}/Client/VersionCodes`);
       const res = await response.json();
+
       const currentVersion = getVersion();
       setCurrentVersionState(currentVersion);
 
-      if (
-        currentVersion !== res.content.latestVersion &&
-        res.content.forceUpdate
-      ) {
-        if (updatePromptVisible) {
-          setUpdatePromptVisible(true);
+      // Determine the platform-specific version
+      const latestVersion =
+        Platform.OS === "ios"
+          ? res.content.latestVersionIos
+          : res.content.latestVersion;
+
+      if (currentVersion !== latestVersion && res.content.forceUpdate) {
+        if (!updatePromptVisible) {
+          setUpdatePromptVisible(true); // Show the update prompt
         }
       } else {
-        setUpdatePromptVisible(false);
+        setUpdatePromptVisible(false); // Hide the update prompt
       }
     } catch (error) {
       console.error("Error checking for update:", error);
