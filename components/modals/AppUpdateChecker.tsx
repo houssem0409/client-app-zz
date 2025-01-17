@@ -12,8 +12,6 @@ import { getVersion } from "react-native-device-info";
 import { API } from "../../config/baseApi";
 
 const AppUpdateChecker = () => {
-  const [updatePromptVisible, setUpdatePromptVisible] = useState(false);
-
   // const checkForUpdate = async () => {
   //   try {
   //     const response = await fetch(
@@ -21,7 +19,6 @@ const AppUpdateChecker = () => {
   //     );
   //     const res = await response.json();
   //     const currentAppVersion = getVersion();
-
 
   //     // Check for force update
   //     if (
@@ -36,69 +33,36 @@ const AppUpdateChecker = () => {
   //     console.error("Error checking for update:", error);
   //   }
   // };
-  const checkForUpdate = async () => {
-    try {
-      const response = await fetch(`${API}/Client/VersionCodes`);
-      const res = await response.json();
 
-      const currentVersion = getVersion();
+  const handleUpdatePress = () => {
+    const appStoreUrl =
+      Platform.OS === "ios"
+        ? "https://apps.apple.com/us/app/pizzaie/id6736482961" // Replace with your App Store URL
+        : "https://play.google.com/store/apps/details?id=com.imaxeam01.pizzaappmobileclient"; // Replace with your Play Store URL
 
-      // Determine the platform-specific version
-      const latestVersion =
-        Platform.OS === "ios"
-          ? res.content.latestVersionIos
-          : res.content.latestVersion;
-
-      if (currentVersion !== latestVersion && res.content.forceUpdate) {
-        if (!updatePromptVisible) {
-          setUpdatePromptVisible(true); // Show the update prompt
-        }
-      } else {
-        setUpdatePromptVisible(false); // Hide the update prompt
-      }
-    } catch (error) {
-      console.error("Error checking for update:", error);
-    }
+    Linking.openURL(appStoreUrl).catch((err) =>
+      console.error("Failed to open store URL:", err)
+    );
   };
-  useEffect(() => {
-    checkForUpdate();
-  }, []);
-    const handleUpdatePress = () => {
-      const appStoreUrl =
-        Platform.OS === 'ios'
-          ? "https://apps.apple.com/app/id123456789" // Replace with your App Store URL
-          : "https://play.google.com/store/apps/details?id=com.imaxeam01.pizzaappmobileclient"; // Replace with your Play Store URL
-  
-      Linking.openURL(appStoreUrl).catch(err =>
-        console.error("Failed to open store URL:", err)
-      );
-    };
+
   return (
     <View style={styles.container}>
-      <Modal
-        visible={updatePromptVisible}
-        transparent={true}
-        animationType="slide"
-      >
-        <View style={styles.modalContainer}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Update Required</Text>
-            <Text style={styles.modalMessage}>
-              A new version of the app is available. Please update to continue.
-            </Text>
+      <View style={styles.modalContainer}>
+        <View style={styles.modalContent}>
+          <Text style={styles.modalTitle}>Update Required</Text>
+          <Text style={styles.modalMessage}>
+            A new version of the app is available. Please update to continue.
+          </Text>
 
-            {/* Update Now Button */}
-            <TouchableOpacity
-              style={styles.updateButton}
-              onPress={() =>
-                handleUpdatePress()
-              }
-            >
-              <Text style={styles.updateButtonText}>Update Now</Text>
-            </TouchableOpacity>
-          </View>
+          {/* Update Now Button */}
+          <TouchableOpacity
+            style={styles.updateButton}
+            onPress={() => handleUpdatePress()}
+          >
+            <Text style={styles.updateButtonText}>Update Now</Text>
+          </TouchableOpacity>
         </View>
-      </Modal>
+      </View>
     </View>
   );
 };
@@ -113,6 +77,8 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     flex: 1,
+    height: "100%",
+    width: "100%",
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "rgba(0, 0, 0, 0.5)", // Semi-transparent background
