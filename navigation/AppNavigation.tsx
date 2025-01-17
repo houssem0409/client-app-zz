@@ -49,7 +49,7 @@ interface prop {
 
 const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   const [currentVersionState, setCurrentVersionState] = React.useState(null);
-  const [updatePromptVisible, setUpdatePromptVisible] = React.useState(true);
+  const [updatePromptVisible, setUpdatePromptVisible] = React.useState(false);
   const [openModalFeedBack, setOpenModalFeedBack] = useState(false);
   const [orderId, setOrderId] = useState(null);
   const [feedSuccess, setFeedSuccess] = useState(false);
