@@ -184,15 +184,19 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     try {
       const response = await fetch(`${API}/Client/VersionCodes`);
       const res = await response.json();
+      console.log(res);
 
       const currentVersion = getVersion();
       setCurrentVersionState(currentVersion);
+      console.log(currentVersion);
 
       // Determine the platform-specific version
       const latestVersion =
         Platform.OS === "ios"
           ? res.content.latestVersionIos
           : res.content.latestVersion;
+
+      console.log(latestVersion);
 
       if (currentVersion !== latestVersion && res.content.forceUpdate) {
         if (!updatePromptVisible) {
@@ -202,12 +206,12 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
         setUpdatePromptVisible(false); // Hide the update prompt
       }
     } catch (error) {
-      console.error("Error checking for update:", error);
+      console.log("Error checking for update:", error);
     }
   };
   useEffect(() => {
     checkForUpdate();
-  }, [currentVersionState]);
+  }, []);
 
   const OrderUpdate = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
