@@ -170,24 +170,15 @@ const CardCommande = ({ orderr }: props) => {
                     }}
                   >
                     <View>
-                      {prod?.name.substring(4) == "Start" ? (
+                    
                         <AppText
                           testID="order-quantity-test-id"
                           fontSize={14}
                           fontWeight={400}
                         >
-                          {prod?.quantity} x Pizza Personaliser {prod?.size}
+                          {prod?.quantity} x {prod?.name} {prod?.size}
                         </AppText>
-                      ) : (
-                        <AppText
-                          testID="order-quantity-test-id"
-                          fontSize={14}
-                          fontWeight={400}
-                        >
-                          {prod?.quantity} x Pizza {prod?.name.substring(4)}{" "}
-                          {prod?.size}
-                        </AppText>
-                      )}
+                    
                     </View>
                     <View style={{}}>
                       <View

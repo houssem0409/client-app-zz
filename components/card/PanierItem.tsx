@@ -60,7 +60,6 @@ const PanierItem = ({ prod }: CProd) => {
 
   // Example usage:
 
-  console.log("prod ========>", prod);
   return (
     <View>
       <View>

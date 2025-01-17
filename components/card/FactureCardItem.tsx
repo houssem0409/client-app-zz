@@ -28,7 +28,7 @@ const FactureCardItem = ({ pizza }: CPizza) => {
           <></>
         )}
         <AppText fontSize={18} fontWeight={400} style={{ marginLeft: 10 }}>
-          Pizza {pizza?.name.substring(4)} {pizza?.size}
+         {pizza?.name} {pizza?.size}
         </AppText>
       </View>
       <View testID="detail-content-test-id" style={{ marginTop: 10 }}>
