@@ -2,15 +2,17 @@ const GOOGLE_API_KEY = process.env.EXPO_PUBLIC_GOOGLE_API_KEY
   ? process.env.EXPO_PUBLIC_GOOGLE_API_KEY
   : "AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4";
 
+const bundleDev = "com.imaxeam43.pizzaieClientDev";
+
 module.exports = {
   expo: {
+    jsEngine: "jsc",
     name: "pizzaïe",
     slug: "pizza-app-mobile-client",
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/LogoApp.png",
     scheme: "pizzaie",
-
     userInterfaceStyle: "light",
     splash: {
       image: "./assets/BackgroundImage.png",
@@ -29,6 +31,7 @@ module.exports = {
     },
     assetBundlePatterns: ["**/*"],
     ios: {
+      jsEngine: "jsc",
       supportsTablet: true,
       bundleIdentifier: "com.imaxeam.pizzaieclient",
       googleServicesFile: "./GoogleService-Info.plist",
@@ -40,6 +43,7 @@ module.exports = {
       },
     },
     android: {
+      jsEngine: "jsc",
       package: "com.imaxeam01.pizzaappmobileclient",
       useNextNotificationsApi: true,
       softwareKeyboardLayoutMode: "pan",
