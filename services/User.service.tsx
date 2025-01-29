@@ -217,6 +217,7 @@ export const getSolde = (
   token: string,
   setNetworkError
 ): Promise<DataFromFetchType> => {
+  
   const { url, request, timeoutId } = createFetchRequest(
     `${API}/wallet/sold`,
     "POST",

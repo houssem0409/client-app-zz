@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -34,12 +34,14 @@ import {
   OnepizzaZZPriceCaluculate,
 } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
+import useAppStateListener from "../utils/useAppStateListener";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);
   const [modelHiddenAddress, setModelHiddenAddress] = useState(false);
   const [myQuantity, setMyQuantity] = useState(1);
   const [modalFavoriteHidden, setModalFavoriteHidden] = useState(false);
+
   const {
     sellingType,
     networkError,
@@ -67,7 +69,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   };
 
   const doAddProductToBasket = () => {
-
     if (state?.length > 0) {
       if (equalsCheck(pizza?.toppings, state?.[0]?.toppings)) {
         try {
@@ -132,6 +133,43 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   useEffect(() => {
     doGetPizzaByType(state?.[0]?.name, state?.[0]?.size);
   }, [networkError, isFocused]);
+
+  const [appStateMessage, setAppStateMessage] = useState('');
+
+  const handleAppStateChange = (nextAppState) => {
+    if (nextAppState === 'active') {
+      setAppStateMessage('App is now in the foreground.');
+    } else if (nextAppState === 'background') {
+      setAppStateMessage('App is now in the background.');
+    }
+    console.log(`App state changed to: ${nextAppState}`);
+  };
+
+  // Use the hook
+
+  const initStates = () => {
+    setModalSaveHidden(false);
+    setModalFavoriteHidden(false);
+    setMyQuantity(1);
+    setModelHiddenAddress(false);
+  };
+
+  useEffect(() => {
+    if (isFocused) {
+      initStates();
+    }
+  }, [isFocused]);
+
+  useEffect(() => {
+    return () => {
+      initStates();
+    };
+  }, []);
+
+
+
+
+  // Use the hook
 
   return (
     <View style={{ height: "100%" }}>

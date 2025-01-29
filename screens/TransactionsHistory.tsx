@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 import {
   StyleSheet,
@@ -40,6 +40,9 @@ const TransactionsHistory = (): JSX.Element => {
     TransactionsHistoryTypes[]
   >([]);
 
+
+
+  
   function onRefresh() {
     setRefreshing(true);
     setPage(1);
@@ -68,6 +71,9 @@ const TransactionsHistory = (): JSX.Element => {
       setLoading: setLoading,
     });
   }, [page]);
+
+
+
 
   return (
     <View

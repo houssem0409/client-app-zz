@@ -1,55 +1,43 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
 import AppButton from "../components/Buttons/AppButton";
 import AppText from "../components/Buttons/AppText";
-import * as Location from "expo-location";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import Icon from "react-native-vector-icons/Entypo";
-import { getLocation } from "../utils";
+import { requestLocationPermission } from "../utils";
 import LottieView from "lottie-react-native";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 function AutorisationScreen(): React.ReactElement {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
   const [loading, setLoading] = useState(false);
+  const { setStatusPermission } = useContext(AppContext) as AppContextType;
 
   const CompletedStatus = useSelector(
     (state: Storage) => state?.entities?.completedProfileSlice?.completed
   );
 
-  const doGetLoc = () => {
-    setLoading(true);
-    getLocation()
-      .then((res) => {
-        try {
-          store.dispatch({
-            type: "locationSlice/setLocation",
-            payload: {
-              latitude: res.coords.latitude,
-              longtitude: res.coords.longitude,
-            },
-          });
-          setLoading(false);
-        } catch (error) {
-          setLoading(false);
-
-          console.log("error redux store", error);
-          throw error;
-        } finally {
-          passerClick();
-        }
-      })
-      .catch((error) => {
-        console.log("error", error);
-      });
+  const doGetLocalisation = () => {
+    requestLocationPermission(
+      setStatusPermission,
+      store,
+      setLoading,
+      navigation,
+      passerClick
+    );
   };
+
   const passerClick = () => {
     if (CompletedStatus) {
-      navigation.navigate("RootPizzaCycle", { screen: "Home" });
+      // navigation.navigate("RootPizzaCycle", { screen: "Home" });
+      navigation.navigate("DrawerNavigation", {
+        screen: "Home",
+      });
     } else {
       navigation.navigate("Register");
     }
@@ -115,7 +103,7 @@ function AutorisationScreen(): React.ReactElement {
                 fontWeigth={600}
                 style={styles.button}
                 width="49%"
-                onPress={() => doGetLoc()}
+                onPress={() => doGetLocalisation()}
               />
             )}
           </View>

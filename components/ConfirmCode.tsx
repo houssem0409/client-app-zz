@@ -15,6 +15,7 @@ import {
 import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
+import { CommonActions } from "@react-navigation/native";
 
 import { Store } from "redux";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
@@ -173,18 +174,38 @@ const ConfirmCode = ({
                 }
 
                 if (firstTime) {
-                  navigation.navigate("OnBoardingScreens");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "OnBoardingScreens" }],
+                    })
+                  );
                   return;
                 } else {
                   if (!currentStatusLocation) {
-                    navigation.navigate("Autorisation");
+                    navigation.dispatch(
+                      CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: "Autorisation" }],
+                      })
+                    );
                     return;
                   }
 
                   if (!Boolean(completed)) {
-                    navigation.navigate("Register");
+                    navigation.dispatch(
+                      CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: "Register" }],
+                      })
+                    );
                   } else {
-                    navigation.navigate("DrawerNavigation");
+                    navigation.dispatch(
+                      CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: "DrawerNavigation" }],
+                      })
+                    );
                   }
                 }
                 return;
@@ -240,34 +261,74 @@ const ConfirmCode = ({
                 }
 
                 if (firstTime) {
-                  navigation.navigate("OnBoardingScreens");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "OnBoardingScreens" }],
+                    })
+                  );
                   return;
                 } else {
                   if (!currentStatusLocation) {
-                    navigation.navigate("Autorisation");
+                    navigation.dispatch(
+                      CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: "Autorisation" }],
+                      })
+                    );
                     return;
                   }
 
                   if (!Boolean(completed)) {
-                    navigation.navigate("Register");
+                    navigation.dispatch(
+                      CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: "Register" }],
+                      })
+                    );
                   } else {
-                    navigation.navigate("DrawerNavigation");
+                    navigation.dispatch(
+                      CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: "DrawerNavigation" }],
+                      })
+                    );
                   }
                 }
                 return;
               }
               if (firstTime) {
-                navigation.navigate("OnBoardingScreens");
+                navigation.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{ name: "OnBoardingScreens" }],
+                  })
+                );
                 return;
               } else {
                 if (!currentStatusLocation) {
-                  navigation.navigate("Autorisation");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "Autorisation" }],
+                    })
+                  );
                   return;
                 }
                 if (!Boolean(completed)) {
-                  navigation.navigate("Register");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "Register" }],
+                    })
+                  );
                 } else {
-                  navigation.navigate("DrawerNavigation");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "DrawerNavigation" }],
+                    })
+                  );
                 }
               }
             }
@@ -326,8 +387,12 @@ const ConfirmCode = ({
       console.log("errorrrr ------------------------------------", error);
     }
 
-    navigation.navigate("DrawerNavigation");
-
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: "DrawerNavigation" }],
+      })
+    );
     return;
   };
 
@@ -446,17 +511,37 @@ const ConfirmCode = ({
               }
 
               if (response.content.firstTime) {
-                navigation.navigate("OnBoardingScreens");
+                navigation.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{ name: "OnBoardingScreens" }],
+                  })
+                );
                 return;
               } else {
                 if (!currentStatusLocation) {
-                  navigation.navigate("Autorisation");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "Autorisation" }],
+                    })
+                  );
                   return;
                 }
                 if (!Boolean(response.content.isCompleted)) {
-                  navigation.navigate("Register");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "Register" }],
+                    })
+                  );
                 } else {
-                  navigation.navigate("DrawerNavigation");
+                  navigation.dispatch(
+                    CommonActions.reset({
+                      index: 0,
+                      routes: [{ name: "DrawerNavigation" }],
+                    })
+                  );
                 }
               }
             } else {

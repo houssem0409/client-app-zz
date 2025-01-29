@@ -30,9 +30,10 @@ const ModalAddAddress = ({
   const state = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
+
   const [pinPosition, setPinPosition] = useState({
     latitude: state?.latitude,
-    longitude: state?.longtitude,
+    longitude: state?.longitude,
   });
 
   const [address, setAddress] = useState("");
@@ -251,7 +252,7 @@ const ModalAddAddress = ({
   };
 
   useEffect(() => {
-    getAddressFromApi(state?.latitude, state?.longtitude)
+    getAddressFromApi(state?.latitude, state?.longitude)
       .then((result) => {
         if (result) {
           setAddress(result.results[0].formatted_address.substring(1, 45));
@@ -289,23 +290,17 @@ const ModalAddAddress = ({
     }
   };
 
-  const stores : any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
+  const stores: any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.stores]; // Creates a new array
   });
-
-  const colors = [
-    { fill: "rgba(255, 99, 132, 0.2)", stroke: "rgba(255, 99, 132, 0.5)" }, // Red
-    { fill: "rgba(54, 162, 235, 0.2)", stroke: "rgba(54, 162, 235, 0.5)" }, // Blue
-    { fill: "rgba(75, 192, 192, 0.2)", stroke: "rgba(75, 192, 192, 0.5)" }, // Green
-    { fill: "rgba(153, 102, 255, 0.2)", stroke: "rgba(153, 102, 255, 0.5)" }, // Purple
-    { fill: "rgba(255, 159, 64, 0.2)", stroke: "rgba(255, 159, 64, 0.5)" }, // Orange
-  ];
+  console.log("stores ===========>" , stores);
+  
 
   const isPinWithinAnyCenter = (pinCoords, centerPositions, radiusInMeters) => {
     return centerPositions?.some((center) => {
       const distance = getDistance(
-        { latitude: pinCoords.latitude, longitude: pinCoords.longitude },
-        { latitude: center.latitude, longitude: center.longitude }
+        { latitude: pinCoords?.latitude, longitude: pinCoords?.longitude },
+        { latitude: center?.latitude, longitude: center?.longitude }
       );
       return distance <= radiusInMeters * 1000;
     });
@@ -346,7 +341,7 @@ const ModalAddAddress = ({
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           />
         </View>
-        <View>
+        <View >
           <AppText>Ajouter une adresse</AppText>
         </View>
 
@@ -585,6 +580,8 @@ const ModalAddAddress = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor : "#fff",
+    paddingHorizontal: 5
   },
   map: {
     flex: 1,
@@ -597,11 +594,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   header: {
-    height: "5%",
+    height: "7%",
     width: "100%",
     backgroundColor: "#fff",
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems : "center",
+    
   },
   footer: {
     height: "15%",

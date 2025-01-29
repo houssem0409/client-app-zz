@@ -169,16 +169,14 @@ const CardCommande = ({ orderr }: props) => {
                       paddingHorizontal: 5,
                     }}
                   >
-                    <View>
-                    
-                        <AppText
-                          testID="order-quantity-test-id"
-                          fontSize={14}
-                          fontWeight={400}
-                        >
-                          {prod?.quantity} x {prod?.name} {prod?.size}
-                        </AppText>
-                    
+                    <View style={styles.productText}>
+                      <AppText
+                        testID="order-quantity-test-id"
+                        fontSize={14}
+                        fontWeight={400}
+                      >
+                        {prod?.quantity} x {prod?.name} 
+                      </AppText>
                     </View>
                     <View style={{}}>
                       <View
@@ -283,6 +281,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 10,
     marginTop: 10,
+  },
+  productText: {
+    width: 200, // Fixed width in pixels
+    overflow: 'hidden',
   },
   wrapperViewContain: {
     display: "flex",

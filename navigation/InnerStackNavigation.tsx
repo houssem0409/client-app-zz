@@ -1,4 +1,4 @@
-import { useIsFocused } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import {
   CardStyleInterpolators,
   createStackNavigator,
@@ -21,6 +21,8 @@ import TransactionsHistory from "../screens/TransactionsHistory";
 import { ValidPayementScreen } from "../screens/ValidPayementScreen";
 import WalletScreen from "../screens/WalletScreen";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
+import { navigationRef } from "../navigationRef";
+import { AppState } from "react-native";
 
 const StackInnerPanier = createStackNavigator();
 const StackInner = createStackNavigator();
@@ -35,7 +37,6 @@ export function Root() {
         component={SettingScreen}
         options={{ headerShown: false }}
       />
-      
     </StackInner.Navigator>
   );
 }
@@ -45,13 +46,14 @@ export const RootPizzaCycle = () => {
   const isFocused = useIsFocused();
   const [initialRouteName, setInitialRouteName] = useState("Home");
 
-  useEffect(() => {
-    if (sellingType == "delivery") {
-      setInitialRouteName("Home");
-    } else {
-      setInitialRouteName("PizzaStore");
-    }
-  }, [isFocused]);
+  // useEffect(() => {
+  //   if (sellingType == "delivery") {
+  //     setInitialRouteName("Home");
+  //   } else {
+  //     setInitialRouteName("PizzaStore");
+  //   }
+  // }, [isFocused]);
+
   return (
     <StackInnerHome.Navigator initialRouteName={initialRouteName}>
       <StackInnerHome.Screen
@@ -149,7 +151,6 @@ export function RootWallet() {
         options={{ headerShown: false }}
       />
 
-    
       <StackInnerWallet.Screen
         name="QrCodeScanner"
         component={QrCodeScanner}

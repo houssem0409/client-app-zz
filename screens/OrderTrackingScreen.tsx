@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 
 import { themeColors } from "../utils/Theme/Colors";
@@ -12,11 +12,15 @@ import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import { showCancelButton } from "../utils";
 import AnimatedLottieView from "lottie-react-native";
+import useAppStateListener from "../utils/useAppStateListener";
+import { AppContext } from "../utils/Theme/ThemeContext";
 interface CStatus {
   date: string;
   status: string;
 }
-export const OrderTrackingScreen = (): React.ReactElement => {
+export const OrderTrackingScreen = ({
+  navigation,
+}: any): React.ReactElement => {
   const [selectedCall, setSelectedCall] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorCancel, setErrorCancel] = useState(false);
@@ -24,6 +28,7 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const [successMessage, setSuccessMessage] = useState("");
   const [showModalCancelOrder, setShowModalCancelOrder] = useState(false);
   const [loadingCancel, setLoadingCancel] = useState(false);
+
   const [cancelled, setCancelled] = useState<CStatus>({
     date: "",
     status: "",
@@ -37,6 +42,10 @@ export const OrderTrackingScreen = (): React.ReactElement => {
   const cancelOrder = async () => {
     setShowModalCancelOrder(true);
   };
+
+  const [appStateMessage, setAppStateMessage] = useState('');
+
+
 
   return (
     <Pressable style={{ flex: 1 }} onPress={() => setSelectedCall(false)}>
@@ -256,8 +265,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     width: "15%",
     justifyContent: "center",
-    height : "40%",
-    
+    height: "40%",
   },
   cancelBtnWrapper: {
     height: "100%",

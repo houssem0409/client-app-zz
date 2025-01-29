@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Modal, Alert } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Modal,
+  Alert,
+  AppState,
+  Linking,
+} from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
@@ -40,6 +47,8 @@ import BlockedBasket from "../components/BlockedBasket";
 import ModalInfo from "../components/modals/ModalInfo";
 import * as Location from "expo-location";
 import Geolocation from "react-native-geolocation-service";
+import useAppStateListener from "../utils/useAppStateListener";
+import StoreClosedInfo from "../components/modals/StoreClosedInfo";
 
 interface CStore {
   publicKey: string;
@@ -83,11 +92,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     setScreenRedirection,
     modalSwitch,
     setModalSwitch,
+    setIsBackground,
+    isBackground,
+    statusPermission,
   } = React.useContext(AppContext) as AppContextType;
   const [emptyBasketModal, setEmptyBasketModal] = useState(false);
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
   const [selectedAddress, setSelectedAddress] = useState<any>();
-  const [validPayement, setValidPayement] = useState(false);
+  const [validPayement, setValidPayement] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [errorState, setErrorState] = useState<boolean>(false);
@@ -106,6 +118,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state?.entities?.locationSlice
   );
 
+  const currentLocation = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user
+  );
+
   let currentAddressLatitude = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address?.latitude
   );
@@ -119,6 +135,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const addressStore = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );
+
+  
   const extraStateSelector = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
@@ -132,7 +150,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     const token = await getFromSecureStorage("token");
     checkFirstOrder(token, phoneNumber)
       .then((response) => {
-        
         if (response.status == 500) {
           setScreenRedirection("RootPanierCycle");
           setNetworkError(true);
@@ -142,7 +159,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           return;
         }
         if (response.success) {
-          
           setIsFirstOrder(response?.content?.firstTime);
         }
       })
@@ -166,7 +182,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const doGetLocation = () => {
-    getLocation().then((res) => {
+    getLocation(setIsBackground).then((res) => {
       if (Boolean(res)) {
         const nameAddress = getAddressFromCoords(
           res?.coords?.latitude,
@@ -192,33 +208,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
 
-  const gettWalletSolde = async (): Promise<void> => {
-    const publicKey = await getFromSecureStorage("publicKey");
-    const token = await getFromSecureStorage("token");
-    getSolde({ publicKey: publicKey }, token, setNetworkError)
-      .then((response) => {
-        if (response.status == 500) {
-          setScreenRedirection("RootPanierCycle");
-          setNetworkError(true);
-          return;
-        }
-        if (response.success) {
-          const sold = response?.content?.sold;
-
-          try {
-            store.dispatch({
-              type: "walletSlice/setSolde",
-              payload: sold,
-            });
-          } catch (error) {
-            console.log("errorrrr ------------------------------------", error);
-          }
-        }
-      })
-      .catch((error) => {
-        console.log(error.message);
-      });
-  };
   const stores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
   });
@@ -263,6 +252,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       navigation.navigate("Login");
     } else {
       if (sellingType == "delivery") {
+        if (
+          !Boolean(addressStore?.name) &&
+          !Boolean(currentLocation?.name && stateLocation != "granted")
+        ) {
+          return;
+        }
         if (!modePayement) {
           if (Number(totalPricePickup(stateProducts)) >= sold.toFixed(3)) {
             setModePayement(true);
@@ -286,6 +281,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     }
   };
+
+  console.log(
+    "Boolean(addressStore?.name addressStore?.nameselectedAddress?.name ====>",
+    Boolean(addressStore?.name) ? addressStore?.name : selectedAddress?.name
+  );
 
   const addOrderWithOutWallet = async () => {
     if (
@@ -313,12 +313,18 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             address: {
               name: Boolean(addressStore?.name)
                 ? addressStore?.name
+                : stateLocation == "granted"
+                ? currentLocation?.name
                 : selectedAddress?.name,
               latitude: Boolean(addressStore?.name)
                 ? addressStore?.latitude
+                : stateLocation == "granted"
+                ? currentLocation?.latitude
                 : selectedAddress?.latitude,
               longtitude: Boolean(addressStore?.name)
                 ? addressStore?.longtitude
+                : stateLocation == "granted"
+                ? currentLocation?.longitude
                 : selectedAddress?.longtitude,
             },
           },
@@ -438,7 +444,15 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   useEffect(() => {
     doCheckFistOrder();
   }, []);
-  
+
+  useEffect(() => {
+    if (isFocused) {
+      setValidPayement(false);
+      setEmptyBasketModal(false);
+      setLoadingPayement(false);
+      setLoading(false);
+    }
+  }, [isFocused]);
 
   return (
     <View style={styles.hightContent}>
@@ -473,13 +487,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 message={successMessage}
                 title="success"
                 setShowSuccess={setSuccessTransfer}
-              />
-            ) : null}
-            {errorState ? (
-              <ModalNotificationError
-                title="error"
-                message={errorMessage}
-                setShowError={setErrorState}
               />
             ) : null}
 
@@ -598,6 +605,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
           setShowModal={setShowModalInfo}
           message={"Vous ne pouvez pas passer une commande sans pizza !"}
         />
+      </Modal>
+      <Modal visible={errorState} transparent={true} animationType="fade">
+        <StoreClosedInfo close={setErrorState} message={errorMessage} />
       </Modal>
     </View>
   );

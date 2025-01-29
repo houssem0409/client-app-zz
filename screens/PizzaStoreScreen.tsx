@@ -1,5 +1,12 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
-import { StyleSheet, View, Modal, Pressable, Image } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Modal,
+  Pressable,
+  Image,
+  AppState,
+} from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import MapView, { Marker } from "react-native-maps";
@@ -33,9 +40,8 @@ interface CStore {
 export const PizzaStoreScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const { sellingType, modalSwitch, setModalSwitch } = React.useContext(
-    AppContext
-  ) as AppContextType;
+  const { sellingType, modalSwitch, setModalSwitch, statusPermission } =
+    React.useContext(AppContext) as AppContextType;
   const [initialRegionMap, setInitialRegionMap] = useState<any>({
     latitude: 35.82143,
     longitude: 10.634422,
@@ -48,11 +54,14 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     bottomSheetRef.current.snapToIndex(index);
   };
 
+  const stores: any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
+  });
+
+
+  
   
 
-  const stores : any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
-  });
   const addressSelected = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );
@@ -65,7 +74,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       if (Boolean(addressSelected?.name)) {
         const d = distance(
           addressSelected?.latitude,
-          addressSelected?.longtitude,
+          addressSelected?.longitude,
           location.store?.adresses.latitude,
           location.store?.adresses.longtitude
         );
@@ -74,9 +83,10 @@ export const PizzaStoreScreen = (): React.ReactElement => {
           setStoreShownInMap((prevStoreList) => [...prevStoreList, location]);
         }
       } else if (Boolean(CurrentLocation?.latitude)) {
+
         const d = distance(
           CurrentLocation.latitude,
-          CurrentLocation.longtitude,
+          CurrentLocation.longitude,
           location.store.adresses.latitude,
           location.store.adresses.longtitude
         );
@@ -89,21 +99,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     });
   }
 
-  const originPlace = () => {
-    if (Boolean(addressSelected?.name)) {
-      const org = {
-        latitude: addressSelected.latitude,
-        longitude: addressSelected.longtitude,
-      };
-      return org;
-    } else if (Boolean(CurrentLocation?.latitude)) {
-      const orgCurrent = {
-        latitude: CurrentLocation.latitude,
-        longitude: CurrentLocation.longtitude,
-      };
-      return orgCurrent;
-    }
-  };
+
 
   useEffect(() => {
     if (stores.length > 0) {
@@ -111,9 +107,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
     }
     return () => setStoreShownInMap([]);
   }, [isFocused, stores.length]);
-  const stateAccount = useSelector(
-    (state: Storage) => state?.entities?.accountStatusSlice?.status
-  );
+
   const { doChooseStoreAndChangeMode } = useContext(AppContext);
   const store = useStore() as Store;
 
@@ -143,37 +137,44 @@ export const PizzaStoreScreen = (): React.ReactElement => {
             style={{ height: "90%", width: "100%" }}
           >
             <MapView style={styles.map} region={initialRegionMap}>
-              {stores.length > 0 ? (
-                stores.map((cStore, index) => {
+              {stores?.length > 0 ? (
+                stores?.map((cStore, index) => {
                   return (
                     <View key={index}>
                       {!Boolean(CurrentLocation?.latitude) &&
-                      !Boolean(addressSelected?.name) ? (
+                      !Boolean(addressSelected?.name) &&
+                      statusPermission != "granted" ? (
                         <></>
                       ) : (
-                        storeShownInMap.map((storemap, index) => (
-                          <MapViewDirections
-                            key={index}
-                            origin={originPlace()}
-                            destination={{
-                              latitude: storemap?.store?.adresses?.latitude,
-                              longitude: storemap?.store?.adresses?.longtitude,
-                            }}
-                            apikey="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"
-                            strokeWidth={3}
-                            strokeColor="#0E7EC2"
-                            mode="DRIVING"
-                            optimizeWaypoints={true}
-                            resetOnChange={true}
-                            precision={"high"}
-                            splitWaypoints={true}
-                            tappable={true}
-                            geodesic={true}
-                            language="fr"
-                            timePrecision="now"
-                            region="Tunisia"
-                          />
-                        ))
+                        storeShownInMap.map((storemap, index) => {
+                          return (
+                            <MapViewDirections
+                              key={index}
+                              origin={{
+                                latitude: CurrentLocation?.latitude,
+                                longitude: CurrentLocation?.longitude,
+                              }}
+                              destination={{
+                                latitude: storemap?.store?.adresses?.latitude,
+                                longitude:
+                                  storemap?.store?.adresses?.longtitude,
+                              }}
+                              apikey="AIzaSyDQdZ3NJ_ScT4WsJG00f1drRUksu062db4"
+                              strokeWidth={3}
+                              strokeColor="#0E7EC2"
+                              mode="DRIVING"
+                              optimizeWaypoints={true}
+                              resetOnChange={true}
+                              precision={"high"}
+                              splitWaypoints={true}
+                              tappable={true}
+                              geodesic={true}
+                              language="fr"
+                              timePrecision="now"
+                              region="Tunisia"
+                            />
+                          );
+                        })
                       )}
 
                       <Marker
@@ -220,26 +221,15 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                 <></>
               )}
               {!Boolean(addressSelected?.name) &&
-              !Boolean(CurrentLocation?.name) ? (
+              !Boolean(CurrentLocation?.name) &&
+              statusPermission != "granted" ? (
                 <></>
               ) : (
                 <Marker
-                  coordinate={
-                    Boolean(addressSelected?.name)
-                      ? {
-                          latitude: addressSelected?.latitude,
-                          longitude: addressSelected?.longtitude,
-                        }
-                      : Boolean(CurrentLocation?.name)
-                      ? {
-                          latitude: CurrentLocation?.latitude,
-                          longitude: CurrentLocation.longtitude,
-                        }
-                      : {
-                          latitude: 0,
-                          longitude: 0,
-                        }
-                  }
+                  coordinate={{
+                    latitude: CurrentLocation?.latitude,
+                    longitude: CurrentLocation?.longitude,
+                  }}
                 >
                   <View style={styles.pinAnimatedContainer}>
                     {/* Valider/ */}
@@ -271,7 +261,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       >
         <View style={{ height: "85%" }}>
           <ScrollView showsVerticalScrollIndicator={false}>
-            {stores.length > 0 ? (
+            {stores?.length > 0 ? (
               stores?.map((currentStore: CStore, index: any) => (
                 <Pressable testID="Stores-container-test-id" key={index}>
                   <CardStore

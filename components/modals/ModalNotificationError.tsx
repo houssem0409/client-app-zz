@@ -37,18 +37,20 @@ const ModalNotificationError = ({ title, message, setShowError = () => {} }: pro
 };
 const styles = StyleSheet.create({
   container: {
-    width: "70%",
+    width: "95%",
     backgroundColor: "#FFF8EA",
     position: "absolute",
     zIndex: 2,
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: "32%",
+    marginTop: "60%",
     alignSelf: "center",
     borderRadius: 20,
     paddingLeft: 5,
     flexDirection: "row",
     paddingHorizontal: 10,
+    paddingVertical: 20,
+
   },
   text: {
     color: "black",

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { StyleSheet, View, Pressable, Modal, Linking } from "react-native";
 
 import IconBack from "react-native-vector-icons/Entypo";
@@ -39,6 +39,9 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     );
   };
 
+
+
+  
   useEffect(() => {}, [isFocused]);
   return (
     <View style={{ flex: 1 }}>

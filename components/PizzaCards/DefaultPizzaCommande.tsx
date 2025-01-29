@@ -211,6 +211,7 @@ const DefaultPizzaCommande = ({
     };
   }, [modalhidden]);
 
+  
   return (
     <Modal
       visible={modalhidden}
@@ -313,7 +314,7 @@ const DefaultPizzaCommande = ({
                   />
                 </View>
               </View>
-              <View style={{ marginLeft: 5, height: "18%" }}>
+              <View style={{ marginLeft: 5, height: "auto"  , minHeight : "18%"}}>
                 <AppText
                   fontWeight={400}
                   fontSize={14}
@@ -459,7 +460,8 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "flex-start",
     alignSelf: "center",
-    height: "50%",
+    height: "auto",
+    minHeight : "55%",
     backgroundColor: "white",
     borderTopLeftRadius: 15,
     borderTopRightRadius: 15,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   StyleSheet,
   TouchableOpacity,
@@ -28,6 +28,7 @@ import Topping from "../utils/interfaces/Topping";
 import { useSelector } from "react-redux";
 import ModalResetIngrediants from "../components/modals/ModalResetIngrediants";
 import { LinearGradient } from "expo-linear-gradient";
+import useAppStateListener from "../utils/useAppStateListener";
 const windowHeight = Dimensions.get("window").height;
 
 export const PizzaToppingScreen = (): React.ReactElement => {
@@ -39,7 +40,9 @@ export const PizzaToppingScreen = (): React.ReactElement => {
   const [toppingsEmpty, setToppingsEmpty] = useState(false);
 
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType , modalSwitch, setModalSwitch } = React.useContext(AppContext) as AppContextType;
+  const { sellingType, modalSwitch, setModalSwitch } = React.useContext(
+    AppContext
+  ) as AppContextType;
   const resetStore = () => {
     setModalResetIngrediants(true);
   };
@@ -59,6 +62,20 @@ export const PizzaToppingScreen = (): React.ReactElement => {
       }
     }
   }, [isFocused, toppingsEmpty, PizzaState]);
+
+  const [appStateMessage, setAppStateMessage] = useState('');
+
+  const handleAppStateChange = (nextAppState) => {
+    if (nextAppState === 'active') {
+      setAppStateMessage('App is now in the foreground.');
+    } else if (nextAppState === 'background') {
+      setAppStateMessage('App is now in the background.');
+    }
+    console.log(`App state changed to: ${nextAppState}`);
+  };
+
+  // Use the hook
+
   return (
     <View style={{ flex: 1 }}>
       <View testID="Pizza-topping-container-test-id" style={[styles.container]}>

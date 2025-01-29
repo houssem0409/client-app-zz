@@ -30,7 +30,7 @@ const ListAddress = ({
   const store = useStore() as Store;
 
   var ActualAddressName = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.name?._j
+    (state: Storage) => state?.entities?.locationSlice?.user?.name
   );
   var ActualAddressLatitude = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user?.latitude

@@ -1,6 +1,5 @@
 import { View, StyleSheet, Pressable, Modal } from "react-native";
 import {
-  getFirstStringAfterSecondUnderscore,
   OnepizzaZZPriceCaluculate,
   pizzaCompositionData,
 } from "../../utils";
@@ -15,6 +14,7 @@ import { WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import ModalDeleteItem from "../modals/ModalDeleteItem";
 import TrashIcon from "./../../assets/TrashIcon.svg";
 import { themeColors } from "../../utils/Theme/Colors";
+import { useIsFocused } from "@react-navigation/native";
 
 interface CProd {
   prod: Pizza;
@@ -58,8 +58,13 @@ const PanierItem = ({ prod }: CProd) => {
     setDeleteOneItemModal(true);
   };
 
-  // Example usage:
+  const isFocused = useIsFocused();
 
+  useEffect(() => {
+    if (isFocused) {
+      setDeleteOneItemModal(false);
+    }
+  }, [isFocused]);
   return (
     <View>
       <View>

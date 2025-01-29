@@ -98,6 +98,10 @@ module.exports = {
         projectId: "c7266cfc-4cb3-4fdf-ad13-af62fe2ba4b3",
       },
     },
+    updates: {
+      enabled: true,
+      checkAutomatically: "ON_LOAD",
+    },
   },
   name: "pizzaïe",
   plugins: [

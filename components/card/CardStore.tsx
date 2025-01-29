@@ -9,6 +9,8 @@ import Icon from "react-native-vector-icons/AntDesign";
 import { distance, doChooseStore } from "../../utils";
 import { AppContext } from "../../utils/Theme/ThemeContext";
 import { themeColors } from "../../utils/Theme/Colors";
+import Open from "./../../assets/ouvert.svg";
+import Close from "./../../assets/Fermé.svg";
 
 interface CStore {
   currentStore?: {
@@ -33,7 +35,7 @@ const CardStore = ({
   setInitialRegionMap,
   setModalHiden,
   handleButtonClick,
-}: CStore) => {
+}: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const CurrentLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
@@ -45,29 +47,50 @@ const CardStore = ({
     useContext(AppContext);
   const store = useStore() as Store;
 
-  const addressSelected = useSelector(
-    (state: Storage) => state?.entities?.addressSlice?.address
-  );
+
 
   const calculDistance = () => {
-    if (Boolean(addressSelected?.name)) {
+    if (Boolean(CurrentLocation?.latitude)) {
       return distance(
-        addressSelected.latitude,
-        addressSelected.longtitude,
-        currentStore.store.adresses.latitude,
-        currentStore.store.adresses.longtitude
-      );
-    } else if (Boolean(CurrentLocation?.latitude)) {
-      return distance(
-        CurrentLocation.latitude,
-        CurrentLocation.longtitude,
-        currentStore.store.adresses.latitude,
-        currentStore.store.adresses.longtitude
+        CurrentLocation?.latitude,
+        CurrentLocation?.longitude,
+        currentStore?.store?.adresses?.latitude,
+        currentStore?.store?.adresses?.longtitude
       );
     } else {
       return 0;
     }
   };
+
+  const getTodaySchedule = (schedule) => {
+    // Map JavaScript's day number to your schedule's day names
+    const daysMap = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ];
+
+    // Get today's day name
+    const todayName = daysMap[new Date().getDay()];
+
+    // Find today's schedule
+    const todaySchedule = schedule?.find((entry) => entry.day === todayName);
+
+    if (todaySchedule) {
+      return `from: ${todaySchedule.open} to ${todaySchedule.close}`;
+    } else {
+      return "Closed today.";
+    }
+  };
+  console.log(
+    getTodaySchedule(currentStore?.store?.openDays),
+    currentStore?.store?.active
+  );
+
 
   return (
     <Pressable
@@ -89,8 +112,20 @@ const CardStore = ({
             )
       }
     >
-      <View style={styles.storeWrapper}>
-        <View style={styles.imageContainer}>
+      <View
+        style={[
+          styles.storeWrapper,
+          !currentStore?.store?.active ? { opacity: 0.5 } : {},
+        ]}
+      >
+        <View
+          style={[
+            styles.imageContainer,
+            !currentStore?.store?.active
+              ? { backgroundColor: themeColors.secondaryGray }
+              : { backgroundColor: themeColors.secondaryColor },
+          ]}
+        >
           <Image
             source={require("./../../assets/PickupIcon.png")}
             style={styles.imageStyle}
@@ -100,6 +135,28 @@ const CardStore = ({
           <AppText testID="store-name-test-id" fontSize={13} fontWeight={600}>
             {currentStore?.store?.name}
           </AppText>
+          <View
+            style={{
+              width: "100%",
+              height: 30,
+              alignItems: "center",
+              flexDirection: "row",
+              justifyContent: "space-between",
+            }}
+          >
+            <AppText
+              testID="store-address-test-id"
+              fontSize={13}
+              fontWeight={400}
+            >
+              {getTodaySchedule(currentStore?.store?.openDays)}
+            </AppText>
+            {currentStore?.store?.active ? (
+              <Open style={{ alignSelf: "center" }} />
+            ) : (
+              <Close style={{ alignSelf: "center" }} />
+            )}
+          </View>
           <AppText
             testID="store-address-test-id"
             fontSize={13}
@@ -176,7 +233,6 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     margin: 15,
-    backgroundColor:themeColors.secondaryColor,
     justifyContent: "center",
     borderRadius: 500,
     alignItems: "center",

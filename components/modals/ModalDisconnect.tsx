@@ -12,6 +12,7 @@ import { NavigationContext } from "@react-navigation/native";
 import { onSocketDisconnect } from "../../utils/socket/socketEvents";
 import deleteFromSecureStorage from "../../utils/secure-storage/deleteFromSecureStorage";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
+import { CommonActions } from "@react-navigation/native";
 
 interface props {
   setModalSwitch: (arg: boolean) => void;
@@ -69,7 +70,12 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     onSocketDisconnect();
     setToggleValue(!toggleValue);
 
-    navigation.navigate("Login");
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: "Login" }],
+      })
+    );
   };
   const doDisAgree = () => {
     setModalSwitch(false);

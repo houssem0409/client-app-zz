@@ -1,574 +1,257 @@
-import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable } from "react-native";
-
+import React, { useContext, useEffect, useState } from "react";
+import { StyleSheet, View, Pressable, Text, Button } from "react-native";
 import { themeColors } from "../../utils/Theme/Colors";
-
 import LocationPin from "react-native-vector-icons/MaterialIcons";
-
 import { AppContextType, AppContext } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 import { NavigationContext } from "@react-navigation/native";
 import { getProfileInfo } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
-import { useSelector } from "react-redux";
+import { useSelector, useStore } from "react-redux";
+import * as Location from "expo-location";
 
-import { useStore } from "react-redux";
-import { Store } from "redux";
 import {
   checkLocationServices,
   getAddressFromApi,
   getLocation,
+  requestLocationPermission,
 } from "../../utils";
 
-interface props {
-  setModelHiddenAddress?: (args: boolean) => void;
-  setModalSwitch: (args: boolean) => void;
+interface Props {
+  setModelHiddenAddress?: (hidden: boolean) => void;
+  setModalSwitch: (open: boolean) => void;
 }
 
-interface address {
+interface Address {
   name: string;
   isSelected: boolean;
   latitude: number;
-  longtitude: number;
+  longitude: number;
   id?: string;
 }
 
-const HomeHead = ({ setModelHiddenAddress }: props) => {
-  const store = useStore() as Store;
-  const navigation: any = React.useContext(NavigationContext);
-  const { sellingType, setNetworkError } = React.useContext(
-    AppContext
-  ) as AppContextType;
-  const [selectedAddress, setSelectedAddress] = useState<address>();
+const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
+  const {
+    sellingType,
+    setNetworkError,
+    isBackground,
+    setIsBackground,
+    setStatusPermission,
+    statusPermission,
+  } = useContext(AppContext) as AppContextType;
+  const navigation = useContext(NavigationContext);
+  const [loading, setLoading] = useState(false);
+
+  const store = useStore();
+  const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
 
   const location = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user
+    (state: any) => state?.entities?.locationSlice?.user
   );
   const addressStore = useSelector(
-    (state: Storage) => state?.entities?.addressSlice?.address
+    (state: any) => state?.entities?.addressSlice?.address
   );
-  const storelist = useSelector(
-    (state: Storage) => state?.entities?.storeSlice?.store
+  const storeList = useSelector(
+    (state: any) => state?.entities?.storeSlice?.store
   );
-  const stateStatus = useSelector(
-    (state: Storage) => state?.entities?.accountStatusSlice?.status
+  const accountStatus = useSelector(
+    (state: any) => state?.entities?.accountStatusSlice?.status
   );
 
-  function isObjEmpty(obj) {
-    return Object.keys(obj).length === 0;
-  }
+  useEffect(() => {
+    if (accountStatus && sellingType === "delivery") {
+      fetchProfileInfo();
+      fetchLocation();
+    }
+  }, [accountStatus, sellingType]);
 
-  const getAddressFromCoords = (latitude: number, longitude: number) => {
-    return getAddressFromApi(latitude, longitude)
-      .then((response: any) => {
-        setSelectedAddress({
-          name: response?.results?.[0]?.formatted_address.substring(1, 45),
-          latitude: latitude,
-          longtitude: longitude,
-          isSelected: true,
-        });
-        try {
-          store.dispatch({
-            type: "addressSlice/setAddress",
-            payload: {
-              selected: {
-                name: response?.results?.[0]?.formatted_address.substring(
-                  1,
-                  45
-                ),
-                latitude: latitude,
-                longtitude: longitude,
-                isSelected: true,
-              },
-            },
-          });
-        } catch (error) {
-          console.log("error redux store", error);
-        }
-        return response?.results?.[0]?.formatted_address.substring(1, 45);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
-  const doGetProfileInfo = async () => {
+  const fetchProfileInfo = async () => {
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
-    getProfileInfo(phone, token)
-      .then((response) => {
-        if (response?.status == 500) {
-          setNetworkError(true);
-          return;
-        }
-        if (response?.success) {
-          if (response?.content?.client?.adresses) {
-            const selected = response?.content?.client?.adresses?.find(
-              (addrs: address) => addrs?.isSelected == true
-            );
-            try {
-              store.dispatch({
-                type: "addressSlice/setAddress",
-                payload: {
-                  selected,
-                },
-              });
-            } catch (error) {
-              console.log("error redux store ----------", error);
-            }
-          } else if (location?.latitude !== "" && location?.longitude !== "") {
-            getAddressFromApi(location?.latitude, location?.longtitude);
-          }
-        }
-      })
-      .catch((error) => {
-        console.log("error ----------", error);
-      });
-  };
+    try {
+      const response = await getProfileInfo(phone, token);
+      if (response?.status === 500) {
+        setNetworkError(true);
+        return;
+      }
 
-  const doGetLocation = () => {
-    getLocation().then((res) => {
-      if (Boolean(res)) {
-        const nameAddress = getAddressFromCoords(
-          res?.coords?.latitude,
-          res?.coords?.longitude
+      if (response?.success) {
+        const selectedAddress = response?.content?.client?.adresses?.find(
+          (addr: Address) => addr.isSelected
         );
-        try {
-          store.dispatch({
-            type: "locationSlice/setLocation",
-            payload: {
-              latitude: res.coords.latitude,
-              longtitude: res.coords.longitude,
-              name: nameAddress,
-            },
-          });
-        } catch (error) {
-          console.log("error redux store ----------", error);
+        if (selectedAddress) {
+          updateAddressInStore(selectedAddress);
+        } else if (location?.latitude && location?.longitude) {
+          fetchAddressFromCoords(location.latitude, location.longitude);
         }
       }
-    }).catch((error) => {
-      console.log("error" , error);
-      
-    })
+    } catch (error) {
+      console.error("Error fetching profile info:", error);
+    }
   };
 
-  const localisationPress = () => {
-    if (sellingType == "delivery") {
-      setModelHiddenAddress(true);
+  const fetchLocation = async () => {
+    try {
+      const locationData = await getLocation(setIsBackground);
+      if (locationData) {
+        const { latitude, longitude } = locationData.coords;
+        const addressName = await fetchAddressFromCoords(latitude, longitude);
+
+        updateLocationInStore(latitude, longitude, addressName);
+      }
+    } catch (error) {
+      console.error("Error fetching location:", error);
+    }
+  };
+
+  const fetchAddressFromCoords = async (
+    latitude: number,
+    longitude: number
+  ) => {
+    try {
+      const response: any = await getAddressFromApi(latitude, longitude);
+      const addressName: any =
+        response?.results?.[0]?.formatted_address?.substring(1, 45);
+
+      const newAddress: Address = {
+        name: addressName,
+        latitude,
+        longitude,
+        isSelected: true,
+      };
+      setSelectedAddress(newAddress);
+      updateAddressInStore(newAddress);
+
+      return addressName;
+    } catch (error) {
+      console.error("Error fetching address from coordinates:", error);
+    }
+  };
+
+  const updateAddressInStore = (address: Address) => {
+    store.dispatch({
+      type: "addressSlice/setAddress",
+      payload: { selected: address },
+    });
+  };
+
+  const updateLocationInStore = (
+    latitude: number,
+    longitude: number,
+    name: string
+  ) => {
+    store.dispatch({
+      type: "locationSlice/setLocation",
+      payload: { latitude, longitude, name },
+    });
+  };
+
+  const handlePressLocation = () => {
+    if (sellingType === "delivery") {
+      setModelHiddenAddress?.(true);
     } else {
       navigation.navigate("PizzaStore");
     }
   };
+  const checkLocationPermission = async (): Promise<boolean> => {
+    try {
+      // Request location permissions
+      const { status } = await Location.requestForegroundPermissionsAsync();
+
+      // Check if permission is granted
+      setStatusPermission(status);
+      return status === "granted";
+    } catch (error) {
+      console.error("Error checking location permissions:", error);
+      return false;
+    }
+  };
 
   useEffect(() => {
-    if (Boolean(stateStatus)) {
-      doGetProfileInfo();
-      doGetLocation();
-    }
+    checkLocationPermission();
   }, []);
+
+  const getLocationAction = () => {
+    requestLocationPermission(
+      setStatusPermission,
+      store,
+      setLoading,
+      navigation,
+      () => {}
+    );
+  };
+  const renderDeliveryDetails = () => (
+    <View style={styles.textWrapper}>
+      <AppText fontSize={14} fontWeight={600} style={styles.textLeft}>
+        Delivery
+      </AppText>
+      <View>
+        {!Boolean(statusPermission) ? (
+          <Text>Checking permission...</Text>
+        ) : statusPermission != "denied" ? (
+          <Text>
+            {" "}
+            {addressStore?.name ||
+              selectedAddress?.name ||
+              "Fetching address..."}
+          </Text>
+        ) : (
+          <Pressable style={styles.btnLoc} onPress={() => getLocationAction()}>
+            <AppText>Autoriser localisation</AppText>
+          </Pressable>
+        )}
+      </View>
+    </View>
+  );
+
+  const renderPickupDetails = () => (
+    <View style={styles.textWrapper}>
+      <AppText fontSize={14} fontWeight={600} style={styles.textLeft}>
+        Pickup
+      </AppText>
+      <AppText
+        fontSize={12}
+        fontWeight={400}
+        style={styles.subText}
+        numberOfLines={1}
+      >
+        {storeList?.store?.name || "Please select a store"}
+      </AppText>
+    </View>
+  );
 
   return (
     <View>
-      {Boolean(stateStatus) ? (
-        <View>
-          {Boolean(addressStore?.name) ? (
-            <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
-              <View
-                style={{
-                  flexDirection: "row",
-                  height: 34,
-                  width: "90%",
-                  alignItems: "flex-end",
-                  justifyContent: "space-between",
-                }}
-              >
-                {sellingType == "delivery" ? (
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      flexDirection: "row",
-                      borderRadius: 50,
-                    }}
-                  >
-                    {Boolean(addressStore?.name) ? (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                        >
-                          Delivery
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                        >
-                          {addressStore?.name}
-                        </AppText>
-                      </View>
-                    ) : (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                        >
-                          Delivery
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                        >
-                          {selectedAddress?.name}
-                        </AppText>
-                      </View>
-                    )}
-                    <Pressable
-                      style={{
-                        flex: 1,
-                        borderRadius: 50,
-                        justifyContent: "center",
-                        alignItems: "flex-end",
-                      }}
-                      onPress={() => localisationPress()}
-                    >
-                      <LocationPin
-                        name="location-pin"
-                        size={22}
-                        color={themeColors.btnGreen}
-                      />
-                    </Pressable>
-                  </Pressable>
-                ) : (
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      flexDirection: "row",
-                      borderRadius: 50,
-                    }}
-                  >
-                    {!isObjEmpty(storelist) ? (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                        >
-                          Pickup
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                        >
-                          {storelist?.store?.name}{" "}
-                          {storelist?.store?.adresses?.name}
-                        </AppText>
-                      </View>
-                    ) : (
-                      <View
-                        style={{
-                          flex: 4,
-                          borderRadius: 50,
-                        }}
-                      >
-                        <AppText
-                          fontSize={14}
-                          fontWeight={600}
-                          style={{ textAlign: "left" }}
-                        >
-                          Pickup
-                        </AppText>
-                        <AppText
-                          fontSize={12}
-                          fontWeight={400}
-                          style={{ textAlign: "left", lineHeight: 18 }}
-                          numberOfLines={1}
-                        >
-                          Veiller selectionez un store
-                        </AppText>
-                      </View>
-                    )}
-                    <Pressable
-                      style={{
-                        flex: 1,
-                        borderRadius: 50,
-                        justifyContent: "center",
-                        alignItems: "flex-end",
-                      }}
-                      onPress={() => localisationPress()}
-                    >
-                      <LocationPin
-                        name="location-pin"
-                        size={22}
-                        color={themeColors.btnGreen}
-                      />
-                    </Pressable>
-                  </Pressable>
-                )}
-              </View>
-            </View>
-          ) : (
-            <View
-              testID="toggleWrapper-test-id"
-              style={[
-                sellingType == "delivery"
-                  ? { backgroundColor: themeColors.quaternary }
-                  : { backgroundColor: themeColors.ingrediantCompositionColor },
-                styles.guestCase,
-              ]}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  width: "90%",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {sellingType == "delivery" ? (
-                  <Pressable
-                    style={{
-                      width: "100%",
-                      backgroundColor: "white",
-                      height: 34,
-                      flexDirection: "row",
-                      borderRadius: 50,
-                      borderColor: "#FFACAC",
-                      borderWidth: 1.5,
-                      justifyContent: "center",
-                    }}
-                    onPress={() => doGetLocation()}
-                  >
-                    <View
-                      style={{
-                        borderRadius: 50,
-                        justifyContent: "center",
-                        alignItems: "center",
-                        marginRight: 5,
-                      }}
-                    >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={400}
-                        style={{ textAlign: "center" }}
-                      >
-                        Autoriser la localisation
-                      </AppText>
-                    </View>
-                    <View
-                      style={{
-                        borderRadius: 50,
-                        justifyContent: "center",
-                        alignItems: "flex-start",
-                      }}
-                    >
-                      <LocationPin
-                        name="location-pin"
-                        size={22}
-                        color={themeColors.btnGreen}
-                      />
-                    </View>
-                  </Pressable>
-                ) : (
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      width: "100%",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <View
-                      style={{
-                        flex: 4,
-                        borderRadius: 50,
-                      }}
-                    >
-                      <AppText
-                        fontSize={14}
-                        fontWeight={600}
-                        style={{ textAlign: "left" }}
-                      >
-                        Pickup
-                      </AppText>
-                      <AppText
-                        fontSize={12}
-                        fontWeight={400}
-                        style={{ textAlign: "left", lineHeight: 18 }}
-                        numberOfLines={1}
-                      >
-                        Veiller selectionez un
-                      </AppText>
-                    </View>
-                    <Pressable
-                      style={{ height: "100%" }}
-                      onPress={() => localisationPress()}
-                    >
-                      <LocationPin
-                        name="location-pin"
-                        size={22}
-                        color={themeColors.btnGreen}
-                      />
-                    </Pressable>
-                  </View>
-                )}
-              </View>
-            </View>
-          )}
-        </View>
-      ) : (
-        <View
-          testID="toggleWrapper-test-id"
-          style={[
-            sellingType == "delivery"
-              ? { backgroundColor: themeColors.quaternary }
-              : { backgroundColor: themeColors.ingrediantCompositionColor },
-            styles.guestCase,
-          ]}
-        >
-          {sellingType == "delivery" ? (
-            <View
-              style={{
-                flexDirection: "row",
-                width: "90%",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Pressable
-                style={{
-                  width: "100%",
-                  backgroundColor: "white",
-                  height: 34,
-                  flexDirection: "row",
-                  borderRadius: 50,
-                  borderColor: "#FFACAC",
-                  borderWidth: 1.5,
-                  justifyContent: "center",
-                }}
-                onPress={() => navigation.navigate("Login")}
-              >
-                <View
-                  style={{
-                    borderRadius: 50,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginRight: 5,
-                  }}
-                >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={400}
-                    style={{ textAlign: "center" }}
-                  >
-                    Autoriser la localisation
-                  </AppText>
-                </View>
-                <View
-                  style={{
-                    borderRadius: 50,
-                    justifyContent: "center",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  <LocationPin
-                    name="location-pin"
-                    size={22}
-                    color={themeColors.btnGreen}
-                  />
-                </View>
-              </Pressable>
-            </View>
+      {accountStatus && (
+        <View style={styles.container}>
+          {statusPermission != "denied" ? (
+            <Pressable style={styles.button} onPress={handlePressLocation}>
+              {sellingType === "delivery"
+                ? renderDeliveryDetails()
+                : renderPickupDetails()}
+
+              <LocationPin
+                name="location-pin"
+                size={22}
+                color={themeColors.btnGreen}
+                style={styles.icon}
+              />
+            </Pressable>
           ) : (
             <Pressable
-              style={{
-                width: "90%",
-                flexDirection: "row",
-                borderRadius: 50,
-              }}
+              style={styles.btnLoc}
+              onPress={() => getLocationAction()}
             >
-              {!isObjEmpty(storelist) ? (
-                <View
-                  style={{
-                    flex: 4,
-                    borderRadius: 50,
-                  }}
-                >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={600}
-                    style={{ textAlign: "left" }}
-                  >
-                    Pickup
-                  </AppText>
-                  <AppText
-                    fontSize={12}
-                    fontWeight={400}
-                    style={{ textAlign: "left", lineHeight: 18 }}
-                    numberOfLines={1}
-                  >
-                    {storelist?.store?.name} {storelist?.store?.adresses?.name}
-                  </AppText>
-                </View>
-              ) : (
-                <View
-                  style={{
-                    flex: 4,
-                    borderRadius: 50,
-                  }}
-                >
-                  <AppText
-                    fontSize={14}
-                    fontWeight={600}
-                    style={{ textAlign: "left" }}
-                  >
-                    Pickup
-                  </AppText>
-                  <AppText
-                    fontSize={12}
-                    fontWeight={400}
-                    style={{ textAlign: "left", lineHeight: 18 }}
-                    numberOfLines={1}
-                  >
-                    Veiller selectionez un store
-                  </AppText>
-                </View>
-              )}
-              <Pressable
-                style={{
-                  flex: 1,
-                  borderRadius: 50,
-                  justifyContent: "center",
-                  alignItems: "flex-end",
-                }}
-                onPress={() => localisationPress()}
-              >
-                <LocationPin
-                  name="location-pin"
-                  size={22}
-                  color={themeColors.btnGreen}
-                />
-              </Pressable>
+              <AppText color={"#CC4342"} style={{ color: "#CC4342" }}>
+                Autoriser localisation
+              </AppText>
+              <LocationPin
+                name="location-pin"
+                size={22}
+                color={"#CC4342"}
+                style={styles.icon}
+              />
             </Pressable>
           )}
         </View>
@@ -579,83 +262,42 @@ const HomeHead = ({ setModelHiddenAddress }: props) => {
 
 const styles = StyleSheet.create({
   container: {
-    display: "flex",
+    padding: 10,
+  },
+  button: {
     flexDirection: "row",
-    height: "100%",
-    width: "100%",
-    justifyContent: "space-around",
-  },
-  circle: {
-    width: 35,
-    height: 35,
-    borderRadius: 18,
-  },
-
-  addressView: {
-    height: "80%",
-    width: "55%",
-    display: "flex",
-    flexDirection: "row",
-    alignSelf: "center",
-  },
-  editView: {
-    display: "flex",
-    flexDirection: "row",
-    width: "20%",
-    justifyContent: "center",
-    height: "100%",
-  },
-
-  pizzaView: {
-    height: 40,
-    width: 40,
-    justifyContent: "center",
+    alignItems: "center",
     borderRadius: 50,
-    display: "flex",
-    alignSelf: "flex-start",
-    padding: 3,
+    paddingHorizontal: 10,
+    height: 40,
   },
-
-  verticaleLine: {
-    height: "100%",
-    width: 1,
-    backgroundColor: "#909090",
+  textWrapper: {
+    flex: 1,
   },
-  title: {
-    fontSize: 10,
-    fontWeight: "700",
-    lineHeight: 16,
-    fontStyle: "normal",
-    color: "black",
+  textLeft: {
+    textAlign: "left",
   },
-  paragraphe: {
-    fontSize: 10,
-    fontWeight: "400",
+  subText: {
+    textAlign: "left",
+    lineHeight: 18,
   },
-  textView: {
-    justifyContent: "center",
-    alignSelf: "center",
+  icon: {
     marginLeft: 10,
   },
-  pencilView: {
+  btnLoc: {
+    backgroundColor: "#f5d9d9",
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: "#CC4342",
+    flexDirection: "row",
+    display: "flex",
+    alignContent: "center",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 10,
+    width: "70%",
     alignSelf: "center",
   },
-  guestCase: {
-    display: "flex",
-    flexDirection: "row",
-    height: "100%",
-    width: "100%",
-    justifyContent: "space-around",
-    alignItems: "center",
-    paddingHorizontal: 0,
-  },
-  validCase: {
-    display: "flex",
-    flexDirection: "row",
-    height: "100%",
-    width: "100%",
-    justifyContent: "space-around",
-    alignItems: "center",
-  },
 });
+
 export default HomeHead;

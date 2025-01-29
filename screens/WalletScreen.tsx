@@ -19,6 +19,7 @@ import AnimatedLottieView from "lottie-react-native";
 import IconReload from "./../assets/IconReload.svg";
 import ZZWalletIcon from "./../assets/ZZWalletIcon.svg";
 import CoinText from "./../assets/CoinText.svg";
+import useAppStateListener from "../utils/useAppStateListener";
 
 const WalletScreen = () => {
   const navigation = React.useContext(NavigationContext);
@@ -26,7 +27,7 @@ const WalletScreen = () => {
   const walletSold = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
-  const { networkError, setNetworkError } = useContext(AppContext);
+  const { networkError, setNetworkError , isBackground } = useContext(AppContext);
 
   const store = useStore() as Store;
 
@@ -44,17 +45,21 @@ const WalletScreen = () => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
+    
     getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
+        
         setLoadingMoney(false);
         if (response.status == 500) {
           setNetworkError(true);
           return;
         }
         if (response.success) {
+          
           setLoadingMoney(false);
           let sold = response?.content?.sold;
-
+              console.log("sold" , sold);
+              
           try {
             store.dispatch({
               type: "walletSlice/setSolde",
@@ -74,6 +79,10 @@ const WalletScreen = () => {
   const doGetSold = () => {
     gettWalletSolde();
   };
+
+  const [appStateMessage, setAppStateMessage] = useState('');
+
+
 
   return (
     <View

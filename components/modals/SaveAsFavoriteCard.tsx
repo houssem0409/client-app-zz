@@ -112,7 +112,7 @@ const SaveAsFavoriteCard = ({ setModalSaveHidden, pizza }: props) => {
                 value={InputState}
                 onChangeText={(text: any) => setInputState(text)}
               />
-              {inputError ? showError() : <></>}
+              {inputError ? showError() : null}
               <View style={styles.footer}>
                 <AppButton
                   onPress={() => setModalSaveHidden(false)}

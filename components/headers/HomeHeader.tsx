@@ -130,16 +130,136 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     <>
       {activeStores <= 0 && stateStatus.toUpperCase() != "BLOCKED" ? (
         <View style={styles.content}>
+           <View
+              style={{
+                width: "25%",
+                justifyContent: "flex-start",
+                alignItems: "flex-start",
+                paddingLeft: 15,
+              }}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <Pressable
+                    style={{
+                      height: 35,
+                      alignSelf: "center",
+                      backgroundColor: "white",
+                      borderRadius: 18,
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "flex-start",
+                    }}
+                    onPress={() =>
+                      toggleSwitch(
+                        orderState,
+                        navigation,
+                        setModalSwitch,
+                        storeSelected
+                      )
+                    }
+                  >
+                    <Animated.View
+                      style={[
+                        sellingType == "delivery"
+                          ? {
+                              backgroundColor: themeColors.btnGreen,
+                            }
+                          : {
+                              backgroundColor: "red",
+                            },
+                        styles.circle,
+                        {
+                          transform: [{ translateX }],
+                          justifyContent: "center",
+                          alignItems: "center",
+                          position: "absolute",
+                          marginLeft: "2.5%",
+                        },
+                      ]}
+                    />
+                    {sellingType == "delivery" ? (
+                      <IconDelivery
+                        name="delivery-dining"
+                        size={24}
+                        color="white"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    ) : (
+                      <IconDelivery
+                        name="delivery-dining"
+                        size={24}
+                        color="black"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    )}
+                    {sellingType == "delivery" ? (
+                      <IconPickup
+                        name="store"
+                        size={24}
+                        color="black"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    ) : (
+                      <IconPickup
+                        name="store"
+                        size={24}
+                        color="white"
+                        style={{
+                          alignSelf: "center",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          marginHorizontal: 5,
+                        }}
+                      />
+                    )}
+                  </Pressable>
+                  {/* <ToggleMode
+                    orderState={orderState}
+                    setModalSwitch={setModalSwitch}
+                    storeSelected={storeSelected}
+                  /> */}
+                </View>
+              </View>
+            </View>
           <View style={styles.contentWrapper}>
             <AppText
-              color="#fff"
+              color={"#000"}
               fontSize={12}
               fontWeight={600}
-              style={{ textAlign: "center" }}
+              style={{ textAlign: "left" }}
             >
               Aucun magazin n'est disponible
             </AppText>
           </View>
+          
           <View style={styles.wrapper}>
             {stateStatus.toUpperCase() == "VALID" ? (
               <View style={styles.moneyWrapper}>
@@ -561,9 +681,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   contentWrapper: {
-    width: "65%",
+    width: "40%",
     borderRadius: 40,
-    backgroundColor: themeColors.primaryRedColor,
     padding: 6.5,
   },
   moneyWrapper: {

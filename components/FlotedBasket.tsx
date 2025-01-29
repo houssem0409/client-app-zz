@@ -81,7 +81,7 @@ function FlotedBasket({
       {catalogueType == "Pizzas" ? (
         <Animated.View
           style={[
-            productsOrder.length > 0 || extraStateInOrder.length > 0
+            productsOrder?.length > 0 || extraStateInOrder?.length > 0
               ? {
                   height: WINDOW_HEIGHT * 0.17,
                   transform: [{ translateY: position }],

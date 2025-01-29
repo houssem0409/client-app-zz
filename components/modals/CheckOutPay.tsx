@@ -6,6 +6,8 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  TouchableWithoutFeedback,
+  Keyboard
 } from "react-native";
 import { createPaymentIntent } from "../../services/Order.service";
 import {
@@ -14,6 +16,7 @@ import {
 } from "@stripe/stripe-react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import ZZWalletIcon from "./../../assets/ZZWalletIconSmall.svg";
 
 interface CheckOutPayProps {
   isVisible: boolean;
@@ -52,7 +55,7 @@ const CheckOutPay = ({
     if (error) {
       console.error(`Error presenting payment sheet: ${error.message}`);
     } else {
-      setModalIsVisible(true)
+      setModalIsVisible(true);
 
       console.log("Payment successful!");
       onRecharge(parseFloat(amount)); // Handle recharge on successful payment
@@ -98,39 +101,43 @@ const CheckOutPay = ({
 
   return (
     <View style={styles.modalContainer}>
-      <LinearGradient
-        colors={["#F9F9F9", "#C6F4E9"]}
-        style={styles.modalContent}
-      >
-        <Text style={styles.title}>Recharge</Text>
-
-        <Text style={styles.label}>Montant</Text>
-        <TextInput
-          style={styles.input}
-          value={amount}
-          onChangeText={setAmount}
-          keyboardType="numeric"
-          placeholder="0 "
-        />
-
-        <Text style={styles.infoText}>
-          *Les <Text style={styles.coinsText}>Coins</Text> sont vos points
-          d'achat disponibles sur votre compte.
-        </Text>
-
-        <Text style={styles.exchangeRate}>1 Coin = 1 dt</Text>
-
-        <TouchableOpacity
-          style={styles.rechargeButton}
-          onPress={handleRecharge}
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+        <LinearGradient
+          colors={["#F9F9F9", "#C6F4E9"]}
+          style={styles.modalContent}
         >
-          <Text style={styles.buttonText}>Recharge</Text>
-        </TouchableOpacity>
+          <Text style={styles.title}>Recharge</Text>
 
-        <TouchableOpacity style={styles.cancelButton} onPress={onClose}>
-          <Text style={styles.buttonText}>Annuler</Text>
-        </TouchableOpacity>
-      </LinearGradient>
+          <Text style={styles.label}>Montant</Text>
+          <TextInput
+            style={styles.input}
+            value={amount}
+            onChangeText={setAmount}
+            keyboardType="numeric"
+            placeholder="0 "
+          />
+
+          <Text style={styles.infoText}>
+            *Les <Text style={styles.coinsText}>Coins</Text> sont vos points
+            d'achat disponibles sur votre compte.
+          </Text>
+
+          <Text style={styles.exchangeRate}>
+            1 = 0.98 <ZZWalletIcon style={{ height: 20, width: 20 }} />
+          </Text>
+
+          <TouchableOpacity
+            style={styles.rechargeButton}
+            onPress={handleRecharge}
+          >
+            <Text style={styles.buttonText}>Recharge</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.cancelButton} onPress={onClose}>
+            <Text style={styles.buttonText}>Annuler</Text>
+          </TouchableOpacity>
+        </LinearGradient>
+      </TouchableWithoutFeedback>
     </View>
   );
 };
@@ -148,7 +155,8 @@ const styles = StyleSheet.create({
     height: "60%",
     padding: 20,
     backgroundColor: "#fff",
-    borderRadius: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
     alignItems: "center",
     justifyContent: "space-between",
   },
@@ -184,6 +192,9 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#777",
     marginBottom: 20,
+    alignContent: "center",
+    alignItems: "center",
+    justifyContent: "center",
   },
   rechargeButton: {
     width: "100%",

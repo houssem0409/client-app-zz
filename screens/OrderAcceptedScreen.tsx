@@ -1,4 +1,4 @@
-import { useIsFocused } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import React, { useContext, useEffect, useState } from "react";
 import { StyleSheet, View, Modal, Pressable } from "react-native";
 import { useSelector } from "react-redux";
@@ -21,6 +21,7 @@ import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import ModalInvoice from "../components/modals/ModalInvoice";
 import AnimatedLottieView from "lottie-react-native";
 import { AppContext } from "../utils/Theme/ThemeContext";
+import useAppStateListener from "../utils/useAppStateListener";
 interface CStatus {
   date: string;
   status: string;
@@ -55,6 +56,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
   const stateOrder = useSelector(
     (state: Storage) => state?.entities?.invoiceSlice?.product?.order
   );
+  const navigation: any = React.useContext(NavigationContext);
+
 
   const doGetOrderHistoryById = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
@@ -131,6 +134,8 @@ export const OrderAcceptedScreen = ({ route }): React.ReactElement => {
       return;
     }
   }, [isFocused, socket]);
+  // const { setIsBackground, isBackground } = useContext(AppContext);
+
 
   return (
     <View

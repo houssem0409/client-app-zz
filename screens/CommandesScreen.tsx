@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
@@ -9,12 +9,13 @@ import {
   getOrderNotAssignedByLimit,
 } from "../services/Order.service";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { useIsFocused } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import AnimatedLottieView from "lottie-react-native";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
 import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
+import useAppStateListener from "../utils/useAppStateListener";
 
 export const CommandesScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -70,6 +71,8 @@ export const CommandesScreen = (): React.ReactElement => {
 
     getAllNotAsseignedOrder(onTheWayLimit, onTheWayPage + 1);
   };
+
+  const navigation: any = React.useContext(NavigationContext);
 
   const getAllDeliveredOrder = async (limit: any, page: any): Promise<void> => {
     setHistoryLoading(true);
@@ -273,6 +276,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: "25%",
-    height : 200
+    height: 200,
   },
 });

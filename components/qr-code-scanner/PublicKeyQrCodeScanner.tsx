@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 
 import {
   View,
@@ -15,6 +15,9 @@ import IconCard from "../cards/iconCard/IconCard";
 import AnimatedLottieView from "lottie-react-native";
 import { themeColors } from "../../utils/Theme/Colors";
 import AppText from "../Buttons/AppText";
+import { AppContext } from "../../utils/Theme/ThemeContext";
+import useAppStateListener from "../../utils/useAppStateListener";
+import { NavigationContext } from "@react-navigation/native";
 
 const { height: phoneHeigth, width: phoneWidth } = Dimensions.get("window");
 
@@ -30,6 +33,7 @@ export default function PublicKeyQrCodeScanner({
     const { status } = await BarCodeScanner.requestPermissionsAsync();
     setHasPermission(status === "granted");
   };
+  const { setIsBackground , isBackground} = useContext(AppContext);
 
   const handleBarCodeScanned = ({ data }) => {
     if (!data && !data.length) {
@@ -45,11 +49,18 @@ export default function PublicKeyQrCodeScanner({
   };
 
   const handleRescanPress = () => setScanned(false);
+  const navigation: any = React.useContext(NavigationContext);
 
   useEffect(() => {
     getCameraPermission();
     Keyboard.dismiss();
   }, []);
+  const handleAppStateChange = (nextAppState) => {
+    if (nextAppState === 'active') {
+    } else if (nextAppState === 'background') {
+    }
+    console.log(`App state changed to: ${nextAppState}`);
+  };
 
   return (
     <View
@@ -127,6 +138,9 @@ export default function PublicKeyQrCodeScanner({
             <View style={styles.boxStyle}>
               <Pressable
                 onPress={() => {
+                  useAppStateListener(handleAppStateChange, false);
+
+                  setIsBackground(false);
                   setShowQrScanner(false);
                   setPublicKey(receiverPublicKey);
                 }}

@@ -111,7 +111,8 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   container: {
-    height: "100%",
+    height: "auto",
+    paddingVertical: 10,
     justifyContent: "center",
   },
   quantityContainer: {

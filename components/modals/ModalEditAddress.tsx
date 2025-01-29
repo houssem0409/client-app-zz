@@ -40,6 +40,9 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const [actualAddressChoosen, setActualAddressChoosen] =
     useState<boolean>(false);
 
+    console.log("modal" , modelHidenAddAddress);
+    
+
   const getListAddress = async () => {
     const phone: string | null = await getFromSecureStorage("phoneNumber");
     const token: string | null = await getFromSecureStorage("token");

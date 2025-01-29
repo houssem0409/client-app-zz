@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import IconPencil from "react-native-vector-icons/FontAwesome";
 
@@ -13,6 +13,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ModalNotificationError from "../components/modals/ModalNotificationError";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import AnimatedLottieView from "lottie-react-native";
+import useAppStateListener from "../utils/useAppStateListener";
 
 export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   const [profileInfo, setProfileInfo] = useState({
@@ -70,6 +71,10 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [isFocused]);
 
+
+
+
+  
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>

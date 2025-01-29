@@ -15,7 +15,11 @@ import { useSelector } from "react-redux";
 import { useStore } from "react-redux";
 import { Store } from "redux";
 import ModalChooseStore from "../modals/ModalChooseStore";
-import { getAddressFromApi, getLocation } from "../../utils";
+import {
+  getAddressFromApi,
+  getLocation,
+  requestLocationPermission,
+} from "../../utils";
 import ToggleMode from "../ToggleOrderMode/ToggleMode";
 
 interface props {
@@ -34,12 +38,18 @@ interface address {
 const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
-  const { sellingType, setNetworkError, setScreenRedirection } =
-    React.useContext(AppContext) as AppContextType;
+  const {
+    sellingType,
+    setNetworkError,
+    setScreenRedirection,
+    setIsBackground,
+    setStatusPermission,
+    statusPermission,
+  } = React.useContext(AppContext) as AppContextType;
   const [showModalInfo, setShowModalInfo] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<address>();
   const [inBasketChoose, setInBasketChoose] = useState<any>(false);
-
+  const [loading, setLoading] = useState(false);
   function isObjEmpty(obj) {
     return Object.keys(obj).length === 0;
   }
@@ -47,9 +57,11 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const location = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
+
   const addressStore = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
   );
+
   const storelist = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store
   );
@@ -57,18 +69,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
     (state: Storage) => state.entities.accountStatusSlice.status
   );
 
-  var ActualAddressName = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.name?._j
-  );
-  var ActualAddressLatitude = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.latitude
-  );
-  var ActualAddressLongtitude = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.longtitude
-  );
-  var ActuelAddress = useSelector(
-    (state: Storage) => state?.entities?.addressSlice?.address
-  );
+  const isFocused = useIsFocused();
 
   const getAddressFromCoords = (latitude: number, longitude: number) => {
     return getAddressFromApi(latitude, longitude).then((response: any) => {
@@ -98,27 +99,36 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   };
 
   const doGetLocation = () => {
-    getLocation().then((res) => {
-      if (Boolean(res)) {
-        const nameAddress = getAddressFromCoords(
-          res?.coords?.latitude,
-          res?.coords?.longitude
-        );
-        try {
-          store.dispatch({
-            type: "locationSlice/setLocation",
-            payload: {
-              latitude: res?.coords?.latitude,
-              longtitude: res?.coords?.longitude,
-              name: nameAddress,
-            },
-          });
-        } catch (error) {
-          console.log("error redux store ----------", error);
-        }
-      }
-    });
+    requestLocationPermission(
+      setStatusPermission,
+      store,
+      setLoading,
+      null,
+      () => {}
+    );
   };
+  // const doGetLocation = () => {
+  //   getLocation(setIsBackground).then((res) => {
+  //     if (Boolean(res)) {
+  //       const nameAddress = getAddressFromCoords(
+  //         res?.coords?.latitude,
+  //         res?.coords?.longitude
+  //       );
+  //       try {
+  //         store.dispatch({
+  //           type: "locationSlice/setLocation",
+  //           payload: {
+  //             latitude: res?.coords?.latitude,
+  //             longtitude: res?.coords?.longitude,
+  //             name: nameAddress,
+  //           },
+  //         });
+  //       } catch (error) {
+  //         console.log("error redux store ----------", error);
+  //       }
+  //     }
+  //   });
+  // };
 
   const localisationPress = () => {
     if (sellingType == "delivery") {
@@ -133,15 +143,25 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
   const storeSelected = useSelector(
     (state: Storage) => state?.entities?.storeSlice?.store?.publicKey
   );
-  
 
+  const initStates = () => {
+    setInBasketChoose(false);
+    setModelHiddenAddress(false);
+    setShowModalInfo(false);
+  };
+
+  useEffect(() => {
+    if (isFocused) {
+      initStates();
+    }
+  }, [isFocused]);
 
   return (
     <View>
       <View>
         {Boolean(stateStatus) ? (
           <View>
-            {Boolean(addressStore?.name) || Boolean(selectedAddress?.name) ? (
+            {statusPermission == "granted" ? (
               <View testID="toggleWrapper-test-id" style={[styles.validCase]}>
                 <View style={styles.wrapper}>
                   {sellingType == "delivery" ? (
@@ -174,7 +194,9 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                             numberOfLines={1}
                             color={themeColors.whiteColor}
                           >
-                            {addressStore?.name}
+                            {addressStore?.name
+                              ? addressStore?.name
+                              : location?.name}
                           </AppText>
                         </View>
                       ) : (
@@ -205,7 +227,9 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                             numberOfLines={1}
                             color={themeColors.whiteColor}
                           >
-                            {selectedAddress?.name}
+                            {Boolean(selectedAddress?.name)
+                              ? selectedAddress?.name
+                              : location?.name}
                           </AppText>
                         </View>
                       )}

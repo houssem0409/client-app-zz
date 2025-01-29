@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Modal, Platform, View } from "react-native";
+import { Modal, PermissionsAndroid, Platform, View } from "react-native";
 import { useSelector, useStore } from "react-redux";
 import * as Notifications from "expo-notifications";
 import socket from "../utils/socket/socket";
@@ -16,7 +16,7 @@ import { ProfileScreen } from "../screens/ProfileScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import { safeJsonParse } from "../utils";
+import { checkLocationServices, safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
 
 import { Store } from "redux";
@@ -30,7 +30,12 @@ import ReviewModal from "../components/modals/ReviewModal";
 import { API } from "../config/baseApi";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import FeedSuccessModal from "../components/modals/FeedSuccessModal";
-
+import { AppState } from "react-native";
+import { NavigationContext } from "@react-navigation/native";
+import * as Updates from "expo-updates";
+import useLocationWatcher from "../utils/useLocationWatcher";
+import { Text, Button, Alert } from "react-native";
+import * as Location from "expo-location";
 const Stack = createNativeStackNavigator();
 
 Notifications.setNotificationHandler({
@@ -254,6 +259,95 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   const handleCloseModalSuccess = () => {
     setFeedSuccess(false);
   };
+  const appState = React.useRef(AppState.currentState);
+  const isReloading = React.useRef(false); // Prevent multiple reloads
+  const { setIsBackground, isBackground } = useContext(AppContext);
+
+  const requestPermission = async () => {
+    try {
+      setIsBackground(true); // Mark permission request as active
+
+      if (Platform.OS === "android") {
+        await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
+        );
+      } else {
+        // iOS permission handling (if needed)
+      }
+    } catch (error) {
+      console.error("Permission request failed:", error);
+    } finally {
+      setIsBackground(false); // Reset after permission request
+    }
+  };
+  useEffect(() => {
+    setIsBackground(false);
+  }, [isBackground]);
+  const navigation: any = React.useContext(NavigationContext);
+
+  // useEffect(() => {
+  //   const handleAppStateChange = async (nextAppState) => {
+  //     console.log(`AppState changed: ${appState.current} -> ${nextAppState}`);
+  //     console.log("isBack =========>", isBackground);
+
+  //     // Avoid reload if a permission request caused the transition
+  //     if (isBackground) {
+  //       console.log("Skipping reload due to permission request.");
+  //       appState.current = nextAppState;
+  //       return;
+  //     }
+
+  //     // Reload only when transitioning from background to active
+  //     if (appState.current === "background" && nextAppState === "active") {
+  //       console.log("App is coming to the foreground pppppppp!");
+
+  //       if (!isReloading.current) {
+  //         isReloading.current = true; // Prevent further reloads
+  //         console.log("uuuuuuuuuuuu");
+
+  //         try {
+  //           await Updates.reloadAsync(); // Reload the app
+  //         } catch (error) {
+  //           console.error("Failed to reload app:", error);
+  //         } finally {
+  //           isReloading.current = false; // Reset reloading flag
+  //         }
+  //       }
+  //     }
+
+  //     // Update app state
+  //     appState.current = nextAppState;
+  //   };
+
+  //   const subscription = AppState.addEventListener(
+  //     "change",
+  //     handleAppStateChange
+  //   );
+
+  //   return () => {
+  //     subscription.remove();
+  //   };
+  // }, [isBackground]);
+
+  useEffect(() => {
+    if (stateStatus) {
+      const interval = setInterval(async () => {
+        console.log("Checking for app updates...");
+
+        // Example condition to trigger reload
+        if (AppState.currentState == "background") {
+          try {
+            await Updates.reloadAsync(); // Reload the app
+          } catch (error) {
+            console.error("Failed to reload app:", error);
+          }
+        }
+      }, 2000); // Check every 5 seconds
+      return () => clearInterval(interval); // Cleanup interval on unmount
+    }
+  }, []);
+
+
 
   return (
     <>

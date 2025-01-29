@@ -36,7 +36,7 @@ const DefaultPizzaList = ({
   const store = useStore() as Store;
   const [refreshing, setRefreshing] = useState(false);
 
-  const activeStores : any = useSelector((state: Storage) => {
+  const activeStores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
   });
 
@@ -80,20 +80,12 @@ const DefaultPizzaList = ({
   };
   const Item = ({ item }: ItemProp) => {
     return (
-      <Pressable
-        style={styles.Container}
-        onPress={() => pizzaClick(item)}
-        disabled={
-          activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
-            ? true
-            : false
-        }
-      >
+      <Pressable style={styles.Container} onPress={() => pizzaClick(item)}>
         <View
           style={[
             item?.name == "PZZ_Start"
               ? { backgroundColor: "#FFFFFF" }
-              : { backgroundColor: themeColors.MessageContentText},
+              : { backgroundColor: themeColors.MessageContentText },
             styles.content,
             activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
               ? {}
@@ -123,17 +115,11 @@ const DefaultPizzaList = ({
       setRefreshing(false);
     }, 1000);
   }, []);
+  
 
   const renderedJSX = useMemo(() => {
     return (
-      <View
-        style={[
-          activeStores?.length <= 0 && stateAccount.toUpperCase() != "BLOCKED"
-            ? { opacity: 0.5 }
-            : {},
-          styles.flatListContainer,
-        ]}
-      >
+      <View style={[styles.flatListContainer]}>
         {catalogue?.length > 0 ? (
           // valider
           <FlatList
@@ -155,20 +141,30 @@ const DefaultPizzaList = ({
             }
           />
         ) : (
-          <View style={{ height: "100%", width: "100%", alignItems: "center" }}>
-            <AppText>Pas de pizza disponible pour le moment</AppText>
-
+          <View
+            style={{
+              height: "100%",
+              width: "100%",
+              alignItems: "center",
+              alignContent: "center",
+              justifyContent: "center",
+            }}
+          >
             <LottieView
               source={require("./../../assets/lottie-animations/Animation-boo.json")}
               autoPlay
               loop
-              style={{ alignSelf: "center" }}
+              style={{
+                alignSelf: "center",
+                height: "60%",
+                width: "60%",
+              }}
             />
           </View>
         )}
       </View>
     );
-  }, [catalogue ,  activeStores?.length ]);
+  }, [catalogue?.length, activeStores?.length]);
   return renderedJSX;
 };
 const styles = StyleSheet.create({

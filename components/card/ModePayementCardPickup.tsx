@@ -5,7 +5,7 @@ import { StyleSheet, View, Pressable, Modal } from "react-native";
 import IconExclamation from "react-native-vector-icons/AntDesign";
 import { useSelector } from "react-redux";
 import { totalPrice } from "../../utils";
-import { NavigationContext } from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import ModalInfo from "../modals/ModalInfo";
 import { AppContext } from "../../utils/Theme/ThemeContext";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -52,6 +52,15 @@ const ModePayementCardPickup = ({
   const showInfo = () => {
     setShowModalInfo(true);
   };
+
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (isFocused) {
+      setShowModalInfo(false)
+      
+    }
+  }, [isFocused]);
 
   return (
     <View style={{ flex: 1 }}>

@@ -7,7 +7,6 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 interface ItemProp {
   item: Pizza;
 }
@@ -17,12 +16,7 @@ interface props {
 
 const ExtraCatalogue = ({ catalogue }: props) => {
   const store = useStore() as Store;
-  const activeStores : any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
-  });
-  const stateAccount = useSelector(
-    (state: Storage) => state?.entities?.accountStatusSlice?.status
-  );
+
   const addExtra = (item) => {
     try {
       store.dispatch({
@@ -41,22 +35,11 @@ const ExtraCatalogue = ({ catalogue }: props) => {
       </View>
     );
   };
-  const getCountry = async () => {
-    const country = getFromSecureStorage("country");
-    return country;
-  };
+
 
   const Item = ({ item }: ItemProp) => {
     return (
-      <Pressable
-        style={styles.itemContainer}
-        onPress={() => addExtra(item)}
-        disabled={
-          activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
-            ? true
-            : false
-        }
-      >
+      <Pressable style={styles.itemContainer} onPress={() => addExtra(item)}>
         <View
           style={[
             item?.name == "PZZ_Start"
@@ -67,20 +50,7 @@ const ExtraCatalogue = ({ catalogue }: props) => {
               width: "100%",
               borderRadius: 9,
             },
-            activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
-              ? {}
-              : {
-                  shadowColor: "#0000008C",
-
-                  shadowOffset: {
-                    width: -2,
-                    height: 4,
-                  },
-                  shadowOpacity: 0.28,
-                  shadowRadius: 6,
-
-                  elevation: 6,
-                },
+          
           ]}
         >
           <ExtraCard item={item} />
@@ -100,11 +70,7 @@ const ExtraCatalogue = ({ catalogue }: props) => {
           extraState.length > 0
             ? { flex: 1, paddingHorizontal: 5 }
             : { height: WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 },
-          activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
-            ? {
-                opacity: 0.5,
-              }
-            : {},
+        
         ]}
       >
         {catalogue?.length > 0 ? (

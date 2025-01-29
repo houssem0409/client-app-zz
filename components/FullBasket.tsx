@@ -1,7 +1,11 @@
 import { View, StyleSheet, Pressable } from "react-native";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
 import AppText from "./Buttons/AppText";
-import { quantityInBasket, totalPricePickup } from "../utils";
+import {
+  quantityInBasket,
+  requestLocationPermission,
+  totalPricePickup,
+} from "../utils";
 import PanierContentCard from "./card/PanierContentCard";
 import ValidateAddress from "./card/ValidateAddress";
 import ModePayementCard from "./card/ModePayementCard";
@@ -10,9 +14,10 @@ import AnimatedLottieView from "lottie-react-native";
 import AppButton from "./Buttons/AppButton";
 import { themeColors } from "../utils/Theme/Colors";
 import { LinearGradient } from "expo-linear-gradient";
-import { useSelector } from "react-redux";
-import React from "react";
+import { useSelector, useStore } from "react-redux";
+import React, { useState } from "react";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
+import { Store } from "redux";
 
 const FullBasket = ({
   viderPanierAction,
@@ -27,14 +32,21 @@ const FullBasket = ({
   payer,
   navigation,
   shortestLocation,
-  isFirstOrder
+  isFirstOrder,
 }) => {
-  const { sellingType } = React.useContext(AppContext) as AppContextType;
+  const store = useStore() as Store;
+  const [loading, setLoading] = useState(false);
+
+  const { sellingType, statusPermission, setStatusPermission } =
+    React.useContext(AppContext) as AppContextType;
   let sold = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
   const statusUser = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
+  );
+  const currentLoc = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user
   );
   const addressStore = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address
@@ -45,10 +57,18 @@ const FullBasket = ({
   const extraStateSelector = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
-  const activeStores : any = useSelector((state: Storage) => {
+  const activeStores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
   });
-
+  const doGetLocationPress = () => {
+    requestLocationPermission(
+      setStatusPermission,
+      store,
+      setLoading,
+      null,
+      () => {}
+    );
+  };
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -81,7 +101,9 @@ const FullBasket = ({
         testID="panier-card-test-id"
         style={[
           Boolean(statusUser) &&
-          (Boolean(addressStore?.name) || Boolean(selectedAddress?.name))
+          (Boolean(addressStore?.name) ||
+            Boolean(selectedAddress?.name) ||
+            Boolean(currentLoc?.name))
             ? { height: "47%", marginBottom: 15 }
             : { height: "53%", marginBottom: 10 },
           { width: "100%" },
@@ -96,7 +118,10 @@ const FullBasket = ({
         />
       </View>
       {Boolean(statusUser) &&
-      (Boolean(addressStore?.name) || Boolean(selectedAddress?.name)) ? (
+      (Boolean(addressStore?.name) ||
+        Boolean(selectedAddress?.name) ||
+        Boolean(currentLoc?.name)) &&
+      statusPermission == "granted" ? (
         <LinearGradient
           colors={
             activeStores <= 0
@@ -107,7 +132,9 @@ const FullBasket = ({
           }
           style={[
             Boolean(statusUser) &&
-            (Boolean(addressStore?.name) || Boolean(selectedAddress?.name))
+            (Boolean(addressStore?.name) ||
+              Boolean(selectedAddress?.name) ||
+              Boolean(currentLoc?.name))
               ? { height: "47%" }
               : { height: "47%" },
             {
@@ -162,14 +189,13 @@ const FullBasket = ({
                 />
               ) : (
                 <AppButton
-                  disabled={activeStores <= 0 ? true : false}
+                  disabled={false}
                   onPress={() => payer()}
                   title={"Passer la commande"}
                   color={themeColors.primaryColor}
                   textColor={
-                    (sellingType != "delivery" &&
-                      totalPricePickup(stateProducts) > sold) ||
-                    activeStores <= 0
+                    sellingType != "delivery" &&
+                    totalPricePickup(stateProducts) > sold
                       ? "#AAAAAA"
                       : themeColors.btnGreen
                   }
@@ -222,7 +248,7 @@ const FullBasket = ({
               }}
               onPress={() =>
                 Boolean(statusUser)
-                  ? doGetLocation()
+                  ? doGetLocationPress()
                   : navigation.navigate("Login")
               }
             >

@@ -595,7 +595,10 @@ export const deliveryFeesCalculateCustom = (
       return { fees: 0, outOfZone: true }; // Fees could be 0 or any default value for out-of-zone
     }
 
+
     // Otherwise, return the last fee with outOfZone = false
+ 
+
     return {
       fees: feeStructure[feeStructure.length - 1].fees,
       outOfZone: false,
@@ -654,6 +657,71 @@ export function checkIfActive(data) {
   return true;
 }
 
+export const requestLocationPermission = async (
+  setStatusPermission: any,
+  store: any,
+  setLoading: any,
+  navigation: any,
+  passerClick
+) => {
+  setLoading(true);
+  try {
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== "granted") {
+      setLoading(false);
+      checkLocationServices();
+      return;
+    }
+    setStatusPermission(status);
+    // Fetch location
+    const location = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.High,
+    });
+
+    // Extract latitude and longitude
+    const { latitude, longitude } = location.coords;
+
+    // Fetch address using reverse geocoding
+    const geocodedAddress = await Location.reverseGeocodeAsync({
+      latitude,
+      longitude,
+    });
+    if (geocodedAddress.length > 0) {
+      setLoading(false);
+
+      const formattedAddress = `${geocodedAddress[0].name}, ${geocodedAddress[0].street}, ${geocodedAddress[0].city}, ${geocodedAddress[0].region}, ${geocodedAddress[0].country}`;
+
+      try {
+        store.dispatch({
+          type: "locationSlice/setLocation",
+          payload: {
+            latitude: latitude,
+            longtitude: longitude,
+            name: formattedAddress,
+          },
+        });
+        navigation.navigate("RootPizzaCycle", {
+          screen: "Home",
+        });
+      } catch (error) {
+        setLoading(false);
+
+        console.log("error redux store", error);
+      }
+    } else {
+      setLoading(false);
+
+      console.log("errror");
+    }
+  } catch (error) {
+    setLoading(false);
+
+    console.error(error);
+  } finally {
+    passerClick();
+  }
+};
+
 export const checkLocationServices = () => {
   Geolocation.getCurrentPosition(
     () => {
@@ -683,7 +751,9 @@ export const checkLocationServices = () => {
     }
   );
 };
-export async function getLocation() {
+
+export async function getLocation(setIsBackground: any) {
+  setIsBackground(false);
   let { status } = await Location.requestForegroundPermissionsAsync();
 
   if (status !== "granted") {
@@ -696,10 +766,6 @@ export async function getLocation() {
   });
   return location;
 }
-
-///************************************************************** */
-
-/*/********************************************** */
 
 export const getAddressFromApi = async (
   latitude: number,
@@ -752,9 +818,9 @@ export function getTheNearestStore(stores, addressStore, stateLocation): any {
   return { shortestDistance, closestLocation };
 }
 
-export const doGetLocationAndUpdateStore = async (store) => {
+export const doGetLocationAndUpdateStore = async (store, setIsBackground) => {
   try {
-    const res = await getLocation();
+    const res = await getLocation(setIsBackground);
     if (res) {
       const { latitude, longitude } = res.coords;
       const nameAddress: any = await getAddressFromApi(latitude, longitude);
@@ -1003,7 +1069,7 @@ export const findClosestStore = (currentLocation, stores) => {
   };
 
   if (!stores || stores.length === 0) {
-    throw new Error("Store list is empty.");
+    return false
   }
 
   let closestStore = null;
@@ -1100,3 +1166,23 @@ export const disconnectClick = async (
 
   navigation.navigate("Login");
 };
+
+import { useEffect } from "react";
+import { useIsFocused } from "@react-navigation/native";
+
+const useFocusedEffect = (callback) => {
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (isFocused) {
+      const cleanup = callback();
+      return () => {
+        if (typeof cleanup === "function") {
+          cleanup();
+        }
+      };
+    }
+  }, [isFocused, callback]);
+};
+
+export default useFocusedEffect;

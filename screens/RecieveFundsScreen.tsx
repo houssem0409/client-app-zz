@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 import {
   Image,
@@ -30,6 +30,7 @@ function RecieveFundsScreen(): React.ReactElement {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [country , setCountry] = useState('')
+
   useEffect(() => {
     const initializePaymentSheet = async () => {
       if (!clientSecret) return;
@@ -92,6 +93,8 @@ function RecieveFundsScreen(): React.ReactElement {
     return () => {};
   }, []);
 
+
+  
   // const handleCreditCardPress = () => Linking.openURL("https://google.com");
   const closeModal = () => {
     setShowModal(false);
@@ -118,7 +121,12 @@ function RecieveFundsScreen(): React.ReactElement {
      getCountry()
   } , [])
 
+
   
+
+
+  // Use the hook
+
   return (
     <View style={{ flex: 1, backgroundColor: themeColors.whiteColor }}>
       <CustomHeader title="Recevoir des fonds" />

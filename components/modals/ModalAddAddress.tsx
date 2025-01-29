@@ -79,6 +79,7 @@ const ModalAddAddress = ({
   }
 
   const submitAddress = async () => {
+    
     const phone = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
 
