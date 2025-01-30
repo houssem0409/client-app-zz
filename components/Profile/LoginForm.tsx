@@ -135,7 +135,7 @@ const LoginForm = ({
 
                 <AppPhoneNumberInput
                   onSubmitEditing={handleSubmit}
-                  returnKeyType="go"
+                  returnKeyType="done"
                   style={[styles.textinput]}
                   defaultValue={values?.phoneNumber}
                   placeholder="Téléphone"
@@ -194,7 +194,7 @@ const LoginForm = ({
                         source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
                         autoPlay
                         loop
-                        style={{height : "40%" , width : "40%"}}
+                        style={{ height: "40%", width: "40%" }}
                       />
                     </View>
                   ) : (

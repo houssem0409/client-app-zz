@@ -155,9 +155,9 @@ function SendFundsScreen({
                               value={values?.fundsToTransfer}
                               onChangeText={handleChange("fundsToTransfer")}
                               placeholderTextColor="#928F92"
+                              returnKeyLabel="done"
+                              returnKeyType="done"
                             />
-
-                           
                           </View>
                           {errors.fundsToTransfer && (
                             <AppText
@@ -178,7 +178,6 @@ function SendFundsScreen({
                           <AppText fontWeight={600} fontSize={42}>
                             {moneyToSend.toString()}
                           </AppText>
-                         
                         </View>
                       )}
                       <View
@@ -205,8 +204,8 @@ function SendFundsScreen({
                           <AppText
                             style={{
                               backgroundColor: "#E9E9E9",
-                              paddingHorizontal : 10,
-                              paddingVertical : 5,
+                              paddingHorizontal: 10,
+                              paddingVertical: 5,
                               borderTopLeftRadius: 9,
                               borderTopRightRadius: 9,
                               textAlign: "center",
