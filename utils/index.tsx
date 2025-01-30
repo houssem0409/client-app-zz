@@ -595,9 +595,7 @@ export const deliveryFeesCalculateCustom = (
       return { fees: 0, outOfZone: true }; // Fees could be 0 or any default value for out-of-zone
     }
 
-
     // Otherwise, return the last fee with outOfZone = false
- 
 
     return {
       fees: feeStructure[feeStructure.length - 1].fees,
@@ -787,24 +785,26 @@ export const getAddressFromApi = async (
 export function getTheNearestStore(stores, addressStore, stateLocation): any {
   let shortestDistance = Infinity;
   let closestLocation = null;
+
   stores.forEach((location: any) => {
     if (Boolean(addressStore?.name)) {
+
       const d = distance(
         addressStore?.latitude,
         addressStore?.longtitude,
-        location.store?.adresses.latitude,
-        location.store?.adresses.longtitude
+        location.store?.adresses?.latitude,
+        location.store?.adresses?.longtitude
       );
       if (d < shortestDistance) {
         shortestDistance = d;
         closestLocation = location;
       }
-    } else if (stateLocation?.user?.latitude != "") {
+    } else if (Boolean(stateLocation?.user?.latitude)) {
       const d = distance(
-        stateLocation.user.latitude,
-        stateLocation.user.longtitude,
-        location.store.adresses.latitude,
-        location.store.adresses.longtitude
+        stateLocation?.user?.latitude,
+        stateLocation?.user?.longtitude,
+        location?.store?.adresses?.latitude,
+        location?.store?.adresses?.longtitude
       );
       if (d < shortestDistance) {
         shortestDistance = d;
@@ -969,7 +969,7 @@ const getRealDistanceFix = async (
 export async function getTheNearestStoreFix(
   stores: any[],
   addressStore: { latitude: number; longtitude: number; name?: string } | null,
-  stateLocation: { user: { latitude: number; longtitude: number } } | null
+  stateLocation: any
 ): Promise<any> {
   let shortestDistance = Infinity;
   let closestLocation = null;
@@ -984,11 +984,11 @@ export async function getTheNearestStoreFix(
     let originLng: number | null = null;
 
     if (addressStore?.name) {
-      originLat = addressStore.latitude;
-      originLng = addressStore.longtitude;
+      originLat = addressStore?.latitude;
+      originLng = addressStore?.longtitude;
     } else if (stateLocation?.user?.latitude) {
-      originLat = stateLocation.user.latitude;
-      originLng = stateLocation.user.longtitude;
+      originLat = stateLocation?.user?.latitude;
+      originLng = stateLocation?.user?.longitude;
     }
 
     if (originLat !== null && originLng !== null) {
@@ -1069,7 +1069,7 @@ export const findClosestStore = (currentLocation, stores) => {
   };
 
   if (!stores || stores.length === 0) {
-    return false
+    return false;
   }
 
   let closestStore = null;

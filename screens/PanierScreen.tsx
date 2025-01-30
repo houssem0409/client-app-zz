@@ -324,7 +324,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
               longtitude: Boolean(addressStore?.name)
                 ? addressStore?.longtitude
                 : stateLocation == "granted"
-                ? currentLocation?.longitude
+                ? currentLocation?.longtitude
                 : selectedAddress?.longtitude,
             },
           },

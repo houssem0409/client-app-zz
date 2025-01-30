@@ -74,7 +74,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
       if (Boolean(addressSelected?.name)) {
         const d = distance(
           addressSelected?.latitude,
-          addressSelected?.longitude,
+          addressSelected?.longtitude,
           location.store?.adresses.latitude,
           location.store?.adresses.longtitude
         );
@@ -86,7 +86,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
 
         const d = distance(
           CurrentLocation.latitude,
-          CurrentLocation.longitude,
+          CurrentLocation.longtitude,
           location.store.adresses.latitude,
           location.store.adresses.longtitude
         );
@@ -152,7 +152,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                               key={index}
                               origin={{
                                 latitude: CurrentLocation?.latitude,
-                                longitude: CurrentLocation?.longitude,
+                                longitude: CurrentLocation?.longtitude,
                               }}
                               destination={{
                                 latitude: storemap?.store?.adresses?.latitude,
@@ -228,7 +228,7 @@ export const PizzaStoreScreen = (): React.ReactElement => {
                 <Marker
                   coordinate={{
                     latitude: CurrentLocation?.latitude,
-                    longitude: CurrentLocation?.longitude,
+                    longitude: CurrentLocation?.longtitude,
                   }}
                 >
                   <View style={styles.pinAnimatedContainer}>

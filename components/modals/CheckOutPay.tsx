@@ -36,6 +36,8 @@ const CheckOutPay = ({
 
   // Initialize payment sheet after clientSecret is set
   const initializePaymentSheet = async (clientSecret: string) => {
+    console.log("dddd" , clientSecret);
+    
     const { error } = await initPaymentSheet({
       paymentIntentClientSecret: clientSecret,
       merchantDisplayName: "Your App Name",
@@ -62,17 +64,22 @@ const CheckOutPay = ({
     }
   };
 
-  const fetchPaymentIntent = async (amount: number, publicKey: any) => {
+  const fetchPaymentIntent = async (amount: any, publicKey: any) => {
+    console.log("amount" , typeof amount.toFixed(2));
+    const convAmount = Math.round(amount * 100);
     const bodyData = {
-      amount: amount,
-      currency: "USD",
+      amount: convAmount,
+      currency: "CAD",
       receiverPublicKey: publicKey,
       note: "stripe-payment",
     };
     const result = await createPaymentIntent(bodyData); // USD for payment
-
+      console.log("result" , result);
+      
     if (result.success) {
       const secret = result.content.content.clientSecret;
+      console.log("secret" , secret);
+      
       setClientSecret(secret); // Save clientSecret from the result
       onClose();
       // Initialize the payment sheet once the client secret is fetched

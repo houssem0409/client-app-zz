@@ -71,7 +71,7 @@ const FullBasket = ({
   };
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={styles.header}> 
         <AppText
           fontSize={14}
           fontWeight={400}

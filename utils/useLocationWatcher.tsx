@@ -82,7 +82,7 @@ const useLocationWatcher = () => {
                 type: "locationSlice/setLocation",
                 payload: {
                   latitude,
-                  longitude,
+                  longtitude : longitude,
                   name: completeAddress,
                 },
               });

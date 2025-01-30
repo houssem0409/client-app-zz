@@ -53,7 +53,7 @@ const CardStore = ({
     if (Boolean(CurrentLocation?.latitude)) {
       return distance(
         CurrentLocation?.latitude,
-        CurrentLocation?.longitude,
+        CurrentLocation?.longtitude,
         currentStore?.store?.adresses?.latitude,
         currentStore?.store?.adresses?.longtitude
       );

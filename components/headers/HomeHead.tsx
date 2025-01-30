@@ -143,7 +143,7 @@ const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
   ) => {
     store.dispatch({
       type: "locationSlice/setLocation",
-      payload: { latitude, longitude, name },
+      payload: { latitude, longtitude: longitude, name },
     });
   };
 

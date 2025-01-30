@@ -33,7 +33,7 @@ const ModalAddAddress = ({
 
   const [pinPosition, setPinPosition] = useState({
     latitude: state?.latitude,
-    longitude: state?.longitude,
+    longitude: state?.longtitude,
   });
 
   const [address, setAddress] = useState("");
@@ -252,7 +252,7 @@ const ModalAddAddress = ({
   };
 
   useEffect(() => {
-    getAddressFromApi(state?.latitude, state?.longitude)
+    getAddressFromApi(state?.latitude, state?.longtitude)
       .then((result) => {
         if (result) {
           setAddress(result.results[0].formatted_address.substring(1, 45));
