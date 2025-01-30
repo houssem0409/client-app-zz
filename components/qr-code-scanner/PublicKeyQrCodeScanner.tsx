@@ -138,7 +138,6 @@ export default function PublicKeyQrCodeScanner({
             <View style={styles.boxStyle}>
               <Pressable
                 onPress={() => {
-                  useAppStateListener(handleAppStateChange, false);
 
                   setIsBackground(false);
                   setShowQrScanner(false);

@@ -91,13 +91,16 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           </AppText>
         </View>
       </View>
-
+    
+      <View style={{height : 100 , width : 100 }}>
+ 
       <AppTextInput
         placeholder="Note de transaction"
         onChangeText={props.handleChange}
         value={props.values.note}
         inputStyle={styles.appTextInputStyle}
       />
+      </View>
       <View
         style={{
           minWidth: phoneWidth * 0.8,
@@ -126,7 +129,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
             />
           </View>
         ) : (
-          <>
+          <View style={styles.btnsWrapper}>
             <Pressable
               onPress={props.hideConfirmPopUp}
               style={{
@@ -162,7 +165,7 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
                 Accepter
               </AppText>
             </Pressable>
-          </>
+          </View>
         )}
       </View>
     </KeyboardAvoidingView>
@@ -198,9 +201,18 @@ const styles = StyleSheet.create({
   appTextInputStyle: {
     minWidth: phoneWidth * 0.8,
     textAlign: "center",
-    height: 50,
+    height: 60,
     backgroundColor: "#F5F5F5",
     borderRadius: 9,
     marginBottom: 10,
+    minHeight : 60
+  },
+  btnsWrapper: {
+    height: "30%",
+    minHeight: 60,
+    width: "100%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-around",
   },
 });

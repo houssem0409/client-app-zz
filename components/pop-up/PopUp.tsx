@@ -57,6 +57,7 @@ const PopUp: React.FC<PopUpProps> = ({
         testID="blur-view-pop-up"
       />
 
+     
       <View style={styles.container} testID="pop-up-content-container">
         <View style={[styles.closeIconContainer]}>
           <IconCard
@@ -77,7 +78,6 @@ const PopUp: React.FC<PopUpProps> = ({
               },
               {
                 borderColor: themeColors.grayBorderInput,
-                borderWidth: 2,
               },
             ]}
           >
@@ -140,8 +140,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
-    marginTop: -40,
-    height: "20%",
+    marginTop: -60,
+    height: "auto",
   },
   modalStyle: {
     margin: 0,
@@ -162,6 +162,13 @@ const styles = StyleSheet.create({
   },
   allModalContainer: {
     marginTop: phoneHeigth * 0.1,
+    height : "auto",
+    backgroundColor : themeColors.profileInputBgColor,
+    width : "98%",
+    alignSelf : "center",
+    borderRadius : 9,
+    justifyContent : "flex-start"
+  
   },
   popUpIcon: {
     position: "absolute",
@@ -186,10 +193,11 @@ const styles = StyleSheet.create({
   modalContainer: {
     alignSelf: "center",
     marginTop: phoneHeigth * 0.05,
-    borderRadius: 12,
     paddingHorizontal: 6,
     width: "94%",
-    // height: phoneHeigth * 0.45,
+    maxHeight : "70%",
+    height: "auto",
+    alignItems : "center"
   },
   titleStyle: {
     textAlign: "center",
@@ -201,6 +209,9 @@ const styles = StyleSheet.create({
     width: "94%",
     paddingHorizontal: 20,
     paddingVertical: 20,
+    height : "auto",
+    minHeight : "50%",
+     
     // paddingBottom: 20,
   },
   buttonsContainer: {
@@ -211,12 +222,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   btnsContainer: {
-    height: "40%",
     width: "100%",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
     paddingHorizontal: 15,
+
   },
   cancelBtn: {
     height: "45%",
