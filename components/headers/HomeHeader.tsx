@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Animated } from "react-native";
+import { StyleSheet, View, Pressable, Animated, Linking } from "react-native";
 
 import IconWallet from "react-native-vector-icons/Entypo";
 
@@ -18,6 +18,7 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AnimatedLottieView from "lottie-react-native";
 import { convertToShortNumber } from "../../utils";
+import envconf from "../../envConf";
 
 interface props {
   showTotal: boolean;
@@ -35,9 +36,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     (state: Storage) => state?.entities?.orderSlice?.product
   );
 
-  const activeStores : any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
-  });
   const store = useStore() as Store;
 
   const getStatusAccount = async () => {
@@ -55,6 +53,8 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
 
     socket.on("ClientUpdate", (data) => {
+      console.log("data =========>", data);
+
       if (data?.phoneNumber == phoneNumber) {
         getMyPhone()
           .then((res) => {
@@ -126,129 +126,136 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     gettWalletSolde();
   }, []);
 
+  const activeStores: any = useSelector((state: Storage) => {
+    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
+  });
+
+
+  const anyActiveStore = () => {
+    // Check if there's any store with 'active' set to true
+    return activeStores.some((store) => store.store?.active === true);
+  };
+  const doCall = () => {
+    Linking.openURL(`tel:${envconf?.EXPO_PUBLIC_PIZZAIE_CONTACT}`);
+  };
   return (
     <>
-      {activeStores <= 0 && stateStatus.toUpperCase() != "BLOCKED" ? (
+      {!anyActiveStore() && stateStatus.toUpperCase() != "BLOCKED" ? (
         <View style={styles.content}>
-           <View
+          <View
+            style={{
+              width: "25%",
+              justifyContent: "flex-start",
+              alignItems: "flex-start",
+              paddingLeft: 15,
+            }}
+          >
+            <View
               style={{
-                width: "25%",
-                justifyContent: "flex-start",
-                alignItems: "flex-start",
-                paddingLeft: 15,
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
               <View
                 style={{
                   flexDirection: "row",
                   justifyContent: "center",
-                  alignItems: "center",
+                  alignItems: "flex-start",
                 }}
               >
-                <View
+                <Pressable
                   style={{
+                    height: 35,
+                    alignSelf: "center",
+                    backgroundColor: "white",
+                    borderRadius: 18,
                     flexDirection: "row",
                     justifyContent: "center",
                     alignItems: "flex-start",
                   }}
+                  onPress={() =>
+                    toggleSwitch(
+                      orderState,
+                      navigation,
+                      setModalSwitch,
+                      storeSelected
+                    )
+                  }
                 >
-                  <Pressable
-                    style={{
-                      height: 35,
-                      alignSelf: "center",
-                      backgroundColor: "white",
-                      borderRadius: 18,
-                      flexDirection: "row",
-                      justifyContent: "center",
-                      alignItems: "flex-start",
-                    }}
-                    onPress={() =>
-                      toggleSwitch(
-                        orderState,
-                        navigation,
-                        setModalSwitch,
-                        storeSelected
-                      )
-                    }
-                  >
-                    <Animated.View
-                      style={[
-                        sellingType == "delivery"
-                          ? {
-                              backgroundColor: themeColors.btnGreen,
-                            }
-                          : {
-                              backgroundColor: "red",
-                            },
-                        styles.circle,
-                        {
-                          transform: [{ translateX }],
-                          justifyContent: "center",
-                          alignItems: "center",
-                          position: "absolute",
-                          marginLeft: "2.5%",
-                        },
-                      ]}
+                  <Animated.View
+                    style={[
+                      sellingType == "delivery"
+                        ? {
+                            backgroundColor: themeColors.btnGreen,
+                          }
+                        : {
+                            backgroundColor: "red",
+                          },
+                      styles.circle,
+                      {
+                        transform: [{ translateX }],
+                        justifyContent: "center",
+                        alignItems: "center",
+                        position: "absolute",
+                        marginLeft: "2.5%",
+                      },
+                    ]}
+                  />
+                  {sellingType == "delivery" ? (
+                    <IconDelivery
+                      name="delivery-dining"
+                      size={24}
+                      color="white"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        marginHorizontal: 5,
+                      }}
                     />
-                    {sellingType == "delivery" ? (
-                      <IconDelivery
-                        name="delivery-dining"
-                        size={24}
-                        color="white"
-                        style={{
-                          alignSelf: "center",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          marginHorizontal: 5,
-                        }}
-                      />
-                    ) : (
-                      <IconDelivery
-                        name="delivery-dining"
-                        size={24}
-                        color="black"
-                        style={{
-                          alignSelf: "center",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          marginHorizontal: 5,
-                        }}
-                      />
-                    )}
-                    {sellingType == "delivery" ? (
-                      <IconPickup
-                        name="store"
-                        size={24}
-                        color="black"
-                        style={{
-                          alignSelf: "center",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          marginHorizontal: 5,
-                        }}
-                      />
-                    ) : (
-                      <IconPickup
-                        name="store"
-                        size={24}
-                        color="white"
-                        style={{
-                          alignSelf: "center",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          marginHorizontal: 5,
-                        }}
-                      />
-                    )}
-                  </Pressable>
-                  {/* <ToggleMode
-                    orderState={orderState}
-                    setModalSwitch={setModalSwitch}
-                    storeSelected={storeSelected}
-                  /> */}
-                </View>
+                  ) : (
+                    <IconDelivery
+                      name="delivery-dining"
+                      size={24}
+                      color="black"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        marginHorizontal: 5,
+                      }}
+                    />
+                  )}
+                  {sellingType == "delivery" ? (
+                    <IconPickup
+                      name="store"
+                      size={24}
+                      color="black"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        marginHorizontal: 5,
+                      }}
+                    />
+                  ) : (
+                    <IconPickup
+                      name="store"
+                      size={24}
+                      color="white"
+                      style={{
+                        alignSelf: "center",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        marginHorizontal: 5,
+                      }}
+                    />
+                  )}
+                </Pressable>
               </View>
             </View>
+          </View>
           <View style={styles.contentWrapper}>
             <AppText
               color={"#000"}
@@ -259,7 +266,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
               Aucun magazin n'est disponible
             </AppText>
           </View>
-          
+
           <View style={styles.wrapper}>
             {stateStatus.toUpperCase() == "VALID" ? (
               <View style={styles.moneyWrapper}>
@@ -326,7 +333,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                     alignSelf: "center",
                   }}
                 >
-                  <View
+                  <Pressable
                     style={{
                       alignItems: "center",
                       justifyContent: "space-around",
@@ -336,6 +343,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       borderRadius: 10,
                       padding: 5,
                     }}
+                    onPress={() => doCall()}
                   >
                     <AppText
                       fontSize={14}
@@ -350,7 +358,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       color={themeColors.btnGreen}
                       style={{ borderRadius: 10 }}
                     />
-                  </View>
+                  </Pressable>
                 </Pressable>
               </View>
             ) : (
@@ -614,7 +622,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                       alignSelf: "center",
                     }}
                   >
-                    <View
+                    <Pressable
                       style={{
                         alignItems: "center",
                         justifyContent: "space-around",
@@ -624,6 +632,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                         borderRadius: 10,
                         padding: 5,
                       }}
+                      onPress={() => doCall()}
                     >
                       <AppText
                         fontSize={14}
@@ -638,7 +647,7 @@ const HomeHeader = ({ setModalSwitch }: props) => {
                         color={themeColors.btnGreen}
                         style={{ borderRadius: 10 }}
                       />
-                    </View>
+                    </Pressable>
                   </Pressable>
                 </View>
               ) : (

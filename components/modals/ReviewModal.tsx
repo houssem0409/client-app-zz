@@ -18,6 +18,7 @@ import PizzaFeedAsset from "../../assets/pizzaFeedBackAsset.svg";
 import { getQteReview, submitReview } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
+import Staro from "react-native-vector-icons/AntDesign";
 
 interface ReviewModalProps {
   onClose: any;
@@ -190,10 +191,11 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
                 key={index}
                 onPress={() => handleStarPress(index)}
               >
-                <Ionicons
-                  name={index < ratings[currentStep] ? "star" : "star-outline"}
-                  size={32}
-                  color={index < ratings[currentStep] ? "#FFD700" : "#CCCCCC"}
+               
+                <Staro
+                  name="star"
+                  size={38}
+                  color={index < ratings[currentStep] ? "#FEBF3F" : "#CCCCCC"}
                 />
               </TouchableOpacity>
             ))}
@@ -284,8 +286,10 @@ const styles = StyleSheet.create({
   },
   starsContainer: {
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: "space-evenly",
+
     marginBottom: 10,
+    width: "80%",
   },
   feedbackText: {
     fontSize: 14,
@@ -303,18 +307,20 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   nextButton: {
-    backgroundColor: "#28a745",
+    backgroundColor: "#159B7B",
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 5,
     marginBottom: 10,
+    width: "100%",
+    alignItems: "center",
   },
   nextButtonText: {
     color: "white",
     fontSize: 16,
   },
   skipText: {
-    color: "#007bff",
+    color: "#707070",
     fontSize: 16,
     marginTop: 10,
   },

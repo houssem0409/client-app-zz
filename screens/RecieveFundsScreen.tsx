@@ -24,12 +24,13 @@ import { handleSharePress } from "../utils";
 import CheckOutPay from "../components/modals/CheckOutPay";
 import RechargeSuccessModal from "../components/modals/RechargeSuccessfulModal";
 import { useStripe } from "@stripe/stripe-react-native";
+import { LinearGradient } from "expo-linear-gradient";
 
 function RecieveFundsScreen(): React.ReactElement {
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
-  const [country , setCountry] = useState('')
+  const [country, setCountry] = useState("");
 
   useEffect(() => {
     const initializePaymentSheet = async () => {
@@ -93,8 +94,6 @@ function RecieveFundsScreen(): React.ReactElement {
     return () => {};
   }, []);
 
-
-  
   // const handleCreditCardPress = () => Linking.openURL("https://google.com");
   const closeModal = () => {
     setShowModal(false);
@@ -114,16 +113,12 @@ function RecieveFundsScreen(): React.ReactElement {
   };
 
   const getCountry = async () => {
-    const country = await getFromSecureStorage("country")
-    setCountry(country)
-  }
+    const country = await getFromSecureStorage("country");
+    setCountry(country);
+  };
   useEffect(() => {
-     getCountry()
-  } , [])
-
-
-  
-
+    getCountry();
+  }, []);
 
   // Use the hook
 
@@ -171,30 +166,72 @@ function RecieveFundsScreen(): React.ReactElement {
       </View>
       <View style={styles.buttonsContainer}>
         <AppText fontWeight={400}>Ou vous pouvez recharger via</AppText>
-        <TouchableOpacity
-          
-          testID="credit-card-touchable"
-          style={[
-            styles.creditCardContainer,
-            {
-              backgroundColor: themeColors.grayCancelBgBtn,
-            },
-          ]}
-          onPress={handleCreditCardPress}
-          disabled={country == "Tunisia" ? true : false}
-        >
-          <AppText fontSize={16}>Credit Card</AppText>
-          <View style={styles.imagesContainer}>
-            <Image
-              source={require("../assets/visa.png")}
-              style={styles.visaImageStyles}
-            />
-            <Image
-              source={require("../assets/mastercard.png")}
-              style={styles.mastercardImageStyles}
-            />
-          </View>
-        </TouchableOpacity>
+        {country != "Tunisia" ? (
+          <TouchableOpacity
+            testID="credit-card-touchable"
+            style={[
+              styles.creditCardContainer,
+              {
+                backgroundColor: country != "Tunisia" && "#fff",
+              },
+            ]}
+            onPress={handleCreditCardPress}
+            disabled={country == "Tunisia" ? true : false}
+          >
+            <LinearGradient
+              colors={["#C6F4E9", "#FFFFFF"]}
+              start={{ x: 0, y: 0 }} // start from left
+              end={{ x: 1, y: 0 }} // end at right
+              style={{
+                width: "100%",
+                flexDirection: "row",
+                justifyContent: "space-between",
+                padding: 5,
+                paddingHorizontal: 10,
+                alignItems: "center",
+                borderRadius: 9,
+              }}
+            >
+              <AppText fontSize={16} fontWeight={500}>Credit Card</AppText>
+              <View style={styles.imagesContainer}>
+                <Image
+                  source={require("../assets/visa.png")}
+                  style={styles.visaImageStyles}
+                />
+                <Image
+                  source={require("../assets/mastercard.png")}
+                  style={styles.mastercardImageStyles}
+                />
+              </View>
+            </LinearGradient>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            testID="credit-card-touchable"
+            style={[
+              styles.creditCardContainer,
+              {
+                backgroundColor: country != "Tunisia" && "#fff",
+                opacity: 0.5,
+
+              },
+            ]}
+            onPress={handleCreditCardPress}
+            disabled={country == "Tunisia" ? true : false}
+          >
+            <AppText fontSize={16} fontWeight={500}>Credit Card</AppText>
+            <View style={styles.imagesContainer}>
+              <Image
+                source={require("../assets/visa.png")}
+                style={styles.visaImageStyles}
+              />
+              <Image
+                source={require("../assets/mastercard.png")}
+                style={styles.mastercardImageStyles}
+              />
+            </View>
+          </TouchableOpacity>
+        )}
       </View>
       <Modal
         visible={showModal}
@@ -263,13 +300,11 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   creditCardContainer: {
-    paddingHorizontal: 10,
     height: 60,
     borderRadius: 12,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    opacity: 0.5,
   },
   imagesContainer: {
     flexDirection: "row",

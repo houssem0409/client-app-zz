@@ -1,7 +1,7 @@
 import { toUpper } from "lodash";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { View, StyleSheet } from "react-native";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getOrderHistoryById } from "../../services/Order.service";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
@@ -109,32 +109,39 @@ const OrderStatusWrapperCard = ({
       });
   };
   const isFocused = useIsFocused();
-
+  const isListenerAttached = useRef(false);
   useEffect(() => {
     if (isFocused) {
       doGetOrderHistoryById();
-      socket.on("OrderStatusHistoryUpdate", (data) => {
-        if (data.orderId == state.Order.id) {
-          doSetStatusTrack(
-            data.status,
-            setLastStatus,
-            setCancelled,
-            setAssignedStatus,
-            setConfirmedStatus,
-            setPickedUp,
-            setRedayStatus,
-            setNotAssignedStatus,
-            setDelivered,
-            setRejected,
-            setTaken
-          );
-        }
-      });
-    } else {
-      return;
+      
+      if (!isListenerAttached.current) {
+        socket.on("OrderStatusHistoryUpdate", (data) => {
+          if (data.orderId == state.Order.id) {
+            doSetStatusTrack(
+              data.status,
+              setLastStatus,
+              setCancelled,
+              setAssignedStatus,
+              setConfirmedStatus,
+              setPickedUp,
+              setRedayStatus,
+              setNotAssignedStatus,
+              setDelivered,
+              setRejected,
+              setTaken
+            );
+          }
+        });
+        isListenerAttached.current = true; // Mark as attached
+      }
     }
-  }, []);
-
+  
+    return () => {
+      socket.off("OrderStatusHistoryUpdate"); // Cleanup listener on unmount
+      isListenerAttached.current = false;
+    };
+  }, [isFocused, state.Order.id]); // Depend on isFocused and order ID
+  
   return (
     <>
       {loading ? (

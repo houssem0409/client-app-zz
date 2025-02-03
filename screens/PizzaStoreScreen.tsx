@@ -5,7 +5,6 @@ import {
   Modal,
   Pressable,
   Image,
-  AppState,
 } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -57,6 +56,8 @@ export const PizzaStoreScreen = (): React.ReactElement => {
   const stores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
   });
+
+  
 
 
   

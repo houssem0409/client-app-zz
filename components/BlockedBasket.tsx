@@ -1,11 +1,15 @@
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Linking } from "react-native";
 import AppText from "./Buttons/AppText";
 
 import LottieView from "lottie-react-native";
 import AppButton from "./Buttons/AppButton";
 import { themeColors } from "../utils/Theme/Colors";
+import envconf from "../envConf";
 
-const BlockedBasket = ({ navigation }: any) => {
+const BlockedBasket = () => {
+  const handleCallStore = () => {
+    Linking.openURL(`tel:${envconf?.EXPO_PUBLIC_PIZZAIE_CONTACT}`);
+  };
   return (
     <View>
       <View style={styles.container}>
@@ -24,9 +28,7 @@ const BlockedBasket = ({ navigation }: any) => {
         <AppButton
           testID="submit-button-test-id"
           onPress={() =>
-            navigation.navigate("RootPizzaCycle", {
-              screen: "Home",
-            })
+            handleCallStore()
           }
           title={"Appeler nous"}
           color={themeColors.primaryColor}

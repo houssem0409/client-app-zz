@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { View, StyleSheet, Modal } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { doSetStatusTrack } from "../../utils";
-
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { getOrderHistoryById } from "../../services/Order.service";
 import socket from "../../utils/socket/socket";
@@ -12,10 +11,12 @@ import ModalInvoiceFullScreen from "../modals/ModalInvoiceFullScreen";
 import QuickAccessTrackDelivery from "./QuickAccessTrackDelivery";
 import QuickAccessTrackPickup from "./QuickAccessTrackPickup";
 import { themeColors } from "../../utils/Theme/Colors";
+
 interface CStatus {
   date: string;
   status: string;
 }
+
 const QuickAccessTrack = ({
   order,
   setDisplayIncommingOrder,
@@ -25,58 +26,23 @@ const QuickAccessTrack = ({
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
 
   const [loading, setLoading] = useState(true);
-
-  const [LastStatus, setLastStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [cancelled, setCancelled] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [notAssigned, setNotAssignedStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [assigned, setAssignedStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-
-  const [confirmedStatus, setConfirmedStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-
-  const [readyStatus, setRedayStatus] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [pickedUp, setPickedUp] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [delivered, setDelivered] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-
-  const [rejected, setRejected] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
-  const [taken, setTaken] = useState<CStatus>({
-    date: "",
-    status: "",
-  });
+  const [LastStatus, setLastStatus] = useState<CStatus>({ date: "", status: "" });
+  const [cancelled, setCancelled] = useState<CStatus>({ date: "", status: "" });
+  const [notAssigned, setNotAssignedStatus] = useState<CStatus>({ date: "", status: "" });
+  const [assigned, setAssignedStatus] = useState<CStatus>({ date: "", status: "" });
+  const [confirmedStatus, setConfirmedStatus] = useState<CStatus>({ date: "", status: "" });
+  const [readyStatus, setReadyStatus] = useState<CStatus>({ date: "", status: "" });
+  const [pickedUp, setPickedUp] = useState<CStatus>({ date: "", status: "" });
+  const [delivered, setDelivered] = useState<CStatus>({ date: "", status: "" });
+  const [rejected, setRejected] = useState<CStatus>({ date: "", status: "" });
+  const [taken, setTaken] = useState<CStatus>({ date: "", status: "" });
 
   const doGetOrderHistoryById = async () => {
     setLoading(true);
-
     const token = await getFromSecureStorage("token");
     getOrderHistoryById(order?.id, token)
       .then((response) => {
-        if (response.status == 500) {
+        if (response.status === 500) {
           setLoading(false);
           setNetworkError(true);
           return;
@@ -85,69 +51,60 @@ const QuickAccessTrack = ({
           setLoading(false);
           return;
         }
-        if (response.success) {
-          setLoading(false);
-          doSetStatusTrack(
-            response.content.order.status,
-            setLastStatus,
-            setCancelled,
-            setAssignedStatus,
-            setConfirmedStatus,
-            setPickedUp,
-            setRedayStatus,
-            setNotAssignedStatus,
-            setDelivered,
-            setRejected,
-            setTaken
-          );
-        }
+        setLoading(false);
+        doSetStatusTrack(
+          response.content.order.status,
+          setLastStatus,
+          setCancelled,
+          setAssignedStatus,
+          setConfirmedStatus,
+          setPickedUp,
+          setReadyStatus,
+          setNotAssignedStatus,
+          setDelivered,
+          setRejected,
+          setTaken
+        );
       })
-      .catch((error) => {
-        console.log("error ---------", error);
-      });
+      .catch((error) => console.log("Error fetching order history:", error));
   };
-  const isFocused = useIsFocused();
 
   useEffect(() => {
     doGetOrderHistoryById();
 
-    if (isFocused) {
-      socket.on("OrderStatusHistoryUpdate", (data) => {
-        if (data.orderId == order?.id) {
-          doSetStatusTrack(
-            data.status,
-            setLastStatus,
-            setCancelled,
-            setAssignedStatus,
-            setConfirmedStatus,
-            setPickedUp,
-            setRedayStatus,
-            setNotAssignedStatus,
-            setDelivered,
-            setRejected,
-            setTaken
-          );
-        }
-      });
-    } else {
-      return;
-    }
-  }, [isFocused]);
+    // Socket Listener Setup (Runs Once)
+    const handleOrderUpdate = (data: any) => {
+      if (data.orderId === order?.id) {
+        doSetStatusTrack(
+          data.status,
+          setLastStatus,
+          setCancelled,
+          setAssignedStatus,
+          setConfirmedStatus,
+          setPickedUp,
+          setReadyStatus,
+          setNotAssignedStatus,
+          setDelivered,
+          setRejected,
+          setTaken
+        );
+      }
+    };
+
+    socket.on("OrderStatusHistoryUpdate", handleOrderUpdate);
+
+    return () => {
+      socket.off("OrderStatusHistoryUpdate", handleOrderUpdate);
+    };
+  }, []);
+
   const orderr = { order: { Order: order, Orderline: order.orderLine[0] } };
 
   const renderedJSX = useMemo(() => {
     return (
       <View style={styles.container}>
         {loading ? (
-          <View
-            style={[
-              Boolean(delivered)
-                ? { backgroundColor: themeColors.secondaryColor }
-                : { backgroundColor: themeColors.secondaryColor },
-
-              styles.greyedOutContainer,
-            ]}
-          >
+          <View style={[{ backgroundColor: themeColors.secondaryColor }, styles.greyedOutContainer]}>
             <AnimatedLottieView
               source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
               autoPlay
@@ -156,7 +113,7 @@ const QuickAccessTrack = ({
               speed={3}
             />
           </View>
-        ) : order?.OrderType == "delivery" ? (
+        ) : order?.OrderType === "delivery" ? (
           <QuickAccessTrackDelivery
             LastStatus={LastStatus}
             assigned={assigned}
@@ -185,16 +142,8 @@ const QuickAccessTrack = ({
         )}
 
         <View testID="Pizza-order-screen-modal-switch-test-id">
-          <Modal
-            visible={showModalInvoice}
-            transparent={true}
-            animationType="fade"
-            testID="ModalPicker"
-          >
-            <ModalInvoiceFullScreen
-              order={orderr}
-              setModalHidden={setShowModalInvoice}
-            />
+          <Modal visible={showModalInvoice} transparent animationType="fade" testID="ModalPicker">
+            <ModalInvoiceFullScreen order={orderr} setModalHidden={setShowModalInvoice} />
           </Modal>
         </View>
       </View>
@@ -221,10 +170,7 @@ const styles = StyleSheet.create({
     padding: 16,
     height: "70%",
     shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 16,
     justifyContent: "center",
@@ -238,7 +184,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     width: "15%",
     justifyContent: "center",
-    height : "40%"
+    height: "40%",
   },
 });
 

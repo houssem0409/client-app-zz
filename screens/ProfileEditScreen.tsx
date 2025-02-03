@@ -58,6 +58,7 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
   const { setNetworkError, setScreenRedirection } = React.useContext(
     AppContext
   ) as AppContextType;
+  const [country, setCountry] = useState("");
   const doAddProfileInfo = async (data: any) => {
     const token = await getFromSecureStorage("token");
     setLoading(true);
@@ -98,6 +99,20 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
     inputRef?.current?.focus();
   }, [route.params, isFocused, setInitialValues]);
 
+  const getCountry = async () => {
+    const country = await getFromSecureStorage("country");
+    return country;
+  };
+
+  useEffect(() => {
+    getCountry()
+      .then((response) => {
+        setCountry(response);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
   return (
     <View style={{ flex: 1 }}>
       <View testID="Profile-edit-screen-test-id" style={styles.containerScreen}>
@@ -263,21 +278,35 @@ export const ProfileEditScreen = ({ route }: routeProp): React.ReactElement => {
                             >
                               Téléphone
                             </AppText>
-
-                            <AppText
-                              fontSize={14}
-                              fontWeight={400}
-                              color="#000"
-                              style={{
-                                marginTop: 15,
-                                marginLeft: 10,
-                                lineHeight: 24,
-                              }}
-                            >
-                              +216 {route.params.phoneNumber.substring(0, 2)}{" "}
-                              {route.params.phoneNumber.substring(2, 5)}{" "}
-                              {route.params.phoneNumber.substring(5, 8)}
-                            </AppText>
+                            {country == "Tunisia" ? (
+                              <AppText
+                                fontSize={14}
+                                fontWeight={400}
+                                color="#000"
+                                style={{
+                                  marginTop: 15,
+                                  marginLeft: 10,
+                                  lineHeight: 24,
+                                }}
+                              >
+                                +216 {route.params.phoneNumber.substring(0, 2)}{" "}
+                                {route.params.phoneNumber.substring(2, 5)}{" "}
+                                {route.params.phoneNumber.substring(5, 8)}
+                              </AppText>
+                            ) : (
+                              <AppText
+                                fontSize={14}
+                                fontWeight={400}
+                                color="#000"
+                                style={{
+                                  marginTop: 15,
+                                  marginLeft: 10,
+                                  lineHeight: 24,
+                                }}
+                              >
+                                +1 {route.params.phoneNumber}
+                              </AppText>
+                            )}
                           </View>
                         </ScrollView>
                       </View>
@@ -430,7 +459,7 @@ const styles = StyleSheet.create({
     width: "25%",
     justifyContent: "center",
     alignItems: "center",
-    height : "40%"
+    height: "40%",
   },
   headerWrapper: {
     width: "100%",

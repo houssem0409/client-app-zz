@@ -1,16 +1,26 @@
-{
-  "store": {
-    "active": true,
-    "adresses": {
-      "latitude": 35.8385125,
-      "longtitude": 10.6041406,
-      "name": "RJQ3+CM2, Sousse, Tunisie"
-    },
-    "country": "Tunisia",
-    "deliveryFees": "",
-    "id": "66a7d035a0333bcda7a78a52",
-    "name": "Store Pizzaie 01",
-    "openDays": [],
-    "phoneNumber": "55998877"
+[
+  {
+    "store": {
+      "active": true,
+      "adresses": [],
+      "country": "Tunisia",
+      "deliveryFees": [],
+      "id": "66a7d035a0333bcda7a78a52",
+      "name": "Store Pizzaie 01",
+      "openDays": [],
+      "phoneNumber": "55998877"
+    }
+  },
+  {
+    "store": {
+      "active": false,
+      "adresses": [],
+      "country": "Canada",
+      "deliveryFees": [],
+      "id": "67759df2285d370e49cc63df",
+      "name": "Chabanel",
+      "openDays": [],
+      "phoneNumber": "51458641"
+    }
   }
-}
+]

@@ -7,6 +7,7 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
+import LottieView from "lottie-react-native";
 interface ItemProp {
   item: Pizza;
 }
@@ -36,7 +37,6 @@ const ExtraCatalogue = ({ catalogue }: props) => {
     );
   };
 
-
   const Item = ({ item }: ItemProp) => {
     return (
       <Pressable style={styles.itemContainer} onPress={() => addExtra(item)}>
@@ -50,7 +50,6 @@ const ExtraCatalogue = ({ catalogue }: props) => {
               width: "100%",
               borderRadius: 9,
             },
-          
           ]}
         >
           <ExtraCard item={item} />
@@ -70,7 +69,6 @@ const ExtraCatalogue = ({ catalogue }: props) => {
           extraState.length > 0
             ? { flex: 1, paddingHorizontal: 5 }
             : { height: WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 },
-        
         ]}
       >
         {catalogue?.length > 0 ? (
@@ -88,6 +86,12 @@ const ExtraCatalogue = ({ catalogue }: props) => {
         ) : (
           <View style={styles.emptyList}>
             <AppText>Pas de Extra pour le moment !</AppText>
+            <LottieView
+              source={require("./../../assets/lottie-animations/Animation-boo.json")}
+              autoPlay
+              loop
+              style={{ alignSelf: "center", height: "50%", width: "50%" }}
+            />
           </View>
         )}
       </View>

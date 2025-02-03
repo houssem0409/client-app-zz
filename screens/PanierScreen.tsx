@@ -3,9 +3,6 @@ import {
   StyleSheet,
   View,
   Modal,
-  Alert,
-  AppState,
-  Linking,
 } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
@@ -14,14 +11,10 @@ import AppText from "../components/Buttons/AppText";
 import { addOrder, checkFirstOrder } from "../services/Order.service";
 import { useIsFocused } from "@react-navigation/native";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import { getSolde } from "../services/User.service";
 import {
-  deliveryFeesCalculate,
   deliveryFeesCalculateCustom,
   getAddressFromApi,
   getLocation,
-  getRealDistance,
-  getTheNearestStore,
   getTheNearestStoreFix,
   totalPrice,
   totalPriceInBasket,
@@ -29,11 +22,9 @@ import {
 } from "../utils";
 
 import { useSelector, useStore } from "react-redux";
-import Geocoder from "react-native-geocoding";
 import { Store } from "redux";
 import ModalSwitch from "../components/modals/ModalSwitch";
 import ModalNotification from "../components/modals/ModalNotification";
-import ModalNotificationError from "../components/modals/ModalNotificationError";
 import Icon from "react-native-vector-icons/AntDesign";
 
 import PanierHeader from "../components/headers/PanierHeader";
@@ -45,9 +36,6 @@ import FullBasket from "../components/FullBasket";
 import EmptyBasket from "../components/EmptyBasket";
 import BlockedBasket from "../components/BlockedBasket";
 import ModalInfo from "../components/modals/ModalInfo";
-import * as Location from "expo-location";
-import Geolocation from "react-native-geolocation-service";
-import useAppStateListener from "../utils/useAppStateListener";
 import StoreClosedInfo from "../components/modals/StoreClosedInfo";
 
 interface CStore {
@@ -93,8 +81,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     modalSwitch,
     setModalSwitch,
     setIsBackground,
-    isBackground,
-    statusPermission,
   } = React.useContext(AppContext) as AppContextType;
   const [emptyBasketModal, setEmptyBasketModal] = useState(false);
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
@@ -136,7 +122,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     (state: Storage) => state?.entities?.addressSlice?.address
   );
 
-  
   const extraStateSelector = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
@@ -281,11 +266,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
       }
     }
   };
-
-  console.log(
-    "Boolean(addressStore?.name addressStore?.nameselectedAddress?.name ====>",
-    Boolean(addressStore?.name) ? addressStore?.name : selectedAddress?.name
-  );
 
   const addOrderWithOutWallet = async () => {
     if (
@@ -516,7 +496,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                   <EmptyBasket navigation={navigation} />
                 )
               ) : status.toUpperCase() == "BLOCKED" ? (
-                <BlockedBasket navigation={navigation} />
+                <BlockedBasket />
               ) : (
                 <EmptyBasket navigation={navigation} />
               )

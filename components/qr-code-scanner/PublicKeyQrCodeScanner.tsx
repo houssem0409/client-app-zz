@@ -33,7 +33,6 @@ export default function PublicKeyQrCodeScanner({
     const { status } = await BarCodeScanner.requestPermissionsAsync();
     setHasPermission(status === "granted");
   };
-  const { setIsBackground , isBackground} = useContext(AppContext);
 
   const handleBarCodeScanned = ({ data }) => {
     if (!data && !data.length) {
@@ -55,12 +54,6 @@ export default function PublicKeyQrCodeScanner({
     getCameraPermission();
     Keyboard.dismiss();
   }, []);
-  const handleAppStateChange = (nextAppState) => {
-    if (nextAppState === 'active') {
-    } else if (nextAppState === 'background') {
-    }
-    console.log(`App state changed to: ${nextAppState}`);
-  };
 
   return (
     <View
@@ -131,15 +124,13 @@ export default function PublicKeyQrCodeScanner({
           <AppText>Please make sure to give permission to camera</AppText>
         </View>
       )}
-      {true && (
+      {scanned && (
         <>
           <View style={styles.bottomIconsContainer}>
             <View style={styles.boxStyle} />
             <View style={styles.boxStyle}>
               <Pressable
                 onPress={() => {
-
-                  setIsBackground(false);
                   setShowQrScanner(false);
                   setPublicKey(receiverPublicKey);
                 }}

@@ -12,15 +12,11 @@ import TrackHeader from "../components/headers/TrackHeader";
 import ModalCancelOrder from "../components/modals/ModalCancelOrder";
 import { showCancelButton } from "../utils";
 import AnimatedLottieView from "lottie-react-native";
-import useAppStateListener from "../utils/useAppStateListener";
-import { AppContext } from "../utils/Theme/ThemeContext";
 interface CStatus {
   date: string;
   status: string;
 }
-export const OrderTrackingScreen = ({
-  navigation,
-}: any): React.ReactElement => {
+export const OrderTrackingScreen = (): React.ReactElement => {
   const [selectedCall, setSelectedCall] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorCancel, setErrorCancel] = useState(false);
@@ -43,7 +39,6 @@ export const OrderTrackingScreen = ({
     setShowModalCancelOrder(true);
   };
 
-  const [appStateMessage, setAppStateMessage] = useState('');
 
 
 

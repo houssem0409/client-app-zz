@@ -91,15 +91,14 @@ const ConfirmSendFundsPopUp = (props: ConfirmSendFundsPopUpProps) => {
           </AppText>
         </View>
       </View>
-    
-      <View style={{height : 100 , width : 100 }}>
- 
-      <AppTextInput
-        placeholder="Note de transaction"
-        onChangeText={props.handleChange}
-        value={props.values.note}
-        inputStyle={styles.appTextInputStyle}
-      />
+
+      <View style={{ height: 100, width: 100 }}>
+        <AppTextInput
+          placeholder="Note de transaction"
+          onChangeText={props.handleChange}
+          value={props.values.note}
+          inputStyle={styles.appTextInputStyle}
+        />
       </View>
       <View
         style={{
@@ -205,7 +204,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F5F5F5",
     borderRadius: 9,
     marginBottom: 10,
-    minHeight : 60
+    minHeight: 60,
   },
   btnsWrapper: {
     height: "30%",

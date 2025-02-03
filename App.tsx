@@ -6,7 +6,15 @@ import { PersistGate } from "redux-persist/integration/react";
 import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
 import { StatusBar } from "expo-status-bar";
-import { Alert, AppState, AppStateStatus, Linking, PermissionsAndroid, Platform, View } from "react-native";
+import {
+  Alert,
+  AppState,
+  AppStateStatus,
+  Linking,
+  PermissionsAndroid,
+  Platform,
+  View,
+} from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
@@ -128,65 +136,6 @@ export default function App() {
     Montserrat_900Black_Italic,
   });
 
-  // const appState = React.useRef(AppState.currentState);
-  // const isReloading = React.useRef(false); // Prevent multiple reloads
-  // const [isRequestingPermission, setIsRequestingPermission] = React.useState(false); // Track permission requests
-
-  // const requestPermission = async () => {
-  //   try {
-  //     setIsRequestingPermission(true); // Mark permission request as active
-
-  //     if (Platform.OS === "android") {
-  //       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION);
-  //     } else {
-  //       // iOS permission handling (if needed)
-  //     }
-  //   } catch (error) {
-  //     console.error("Permission request failed:", error);
-  //   } finally {
-  //     setIsRequestingPermission(false); // Reset after permission request
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   const handleAppStateChange = async (nextAppState) => {
-  //     console.log(`AppState changed: ${appState.current} -> ${nextAppState}`);
-
-  //     // Avoid reload if a permission request caused the transition
-  //     if (isRequestingPermission) {
-  //       console.log("Skipping reload due to permission request.");
-  //       appState.current = nextAppState;
-  //       return;
-  //     }
-
-  //     // Reload only when transitioning from background to active
-  //     if (appState.current === "background" && nextAppState === "active") {
-  //       console.log("App is coming to the foreground!");
-  //       if (!isReloading.current) {
-  //         isReloading.current = true; // Prevent further reloads
-  //         try {
-  //           await Updates.reloadAsync(); // Reload the app
-  //         } catch (error) {
-  //           console.error("Failed to reload app:", error);
-  //         } finally {
-  //           isReloading.current = false; // Reset reloading flag
-  //         }
-  //       }
-  //     }
-
-  //     // Update app state
-  //     appState.current = nextAppState;
-  //   };
-
-  //   const subscription = AppState.addEventListener("change", handleAppStateChange);
-
-  //   return () => {
-  //     subscription.remove();
-  //   };
-  // }, [isRequestingPermission]);
-
-
-
   if (!fontsLoaded) {
     return null;
   } else if (!appReady) {
@@ -199,7 +148,7 @@ export default function App() {
           merchantIdentifier={envconf?.EXPO_PUBLIC_MERCHANTIDENTIFIER} // required for Apple Pay
           urlScheme={envconf?.EXPO_PUBLIC_URLSCHEME} // required for 3D Secure and bank redirects
         >
-          <StatusBar translucent={true} />
+          <StatusBar translucent={true} backgroundColor="transparent" />
           <CustomToast />
 
           <TodoProvider>

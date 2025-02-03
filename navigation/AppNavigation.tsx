@@ -1,7 +1,7 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Modal, PermissionsAndroid, Platform, View } from "react-native";
-import { useSelector, useStore } from "react-redux";
+import { useDispatch, useSelector, useStore } from "react-redux";
 import * as Notifications from "expo-notifications";
 import socket from "../utils/socket/socket";
 import * as navigationRef from "./../navigationRef";
@@ -55,8 +55,6 @@ interface prop {
 const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
   const [currentVersionState, setCurrentVersionState] = React.useState(null);
   const [updatePromptVisible, setUpdatePromptVisible] = React.useState(false);
-  const [openModalFeedBack, setOpenModalFeedBack] = useState(false);
-  const [orderId, setOrderId] = useState(null);
   const [feedSuccess, setFeedSuccess] = useState(false);
   const {
     networkError,
@@ -108,13 +106,37 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
 
   useEffect(() => {
     socket.on("ClientUpdate", handleClientUpdate);
-    socket.on("PizzaStoreUpdate", handlePizzaStoreUpdate);
 
     return () => {
       socket.off("ClientUpdate", handleClientUpdate);
-      socket.off("PizzaStoreUpdate", handlePizzaStoreUpdate);
     };
   }, []);
+  const isListenerAttached = useRef(false);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (!isListenerAttached.current) {
+      console.log("Attaching socket listeners...");
+
+      socket.on("ClientUpdate", (data) => {
+        dispatch({ type: "UPDATE_CLIENT", payload: data });
+      });
+
+      socket.on("PizzaStoreUpdate", (data) => {
+        store.dispatch({
+          type: "activeStoresSlice/setAllStores",
+          payload: { allStores: data },
+        });
+      });
+
+      isListenerAttached.current = true; // Prevent duplicate listeners
+    }
+
+    return () => {
+      console.log("Component unmounted, but listeners persist.");
+      // Do not remove listeners if you want them to stay active globally.
+    };
+  }, [dispatch]);
 
   const handleClientUpdate = async (data) => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
@@ -126,14 +148,7 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     }
   };
 
-  const handlePizzaStoreUpdate = async (data: any) => {
-    const country = await getFromSecureStorage("country");
 
-    store.dispatch({
-      type: "activeStoresSlice/setActiveStores",
-      payload: { activeStores: data, country: country },
-    });
-  };
   const trackOrder = (orderr: any) => {
     try {
       const order = { Order: orderr, Orderline: orderr?.orderLine?.[0] };
@@ -252,82 +267,18 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
 
   const onClose = () => {
     setDisplayReview(false);
-    setOpenModalFeedBack(false);
     setFeedSuccess(true);
   };
 
   const handleCloseModalSuccess = () => {
     setFeedSuccess(false);
   };
-  const appState = React.useRef(AppState.currentState);
-  const isReloading = React.useRef(false); // Prevent multiple reloads
   const { setIsBackground, isBackground } = useContext(AppContext);
 
-  const requestPermission = async () => {
-    try {
-      setIsBackground(true); // Mark permission request as active
 
-      if (Platform.OS === "android") {
-        await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
-        );
-      } else {
-        // iOS permission handling (if needed)
-      }
-    } catch (error) {
-      console.error("Permission request failed:", error);
-    } finally {
-      setIsBackground(false); // Reset after permission request
-    }
-  };
   useEffect(() => {
     setIsBackground(false);
   }, [isBackground]);
-  const navigation: any = React.useContext(NavigationContext);
-
-  // useEffect(() => {
-  //   const handleAppStateChange = async (nextAppState) => {
-  //     console.log(`AppState changed: ${appState.current} -> ${nextAppState}`);
-  //     console.log("isBack =========>", isBackground);
-
-  //     // Avoid reload if a permission request caused the transition
-  //     if (isBackground) {
-  //       console.log("Skipping reload due to permission request.");
-  //       appState.current = nextAppState;
-  //       return;
-  //     }
-
-  //     // Reload only when transitioning from background to active
-  //     if (appState.current === "background" && nextAppState === "active") {
-  //       console.log("App is coming to the foreground pppppppp!");
-
-  //       if (!isReloading.current) {
-  //         isReloading.current = true; // Prevent further reloads
-  //         console.log("uuuuuuuuuuuu");
-
-  //         try {
-  //           await Updates.reloadAsync(); // Reload the app
-  //         } catch (error) {
-  //           console.error("Failed to reload app:", error);
-  //         } finally {
-  //           isReloading.current = false; // Reset reloading flag
-  //         }
-  //       }
-  //     }
-
-  //     // Update app state
-  //     appState.current = nextAppState;
-  //   };
-
-  //   const subscription = AppState.addEventListener(
-  //     "change",
-  //     handleAppStateChange
-  //   );
-
-  //   return () => {
-  //     subscription.remove();
-  //   };
-  // }, [isBackground]);
 
   useEffect(() => {
     if (stateStatus) {
@@ -346,8 +297,6 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
       return () => clearInterval(interval); // Cleanup interval on unmount
     }
   }, []);
-
-
 
   return (
     <>

@@ -293,7 +293,6 @@ const ModalAddAddress = ({
   const stores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.stores]; // Creates a new array
   });
-  console.log("stores ===========>" , stores);
   
 
   const isPinWithinAnyCenter = (pinCoords, centerPositions, radiusInMeters) => {

@@ -28,6 +28,7 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [country, setCountry] = useState("");
 
   const isFocused = useIsFocused();
   const doGetProfileInfo = async () => {
@@ -71,10 +72,21 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
     }
   }, [isFocused]);
 
+  const getCountry = async () => {
+    const country = await getFromSecureStorage("country");
+    return country;
+  };
 
+  useEffect(() => {
+    getCountry()
+      .then((response) => {
+        setCountry(response);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
-
-  
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
@@ -181,16 +193,28 @@ export const ProfileScreen = ({ navigation }: any): React.ReactElement => {
                 </AppText>
               </View>
               <View style={{ height: "50%" }}>
-                <AppText
+                {country == "Tunisia" ? (
+                  <AppText
+                    testID="Profile-screen-phone-test-id"
+                    fontSize={14}
+                    fontWeight={400}
+                    style={styles.textInfo}
+                  >
+                    +216 {profileInfo?.phoneNumber.substring(0, 2)}{" "}
+                    {profileInfo?.phoneNumber.substring(2, 5)}{" "}
+                    {profileInfo?.phoneNumber.substring(5, 8)}
+                  </AppText>
+                ) : (
+                  <AppText
                   testID="Profile-screen-phone-test-id"
                   fontSize={14}
                   fontWeight={400}
                   style={styles.textInfo}
                 >
-                  +216 {profileInfo?.phoneNumber.substring(0, 2)}{" "}
-                  {profileInfo?.phoneNumber.substring(2, 5)}{" "}
-                  {profileInfo?.phoneNumber.substring(5, 8)}
+                  +1 {profileInfo?.phoneNumber}
+                 
                 </AppText>
+                )}
               </View>
             </View>
           </View>
@@ -264,7 +288,7 @@ const styles = StyleSheet.create({
     width: "60%",
     justifyContent: "center",
     marginTop: "25%",
-    height : "40%"
+    height: "40%",
   },
   horizontaleLine: {
     width: "100%",

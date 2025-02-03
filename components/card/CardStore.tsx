@@ -86,10 +86,7 @@ const CardStore = ({
       return "Closed today.";
     }
   };
-  console.log(
-    getTodaySchedule(currentStore?.store?.openDays),
-    currentStore?.store?.active
-  );
+
 
 
   return (

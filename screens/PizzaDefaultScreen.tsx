@@ -96,8 +96,18 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );
   const activeStores: any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
   });
+
+
+  
+
+  const anyActiveStore = () => {
+    // Check if there's any store with 'active' set to true
+    return activeStores.some((store) => store.store?.active === true);
+  };
+
+
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
   );
@@ -166,8 +176,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   const areAllImagesPizzaCached = async () => {
+    const country = await getFromSecureStorage("country");
     try {
-      const response = await getPizzasPhotosUrls();
+      const response = await getPizzasPhotosUrls(country);
 
       if (!response?.success) {
         return false;
@@ -263,8 +274,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   const ImagesPizzaDownload = async () => {
+    const country = await getFromSecureStorage("country");
     try {
-      const response = await getPizzasPhotosUrls();
+      const response = await getPizzasPhotosUrls(country);
 
       if (response?.status === 500) {
         setNetworkError(true);
@@ -393,8 +405,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   const ImagesAnimationDownload = async () => {
     // setLoading(true);
+    const country = await getFromSecureStorage("country");
 
-    getAllIngredientsUrls()
+    getAllIngredientsUrls(country)
       .then((response) => {
         if (response?.status === 500) {
           setNetworkError(true);
@@ -474,6 +487,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             (item) => item.name === targetElement
           );
           setCatalogue(response.content.pizzas);
+
           await ImagesPizzaDownload();
 
           if (index > -1) {
@@ -724,7 +738,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           try {
             store.dispatch({
               type: "activeStoresSlice/setAllStores",
-              payload: { allStores: stores, country: country },
+              payload: { allStores: stores },
             });
           } catch (error) {
             console.log("error redux store", error);
@@ -894,7 +908,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         <View style={{ height: "100%", width: "100%" }}>
           <LinearGradient
             colors={
-              activeStores <= 0 && stateAccount.toUpperCase() != "BLOCKED"
+              !anyActiveStore() && stateAccount.toUpperCase() != "BLOCKED"
                 ? ["#FC8C8C", "#ffffff"]
                 : sellingType == "delivery"
                 ? ["#C6F4E9", "#ffffff"]

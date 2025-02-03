@@ -74,7 +74,6 @@ export default function TabNavigation() {
     (state: Storage) => state?.entities?.storeSlice?.store?.store?.name
   );
 
-  console.log("storeSelected" );
   
 
 

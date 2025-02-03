@@ -9,6 +9,7 @@ import { getOrderById } from "../../services/Order.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
+import envconf from "../../envConf";
 
 const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
   const [deliveredByNumber, setDeliveredBy] = useState("");
@@ -16,7 +17,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
     Linking.openURL(`tel:${deliveredByNumber}`);
   };
   const handleCallStore = () => {
-    Linking.openURL(`tel: 28207715`);
+    Linking.openURL(`tel:${envconf?.EXPO_PUBLIC_PIZZAIE_CONTACT}`);
   };
 
   const state = useSelector(
@@ -40,7 +41,7 @@ const ContactWrapperCard = ({ selectedCall, setSelectedCall }: any) => {
         }
       })
       .catch((error) => {
-        console.log("error ----------" ,error);
+        console.log("error ----------", error);
       });
   };
 
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
   btnSupportStyle: {
     height: 60,
     width: 120,
-    shadowColor:themeColors.btnGreen,
+    shadowColor: themeColors.btnGreen,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.44,
     shadowRadius: 4,

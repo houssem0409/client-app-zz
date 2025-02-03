@@ -40,7 +40,6 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   const [actualAddressChoosen, setActualAddressChoosen] =
     useState<boolean>(false);
 
-    console.log("modal" , modelHidenAddAddress);
     
 
   const getListAddress = async () => {

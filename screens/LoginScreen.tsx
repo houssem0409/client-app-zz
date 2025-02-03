@@ -74,13 +74,6 @@ function LoginScreen(): React.ReactElement {
       // permissionStatus = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
     }
 
-    // if (permissionStatus === RESULTS.GRANTED) {
-    //   console.log("Location permission granted");
-    //   setCurrentStatusLocation(true);
-    // } else {
-    //   console.log("Location permission not granted");
-    //   setCurrentStatusLocation(false);
-    // }
   };
 
   useEffect(() => {

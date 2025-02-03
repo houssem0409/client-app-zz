@@ -113,9 +113,9 @@ export const getVersionTopping = (): Promise<DataFromFetchType> => {
     })
     .catch(handleFetchError);
 };
-export const getPizzasPhotosUrls = (): Promise<DataFromFetchType> => {
+export const getPizzasPhotosUrls = (country : any): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}/photos/urls`,
+    `${API}/photos/urls?country=${country}`,
     "GET"
   );
 

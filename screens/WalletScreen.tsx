@@ -27,7 +27,8 @@ const WalletScreen = () => {
   const walletSold = useSelector(
     (state: Storage) => state?.entities?.walletSlice?.sold
   );
-  const { networkError, setNetworkError , isBackground } = useContext(AppContext);
+  const { networkError, setNetworkError, isBackground } =
+    useContext(AppContext);
 
   const store = useStore() as Store;
 
@@ -45,21 +46,18 @@ const WalletScreen = () => {
     setLoadingMoney(true);
     const publicKey = await getFromSecureStorage("publicKey");
     const token = await getFromSecureStorage("token");
-    
+
     getSolde({ publicKey: publicKey }, token, setNetworkError)
       .then((response) => {
-        
         setLoadingMoney(false);
         if (response.status == 500) {
           setNetworkError(true);
           return;
         }
         if (response.success) {
-          
           setLoadingMoney(false);
           let sold = response?.content?.sold;
-              console.log("sold" , sold);
-              
+
           try {
             store.dispatch({
               type: "walletSlice/setSolde",
@@ -80,9 +78,7 @@ const WalletScreen = () => {
     gettWalletSolde();
   };
 
-  const [appStateMessage, setAppStateMessage] = useState('');
-
-
+  const [appStateMessage, setAppStateMessage] = useState("");
 
   return (
     <View

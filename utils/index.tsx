@@ -788,7 +788,6 @@ export function getTheNearestStore(stores, addressStore, stateLocation): any {
 
   stores.forEach((location: any) => {
     if (Boolean(addressStore?.name)) {
-
       const d = distance(
         addressStore?.latitude,
         addressStore?.longtitude,
@@ -1112,6 +1111,14 @@ export function getFirstStringAfterFirstUnderscore(name) {
 
   return "No underscore found in the string";
 }
+const clearAppCache = async () => {
+  try {
+    await AsyncStorage.clear();
+    console.log("AsyncStorage cleared!");
+  } catch (error) {
+    console.error("Error clearing AsyncStorage:", error);
+  }
+};
 export const disconnectClick = async (
   setSellingType,
   store,
@@ -1120,7 +1127,7 @@ export const disconnectClick = async (
   toggleValue
 ) => {
   setSellingType("delivery");
-
+  await clearAppCache();
   await deleteFromSecureStorage("token");
   await deleteFromSecureStorage("publicKey");
   await deleteFromSecureStorage("privateKey");
@@ -1169,6 +1176,7 @@ export const disconnectClick = async (
 
 import { useEffect } from "react";
 import { useIsFocused } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const useFocusedEffect = (callback) => {
   const isFocused = useIsFocused();

@@ -58,8 +58,13 @@ const FullBasket = ({
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
   const activeStores: any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
   });
+
+  const anyActiveStore = () => {
+    // Check if there's any store with 'active' set to true
+    return activeStores.some((store) => store?.store?.active === true);
+  };
   const doGetLocationPress = () => {
     requestLocationPermission(
       setStatusPermission,
@@ -71,7 +76,7 @@ const FullBasket = ({
   };
   return (
     <View style={styles.container}>
-      <View style={styles.header}> 
+      <View style={styles.header}>
         <AppText
           fontSize={14}
           fontWeight={400}
@@ -124,7 +129,7 @@ const FullBasket = ({
       statusPermission == "granted" ? (
         <LinearGradient
           colors={
-            activeStores <= 0
+            !anyActiveStore()
               ? ["#808080", "#D0D0D0"]
               : sellingType == "delivery"
               ? ["#156D58", themeColors.btnGreen]
@@ -208,7 +213,7 @@ const FullBasket = ({
                   width="49%"
                 />
               )}
-              {activeStores <= 0 ? (
+              {!anyActiveStore() ? (
                 <AppText
                   style={{
                     width: "100%",
