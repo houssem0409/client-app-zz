@@ -148,6 +148,7 @@ const TodoProvider: React.FC<any> = ({ children }) => {
     setModalSwitch?: any,
     storeSelected?: any
   ) => {
+    
     if (orderState.length > 0) {
       setModalSwitch(true);
     } else {

@@ -46,6 +46,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
     const phone: string | null = await getFromSecureStorage("phoneNumber");
     const token: string | null = await getFromSecureStorage("token");
     setLoading(true);
+    setListAddresses([])
+
     getAddresses(phone, token)
       .then((response) => {
         if (!response?.success && response.status == 500) {
@@ -62,7 +64,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
           return;
         }
         if (response?.success) {
-          if (Array.isArray(response?.content?.addresses)) {
+          if (Array?.isArray(response?.content?.addresses)) {
             setListAddresses(response?.content?.addresses);
           } else {
             setListAddresses([]);
@@ -268,7 +270,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               }}
             />
           </View>
-        ) : listAddresses.length > 0 ? (
+        ) : listAddresses?.length > 0 ? (
           <View style={[styles.container]}>
             <ListAddress
               data={listAddresses}

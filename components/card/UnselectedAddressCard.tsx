@@ -38,10 +38,10 @@ const UnselectedAddressCard = ({
           style={{ lineHeight: 24, textAlign: "left" }}
           numberOfLines={1}
         >
-          {addr.name}
+          {addr?.name}
         </AppText>
       </View>
-      {addr.id == selectedAddress && (
+      {addr?.id == selectedAddress && (
         <View style={styles.addressBadgeWrapper}>
           <Pressable
             style={styles.deleteBtnWrapper}

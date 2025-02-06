@@ -19,3 +19,4 @@ export { default as pizzaPhotosSlice  } from "./pizzaPhotosSlice";
 export { default as catalogueVersionSlice  } from "./catalogueVersionSlice";
 export { default as pizzaCatalogueSlice  } from "./pizzaCatalogueSlice";
 export { default as reloadStateSlice  } from "./reloadStateSlice";
+export { default as addressBookSlice  } from "./addressBookSlice";

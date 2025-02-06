@@ -51,6 +51,8 @@ interface props {
 }
 
 const ListCommandesHistorique = ({ data }: props) => {
+  console.log("data =======>" , data);
+  
   return (
     <View testID="container-list-commandes-test-id">
       {data?.length > 0 ? (

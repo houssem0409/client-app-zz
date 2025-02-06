@@ -11,18 +11,28 @@ interface Props {
 
 const DefaultPizza = ({ pizzaName }: Props) => {
   const [loadingImage, setLoadingImage] = useState(true);
+  const [imageUri, setImageUri] = useState<string | null>(null);
 
   // Get the pizza image URL from the Redux store
   const pizzaImageUrl = useSelector((state: Storage) => {
     const pizzasImages = state?.entities?.pizzaPhotosSlice?.pizzasImages || [];
     const pizza = pizzasImages.find((pizza) => pizza.pizza === pizzaName);
-    return pizza ? pizza.uri : null;
+    return pizza?.urlS3 || null; // Use `url`, assuming that's the correct key
   });
+
+  const fallbackImage = require("../../assets/noImage.png"); // Local fallback image
+
+  useEffect(() => {
+    setImageUri(pizzaImageUrl);
+  }, [pizzaImageUrl]);
 
   // Handle image load start and end
   const handleImageLoadStart = () => setLoadingImage(true);
   const handleImageLoadEnd = () => setLoadingImage(false);
-  const handleImageError = () => setLoadingImage(false); // Hide loader even if there's an error
+  const handleImageError = () => {
+    setLoadingImage(false);
+    setImageUri(null); // Force fallback image
+  };
 
   return (
     <View style={styles.viewImageTopping}>
@@ -48,11 +58,15 @@ const DefaultPizza = ({ pizzaName }: Props) => {
         <FastImage
           key={pizzaName}
           style={{ width: "100%", height: "100%" }}
-          source={{
-            uri: `file://${pizzaImageUrl}`,
-            priority: FastImage.priority.high,
-            cache: FastImage.cacheControl.immutable, // Optimized cache control
-          }}
+          source={
+            imageUri
+              ? {
+                  uri: imageUri,
+                  priority: FastImage.priority.high,
+                  cache: FastImage.cacheControl.immutable, // Optimized cache control
+                }
+              : fallbackImage // Use require() for local images
+          }
           resizeMode={FastImage.resizeMode.contain}
           onLoadStart={handleImageLoadStart}
           onLoadEnd={handleImageLoadEnd}

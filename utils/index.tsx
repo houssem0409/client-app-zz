@@ -9,7 +9,9 @@ import { Alert, Linking, Share } from "react-native";
 import axios from "axios";
 import deleteFromSecureStorage from "./secure-storage/deleteFromSecureStorage";
 import { onSocketDisconnect } from "./socket/socketEvents";
-
+import { useEffect } from "react";
+import { useIsFocused } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 export function totalPriceInHeader(ProductListState: Product[]) {
   if (ProductListState?.length > 0) {
     let total: number = 0;
@@ -640,7 +642,7 @@ export function getUrisByTopping(animationImages, toppingTarget) {
   );
 
   if (targetTopping) {
-    return targetTopping.uris;
+    return targetTopping.urlsS3;
   } else {
     return [];
   }
@@ -688,7 +690,7 @@ export const requestLocationPermission = async (
       setLoading(false);
 
       const formattedAddress = `${geocodedAddress[0].name}, ${geocodedAddress[0].street}, ${geocodedAddress[0].city}, ${geocodedAddress[0].region}, ${geocodedAddress[0].country}`;
-
+      
       try {
         store.dispatch({
           type: "locationSlice/setLocation",
@@ -943,6 +945,8 @@ const getRealDistanceFix = async (
   origin: { lat: number; lng: number },
   destination: { lat: number; lng: number }
 ): Promise<number | null> => {
+  console.log("origin ====>" , origin , "destination ====>" , destination);
+  
   const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${destination.lat},${destination.lng}&mode=driving&traffic_model=best_guess&departure_time=now&key=${GOOGLE_MAPS_API_KEY}`;
 
   try {
@@ -970,32 +974,44 @@ export async function getTheNearestStoreFix(
   addressStore: { latitude: number; longtitude: number; name?: string } | null,
   stateLocation: any
 ): Promise<any> {
-  let shortestDistance = Infinity;
+  let shortestDistance = 99999999;
   let closestLocation = null;
+  console.log("addressStore ***********" , addressStore , "stateLocation **********" , stateLocation );
+  console.log("yyyyyyy" , stores);
+  
 
   for (const location of stores) {
+    console.log("location" ,  location);
+    
     const storeLat = location.store?.adresses?.latitude;
     const storeLng = location.store?.adresses?.longtitude;
+    console.log("storeLat" , "storeLat" , storeLat ,storeLng );
+    
 
     if (!storeLat || !storeLng) continue; // Skip invalid locations
 
     let originLat: number | null = null;
     let originLng: number | null = null;
-
-    if (addressStore?.name) {
+    console.log("addressStore?.longtitude ùùùùùùùùùùùùùùùùùùù" , addressStore?.longtitude , stateLocation?.user?.longtitude);
+    
+    if (addressStore?.name && addressStore?.latitude && addressStore?.longtitude ) {
       originLat = addressStore?.latitude;
       originLng = addressStore?.longtitude;
     } else if (stateLocation?.user?.latitude) {
       originLat = stateLocation?.user?.latitude;
-      originLng = stateLocation?.user?.longitude;
+      originLng = stateLocation?.user?.longtitude;
     }
 
+    console.log("originLat" , originLat , "originLng" , originLng);
+    
     if (originLat !== null && originLng !== null) {
       // Calculate real-world distance first
       const realDistance = await getRealDistanceFix(
         { lat: originLat, lng: originLng },
         { lat: storeLat, lng: storeLng }
       );
+      console.log("real d " , realDistance);
+      
 
       // Use Haversine as a fallback
       const fallbackDistance = distance(
@@ -1004,7 +1020,10 @@ export async function getTheNearestStoreFix(
         storeLat,
         storeLng
       );
+      console.log("full" , fallbackDistance);
+      
       const calculatedDistance = realDistance ?? fallbackDistance;
+console.log("calculatedDistance < shortestDistance" , calculatedDistance , shortestDistance);
 
       if (calculatedDistance < shortestDistance) {
         shortestDistance = calculatedDistance;
@@ -1174,9 +1193,7 @@ export const disconnectClick = async (
   navigation.navigate("Login");
 };
 
-import { useEffect } from "react";
-import { useIsFocused } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+
 
 const useFocusedEffect = (callback) => {
   const isFocused = useIsFocused();

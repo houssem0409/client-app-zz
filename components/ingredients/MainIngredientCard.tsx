@@ -57,14 +57,15 @@ const MainIngredientCard = ({
       state?.entities?.animationImagesSlice?.animationImages?.find(
         (image) => image?.toppingName === toppingName
       );
-    return matchingImage?.imageIconUrl || "";
+    return matchingImage?.iconUrlS3
+      ? matchingImage?.iconUrlS3
+      : matchingImage?.imageIconUrl || null;
   });
   const doGetIngredientIconImages = async () => {
-    const country = await getFromSecureStorage('country')
+    const country = await getFromSecureStorage("country");
 
-    getIngredientIconImages(props?.toppingName , capitalizeFirstLetter(country))
+    getIngredientIconImages(props?.toppingName, capitalizeFirstLetter(country))
       .then((response: any) => {
-        
         if (response?.status === 500) {
           return;
         }
@@ -82,6 +83,8 @@ const MainIngredientCard = ({
   useEffect(() => {
     doGetIngredientIconImages();
   }, []);
+  const fallbackImage = require("../../assets/emptyBowl.png"); // Local fallback image
+
   return (
     <View>
       <View style={styles.container}>
@@ -125,10 +128,15 @@ const MainIngredientCard = ({
           )}
           <FastImage
             style={styles.fastImageStyle}
-            source={{
-              uri: imageIcon,
-              priority: FastImage.priority.normal,
-            }}
+            source={
+              imageIcon
+                ? {
+                    uri: imageIcon,
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable, // Optimized cache control
+                  }
+                : fallbackImage // Use require() for local images
+            }
             resizeMode={FastImage.resizeMode.contain}
             onLoadStart={() => {
               setLoadingImage(true);

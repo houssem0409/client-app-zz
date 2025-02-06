@@ -61,7 +61,6 @@ const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
   useEffect(() => {
     if (accountStatus && sellingType === "delivery") {
       fetchProfileInfo();
-      fetchLocation();
     }
   }, [accountStatus, sellingType]);
 

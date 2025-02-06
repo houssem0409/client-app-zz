@@ -107,28 +107,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
       () => {}
     );
   };
-  // const doGetLocation = () => {
-  //   getLocation(setIsBackground).then((res) => {
-  //     if (Boolean(res)) {
-  //       const nameAddress = getAddressFromCoords(
-  //         res?.coords?.latitude,
-  //         res?.coords?.longitude
-  //       );
-  //       try {
-  //         store.dispatch({
-  //           type: "locationSlice/setLocation",
-  //           payload: {
-  //             latitude: res?.coords?.latitude,
-  //             longtitude: res?.coords?.longitude,
-  //             name: nameAddress,
-  //           },
-  //         });
-  //       } catch (error) {
-  //         console.log("error redux store ----------", error);
-  //       }
-  //     }
-  //   });
-  // };
+
 
   const localisationPress = () => {
     if (sellingType == "delivery") {

@@ -20,7 +20,8 @@ export const slicesArray: string[] = [
   "catalogueVersionSlice",
   "pizzaCatalogueSlice",
   "reloadStateSlice",
+  "addressBookSlice"
 
 ];
-export const listToBeReseted: string[] = ["reloadStateSlice"];
+export const listToBeReseted: string[] = ["reloadStateSlice" ];
 export const noPersistedSlices: string[] = [];

@@ -65,7 +65,7 @@ const DefaultPizzaCommande = ({
       setPizzaSize("Medium");
 
       setModalHidden(false);
-    }, 1000);
+    }, 0);
   };
 
   const custum = () => {

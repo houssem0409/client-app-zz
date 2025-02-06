@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Modal,
-} from "react-native";
+import { StyleSheet, View, Modal } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import ModalEditAddress from "../components/modals/ModalEditAddress";
@@ -15,6 +11,7 @@ import {
   deliveryFeesCalculateCustom,
   getAddressFromApi,
   getLocation,
+  getTheNearestStore,
   getTheNearestStoreFix,
   totalPrice,
   totalPriceInBasket,
@@ -37,6 +34,7 @@ import EmptyBasket from "../components/EmptyBasket";
 import BlockedBasket from "../components/BlockedBasket";
 import ModalInfo from "../components/modals/ModalInfo";
 import StoreClosedInfo from "../components/modals/StoreClosedInfo";
+import LottieView from "lottie-react-native";
 
 interface CStore {
   publicKey: string;
@@ -81,6 +79,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     modalSwitch,
     setModalSwitch,
     setIsBackground,
+    statusPermission
   } = React.useContext(AppContext) as AppContextType;
   const [emptyBasketModal, setEmptyBasketModal] = useState(false);
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
@@ -103,10 +102,14 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const stateLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice
   );
+  console.log("state loc =======<" , stateLocation );
+  
 
   const currentLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
+  console.log("current ======>" , currentLocation);
+  
 
   let currentAddressLatitude = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address?.latitude
@@ -133,8 +136,11 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const doCheckFistOrder = async () => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
+    setLoading(true);
     checkFirstOrder(token, phoneNumber)
       .then((response) => {
+        setLoading(false);
+
         if (response.status == 500) {
           setScreenRedirection("RootPanierCycle");
           setNetworkError(true);
@@ -148,6 +154,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoading(false);
+
         console.log(error);
       });
   };
@@ -197,12 +205,15 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
   });
   const doGetShortLocaction = () => {
-    // setLoading(true);
+    setLoading(true);
+
     getTheNearestStoreFix(stores, addressStore, stateLocation)
       .then((response) => {
         setLoading(false);
-        setDistanceToStore(response?.shortestDistance);
-        setShortestLoaction(response?.closestLocation);
+        if (sellingType == "delivery") {
+          setDistanceToStore(response?.shortestDistance);
+          setShortestLoaction(response?.closestLocation);
+        }
       })
       .catch((error) => {
         setNetworkError(true);
@@ -212,7 +223,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
   useEffect(() => {
     if (isFocused) {
-      if (Boolean(statusUser)) {
+      if (Boolean(statusUser) && sellingType == "delivery") {
         doGetShortLocaction();
       }
     }
@@ -226,6 +237,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const viderPanierAction = () => {
     setEmptyBasketModal(true);
   };
+  console.log("shortest =======>" , shortestLoaction);
+  
 
   const payer = () => {
     doGetLocation();
@@ -268,11 +281,18 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const addOrderWithOutWallet = async () => {
+    console.log(
+      "shortestLoaction?.store?.deliveryFees",
+      shortestLoaction?.store?.deliveryFees
+    );
+    console.log("distance", distanceToStore);
+
     if (
       deliveryFeesCalculateCustom(
         distanceToStore,
         shortestLoaction?.store?.deliveryFees
-      ).outOfZone
+      ).outOfZone &&
+      sellingType == "delivery"
     ) {
       setErrorZone(true);
       return;
@@ -298,12 +318,12 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 : selectedAddress?.name,
               latitude: Boolean(addressStore?.name)
                 ? addressStore?.latitude
-                : stateLocation == "granted"
+                : statusPermission == "granted"
                 ? currentLocation?.latitude
                 : selectedAddress?.latitude,
-              longtitude: Boolean(addressStore?.name)
+              longtitude: Boolean(addressStore?.longtitude)
                 ? addressStore?.longtitude
-                : stateLocation == "granted"
+                : statusPermission == "granted"
                 ? currentLocation?.longtitude
                 : selectedAddress?.longtitude,
             },
@@ -422,8 +442,8 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   ]);
 
   useEffect(() => {
-    doCheckFistOrder();
-  }, []);
+    isFocused ? doCheckFistOrder() : null;
+  }, [isFocused]);
 
   useEffect(() => {
     if (isFocused) {
@@ -435,161 +455,189 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   }, [isFocused]);
 
   return (
-    <View style={styles.hightContent}>
-      {payementSuccess ? (
+    <>
+      {loading ? (
         <View
-          testID="ValidPayement-container-test-id"
-          style={styles.passedOrderContainer}
+          style={{
+            height: "100%",
+            width: "100%",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
         >
-          <Icon
-            name="checkcircle"
-            size={68}
-            color={themeColors.validPayement}
+          <LottieView
+            source={require("./../assets/panier.json")}
+            autoPlay
+            loop
+            style={{ alignSelf: "center", height: "50%", width: "50%" }}
           />
-          {modePayement ? (
-            <AppText fontSize={18} fontWeight={600}>
-              Order Placed successfuly
-            </AppText>
-          ) : (
-            <AppText fontSize={18} fontWeight={600}>
-              Payement effectué avec succès
-            </AppText>
-          )}
         </View>
       ) : (
-        <View style={styles.content}>
-          <View
-            testID="PanierScreen-container-test-id"
-            style={styles.container}
-          >
-            {successTransfer ? (
-              <ModalNotification
-                message={successMessage}
-                title="success"
-                setShowSuccess={setSuccessTransfer}
+        <View style={styles.hightContent}>
+          {payementSuccess ? (
+            <View
+              testID="ValidPayement-container-test-id"
+              style={styles.passedOrderContainer}
+            >
+              <Icon
+                name="checkcircle"
+                size={68}
+                color={themeColors.validPayement}
               />
-            ) : null}
-
-            <View testID="panier-header-test-id" style={styles.header}>
-              <PanierHeader title="Panier" />
+              {modePayement ? (
+                <AppText fontSize={18} fontWeight={600}>
+                  Order Placed successfuly
+                </AppText>
+              ) : (
+                <AppText fontSize={18} fontWeight={600}>
+                  Payement effectué avec succès
+                </AppText>
+              )}
             </View>
+          ) : (
+            <View style={styles.content}>
+              <View
+                testID="PanierScreen-container-test-id"
+                style={styles.container}
+              >
+                {successTransfer ? (
+                  <ModalNotification
+                    message={successMessage}
+                    title="success"
+                    setShowSuccess={setSuccessTransfer}
+                  />
+                ) : null}
 
-            {!loading ? (
-              status.toUpperCase() == "VALID" || status.toUpperCase() == "" ? (
-                stateProducts?.length > 0 || extraStateSelector?.length > 0 ? (
-                  <FullBasket
-                    viderPanierAction={viderPanierAction}
-                    selectedAddress={selectedAddress}
+                <View testID="panier-header-test-id" style={styles.header}>
+                  <PanierHeader title="Panier" />
+                </View>
+
+                {!loading ? (
+                  status.toUpperCase() == "VALID" ||
+                  status.toUpperCase() == "" ? (
+                    stateProducts?.length > 0 ||
+                    extraStateSelector?.length > 0 ? (
+                      <FullBasket
+                        viderPanierAction={viderPanierAction}
+                        selectedAddress={selectedAddress}
+                        distanceToStore={distanceToStore}
+                        loadingPayement={loadingPayement}
+                        setModelHiddenAddress={setModelHiddenAddress}
+                        setModePayement={setModePayement}
+                        modePayement={modePayement}
+                        setModalSwitch={setModalSwitch}
+                        doGetLocation={doGetLocation}
+                        payer={payer}
+                        navigation={navigation}
+                        shortestLocation={shortestLoaction}
+                        isFirstOrder={isFirstOrder}
+                      />
+                    ) : (
+                      <EmptyBasket navigation={navigation} />
+                    )
+                  ) : status.toUpperCase() == "BLOCKED" ? (
+                    <BlockedBasket />
+                  ) : (
+                    <EmptyBasket navigation={navigation} />
+                  )
+                ) : (
+                  <>
+                    <AnimatedLottieView
+                      source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                      autoPlay
+                      loop
+                      style={styles.animationLoading}
+                    />
+                  </>
+                )}
+              </View>
+
+              <View testID="Pizza-order-screen-modal-switch-test-id">
+                <Modal
+                  visible={modalSwitch}
+                  transparent={true}
+                  animationType="fade"
+                  testID="ModalPicker"
+                >
+                  <ModalSwitch setModalSwitch={setModalSwitch} />
+                </Modal>
+              </View>
+              <View testID="Pizza-order-screen-modal-switch-test-id">
+                <Modal
+                  visible={errorZone}
+                  transparent={true}
+                  animationType="fade"
+                  testID="ModalPicker"
+                >
+                  <ModalHorsZone
+                    title="Attention"
+                    message="votre position est hors la zone de livraison"
+                    setShowModal={setErrorZone}
+                  />
+                </Modal>
+              </View>
+
+              <View testID="Pizza-order-screen-modal-switch-test-id">
+                <Modal
+                  visible={validPayement}
+                  transparent={true}
+                  animationType="fade"
+                  testID="ModalPicker"
+                >
+                  <ModalPayementPermission
+                    setValidation={setValidPayement}
+                    profileInfo={profileInfo}
+                    shortestLoaction={shortestLoaction}
+                    currentStore={currentStore}
                     distanceToStore={distanceToStore}
-                    loadingPayement={loadingPayement}
-                    setModelHiddenAddress={setModelHiddenAddress}
-                    setModePayement={setModePayement}
-                    modePayement={modePayement}
-                    setModalSwitch={setModalSwitch}
-                    doGetLocation={doGetLocation}
-                    payer={payer}
-                    navigation={navigation}
-                    shortestLocation={shortestLoaction}
+                    selectedAddress={selectedAddress}
+                    setErrorZone={setErrorZone}
+                    setPayementSuccess={setPayementSuccess}
+                    setErrorState={setErrorState}
+                    setErrorMessage={setErrorMessage}
                     isFirstOrder={isFirstOrder}
                   />
-                ) : (
-                  <EmptyBasket navigation={navigation} />
-                )
-              ) : status.toUpperCase() == "BLOCKED" ? (
-                <BlockedBasket />
-              ) : (
-                <EmptyBasket navigation={navigation} />
-              )
-            ) : (
-              <>
-                <AnimatedLottieView
-                  source={require("./../assets/lottie-animations/LoadingAnimation.json")}
-                  autoPlay
-                  loop
-                  style={styles.animationLoading}
-                />
-              </>
-            )}
-          </View>
-
-          <View testID="Pizza-order-screen-modal-switch-test-id">
-            <Modal
-              visible={modalSwitch}
-              transparent={true}
-              animationType="fade"
-              testID="ModalPicker"
-            >
-              <ModalSwitch setModalSwitch={setModalSwitch} />
-            </Modal>
-          </View>
-          <View testID="Pizza-order-screen-modal-switch-test-id">
-            <Modal
-              visible={errorZone}
-              transparent={true}
-              animationType="fade"
-              testID="ModalPicker"
-            >
-              <ModalHorsZone
-                title="Attention"
-                message="votre position est hors la zone de livraison"
-                setShowModal={setErrorZone}
-              />
-            </Modal>
-          </View>
-
-          <View testID="Pizza-order-screen-modal-switch-test-id">
-            <Modal
-              visible={validPayement}
-              transparent={true}
-              animationType="fade"
-              testID="ModalPicker"
-            >
-              <ModalPayementPermission
-                setValidation={setValidPayement}
-                profileInfo={profileInfo}
-                shortestLoaction={shortestLoaction}
-                currentStore={currentStore}
-                distanceToStore={distanceToStore}
-                selectedAddress={selectedAddress}
-                setErrorZone={setErrorZone}
-                setPayementSuccess={setPayementSuccess}
-                setErrorState={setErrorState}
-                setErrorMessage={setErrorMessage}
-                isFirstOrder={isFirstOrder}
-              />
-            </Modal>
-          </View>
-          <View testID="Pizza-default-modal-edit-address-test-id">
-            <Modal
-              visible={modelHiddenAddress}
-              transparent={true}
-              animationType="fade"
-              testID="ModalPicker"
-            >
-              <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
-            </Modal>
-          </View>
-          <View testID="Pizza-order-screen-modal-switch-test-id">
-            <Modal
-              visible={emptyBasketModal}
-              transparent={true}
-              animationType="fade"
-            >
-              <ModalViderBasket setModalSwitch={setEmptyBasketModal} />
-            </Modal>
-          </View>
+                </Modal>
+              </View>
+              <View testID="Pizza-default-modal-edit-address-test-id">
+                <Modal
+                  visible={modelHiddenAddress}
+                  transparent={true}
+                  animationType="fade"
+                  testID="ModalPicker"
+                >
+                  <ModalEditAddress
+                    setModelHiddenAddress={setModelHiddenAddress}
+                  />
+                </Modal>
+              </View>
+              <View testID="Pizza-order-screen-modal-switch-test-id">
+                <Modal
+                  visible={emptyBasketModal}
+                  transparent={true}
+                  animationType="fade"
+                >
+                  <ModalViderBasket setModalSwitch={setEmptyBasketModal} />
+                </Modal>
+              </View>
+            </View>
+          )}
+          <Modal
+            visible={showModalInfo}
+            transparent={true}
+            animationType="fade"
+          >
+            <ModalInfo
+              setShowModal={setShowModalInfo}
+              message={"Vous ne pouvez pas passer une commande sans pizza !"}
+            />
+          </Modal>
+          <Modal visible={errorState} transparent={true} animationType="fade">
+            <StoreClosedInfo close={setErrorState} message={errorMessage} />
+          </Modal>
         </View>
       )}
-      <Modal visible={showModalInfo} transparent={true} animationType="fade">
-        <ModalInfo
-          setShowModal={setShowModalInfo}
-          message={"Vous ne pouvez pas passer une commande sans pizza !"}
-        />
-      </Modal>
-      <Modal visible={errorState} transparent={true} animationType="fade">
-        <StoreClosedInfo close={setErrorState} message={errorMessage} />
-      </Modal>
-    </View>
+    </>
   );
 };
 const styles = StyleSheet.create({

@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   StyleSheet,
   View,
@@ -51,6 +57,7 @@ import { firebaseConfig } from "../config/firebaseConfig";
 import useFocusedEffect, {
   capitalizeFirstLetter,
   disconnectClick,
+  requestLocationPermission,
 } from "../utils";
 import {
   getAllActiveStores,
@@ -58,6 +65,9 @@ import {
   getAllStoresGroupByCountry,
 } from "../services/Store.service";
 import PizzaSkeletonLoader from "../components/PizzaSkeletonLoader ";
+import { useLoader } from "../components/LoaderContext";
+import AppLoader from "../components/AppLoader";
+import LottieView from "lottie-react-native";
 
 initializeApp(firebaseConfig);
 export const PizzaDefaultScreen = (): React.ReactElement => {
@@ -76,12 +86,16 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     sellingType,
     modalSwitch,
     setModalSwitch,
+     setStatusPermission,
+     statusPermission
   } = React.useContext(AppContext) as AppContextType;
   const [extraCatalogue, setExtraCatalogue] = useState([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] =
     useState<boolean>(false);
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [loadingStores, setLoadingStores] = useState<boolean>(false);
+
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [catalogueType, setCatalogueType] = useState<string>("Pizzas");
   const [displayIncommingOrder, setDisplayIncommingOrder] =
@@ -99,14 +113,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
   });
 
-
-  
-
   const anyActiveStore = () => {
     // Check if there's any store with 'active' set to true
     return activeStores.some((store) => store.store?.active === true);
   };
-
 
   const extraState = useSelector(
     (state: Storage) => state?.entities?.basketSlice?.extra
@@ -115,6 +125,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
   const moveViewToTop = () => {
+    
     Animated.timing(position, {
       toValue: 0,
       duration: 1000,
@@ -122,6 +133,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }).start();
   };
   const moveViewToBottom = () => {
+    
     Animated.timing(position, {
       toValue: 90,
       duration: 250,
@@ -130,7 +142,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
   const startAnimation = () => {
     moveViewToTop();
-    setTimeout(() => {}, 0);
+    setTimeout(() => {}, 1000);
   };
   const endAnimation = () => {
     moveViewToBottom();
@@ -294,6 +306,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             url: fullUrl,
             pizza: pizza?.pizza,
             uri: await cacheImagePizza(fullUrl),
+            urlS3: pizza?.urlS3,
           };
         })
       );
@@ -317,6 +330,75 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state?.entities?.animationImagesSlice?.animationImages
   );
 
+  /************************************************* */
+
+  const ImagesAnimationDownload = async () => {
+    // setLoading(true);
+    const country = await getFromSecureStorage("country");
+
+    getAllIngredientsUrls(country)
+      .then((response) => {
+        if (response?.status === 500) {
+          setNetworkError(true);
+          setLoading(false);
+          return;
+        }
+        if (!response?.success) {
+          setShowError(true);
+          setErrorMessage(response.message);
+          setLoading(false);
+          return;
+        }
+        if (response?.success) {
+          let imageAnimation = [];
+          let imageIconUrl = "";
+          let iconUrlS3 = "";
+
+          response?.content?.forEach((urisArray) => {
+            let urlImages = {
+              toppingName: urisArray.topping,
+              urls: [],
+              urlsS3: [],
+            };
+
+            // Get the IconUrl and iconUrlS3 for this topping
+            imageIconUrl = `${envconf?.SERVER_URL}/download${urisArray.iconUrl}`;
+            iconUrlS3 = urisArray.iconUrlS3; // Add iconUrlS3
+
+            if (urisArray.topping === "Moule") {
+              urisArray?.urls.forEach((url, index) => {
+                const urlImage = `${envconf?.SERVER_URL}/download${url}`;
+                urlImages?.urls?.push(urlImage);
+                urlImages?.urlsS3?.push(urisArray.urlsS3[index]); // Add urlsS3
+              });
+            } else {
+              urisArray?.urls.forEach((url, index) => {
+                const urlImage = `${envconf?.SERVER_URL}/download${url}`;
+                urlImages?.urls?.push(urlImage, urlImage, urlImage);
+                urlImages?.urlsS3?.push(
+                  urisArray.urlsS3[index],
+                  urisArray.urlsS3[index],
+                  urisArray.urlsS3[index]
+                ); // Add urlsS3
+              });
+            }
+            imageAnimation.push({
+              urlImages: urlImages,
+              imageIconUrl: imageIconUrl,
+              iconUrlS3: iconUrlS3, // Add iconUrlS3
+            });
+          });
+
+          download(imageAnimation);
+        }
+      })
+      .catch((error) => {
+        setLoading(false);
+        setShowError(true);
+        setErrorMessage(error);
+      });
+  };
+
   const download = async (yourImageArray) => {
     // setLoading(true); // Start loading
 
@@ -333,7 +415,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       setLoadingTotaly(false);
     } catch (error) {
       setLoading(false); // Stop loading after all downloads are complete
-
       console.error("Error downloading images:", error);
     } finally {
       setLoading(false); // Stop loading after all downloads are complete
@@ -341,8 +422,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   };
 
   async function downloadAndStoreImage(imageUrlObject) {
-    const { imageIconUrl, urlImages } = imageUrlObject;
-    const { toppingName, urls } = urlImages;
+    const { imageIconUrl, iconUrlS3, urlImages } = imageUrlObject;
+    const { toppingName, urls, urlsS3 } = urlImages;
+
     // setLoading(true);
     const uris = await Promise.all(
       urls.map(async (url, index) => {
@@ -360,7 +442,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           return uri;
         } catch (error) {
           setLoading(false);
-
           console.error("Error downloading and storing image:", error);
           return null;
         }
@@ -380,6 +461,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             uris,
             urls,
             imageIconUrl,
+            urlsS3, // Add urlsS3
+            iconUrlS3, // Add iconUrlS3
           },
         });
       } else {
@@ -390,76 +473,19 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             uris,
             urls,
             imageIconUrl,
+            urlsS3, // Add urlsS3
+            iconUrlS3, // Add iconUrlS3
           },
         });
       }
       setLoading(false);
     } catch (error) {
       setLoading(false);
-
       console.log("error redux store", error);
     }
   }
 
-  /*************************************************/
-
-  const ImagesAnimationDownload = async () => {
-    // setLoading(true);
-    const country = await getFromSecureStorage("country");
-
-    getAllIngredientsUrls(country)
-      .then((response) => {
-        if (response?.status === 500) {
-          setNetworkError(true);
-          setLoading(false);
-
-          return;
-        }
-        if (!response?.success) {
-          setShowError(true);
-          setErrorMessage(response.message);
-          setLoading(false);
-          return;
-        }
-        if (response?.success) {
-          let imageAnimation = [];
-          let imageIconUrl = "";
-
-          response?.content?.map((urisArray) => {
-            let urlImages = { toppingName: urisArray.topping, urls: [] };
-
-            // Get the IconUrl for this topping
-            imageIconUrl = `${envconf?.SERVER_URL}/download${urisArray.IconUrl}`;
-
-            if (urisArray.topping === "Moule") {
-              urisArray?.urls.map((url) => {
-                const urlImage = `${envconf?.SERVER_URL}/download${url}`;
-                urlImages?.urls?.push(urlImage);
-              });
-            } else {
-              urisArray?.urls.map((url) => {
-                const urlImage = `${envconf?.SERVER_URL}/download${url}`;
-                urlImages?.urls?.push(urlImage, urlImage, urlImage);
-              });
-            }
-            imageAnimation.push({
-              urlImages: urlImages,
-              imageIconUrl: imageIconUrl,
-            });
-          });
-
-          download(imageAnimation);
-        }
-      })
-      .catch((error) => {
-        setLoading(false);
-        setShowError(true);
-        setErrorMessage(error);
-      });
-  };
-
-  /************************************************* */
-
+  /********************************************** */
   const doGetPizzaCatalogueInit = async () => {
     setLoading(true);
     setLoadingTotaly(true);
@@ -657,10 +683,13 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       });
   };
   const doGetActivePizzaStores = async () => {
+    setLoading(true);
     const country = await getFromSecureStorage("country");
 
     getAllActiveStores()
       .then((response) => {
+        setLoading(false);
+
         if (response?.status === 500) {
           setNetworkError(true);
 
@@ -683,14 +712,22 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoading(false);
         setNetworkError(true);
 
         console.log(error);
       });
   };
   const doGetStores = async () => {
+    setLoading(true);
+    setLoadingStores(true);
+
     getAllStores()
       .then((response) => {
+        setLoadingStores(false);
+
+        setLoading(false);
+
         if (response?.status === 500) {
           setNetworkError(true);
           return;
@@ -714,16 +751,27 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoadingStores(false);
+
+        setLoading(false);
+
         setNetworkError(true);
         console.log(error);
       });
   };
 
   const doGetAllStores = async () => {
+    setLoading(true);
+    setLoadingStores(true);
+
     const country = await getFromSecureStorage("country");
 
     getAllStores()
       .then((response) => {
+        setLoadingStores(false);
+
+        setLoading(false);
+
         if (response?.status === 500) {
           setNetworkError(true);
           return;
@@ -741,21 +789,29 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               payload: { allStores: stores },
             });
           } catch (error) {
+            setLoadingStores(false);
+
             console.log("error redux store", error);
           }
         }
       })
       .catch((error) => {
+        setLoading(false);
+
         setNetworkError(true);
         console.log(error);
       });
   };
 
   const doGetExtraCatalogue = async () => {
+    setLoading(true);
+
     const country = await getFromSecureStorage("country");
 
     getExtraCatalogue(capitalizeFirstLetter(country))
       .then((response) => {
+        setLoading(false);
+
         if (response?.status === 500) {
           setNetworkError(true);
           return;
@@ -770,6 +826,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoading(false);
+
         console.log(error);
       });
   };
@@ -815,6 +873,13 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   useEffect(() => {
     if (isFocused) {
       doGetVersionTopping();
+      requestLocationPermission(
+        setStatusPermission,
+        store,
+        setLoading,
+        navigation,
+        () => {}
+      );
     } else {
       return;
     }
@@ -840,7 +905,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const isAnimationRunning = useRef(false);
 
   useEffect(() => {
-    console.log("yess 44");
 
     if (isFocused) {
       setCatalogueType((prev) => (prev !== "Pizzas" ? "Pizzas" : prev));
@@ -848,12 +912,14 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
       const hasOrders =
         productsOrder?.length > 0 || extraStateInOrder?.length > 0;
+        console.log("has  ===>" , hasOrders);
+        
 
-      if (hasOrders && !isAnimationRunning.current) {
-        isAnimationRunning.current = true;
+      if (hasOrders) {
         startAnimation();
-      } else if (!hasOrders && isAnimationRunning.current) {
-        isAnimationRunning.current = false;
+      } else if (!hasOrders) {
+        console.log("noooo");
+        
         endAnimation();
       }
     }
@@ -893,176 +959,200 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   }, []);
 
   return (
-    <View style={{ flex: 1 }}>
-      {showError ? (
-        <ModalNotificationError
-          title="error"
-          message={errorMessage}
-          setShowError={setShowError}
-        />
-      ) : null}
-      <View
-        testID="Pizza-default-screen-container-test-id"
-        style={[styles.container]}
-      >
-        <View style={{ height: "100%", width: "100%" }}>
-          <LinearGradient
-            colors={
-              !anyActiveStore() && stateAccount.toUpperCase() != "BLOCKED"
-                ? ["#FC8C8C", "#ffffff"]
-                : sellingType == "delivery"
-                ? ["#C6F4E9", "#ffffff"]
-                : ["#FEE3AC", "#ffffff"]
-            }
-            style={{ height: "17%" }}
-          >
-            <View testID="Pizza-default-header-test-id" style={styles.header}>
-              <HomeHeader
-                showTotal={false}
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
-            </View>
-            <View testID="Pizza-default-head-test-id" style={styles.head}>
-              <HomeHead
-                setModelHiddenAddress={setModelHiddenAddress}
-                setModalSwitch={setModalSwitch}
-              />
-            </View>
-          </LinearGradient>
-          <PressableOptions
-            catalogueType={catalogueType}
-            setCatalogueType={setCatalogueType}
-            stateAccount={stateAccount}
-            setModalFavoriteHidden={setModalFavoriteHidden}
-            incommingOrders={incommingOrders}
-            setDisplayIncommingOrder={setDisplayIncommingOrder}
+    <>
+      {loadingStores ? (
+        <View
+          style={{
+            height: "100%",
+            width: "100%",
+            justifyContent: "center",
+            alignItems: "baseline",
+          }}
+        >
+          <LottieView
+            source={require("./../assets/load.json")}
+            autoPlay
+            loop
+            style={{ alignSelf: "center", height: "50%", width: "50%" }}
           />
+        </View>
+      ) : (
+        <View style={{ flex: 1 }}>
+          
           <View
-            testID="Pizza-default-list-test-id"
-            style={[
-              {
-                flex: 1,
-                justifyContent: "center",
-                width: "100%",
-                alignSelf: "center",
-              },
-            ]}
+            testID="Pizza-default-screen-container-test-id"
+            style={[styles.container]}
           >
-            {catalogueType === "Pizzas" ? (
-              <>
-                {loadingTotaly ? (
-                  <PizzaSkeletonLoader />
-                ) : (
-                  <DefaultPizzaList
-                    catalogue={catalogue}
-                    setModalHidden={setModalHidden}
-                    setSelectedPizza={setSelectedPizza}
-                    doGetPizzaCatalogue={doGetPizzaCatalogueInit}
+            <View style={{ height: "100%", width: "100%" }}>
+              <LinearGradient
+                colors={
+                  !anyActiveStore() && stateAccount.toUpperCase() != "BLOCKED"
+                    ? ["#FC8C8C", "#ffffff"]
+                    : sellingType == "delivery"
+                    ? ["#C6F4E9", "#ffffff"]
+                    : ["#FEE3AC", "#ffffff"]
+                }
+                style={{ height: "17%" }}
+              >
+                <View
+                  testID="Pizza-default-header-test-id"
+                  style={styles.header}
+                >
+                  <HomeHeader
+                    showTotal={false}
+                    setModelHiddenAddress={setModelHiddenAddress}
+                    setModalSwitch={setModalSwitch}
                   />
-                )}
-              </>
-            ) : (
-              <>
-                {loading ? (
-                  <AnimatedLottieView
-                    source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
-                    autoPlay
-                    loop
-                    style={[
-                      {
-                        alignSelf: "center",
-                        width: "100%",
-                        justifyContent: "center",
-                        height: "50%",
-                      },
-                    ]}
+                </View>
+                <View testID="Pizza-default-head-test-id" style={styles.head}>
+                  <HomeHead
+                    setModelHiddenAddress={setModelHiddenAddress}
+                    setModalSwitch={setModalSwitch}
                   />
-                ) : (
-                  <View
-                    style={[
-                      extraState.length > 0
-                        ? { height: "90%" }
-                        : { height: "90%" },
-                    ]}
-                  >
-                    <ExtraCatalogue catalogue={extraCatalogue} />
-                  </View>
-                )}
-              </>
-            )}
-          </View>
-          {displayIncommingOrder ? (
-            <>
+                </View>
+              </LinearGradient>
+              <PressableOptions
+                catalogueType={catalogueType}
+                setCatalogueType={setCatalogueType}
+                stateAccount={stateAccount}
+                setModalFavoriteHidden={setModalFavoriteHidden}
+                incommingOrders={incommingOrders}
+                setDisplayIncommingOrder={setDisplayIncommingOrder}
+              />
               <View
+                testID="Pizza-default-list-test-id"
                 style={[
                   {
-                    height: "35%",
+                    flex: 1,
+                    justifyContent: "center",
                     width: "100%",
-                    bottom:
-                      catalogueType !== "Pizzas" && extraState.length <= 0
-                        ? 43
-                        : 0,
+                    alignSelf: "center",
                   },
                 ]}
               >
-                <SwipperTrack
-                  incommingOrders={incommingOrders}
-                  setDisplayIncommingOrder={setDisplayIncommingOrder}
-                  doGetIncommingOrders={doGetIncommingOrders}
-                />
+                {catalogueType === "Pizzas" ? (
+                  <>
+                    {loadingTotaly ? (
+                      <PizzaSkeletonLoader />
+                    ) : (
+                      <DefaultPizzaList
+                        catalogue={catalogue}
+                        setModalHidden={setModalHidden}
+                        setSelectedPizza={setSelectedPizza}
+                        doGetPizzaCatalogue={doGetPizzaCatalogueInit}
+                      />
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {loading ? (
+                      <AnimatedLottieView
+                        source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
+                        autoPlay
+                        loop
+                        style={[
+                          {
+                            alignSelf: "center",
+                            width: "100%",
+                            justifyContent: "center",
+                            height: "50%",
+                          },
+                        ]}
+                      />
+                    ) : (
+                      <View
+                        style={[
+                          extraState.length > 0
+                            ? { height: "90%" }
+                            : { height: "90%" },
+                        ]}
+                      >
+                        <ExtraCatalogue catalogue={extraCatalogue} />
+                      </View>
+                    )}
+                  </>
+                )}
               </View>
-            </>
-          ) : null}
+              {displayIncommingOrder ? (
+                <>
+                  <View
+                    style={[
+                      {
+                        height: "35%",
+                        width: "100%",
+                        bottom:
+                          catalogueType !== "Pizzas" && extraState.length <= 0
+                            ? 43
+                            : 0,
+                      },
+                    ]}
+                  >
+                    <SwipperTrack
+                      incommingOrders={incommingOrders}
+                      setDisplayIncommingOrder={setDisplayIncommingOrder}
+                      doGetIncommingOrders={doGetIncommingOrders}
+                    />
+                  </View>
+                </>
+              ) : null}
+            </View>
+          </View>
+          <Pressable
+            style={{ width: "100%" }}
+            testID="Pizza-default-modal-test-id"
+          >
+            <DefaultPizzaCommande
+              setModalHidden={setModalHidden}
+              modalhidden={modalhidden}
+              setPizzaSize={setPizzaSize}
+              dosetMyQuantity={dosetMyQuantity}
+              myQuantity={myQuantity}
+              pizzaSize={pizzaSize}
+              selectedPizza={selectedPizza}
+              setSelectedPizza={setSelectedPizza}
+            />
+          </Pressable>
+          <View testID="Pizza-default-modal-edit-address-test-id">
+            <Modal
+              visible={modelHiddenAddress}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
+            </Modal>
+          </View>
+          <View testID="Pizza-topping-favorite-modal-test-id">
+            <Modal
+              visible={modalFavoriteHidden}
+              transparent={true}
+              animationType="fade"
+              testID="ModalPicker"
+            >
+              <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
+            </Modal>
+          </View>
+          <View testID="Pizza-order-screen-modal-switch-test-id">
+            <Modal
+              visible={modalSwitch}
+              transparent={true}
+              animationType="fade"
+            >
+              <ModalSwitch setModalSwitch={setModalSwitch} />
+            </Modal>
+          </View>
+          <FlotedBasket
+            catalogueType={catalogueType}
+            productsOrder={productsOrder}
+            extraStateInOrder={extraStateInOrder}
+            position={position}
+            extraState={extraState}
+            setCatalogueType={setCatalogueType}
+            startAnimation={startAnimation}
+          />
         </View>
-      </View>
-      <Pressable style={{ width: "100%" }} testID="Pizza-default-modal-test-id">
-        <DefaultPizzaCommande
-          setModalHidden={setModalHidden}
-          modalhidden={modalhidden}
-          setPizzaSize={setPizzaSize}
-          dosetMyQuantity={dosetMyQuantity}
-          myQuantity={myQuantity}
-          pizzaSize={pizzaSize}
-          selectedPizza={selectedPizza}
-          setSelectedPizza={setSelectedPizza}
-        />
-      </Pressable>
-      <View testID="Pizza-default-modal-edit-address-test-id">
-        <Modal
-          visible={modelHiddenAddress}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalEditAddress setModelHiddenAddress={setModelHiddenAddress} />
-        </Modal>
-      </View>
-      <View testID="Pizza-topping-favorite-modal-test-id">
-        <Modal
-          visible={modalFavoriteHidden}
-          transparent={true}
-          animationType="fade"
-          testID="ModalPicker"
-        >
-          <ModalFavorite setModelHiddenAddress={setModalFavoriteHidden} />
-        </Modal>
-      </View>
-      <View testID="Pizza-order-screen-modal-switch-test-id">
-        <Modal visible={modalSwitch} transparent={true} animationType="fade">
-          <ModalSwitch setModalSwitch={setModalSwitch} />
-        </Modal>
-      </View>
-      <FlotedBasket
-        catalogueType={catalogueType}
-        productsOrder={productsOrder}
-        extraStateInOrder={extraStateInOrder}
-        position={position}
-        extraState={extraState}
-        setCatalogueType={setCatalogueType}
-        startAnimation={startAnimation}
-      />
-    </View>
+      )}
+    </>
   );
 };
 const styles = StyleSheet.create({

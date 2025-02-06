@@ -13,7 +13,6 @@ import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import LottieView from "lottie-react-native";
-import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
 
 interface ItemProp {

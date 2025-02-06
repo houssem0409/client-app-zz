@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useSelector, useStore } from "react-redux";
 
@@ -52,9 +52,9 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   };
 
   const doGetIngredientIconImages = async () => {
-    const country = await getFromSecureStorage('country')
+    const country = await getFromSecureStorage("country");
 
-    getIngredientIconImages(props?.toppingName , capitalizeFirstLetter(country))
+    getIngredientIconImages(props?.toppingName, capitalizeFirstLetter(country))
       .then((response: any) => {
         if (response?.status === 500) {
           return;
@@ -80,9 +80,13 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       state?.entities?.animationImagesSlice?.animationImages?.find(
         (image) => image?.toppingName === toppingName
       );
-    return matchingImage?.imageIconUrl || "";
+
+    return matchingImage?.iconUrlS3
+      ? matchingImage?.iconUrlS3
+      : matchingImage?.imageIconUrl || null;
   });
-  
+  const fallbackImage = require("../../assets/emptyBowl.png"); // Local fallback image
+
   return (
     <View>
       <View style={styles.container}>
@@ -125,11 +129,16 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
             </View>
           )}
           <FastImage
+            source={
+              imageIcon
+                ? {
+                    uri: imageIcon,
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable, // Optimized cache control
+                  }
+                : fallbackImage // Use require() for local images
+            }
             style={styles.fastImageStyle}
-            source={{
-              uri: imageIcon,
-              priority: FastImage.priority.normal,
-            }}
             resizeMode={FastImage.resizeMode.contain}
             onLoadStart={() => {
               setLoadingImage(true);

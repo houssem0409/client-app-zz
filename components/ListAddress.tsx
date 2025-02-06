@@ -8,43 +8,60 @@ import { useState } from "react";
 import CirclePlusIcon from "react-native-vector-icons/Feather";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
-interface props {
+
+interface Props {
   data: Address[];
   setModelHiddenAddAddress: (args: boolean) => void;
   doDeleteAddress: (args: string) => void;
   doUpdateStatusAddress: (args: string) => void;
   doDeleteSelectedAddress: (args: any) => void;
+  actualAddressChoosen: boolean;
+  setActualAddressChoosen: (args: boolean) => void;
 }
 
 const ListAddress = ({
-  data,
+  data = [],
   setModelHiddenAddAddress,
   doDeleteAddress,
   doUpdateStatusAddress,
   doDeleteSelectedAddress,
   actualAddressChoosen,
   setActualAddressChoosen,
-}: any) => {
+}: Props) => {
   const [selectedAddress, setSelectedAddress] = useState<string>();
   const [selectedAddressSelected, setSelectedAddressSelected] = useState(false);
   const store = useStore() as Store;
 
-  var ActualAddressName = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.name
+  const ActualAddressName = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user || {}
   );
-  var ActualAddressLatitude = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.latitude
+  const ActualAddressLatitude = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user?.latitude || 0
   );
-  var ActualAddressLongtitude = useSelector(
-    (state: Storage) => state?.entities?.locationSlice?.user?.longtitude
+  const ActualAddressLongtitude = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user?.longtitude || 0
   );
-  var ActuelAddress = useSelector(
-    (state: Storage) => state?.entities?.addressSlice?.address
+  const ActuelAddress = useSelector(
+    (state: Storage) => state?.entities?.addressSlice?.address || {}
   );
+
+  const currentLocation = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user || {}
+  );
+
+  // Helper function to safely extract the name
+  const getSafeName = (name: any) => {
+    if (typeof name === "string") {
+      return name;
+    } else if (name && typeof name === "object" && name.value) {
+      return name.value;
+    }
+    return "Unknown";
+  };
 
   const chooseActuelAddress = () => {
     const actAddress = {
-      name: ActualAddressName,
+      name: getSafeName(ActualAddressName?.name),
       latitude: ActualAddressLatitude,
       longtitude: ActualAddressLongtitude,
       isActuel: true,
@@ -64,45 +81,43 @@ const ListAddress = ({
 
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
+      <Pressable
+        style={[
+          ActuelAddress?.isActuel
+            ? { backgroundColor: themeColors.btnGreen }
+            : { backgroundColor: "#fff" },
+          styles.buttonActuals,
+        ]}
+        onPress={chooseActuelAddress}
+      >
+        <AppText>Position Actuelle :</AppText>
+        <AppText fontWeight={400} color={"#000"}>
+          {getSafeName(ActualAddressName?.name)}
+        </AppText>
+      </Pressable>
       <View style={{ height: "85%", marginTop: 25 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Pressable
-            style={[
-              ActuelAddress?.isActuel
-                ? { backgroundColor: themeColors.btnGreen }
-                : { backgroundColor: "#fff" },
-              styles.buttonActuals,
-            ]}
-            onPress={() => chooseActuelAddress()}
-          >
-            <AppText color="#A1A1A1">Position Actuelle </AppText>
-            <AppText fontWeight={400} color="#000">
-              {ActualAddressName}
-            </AppText>
-          </Pressable>
           <View testID="data-count-test-id">
-            {data?.length > 0 ? (
-              data?.map(
-                (add, index) =>
-                  add?.isSelected && (
-                    <View key={index} style={{ marginTop: 10 }}>
-                      <AppText color={themeColors.btnGreen}>
-                        Position sélectionnée
-                      </AppText>
-                      <SelectedAddressCard
-                        addr={add}
-                        selectedAddressSelected={selectedAddressSelected}
-                        setSelectAddressSelected={setSelectedAddressSelected}
-                        data={data}
-                        doDeleteSelectedAddress={doDeleteSelectedAddress}
-                        doUpdateStatusAddress={doUpdateStatusAddress}
-                      />
-                    </View>
-                  )
-              )
-            ) : (
-              <></>
-            )}
+            {data.length > 0
+              ? data.map(
+                  (add, index) =>
+                    add?.isSelected && (
+                      <View key={index} style={{ marginTop: 10 }}>
+                        <AppText color={themeColors.btnGreen}>
+                          Position sélectionnée
+                        </AppText>
+                        <SelectedAddressCard
+                          addr={add}
+                          selectedAddressSelected={selectedAddressSelected}
+                          setSelectAddressSelected={setSelectedAddressSelected}
+                          data={data}
+                          doDeleteSelectedAddress={doDeleteSelectedAddress}
+                          doUpdateStatusAddress={doUpdateStatusAddress}
+                        />
+                      </View>
+                    )
+                )
+              : null}
             <View style={{ marginTop: 15 }}>
               <View
                 style={{
@@ -121,24 +136,22 @@ const ListAddress = ({
                   <CirclePlusIcon name="plus" size={30} />
                 </Pressable>
               </View>
-              {data?.length > 0 ? (
-                data?.map(
-                  (addr, index) =>
-                    addr.isSelected == false && (
-                      <View key={index}>
-                        <UnselectedAddressCard
-                          addr={addr}
-                          doDeleteAddress={doDeleteAddress}
-                          doUpdateStatusAddress={doUpdateStatusAddress}
-                          selectedAddress={selectedAddress}
-                          setSelectedAddress={setSelectedAddress}
-                        />
-                      </View>
-                    )
-                )
-              ) : (
-                <></>
-              )}
+              {data.length > 0
+                ? data.map(
+                    (addr, index) =>
+                      !addr?.isSelected && (
+                        <View key={index}>
+                          <UnselectedAddressCard
+                            addr={addr}
+                            doDeleteAddress={doDeleteAddress}
+                            doUpdateStatusAddress={doUpdateStatusAddress}
+                            selectedAddress={selectedAddress}
+                            setSelectedAddress={setSelectedAddress}
+                          />
+                        </View>
+                      )
+                  )
+                : null}
             </View>
           </View>
         </ScrollView>
@@ -161,8 +174,8 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.28,
     shadowRadius: 6,
-
     elevation: 6,
   },
 });
+
 export default ListAddress;

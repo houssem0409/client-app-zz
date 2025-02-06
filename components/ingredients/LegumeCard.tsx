@@ -42,8 +42,8 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
       state?.entities?.animationImagesSlice?.animationImages?.find(
         (image) => image?.toppingName === toppingName
       );
-    return matchingImage?.imageIconUrl || "";
-  });
+      return matchingImage?.iconUrlS3 ? matchingImage?.iconUrlS3 : matchingImage?.imageIconUrl || null ;
+    });
   const doIncrease = (): void => {
     try {
       clickedCheese.quantity = clickedCheese.quantity + 1;
@@ -79,6 +79,8 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
   useEffect(() => {
     doGetIngredientIconImages();
   }, []);
+
+  const fallbackImage = require("../../assets/emptyBowl.png"); // Local fallback image
 
   return (
     <View>
@@ -123,10 +125,15 @@ const LegumeCard = ({ props, clickedCheese, setClickedCheese }: Props) => {
           )}
           <FastImage
             style={styles.fastImageStyle}
-            source={{
-              uri: imageIcon,
-              priority: FastImage.priority.normal,
-            }}
+            source={
+              imageIcon
+                ? {
+                    uri: imageIcon,
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable, // Optimized cache control
+                  }
+                : fallbackImage // Use require() for local images
+            }
             resizeMode={FastImage.resizeMode.contain}
             onLoadStart={() => {
               setLoadingImage(true);

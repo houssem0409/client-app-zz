@@ -15,7 +15,6 @@ import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import TrackHeader from "../components/headers/TrackHeader";
 import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
-import useAppStateListener from "../utils/useAppStateListener";
 
 export const CommandesScreen = (): React.ReactElement => {
   const isFocused = useIsFocused();
@@ -25,10 +24,10 @@ export const CommandesScreen = (): React.ReactElement => {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [orderTypeView, setOrderTypeView] = useState("onTheWay");
   const [onTheWayPage, setOnTheWayPage] = useState(1);
-  const [onTheWayLimit, setOnTheWayLimit] = useState(6);
+  const [onTheWayLimit, setOnTheWayLimit] = useState(50);
   const [totalPageOnTheWay, setTotalPageOnTheWay] = useState(1);
   const [historyPage, setHistoryPage] = useState(1);
-  const [historyLimit, setHistoryLimit] = useState(6);
+  const [historyLimit, setHistoryLimit] = useState(50);
   const [totalPageHistory, setTotalPageHistory] = useState(1);
   const { setNetworkError, setScreenRedirection } = React.useContext(
     AppContext
@@ -87,6 +86,7 @@ export const CommandesScreen = (): React.ReactElement => {
           return;
         }
         if (response.success) {
+          
           setTotalPageHistory(response?.content?.totalPages);
 
           setHistoryOrders([...historyOrders, ...response?.content?.orders]);
@@ -108,14 +108,14 @@ export const CommandesScreen = (): React.ReactElement => {
   useEffect(() => {
     if (isFocused) {
       if (Boolean(stateAccount)) {
-        getAllNotAsseignedOrder(6, 1);
-        getAllDeliveredOrder(6, 1);
+        getAllNotAsseignedOrder(50, 1);
+        getAllDeliveredOrder(50, 1);
       }
     }
     return () => {
-      setOnTheWayLimit(6);
+      setOnTheWayLimit(50);
       setOnTheWayPage(1);
-      setHistoryLimit(6);
+      setHistoryLimit(50);
       setHistoryPage(1);
       setOnTheWayOrders([]);
       setHistoryOrders([]);

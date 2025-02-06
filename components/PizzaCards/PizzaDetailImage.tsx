@@ -17,8 +17,10 @@ const PizzaDetailImage = ({ selectedPizza, isFavorite }: props) => {
     const pizza = pizzasImages.find(
       (pizza) => pizza.pizza === selectedPizza.name
     ); // Make sure 'pizzaName' matches your state property
-    return pizza ? pizza.uri : null; // Return the URL if found, or null if not found
+    return pizza ? pizza.urlS3 : null; // Return the URL if found, or null if not found
   });
+  const fallbackImage = require("../../assets/noImage.png"); // Local fallback image
+
   return (
     <View style={[styles.pizzaWrapper]}>
       {isFavorite ? (
@@ -49,12 +51,15 @@ const PizzaDetailImage = ({ selectedPizza, isFavorite }: props) => {
               width: "100%",
               borderRadius: 9,
             }}
-            source={{
-              uri: pizzaImageUrl?.startsWith("file://")
-                ? pizzaImageUrl
-                : `file://${pizzaImageUrl}`,
-              priority: FastImage.priority.normal,
-            }}
+            source={
+              pizzaImageUrl
+                ? {
+                    uri: pizzaImageUrl,
+                    priority: FastImage.priority.high,
+                    cache: FastImage.cacheControl.immutable, // Optimized cache control
+                  }
+                : fallbackImage // Use require() for local images
+            }
             resizeMode={FastImage.resizeMode.cover}
             onLoadStart={() => {
               setLoadingImage(true);

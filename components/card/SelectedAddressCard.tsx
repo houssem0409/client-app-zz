@@ -78,7 +78,7 @@ const SelectedAddressCard = ({
         <View style={styles.addressBadgeWrapper}>
           <Pressable
             style={styles.deleteBtn}
-            onPress={() => doDeleteSelectedAddress(addr.id)}
+            onPress={() => doDeleteSelectedAddress(addr?.id)}
           >
             <DeleteIcon
               style={{ alignSelf: "center" }}
@@ -90,7 +90,7 @@ const SelectedAddressCard = ({
           <Pressable
             style={styles.addressCheckBtnWrapper}
             onPress={() => {
-              doUpdateStatusAddress(addr.id);
+              doUpdateStatusAddress(addr?.id);
               setSelectAddressSelected(false);
             }}
           >

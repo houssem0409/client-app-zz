@@ -62,7 +62,6 @@ export default function App() {
   Object.assign(global, {
     TextEncoder: TextEncodingPolyfill.TextEncoder,
     TextDecoder: TextEncodingPolyfill.TextDecoder,
-    BigInt: BigInt,
   });
 
   const appStore = defaultStore;
