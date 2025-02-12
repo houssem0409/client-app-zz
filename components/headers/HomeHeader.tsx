@@ -53,7 +53,6 @@ const HomeHeader = ({ setModalSwitch }: props) => {
     const phoneNumber = await getFromSecureStorage("phoneNumber");
 
     socket.on("ClientUpdate", (data) => {
-      console.log("data =========>", data);
 
       if (data?.phoneNumber == phoneNumber) {
         getMyPhone()

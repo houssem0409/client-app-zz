@@ -13,7 +13,7 @@ interface props {
   setModalSwitch: (arg: boolean) => void;
 }
 
-const ModalResetIngrediants = ({ setModalSwitch }: props) => {
+const ModalResetIngrediants = ({ setModalSwitch  }: props) => {
   const store = useStore() as Store;
   const resetStore = () => {
     try {

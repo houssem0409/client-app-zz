@@ -1,6 +1,4 @@
 import React, {
-  useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
@@ -11,7 +9,6 @@ import {
   Modal,
   Pressable,
   Animated,
-  AppState,
 } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
@@ -21,9 +18,10 @@ import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+
 import {
   NavigationContext,
-  useFocusEffect,
   useIsFocused,
 } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
@@ -32,7 +30,6 @@ import * as FileSystem from "expo-file-system";
 import RNFS from "react-native-fs";
 
 import ModalSwitch from "../components/modals/ModalSwitch";
-import ModalNotificationError from "../components/modals/ModalNotificationError";
 import {
   getPizzaCatalogue,
   getPizzasPhotosUrls,
@@ -54,7 +51,7 @@ import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
-import useFocusedEffect, {
+import  {
   capitalizeFirstLetter,
   disconnectClick,
   requestLocationPermission,
@@ -62,11 +59,8 @@ import useFocusedEffect, {
 import {
   getAllActiveStores,
   getAllStores,
-  getAllStoresGroupByCountry,
 } from "../services/Store.service";
 import PizzaSkeletonLoader from "../components/PizzaSkeletonLoader ";
-import { useLoader } from "../components/LoaderContext";
-import AppLoader from "../components/AppLoader";
 import LottieView from "lottie-react-native";
 
 initializeApp(firebaseConfig);
@@ -86,8 +80,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     sellingType,
     modalSwitch,
     setModalSwitch,
-     setStatusPermission,
-     statusPermission
+    setStatusPermission,
+    statusPermission,
   } = React.useContext(AppContext) as AppContextType;
   const [extraCatalogue, setExtraCatalogue] = useState([]);
   const [modalFavoriteHidden, setModalFavoriteHidden] =
@@ -95,15 +89,17 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [showError, setShowError] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [loadingStores, setLoadingStores] = useState<boolean>(false);
+  const [loadingIncoming, setLoadingIncoming] = useState<boolean>(false);
 
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [catalogueType, setCatalogueType] = useState<string>("Pizzas");
   const [displayIncommingOrder, setDisplayIncommingOrder] =
     useState<boolean>(false);
-  const [position] = useState(new Animated.Value(90));
+  const [position] = useState(new Animated.Value(0));
   const [incommingOrders, setIncommingOrders] = useState([]);
   const [loadingTotaly, setLoadingTotaly] = useState(true);
   const isFocused = useIsFocused();
+
 
   const store = useStore() as Store;
   const stateAccount = useSelector(
@@ -124,29 +120,38 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const extraStateInOrder = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
+  const [isVisible, setIsVisible] = useState(false); // Control visibility
+
+
   const moveViewToTop = () => {
-    
+    setIsVisible(true); // Ensure component is visible before animating
     Animated.timing(position, {
       toValue: 0,
-      duration: 1000,
-      useNativeDriver: true,
-    }).start();
-  };
-  const moveViewToBottom = () => {
-    
-    Animated.timing(position, {
-      toValue: 90,
       duration: 250,
       useNativeDriver: true,
-    }).start();
+    }).start(() => {
+      setTimeout(() => setIsVisible(true), 500); // Hide after animation
+    });
   };
+
+  const moveViewToBottom = () => {
+    setIsVisible(false);
+    Animated.timing(position, {
+      toValue: 120,
+      duration: 250,
+      useNativeDriver: true,
+    }).start(() => {
+      setTimeout(() => setIsVisible(false), 500); // Hide after animation
+    });
+  };
+
   const startAnimation = () => {
     moveViewToTop();
     setTimeout(() => {}, 1000);
   };
   const endAnimation = () => {
     moveViewToBottom();
-    setTimeout(() => {}, 625);
+    setTimeout(() => {}, 1000);
   };
   /********************************************Pizza Images Get */
   const version = useSelector(
@@ -659,12 +664,18 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const cataloguePizza = useSelector(
     (state: Storage) => state?.entities?.pizzaCatalogueSlice?.pizzas
   );
+  const extraStateSelector = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.extra
+  );
 
   const doGetIncommingOrders = async () => {
+    setLoadingIncoming(true)
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
     getOrderNotAssignedByLimit(phoneNumber, 5, 1, token)
       .then((response) => {
+        setLoadingIncoming(false)
+
         if (response.status == 500) {
           setNetworkError(true);
           return;
@@ -679,6 +690,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
       .catch((error) => {
+        setLoadingIncoming(false)
+
         console.log(error);
       });
   };
@@ -903,27 +916,32 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     }
   }, []);
   const isAnimationRunning = useRef(false);
+  const hasOrders = productsOrder?.length > 0 || extraStateInOrder?.length > 0;
 
   useEffect(() => {
-
     if (isFocused) {
       setCatalogueType((prev) => (prev !== "Pizzas" ? "Pizzas" : prev));
       setDisplayIncommingOrder((prev) => (prev !== false ? false : prev));
 
       const hasOrders =
         productsOrder?.length > 0 || extraStateInOrder?.length > 0;
-        console.log("has  ===>" , hasOrders);
-        
-
-      if (hasOrders) {
+      if (hasOrders && !isAnimationRunning.current) {
+        isAnimationRunning.current = true;
+        setIsVisible(true)
         startAnimation();
-      } else if (!hasOrders) {
-        console.log("noooo");
-        
+      } else if (!hasOrders && isAnimationRunning.current) {
+        setIsVisible(false)
+
+        isAnimationRunning.current = false;
         endAnimation();
       }
     }
-  }, [isFocused, productsOrder?.length, extraStateInOrder?.length]);
+  }, [
+    isFocused,
+    productsOrder?.length,
+    extraStateInOrder?.length,
+    isAnimationRunning.current,
+  ]);
 
   useEffect(() => {
     if (isFocused) {
@@ -978,7 +996,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          
           <View
             testID="Pizza-default-screen-container-test-id"
             style={[styles.container]}
@@ -1017,6 +1034,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 stateAccount={stateAccount}
                 setModalFavoriteHidden={setModalFavoriteHidden}
                 incommingOrders={incommingOrders}
+                loading={loadingIncoming}
                 setDisplayIncommingOrder={setDisplayIncommingOrder}
               />
               <View
@@ -1024,7 +1042,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 style={[
                   {
                     flex: 1,
-                    justifyContent: "center",
+                    justifyContent: "flex-start",
                     width: "100%",
                     alignSelf: "center",
                   },
@@ -1035,12 +1053,21 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     {loadingTotaly ? (
                       <PizzaSkeletonLoader />
                     ) : (
-                      <DefaultPizzaList
-                        catalogue={catalogue}
-                        setModalHidden={setModalHidden}
-                        setSelectedPizza={setSelectedPizza}
-                        doGetPizzaCatalogue={doGetPizzaCatalogueInit}
-                      />
+                      <View
+                        style={{
+                          height: hasOrders
+                            ? WINDOW_HEIGHT * 0.6
+                            : WINDOW_HEIGHT * 0.66,
+                          padding: 5,
+                        }}
+                      >
+                        <DefaultPizzaList
+                          catalogue={catalogue}
+                          setModalHidden={setModalHidden}
+                          setSelectedPizza={setSelectedPizza}
+                          doGetPizzaCatalogue={doGetPizzaCatalogueInit}
+                        />
+                      </View>
                     )}
                   </>
                 ) : (
@@ -1141,15 +1168,31 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               <ModalSwitch setModalSwitch={setModalSwitch} />
             </Modal>
           </View>
-          <FlotedBasket
-            catalogueType={catalogueType}
-            productsOrder={productsOrder}
-            extraStateInOrder={extraStateInOrder}
-            position={position}
-            extraState={extraState}
-            setCatalogueType={setCatalogueType}
-            startAnimation={startAnimation}
-          />
+          {isVisible && catalogueType == "Pizzas" ? (
+
+            <FlotedBasket
+              catalogueType={catalogueType}
+              productsOrder={productsOrder}
+              extraStateInOrder={extraState}
+              position={position}
+              extraState={extraState}
+              setCatalogueType={setCatalogueType}
+              startAnimation={startAnimation}
+              isVisible={isVisible}
+            />
+          ) :  catalogueType != "Extras" ? (
+            <FlotedBasket
+              catalogueType={catalogueType}
+              productsOrder={productsOrder}
+              extraStateInOrder={extraState}
+              position={position}
+              extraState={extraState}
+              setCatalogueType={setCatalogueType}
+              startAnimation={startAnimation}
+              isVisible={isVisible}
+            />
+
+          ) : <></>}
         </View>
       )}
     </>

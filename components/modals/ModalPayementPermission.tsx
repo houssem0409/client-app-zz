@@ -58,6 +58,7 @@ const ModalPayementPermission = ({
   const extraStateSelector = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
+  const currentLocation = useSelector((state : Storage) => state?.entities?.locationSlice?.user)
 
   const addOrderWithWallet = async () => {
     setLoading(true);
@@ -73,15 +74,22 @@ const ModalPayementPermission = ({
               ? profileInfo?.FullName
               : "client",
             phoneNumber: phone,
+          
             address: {
               name: Boolean(addressStore?.name)
                 ? addressStore?.name
+                : currentLocation?.name
+                ? currentLocation?.name
                 : selectedAddress?.name,
               latitude: Boolean(addressStore?.name)
                 ? addressStore?.latitude
+                : currentLocation?.name
+                ? currentLocation?.latitude
                 : selectedAddress?.latitude,
-              longtitude: Boolean(addressStore?.name)
+              longtitude: Boolean(addressStore?.longtitude)
                 ? addressStore?.longtitude
+                :currentLocation?.name
+                ? currentLocation?.longtitude
                 : selectedAddress?.longtitude,
             },
           },

@@ -69,6 +69,8 @@ const DefaultPizzaCommande = ({
   };
 
   const custum = () => {
+    console.log("selectedPizza", selectedP?.id);
+
     if (typeof selectedP == "object") {
       try {
         store.dispatch({
@@ -85,17 +87,29 @@ const DefaultPizzaCommande = ({
         });
         setModelHiddenAddress(false);
         setModalHidden(false);
-
+        setQuantityAct(selectedPizza?.id, 1);
+        setQuantities();
         navigation.navigate("PizzaTopping");
       } catch (error) {
         console.log("error redux store", error);
       }
     }
   };
+  const setQuantities = () => {
+    try {
+      store.dispatch({
+        type: "favoriteSlice/setAllQuantitiesToOne",
+        payload: {},
+      });
+    } catch (error) {
+      console.log("error redux store", error);
+    }
+  };
   const doAddOrder = () => {
     if (isFavorite) {
       const objCopy = { ...selectedP };
-
+      objCopy.name =
+        "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
       try {
         store.dispatch({
           type: "orderSlice/add",
@@ -118,6 +132,8 @@ const DefaultPizzaCommande = ({
           type: "orderSlice/add",
           payload: { pizza: [objCopy] },
         });
+        minusQuantity(selectedPizza?.id, 1);
+
         setModalHidden(false);
 
         startAnimation();
@@ -201,7 +217,19 @@ const DefaultPizzaCommande = ({
       console.log(error);
     }
   };
+  const setQuantityAct = (id, currentQuantity) => {
+    console.log("id ", id, "currentQuantity", currentQuantity);
 
+    try {
+      const newQuantity = 1;
+      store.dispatch({
+        type: "favoriteSlice/setQuantity",
+        payload: { id, quantity: newQuantity },
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
   useEffect(() => {
     setPizzaSize("Medium");
     // doGetPizzasByName();
@@ -211,7 +239,6 @@ const DefaultPizzaCommande = ({
     };
   }, [modalhidden]);
 
-  
   return (
     <Modal
       visible={modalhidden}
@@ -283,6 +310,9 @@ const DefaultPizzaCommande = ({
                 >
                   Quantité
                 </AppText>
+                {isFavorite ? (
+                  <></>
+                ) : (
 
                 <View style={styles.ViewPizzaQuantity}>
                   <Pressable>
@@ -313,8 +343,9 @@ const DefaultPizzaCommande = ({
                     }
                   />
                 </View>
+                )}
               </View>
-              <View style={{ marginLeft: 5, height: "auto"  , minHeight : "18%"}}>
+              <View style={{ marginLeft: 5, height: "auto", minHeight: "18%" }}>
                 <AppText
                   fontWeight={400}
                   fontSize={14}
@@ -461,7 +492,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     alignSelf: "center",
     height: "auto",
-    minHeight : "55%",
+    minHeight: "55%",
     backgroundColor: "white",
     borderTopLeftRadius: 15,
     borderTopRightRadius: 15,

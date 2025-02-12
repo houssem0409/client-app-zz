@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 import IconWallet from "react-native-vector-icons/Entypo";
 import { convertToShortNumber } from "../../utils";
 
-const PanierHeader = ({ title }: any) => {
+const PanierHeader = ({ title , loadingPayement }: any) => {
   const navigation: any = React.useContext(NavigationContext);
   const stateStatus = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
@@ -27,6 +27,7 @@ const PanierHeader = ({ title }: any) => {
         <Pressable
           style={styles.pressableWallet}
           onPress={() => navigation.navigate("RootWallet")}
+          disabled={loadingPayement}
         >
           <View style={styles.content}>
             <AppText

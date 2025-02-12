@@ -74,9 +74,6 @@ export default function TabNavigation() {
     (state: Storage) => state?.entities?.storeSlice?.store?.store?.name
   );
 
-  
-
-
   return (
     <Tab.Navigator
       screenOptions={{
@@ -171,8 +168,11 @@ export default function TabNavigation() {
               {state.length > 0 || extraState.length > 0 ? (
                 <View
                   style={{
-                    height: 20,
-                    width: 20,
+                    height: 25,
+                    width: "auto",
+                    minWidth: 25,
+                    alignItems: "center",
+                    justifyContent: "center",
                     backgroundColor: "red",
                     position: "absolute",
                     alignSelf: "flex-end",

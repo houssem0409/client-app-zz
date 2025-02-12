@@ -76,7 +76,7 @@ const ExtraLine = ({ ext }: any) => {
                   testID="quantity-test-id"
                   fontWeight={600}
                   fontSize={18}
-                  style={{ marginHorizontal: 15 }}
+                  style={{ marginHorizontal: 10 }}
                 >
                   {ext.quantity}
                 </AppText>
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   extraNameContainer: {
-    width: "60%",
+    width: "50%",
     flexDirection: "row",
     justifyContent: "space-between",
     paddingRight: 10,
@@ -147,6 +147,7 @@ const styles = StyleSheet.create({
   },
   btnsWrapper: {
     width: "40%",
+    minWidth : "40%",
     justifyContent: "flex-end",
     alignItems: "flex-end",
     paddingRight: 15,
@@ -156,12 +157,14 @@ const styles = StyleSheet.create({
     height: 30,
     flexDirection: "row",
     justifyContent: "flex-end",
+    
   },
   btnsIncreaseWrapper: {
     width: "80%",
+    minWidth : "80%",
     height: 30,
     flexDirection: "row",
-    justifyContent: "flex-end",
+    justifyContent: "space-between",
     marginRight: 10,
   },
 });

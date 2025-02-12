@@ -79,7 +79,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
     modalSwitch,
     setModalSwitch,
     setIsBackground,
-    statusPermission
+    statusPermission,
   } = React.useContext(AppContext) as AppContextType;
   const [emptyBasketModal, setEmptyBasketModal] = useState(false);
   const [payementSuccess, setPayementSuccess] = useState<boolean>(false);
@@ -102,14 +102,10 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const stateLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice
   );
-  console.log("state loc =======<" , stateLocation );
-  
 
   const currentLocation = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user
   );
-  console.log("current ======>" , currentLocation);
-  
 
   let currentAddressLatitude = useSelector(
     (state: Storage) => state?.entities?.addressSlice?.address?.latitude
@@ -202,7 +198,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   );
 
   const stores: any = useSelector((state: Storage) => {
-    return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
+    return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
   });
   const doGetShortLocaction = () => {
     setLoading(true);
@@ -237,11 +233,9 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   const viderPanierAction = () => {
     setEmptyBasketModal(true);
   };
-  console.log("shortest =======>" , shortestLoaction);
-  
 
   const payer = () => {
-    doGetLocation();
+    // doGetLocation();
     if (stateProducts?.length <= 0) {
       setShowModalInfo(true);
       return;
@@ -281,12 +275,6 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
   };
 
   const addOrderWithOutWallet = async () => {
-    console.log(
-      "shortestLoaction?.store?.deliveryFees",
-      shortestLoaction?.store?.deliveryFees
-    );
-    console.log("distance", distanceToStore);
-
     if (
       deliveryFeesCalculateCustom(
         distanceToStore,
@@ -313,17 +301,17 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
             address: {
               name: Boolean(addressStore?.name)
                 ? addressStore?.name
-                : stateLocation == "granted"
+                : currentLocation?.name
                 ? currentLocation?.name
                 : selectedAddress?.name,
               latitude: Boolean(addressStore?.name)
                 ? addressStore?.latitude
-                : statusPermission == "granted"
+                : currentLocation?.name
                 ? currentLocation?.latitude
                 : selectedAddress?.latitude,
               longtitude: Boolean(addressStore?.longtitude)
                 ? addressStore?.longtitude
-                : statusPermission == "granted"
+                :currentLocation?.name
                 ? currentLocation?.longtitude
                 : selectedAddress?.longtitude,
             },
@@ -509,7 +497,7 @@ export const PanierScreen = ({ navigation }: any): React.ReactElement => {
                 ) : null}
 
                 <View testID="panier-header-test-id" style={styles.header}>
-                  <PanierHeader title="Panier" />
+                  <PanierHeader title="Panier" loadingPayement={loadingPayement} />
                 </View>
 
                 {!loading ? (

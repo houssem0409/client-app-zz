@@ -1,8 +1,5 @@
 import { View, StyleSheet, Pressable, Modal } from "react-native";
-import {
-  OnepizzaZZPriceCaluculate,
-  pizzaCompositionData,
-} from "../../utils";
+import { OnepizzaZZPriceCaluculate, pizzaCompositionData } from "../../utils";
 import AppText from "../Buttons/AppText";
 import { useStore } from "react-redux";
 import MinusImg from "./../../assets/MinusIconItem.svg";
@@ -20,7 +17,7 @@ interface CProd {
   prod: Pizza;
 }
 
-const PanierItem = ({ prod }: CProd) => {
+const PanierItem = ({ prod, loadingPayement }: CProd) => {
   const [productQuantity, setProductQuantity] = useState<number>();
   const [deleteOneItemModal, setDeleteOneItemModal] = useState(false);
   const store = useStore() as Store;
@@ -105,7 +102,9 @@ const PanierItem = ({ prod }: CProd) => {
               <View style={styles.quantityViewWrapper}>
                 <MinusImg
                   disabled={prod.quantity == 1 ? true : false}
-                  onPress={() => doDecreaseQuantity()}
+                  onPress={() =>
+                    loadingPayement ? () => {} : doDecreaseQuantity()
+                  }
                 />
                 <AppText
                   testID="quantity-test-id"
@@ -115,11 +114,16 @@ const PanierItem = ({ prod }: CProd) => {
                 >
                   {prod.quantity}
                 </AppText>
-                <PlusImg onPress={() => doIncreaseQuantity()} />
+                <PlusImg
+                  onPress={() =>
+                    loadingPayement ? () => {} : doIncreaseQuantity()
+                  }
+                />
               </View>
               <Pressable
                 style={styles.trashBtnStyle}
                 onPress={() => deleteOneItem()}
+                disabled={loadingPayement}
               >
                 <TrashIcon />
               </Pressable>

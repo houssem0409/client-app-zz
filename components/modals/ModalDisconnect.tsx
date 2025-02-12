@@ -25,6 +25,17 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
+  const doViderBasket = async () => {
+    try {
+      store.dispatch({
+        type: "orderSlice/delete",
+        payload: { selectedPiza: {} },
+      });
+      setModalSwitch(false);
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+  };
   const disconnectClick = async () => {
     setSellingType("delivery");
 
@@ -50,6 +61,8 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     } catch (error) {
       console.log("error redux store", error);
     }
+
+    doViderBasket()
     try {
       store.dispatch({
         type: "walletSlice/setSolde",

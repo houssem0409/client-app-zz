@@ -144,6 +144,7 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
   useEffect(() => {
     doGetReviewQte();
   }, []);
+
   return (
     <View style={styles.overlay}>
       {loading ? (
@@ -172,12 +173,27 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
 
           <Text style={styles.title}>Donnez-nous votre avis</Text>
           <View style={styles.imgContent}>
-            {stepsQte?.[currentStep]?.questionType == "deliveryFeedback" ? (
-              <DeliveryFeedAsset />
-            ) : stepsQte?.[currentStep]?.questionType == "appFeedback" ? (
-              <AppFeedAsset />
+            {stepsQte?.[currentStep]?.questionType == "DeliveryFeedback" ? (
+              <AnimatedLottieView
+                source={require("./../../assets/delivery.json")}
+                autoPlay
+                loop
+                style={styles.animation}
+              />
+            ) : stepsQte?.[currentStep]?.questionType == "AppFeedback" ? (
+              <AnimatedLottieView
+                source={require("./../../assets/pizzaSatisfaction.json")}
+                autoPlay
+                loop
+                style={styles.animation}
+              />
             ) : (
-              <PizzaFeedAsset />
+              <AnimatedLottieView
+                source={require("./../../assets/pizzaCondition.json")}
+                autoPlay
+                loop
+                style={styles.animation}
+              />
             )}
           </View>
 
@@ -191,7 +207,6 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
                 key={index}
                 onPress={() => handleStarPress(index)}
               >
-               
                 <Staro
                   name="star"
                   size={38}
@@ -247,7 +262,6 @@ const styles = StyleSheet.create({
     alignItems: "center", // Center content horizontally
     justifyContent: "center", // Center content vertically
     overflow: "hidden", // Prevent images from overflowing
-    backgroundColor: "#f9f9f9", // Optional background color
   },
   container: {
     backgroundColor: "#fff",
@@ -323,6 +337,13 @@ const styles = StyleSheet.create({
     color: "#707070",
     fontSize: 16,
     marginTop: 10,
+  },
+  animation: {
+    alignSelf: "center",
+    width: "50%",
+    height: "60%",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
 

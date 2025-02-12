@@ -8,8 +8,6 @@ import LocationPin from "react-native-vector-icons/MaterialIcons";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import AppText from "../Buttons/AppText";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
-import { getProfileInfo } from "../../services/User.service";
-import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { useSelector } from "react-redux";
 
 import { useStore } from "react-redux";
@@ -35,7 +33,7 @@ interface address {
   id?: string;
 }
 
-const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
+const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch , loadingPayement }: any) => {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
   const {
@@ -156,6 +154,8 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                               inBasket={true}
                               inBasketChoose={inBasketChoose}
                               setInBasketChoose={setInBasketChoose}
+                              loadingPayment={loadingPayement}
+
                             />
                             <AppText
                               fontSize={14}
@@ -189,6 +189,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                               inBasket={true}
                               inBasketChoose={inBasketChoose}
                               setInBasketChoose={setInBasketChoose}
+                              loadingPayment={loadingPayement}
                             />
                             <AppText
                               fontSize={14}
@@ -215,6 +216,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                       <Pressable
                         style={styles.pressableLocation}
                         onPress={() => localisationPress()}
+                        disabled={loadingPayement}
                       >
                         <LocationPin
                           name="location-pin"
@@ -236,6 +238,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                               inBasket={true}
                               inBasketChoose={inBasketChoose}
                               setInBasketChoose={setInBasketChoose}
+                              loadingPayment={loadingPayement}
                             />
                             <AppText
                               fontSize={14}
@@ -269,6 +272,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                               inBasket={true}
                               inBasketChoose={inBasketChoose}
                               setInBasketChoose={setInBasketChoose}
+                              loaddingPayment={loadingPayement}
                             />
                             <AppText
                               fontSize={14}
@@ -293,6 +297,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                       <Pressable
                         style={styles.pressableLocation}
                         onPress={() => localisationPress()}
+                        disabled={loadingPayement}
                       >
                         <LocationPin
                           name="location-pin"
@@ -311,6 +316,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                     <Pressable
                       style={styles.btnLocationWrapper}
                       onPress={() => doGetLocation()}
+                      disabled={loadingPayement}
                     >
                       <View style={styles.btnLocationTextWrapper}>
                         <AppText
@@ -446,6 +452,7 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch }: props) => {
                 <Pressable
                   style={styles.locationPinWrapper}
                   onPress={() => localisationPress()}
+                  disabled={loadingPayement}
                 >
                   <LocationPin name="location-pin" size={22} color="#CC4242" />
                 </Pressable>

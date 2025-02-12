@@ -27,7 +27,7 @@ interface props {
 
 const ModalChooseStore = ({ setModelHiddenAddress , setInBasketChoose , inBasketChoose }: any) => {
   const stores = useSelector(
-    (state: Storage) => state.entities.activeStoresSlice.activeStores
+    (state: Storage) => state.entities.activeStoresSlice.allStores
   );
 
   return (

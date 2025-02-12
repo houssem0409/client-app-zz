@@ -13,7 +13,7 @@ import { quantityInBasket } from "../utils";
 import AnimatedLottieView from "lottie-react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { API } from "../config/baseApi";
-import { useStore } from "react-redux";
+import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import IconBasket from "react-native-vector-icons/SimpleLineIcons";
 import Icon from "react-native-vector-icons/AntDesign";
@@ -29,11 +29,18 @@ function FlotedBasket({
   extraState,
   setCatalogueType,
   startAnimation,
+  isVisible,
 }) {
   const store = useStore() as Store;
   const navigation: any = React.useContext(NavigationContext);
   const [country, setCountry] = useState(null);
+  const extraStateInOrderrr = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.extra
+  );
 
+  const extraStateInOrderr = useSelector(
+    (state: Storage) => state?.entities?.basketSlice
+  );
   const deleteExtra = (item: any) => {
     try {
       store.dispatch({
@@ -50,6 +57,7 @@ function FlotedBasket({
         type: "orderSlice/setExtras",
         payload: { extras: extraState },
       });
+
       try {
         store.dispatch({
           type: "basketSlice/emptyExtras",
@@ -76,12 +84,13 @@ function FlotedBasket({
         console.log(error);
       });
   }, []);
+
   return (
     <>
-      {catalogueType == "Pizzas" ? (
+      {catalogueType == "Pizzas" && isVisible ? (
         <Animated.View
           style={[
-            productsOrder?.length > 0 || extraStateInOrder?.length > 0
+            productsOrder?.length > 0 || extraStateInOrderrr?.length > 0
               ? {
                   height: WINDOW_HEIGHT * 0.17,
                   transform: [{ translateY: position }],
@@ -105,10 +114,11 @@ function FlotedBasket({
                 fontWeight={400}
               >{`(${quantityInBasket(
                 productsOrder,
-                extraStateInOrder
+                extraStateInOrderrr
               )} produits)`}</AppText>
             </Pressable>
           </View>
+
           <Pressable
             style={styles.basketPress}
             onPress={() => navigation.navigate("RootTabPanierCycleHome")}
@@ -123,9 +133,9 @@ function FlotedBasket({
             />
           </Pressable>
         </Animated.View>
-      ) : (
+      ) : catalogueType != "Pizzas" ? (
         <>
-          {extraState?.length > 0 ? (
+          {extraStateInOrder?.length > 0 ? (
             <LinearGradient
               colors={[themeColors.secondaryColor, "#FFF1D3"]}
               start={{ x: 1, y: 1 }}
@@ -144,7 +154,7 @@ function FlotedBasket({
               <View style={styles.extraWrapper}>
                 <View style={styles.extraContent}>
                   <ScrollView horizontal={true} style={styles.scrollViewStyle}>
-                    {extraState?.length > 0
+                    {extraStateInOrder?.length > 0
                       ? extraState?.map((ext) => {
                           return Array.from(
                             { length: ext?.quantity },
@@ -204,6 +214,8 @@ function FlotedBasket({
             <></>
           )}
         </>
+      ) : (
+        <></>
       )}
     </>
   );

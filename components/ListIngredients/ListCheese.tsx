@@ -17,14 +17,18 @@ interface CProps {
   clickedCheese: Topping;
 }
 
-const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
+const ListCheese = ({
+  setClickedCheese,
+  clickedCheese,
+  modalResetIngrediants,
+  setModalResetIngrediants,
+}: any) => {
   const [newListCheese, setNewListCheese] = useState<Topping[]>([]);
   const { setNetworkError } = React.useContext(AppContext) as AppContextType;
   const [loading, setLoading] = useState(false);
   const isFocused = useIsFocused();
   const doGetListCheese = async () => {
-  
-    const country = await getFromSecureStorage('country')
+    const country = await getFromSecureStorage("country");
 
     if (newListCheese.length > 0) {
       getQuantityFromStore(state, newListCheese);
@@ -33,9 +37,8 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
     } else {
       setLoading(true);
     }
-    getListIngrediant("cheese" , country)
+    getListIngrediant("cheese", country)
       .then((response) => {
-        
         if (!response.success && response.status == 500) {
           setLoading(false);
           setNetworkError(true);
@@ -82,17 +85,21 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
           }
         }
       }
+      console.log("list cheese ===>", listCheese);
 
-      setNewListCheese(listCheese);
+      setNewListCheese((prev) => {
+        return [...listCheese]; // Make sure to spread the listCheese if it's an object array.
+      });
     }
   };
 
+  console.log("new list", newListCheese);
+
   useEffect(() => {
     if (isFocused) {
-      
       doGetListCheese();
     }
-  }, [state, isFocused]);
+  }, [state, isFocused, modalResetIngrediants, setModalResetIngrediants]);
   const scrollViewRef = React.useRef(null);
   const onPressBox = (index) => {
     scrollViewRef.current.scrollTo({ x: index * boxWidth, animated: true });
@@ -134,6 +141,7 @@ const ListCheese = ({ setClickedCheese, clickedCheese }: CProps) => {
                     props={c}
                     clickedCheese={clickedCheese}
                     setClickedCheese={setClickedCheese}
+                    modalResetIngrediants={modalResetIngrediants}
                   />
                 </Pressable>
               </View>
@@ -163,7 +171,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     width: "35%",
     justifyContent: "center",
-    height : "40%"
+    height: "40%",
   },
 });
 export default ListCheese;

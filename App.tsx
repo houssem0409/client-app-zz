@@ -46,6 +46,7 @@ import * as Notifications from "expo-notifications";
 import { StripeProvider } from "@stripe/stripe-react-native";
 import * as Updates from "expo-updates";
 import envconf from "./envConf";
+import { useColorScheme } from "react-native";
 
 import getFromSecureStorage from "./utils/secure-storage/getFromSecureStorage";
 import CustomToast from "./components/custom-toast/CustomToast";
@@ -87,6 +88,7 @@ export default function App() {
       injectStore(appStore);
     }
   }, [appStore]);
+  const colorScheme = useColorScheme(); // Get the current theme (light or dark)
 
   const getMyStatus = async () => {
     const data = await getFromSecureStorage("accountStatus");
@@ -147,9 +149,11 @@ export default function App() {
           merchantIdentifier={envconf?.EXPO_PUBLIC_MERCHANTIDENTIFIER} // required for Apple Pay
           urlScheme={envconf?.EXPO_PUBLIC_URLSCHEME} // required for 3D Secure and bank redirects
         >
-          <StatusBar translucent={true} backgroundColor="transparent" />
+          <StatusBar
+            translucent={true}
+            backgroundColor={colorScheme === "dark" ? "#000" : "#fff"} // Adjust based on dark mode
+          />
           <CustomToast />
-
           <TodoProvider>
             <Provider store={appStore.store}>
               <PersistGate loading={null} persistor={appStore.persistor}>

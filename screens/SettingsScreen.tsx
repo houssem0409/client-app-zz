@@ -1,5 +1,13 @@
 import React, { useContext, useEffect, useState } from "react";
-import { StyleSheet, View, Pressable, Modal, Linking } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  Modal,
+  Linking,
+  Platform,
+  Alert,
+} from "react-native";
 
 import IconBack from "react-native-vector-icons/Entypo";
 
@@ -11,12 +19,16 @@ import IconRight from "react-native-vector-icons/Entypo";
 import { useSelector } from "react-redux";
 import ModalDisconnect from "../components/modals/ModalDisconnect";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-
+import { check, request, PERMISSIONS, RESULTS } from "react-native-permissions";
+import { Text, Button } from "react-native";
+import * as Notifications from "expo-notifications";
 export const SettingScreen = ({ navigation }: any): React.ReactElement => {
   const [modalDisconnect, setModalDisconnect] = useState(false);
   const isFocused = useIsFocused();
   const { sellingType } = React.useContext(AppContext) as AppContextType;
-
+  const [notificationStatus, setNotificationStatus] = useState<string | null>(
+    null
+  );
   const disconnectClick = async () => {
     setModalDisconnect(true);
   };
@@ -39,10 +51,45 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
     );
   };
 
+  useEffect(() => {
+    const fetchPermissionStatus = async () => {
+      const { status } = await Notifications.getPermissionsAsync();
+      setNotificationStatus(status);
+    };
+    fetchPermissionStatus();
+  }, []);
 
+  const openSettings = () => {
+    Alert.alert(
+      "Notification Permission",
+      "You have denied notifications. Please enable them in settings.",
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Open Settings", onPress: () => Linking.openSettings() },
+      ]
+    );
+  };
 
-  
-  useEffect(() => {}, [isFocused]);
+  const handleRequestPermission = async () => {
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status !== "granted") {
+      const { status: newStatus } =
+        await Notifications.requestPermissionsAsync();
+      setNotificationStatus(newStatus);
+
+      if (newStatus === "denied") {
+        openSettings(); // Guide user to enable it manually
+      }
+    }
+  };
+
+  const openAppSettings = () => {
+    if (Platform.OS === "ios") {
+      Linking.openURL("app-settings:");
+    } else {
+      Linking.openSettings();
+    }
+  };
   return (
     <View style={{ flex: 1 }}>
       <View testID="profile-screeen-container-test-id" style={styles.container}>
@@ -127,6 +174,32 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
             </View>
           </Pressable>
           <View style={styles.horizontaleInnerLineDisabled} />
+
+          {notificationStatus === "granted" ? (
+            <Pressable style={styles.notifBtn} onPress={openAppSettings}>
+              <AppText fontSize={16} fontWeight={400} color="#000">
+                Désactiver les Notifications
+              </AppText>
+
+              <View>
+                <IconRight name="chevron-right" size={24} color="#000" />
+              </View>
+            </Pressable>
+          ) : (
+            <Pressable
+              style={styles.notifBtn}
+              onPress={handleRequestPermission}
+            >
+              <AppText fontSize={16} fontWeight={400} color="#000">
+                Activer les Notifications
+              </AppText>
+
+              <View>
+                <IconRight name="chevron-right" size={24} color="#000" />
+              </View>
+            </Pressable>
+          )}
+          <View style={styles.horizontaleInnerLineDisabled} />
           <Pressable style={styles.proposBtn} onPress={() => handlePress()}>
             <AppText fontSize={16} fontWeight={400} color="#000">
               Politique et conditions d'utilisation
@@ -166,7 +239,7 @@ export const SettingScreen = ({ navigation }: any): React.ReactElement => {
                   alignItems: "center",
                 }}
                 onPress={() => navigation.navigate("DeleteAccount")}
-                >
+              >
                 <AppText
                   fontSize={16}
                   fontWeight={400}
@@ -329,6 +402,13 @@ const styles = StyleSheet.create({
     opacity: 0.3,
   },
   proposBtn: {
+    height: WINDOW_HEIGHT * 0.075,
+    width: "95%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  notifBtn: {
     height: WINDOW_HEIGHT * 0.075,
     width: "95%",
     flexDirection: "row",

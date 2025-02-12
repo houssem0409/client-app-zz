@@ -24,6 +24,12 @@ const favoriteSlice = {
       );
       return { ...dataSet, product: updatedProducts };
     },
+    setAllQuantitiesToOne: (dataSet) => {
+      return {
+        ...dataSet,
+        product: dataSet.product.map((prod) => ({ ...prod, quantity: 1 })),
+      };
+    },
   },
 };
 

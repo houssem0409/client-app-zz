@@ -82,7 +82,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
               <Pressable style={{ flex: 1, height: "100%" }}></Pressable>
             </View>
           </View>
-          <View style={{ height: "70%" }}>
+          <View style={{ height: "90%"  }}>
             <ScrollView showsVerticalScrollIndicator={false}>
               {state.length > 0 ? (
                 state.map((prod: Pizza, index: any) => (
@@ -102,8 +102,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                             fontWeight={600}
                             style={{ marginLeft: 10 }}
                           >
-                            {prod?.quantity} X Pizza {prod.description}{" "}
-                            {prod.size}
+                            Pizza {prod.description} {prod.size}
                           </AppText>
                         </View>
                         <Pressable
@@ -214,6 +213,7 @@ const styles = StyleSheet.create({
     borderStyle: "solid",
     borderColor: themeColors.TextColor,
     backgroundColor: "white",
+    
   },
 
   favoritePizzaWrapper: {

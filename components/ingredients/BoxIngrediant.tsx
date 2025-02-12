@@ -20,9 +20,10 @@ interface CProps {
   clickedCheese: Topping;
 }
 
-const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
+const BoxIngrediant = ({ props, clickedCheese, setClickedCheese , modalResetIngrediants }: any) => {
   const store = useStore() as Store;
   const [loadingImage, setLoadingImage] = useState(false);
+  const [quantity , setQuantity] = useState(props.quantity)
 
   const [icon, setIcon] = useState();
   const doDecrease = () => {
@@ -37,6 +38,13 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
       console.log("errorrrr ------------------------------------", error);
     }
   };
+  console.log("props" , props);
+  
+
+  useEffect(() =>  {
+    setQuantity(props.quantity)
+
+  } , [props?.quantity , clickedCheese])
 
   const doIncrease = () => {
     try {
@@ -72,7 +80,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
   };
   useEffect(() => {
     doGetIngredientIconImages();
-  }, []);
+  }, [props?.quantity]);
 
   const imageIcon = useSelector((state: Storage) => {
     const toppingName = props?.toppingName;
@@ -175,7 +183,7 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese }: CProps) => {
           ]}
         >
           <AppText fontSize={16} fontWeight={600} color="white">
-            {props.quantity}
+            {quantity}
           </AppText>
         </View>
       ) : (

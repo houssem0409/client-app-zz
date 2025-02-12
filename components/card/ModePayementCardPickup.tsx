@@ -20,7 +20,8 @@ const ModePayementCardPickup = ({
   setModePayement,
   modePayement,
   deliveryDistance,
-}: props) => {
+  loadingPayement
+}: any) => {
   const [totalCoast, setTotalCoast] = useState<any>();
   const navigation: any = React.useContext(NavigationContext);
   const [showModalInfo, setShowModalInfo] = useState(false);
@@ -73,6 +74,7 @@ const ModePayementCardPickup = ({
                   ? navigation.navigate("RootWallet")
                   : navigation.navigate("Login");
               }}
+              disabled={loadingPayement}
               style={[
                 !modePayement
                   ? {

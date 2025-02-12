@@ -13,6 +13,7 @@ function ToggleMode({
   inBasket,
   inBasketChoose,
   setInBasketChoose,
+  loadingPayment
 }: any) {
   const navigation: any = React.useContext(NavigationContext);
   const { sellingType, toggleSwitch, translateX, toggleSwitchInBasket } =
@@ -33,6 +34,7 @@ function ToggleMode({
           ? toggleSwitchInBasket(setChooseStore, setInBasketChoose)
           : toggleSwitch(orderState, navigation, setModalSwitch, storeSelected)
       }
+      disabled={loadingPayment}
     >
       <Animated.View
         style={[

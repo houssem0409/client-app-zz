@@ -65,6 +65,10 @@ module.exports = {
           apiKey: GOOGLE_API_KEY,
         },
       },
+      androidStatusBar: {
+        backgroundColor: "transparent",
+        translucent: true,
+      },
     },
     web: {
       favicon: "./assets/favicon.png",

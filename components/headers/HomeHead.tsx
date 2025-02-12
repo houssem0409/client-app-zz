@@ -82,7 +82,13 @@ const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
         if (selectedAddress) {
           updateAddressInStore(selectedAddress);
         } else if (location?.latitude && location?.longitude) {
-          fetchAddressFromCoords(location.latitude, location.longitude);
+          requestLocationPermission(
+            setStatusPermission,
+            store,
+            setLoading,
+            navigation,
+            () => {}
+          );
         }
       }
     } catch (error) {
@@ -180,6 +186,10 @@ const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
       () => {}
     );
   };
+  console.log("addressStore?.name" , addressStore?.name , location);
+  
+  console.log("statis" , statusPermission);
+  
   const renderDeliveryDetails = () => (
     <View style={styles.textWrapper}>
       <AppText fontSize={14} fontWeight={600} style={styles.textLeft}>
@@ -192,7 +202,7 @@ const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
           <Text>
             {" "}
             {addressStore?.name ||
-              selectedAddress?.name ||
+              selectedAddress?.name || location?.name ||
               "Fetching address..."}
           </Text>
         ) : (

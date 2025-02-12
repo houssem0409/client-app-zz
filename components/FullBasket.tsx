@@ -57,6 +57,7 @@ const FullBasket = ({
   const extraStateSelector = useSelector(
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
+
   const activeStores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.allStores]; // Creates a new array
   });
@@ -91,6 +92,7 @@ const FullBasket = ({
             alignItems: "center",
           }}
           onPress={viderPanierAction}
+          disabled={loadingPayement}
         >
           <AppText
             color={themeColors.primaryRedColor}
@@ -120,6 +122,7 @@ const FullBasket = ({
           deliveryDistance={distanceToStore}
           shortestLoc={shortestLocation}
           isFirstOrder={isFirstOrder}
+          loadingPayement={loadingPayement}
         />
       </View>
       {Boolean(statusUser) &&
@@ -154,6 +157,7 @@ const FullBasket = ({
               <ValidateAddress
                 setModelHiddenAddress={setModelHiddenAddress}
                 setModalSwitch={setModalSwitch}
+                loadingPayement={loadingPayement}
               />
             </View>
             <View
@@ -168,12 +172,15 @@ const FullBasket = ({
                   setModePayement={setModePayement}
                   modePayement={modePayement}
                   deliveryDistance={distanceToStore}
+                  loadingPayement={loadingPayement}
                 />
               ) : (
                 <ModePayementCardPickup
                   setModePayement={setModePayement}
                   modePayement={modePayement}
                   deliveryDistance={distanceToStore}
+                  loadingPayement={loadingPayement}
+
                 />
               )}
             </View>
@@ -256,6 +263,7 @@ const FullBasket = ({
                   ? doGetLocationPress()
                   : navigation.navigate("Login")
               }
+              disabled={loadingPayement}
             >
               <AppText fontSize={14} fontWeight={400}>
                 Détecter ma position
@@ -273,6 +281,7 @@ const FullBasket = ({
                   ? setModelHiddenAddress(true)
                   : navigation.navigate("Login")
               }
+              disabled={loadingPayement}
             >
               <AppText fontSize={14} fontWeight={600}>
                 Ajouter une adresse

@@ -23,9 +23,8 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
   const { networkError, setNetworkError, setScreenRedirection } =
     React.useContext(AppContext) as AppContextType;
   const doGetListCheese = async () => {
+    const country = await getFromSecureStorage("country");
 
-    const country = await getFromSecureStorage('country')
-  
     if (newListMeats.length > 0) {
       setLoading(false);
       getQuantityFromStore(state, newListMeats);
@@ -34,9 +33,8 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
     } else {
       setLoading(true);
     }
-    getListIngrediant("meat",  country)
+    getListIngrediant("meat", country)
       .then((response) => {
-
         if (!response.success && response.status == 500) {
           setLoading(false);
           setScreenRedirection("PizzaTopping");
@@ -81,7 +79,9 @@ const ListMain = ({ setClickedCheese, clickedCheese }: CProps) => {
         }
       }
 
-      setNewListMeats(listMeats);
+      setNewListMeats((prev) => {
+        return [...listMeats]; // Make sure to spread the listCheese if it's an object array.
+      });
     }
   };
 

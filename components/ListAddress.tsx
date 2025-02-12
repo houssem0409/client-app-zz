@@ -1,4 +1,6 @@
-import { Pressable, ScrollView, View, StyleSheet } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
+import { ScrollView } from "react-native-gesture-handler";
+
 import { themeColors } from "../utils/Theme/Colors";
 import AppText from "./Buttons/AppText";
 import SelectedAddressCard from "./card/SelectedAddressCard";
@@ -8,6 +10,8 @@ import { useState } from "react";
 import CirclePlusIcon from "react-native-vector-icons/Feather";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
+import React from "react";
 
 interface Props {
   data: Address[];
@@ -81,6 +85,7 @@ const ListAddress = ({
 
   return (
     <View testID="container-list-address-test-id" style={{ height: "100%" }}>
+      <AppText>Position Actuelle :</AppText>
       <Pressable
         style={[
           ActuelAddress?.isActuel
@@ -90,14 +95,14 @@ const ListAddress = ({
         ]}
         onPress={chooseActuelAddress}
       >
-        <AppText>Position Actuelle :</AppText>
         <AppText fontWeight={400} color={"#000"}>
           {getSafeName(ActualAddressName?.name)}
         </AppText>
       </Pressable>
-      <View style={{ height: "85%", marginTop: 25 }}>
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <View testID="data-count-test-id">
+      <View style={{ flex: 1, marginTop: 25 , maxHeight : "74%" }}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+
+          <View  testID="data-count-test-id">
             {data.length > 0
               ? data.map(
                   (add, index) =>
@@ -133,14 +138,14 @@ const ListAddress = ({
                   Autre adresses
                 </AppText>
                 <Pressable onPress={() => setModelHiddenAddAddress(true)}>
-                  <CirclePlusIcon name="plus" size={30} />
+                  <CirclePlusIcon name="plus" size={30} color={themeColors.btnGreen} />
                 </Pressable>
               </View>
               {data.length > 0
                 ? data.map(
                     (addr, index) =>
                       !addr?.isSelected && (
-                        <View key={index}>
+                        <View key={index} style={{ marginTop: 10 }}>
                           <UnselectedAddressCard
                             addr={addr}
                             doDeleteAddress={doDeleteAddress}
@@ -175,6 +180,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.28,
     shadowRadius: 6,
     elevation: 6,
+    marginTop: 10,
   },
 });
 

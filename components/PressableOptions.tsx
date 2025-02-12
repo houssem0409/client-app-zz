@@ -5,6 +5,7 @@ import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import SvgDinner from "../assets/IconOrdersIncom.svg";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
+import AnimatedLottieView from "lottie-react-native";
 
 interface props {
   catalogueType: string;
@@ -12,6 +13,7 @@ interface props {
   stateAccount: any;
   setModalFavoriteHidden: (args: boolean) => void;
   incommingOrders: any;
+  loading: any;
   setDisplayIncommingOrder: (args: boolean) => void;
 }
 
@@ -21,6 +23,7 @@ function PressableOptions({
   stateAccount,
   setModalFavoriteHidden,
   incommingOrders,
+  loading,
   setDisplayIncommingOrder,
 }: props) {
   return (
@@ -68,27 +71,43 @@ function PressableOptions({
           </View>
           <View>
             <View style={styles.btnIncommingContainer}>
-              {incommingOrders.length > 0 && Boolean(stateAccount) ? (
-                <View>
-                  <View style={styles.badgeContainer}>
-                    <AppText fontSize={10} fontWeight={600} color="#fff">
-                      {incommingOrders.length}
-                    </AppText>
-                  </View>
-                  <Pressable
-                    style={styles.btnIncomming}
-                    onPress={() => setDisplayIncommingOrder(true)}
-                  >
-                    <SvgDinner fill="#000" />
-                  </Pressable>
-                </View>
-              ) : (
-                (incommingOrders.length <= 0 || !Boolean(stateAccount)) && (
+              <>
+                {loading ? (
                   <Pressable style={styles.dinnerBtn}>
-                    <SvgDinner fill="#aaa" />
+                    <AnimatedLottieView
+                      source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                      autoPlay
+                      loop
+                      style={styles.loadingAnimation}
+                    />
                   </Pressable>
-                )
-              )}
+                ) : (
+                  <>
+                    {incommingOrders.length > 0 && Boolean(stateAccount) ? (
+                      <View>
+                        <View style={styles.badgeContainer}>
+                          <AppText fontSize={10} fontWeight={600} color="#fff">
+                            {incommingOrders.length}
+                          </AppText>
+                        </View>
+                        <Pressable
+                          style={styles.btnIncomming}
+                          onPress={() => setDisplayIncommingOrder(true)}
+                        >
+                          <SvgDinner fill="#000" />
+                        </Pressable>
+                      </View>
+                    ) : (
+                      (incommingOrders.length <= 0 ||
+                        !Boolean(stateAccount)) && (
+                        <Pressable style={styles.dinnerBtn}>
+                          <SvgDinner fill="#aaa" />
+                        </Pressable>
+                      )
+                    )}
+                  </>
+                )}
+              </>
             </View>
           </View>
         </View>
@@ -102,6 +121,13 @@ const styles = StyleSheet.create({
     width: "100%",
     flexDirection: "row",
     justifyContent: "space-between",
+  },
+  loadingAnimation: {
+    alignSelf: "center",
+    width: "50%",
+    height: "60%",
+    justifyContent: "center",
+    alignItems: "center",
   },
   pizzasExtraTabsContainer: {
     width: "40%",

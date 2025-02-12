@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { View, StyleSheet, Text, Image, Pressable } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { themeColors } from "../utils/Theme/Colors";
@@ -29,7 +29,9 @@ function AutorisationScreen(): React.ReactElement {
       setLoading,
       navigation,
       passerClick
-    );
+    ).then((res) => {
+      passerClick()
+    })
   };
 
   const passerClick = () => {
@@ -42,6 +44,10 @@ function AutorisationScreen(): React.ReactElement {
       navigation.navigate("Register");
     }
   };
+
+  // useEffect(() => {
+  //   doGetLocalisation()
+  //  } , [])
 
   return (
     <View style={styles.content}>

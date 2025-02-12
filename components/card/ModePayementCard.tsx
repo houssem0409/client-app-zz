@@ -18,7 +18,8 @@ const ModePayementCard = ({
   setModePayement,
   modePayement,
   deliveryDistance,
-}: props) => {
+  loadingPayement
+}: any) => {
   const navigation: any = React.useContext(NavigationContext);
 
   const sold = useSelector((state: Storage) => state.entities.walletSlice.sold);
@@ -47,6 +48,7 @@ const ModePayementCard = ({
                   ? navigation.navigate("RootWallet")
                   : navigation.navigate("Login");
               }}
+              disabled={loadingPayement}
               style={[
                 !modePayement
                   ? {

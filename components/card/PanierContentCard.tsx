@@ -25,6 +25,7 @@ const PanierContentCard = ({
   ExtraListState,
   shortestLoc,
   isFirstOrder,
+  loadingPayement
 }: any) => {
   const { sellingType } = React.useContext(AppContext) as AppContextType;
 
@@ -43,7 +44,7 @@ const PanierContentCard = ({
           {ProductListState.length ? (
             ProductListState?.map((prod: Pizza, index: any) => (
               <View key={index} testID="item-test">
-                <PanierItem prod={prod} />
+                <PanierItem prod={prod} loadingPayement={loadingPayement} />
               </View>
             ))
           ) : (

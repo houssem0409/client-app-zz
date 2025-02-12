@@ -71,39 +71,82 @@ export const PizzaOrderScreen = (): React.ReactElement => {
   const doAddProductToBasket = () => {
     if (state?.length > 0) {
       if (equalsCheck(pizza?.toppings, state?.[0]?.toppings)) {
-        try {
-          store.dispatch({
-            type: "orderSlice/add",
-            payload: { pizza: state },
-          });
-        } catch (error) {
-          console.log("errorrrr ------------------------------------", error);
-        } finally {
-          navigation.navigate("RootPizzaCycle", {
-            screen: "Home",
-          });
+        if (state?.[0]?.name == "PZZ_Start") {
+          const objCopy = { ...state[0] };
+          objCopy.name = "Pizza Personaliser";
+
+          try {
+            store.dispatch({
+              type: "orderSlice/add",
+              payload: { pizza: [objCopy] },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          } finally {
+            navigation.navigate("RootPizzaCycle", {
+              screen: "Home",
+            });
+          }
+        } else {
+          const objCopy = { ...state[0] };
+          objCopy.name =
+            "Pizza" +
+            " " +
+            getFirstStringAfterFirstUnderscore(objCopy.name) +
+            " ";
+
+          try {
+            store.dispatch({
+              type: "orderSlice/add",
+              payload: { pizza: state },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          } finally {
+            navigation.navigate("RootPizzaCycle", {
+              screen: "Home",
+            });
+          }
         }
       } else {
-        const objCopy = { ...state[0] };
+        if (state?.[0]?.name == "PZZ_Start") {
+          const objCopy = { ...state[0] };
+          objCopy.name = "Pizza Personaliser";
 
-        objCopy.name =
-          "Pizza" +
-          " " +
-          getFirstStringAfterFirstUnderscore(objCopy.name) +
-          " " +
-          "Personaliser";
-        objCopy.Price = Number(OnepizzaZZPriceCaluculate(objCopy));
-        try {
-          store.dispatch({
-            type: "orderSlice/add",
-            payload: { pizza: [objCopy] },
-          });
-        } catch (error) {
-          console.log("errorrrr ------------------------------------", error);
-        } finally {
-          navigation.navigate("RootPizzaCycle", {
-            screen: "Home",
-          });
+          try {
+            store.dispatch({
+              type: "orderSlice/add",
+              payload: { pizza: [objCopy] },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          } finally {
+            navigation.navigate("RootPizzaCycle", {
+              screen: "Home",
+            });
+          }
+        } else {
+          const objCopy = { ...state[0] };
+
+          objCopy.name =
+            "Pizza" +
+            " " +
+            getFirstStringAfterFirstUnderscore(objCopy.name) +
+            " " +
+            "Personaliser";
+          objCopy.Price = Number(OnepizzaZZPriceCaluculate(objCopy));
+          try {
+            store.dispatch({
+              type: "orderSlice/add",
+              payload: { pizza: [objCopy] },
+            });
+          } catch (error) {
+            console.log("errorrrr ------------------------------------", error);
+          } finally {
+            navigation.navigate("RootPizzaCycle", {
+              screen: "Home",
+            });
+          }
         }
       }
     }
@@ -134,13 +177,13 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     doGetPizzaByType(state?.[0]?.name, state?.[0]?.size);
   }, [networkError, isFocused]);
 
-  const [appStateMessage, setAppStateMessage] = useState('');
+  const [appStateMessage, setAppStateMessage] = useState("");
 
   const handleAppStateChange = (nextAppState) => {
-    if (nextAppState === 'active') {
-      setAppStateMessage('App is now in the foreground.');
-    } else if (nextAppState === 'background') {
-      setAppStateMessage('App is now in the background.');
+    if (nextAppState === "active") {
+      setAppStateMessage("App is now in the foreground.");
+    } else if (nextAppState === "background") {
+      setAppStateMessage("App is now in the background.");
     }
     console.log(`App state changed to: ${nextAppState}`);
   };
@@ -165,9 +208,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
       initStates();
     };
   }, []);
-
-
-
 
   // Use the hook
 

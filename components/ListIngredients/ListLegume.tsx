@@ -85,7 +85,9 @@ const ListLegume = ({ setClickedCheese, clickedCheese }: CProps) => {
         }
       }
 
-      setNewListVegtables(listVegtables);
+      setNewListVegtables((prev) => {
+        return [...listVegtables]; // Make sure to spread the listCheese if it's an object array.
+      });
     }
   };
 

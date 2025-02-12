@@ -162,6 +162,8 @@ export const PizzaToppingScreen = (): React.ReactElement => {
                   <ListCheese
                     setClickedCheese={setClickedCheese}
                     clickedCheese={clickedCheese}
+                    modalResetIngrediants={modalResetIngrediants}
+                    setModalResetIngrediants={setModalResetIngrediants}
                   />
                 ) : (
                   <View style={{ height: "100%" }}></View>
