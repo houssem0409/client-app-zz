@@ -92,7 +92,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [loadingIncoming, setLoadingIncoming] = useState<boolean>(false);
 
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [catalogueType, setCatalogueType] = useState<string>("Pizzas");
+  const [catalogueType, setCatalogueType] = useState<string>("Pizza");
   const [displayIncommingOrder, setDisplayIncommingOrder] =
     useState<boolean>(false);
   const [position] = useState(new Animated.Value(0));
@@ -100,6 +100,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [loadingTotaly, setLoadingTotaly] = useState(true);
   const isFocused = useIsFocused();
 
+  console.log("Catalogue Type" , catalogueType);
+  
 
   const store = useStore() as Store;
   const stateAccount = useSelector(
@@ -920,7 +922,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   useEffect(() => {
     if (isFocused) {
-      setCatalogueType((prev) => (prev !== "Pizzas" ? "Pizzas" : prev));
+      setCatalogueType((prev) => (prev !== "Pizza" ? "Pizza" : prev));
       setDisplayIncommingOrder((prev) => (prev !== false ? false : prev));
 
       const hasOrders =
@@ -1009,7 +1011,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     ? ["#C6F4E9", "#ffffff"]
                     : ["#FEE3AC", "#ffffff"]
                 }
-                style={{ height: "17%" }}
+                style={{ height: "17%" , maxHeight :  WINDOW_HEIGHT * 0.17 }}
               >
                 <View
                   testID="Pizza-default-header-test-id"
@@ -1048,7 +1050,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                   },
                 ]}
               >
-                {catalogueType === "Pizzas" ? (
+                {catalogueType != "Extra" ? (
                   <>
                     {loadingTotaly ? (
                       <PizzaSkeletonLoader />
@@ -1066,6 +1068,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                           setModalHidden={setModalHidden}
                           setSelectedPizza={setSelectedPizza}
                           doGetPizzaCatalogue={doGetPizzaCatalogueInit}
+                          setCatalogueType={setCatalogueType}
+                          catalogueType={catalogueType}
                         />
                       </View>
                     )}
@@ -1108,7 +1112,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         height: "35%",
                         width: "100%",
                         bottom:
-                          catalogueType !== "Pizzas" && extraState.length <= 0
+                          catalogueType == "Extra" && extraState.length <= 0
                             ? 43
                             : 0,
                       },
@@ -1168,7 +1172,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               <ModalSwitch setModalSwitch={setModalSwitch} />
             </Modal>
           </View>
-          {isVisible && catalogueType == "Pizzas" ? (
+          {isVisible && catalogueType != "Extra" ? (
 
             <FlotedBasket
               catalogueType={catalogueType}
@@ -1180,7 +1184,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               startAnimation={startAnimation}
               isVisible={isVisible}
             />
-          ) :  catalogueType != "Extras" ? (
+          ) :  catalogueType == "Extra" ? (
             <FlotedBasket
               catalogueType={catalogueType}
               productsOrder={productsOrder}

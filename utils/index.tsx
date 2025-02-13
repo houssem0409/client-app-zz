@@ -1204,3 +1204,11 @@ const useFocusedEffect = (callback) => {
 };
 
 export default useFocusedEffect;
+
+
+export enum ItemTypeEnum {
+  Pizza = 'Pizza',
+  Makloub = 'Makloub',
+  Baguette = 'Baguette',
+  Calzone = 'Calzone',
+}

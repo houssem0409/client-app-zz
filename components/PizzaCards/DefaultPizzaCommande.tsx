@@ -69,7 +69,6 @@ const DefaultPizzaCommande = ({
   };
 
   const custum = () => {
-    console.log("selectedPizza", selectedP?.id);
 
     if (typeof selectedP == "object") {
       try {
@@ -109,7 +108,7 @@ const DefaultPizzaCommande = ({
     if (isFavorite) {
       const objCopy = { ...selectedP };
       objCopy.name =
-        "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
+      selectedP?.type == "Pizza" ? "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " " : ""  + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
       try {
         store.dispatch({
           type: "orderSlice/add",
@@ -125,7 +124,7 @@ const DefaultPizzaCommande = ({
       const objCopy = { ...selectedPizza };
       objCopy.quantity = myQuantity;
       objCopy.name =
-        "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
+      selectedPizza?.type == "Pizza" ? "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " " : ""  + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
 
       try {
         store.dispatch({
@@ -238,6 +237,8 @@ const DefaultPizzaCommande = ({
       setPizzaSize("Medium");
     };
   }, [modalhidden]);
+  console.log("selectedP" , selectedP);
+  
 
   return (
     <Modal
@@ -275,8 +276,7 @@ const DefaultPizzaCommande = ({
                     fontWeight={600}
                     style={{ textAlign: "center" }}
                   >
-                    {" "}
-                    Pizza{" "}
+                    { selectedPizza?.type == "Pizza" ? 'Pizza' : ""} {" "}
                     {isFavorite
                       ? selectedP?.description
                       : selectedPizza?.name?.substring(4)}

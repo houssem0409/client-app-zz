@@ -17,7 +17,7 @@ interface CProd {
   prod: Pizza;
 }
 
-const PanierItem = ({ prod, loadingPayement }: CProd) => {
+const PanierItem = ({ prod, loadingPayement }: any) => {
   const [productQuantity, setProductQuantity] = useState<number>();
   const [deleteOneItemModal, setDeleteOneItemModal] = useState(false);
   const store = useStore() as Store;
@@ -57,6 +57,8 @@ const PanierItem = ({ prod, loadingPayement }: CProd) => {
 
   const isFocused = useIsFocused();
 
+  console.log("prod" , prod?.name);
+  
   useEffect(() => {
     if (isFocused) {
       setDeleteOneItemModal(false);
@@ -69,7 +71,7 @@ const PanierItem = ({ prod, loadingPayement }: CProd) => {
           <View style={styles.pizzaNameAndDescriptionContainer}>
             <View style={styles.pizzaNameContainer}>
               <AppText fontWeight={600} fontSize={18}>
-                {prod.name}
+                 {prod.name}
               </AppText>
             </View>
             <View style={styles.pizzaDescriptionContainer}>

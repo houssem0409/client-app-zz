@@ -55,7 +55,7 @@ const handleFetchError = (error: any): DataFromFetchType => {
 
 export const getPizzaCatalogue = (country :any): Promise<DataFromFetchType> => {
   const { url, request, timeoutId } = createFetchRequest(
-    `${API}/Pizza/Catalogue?country=${country}`,
+    `${API}/Pizza/Food?country=${country}`,
     "GET"
   );
 

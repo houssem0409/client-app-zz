@@ -85,7 +85,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
           <View style={{ height: "90%"  }}>
             <ScrollView showsVerticalScrollIndicator={false}>
               {state.length > 0 ? (
-                state.map((prod: Pizza, index: any) => (
+                state.map((prod: any, index: any) => (
                   <Pressable key={index} style={{ marginBottom: 10 }}>
                     <Pressable
                       onPress={() => openDetail(prod)}
@@ -102,7 +102,7 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
                             fontWeight={600}
                             style={{ marginLeft: 10 }}
                           >
-                            Pizza {prod.description} {prod.size}
+                          {prod?.type == "Pizza" ? "Pizza" : "" } {prod.description} {prod.size}
                           </AppText>
                         </View>
                         <Pressable

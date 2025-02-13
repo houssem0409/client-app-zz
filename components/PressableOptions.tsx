@@ -1,11 +1,12 @@
 import React from "react";
-import { Pressable, View, StyleSheet } from "react-native";
+import { Pressable, View, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import AppText from "./Buttons/AppText";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import SvgDinner from "../assets/IconOrdersIncom.svg";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 import AnimatedLottieView from "lottie-react-native";
+import { ItemTypeEnum } from "../utils";
 
 interface props {
   catalogueType: string;
@@ -28,86 +29,87 @@ function PressableOptions({
 }: props) {
   return (
     <View style={styles.pressableOptionContainer}>
-      <View style={styles.pizzasExtraTabsContainer}>
-        <AppText
-          fontSize={12}
-          fontWeight={catalogueType == "Pizzas" ? 800 : 600}
-          color={catalogueType == "Pizzas" ? "#000" : "#939393"}
-          onPress={() => setCatalogueType("Pizzas")}
-        >
-          Pizzas
-        </AppText>
+      {/* Horizontal ScrollView for Tabs */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScrollView}>
+        {Object.values(ItemTypeEnum).map((type) => (
+          <TouchableOpacity
+            key={type}
+            onPress={() => setCatalogueType(type)}
+            style={[
+              styles.tabItem,
+              catalogueType === type && styles.activeTab,
+            ]}
+          >
+            <AppText
+              fontSize={12}
+              fontWeight={catalogueType === type ? "800" : "600"}
+              color={catalogueType === type ? "#000" : "#939393"}
+            >
+              {type}
+            </AppText>
+          </TouchableOpacity>
+        ))}
         <View style={styles.emptyView} />
-        <AppText
-          fontSize={12}
-          fontWeight={catalogueType !== "Pizzas" ? 800 : 600}
-          color={catalogueType !== "Pizzas" ? "#000" : "#939393"}
-          style={{}}
+        <TouchableOpacity
           onPress={() => setCatalogueType("Extra")}
-        >
-          Extra
-        </AppText>
-      </View>
-      <View style={styles.favorisAndIncommingBtnsWrapper}>
-        <View
           style={[
-            {
-              justifyContent: Boolean(stateAccount)
-                ? "space-between"
-                : "flex-start",
-            },
-            styles.favIncWrapper,
+            styles.tabItem,
+            catalogueType === "Extra" && styles.activeTab,
           ]}
         >
+          <AppText
+            fontSize={12}
+            fontWeight={catalogueType === "Extra" ? "800" : "600"}
+            color={catalogueType === "Extra" ? "#000" : "#939393"}
+          >
+            Extra
+          </AppText>
+        </TouchableOpacity>
+      </ScrollView>
+
+      {/* Favorites and Incoming Orders */}
+      <View style={styles.favorisAndIncommingBtnsWrapper}>
+        <View style={[{ justifyContent: Boolean(stateAccount) ? "space-between" : "flex-start" }, styles.favIncWrapper]}>
           <View style={styles.favBtnContainer}>
             <View style={styles.favBtnWrapper}>
-              <Pressable
-                style={styles.btnFav}
-                onPress={() => setModalFavoriteHidden(true)}
-              >
+              <Pressable style={styles.btnFav} onPress={() => setModalFavoriteHidden(true)}>
                 <Icon name="star" size={22} color="white" />
               </Pressable>
             </View>
           </View>
           <View>
             <View style={styles.btnIncommingContainer}>
-              <>
-                {loading ? (
-                  <Pressable style={styles.dinnerBtn}>
-                    <AnimatedLottieView
-                      source={require("./../assets/lottie-animations/LoadingAnimation.json")}
-                      autoPlay
-                      loop
-                      style={styles.loadingAnimation}
-                    />
-                  </Pressable>
-                ) : (
-                  <>
-                    {incommingOrders.length > 0 && Boolean(stateAccount) ? (
-                      <View>
-                        <View style={styles.badgeContainer}>
-                          <AppText fontSize={10} fontWeight={600} color="#fff">
-                            {incommingOrders.length}
-                          </AppText>
-                        </View>
-                        <Pressable
-                          style={styles.btnIncomming}
-                          onPress={() => setDisplayIncommingOrder(true)}
-                        >
-                          <SvgDinner fill="#000" />
-                        </Pressable>
+              {loading ? (
+                <Pressable style={styles.dinnerBtn}>
+                  <AnimatedLottieView
+                    source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                    autoPlay
+                    loop
+                    style={styles.loadingAnimation}
+                  />
+                </Pressable>
+              ) : (
+                <>
+                  {incommingOrders.length > 0 && Boolean(stateAccount) ? (
+                    <View>
+                      <View style={styles.badgeContainer}>
+                        <AppText fontSize={10} fontWeight={600} color="#fff">
+                          {incommingOrders.length}
+                        </AppText>
                       </View>
-                    ) : (
-                      (incommingOrders.length <= 0 ||
-                        !Boolean(stateAccount)) && (
-                        <Pressable style={styles.dinnerBtn}>
-                          <SvgDinner fill="#aaa" />
-                        </Pressable>
-                      )
-                    )}
-                  </>
-                )}
-              </>
+                      <Pressable style={styles.btnIncomming} onPress={() => setDisplayIncommingOrder(true)}>
+                        <SvgDinner fill="#000" />
+                      </Pressable>
+                    </View>
+                  ) : (
+                    (incommingOrders.length <= 0 || !Boolean(stateAccount)) && (
+                      <Pressable style={styles.dinnerBtn}>
+                        <SvgDinner fill="#aaa" />
+                      </Pressable>
+                    )
+                  )}
+                </>
+              )}
             </View>
           </View>
         </View>
@@ -121,6 +123,28 @@ const styles = StyleSheet.create({
     width: "100%",
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems: "center",
+  },
+  tabsScrollView: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+  },
+  tabItem: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderBottomWidth: 2,
+    borderBottomColor: "transparent",
+  },
+  activeTab: {
+    borderBottomColor: "#000",
+  },
+  emptyView: {
+    width: 1.5,
+    height: 20,
+    backgroundColor: "#E2E2E2",
+    marginHorizontal: 8,
   },
   loadingAnimation: {
     alignSelf: "center",
@@ -129,32 +153,15 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  pizzasExtraTabsContainer: {
-    width: "40%",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-  },
-  emptyView: {
-    width: 1.5,
-    height: 20,
-    backgroundColor: "#E2E2E2",
-  },
   favorisAndIncommingBtnsWrapper: {
     paddingHorizontal: 10,
     paddingVertical: 5,
     zIndex: 2,
-    width: "60%",
-    justifyContent: "flex-end",
-    alignContent: "flex-end",
-    alignSelf: "flex-start",
     flexDirection: "row",
     right: WINDOW_HEIGHT * 0.02,
   },
   favIncWrapper: {
     flexDirection: "row",
-
     alignItems: "flex-end",
   },
   favBtnContainer: {

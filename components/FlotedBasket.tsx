@@ -62,7 +62,7 @@ function FlotedBasket({
         store.dispatch({
           type: "basketSlice/emptyExtras",
         });
-        setCatalogueType("Pizzas");
+        setCatalogueType("Pizza");
         startAnimation();
       } catch (error) {
         console.log("error redux store", error);
@@ -87,7 +87,7 @@ function FlotedBasket({
 
   return (
     <>
-      {catalogueType == "Pizzas" && isVisible ? (
+      {catalogueType != "Extra" && isVisible ? (
         <Animated.View
           style={[
             productsOrder?.length > 0 || extraStateInOrderrr?.length > 0
@@ -133,7 +133,7 @@ function FlotedBasket({
             />
           </Pressable>
         </Animated.View>
-      ) : catalogueType != "Pizzas" ? (
+      ) : catalogueType != "Pizza" ? (
         <>
           {extraStateInOrder?.length > 0 ? (
             <LinearGradient

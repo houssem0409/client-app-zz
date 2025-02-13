@@ -186,9 +186,7 @@ const HomeHead: React.FC<Props> = ({ setModelHiddenAddress }) => {
       () => {}
     );
   };
-  console.log("addressStore?.name" , addressStore?.name , location);
   
-  console.log("statis" , statusPermission);
   
   const renderDeliveryDetails = () => (
     <View style={styles.textWrapper}>

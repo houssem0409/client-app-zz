@@ -88,17 +88,17 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             });
           }
         } else {
+          console.log(".state[0] =========================" , state[0]?.type);
+          
           const objCopy = { ...state[0] };
           objCopy.name =
-            "Pizza" +
-            " " +
-            getFirstStringAfterFirstUnderscore(objCopy.name) +
-            " ";
+          state[0]?.type == "Pizza" ? "Pizza" + " " + getFirstStringAfterFirstUnderscore(state[0].name) + " " :  getFirstStringAfterFirstUnderscore(state[0].name) + " ";
+
 
           try {
             store.dispatch({
               type: "orderSlice/add",
-              payload: { pizza: state },
+              payload: { pizza: [objCopy] },
             });
           } catch (error) {
             console.log("errorrrr ------------------------------------", error);
@@ -129,11 +129,16 @@ export const PizzaOrderScreen = (): React.ReactElement => {
           const objCopy = { ...state[0] };
 
           objCopy.name =
-            "Pizza" +
-            " " +
-            getFirstStringAfterFirstUnderscore(objCopy.name) +
-            " " +
-            "Personaliser";
+          state[0]?.type == "Pizza"
+              ? "Pizza" + " " +
+                getFirstStringAfterFirstUnderscore(objCopy.name) +
+                " " +
+                "Personaliser"
+              : "" +
+                " " +
+                getFirstStringAfterFirstUnderscore(objCopy.name) +
+                " " +
+                "Personaliser";
           objCopy.Price = Number(OnepizzaZZPriceCaluculate(objCopy));
           try {
             store.dispatch({

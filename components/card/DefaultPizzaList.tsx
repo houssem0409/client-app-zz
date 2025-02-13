@@ -4,10 +4,17 @@ import {
   View,
   StyleSheet,
   RefreshControl,
+  Text,
 } from "react-native";
 import DefaultPizza from "../PizzaCards/DefaultPizza";
 import Pizza from "../../utils/interfaces/Pizza";
-import React, { useCallback, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
@@ -23,6 +30,8 @@ interface props {
   setSelectedPizza: (arg: Pizza) => void;
   catalogue: Pizza[];
   doGetPizzaCatalogue: any;
+  setCatalogueType: any;
+  catalogueType: any;
 }
 
 const DefaultPizzaList = ({
@@ -30,10 +39,13 @@ const DefaultPizzaList = ({
   setSelectedPizza,
   catalogue,
   doGetPizzaCatalogue,
+  setCatalogueType,
+  catalogueType,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
   const [refreshing, setRefreshing] = useState(false);
+  const flatListRef = useRef<FlatList>(null);
 
   const activeStores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
@@ -69,6 +81,24 @@ const DefaultPizzaList = ({
       setSelectedPizza(item);
     }
   };
+  const groupedCatalogue = useMemo(() => {
+    const groups = catalogue.reduce((acc, item) => {
+      if (!acc[item.type]) {
+        acc[item.type] = [];
+      }
+      acc[item.type].push(item);
+      return acc;
+    }, {} as Record<string, Pizza[]>);
+
+    const sortedTypes = ["Pizza", "Makloub", "Calzone", "Baguette"];
+
+    return sortedTypes
+      .map((type) => ({
+        type,
+        items: groups[type] || [],
+      }))
+      .filter((group) => group.items.length > 0);
+  }, [catalogue]);
 
   const renderItem = ({ item }: ItemProp) => {
     return (
@@ -77,6 +107,21 @@ const DefaultPizzaList = ({
       </View>
     );
   };
+
+  const selectedIndex = useMemo(() => {
+    return groupedCatalogue.findIndex((group) => group.type === catalogueType);
+  }, [groupedCatalogue, catalogueType]);
+
+  useEffect(() => {
+    if (flatListRef?.current && selectedIndex !== -1) {
+      flatListRef?.current.scrollToIndex({
+        index: selectedIndex,
+        animated: true,
+        viewPosition: 0.5, // Centers the selected item
+      });
+    }
+  }, [selectedIndex]);
+
   const Item = ({ item }: ItemProp) => {
     return (
       <Pressable style={styles.Container} onPress={() => pizzaClick(item)}>
@@ -90,14 +135,9 @@ const DefaultPizzaList = ({
               ? {}
               : {
                   shadowColor: "#0000008C",
-
-                  shadowOffset: {
-                    width: -2,
-                    height: 4,
-                  },
+                  shadowOffset: { width: -2, height: 4 },
                   shadowOpacity: 0.28,
                   shadowRadius: 6,
-
                   elevation: 6,
                 },
           ]}
@@ -114,58 +154,77 @@ const DefaultPizzaList = ({
       setRefreshing(false);
     }, 1000);
   }, []);
-  
+
+  // Group items by type
+  // const groupedCatalogue = useMemo(() => {
+  //   const groups = catalogue.reduce((acc, item) => {
+  //     if (!acc[item.type]) {
+  //       acc[item.type] = [];
+  //     }
+  //     acc[item.type].push(item);
+  //     return acc;
+  //   }, {} as Record<string, Pizza[]>);
+
+  //   const sortedTypes = ["Pizza", "Makloub", "Calzone", "Baguette"];
+
+  //   return sortedTypes
+  //     .map((type) => ({
+  //       type,
+  //       items: groups[type] || [],
+  //     }))
+  //     .filter((group) => group.items.length > 0);
+  // }, [catalogue]);
 
   const renderedJSX = useMemo(() => {
     return (
       <View style={[styles.flatListContainer]}>
-        {catalogue?.length > 0 ? (
-          // valider
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            data={catalogue}
-            renderItem={renderItem}
-            keyExtractor={(item: Pizza) => item?.id}
-            numColumns={2}
-            ListHeaderComponent={() => {
-              return <View></View>;
-            }}
-            columnWrapperStyle={styles.ColumnWrapperStyle}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={onRefresh}
-                tintColor="#FF0000" // Color of the refresh indicator
-              />
-            }
-          />
+        {groupedCatalogue.length > 0 ? (
+     <FlatList
+     ref={flatListRef}
+     data={groupedCatalogue}
+     keyExtractor={(item) => item.type}
+     renderItem={({ item }) => (
+       <View>
+         <Text style={styles.sectionTitle}>{item.type}</Text>
+         <FlatList
+           data={item.items}
+           renderItem={renderItem}
+           keyExtractor={(pizza) => pizza?.id}
+           numColumns={2}
+           columnWrapperStyle={styles.ColumnWrapperStyle}
+         />
+       </View>
+     )}
+     getItemLayout={(data, index) => ({
+       length:  WINDOW_HEIGHT * 0.6, // Set this to your item's height
+       offset:  WINDOW_HEIGHT * 0.6 * index,
+       index,
+     })}
+     onScrollToIndexFailed={(info) => {
+       flatListRef.current?.scrollToOffset({
+         offset: info.averageItemLength * info.index,
+         animated: true,
+       });
+     }}
+   />
+   
         ) : (
-          <View
-            style={{
-              height: "100%",
-              width: "100%",
-              alignItems: "center",
-              alignContent: "center",
-              justifyContent: "center",
-            }}
-          >
+          <View style={styles.emptyContainer}>
             <LottieView
               source={require("./../../assets/lottie-animations/Animation-boo.json")}
               autoPlay
               loop
-              style={{
-                alignSelf: "center",
-                height: "60%",
-                width: "60%",
-              }}
+              style={styles.lottieAnimation}
             />
           </View>
         )}
       </View>
     );
-  }, [catalogue?.length, activeStores?.length]);
+  }, [groupedCatalogue, activeStores?.length]);
+
   return renderedJSX;
 };
+
 const styles = StyleSheet.create({
   Container: {
     width: "100%",
@@ -189,6 +248,24 @@ const styles = StyleSheet.create({
   itemContainer: {
     width: "80%",
     margin: 5,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginVertical: 10,
+    paddingHorizontal: 10,
+    color: "#333",
+  },
+  emptyContainer: {
+    height: "100%",
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  lottieAnimation: {
+    alignSelf: "center",
+    height: "60%",
+    width: "60%",
   },
 });
 
