@@ -31,6 +31,8 @@ function RecieveFundsScreen(): React.ReactElement {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [country, setCountry] = useState("");
+  const [displayRechargeRequest, setDisplayRechargeRequest] = useState(false);
+  const [message , setMessage] = useState('')
 
   useEffect(() => {
     const initializePaymentSheet = async () => {
@@ -59,6 +61,8 @@ function RecieveFundsScreen(): React.ReactElement {
       console.log("Payment successful!");
     }
   };
+
+
 
   const onShare = async () => {
     try {
@@ -94,11 +98,17 @@ function RecieveFundsScreen(): React.ReactElement {
     return () => {};
   }, []);
 
+  const checkoutRecharge = () => {
+
+  }
+
   // const handleCreditCardPress = () => Linking.openURL("https://google.com");
   const closeModal = () => {
     setShowModal(false);
   };
-
+  const closeModalRechargeRquest = () => {
+    setDisplayRechargeRequest(false);
+  };
   const handleCreditCardPress = () => {
     setShowModal(true);
   };
@@ -119,6 +129,10 @@ function RecieveFundsScreen(): React.ReactElement {
   useEffect(() => {
     getCountry();
   }, []);
+
+  const handleRequestRecharge = () => {
+    setDisplayRechargeRequest(true);
+  };
 
   // Use the hook
 
@@ -166,6 +180,36 @@ function RecieveFundsScreen(): React.ReactElement {
       </View>
       <View style={styles.buttonsContainer}>
         <AppText fontWeight={400}>Ou vous pouvez recharger via</AppText>
+        <TouchableOpacity
+          testID="credit-card-touchable"
+          style={[
+            styles.creditCardContainer,
+            {
+              backgroundColor: country != "Tunisia" && "#fff",
+            },
+          ]}
+          onPress={() => handleRequestRecharge()}
+        >
+          <LinearGradient
+            colors={["#C6F4E9", "#FFFFFF"]}
+            start={{ x: 0, y: 0 }} // start from left
+            end={{ x: 1, y: 0 }} // end at right
+            style={{
+              width: "100%",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              padding: 5,
+              paddingHorizontal: 10,
+              alignItems: "center",
+              borderRadius: 9,
+              height: 50,
+            }}
+          >
+            <AppText fontSize={16} fontWeight={500}>
+              Demande de Recharge
+            </AppText>
+          </LinearGradient>
+        </TouchableOpacity>
         {country != "Tunisia" ? (
           <TouchableOpacity
             testID="credit-card-touchable"
@@ -192,7 +236,9 @@ function RecieveFundsScreen(): React.ReactElement {
                 borderRadius: 9,
               }}
             >
-              <AppText fontSize={16} fontWeight={500}>Credit Card</AppText>
+              <AppText fontSize={16} fontWeight={500}>
+                Credit Card
+              </AppText>
               <View style={styles.imagesContainer}>
                 <Image
                   source={require("../assets/visa.png")}
@@ -213,13 +259,14 @@ function RecieveFundsScreen(): React.ReactElement {
               {
                 backgroundColor: country != "Tunisia" && "#fff",
                 opacity: 0.5,
-
               },
             ]}
             onPress={handleCreditCardPress}
             disabled={country == "Tunisia" ? true : false}
           >
-            <AppText fontSize={16} fontWeight={500}>Credit Card</AppText>
+            <AppText fontSize={16} fontWeight={500}>
+              Credit Card
+            </AppText>
             <View style={styles.imagesContainer}>
               <Image
                 source={require("../assets/visa.png")}
@@ -243,6 +290,9 @@ function RecieveFundsScreen(): React.ReactElement {
           onClose={closeModal}
           onRecharge={checkout}
           setModalIsVisible={setIsModalVisible}
+          rechargeRequest={displayRechargeRequest}
+          setMessage={setMessage}
+
         />
       </Modal>
       <Modal
@@ -254,6 +304,21 @@ function RecieveFundsScreen(): React.ReactElement {
         <RechargeSuccessModal
           visible={isModalVisible}
           onClose={handleCloseModal}
+          message={message}
+        />
+      </Modal>
+      <Modal
+        visible={displayRechargeRequest}
+        transparent={true}
+        animationType="fade"
+        testID="ModalPicker"
+      >
+        <CheckOutPay
+          onClose={closeModalRechargeRquest}
+          onRecharge={checkoutRecharge}
+          setModalIsVisible={setIsModalVisible}
+          rechargeRequest={displayRechargeRequest}
+          setMessage={setMessage}
         />
       </Modal>
     </View>
@@ -264,7 +329,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     alignItems: "center",
     padding: 20,
-    flexBasis: "66%",
+    flexBasis: "65%",
     justifyContent: "center",
     flex: 2,
   },
@@ -295,7 +360,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   buttonsContainer: {
-    flex: 3,
+    height: "35%",
     width: "100%",
     padding: 20,
   },

@@ -1057,9 +1057,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     ) : (
                       <View
                         style={{
-                          height: hasOrders
-                            ? WINDOW_HEIGHT * 0.6
-                            : WINDOW_HEIGHT * 0.66,
+                          height:   productsOrder?.length > 0 || extraStateInOrder?.length > 0
+                            ? WINDOW_HEIGHT * 0.57
+                            : WINDOW_HEIGHT * 0.63,
+                            
                           padding: 5,
                         }}
                       >
@@ -1070,6 +1071,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                           doGetPizzaCatalogue={doGetPizzaCatalogueInit}
                           setCatalogueType={setCatalogueType}
                           catalogueType={catalogueType}
+                          isVisible={isVisible}
                         />
                       </View>
                     )}

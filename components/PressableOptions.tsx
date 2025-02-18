@@ -1,14 +1,21 @@
-import React from "react";
-import { Pressable, View, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+import React, { useEffect, useState, useContext } from "react";
+import {
+  Pressable,
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
 import AppText from "./Buttons/AppText";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import SvgDinner from "../assets/IconOrdersIncom.svg";
 import Icon from "react-native-vector-icons/AntDesign";
 import { themeColors } from "../utils/Theme/Colors";
 import AnimatedLottieView from "lottie-react-native";
-import { ItemTypeEnum } from "../utils";
+import { getCatalogueTypes } from "../services/Pizza.service";
+import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
-interface props {
+interface Props {
   catalogueType: string;
   setCatalogueType: (args: string) => void;
   stateAccount: any;
@@ -26,36 +33,64 @@ function PressableOptions({
   incommingOrders,
   loading,
   setDisplayIncommingOrder,
-}: props) {
+}: Props) {
+  const { setNetworkError } = useContext(AppContext) as AppContextType;
+  const [types, setTypes] = useState<string[]>([]);
+  const [isLoadingTypes, setIsLoadingTypes] = useState(true); // Track loading state
+
+  // Fetch catalogue types dynamically
+  useEffect(() => {
+    getCatalogueTypes()
+      .then((response) => {
+        if (response.status === 500) {
+          setNetworkError(true);
+          return;
+        }
+        if (response.success && Array.isArray(response.content)) {
+          setTypes(response.content);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching catalogue types:", error);
+      })
+      .finally(() => {
+        setIsLoadingTypes(false); // Set loading to false when fetching is done
+      });
+  }, []);
+
   return (
     <View style={styles.pressableOptionContainer}>
       {/* Horizontal ScrollView for Tabs */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScrollView}>
-        {Object.values(ItemTypeEnum).map((type) => (
-          <TouchableOpacity
-            key={type}
-            onPress={() => setCatalogueType(type)}
-            style={[
-              styles.tabItem,
-              catalogueType === type && styles.activeTab,
-            ]}
-          >
-            <AppText
-              fontSize={12}
-              fontWeight={catalogueType === type ? "800" : "600"}
-              color={catalogueType === type ? "#000" : "#939393"}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.tabsScrollView}
+      >
+        {isLoadingTypes ? (
+          <View style={styles.loadingDots}>
+            <AppText fontSize={12} color="#939393">...</AppText>
+          </View>
+        ) : (
+          types.map((type) => (
+            <TouchableOpacity
+              key={type}
+              onPress={() => setCatalogueType(type)}
+              style={[styles.tabItem, catalogueType === type && styles.activeTab]}
             >
-              {type}
-            </AppText>
-          </TouchableOpacity>
-        ))}
+              <AppText
+                fontSize={12}
+                fontWeight={catalogueType === type ? "800" : "600"}
+                color={catalogueType === type ? "#000" : "#939393"}
+              >
+                {type}
+              </AppText>
+            </TouchableOpacity>
+          ))
+        )}
         <View style={styles.emptyView} />
         <TouchableOpacity
           onPress={() => setCatalogueType("Extra")}
-          style={[
-            styles.tabItem,
-            catalogueType === "Extra" && styles.activeTab,
-          ]}
+          style={[styles.tabItem, catalogueType === "Extra" && styles.activeTab]}
         >
           <AppText
             fontSize={12}
@@ -69,20 +104,35 @@ function PressableOptions({
 
       {/* Favorites and Incoming Orders */}
       <View style={styles.favorisAndIncommingBtnsWrapper}>
-        <View style={[{ justifyContent: Boolean(stateAccount) ? "space-between" : "flex-start" }, styles.favIncWrapper]}>
+        <View
+          style={[
+            {
+              justifyContent: Boolean(stateAccount)
+                ? "space-between"
+                : "flex-start",
+            },
+            styles.favIncWrapper,
+          ]}
+        >
+          {/* Favorites Button */}
           <View style={styles.favBtnContainer}>
             <View style={styles.favBtnWrapper}>
-              <Pressable style={styles.btnFav} onPress={() => setModalFavoriteHidden(true)}>
+              <Pressable
+                style={styles.btnFav}
+                onPress={() => setModalFavoriteHidden(true)}
+              >
                 <Icon name="star" size={22} color="white" />
               </Pressable>
             </View>
           </View>
+
+          {/* Incoming Orders Button */}
           <View>
             <View style={styles.btnIncommingContainer}>
               {loading ? (
                 <Pressable style={styles.dinnerBtn}>
                   <AnimatedLottieView
-                    source={require("./../assets/lottie-animations/LoadingAnimation.json")}
+                    source={require("../assets/lottie-animations/LoadingAnimation.json")}
                     autoPlay
                     loop
                     style={styles.loadingAnimation}
@@ -97,7 +147,10 @@ function PressableOptions({
                           {incommingOrders.length}
                         </AppText>
                       </View>
-                      <Pressable style={styles.btnIncomming} onPress={() => setDisplayIncommingOrder(true)}>
+                      <Pressable
+                        style={styles.btnIncomming}
+                        onPress={() => setDisplayIncommingOrder(true)}
+                      >
                         <SvgDinner fill="#000" />
                       </Pressable>
                     </View>
@@ -145,6 +198,12 @@ const styles = StyleSheet.create({
     height: 20,
     backgroundColor: "#E2E2E2",
     marginHorizontal: 8,
+  },
+  loadingDots: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    alignItems: "center",
+    justifyContent: "center",
   },
   loadingAnimation: {
     alignSelf: "center",

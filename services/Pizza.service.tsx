@@ -140,3 +140,18 @@ export const getVersionCatalogue = (): Promise<DataFromFetchType> => {
     })
     .catch(handleFetchError);
 };
+
+export const getCatalogueTypes = (): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/pizza/types`,
+    "GET"
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

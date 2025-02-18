@@ -359,3 +359,20 @@ export const submitReview = (
     })
     .catch(handleFetchError);
 };
+
+
+export const postRechargeRequest = (data: object): Promise<DataFromFetchType> => {
+  const { url, request, timeoutId } = createFetchRequest(
+    `${API}/recharge-requests`,
+    "POST",
+    undefined,
+    data
+  );
+
+  return fetch(url, request)
+    .then((response: Response) => {
+      clearTimeout(timeoutId);
+      return response.json();
+    })
+    .catch(handleFetchError);
+};

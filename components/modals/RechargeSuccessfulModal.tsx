@@ -11,6 +11,7 @@ interface RechargeSuccessModalProps {
 const RechargeSuccessModal: React.FC<RechargeSuccessModalProps> = ({
   visible,
   onClose,
+  message 
 }) => {
   return (
     <Modal transparent visible={visible} animationType="fade">
@@ -22,8 +23,7 @@ const RechargeSuccessModal: React.FC<RechargeSuccessModalProps> = ({
           <View style={styles.content}>
             <SVGImgWallet />
             <Text style={styles.amount}>
-              <Text style={styles.bold}></Text>le montant a été ajouté s'il vous
-              plaît rechargez votre portefeuille
+              <Text style={styles.bold}> {message}</Text>
             </Text>
           </View>
 

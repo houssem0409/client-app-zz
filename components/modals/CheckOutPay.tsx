@@ -22,12 +22,15 @@ import { err } from "react-native-svg";
 import StoreClosedInfo from "./StoreClosedInfo";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 import LottieView from "lottie-react-native";
+import { postRechargeRequest } from "../../services/User.service";
+import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 
 interface CheckOutPayProps {
   isVisible: boolean;
   onClose: () => void;
   onRecharge: (amount: number) => void;
   setModalIsVisible: (args: any) => void;
+  rechargeRequest: any;
 }
 
 const CheckOutPay = ({
@@ -35,15 +38,17 @@ const CheckOutPay = ({
   onClose,
   onRecharge,
   setModalIsVisible,
+  rechargeRequest,
+  setMessage
 }: any) => {
   const [amount, setAmount] = useState<string>("0");
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [modalError, setModalError] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  // Initialize payment sheet after clientSecret is set
-  const handleRecharge = async () => {
+  const { setNetworkError, setScreenRedirection, currentStatusLocation } =
+    React.useContext(AppContext) as AppContextType;
+  const RechargeCreditCard = async () => {
     setLoading(true);
     const amountNumber = parseFloat(amount);
     if (isNaN(amountNumber) || amountNumber <= 0) {
@@ -53,6 +58,51 @@ const CheckOutPay = ({
     const publicKey = await getFromSecureStorage("publicKey");
     fetchPaymentIntent(amountNumber, publicKey); // Fetch payment intent
   };
+  // In
+  //
+  // itialize payment sheet after clientSecret is set
+  const handleRecharge = () => {
+    if (rechargeRequest) {
+      console.log("amount ====>", amount);
+      doRechargeRequest(amount);
+    } else {
+      RechargeCreditCard();
+    }
+  };
+
+  const doRechargeRequest = async (amount: any) => {
+    setLoading(true);
+
+    const phoneNumber = await getFromSecureStorage("phoneNumber");
+    const data = {
+      phoneNumber: phoneNumber,
+      amount: Number(amount),
+      note: "Recharge request",
+    };
+    console.log("data", data);
+
+    postRechargeRequest(data)
+      .then((response) => {
+        setLoading(false);
+
+        if (!response.success && response.status == 500) {
+          setLoading(false);
+          setNetworkError(true);
+          return;
+        }
+
+        if (response.success) {
+          onClose();
+          setModalIsVisible(true)
+          setMessage("Votre Demande de recharge a été envoyer avec success")
+        }
+      })
+      .catch((error) => {
+        console.log("errror", error);
+
+        setLoading(false);
+      });
+  };
 
   const fetchPaymentIntent = async (amount: any, publicKey: any) => {
     const convAmount = Math.round(amount * 100);
@@ -61,7 +111,6 @@ const CheckOutPay = ({
       currency: "CAD",
       receiverPublicKey: publicKey,
       note: "stripe-payment",
-
     };
     const result = await createPaymentIntent(bodyData);
 
@@ -93,16 +142,16 @@ const CheckOutPay = ({
       console.error(`Error presenting payment sheet: ${error.message}`);
     } else {
       setModalIsVisible(true);
+      setMessage("Le montant a été ajouté. S'il vous plaît, rafraîchissez votre portefeuille.")
+
       onRecharge(parseFloat(amount)); // Handle recharge on successful payment
     }
   };
 
   const initializePaymentSheet = async (clientSecret: string) => {
-
     const { error } = await initPaymentSheet({
       paymentIntentClientSecret: clientSecret,
       merchantDisplayName: "Your App Name",
-  
     });
 
     if (error) {
@@ -155,11 +204,13 @@ const CheckOutPay = ({
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
-                width: "65%",
+                width: rechargeRequest ? "80%" : "65%",
                 alignSelf: "flex-end",
               }}
             >
-              <Text style={styles.title}>Recharge</Text>
+              <Text style={styles.title}>
+                {rechargeRequest ? "Demande" : ""} Recharge
+              </Text>
               <CloseIcon name="close" size={22} onPress={() => onClose()} />
             </View>
 
@@ -180,10 +231,15 @@ const CheckOutPay = ({
               *Les <Text style={styles.coinsText}>Coins</Text> sont vos points
               d'achat disponibles sur votre compte.
             </Text>
-
-            <Text style={styles.exchangeRate}>
-              1 = 0.98 <ZZWalletIcon style={{ height: 20, width: 20 }} />
-            </Text>
+            {rechargeRequest ? (
+              <Text style={styles.exchangeRate}>
+                1 dt = 1 <ZZWalletIcon style={{ height: 20, width: 20 }} />
+              </Text>
+            ) : (
+              <Text style={styles.exchangeRate}>
+                1 = 0.98 <ZZWalletIcon style={{ height: 20, width: 20 }} />
+              </Text>
+            )}
 
             <TouchableOpacity
               style={styles.rechargeButton}

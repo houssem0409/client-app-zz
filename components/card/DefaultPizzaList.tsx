@@ -21,6 +21,7 @@ import { Store } from "redux";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import LottieView from "lottie-react-native";
 import { themeColors } from "../../utils/Theme/Colors";
+import AppText from "../Buttons/AppText";
 
 interface ItemProp {
   item: Pizza;
@@ -41,11 +42,11 @@ const DefaultPizzaList = ({
   doGetPizzaCatalogue,
   setCatalogueType,
   catalogueType,
+  isVisible,
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
   const [refreshing, setRefreshing] = useState(false);
-  const flatListRef = useRef<FlatList>(null);
 
   const activeStores: any = useSelector((state: Storage) => {
     return [...state.entities?.activeStoresSlice?.activeStores]; // Creates a new array
@@ -81,6 +82,9 @@ const DefaultPizzaList = ({
       setSelectedPizza(item);
     }
   };
+  const flatListRef = useRef<FlatList>(null);
+
+  // This memoizes the grouped catalogue
   const groupedCatalogue = useMemo(() => {
     const groups = catalogue.reduce((acc, item) => {
       if (!acc[item.type]) {
@@ -89,24 +93,15 @@ const DefaultPizzaList = ({
       acc[item.type].push(item);
       return acc;
     }, {} as Record<string, Pizza[]>);
-
+  
     const sortedTypes = ["Pizza", "Makloub", "Calzone", "Baguette"];
-
-    return sortedTypes
-      .map((type) => ({
-        type,
-        items: groups[type] || [],
-      }))
-      .filter((group) => group.items.length > 0);
+  
+    return sortedTypes.map((type) => ({
+      type,
+      items: groups[type] || [], // Ensure every type exists, even if empty
+    }));
   }, [catalogue]);
-
-  const renderItem = ({ item }: ItemProp) => {
-    return (
-      <View style={styles.itemContainer}>
-        <Item item={item} />
-      </View>
-    );
-  };
+  
 
   const selectedIndex = useMemo(() => {
     return groupedCatalogue.findIndex((group) => group.type === catalogueType);
@@ -121,6 +116,32 @@ const DefaultPizzaList = ({
       });
     }
   }, [selectedIndex]);
+
+  const onScroll = useCallback(
+    (event) => {
+      const contentOffsetY = event.nativeEvent.contentOffset.y;
+
+      // Determine which section is currently visible based on scroll position
+      const index = groupedCatalogue.findIndex(
+        (group) =>
+          contentOffsetY >= group.index * (WINDOW_HEIGHT * 0.6) &&
+          contentOffsetY < (group.index + 1) * (WINDOW_HEIGHT * 0.6)
+      );
+
+      if (index !== -1) {
+        setCatalogueType(groupedCatalogue[index].type); // Update the selected tab
+      }
+    },
+    [groupedCatalogue, setCatalogueType]
+  );
+
+  const renderItem = ({ item }: ItemProp) => {
+    return (
+      <View style={styles.itemContainer}>
+        <Item item={item} />
+      </View>
+    );
+  };
 
   const Item = ({ item }: ItemProp) => {
     return (
@@ -149,65 +170,55 @@ const DefaultPizzaList = ({
   };
 
   const onRefresh = useCallback(() => {
+    setRefreshing(true);
     doGetPizzaCatalogue();
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);
   }, []);
 
-  // Group items by type
-  // const groupedCatalogue = useMemo(() => {
-  //   const groups = catalogue.reduce((acc, item) => {
-  //     if (!acc[item.type]) {
-  //       acc[item.type] = [];
-  //     }
-  //     acc[item.type].push(item);
-  //     return acc;
-  //   }, {} as Record<string, Pizza[]>);
-
-  //   const sortedTypes = ["Pizza", "Makloub", "Calzone", "Baguette"];
-
-  //   return sortedTypes
-  //     .map((type) => ({
-  //       type,
-  //       items: groups[type] || [],
-  //     }))
-  //     .filter((group) => group.items.length > 0);
-  // }, [catalogue]);
-
   const renderedJSX = useMemo(() => {
     return (
       <View style={[styles.flatListContainer]}>
         {groupedCatalogue.length > 0 ? (
-     <FlatList
-     ref={flatListRef}
-     data={groupedCatalogue}
-     keyExtractor={(item) => item.type}
-     renderItem={({ item }) => (
-       <View>
-         <Text style={styles.sectionTitle}>{item.type}</Text>
-         <FlatList
-           data={item.items}
-           renderItem={renderItem}
-           keyExtractor={(pizza) => pizza?.id}
-           numColumns={2}
-           columnWrapperStyle={styles.ColumnWrapperStyle}
-         />
-       </View>
-     )}
-     getItemLayout={(data, index) => ({
-       length:  WINDOW_HEIGHT * 0.6, // Set this to your item's height
-       offset:  WINDOW_HEIGHT * 0.6 * index,
-       index,
-     })}
-     onScrollToIndexFailed={(info) => {
-       flatListRef.current?.scrollToOffset({
-         offset: info.averageItemLength * info.index,
-         animated: true,
-       });
-     }}
-   />
-   
+          <FlatList
+            ref={flatListRef}
+            data={groupedCatalogue}
+            keyExtractor={(item) => item.type}
+            renderItem={
+              ({ item }) =>
+                item?.items?.length > 0 ? (
+                  <View>
+                    <Text style={styles.sectionTitle}>{item.type}</Text>
+                    <FlatList
+                      data={item.items}
+                      renderItem={renderItem}
+                      keyExtractor={(pizza) => pizza?.id}
+                      numColumns={2}
+                      columnWrapperStyle={styles.ColumnWrapperStyle}
+                    />
+                  </View>
+                ) : (
+                  <View style={styles.emptySection}>
+                  <AppText style={styles.emptyText}>{item?.type} pas disponible</AppText>
+                </View>
+                ) // Return null instead of an empty fragment
+            }
+            getItemLayout={(data, index) => ({
+              length: WINDOW_HEIGHT * 0.6, // Set this to your item's height
+              offset: WINDOW_HEIGHT * 0.6 * index,
+              index,
+            })}
+            onScrollToIndexFailed={(info) => {
+              flatListRef.current?.scrollToOffset({
+                offset: info.averageItemLength * info.index,
+                animated: true,
+              });
+            }}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+          />
         ) : (
           <View style={styles.emptyContainer}>
             <LottieView
@@ -237,8 +248,8 @@ const styles = StyleSheet.create({
     borderRadius: 9,
   },
   flatListContainer: {
-    flex: 1,
     paddingHorizontal: 5,
+    height: "100%",
   },
   ColumnWrapperStyle: {
     flex: 1,
@@ -266,6 +277,22 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     height: "60%",
     width: "60%",
+  },
+  emptySection: {
+    height: 100,
+    width: "100%",
+    backgroundColor: "#FFE5E5", // Light red background for a softer look
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 8,
+    marginVertical: 10,
+    paddingHorizontal: 10,
+  },
+  emptyText: {
+    color: "#D32F2F", // A deeper red for contrast
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });
 
