@@ -23,6 +23,8 @@ interface Props {
   incommingOrders: any;
   loading: any;
   setDisplayIncommingOrder: (args: boolean) => void;
+  types : any,
+  isLoadingTypes : any
 }
 
 function PressableOptions({
@@ -33,30 +35,11 @@ function PressableOptions({
   incommingOrders,
   loading,
   setDisplayIncommingOrder,
+  types,
+  isLoadingTypes
 }: Props) {
-  const { setNetworkError } = useContext(AppContext) as AppContextType;
-  const [types, setTypes] = useState<string[]>([]);
-  const [isLoadingTypes, setIsLoadingTypes] = useState(true); // Track loading state
 
   // Fetch catalogue types dynamically
-  useEffect(() => {
-    getCatalogueTypes()
-      .then((response) => {
-        if (response.status === 500) {
-          setNetworkError(true);
-          return;
-        }
-        if (response.success && Array.isArray(response.content)) {
-          setTypes(response.content);
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching catalogue types:", error);
-      })
-      .finally(() => {
-        setIsLoadingTypes(false); // Set loading to false when fetching is done
-      });
-  }, []);
 
   return (
     <View style={styles.pressableOptionContainer}>
@@ -177,6 +160,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    height : WINDOW_HEIGHT * 0.07
   },
   tabsScrollView: {
     flexDirection: "row",

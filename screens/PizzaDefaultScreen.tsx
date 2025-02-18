@@ -1,15 +1,5 @@
-import React, {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import {
-  StyleSheet,
-  View,
-  Modal,
-  Pressable,
-  Animated,
-} from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { StyleSheet, View, Modal, Pressable, Animated } from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -20,10 +10,7 @@ import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
-import {
-  NavigationContext,
-  useIsFocused,
-} from "@react-navigation/native";
+import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
 import * as FileSystem from "expo-file-system";
@@ -31,6 +18,7 @@ import RNFS from "react-native-fs";
 
 import ModalSwitch from "../components/modals/ModalSwitch";
 import {
+  getCatalogueTypes,
   getPizzaCatalogue,
   getPizzasPhotosUrls,
   getVersionCatalogue,
@@ -51,15 +39,12 @@ import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
-import  {
+import {
   capitalizeFirstLetter,
   disconnectClick,
   requestLocationPermission,
 } from "../utils";
-import {
-  getAllActiveStores,
-  getAllStores,
-} from "../services/Store.service";
+import { getAllActiveStores, getAllStores } from "../services/Store.service";
 import PizzaSkeletonLoader from "../components/PizzaSkeletonLoader ";
 import LottieView from "lottie-react-native";
 
@@ -100,8 +85,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [loadingTotaly, setLoadingTotaly] = useState(true);
   const isFocused = useIsFocused();
 
-  console.log("Catalogue Type" , catalogueType);
-  
+  console.log("Catalogue Type", catalogueType);
 
   const store = useStore() as Store;
   const stateAccount = useSelector(
@@ -123,7 +107,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
     (state: Storage) => state?.entities?.orderSlice?.extra
   );
   const [isVisible, setIsVisible] = useState(false); // Control visibility
-
 
   const moveViewToTop = () => {
     setIsVisible(true); // Ensure component is visible before animating
@@ -671,12 +654,12 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   );
 
   const doGetIncommingOrders = async () => {
-    setLoadingIncoming(true)
+    setLoadingIncoming(true);
     const phoneNumber = await getFromSecureStorage("phoneNumber");
     const token = await getFromSecureStorage("token");
     getOrderNotAssignedByLimit(phoneNumber, 5, 1, token)
       .then((response) => {
-        setLoadingIncoming(false)
+        setLoadingIncoming(false);
 
         if (response.status == 500) {
           setNetworkError(true);
@@ -692,7 +675,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         }
       })
       .catch((error) => {
-        setLoadingIncoming(false)
+        setLoadingIncoming(false);
 
         console.log(error);
       });
@@ -929,10 +912,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
         productsOrder?.length > 0 || extraStateInOrder?.length > 0;
       if (hasOrders && !isAnimationRunning.current) {
         isAnimationRunning.current = true;
-        setIsVisible(true)
+        setIsVisible(true);
         startAnimation();
       } else if (!hasOrders && isAnimationRunning.current) {
-        setIsVisible(false)
+        setIsVisible(false);
 
         isAnimationRunning.current = false;
         endAnimation();
@@ -977,6 +960,29 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       checkSession();
     }
   }, []);
+  const [types, setTypes] = useState<string[]>([]);
+  const [isLoadingTypes, setIsLoadingTypes] = useState(true); // Track loading state
+
+  useEffect(() => {
+    if (isFocused) {
+      getCatalogueTypes()
+        .then((response) => {
+          if (response.status === 500) {
+            setNetworkError(true);
+            return;
+          }
+          if (response.success && Array.isArray(response.content)) {
+            setTypes(response.content);
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching catalogue types:", error);
+        })
+        .finally(() => {
+          setIsLoadingTypes(false); // Set loading to false when fetching is done
+        });
+    }
+  }, [isFocused]);
 
   return (
     <>
@@ -1002,7 +1008,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             testID="Pizza-default-screen-container-test-id"
             style={[styles.container]}
           >
-            <View style={{ height: "100%", width: "100%" }}>
+            <View style={{ height: "92%", width: "100%" }}>
               <LinearGradient
                 colors={
                   !anyActiveStore() && stateAccount.toUpperCase() != "BLOCKED"
@@ -1011,7 +1017,10 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     ? ["#C6F4E9", "#ffffff"]
                     : ["#FEE3AC", "#ffffff"]
                 }
-                style={{ height: "17%" , maxHeight :  WINDOW_HEIGHT * 0.17 }}
+                style={{
+                  height: WINDOW_HEIGHT * 0.17,
+                  maxHeight: WINDOW_HEIGHT * 0.17,
+                }}
               >
                 <View
                   testID="Pizza-default-header-test-id"
@@ -1038,15 +1047,20 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 incommingOrders={incommingOrders}
                 loading={loadingIncoming}
                 setDisplayIncommingOrder={setDisplayIncommingOrder}
+                types={types}
+                isLoadingTypes={isLoadingTypes}
               />
               <View
                 testID="Pizza-default-list-test-id"
                 style={[
                   {
-                    flex: 1,
                     justifyContent: "flex-start",
                     width: "100%",
                     alignSelf: "center",
+                    height:
+                      productsOrder?.length > 0 || extraStateInOrder?.length > 0
+                        ? WINDOW_HEIGHT * 0.65 - WINDOW_HEIGHT * 0.075
+                        : WINDOW_HEIGHT * 0.65,
                   },
                 ]}
               >
@@ -1057,10 +1071,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     ) : (
                       <View
                         style={{
-                          height:   productsOrder?.length > 0 || extraStateInOrder?.length > 0
-                            ? WINDOW_HEIGHT * 0.57
-                            : WINDOW_HEIGHT * 0.63,
-                            
+                          height: "100%",
+
                           padding: 5,
                         }}
                       >
@@ -1175,7 +1187,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             </Modal>
           </View>
           {isVisible && catalogueType != "Extra" ? (
-
             <FlotedBasket
               catalogueType={catalogueType}
               productsOrder={productsOrder}
@@ -1186,7 +1197,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               startAnimation={startAnimation}
               isVisible={isVisible}
             />
-          ) :  catalogueType == "Extra" ? (
+          ) : catalogueType == "Extra" ? (
             <FlotedBasket
               catalogueType={catalogueType}
               productsOrder={productsOrder}
@@ -1197,8 +1208,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               startAnimation={startAnimation}
               isVisible={isVisible}
             />
-
-          ) : <></>}
+          ) : (
+            <></>
+          )}
         </View>
       )}
     </>
