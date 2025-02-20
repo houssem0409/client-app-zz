@@ -246,6 +246,7 @@ export const PizzaSizeScreen = (): React.ReactElement => {
                   ? ["#C6F4E9", "#ffffff"]
                   : ["#FEE3AC", "#ffffff"]
               }
+           
             >
               <HomeHeader
                 showTotal={false}

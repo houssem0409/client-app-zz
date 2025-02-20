@@ -217,7 +217,6 @@ const DefaultPizzaCommande = ({
     }
   };
   const setQuantityAct = (id, currentQuantity) => {
-    console.log("id ", id, "currentQuantity", currentQuantity);
 
     try {
       const newQuantity = 1;
@@ -237,7 +236,6 @@ const DefaultPizzaCommande = ({
       setPizzaSize("Medium");
     };
   }, [modalhidden]);
-  console.log("selectedP" , selectedP);
   
 
   return (

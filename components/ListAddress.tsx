@@ -21,6 +21,7 @@ interface Props {
   doDeleteSelectedAddress: (args: any) => void;
   actualAddressChoosen: boolean;
   setActualAddressChoosen: (args: boolean) => void;
+  setLoading : any
 }
 
 const ListAddress = ({
@@ -31,10 +32,12 @@ const ListAddress = ({
   doDeleteSelectedAddress,
   actualAddressChoosen,
   setActualAddressChoosen,
+  setLoading
 }: Props) => {
   const [selectedAddress, setSelectedAddress] = useState<string>();
   const [selectedAddressSelected, setSelectedAddressSelected] = useState(false);
   const store = useStore() as Store;
+  
 
   const ActualAddressName = useSelector(
     (state: Storage) => state?.entities?.locationSlice?.user || {}
@@ -118,6 +121,7 @@ const ListAddress = ({
                           data={data}
                           doDeleteSelectedAddress={doDeleteSelectedAddress}
                           doUpdateStatusAddress={doUpdateStatusAddress}
+                          setLoading={setLoading}
                         />
                       </View>
                     )

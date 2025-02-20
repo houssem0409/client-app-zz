@@ -38,7 +38,6 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese , modalResetIngr
       console.log("errorrrr ------------------------------------", error);
     }
   };
-  console.log("props" , props);
   
 
   useEffect(() =>  {

@@ -18,6 +18,7 @@ interface CAddress {
   data: Address[];
   doDeleteSelectedAddress;
   doUpdateStatusAddress: any;
+  setLoading : any
 }
 
 const SelectedAddressCard = ({
@@ -27,6 +28,7 @@ const SelectedAddressCard = ({
   data,
   doDeleteSelectedAddress,
   doUpdateStatusAddress,
+  setLoading
 }: CAddress) => {
   const store = useStore() as Store;
   const [isMapModalVisible, setMapModalVisible] = useState(false);

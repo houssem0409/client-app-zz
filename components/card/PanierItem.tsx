@@ -57,7 +57,6 @@ const PanierItem = ({ prod, loadingPayement }: any) => {
 
   const isFocused = useIsFocused();
 
-  console.log("prod" , prod?.name);
   
   useEffect(() => {
     if (isFocused) {

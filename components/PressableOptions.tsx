@@ -160,7 +160,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    height : WINDOW_HEIGHT * 0.07
+    height :"7%",
+    maxHeight : "7%"
   },
   tabsScrollView: {
     flexDirection: "row",

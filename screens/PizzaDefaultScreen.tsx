@@ -1,5 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, View, Modal, Pressable, Animated } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Modal,
+  Pressable,
+  Animated,
+  Dimensions,
+} from "react-native";
 import HomeHead from "../components/headers/HomeHead";
 import HomeHeader from "../components/headers/HomeHeader";
 import DefaultPizzaCommande from "../components/PizzaCards/DefaultPizzaCommande";
@@ -84,8 +91,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
   const [incommingOrders, setIncommingOrders] = useState([]);
   const [loadingTotaly, setLoadingTotaly] = useState(true);
   const isFocused = useIsFocused();
-
-  console.log("Catalogue Type", catalogueType);
 
   const store = useStore() as Store;
   const stateAccount = useSelector(
@@ -504,7 +509,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           );
           setCatalogue(response.content.pizzas);
 
-          await ImagesPizzaDownload();
+          // await ImagesPizzaDownload();
 
           if (index > -1) {
             const [removed] = response.content.pizzas.splice(index, 1);
@@ -954,6 +959,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       );
     }
   };
+  const { height: WINDOW_HEIGHT, width: WINDOW_WIDTH } =
+    Dimensions.get("window");
 
   useEffect(() => {
     if (isFocused) {
@@ -1008,7 +1015,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
             testID="Pizza-default-screen-container-test-id"
             style={[styles.container]}
           >
-            <View style={{ height: "92%", width: "100%" }}>
+            <View style={{ maxHeight: "100%", width: "100%" }}>
               <LinearGradient
                 colors={
                   !anyActiveStore() && stateAccount.toUpperCase() != "BLOCKED"
@@ -1018,8 +1025,8 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     : ["#FEE3AC", "#ffffff"]
                 }
                 style={{
-                  height: WINDOW_HEIGHT * 0.17,
-                  maxHeight: WINDOW_HEIGHT * 0.17,
+                  height: "17%",
+                  maxHeight: "17%",
                 }}
               >
                 <View
@@ -1057,14 +1064,16 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                     justifyContent: "flex-start",
                     width: "100%",
                     alignSelf: "center",
-                    height:
+                    // Dynamic maxHeight based on conditions
+                    height: "78%",
+                    maxHeight:
                       productsOrder?.length > 0 || extraStateInOrder?.length > 0
-                        ? WINDOW_HEIGHT * 0.65 - WINDOW_HEIGHT * 0.075
-                        : WINDOW_HEIGHT * 0.65,
+                        ? "76%"
+                        : "68%",
                   },
                 ]}
               >
-                {catalogueType != "Extra" ? (
+                {catalogueType !== "Extra" ? (
                   <>
                     {loadingTotaly ? (
                       <PizzaSkeletonLoader />
@@ -1072,7 +1081,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                       <View
                         style={{
                           height: "100%",
-
                           padding: 5,
                         }}
                       >
@@ -1095,22 +1103,18 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         source={require("./.././assets/lottie-animations/preloader_art_pizza.json")}
                         autoPlay
                         loop
-                        style={[
-                          {
-                            alignSelf: "center",
-                            width: "100%",
-                            justifyContent: "center",
-                            height: "50%",
-                          },
-                        ]}
+                        style={{
+                          alignSelf: "center",
+                          width: "100%",
+                          justifyContent: "center",
+                          height: "50%",
+                        }}
                       />
                     ) : (
                       <View
-                        style={[
-                          extraState.length > 0
-                            ? { height: "90%" }
-                            : { height: "90%" },
-                        ]}
+                        style={{
+                          height: "78%",
+                        }}
                       >
                         <ExtraCatalogue catalogue={extraCatalogue} />
                       </View>
@@ -1126,9 +1130,9 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                         height: "35%",
                         width: "100%",
                         bottom:
-                          catalogueType == "Extra" && extraState.length <= 0
-                            ? 43
-                            : 0,
+                          catalogueType == "Extra" && extraState.length >= 0
+                            ? WINDOW_HEIGHT * 0.3
+                            : WINDOW_HEIGHT * 0.25,
                       },
                     ]}
                   >
@@ -1157,6 +1161,32 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               setSelectedPizza={setSelectedPizza}
             />
           </Pressable>
+
+          {isVisible && catalogueType != "Extra" ? (
+            <FlotedBasket
+              catalogueType={catalogueType}
+              productsOrder={productsOrder}
+              extraStateInOrder={extraState}
+              position={position}
+              extraState={extraState}
+              setCatalogueType={setCatalogueType}
+              startAnimation={startAnimation}
+              isVisible={isVisible}
+            />
+          ) : catalogueType == "Extra" ? (
+            <FlotedBasket
+              catalogueType={catalogueType}
+              productsOrder={productsOrder}
+              extraStateInOrder={extraState}
+              position={position}
+              extraState={extraState}
+              setCatalogueType={setCatalogueType}
+              startAnimation={startAnimation}
+              isVisible={isVisible}
+            />
+          ) : (
+            <></>
+          )}
           <View testID="Pizza-default-modal-edit-address-test-id">
             <Modal
               visible={modelHiddenAddress}
@@ -1186,31 +1216,6 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               <ModalSwitch setModalSwitch={setModalSwitch} />
             </Modal>
           </View>
-          {isVisible && catalogueType != "Extra" ? (
-            <FlotedBasket
-              catalogueType={catalogueType}
-              productsOrder={productsOrder}
-              extraStateInOrder={extraState}
-              position={position}
-              extraState={extraState}
-              setCatalogueType={setCatalogueType}
-              startAnimation={startAnimation}
-              isVisible={isVisible}
-            />
-          ) : catalogueType == "Extra" ? (
-            <FlotedBasket
-              catalogueType={catalogueType}
-              productsOrder={productsOrder}
-              extraStateInOrder={extraState}
-              position={position}
-              extraState={extraState}
-              setCatalogueType={setCatalogueType}
-              startAnimation={startAnimation}
-              isVisible={isVisible}
-            />
-          ) : (
-            <></>
-          )}
         </View>
       )}
     </>
@@ -1220,8 +1225,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     height: "90%",
-    backgroundColor: "white",
     width: "100%",
+    backgroundColor: "white",
   },
   header: {
     height: "48%",

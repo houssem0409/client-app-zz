@@ -85,7 +85,6 @@ const ListCheese = ({
           }
         }
       }
-      console.log("list cheese ===>", listCheese);
 
       setNewListCheese((prev) => {
         return [...listCheese]; // Make sure to spread the listCheese if it's an object array.
@@ -93,7 +92,6 @@ const ListCheese = ({
     }
   };
 
-  console.log("new list", newListCheese);
 
   useEffect(() => {
     if (isFocused) {

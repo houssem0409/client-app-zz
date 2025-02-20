@@ -124,7 +124,6 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
           return;
         }
         if (!response.success) {
-          console.log(response.message);
 
           return;
         }

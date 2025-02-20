@@ -63,7 +63,6 @@ const CheckOutPay = ({
   // itialize payment sheet after clientSecret is set
   const handleRecharge = () => {
     if (rechargeRequest) {
-      console.log("amount ====>", amount);
       doRechargeRequest(amount);
     } else {
       RechargeCreditCard();
@@ -79,7 +78,6 @@ const CheckOutPay = ({
       amount: Number(amount),
       note: "Recharge request",
     };
-    console.log("data", data);
 
     postRechargeRequest(data)
       .then((response) => {

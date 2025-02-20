@@ -117,23 +117,7 @@ const DefaultPizzaList = ({
     }
   }, [selectedIndex]);
 
-  const onScroll = useCallback(
-    (event) => {
-      const contentOffsetY = event.nativeEvent.contentOffset.y;
 
-      // Determine which section is currently visible based on scroll position
-      const index = groupedCatalogue.findIndex(
-        (group) =>
-          contentOffsetY >= group.index * (WINDOW_HEIGHT * 0.6) &&
-          contentOffsetY < (group.index + 1) * (WINDOW_HEIGHT * 0.6)
-      );
-
-      if (index !== -1) {
-        setCatalogueType(groupedCatalogue[index].type); // Update the selected tab
-      }
-    },
-    [groupedCatalogue, setCatalogueType]
-  );
 
   const renderItem = ({ item }: ItemProp) => {
     return (
@@ -176,7 +160,12 @@ const DefaultPizzaList = ({
       setRefreshing(false);
     }, 1000);
   }, []);
-
+  const extraStateInOrder = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.extra
+  );
+  const productsOrder = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.product
+  );
   const renderedJSX = useMemo(() => {
     return (
       <View style={[styles.flatListContainer]}>
@@ -246,10 +235,11 @@ const styles = StyleSheet.create({
     height: WINDOW_HEIGHT * 0.192,
     width: "100%",
     borderRadius: 9,
+
   },
   flatListContainer: {
     paddingHorizontal: 5,
-    height: "100%",
+    flex : 1
   },
   ColumnWrapperStyle: {
     flex: 1,

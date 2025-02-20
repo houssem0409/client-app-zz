@@ -171,12 +171,15 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
   }, [setListAddresses]);
 
   const doDeleteSelectedAddress = async (id) => {
+    setLoading(true)
     const token: string | null = await getFromSecureStorage("token");
     const phoneNumber: string | null = await getFromSecureStorage(
       "phoneNumber"
     );
     deleteAddress(id, phoneNumber, token)
       .then((response) => {
+        setLoading(false)
+
         if (response.status == 500) {
           setNetworkError(true);
           return;
@@ -201,6 +204,8 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
         }
       })
       .catch((error) => {
+        setLoading(false)
+
         console.log("errorrrrr", error);
       });
   };
@@ -280,6 +285,7 @@ const ModalEditAddress = ({ setModelHiddenAddress }: props) => {
               doDeleteSelectedAddress={doDeleteSelectedAddress}
               actualAddressChoosen={actualAddressChoosen}
               setActualAddressChoosen={setActualAddressChoosen}
+              setLoading={setLoading}
             />
           </View>
         ) : (

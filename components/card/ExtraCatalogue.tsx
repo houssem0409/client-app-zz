@@ -66,9 +66,9 @@ const ExtraCatalogue = ({ catalogue }: props) => {
     return (
       <View
         style={[
-          extraState.length > 0
-            ? { flex: 1, paddingHorizontal: 5 }
-            : { height: WINDOW_HEIGHT - WINDOW_HEIGHT * 0.355 },
+       
+             { flex: 1, paddingHorizontal: 5 }
+           
         ]}
       >
         {catalogue?.length > 0 ? (

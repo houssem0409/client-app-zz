@@ -88,7 +88,6 @@ export const PizzaOrderScreen = (): React.ReactElement => {
             });
           }
         } else {
-          console.log(".state[0] =========================" , state[0]?.type);
           
           const objCopy = { ...state[0] };
           objCopy.name =
@@ -182,16 +181,8 @@ export const PizzaOrderScreen = (): React.ReactElement => {
     doGetPizzaByType(state?.[0]?.name, state?.[0]?.size);
   }, [networkError, isFocused]);
 
-  const [appStateMessage, setAppStateMessage] = useState("");
 
-  const handleAppStateChange = (nextAppState) => {
-    if (nextAppState === "active") {
-      setAppStateMessage("App is now in the foreground.");
-    } else if (nextAppState === "background") {
-      setAppStateMessage("App is now in the background.");
-    }
-    console.log(`App state changed to: ${nextAppState}`);
-  };
+
 
   // Use the hook
 
