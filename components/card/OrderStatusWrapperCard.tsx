@@ -1,7 +1,7 @@
 import { toUpper } from "lodash";
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { View, StyleSheet } from "react-native";
-import { useDispatch, useSelector } from "react-redux";
+import {  useSelector } from "react-redux";
 import { getOrderHistoryById } from "../../services/Order.service";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";

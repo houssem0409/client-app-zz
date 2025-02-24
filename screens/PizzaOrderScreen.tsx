@@ -30,11 +30,9 @@ import PizzaCompositionOrder from "../components/PizzaCards/PizzaCompositionOrde
 import { LinearGradient } from "expo-linear-gradient";
 import {
   getFirstStringAfterFirstUnderscore,
-  getFirstStringAfterSecondUnderscore,
   OnepizzaZZPriceCaluculate,
 } from "../utils";
 import getFromSecureStorage from "../utils/secure-storage/getFromSecureStorage";
-import useAppStateListener from "../utils/useAppStateListener";
 export const PizzaOrderScreen = (): React.ReactElement => {
   const [modalsavehidden, setModalSaveHidden] = useState(false);
   const navigation: any = React.useContext(NavigationContext);

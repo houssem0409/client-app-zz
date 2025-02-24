@@ -12,6 +12,7 @@ import ModalDeleteItem from "../modals/ModalDeleteItem";
 import TrashIcon from "./../../assets/TrashIcon.svg";
 import { themeColors } from "../../utils/Theme/Colors";
 import { useIsFocused } from "@react-navigation/native";
+import React from "react";
 
 interface CProd {
   prod: Pizza;

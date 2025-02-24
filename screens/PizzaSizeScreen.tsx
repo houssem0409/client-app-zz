@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image, Modal, AppState } from "react-native";
+import { StyleSheet, View, Image, Modal } from "react-native";
 import HomeHeader from "../components/headers/HomeHeader";
 import { Dimensions } from "react-native";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";

@@ -10,6 +10,8 @@ import {
 interface CPizza {
   pizza: Pizza;
 }
+import React from "react";
+
 
 const FactureCardItem = ({ pizza }: CPizza) => {
   return (

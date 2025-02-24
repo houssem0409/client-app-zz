@@ -6,6 +6,7 @@ import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 interface RechargeSuccessModalProps {
   visible: boolean;
   onClose: () => void;
+  message : any
 }
 
 const RechargeSuccessModal: React.FC<RechargeSuccessModalProps> = ({

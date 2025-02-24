@@ -3,7 +3,7 @@ import Pizza from "../../utils/interfaces/Pizza";
 import React, { useMemo } from "react";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import ExtraCard from "../ExtraCards/ExtraCard";
-import { useSelector, useStore } from "react-redux";
+import { useStore } from "react-redux";
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
@@ -58,9 +58,7 @@ const ExtraCatalogue = ({ catalogue }: props) => {
     );
   };
 
-  const extraState = useSelector(
-    (state: Storage) => state?.entities?.basketSlice?.extra
-  );
+
 
   const renderedJSX = useMemo(() => {
     return (

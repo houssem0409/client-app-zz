@@ -48,7 +48,6 @@ export default function PublicKeyQrCodeScanner({
   };
 
   const handleRescanPress = () => setScanned(false);
-  const navigation: any = React.useContext(NavigationContext);
 
   useEffect(() => {
     getCameraPermission();

@@ -1,5 +1,4 @@
 import React from "react";
-import SVGImgWallet from "./../../assets/wallet-icon.svg";
 
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 

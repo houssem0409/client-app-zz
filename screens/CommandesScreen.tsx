@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, {  useEffect, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import AppText from "../components/Buttons/AppText";
@@ -71,7 +71,6 @@ export const CommandesScreen = (): React.ReactElement => {
     getAllNotAsseignedOrder(onTheWayLimit, onTheWayPage + 1);
   };
 
-  const navigation: any = React.useContext(NavigationContext);
 
   const getAllDeliveredOrder = async (limit: any, page: any): Promise<void> => {
     setHistoryLoading(true);

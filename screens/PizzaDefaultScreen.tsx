@@ -15,7 +15,6 @@ import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
-import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";

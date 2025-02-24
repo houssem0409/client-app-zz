@@ -1,5 +1,6 @@
 import { ImageBackground, Pressable, View, StyleSheet } from "react-native";
 import AppText from "./Buttons/AppText";
+import React from "react";
 
 const LastOnBoarding = ({ doSkip }) => {
   return (

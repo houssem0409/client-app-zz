@@ -25,6 +25,8 @@ const getImageComponent = (imageName) => {
       return null;
   }
 };
+import React from "react";
+
 const OneStepTrackImage = ({ LastStatus, step }) => {
   const StepImage = getImageComponent(step.image);
 

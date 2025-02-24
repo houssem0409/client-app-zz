@@ -7,6 +7,7 @@ import ModalDeleteItem from "../modals/ModalDeleteItem";
 import MinusImg from "./../../assets/MinusIconItem.svg";
 import PlusImg from "./../../assets/PlusIconItem.svg";
 import TrashIcon from "./../../assets/TrashIcon.svg";
+import React from "react";
 
 const ExtraLine = ({ ext }: any) => {
   const [deleteExtraModal, setDeleteExtraModal] = useState(false);

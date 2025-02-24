@@ -3,7 +3,6 @@ import {
   Dimensions,
   View,
   Pressable,
-  KeyboardAvoidingView,
 } from "react-native";
 import React, { useState } from "react";
 import ContactsDataTypes from "../../../utils/interfaces/ContactsDataTypes";
@@ -16,7 +15,7 @@ import { NavigationContext } from "@react-navigation/native";
 import LottieView from "lottie-react-native";
 import { convertToShortNumber } from "../../../utils";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { WINDOW_HEIGHT, WINDOW_WIDTH } from "@gorhom/bottom-sheet";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 type ConfirmSendFundsPopUpProps = {
   values: {

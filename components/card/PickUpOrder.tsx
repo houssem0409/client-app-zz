@@ -10,6 +10,7 @@ import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
 import { toUpper } from "lodash";
 import { OrderStatus } from "../../utils/interfaces/OrdersStatus";
+import React from "react";
 
 const PickUpOrder = ({
   confirmedStatus,

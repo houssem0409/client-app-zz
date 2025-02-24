@@ -18,7 +18,6 @@ import BackIcon from "react-native-vector-icons/Ionicons";
 
 import { Store } from "redux";
 import AppText from "../Buttons/AppText";
-import Pizza from "../../utils/interfaces/Pizza";
 import { NavigationContext } from "@react-navigation/native";
 import DefaultPizzaCommande from "../PizzaCards/DefaultPizzaCommande";
 
@@ -32,7 +31,6 @@ const ModalFavorite = ({ setModelHiddenAddress }: props) => {
   );
   const [showModalDetail, setShowModalDetail] = useState(false);
   const [selectedProd, setSelectedProd] = useState(null);
-  const navigation: any = React.useContext(NavigationContext);
 
   const store = useStore() as Store;
 

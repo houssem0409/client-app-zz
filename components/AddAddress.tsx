@@ -4,6 +4,7 @@ import MapView, { Marker } from "react-native-maps";
 import { useSelector } from "react-redux";
 import { themeColors } from "../utils/Theme/Colors";
 import AppTextInput from "./Buttons/AppTextInput";
+import React from "react";
 
 interface props {
   setIsAddAddress: (args: boolean) => void;

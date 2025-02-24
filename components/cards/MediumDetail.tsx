@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, Text, Image } from "react-native";
+import { View, StyleSheet, Text } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons"; // or react-native-vector-icons if not using Expo
 import AppText from "../Buttons/AppText";
 

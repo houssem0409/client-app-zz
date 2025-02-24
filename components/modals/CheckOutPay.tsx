@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import {
   Modal,
   View,
@@ -17,8 +17,6 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import ZZWalletIcon from "./../../assets/ZZWalletIconSmall.svg";
-import ModalNotificationError from "./ModalNotificationError";
-import { err } from "react-native-svg";
 import StoreClosedInfo from "./StoreClosedInfo";
 import CloseIcon from "react-native-vector-icons/AntDesign";
 import LottieView from "lottie-react-native";
@@ -46,7 +44,7 @@ const CheckOutPay = ({
   const [error, setError] = useState("");
   const [modalError, setModalError] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { setNetworkError, setScreenRedirection, currentStatusLocation } =
+  const { setNetworkError } =
     React.useContext(AppContext) as AppContextType;
   const RechargeCreditCard = async () => {
     setLoading(true);
@@ -291,16 +289,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 10,
   },
-  // input: {
-  //   width: "100%",
-  //   height: 40,
-  //   borderColor: "#ccc",
-  //   borderWidth: 1,
-  //   borderRadius: 5,
-  //   marginBottom: 15,
-  //   paddingLeft: 10,
-  //   fontSize: 16,
-  // },
+
   infoText: {
     fontSize: 14,
     color: "#777",

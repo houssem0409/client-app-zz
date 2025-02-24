@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Modal, PermissionsAndroid, Platform, View } from "react-native";
+import { Modal, Platform, View } from "react-native";
 import { useDispatch, useSelector, useStore } from "react-redux";
 import * as Notifications from "expo-notifications";
 import socket from "../utils/socket/socket";
@@ -16,7 +16,7 @@ import { ProfileScreen } from "../screens/ProfileScreen";
 import { SettingScreen } from "../screens/SettingsScreen";
 import { RootCommandeCycle, RootWallet } from "./InnerStackNavigation";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-import { checkLocationServices, safeJsonParse } from "../utils";
+import { safeJsonParse } from "../utils";
 import OnBoardingScreens from "../screens/OnBoardingScreens";
 
 import { Store } from "redux";
@@ -31,11 +31,7 @@ import { API } from "../config/baseApi";
 import { OrderStatus } from "../utils/interfaces/OrdersStatus";
 import FeedSuccessModal from "../components/modals/FeedSuccessModal";
 import { AppState } from "react-native";
-import { NavigationContext } from "@react-navigation/native";
 import * as Updates from "expo-updates";
-import useLocationWatcher from "../utils/useLocationWatcher";
-import { Text, Button, Alert } from "react-native";
-import * as Location from "expo-location";
 const Stack = createNativeStackNavigator();
 
 Notifications.setNotificationHandler({

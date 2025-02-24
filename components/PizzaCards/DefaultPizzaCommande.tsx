@@ -7,13 +7,9 @@ import PizzaDetailImage from "./PizzaDetailImage";
 import { NavigationContext } from "@react-navigation/native";
 import {
   getFirstStringAfterFirstUnderscore,
-  OnepizzaPriceCaluculate,
   OnepizzaZZPriceCaluculate,
   pizzaCompositionData,
   settings,
-  totalPrice,
-  totalPriceInHeader,
-  totalPriceInHeaderNumber,
 } from "../../utils";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
@@ -69,7 +65,6 @@ const DefaultPizzaCommande = ({
   };
 
   const custum = () => {
-
     if (typeof selectedP == "object") {
       try {
         store.dispatch({
@@ -86,7 +81,7 @@ const DefaultPizzaCommande = ({
         });
         setModelHiddenAddress(false);
         setModalHidden(false);
-        setQuantityAct(selectedPizza?.id, 1);
+        setQuantityAct(selectedPizza?.id);
         setQuantities();
         navigation.navigate("PizzaTopping");
       } catch (error) {
@@ -108,7 +103,12 @@ const DefaultPizzaCommande = ({
     if (isFavorite) {
       const objCopy = { ...selectedP };
       objCopy.name =
-      selectedP?.type == "Pizza" ? "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " " : ""  + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
+        selectedP?.type == "Pizza"
+          ? "Pizza" +
+            " " +
+            getFirstStringAfterFirstUnderscore(objCopy.name) +
+            " "
+          : "" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
       try {
         store.dispatch({
           type: "orderSlice/add",
@@ -124,7 +124,12 @@ const DefaultPizzaCommande = ({
       const objCopy = { ...selectedPizza };
       objCopy.quantity = myQuantity;
       objCopy.name =
-      selectedPizza?.type == "Pizza" ? "Pizza" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " " : ""  + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
+        selectedPizza?.type == "Pizza"
+          ? "Pizza" +
+            " " +
+            getFirstStringAfterFirstUnderscore(objCopy.name) +
+            " "
+          : "" + " " + getFirstStringAfterFirstUnderscore(objCopy.name) + " ";
 
       try {
         store.dispatch({
@@ -216,8 +221,7 @@ const DefaultPizzaCommande = ({
       console.log(error);
     }
   };
-  const setQuantityAct = (id, currentQuantity) => {
-
+  const setQuantityAct = (id) => {
     try {
       const newQuantity = 1;
       store.dispatch({
@@ -236,7 +240,6 @@ const DefaultPizzaCommande = ({
       setPizzaSize("Medium");
     };
   }, [modalhidden]);
-  
 
   return (
     <Modal
@@ -274,7 +277,7 @@ const DefaultPizzaCommande = ({
                     fontWeight={600}
                     style={{ textAlign: "center" }}
                   >
-                    { selectedPizza?.type == "Pizza" ? 'Pizza' : ""} {" "}
+                    {selectedPizza?.type == "Pizza" ? "Pizza" : ""}{" "}
                     {isFavorite
                       ? selectedP?.description
                       : selectedPizza?.name?.substring(4)}
@@ -311,36 +314,35 @@ const DefaultPizzaCommande = ({
                 {isFavorite ? (
                   <></>
                 ) : (
+                  <View style={styles.ViewPizzaQuantity}>
+                    <Pressable>
+                      <MinusImg
+                        disabled={myQuantity == 1 ? true : false}
+                        onPress={
+                          isFavorite
+                            ? () =>
+                                minusQuantity(selectedP.id, selectedP.quantity)
+                            : () => dosetMyQuantity(myQuantity - 1)
+                        }
+                      />
+                    </Pressable>
 
-                <View style={styles.ViewPizzaQuantity}>
-                  <Pressable>
-                    <MinusImg
-                      disabled={myQuantity == 1 ? true : false}
+                    <AppText
+                      fontSize={18}
+                      fontWeight={600}
+                      style={{ width: "50%", textAlign: "center" }}
+                    >
+                      {isFavorite ? selectedP?.quantity : myQuantity}
+                    </AppText>
+
+                    <PlusImg
                       onPress={
                         isFavorite
-                          ? () =>
-                              minusQuantity(selectedP.id, selectedP.quantity)
-                          : () => dosetMyQuantity(myQuantity - 1)
+                          ? () => plusQuantity(selectedP.id, selectedP.quantity)
+                          : () => dosetMyQuantity(myQuantity + 1)
                       }
                     />
-                  </Pressable>
-
-                  <AppText
-                    fontSize={18}
-                    fontWeight={600}
-                    style={{ width: "50%", textAlign: "center" }}
-                  >
-                    {isFavorite ? selectedP?.quantity : myQuantity}
-                  </AppText>
-
-                  <PlusImg
-                    onPress={
-                      isFavorite
-                        ? () => plusQuantity(selectedP.id, selectedP.quantity)
-                        : () => dosetMyQuantity(myQuantity + 1)
-                    }
-                  />
-                </View>
+                  </View>
                 )}
               </View>
               <View style={{ marginLeft: 5, height: "auto", minHeight: "18%" }}>

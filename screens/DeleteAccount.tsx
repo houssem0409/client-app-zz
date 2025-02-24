@@ -3,7 +3,7 @@ import IconLeft from "react-native-vector-icons/Entypo";
 import AppText from "../components/Buttons/AppText";
 import React, { useState } from "react";
 import RadioButton from "../components/RadioButton";
-import { NavigationContext, useNavigation } from "@react-navigation/native";
+import { NavigationContext } from "@react-navigation/native";
 import { TextInput, TouchableOpacity } from "react-native";
 import { themeColors } from "../utils/Theme/Colors";
 import ModalSupAccount from "../components/modals/ModalSupAccount";
@@ -76,6 +76,14 @@ function DeleteAccount() {
       store.dispatch({
         type: "accountStatusSlice/setStatus",
         payload: { status: "" },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+    try {
+      store.dispatch({
+        type: "animationImagesSlice/resetAnimationImages",
+        payload: {  },
       });
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);

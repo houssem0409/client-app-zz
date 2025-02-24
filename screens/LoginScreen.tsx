@@ -7,16 +7,12 @@ import {
   Platform,
   PermissionsAndroid,
   Linking,
-  Modal,
   StyleSheet,
 } from "react-native";
 import LoginForm from "../components/Profile/LoginForm";
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
-// import { check, PERMISSIONS, RESULTS } from "react-native-permissions";
-import * as Notifications from "expo-notifications";
-import NotificationPermission from "../components/modals/NotificationPermission";
 
 function LoginScreen(): React.ReactElement {
   const [modalPermission, setModalPermission] = useState<boolean>(false);
@@ -25,17 +21,13 @@ function LoginScreen(): React.ReactElement {
 
 
 
-  const openAppSettings = () => {
-    Linking.openSettings();
-  };
+
 
   /*********************************************************************** */
   const [showLoading, setShowLoading] = useState<boolean>(false);
   //just to rebuild
   const navigation: any = React.useContext(NavigationContext);
-  const { setCurrentStatusLocation } = React.useContext(
-    AppContext
-  ) as AppContextType;
+
   const state = useSelector(
     (state: Storage) => state?.entities?.accountStatusSlice?.status
   );

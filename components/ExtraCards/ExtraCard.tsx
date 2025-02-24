@@ -6,6 +6,7 @@ import AppText from "../Buttons/AppText";
 import FastImage from "react-native-fast-image";
 import { themeColors } from "../../utils/Theme/Colors";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
+import React from "react";
 
 const getExtraItemQuantity = (extraArray, itemName) => {
   const extraItem = extraArray.find((item) => item.name === itemName);
