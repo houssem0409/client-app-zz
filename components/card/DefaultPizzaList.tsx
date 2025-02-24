@@ -15,7 +15,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-
 import { NavigationContext } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
@@ -34,7 +33,6 @@ interface props {
   doGetPizzaCatalogue: any;
   setCatalogueType: any;
   catalogueType: any;
-  isVisible: any;
 }
 
 const DefaultPizzaList = ({
@@ -88,21 +86,22 @@ const DefaultPizzaList = ({
 
   // This memoizes the grouped catalogue
   const groupedCatalogue = useMemo(() => {
-    const groups = catalogue.reduce((acc: any, item: any) => {
+    const groups = catalogue.reduce((acc, item) => {
       if (!acc[item.type]) {
         acc[item.type] = [];
       }
       acc[item.type].push(item);
       return acc;
     }, {} as Record<string, Pizza[]>);
-
+  
     const sortedTypes = ["Pizza", "Makloub", "Calzone", "Baguette"];
-
+  
     return sortedTypes.map((type) => ({
       type,
       items: groups[type] || [], // Ensure every type exists, even if empty
     }));
   }, [catalogue]);
+  
 
   const selectedIndex = useMemo(() => {
     return groupedCatalogue.findIndex((group) => group.type === catalogueType);
@@ -117,6 +116,8 @@ const DefaultPizzaList = ({
       });
     }
   }, [selectedIndex]);
+
+
 
   const renderItem = ({ item }: ItemProp) => {
     return (
@@ -159,7 +160,12 @@ const DefaultPizzaList = ({
       setRefreshing(false);
     }, 1000);
   }, []);
-
+  const extraStateInOrder = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.extra
+  );
+  const productsOrder = useSelector(
+    (state: Storage) => state?.entities?.orderSlice?.product
+  );
   const renderedJSX = useMemo(() => {
     return (
       <View style={[styles.flatListContainer]}>
@@ -183,10 +189,8 @@ const DefaultPizzaList = ({
                   </View>
                 ) : (
                   <View style={styles.emptySection}>
-                    <AppText style={styles.emptyText}>
-                      {item?.type} pas disponible
-                    </AppText>
-                  </View>
+                  <AppText style={styles.emptyText}>{item?.type} pas disponible</AppText>
+                </View>
                 ) // Return null instead of an empty fragment
             }
             getItemLayout={(data, index) => ({
@@ -231,10 +235,11 @@ const styles = StyleSheet.create({
     height: WINDOW_HEIGHT * 0.192,
     width: "100%",
     borderRadius: 9,
+
   },
   flatListContainer: {
     paddingHorizontal: 5,
-    flex: 1,
+    flex : 1
   },
   ColumnWrapperStyle: {
     flex: 1,

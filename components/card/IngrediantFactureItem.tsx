@@ -1,7 +1,6 @@
 import { View, StyleSheet } from "react-native";
 import Topping from "../../utils/interfaces/Topping";
 import AppText from "../Buttons/AppText";
-import React from "react";
 
 interface CIng {
   ing: Topping;

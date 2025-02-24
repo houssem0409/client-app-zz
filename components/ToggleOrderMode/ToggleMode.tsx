@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, StyleSheet, Animated } from "react-native";
+import { Pressable, View, StyleSheet, Animated } from "react-native";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
 import { NavigationContext } from "@react-navigation/native";
 import IconDelivery from "react-native-vector-icons/MaterialIcons";

@@ -3,7 +3,6 @@ import { View, StyleSheet } from "react-native";
 import AppText from "../Buttons/AppText";
 import IconClose from "react-native-vector-icons/AntDesign";
 import { useEffect } from "react";
-import React from "react";
 
 interface props {
   setShowError: (args: boolean) => void;

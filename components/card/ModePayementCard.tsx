@@ -14,7 +14,6 @@ interface props {
   deliveryDistance: any;
 }
 
-
 const ModePayementCard = ({
   setModePayement,
   modePayement,

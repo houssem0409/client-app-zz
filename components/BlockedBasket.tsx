@@ -5,7 +5,6 @@ import LottieView from "lottie-react-native";
 import AppButton from "./Buttons/AppButton";
 import { themeColors } from "../utils/Theme/Colors";
 import envconf from "../envConf";
-import React from "react";
 
 const BlockedBasket = () => {
   const handleCallStore = () => {

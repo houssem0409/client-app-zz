@@ -20,9 +20,16 @@ import envconf from "../../envConf";
 interface props {
   setShowLoading: (args: boolean) => void;
   showLoading: boolean;
+  notificationPermission?: any;
+  setModalPermission: any;
 }
 
-const LoginForm = ({ setShowLoading, showLoading }: any) => {
+const LoginForm = ({
+  setShowLoading,
+  showLoading,
+  notificationPermission,
+  setModalPermission,
+}: any) => {
   const [showError, setShowError] = useState<boolean>(false);
   const navigation: any = React.useContext(NavigationContext);
   const { height } = useWindowDimensions();
@@ -161,7 +168,16 @@ const LoginForm = ({ setShowLoading, showLoading }: any) => {
               <View style={styles.footer}>
                 <Pressable
                   style={{ alignSelf: "center", marginBottom: 25 }}
-                ></Pressable>
+                  // onPress={() => {
+                  //   navigation.navigate("DrawerNavigation", {
+                  //     screen: "Home",
+                  //   });
+                  // }}
+                >
+                  {/* <AppText fontSize={16} fontWeigth={600} color="#ffffff">
+                    Découvrir en invité
+                  </AppText> */}
+                </Pressable>
                 <View>
                   {showLoading ? (
                     <View

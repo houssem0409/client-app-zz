@@ -13,7 +13,6 @@ import FastImage from "react-native-fast-image";
 import AnimatedLottieView from "lottie-react-native";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { capitalizeFirstLetter } from "../../utils";
-import React from "react";
 
 interface CProps {
   setClickedCheese: (arg: Topping) => void;

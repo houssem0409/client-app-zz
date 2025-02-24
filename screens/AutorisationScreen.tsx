@@ -45,6 +45,9 @@ function AutorisationScreen(): React.ReactElement {
     }
   };
 
+  // useEffect(() => {
+  //   doGetLocalisation()
+  //  } , [])
 
   return (
     <View style={styles.content}>

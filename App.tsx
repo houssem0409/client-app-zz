@@ -7,13 +7,19 @@ import Constants from "expo-constants";
 import { initializeApp } from "firebase/app";
 import { StatusBar } from "expo-status-bar";
 import {
+  Alert,
+  AppState,
+  AppStateStatus,
   Linking,
+  PermissionsAndroid,
+  Platform,
   View,
 } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import AppNavigator from "./navigation/AppNavigation";
 import * as React from "react";
-import { Provider, } from "react-redux";
+import { Provider, useStore } from "react-redux";
+import { TextEncoder, TextDecoder } from "text-encoding";
 
 import {
   useFonts,
@@ -38,6 +44,7 @@ import {
 } from "@expo-google-fonts/montserrat";
 import * as Notifications from "expo-notifications";
 import { StripeProvider } from "@stripe/stripe-react-native";
+import * as Updates from "expo-updates";
 import envconf from "./envConf";
 import { useColorScheme } from "react-native";
 
@@ -47,6 +54,7 @@ import { navigationRef } from "./navigationRef";
 import SplashScreenComponent from "./components/SplashScreen";
 import TextEncodingPolyfill from "text-encoding";
 import { useKeepAwake } from "expo-keep-awake";
+import useLocationWatcher from "./utils/useLocationWatcher";
 
 /**revert changes */
 export default function App() {

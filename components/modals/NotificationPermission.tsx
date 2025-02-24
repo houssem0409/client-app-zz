@@ -7,7 +7,6 @@ import AppText from "../Buttons/AppText";
 import Pizza from "../../utils/interfaces/Pizza";
 import AppButton from "../Buttons/AppButton";
 import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
-import React from "react";
 
 interface props {
   setModalSaveHidden?: (arg: boolean) => void;

@@ -10,6 +10,7 @@ import { useState } from "react";
 import CirclePlusIcon from "react-native-vector-icons/Feather";
 import { useSelector, useStore } from "react-redux";
 import { Store } from "redux";
+import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 import React from "react";
 
 interface Props {
@@ -51,7 +52,9 @@ const ListAddress = ({
     (state: Storage) => state?.entities?.addressSlice?.address || {}
   );
 
-
+  const currentLocation = useSelector(
+    (state: Storage) => state?.entities?.locationSlice?.user || {}
+  );
 
   // Helper function to safely extract the name
   const getSafeName = (name: any) => {

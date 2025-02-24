@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from "react";
 import {
+  Modal,
   View,
   Text,
   StyleSheet,
   TextInput,
   TouchableOpacity,
+  Image,
 } from "react-native";
 import AnimatedLottieView from "lottie-react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import DeliveryFeedAsset from "../../assets/deliveryFeedBackAsset.svg";
+import AppFeedAsset from "../../assets/AppFeedBackAsset.svg";
+import PizzaFeedAsset from "../../assets/pizzaFeedBackAsset.svg";
 import { getQteReview, submitReview } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";

@@ -64,7 +64,25 @@ function RecieveFundsScreen(): React.ReactElement {
 
 
 
-
+  const onShare = async () => {
+    try {
+      const result = await Share.share({
+        message: "Client Pizzaie App",
+        url: "https://github.com/",
+        title: "Client App",
+      });
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+        } else {
+          return;
+        }
+      } else if (result.action === Share.dismissedAction) {
+        return;
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  };
 
   const [publicKey, setPublicKey] = React.useState<string>();
 
@@ -96,7 +114,9 @@ function RecieveFundsScreen(): React.ReactElement {
   };
   const [isModalVisible, setIsModalVisible] = useState(false);
 
-
+  const handleOpenModal = () => {
+    setIsModalVisible(true);
+  };
 
   const handleCloseModal = () => {
     setIsModalVisible(false);

@@ -14,6 +14,8 @@ import { useStore } from "react-redux";
 import { Store } from "redux";
 import ModalChooseStore from "../modals/ModalChooseStore";
 import {
+  getAddressFromApi,
+  getLocation,
   requestLocationPermission,
 } from "../../utils";
 import ToggleMode from "../ToggleOrderMode/ToggleMode";
@@ -36,6 +38,9 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch , loadingPayeme
   const navigation: any = React.useContext(NavigationContext);
   const {
     sellingType,
+    setNetworkError,
+    setScreenRedirection,
+    setIsBackground,
     setStatusPermission,
     statusPermission,
   } = React.useContext(AppContext) as AppContextType;
@@ -64,7 +69,32 @@ const ValidateAddress = ({ setModelHiddenAddress, setModalSwitch , loadingPayeme
 
   const isFocused = useIsFocused();
 
-
+  const getAddressFromCoords = (latitude: number, longitude: number) => {
+    return getAddressFromApi(latitude, longitude).then((response: any) => {
+      setSelectedAddress({
+        name: response?.results?.[0]?.formatted_address?.substring(1, 45),
+        latitude: latitude,
+        longtitude: longitude,
+        isSelected: true,
+      });
+      try {
+        store.dispatch({
+          type: "addressSlice/setAddress",
+          payload: {
+            selected: {
+              name: response?.results?.[0]?.formatted_address.substring(1, 45),
+              latitude: latitude,
+              longtitude: longitude,
+              isSelected: true,
+            },
+          },
+        });
+      } catch (error) {
+        console.log("error redux store", error);
+      }
+      return response?.results?.[0]?.formatted_address?.substring(1, 45);
+    });
+  };
 
   const doGetLocation = () => {
     requestLocationPermission(

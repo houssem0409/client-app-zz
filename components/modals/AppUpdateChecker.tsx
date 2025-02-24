@@ -1,15 +1,38 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
+  Modal,
   TouchableOpacity,
   Linking,
   StyleSheet,
   Platform,
 } from "react-native";
+import { getVersion } from "react-native-device-info";
+import { API } from "../../config/baseApi";
 
 const AppUpdateChecker = () => {
+  // const checkForUpdate = async () => {
+  //   try {
+  //     const response = await fetch(
+  //       "http://142.112.52.234:6001/Client/VersionCodes"
+  //     );
+  //     const res = await response.json();
+  //     const currentAppVersion = getVersion();
 
+  //     // Check for force update
+  //     if (
+  //       currentAppVersion !== res.content.latestVersion &&
+  //       res.content.forceUpdate
+  //     ) {
+  //       setUpdatePromptVisible(true); // Show the modal if update is required
+  //     } else {
+  //       setUpdatePromptVisible(false);
+  //     }
+  //   } catch (error) {
+  //     console.error("Error checking for update:", error);
+  //   }
+  // };
 
   const handleUpdatePress = () => {
     const appStoreUrl =

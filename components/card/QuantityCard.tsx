@@ -11,8 +11,6 @@ interface props {
   sellingType: string;
   myQuantity: number;
 }
-import React from "react";
-
 const QuantityCard = ({ setMyQuantity, myQuantity }: props) => {
   const store = useStore() as Store;
 

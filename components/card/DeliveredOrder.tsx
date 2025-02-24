@@ -13,7 +13,6 @@ import {
   verifyPickedStatus,
   verifyReadyStatus,
 } from "../../utils";
-import React from "react";
 import AppText from "../Buttons/AppText";
 import { themeColors } from "../../utils/Theme/Colors";
 
