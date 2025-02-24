@@ -637,11 +637,13 @@ export const showCancelButton = (LastStatus) => {
 };
 
 export function getUrisByTopping(animationImages, toppingTarget) {
+  
   const targetTopping = animationImages.find(
     (image) => image.toppingName === toppingTarget
   );
 
   if (targetTopping) {
+    
     return targetTopping.urlsS3;
   } else {
     return [];
@@ -1178,6 +1180,23 @@ export const disconnectClick = async (
     store.dispatch({
       type: "accountStatusSlice/setStatus",
       payload: { status: "" },
+    });
+  } catch (error) {
+    console.log("errorrrr ------------------------------------", error);
+  }
+  try {
+    store.dispatch({
+      type: "animationImagesSlice/resetAnimationImages",
+      payload: {  },
+    });
+  } catch (error) {
+    console.log("errorrrr ------------------------------------", error);
+  }
+ 
+  try {
+    store.dispatch({
+      type: "pizzaCatalogueSlice/resetCatalogue",
+      payload: {  },
     });
   } catch (error) {
     console.log("errorrrr ------------------------------------", error);

@@ -9,7 +9,7 @@ interface BasilProps {
 
 const Basil = ({ assets, zIndex }: BasilProps) => {
   const progress = useSharedValue(0);
-
+   
   useEffect(() => {
     progress.value = withTiming(1);
   }, []);

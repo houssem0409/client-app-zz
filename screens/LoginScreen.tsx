@@ -19,33 +19,11 @@ import * as Notifications from "expo-notifications";
 import NotificationPermission from "../components/modals/NotificationPermission";
 
 function LoginScreen(): React.ReactElement {
-  const [notificationPermission, setNotificationPermission] = useState(null);
   const [modalPermission, setModalPermission] = useState<boolean>(false);
   const { setSellingType } = React.useContext(AppContext) as AppContextType;
-  useEffect(() => {
-    // Check existing notification permissions when the component mounts
-    if (notificationPermission == "granted") {
-      setModalPermission(false);
-    } else {
-      setModalPermission(true);
-    }
-    checkNotificationPermission();
-  }, []);
 
-  const checkNotificationPermission = async () => {
-    const settings = await Notifications.getPermissionsAsync();
-    setNotificationPermission(settings.status);
-  };
 
-  const requestNotificationPermission = async () => {
-    const { status } = await Notifications.requestPermissionsAsync();
-    setNotificationPermission(status);
-    if (status == "granted") {
-      setModalPermission(false);
-    } else {
-      openAppSettings();
-    }
-  };
+
 
   const openAppSettings = () => {
     Linking.openSettings();
@@ -93,7 +71,7 @@ function LoginScreen(): React.ReactElement {
       <KeyboardAvoidingView behavior="padding" testID="loginContainer-test-id">
         <View testID="loginForm-test-id">
           <LoginForm
-            notificationPermission={notificationPermission}
+            notificationPermission={null}
             setShowLoading={setShowLoading}
             showLoading={showLoading}
             setModalPermission={setModalPermission}
@@ -101,17 +79,7 @@ function LoginScreen(): React.ReactElement {
         </View>
       </KeyboardAvoidingView>
 
-      <Modal
-        visible={modalPermission}
-        transparent={true}
-        animationType="fade"
-        style={{ padding: 10 }}
-      >
-        <NotificationPermission
-          openAppSettings={requestNotificationPermission}
-          setModalPermission={setModalPermission}
-        />
-      </Modal>
+    
     </ImageBackground>
   );
 }

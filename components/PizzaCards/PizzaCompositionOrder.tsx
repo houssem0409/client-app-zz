@@ -6,6 +6,7 @@ import { getAllIngrediant } from "../../services/Ingrediant.service";
 import { getUrisByTopping } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
 import Ingredients from "./AnimatedIngrediantsOrder/Ingredients";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 const PizzaCompositionOrder = () => {
   const [listIngerediants, setListIngrediants] = useState([]);
@@ -13,8 +14,11 @@ const PizzaCompositionOrder = () => {
     (state: Storage) => state?.entities?.basketSlice?.product
   );
 
-  const doGetListIngrediants = () => {
-    getAllIngrediant()
+
+  
+  const doGetListIngrediants = async () => {
+    const country = await  getFromSecureStorage("country")
+    getAllIngrediant(country)
       .then((response) => {
         if (response.status === 500) {
           return;

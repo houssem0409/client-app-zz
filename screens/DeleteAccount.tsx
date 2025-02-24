@@ -80,6 +80,14 @@ function DeleteAccount() {
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
+    try {
+      store.dispatch({
+        type: "pizzaCatalogueSlice/resetCatalogue",
+        payload: {  },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
     onSocketDisconnect();
     setToggleValue(!toggleValue);
 

@@ -282,6 +282,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
 
   const ImagesPizzaDownload = async () => {
     const country = await getFromSecureStorage("country");
+    
     try {
       const response = await getPizzasPhotosUrls(country);
 
@@ -345,6 +346,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           return;
         }
         if (response?.success) {
+          
           let imageAnimation = [];
           let imageIconUrl = "";
           let iconUrlS3 = "";
@@ -367,6 +369,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                 urlImages?.urlsS3?.push(urisArray.urlsS3[index]); // Add urlsS3
               });
             } else {
+              
               urisArray?.urls.forEach((url, index) => {
                 const urlImage = `${envconf?.SERVER_URL}/download${url}`;
                 urlImages?.urls?.push(urlImage, urlImage, urlImage);
@@ -383,6 +386,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
               iconUrlS3: iconUrlS3, // Add iconUrlS3
             });
           });
+          
 
           download(imageAnimation);
         }
@@ -449,6 +453,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
       );
 
       if (Boolean(existingImage) && !isEqual(existingImage?.urls, urls)) {
+
         store.dispatch({
           type: "animationImagesSlice/updateAnimationImages",
           payload: {
@@ -461,6 +466,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           },
         });
       } else {
+        
         store.dispatch({
           type: "animationImagesSlice/setAnimationImages",
           payload: {
@@ -509,7 +515,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
           );
           setCatalogue(response.content.pizzas);
 
-          // await ImagesPizzaDownload();
+          await ImagesPizzaDownload();
 
           if (index > -1) {
             const [removed] = response.content.pizzas.splice(index, 1);

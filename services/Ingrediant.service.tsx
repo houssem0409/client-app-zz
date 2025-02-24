@@ -7,7 +7,7 @@ type DataFromFetchType = {
   content: any;
 };
 
-export const getAllIngrediant = (): Promise<DataFromFetchType> => {
+export const getAllIngrediant = (country): Promise<DataFromFetchType> => {
   const abortController = new AbortController();
   const signal = abortController.signal;
 
@@ -15,7 +15,7 @@ export const getAllIngrediant = (): Promise<DataFromFetchType> => {
     abortController.abort();
   }, 50000); // Abort after 15 seconds
 
-  const fetchPromise = fetch(`${API}/Alltoppings`, {
+  const fetchPromise = fetch(`${API}/Alltoppings?country=${country}`, {
     method: "GET",
     headers: {
       Accept: "application/json",

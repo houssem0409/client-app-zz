@@ -62,6 +62,12 @@ const animationImagesSlice = {
         return state;
       }
     },
+    resetAnimationImages: (state) => {
+      return {
+        ...state,
+        animationImages: [],
+      };
+    },
   },
 };
 

@@ -1,6 +1,6 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet, View } from "react-native";
+import { SafeAreaView, Text, StyleSheet, View , Modal, Linking} from "react-native";
 import {
   CodeField,
   Cursor,
@@ -16,15 +16,16 @@ import saveToSecureStorage from "../utils/secure-storage/saveToSecureStorage";
 import AppText from "./Buttons/AppText";
 import { useStore } from "react-redux";
 import { CommonActions } from "@react-navigation/native";
+import * as Notifications from "expo-notifications";
 
 import { Store } from "redux";
 import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 
 import { SecureStorageVariablesEnum } from "../utils/secure-storage/secureStorageVariables";
-import * as Notifications from "expo-notifications";
 import { initializeApp } from "firebase/app";
 import envconf from "../envConf";
 import { firebaseConfig } from "../config/firebaseConfig";
+import NotificationPermission from "./modals/NotificationPermission";
 
 initializeApp(firebaseConfig);
 const CELL_COUNT = 6;
@@ -43,6 +44,8 @@ const ConfirmCode = ({
   setShowError,
   setErrorMessage,
 }: props) => {
+    const [notificationPermission, setNotificationPermission] = useState(null);
+  
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const [value, setValue] = useState<string>("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -93,6 +96,38 @@ const ConfirmCode = ({
       console.log("error ---------", error);
     }
   }
+  const [modalPermission, setModalPermission] = useState<boolean>(false);
+
+
+  useEffect(() => {
+    // Check existing notification permissions when the component mounts
+    if (notificationPermission == "granted") {
+      setModalPermission(false);
+    } else {
+      setModalPermission(true);
+    }
+    checkNotificationPermission();
+  }, [notificationPermission]);
+
+  const checkNotificationPermission = async () => {
+    const settings = await Notifications.getPermissionsAsync();
+    setNotificationPermission(settings.status);
+  };
+
+  const requestNotificationPermission = async () => {
+    const { status } = await Notifications.requestPermissionsAsync();
+    setNotificationPermission(status);
+    if (status == "granted") {
+      setModalPermission(false);
+    } else {
+      openAppSettings();
+    }
+  };
+
+  const openAppSettings = () => {
+    Linking.openSettings();
+  };
+
 
   const actionNotif = (
     phoneNumber: string,
@@ -607,6 +642,17 @@ const ConfirmCode = ({
           )}
         />
       </SafeAreaView>
+      <Modal
+        visible={modalPermission}
+        transparent={true}
+        animationType="fade"
+        style={{ padding: 10 }}
+      >
+        <NotificationPermission
+          openAppSettings={requestNotificationPermission}
+          setModalPermission={setModalPermission}
+        />
+      </Modal>
     </View>
   );
 };

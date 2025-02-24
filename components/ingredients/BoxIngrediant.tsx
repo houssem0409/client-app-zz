@@ -93,6 +93,8 @@ const BoxIngrediant = ({ props, clickedCheese, setClickedCheese , modalResetIngr
       : matchingImage?.imageIconUrl || null;
   });
   const fallbackImage = require("../../assets/emptyBowl.png"); // Local fallback image
+const anim = useSelector((state : Storage) =>  state?.entities?.animationImagesSlice?.animationImages )
+// console.log("anim =======>" , anim);
 
   return (
     <View>

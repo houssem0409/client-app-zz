@@ -2,12 +2,11 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image } from "react-native";
 import { useSelector } from "react-redux";
 import { BREAD_PADDING } from "../../config/animation";
-import {
-  getAllIngrediant,
-} from "../../services/Ingrediant.service";
+import { getAllIngrediant } from "../../services/Ingrediant.service";
 import { getUrisByTopping } from "../../utils";
 import Topping from "../../utils/interfaces/Topping";
 import Ingredients from "./AnimatedIngrediants/Ingredients";
+import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 
 const PizzaComposition = () => {
   const [listIngerediants, setListIngrediants] = useState([]);
@@ -15,8 +14,10 @@ const PizzaComposition = () => {
     (state: Storage) => state?.entities?.basketSlice?.product
   );
 
-  const doGetListIngrediants = () => {
-    getAllIngrediant()
+
+  const doGetListIngrediants = async () => {
+    const country = await getFromSecureStorage("country");
+    getAllIngrediant(country)
       .then((response) => {
         if (response.status === 500) {
           return;
@@ -40,6 +41,7 @@ const PizzaComposition = () => {
   const stateAnimationImages = useSelector(
     (state: Storage) => state?.entities?.animationImagesSlice?.animationImages
   );
+
 
   return (
     <View

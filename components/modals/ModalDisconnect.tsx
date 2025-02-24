@@ -79,6 +79,22 @@ const ModalDisconnect = ({ setModalSwitch }: props) => {
     } catch (error) {
       console.log("errorrrr ------------------------------------", error);
     }
+    try {
+      store.dispatch({
+        type: "animationImagesSlice/resetAnimationImages",
+        payload: {  },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
+    try {
+      store.dispatch({
+        type: "pizzaCatalogueSlice/resetCatalogue",
+        payload: {  },
+      });
+    } catch (error) {
+      console.log("errorrrr ------------------------------------", error);
+    }
     setModalSwitch(false);
     onSocketDisconnect();
     setToggleValue(!toggleValue);
