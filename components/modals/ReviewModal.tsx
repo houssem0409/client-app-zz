@@ -6,15 +6,15 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  Image,
+  KeyboardAvoidingView,
+  Keyboard,
+  TouchableWithoutFeedback,
+  ScrollView,
 } from "react-native";
 import AnimatedLottieView from "lottie-react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import DeliveryFeedAsset from "../../assets/deliveryFeedBackAsset.svg";
-import AppFeedAsset from "../../assets/AppFeedBackAsset.svg";
-import PizzaFeedAsset from "../../assets/pizzaFeedBackAsset.svg";
 import { getQteReview, submitReview } from "../../services/User.service";
 import getFromSecureStorage from "../../utils/secure-storage/getFromSecureStorage";
 import { AppContext, AppContextType } from "../../utils/Theme/ThemeContext";
@@ -124,7 +124,6 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
           return;
         }
         if (!response.success) {
-
           return;
         }
 
@@ -145,12 +144,10 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
   }, []);
 
   return (
-    <View style={styles.overlay}>
+    <KeyboardAvoidingView style={styles.overlay} behavior="padding">
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       {loading ? (
-        <LinearGradient
-          style={styles.container}
-          colors={["#F9F9F9", "#C6F4E9"]}
-        >
+        <LinearGradient style={styles.container} colors={["#F9F9F9", "#C6F4E9"]}>
           <AnimatedLottieView
             source={require("./../../assets/lottie-animations/LoadingAnimation.json")}
             autoPlay
@@ -159,92 +156,87 @@ const ReviewModal: React.FC<ReviewModalProps> = ({ onClose, orderId }) => {
           />
         </LinearGradient>
       ) : (
-        <LinearGradient
-          style={styles.container}
-          colors={["#F9F9F9", "#C6F4E9"]}
-          locations={[0, 1]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-        >
+        <LinearGradient style={styles.container} colors={["#F9F9F9", "#C6F4E9"]}>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
             <Ionicons name="close" size={24} color="black" />
           </TouchableOpacity>
 
-          <Text style={styles.title}>Donnez-nous votre avis</Text>
-          <View style={styles.imgContent}>
-            {stepsQte?.[currentStep]?.questionType == "DeliveryFeedback" ? (
-              <AnimatedLottieView
-                source={require("./../../assets/delivery.json")}
-                autoPlay
-                loop
-                style={styles.animation}
-              />
-            ) : stepsQte?.[currentStep]?.questionType == "AppFeedback" ? (
-              <AnimatedLottieView
-                source={require("./../../assets/pizzaSatisfaction.json")}
-                autoPlay
-                loop
-                style={styles.animation}
-              />
-            ) : (
-              <AnimatedLottieView
-                source={require("./../../assets/pizzaCondition.json")}
-                autoPlay
-                loop
-                style={styles.animation}
-              />
-            )}
-          </View>
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <Text style={styles.title}>Donnez-nous votre avis</Text>
 
-          <Text style={styles.question}>
-            {stepsQte?.[currentStep]?.question}
-          </Text>
-
-          <View style={styles.starsContainer}>
-            {[...Array(5)].map((_, index) => (
-              <TouchableOpacity
-                key={index}
-                onPress={() => handleStarPress(index)}
-              >
-                <Staro
-                  name="star"
-                  size={38}
-                  color={index < ratings[currentStep] ? "#FEBF3F" : "#CCCCCC"}
+            <View style={styles.imgContent}>
+              {stepsQte?.[currentStep]?.questionType == "DeliveryFeedback" ? (
+                <AnimatedLottieView
+                  source={require("./../../assets/delivery.json")}
+                  autoPlay
+                  loop
+                  style={styles.animation}
                 />
-              </TouchableOpacity>
-            ))}
-          </View>
+              ) : stepsQte?.[currentStep]?.questionType == "AppFeedback" ? (
+                <AnimatedLottieView
+                  source={require("./../../assets/pizzaSatisfaction.json")}
+                  autoPlay
+                  loop
+                  style={styles.animation}
+                />
+              ) : (
+                <AnimatedLottieView
+                  source={require("./../../assets/pizzaCondition.json")}
+                  autoPlay
+                  loop
+                  style={styles.animation}
+                />
+              )}
+            </View>
 
-          <Text style={styles.feedbackText}>
-            {ratings[currentStep] > 0
-              ? ["Poor", "Okay", "Good", "Very Good", "Excellent"][
-                  ratings[currentStep] - 1
-                ]
-              : ""}
-          </Text>
+            <Text style={styles.question}>{stepsQte?.[currentStep]?.question}</Text>
 
-          <TextInput
-            style={styles.textInput}
-            placeholder="Votre explication"
-            value={feedbacks[currentStep]}
-            onChangeText={handleFeedbackChange}
-            multiline
-          />
+            <View style={styles.starsContainer}>
+              {[...Array(5)].map((_, index) => (
+                <TouchableOpacity key={index} onPress={() => handleStarPress(index)}>
+                  <Staro
+                    name="star"
+                    size={38}
+                    color={index < ratings[currentStep] ? "#FEBF3F" : "#CCCCCC"}
+                  />
+                </TouchableOpacity>
+              ))}
+            </View>
 
-          <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
-            <Text style={styles.nextButtonText}>
-              {currentStep < stepsQte.length - 1 ? "Suivant" : "Submit"}
+            <Text style={styles.feedbackText}>
+              {ratings[currentStep] > 0
+                ? ["Poor", "Okay", "Good", "Very Good", "Excellent"][ratings[currentStep] - 1]
+                : ""}
             </Text>
-          </TouchableOpacity>
 
-          {currentStep === stepsQte.length - 1 && (
-            <TouchableOpacity onPress={onClose}>
-              <Text style={styles.skipText}>Skip</Text>
+            <TextInput
+              style={styles.textInput}
+              placeholder="Votre explication"
+              value={feedbacks[currentStep]}
+              onChangeText={handleFeedbackChange}
+              multiline
+            />
+
+            <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
+              <Text style={styles.nextButtonText}>
+                {currentStep < stepsQte.length - 1 ? "Suivant" : "Submit"}
+              </Text>
             </TouchableOpacity>
-          )}
+
+            {currentStep === stepsQte.length - 1 && (
+              <TouchableOpacity onPress={onClose}>
+                <Text style={styles.skipText}>Skip</Text>
+              </TouchableOpacity>
+            )}
+          </ScrollView>
         </LinearGradient>
       )}
-    </View>
+    </TouchableWithoutFeedback>
+  </KeyboardAvoidingView>
   );
 };
 
@@ -255,12 +247,11 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     alignItems: "center",
   },
-  imgContent: {
-    width: "50%", // Full width of the parent container
-    height: 120, // Adjust height as needed
-    alignItems: "center", // Center content horizontally
-    justifyContent: "center", // Center content vertically
-    overflow: "hidden", // Prevent images from overflowing
+  scrollContent: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingBottom: 20,
   },
   container: {
     backgroundColor: "#fff",
@@ -270,8 +261,15 @@ const styles = StyleSheet.create({
     width: "95%",
     padding: 20,
     alignItems: "center",
-    justifyContent: "space-around",
   },
+  imgContent: {
+    width: "50%", // Full width of the parent container
+    height: 120, // Adjust height as needed
+    alignItems: "center", // Center content horizontally
+    justifyContent: "center", // Center content vertically
+    overflow: "hidden", // Prevent images from overflowing
+  },
+
   animationLoadStyle: {
     alignSelf: "center",
     width: 120,

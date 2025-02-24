@@ -15,7 +15,6 @@ import { AppContext, AppContextType } from "../utils/Theme/ThemeContext";
 import DefaultPizzaList from "../components/card/DefaultPizzaList";
 import ModalFavorite from "../components/modals/ModalFavorite";
 import Pizza from "../utils/interfaces/Pizza";
-import { WINDOW_HEIGHT } from "@gorhom/bottom-sheet";
 
 import { NavigationContext, useIsFocused } from "@react-navigation/native";
 import { useSelector, useStore } from "react-redux";
@@ -45,6 +44,7 @@ import { getExtraCatalogue } from "../services/Extra.service";
 import FlotedBasket from "../components/FlotedBasket";
 import PressableOptions from "../components/PressableOptions";
 import envconf from "../envConf";
+
 import { firebaseConfig } from "../config/firebaseConfig";
 import {
   capitalizeFirstLetter,

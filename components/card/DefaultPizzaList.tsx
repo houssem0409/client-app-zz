@@ -33,6 +33,7 @@ interface props {
   doGetPizzaCatalogue: any;
   setCatalogueType: any;
   catalogueType: any;
+  isVisible : any
 }
 
 const DefaultPizzaList = ({
@@ -86,7 +87,7 @@ const DefaultPizzaList = ({
 
   // This memoizes the grouped catalogue
   const groupedCatalogue = useMemo(() => {
-    const groups = catalogue.reduce((acc, item) => {
+    const groups = catalogue.reduce((acc : any, item : any) => {
       if (!acc[item.type]) {
         acc[item.type] = [];
       }

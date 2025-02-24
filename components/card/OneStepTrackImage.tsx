@@ -7,6 +7,8 @@ import OrderConfirmedImageSmall from "../../assets/OrderConfirmedImageSmall.svg"
 import OrderReadyImageSmall from "../../assets/OrderReadyImageSmall.svg";
 import OrderPickedImageSmall from "../../assets/OrderPickedImageSmall.svg";
 import OrderDeliveredImageSmall from "../../assets/OrderDeliveredImageSmall.svg";
+import React from "react";
+
 const getImageComponent = (imageName) => {
   switch (imageName) {
     case "OrderPlacedImageSmall":

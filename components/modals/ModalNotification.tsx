@@ -4,7 +4,7 @@ import AppText from "../Buttons/AppText";
 import IconClose from "react-native-vector-icons/AntDesign";
 import { useEffect } from "react";
 import { themeColors } from "../../utils/Theme/Colors";
-
+import React from "react";
 interface props {
   setShowSuccess: (args: boolean) => void;
   title: string;

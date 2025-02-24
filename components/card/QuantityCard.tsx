@@ -6,6 +6,8 @@ import MinusImg from "./../../assets/MinusIconCheese.svg";
 import PlusImg from "./../../assets/PlusIconCheese.svg";
 import { Store } from "redux";
 import { useEffect } from "react";
+import React from "react";
+
 interface props {
   setMyQuantity: (arg: number) => void;
   sellingType: string;

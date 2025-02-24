@@ -3,6 +3,7 @@ import { View, StyleSheet } from "react-native";
 import Pizza from "../utils/interfaces/Pizza";
 import AppText from "./Buttons/AppText";
 import CardCommande from "./CardCommande";
+import React from "react";
 
 interface CStore {
   currentStore: {
