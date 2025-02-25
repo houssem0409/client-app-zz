@@ -148,7 +148,6 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     }
   };
 
-
   const trackOrder = (orderr: any) => {
     try {
       const order = { Order: orderr, Orderline: orderr?.orderLine?.[0] };
@@ -274,7 +273,6 @@ const AppNavigator = ({ initialRoute, setAppReady }: prop) => {
     setFeedSuccess(false);
   };
   const { setIsBackground, isBackground } = useContext(AppContext);
-
 
   useEffect(() => {
     setIsBackground(false);

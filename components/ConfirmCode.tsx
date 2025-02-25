@@ -1,6 +1,13 @@
 import { NavigationContext } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, StyleSheet, View , Modal, Linking} from "react-native";
+import {
+  SafeAreaView,
+  Text,
+  StyleSheet,
+  View,
+  Modal,
+  Linking,
+} from "react-native";
 import {
   CodeField,
   Cursor,
@@ -44,8 +51,6 @@ const ConfirmCode = ({
   setShowError,
   setErrorMessage,
 }: props) => {
-    const [notificationPermission, setNotificationPermission] = useState(null);
-  
   const [showLoading, setShowLoading] = useState<boolean>(false);
   const [value, setValue] = useState<string>("");
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
@@ -71,10 +76,10 @@ const ConfirmCode = ({
 
       let finalStatus = existingStatus;
 
-      if (existingStatus !== "granted") {
-        const { status } = await Notifications.requestPermissionsAsync();
-        finalStatus = status;
-      }
+      // // if (existingStatus !== "granted") {
+      //   // const { status } = await Notifications.requestPermissionsAsync();
+      //   finalStatus = status;
+      // // }
 
       Notifications.setNotificationHandler({
         handleNotification: async () => ({
@@ -96,38 +101,44 @@ const ConfirmCode = ({
       console.log("error ---------", error);
     }
   }
+
   const [modalPermission, setModalPermission] = useState<boolean>(false);
 
-
   useEffect(() => {
-    // Check existing notification permissions when the component mounts
-    if (notificationPermission == "granted") {
+    checkNotificationPermission();
+  }, []);
+
+  const checkNotificationPermission = async () => {
+    const settings = await Notifications.getPermissionsAsync();
+    if (settings.status == "granted") {
       setModalPermission(false);
     } else {
       setModalPermission(true);
     }
-    checkNotificationPermission();
-  }, [notificationPermission]);
-
-  const checkNotificationPermission = async () => {
-    const settings = await Notifications.getPermissionsAsync();
-    setNotificationPermission(settings.status);
   };
 
   const requestNotificationPermission = async () => {
     const { status } = await Notifications.requestPermissionsAsync();
-    setNotificationPermission(status);
+
     if (status == "granted") {
       setModalPermission(false);
+      registerForPushNotificationsAsync()
+        .then((token: any) => {
+          setMyDeviceToken(token.deviceToken);
+        })
+        .catch((error) => {
+          console.log("error ----------", error);
+        });
     } else {
       openAppSettings();
     }
+
+    setModalPermission(false);
   };
 
   const openAppSettings = () => {
     Linking.openSettings();
   };
-
 
   const actionNotif = (
     phoneNumber: string,
@@ -595,16 +606,6 @@ const ConfirmCode = ({
     };
     confirmedCode();
   }, [value]);
-
-  useEffect(() => {
-    registerForPushNotificationsAsync()
-      .then((token: any) => {
-        setMyDeviceToken(token.deviceToken);
-      })
-      .catch((error) => {
-        console.log("error ----------", error);
-      });
-  }, []);
 
   return (
     <View

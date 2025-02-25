@@ -9,11 +9,11 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.imaxeam01.pizzaieClient</string>
+	<string>com.imaxeam43.pizzaieClientDev</string>
 	<key>PROJECT_ID</key>
 	<string>pizzai-edbc9</string>
 	<key>STORAGE_BUCKET</key>
-	<string>pizzai-edbc9.appspot.com</string>
+	<string>pizzai-edbc9.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:383593695669:ios:2df89eca263c89635931fc</string>
+	<string>1:383593695669:ios:a027569374d930185931fc</string>
 </dict>
 </plist>
