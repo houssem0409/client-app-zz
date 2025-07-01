@@ -1098,6 +1098,7 @@ export const PizzaDefaultScreen = (): React.ReactElement => {
                           setCatalogueType={setCatalogueType}
                           catalogueType={catalogueType}
                           isVisible={isVisible}
+                          types={types}
                         />
                       </View>
                     )}

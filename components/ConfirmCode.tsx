@@ -124,7 +124,8 @@ const ConfirmCode = ({
       setModalPermission(false);
       registerForPushNotificationsAsync()
         .then((token: any) => {
-          setMyDeviceToken(token.deviceToken);
+          setMyDeviceToken(token);
+          return {deviceToken : token}
         })
         .catch((error) => {
           console.log("error ----------", error);
@@ -148,7 +149,7 @@ const ConfirmCode = ({
     registerForPushNotificationsAsync()
       .then((token) => {
         registerToNotifications({
-          deviceToken: token.deviceToken,
+          deviceToken: token,
           phoneNumber: phoneNumber,
         })
           .then(async (response) => {

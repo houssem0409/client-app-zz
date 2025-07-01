@@ -33,7 +33,8 @@ interface props {
   doGetPizzaCatalogue: any;
   setCatalogueType: any;
   catalogueType: any;
-  isVisible : any
+  isVisible : any;
+  types : any
 }
 
 const DefaultPizzaList = ({
@@ -44,6 +45,7 @@ const DefaultPizzaList = ({
   setCatalogueType,
   catalogueType,
   isVisible,
+  types
 }: props) => {
   const navigation: any = React.useContext(NavigationContext);
   const store = useStore() as Store;
@@ -95,7 +97,7 @@ const DefaultPizzaList = ({
       return acc;
     }, {} as Record<string, Pizza[]>);
   
-    const sortedTypes = ["Pizza", "Makloub", "Calzone", "Baguette"];
+    const sortedTypes =types;
   
     return sortedTypes.map((type) => ({
       type,
